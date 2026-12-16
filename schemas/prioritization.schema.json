@@ -2428,6 +2428,9 @@
         ]
        },
        "uniqueItems": true
+      },
+      "lots_source_only": {
+       "type": "boolean"
       }
      }
     },

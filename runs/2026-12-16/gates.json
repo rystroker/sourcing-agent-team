@@ -1,6 +1,6 @@
 {
 "date": "2026-12-16",
-"rules_hash": "ae6df5d5f726",
+"rules_hash": "55c3e479d8ac",
 "mode": "live",
 "leads": 314,
 "steps": {
@@ -22,8 +22,8 @@
 },
 "project": {
 "pass": 187,
-"flag": 50,
-"held": 77
+"held": 115,
+"flag": 12
 },
 "not_financed": {
 "pass": 191,
@@ -356,10 +356,10 @@
 "builder": "D & L Building Services LLC (Ali Akhavan)",
 "project": "Alabama Commons",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -372,8 +372,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -590,10 +590,10 @@
 "builder": "Epic Construction Services LLC",
 "project": "PRAP2609-0003 (PREDEV/A)",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -606,8 +606,8 @@
 "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -2084,10 +2084,10 @@
 "builder": "Magnolia Escondido LLC",
 "project": "Escondido Sec 11",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "a land developer",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -2102,8 +2102,8 @@
 "why": "a land developer"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -2550,10 +2550,10 @@
 "builder": "Buildology Ventures",
 "project": "2803 Rochelle",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -2567,8 +2567,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -2840,10 +2840,10 @@
 "builder": "Northtex Construction",
 "project": "Granger Pines Way Sec 4B",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -2857,8 +2857,8 @@
 "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -3249,10 +3249,10 @@
 "builder": "M.T. Murphy Construction",
 "project": "Beulahmoore Subdivision",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: no street address on record; site at 35.59563, -78.18731"
 },
 "gates": {
@@ -3265,8 +3265,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -3943,10 +3943,10 @@
 "builder": "C L Harris Group",
 "project": "4717, 4716 Riverside-Property of Wilk W. Hix",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record"
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "gates": {
 "timely": {
@@ -3958,8 +3958,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -4000,10 +4000,10 @@
 "builder": "Nuway Homes Texas LP (affiliate Lexington 26 LP)",
 "project": "OAK HILLS MONTGOMERY",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check loan intel",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -4018,8 +4018,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -4294,10 +4294,10 @@
 "builder": "Elk Ridge Homes LLC",
 "project": "PINE ROCK SOUTH",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check unclear",
 "theirs": "parcel owner PINE ROCK SOUTH LTD not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -4312,8 +4312,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -4412,10 +4412,10 @@
 "builder": "Aland Corp",
 "project": "1014 W Murray Ave",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: 1012 W MURRAY AVE, Durham County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -4429,8 +4429,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -4471,10 +4471,10 @@
 "builder": "Aland Corp",
 "project": "1004 W Murray Ave",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -4488,8 +4488,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -4590,10 +4590,10 @@
 "builder": "Florencio Gonzalez companies",
 "project": "3722 Randolph Rd",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check no address",
 "theirs": "no exact parcel: 3720 RANDOLPH RD, Durham County, NC"
 },
@@ -4607,8 +4607,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -4823,7 +4823,7 @@
 "step": "held: project",
 "sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"project": "lot count not on record (buy box 5+): approved, not loaded",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder"
 },
 "gates": {
@@ -4837,7 +4837,7 @@
 },
 "project": {
 "result": "held",
-"why": "lot count not on record (buy box 5+): approved, not loaded"
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -4853,7 +4853,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "contact already on file"
+"why": "held at project"
 },
 "approval": {
 "result": "pass",
@@ -4934,10 +4934,10 @@
 "builder": "COOLEY CONSTRUCTION LLC",
 "project": "MAGNOLIA VILLAGE SOUTH PHASE 2",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check loan intel",
 "theirs": "parcel owner MHC MAGNOLIA VILLAGE LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -4952,8 +4952,8 @@
 "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -5168,10 +5168,10 @@
 "builder": "Turnstyle Homes LLC",
 "project": "VILLAS AT COTTONWOOD TRAIL",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check loan intel",
 "theirs": "no exact parcel: MAGER LN, HUTTO, TX 78634 (no house number)"
 },
@@ -5185,8 +5185,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -5343,10 +5343,10 @@
 "builder": "St. Clair Construction Group",
 "project": "7132 STONY HILL RD WAKE FOREST 27587",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner JASON ROBERT BERG REVOCABLE TRUST & KAYLEE MARIE SCHATZ REVOCABLE TRUST not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5360,8 +5360,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -6504,10 +6504,10 @@
 "builder": "WISTERIA INTERESTS LLC",
 "project": "West 99 GP",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6521,8 +6521,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -6565,7 +6565,7 @@
 "step": "held: project",
 "sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file? approval+ paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"project": "lot count not on record (buy box 5+): approved, not loaded",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6580,7 +6580,7 @@
 },
 "project": {
 "result": "held",
-"why": "lot count not on record (buy box 5+): approved, not loaded"
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -6596,7 +6596,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: project, theirs"
+"why": "held at project"
 },
 "approval": {
 "result": "pass",
@@ -6795,10 +6795,10 @@
 "builder": "Carolinas Properties (Mukesh Guntaka)",
 "project": "Rayna Springs - RTAP",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check unclear"
 },
 "gates": {
@@ -6811,8 +6811,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -7260,10 +7260,10 @@
 "builder": "Waypoint Builders (Andrew Thompson)",
 "project": "DSLC - BROOKLYN TOWNES",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner BROOKLYN PARTNERS LLC not tied to the builder"
 },
 "gates": {
@@ -7276,8 +7276,8 @@
 "why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -8013,10 +8013,10 @@
 "builder": "Tall Pines Custom Homes",
 "project": "DSLC - Litchford Road Townhomes",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: 7015 LITCHFORD RD, Wake County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8030,8 +8030,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -8129,10 +8129,10 @@
 "builder": "SSN Builders",
 "project": "1001 HARRIS MILL RD MORRISVILLE NC",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner INDU GROCERY LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8146,8 +8146,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -8188,10 +8188,10 @@
 "builder": "GBM Land & Construction LLC",
 "project": "Reid Road Lots # 1-3",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check unclear",
 "theirs": "no exact parcel: REID RD, York County, SC (no house number)"
 },
@@ -8205,8 +8205,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -8479,10 +8479,10 @@
 "builder": "Wayfare Homes",
 "project": "1712 Dunkirk",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: near 1700 DUNKIRK DR CHARLOTTE, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8496,8 +8496,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -8885,10 +8885,10 @@
 "builder": "Karrus Design, LLC",
 "project": "4560000015 Couick Place - Charlotte Highway",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check loan intel",
 "theirs": "no exact parcel: 1889 KEENER PL, York County, SC",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -8903,8 +8903,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -8945,10 +8945,10 @@
 "builder": "Durr Construction / Durr Capital Group",
 "project": "3444 Marvin Road",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check not checked"
 },
 "gates": {
@@ -8961,8 +8961,8 @@
 "why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -9003,10 +9003,10 @@
 "builder": "Ujenzi Partners",
 "project": "6213 Freedom Drive",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check unclear"
 },
 "gates": {
@@ -9019,8 +9019,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -10704,10 +10704,10 @@
 "builder": "Royal Texan Homes LLC",
 "project": "GRAND LAKES ESTATES",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 3 of 3 lots permitted or sold (Keenan's tab)",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -10721,8 +10721,8 @@
 "why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -10939,10 +10939,10 @@
 "builder": "Kendall Homes",
 "project": "DEER PINES",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project? not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 236 of 262 lots permitted or sold (Keenan's tab)",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -10955,8 +10955,8 @@
 "why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -10997,10 +10997,10 @@
 "builder": "STONEMANOR HOMES",
 "project": "SUMMER PLACE",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project? not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 7 of 7 lots permitted or sold (Keenan's tab)",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
@@ -11014,8 +11014,8 @@
 "why": "web: hubspot domain; Builders tab: national builder, 78 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -11056,10 +11056,10 @@
 "builder": "Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)",
 "project": "120 Broadway Townhomes-Correction",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirsx contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirsx contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner NORTH & BROADWAY TOWNHOMES OWNERS ASSN INC bought on 2026-08-24, after the filing (2026-08-18), not tied to the builder"
 },
 "gates": {
@@ -11072,8 +11072,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -11412,10 +11412,10 @@
 "builder": "Classic Homes",
 "project": "Redbud Place",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirsx contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirsx contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner DRP MULTISTATE D 2 LLC bought on 2026-09-29, after the filing (2026-07-20), not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -11429,8 +11429,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -11530,11 +11530,11 @@
 "builder": "3G Construction Group; ARISTIDES GARCIA HOMES; Ashlyn Homes",
 "project": "LAKE CONROE FOREST PH 2",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder? projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 4 of 4 lots permitted or sold (Keenan's tab)",
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -11548,8 +11548,8 @@
 "why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -12647,10 +12647,10 @@
 "builder": "Four South Group",
 "project": "Shepherds Trace - Lot 26",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 4 of 4 lots permitted or sold (Keenan's tab)",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -12665,8 +12665,8 @@
 "why": "web: web lookup; Builders tab: local builder, 10 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -13002,10 +13002,10 @@
 "builder": "Four South Group",
 "project": "5560000325 - Longwaters Ct",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 12 of 12 lots permitted or sold (Keenan's tab)",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -13019,8 +13019,8 @@
 "why": "web: web lookup; Builders tab: local builder, 10 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -16702,10 +16702,10 @@
 "builder": "VALE BUILDING GROUP INC",
 "project": "Prairie Springs",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirsx contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirsx contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner BRYAN SUMMERS bought on 2026-07-01, after the filing (2026-06-29), not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -16719,8 +16719,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",
@@ -16995,10 +16995,10 @@
 "builder": "EA Homes (Edward Andrews Homes)",
 "project": "Somerdale",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 85 of 85 lots permitted or sold (Keenan's tab)",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check not run",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -17013,8 +17013,8 @@
 "why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -17640,11 +17640,11 @@
 "builder": "Houston Business Development Inc",
 "project": "Serenity Palm",
 "step": "held: timely",
-"sig": "timelyx homebuilderx project? not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
@@ -17658,8 +17658,8 @@
 "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -17818,11 +17818,11 @@
 "builder": "Santa Rita KC, LLC",
 "project": "Santa Rita Ranch NW Ph 2 Sec 1",
 "step": "held: timely",
-"sig": "timelyx homebuilderx project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -17837,8 +17837,8 @@
 "why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "flag",
@@ -18115,11 +18115,11 @@
 "builder": "Ceballos Construction LLC",
 "project": "Reserve at Mayle",
 "step": "held: timely",
-"sig": "timelyx homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -18133,8 +18133,8 @@
 "why": "web: web lookup: no website found"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
 "result": "pass",

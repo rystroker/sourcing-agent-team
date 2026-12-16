@@ -74,6 +74,10 @@ def evaluate(lead, ctx):
         out["homebuilder"] = ("held", "builder not confirmed (research done; returns when the filing changes)")
     if "lot_count" in HR and ctx.get("lots_researched") and out["project"][0] == "flag" and "lot count" in str(out["project"][1]):
         out["project"] = ("held", "lot count not on record (search done; returns when the filing changes)")
+    if GE.get("lots_source_only") and out["project"][0] == "flag" and "lot count" in str(out["project"][1]):
+        # Ryan, 2026-12-16 (relayed by the Lead Verify Triage thread): "the Signal Explorer is where all the data lives - if
+        # lot count is not in there, assume we don't have access to that data": no portal search; held until the filing changes
+        out["project"] = ("held", "lot count not on record (Signal Explorer; returns when the filing changes)")
     held = [k for k in PRE if out[k][0] == "held"]
     allpass = all(out[k][0] == "pass" for k in PRE if not (k == "theirs" and not ctx.get("theirs_holds")))
     c = ctx.get("contact") or ""
@@ -261,7 +265,8 @@ def self_test():
     assert o["homebuilder"][0] == "flag" and o["paid_lookup"][0] == "n/a", "web not checked: a flag, and no paid lookup yet"
     lots = P(); lots["gates"]["project"] = {"result": "unknown", "why": "lot count not on record"}
     o, s = evaluate(lots, C(contact="phone"))
-    assert o["project"][0] == "flag" and s == ("waiting on lot count" if "lot_count" in GE.get("ready_requires", []) else "your approval"), \
+    assert (o["project"][0], s) == (("held", "held: project") if GE.get("lots_source_only") else
+                                    ("flag", "waiting on lot count" if "lot_count" in GE.get("ready_requires", []) else "your approval")), \
         "Gracepoint: lots unknown is a flag; since 2026-12-16 it waits for the lot count before approval"
     if "lot_count" in GE.get("ready_requires", []):
         o, s_ = evaluate(lots, C(contact="phone", approved=True, hubspot_missing=["Lead"]))
@@ -275,7 +280,8 @@ def self_test():
         assert evaluate(bu, C(contact="phone", builder_researched=True))[1] == "held: homebuilder", "D-049: researched, nothing found = held"
         lo = P(); lo["gates"]["project"] = {"result": "unknown", "why": "lot count not on record"}
         assert evaluate(lo, C(contact="phone", lots_researched=True))[1] == "held: project", "D-049: lot search done = held"
-        assert evaluate(lo, C(contact="phone"))[1] == "waiting on lot count", "no search yet: still waiting"
+        assert evaluate(lo, C(contact="phone"))[1] == ("held: project" if GE.get("lots_source_only") else "waiting on lot count"), \
+            "no lot count in the Signal Explorer: held (lots_source_only), else waiting until searched"
     th = P(); th["gates"]["theirs"] = {"result": "fail", "why": "another builder"}
     assert evaluate(th, C())[0]["theirs"][0] == "flag" and evaluate(th, C(theirs_holds=True))[0]["theirs"][0] == "held"
     lf = P(); lf["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}
@@ -301,7 +307,8 @@ def self_test():
     if "lot_count" in GE.get("ready_requires", []):
         nl = P(); nl["gates"]["project"] = {"result": "unknown", "why": "lot count not on record"}
         o, s = evaluate(nl, C(contact="phone"))
-        assert o["approval"][1] == "lot count first" and s == "waiting on lot count", "no lot count: not offered for approval (D-040 pilot)"
+        assert s == ("held: project" if GE.get("lots_source_only") else "waiting on lot count") and o["approval"][0] == "n/a", \
+            "no lot count: not offered for approval (D-040 pilot); held when the Signal Explorer is the only source"
     assert len(rules_hash()) == 12
     print("gates self-test: 19 passed")
 
