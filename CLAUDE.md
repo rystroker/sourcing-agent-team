@@ -170,7 +170,7 @@ Finding: both reps log emails and almost no calls; HubSpot cannot say whether ca
 - **Buy box project:** 5+ lots, no upper limit, on a recorded plat or filed plan. Keenan's Projects tab still lists
   only 10 to 75 lots until he widens it.
 - **Our capital funds:** construction and AD&C loans on single-family projects. Commercial is not a fit (hidden by
-  default). Land developers who are not builders are not the focus. Development vs AD&C is not distinguished pre-call.
+  default). Land developers who are not builders pass the homebuilder gate labeled "Developer"; Ryan chooses at approval (2026-12-16). Development vs AD&C is not distinguished pre-call.
 - **The gate comes first:** no builder goes on any list without a timely project on record. "We are not making
   relationship calls." **Warm** (builder engagement inside 9 months) only orders builders already through the gate.
 - **Master ranking:** one ranked list of every builder with a qualifying project, rebuilt each morning by

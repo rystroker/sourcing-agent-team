@@ -2328,3 +2328,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-16: One-door cleanup merged for the 12-17 morning run (D-052, D-053; main trunk)
 - Quotes: "will the clean up and merge affect the projects in the Call Sheets or Allocation Pool tab?" → told: Call Sheets unchanged (every Rough builder stays; removals wait on the supply floor), Allocation Pool shows only gate-passed, Radar-approved projects (0 until he approves the 9 Ready); then "yes".
 - Became: claude/one-door merged to main (06267244): the Signal Explorer's one project file (628, all on the ledger), pool.json the one source for the board, refill and load_picks, check_run one_door + one_resolver. The 2026-12-17 6:02 AM run is the first to run on it.
+
+## 2026-12-16: Builders and developers both pass gate 2 (Lead Verify Triage thread; recorded by the main trunk)
+- Quotes: "I want to see both builders and developers, is that clear?", then "a".
+- Became: land developers who are not builders pass the homebuilder gate, labeled "Developer"; Ryan chooses at approval. CLAUDE.md "What we fund" updated (it read "Land developers who are not builders are not the focus"). The gate change is the Signal Radar thread's.
