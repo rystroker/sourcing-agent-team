@@ -2319,3 +2319,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: Keystone (and any lead with no address) could never get a loan or parcel check, so it waited forever.
 - Quote: "a" (like the Allocation board: loan passes with a NO ADDRESS flag, parcel owner n/a, the rep confirms the site).
 - Became (D-051): gate_engine.no_address = pass_flagged. Waiting on data 1 -> 0; Ready 9.
+
+## 2026-12-16: One combined project file in the Signal Explorer (main trunk; one-door plan)
+- Context: the Radar (314 leads from the lead tabs) and the Call List (228 projects from Projects & land) overlap little: 33 builders, 3 identical projects.
+- Quote: "then create a single file that combines all together into 1 - and that lives in the Signal Explorer. Do not treat those separtely unless they've already been allocated to a rep either currently or in the past."
+- Became: one file data/signal-explorer/projects.csv (both sources, deduped by builder id and project), shown as the one table on the GTM app's Signal Explorer tab. Every never-allocated project takes one path: gate engine → Radar approval → Pool. Projects allocated to a rep now or in the past keep their rep history and are not re-queued. Built on branch claude/one-door with the cutover.
