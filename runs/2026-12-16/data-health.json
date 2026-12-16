@@ -1,20 +1,20 @@
 {
  "date": "2026-12-16",
- "built_at": "2026-12-16T10:57:02Z",
+ "built_at": "2026-12-16T16:53:33Z",
  "built_on_et": "2026-12-16",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-16T10:46:53Z",
+   "at": "2026-12-16T16:48:19Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 5:46 AM ET",
+   "headline": "Last refresh 11:48 AM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 5:47 AM ET",
-    "Scoreboard: pulled 5:56 AM ET",
-    "My Projects: pulled 5:46 AM ET",
+    "Allocation and Call Sheets: pulled 11:48 AM ET",
+    "Scoreboard: pulled 11:53 AM ET",
+    "My Projects: pulled 11:48 AM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
-    "Engagement rate: not pulled today (the Scoreboard shows the last good day)",
+    "Engagement rate: pulled today",
     "Call Sheets also check a few fields live every 2 minutes while open; engagements, slots and the Loop come from the pulls above.",
     "Fix: one full HubSpot refresh (every pull, owners and activity): scripts/pull_queue.py --plan --refresh, then the Scoreboard."
    ],

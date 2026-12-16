@@ -1,6 +1,6 @@
 {
  "notes": {
-  "blocked": "Loop follow-up calls and the status fields are the gaps (HubSpot pulls 2026-12-16 morning; Loop lateness from runs/2026-12-16/priorities.md, rough-state.json). Three biggest logging gaps: (1) Calls vs emails this month: Michael 10 calls vs 78 emails sent; Ben 29 calls vs 64 emails sent (Ben logged 11 calls on 2026-12-15 and 0 on 2026-12-14; Michael 1 call on 12-15; texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 15 of 17, Ben 19 of 31 (14 and 18 with no engaged_date; Ben: Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps (2+ business days, a missing log counts as not done): Michael RiverWILD 7 bd, Ascot Homes 6, Caruso Homes 4, BUILD RALEIGH 3, America Intownhomes 3, South Creek Construction 2; Ben NEW HOME INC LLC 6, TRIPLE A HOMES INC 4. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; CB1 re-tried today); meeting outcome is blank for Michael; deals with no company link are in the D1/D2 counts but not in D3/D4/D8 rows (HDI_VCI_KNX, DalamarHomes_BorrowingBase). Decision for Ryan: none.",
+  "blocked": "Loop follow-up calls and the status fields are the gaps (HubSpot pulls refreshed 2026-12-16 about 11:55 ET; Loop lateness from runs/2026-12-16/priorities.md, rough-state.json). Three biggest logging gaps: (1) Calls vs emails this month: Michael 10 calls vs 79 emails sent; Ben 31 calls vs 67 emails sent (Ben logged 11 calls on 2026-12-15, 0 on 2026-12-14 and 2 so far on 2026-12-16; Michael 1 call on 12-15; texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 15 of 17, Ben 19 of 31 (14 and 18 with no engaged_date; Ben: Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps (2+ business days, a missing log counts as not done): Michael RiverWILD 7 bd, Ascot Homes 6, Caruso Homes 4, BUILD RALEIGH 3, America Intownhomes 3, South Creek Construction 2; Ben NEW HOME INC LLC 6, TRIPLE A HOMES INC 4 (as of the 05:58 ET Loop state; Ben has since logged 2 calls on Triple A Homes on 12-16, not yet reflected in the Loop state). Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; CB1 re-tried today); meeting outcome is blank for Michael; deals with no company link are in the D1/D2 counts but not in D3/D4/D8 rows (DalamarHomes_BorrowingBase; HDI_VCI_KNX has company Home Development Inc. and now shows in D3/D4). Decision for Ryan: none.",
   "flags": [
    "Loop touches overdue 2+ business days, 2026-12-16 (priorities.md 'Touches due and overdue'): Michael Lipman: RiverWILD 7 bd (Day 5 call 7 bd, Day 8 call 4 bd, Day 10 Email 3 2 bd; past Day 10)",
    "Loop touches overdue 2+ business days, 2026-12-16: Michael Lipman: Ascot Homes 6 bd (Day 6 Email 2 6 bd, Day 8 call 4 bd, Day 10 Email 3 2 bd; past Day 10)",
@@ -10,13 +10,15 @@
    "Loop touches overdue 2+ business days, 2026-12-16: Michael Lipman: South Creek Construction 2 bd (Day 5 call 2 bd, Day 6 Email 2 1 bd)",
    "Loop touches overdue 2+ business days, 2026-12-16: Ben Conte: NEW HOME INC LLC 6 bd (Day 5 call 6 bd, Day 6 Email 2 5 bd, Day 8 call 3 bd, Day 10 Email 3 1 bd; past Day 10)",
    "Loop touches overdue 2+ business days, 2026-12-16: Ben Conte: TRIPLE A HOMES INC 4 bd (Day 5 call 4 bd, Day 6 Email 2 3 bd, Day 8 call 1 bd)",
-   "Engaged with no outreach-attempted date, 2026-12-16: Michael Lipman 15, Ben Conte 19 (unchanged since 12-15); Ben: Broadtail Homes has nothing logged"
+   "Engaged with no outreach-attempted date, 2026-12-16: Michael Lipman 15, Ben Conte 19 (unchanged since 12-15); Ben: Broadtail Homes has nothing logged",
+   "HDI_VCI_KNX (Michael Lipman): stage moved from Capital Review back to New Submission, with New Submission date re-entered 2026-12-16 (Capital Review date still 2026-12-11); December submissions now 5, Capital Review 4. Check with Ron whether the stage move was intended.",
+   "Ben Conte, 2026-12-16 midday: Triple A Homes has 2 outbound calls logged 12-16 (one No answer, one Left voicemail); an earlier K2 pull showed one of them with no disposition, so late-logged dispositions change counts."
   ],
   "gaps": [
    "CB1 callbacks: callback_date / call_outcome not on COMPANY (error re-confirmed 2026-12-16)",
    "ARM-M empty for the 56 arm ids: no meetings yet; ARM-D has 1 New Submission (Kinger_Alderwood_CLT)"
   ],
-  "check": "Morning run 2026-12-16: raw dir copied from 2026-12-15 and tails re-pulled live: E1/E2/C1/M1/K1/K2 from 2026-12-11 (both reps), E3/C2 from week 2026-12-07, C3, D1-D8, G1, G2, G2d, X1-X7 (X7 per-rep, 15 + 19 rows unchanged), ARM-E/C/R/M/D in full (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered), B1/B4 in full for both reps (Michael B1 81 rows incl. Unassigned, B4 9; Ben B1 89, B4 20) and engagement RWh/MWf to run date +1 and EM December. New Michael first-touch ids since 12-15: Southern Impression Homes, JK Equities and The Cape Companies (one email 12-15), Giddens Homes B4; V2/V5 re-run with 9 candidate ids: Southern Impression and JK Equities have 18 earlier emails each (not new), Cape and Giddens empty (new). Ben Hopper Communities is in his pre-window set (not new). Spot re-runs agree with the screen: D1 count Capital Review December = 4 (COUNT(*)), Ben sent emails December = 64 (COUNT(*)); Michael emails 12-14 E1 9 = 9 distinct K1 ids, 12-15 6 = 6; Ben 12-15 E1 12 = 12 distinct K1 ids. Changes vs 2026-12-15 build: Michael emails 12-15 gained late-logged rows (K1 +7), Michael new builders +3 (B1), Engaged and deals unchanged. Layout unchanged; nothing estimated; CB1 not on record."
+  "check": "Morning run 2026-12-16: raw dir copied from 2026-12-15 and tails re-pulled live: E1/E2/C1/M1/K1/K2 from 2026-12-11 (both reps), E3/C2 from week 2026-12-07, C3, D1-D8, G1, G2, G2d, X1-X7 (X7 per-rep, 15 + 19 rows unchanged), ARM-E/C/R/M/D in full (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered), B1/B4 in full for both reps (Michael B1 81 rows incl. Unassigned, B4 9; Ben B1 89, B4 20) and engagement RWh/MWf to run date +1 and EM December. New Michael first-touch ids since 12-15: Southern Impression Homes, JK Equities and The Cape Companies (one email 12-15), Giddens Homes B4; V2/V5 re-run with 9 candidate ids: Southern Impression and JK Equities have 18 earlier emails each (not new), Cape and Giddens empty (new). Ben Hopper Communities is in his pre-window set (not new). Spot re-runs agree with the screen: D1 count Capital Review December = 4 (COUNT(*)), Ben sent emails December = 64 (COUNT(*)); Michael emails 12-14 E1 9 = 9 distinct K1 ids, 12-15 6 = 6; Ben 12-15 E1 12 = 12 distinct K1 ids. Changes vs 2026-12-15 build: Michael emails 12-15 gained late-logged rows (K1 +7), Michael new builders +3 (B1), Engaged and deals unchanged. Layout unchanged; nothing estimated; CB1 not on record. | Midday refresh 2026-12-16 ~11:50-12:00 ET: tails from 2026-12-14 re-pulled live for E1/E2/E3/C1/C2/K1/K2 (both reps), C3, D1-D8, G1, G2, G2d (from 12-10), X1-X7 (unchanged; X7 re-read), RW/MW engagement to run date +1 (unchanged, 27 and 6 rows), EM December via LIMIT 1 (Ben 29, Michael 32, unchanged), ARM-E/C/R/D in full with the same 56 ids (cadence-arms.csv and rough-state.json rewritten 11:51 ET, all arm ids still covered; Evans Coghill Homes is not in HubSpot), B1/B4 LIMIT 1 totals vs files (Michael 81/9, Ben 89/20, ids match; no new first-touch ids, so no V2/V5). Changes since morning: Ben +3 emails, +2 calls on 12-16, Michael +1 email; HDI_VCI_KNX moved to New Submission 12-16; Ben's Triple A Homes second call; Ben's C2 12-14 connected 3 / no answer 3 / voicemail 7 (late-logged). Spot check: LIMIT 1 footers for B1/B4 and live ARM-D (1 row, Kinger) agree with the files."
  },
  "queries": {
   "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]",
@@ -79,7 +81,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-16",
- "generated_at": "2026-12-16T05:56:46-05:00",
+ "generated_at": "2026-12-16T11:53:00-05:00",
  "previous_run": "2026-12-15",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -177,7 +179,7 @@
    {
     "deal_id": "69493541947",
     "deal": "HDI_VCI_KNX",
-    "stage": "Capital Review",
+    "stage": "New Submission",
     "owner": "Michael Lipman",
     "entered": "2026-12-11",
     "companies": [
@@ -261,17 +263,6 @@
     "ever_engaged": true
    },
    {
-    "deal": "HDI_VCI_KNX",
-    "stage": "Capital Review",
-    "owner": "Michael Lipman",
-    "entered": "2026-12-11",
-    "companies": [
-     "Home Development Inc."
-    ],
-    "company_engaged_dates": [],
-    "ever_engaged": false
-   },
-   {
     "deal": "WickendenPartners_Facility_CLT",
     "stage": "New Submission",
     "owner": "Michael Lipman",
@@ -309,6 +300,17 @@
      "2026-12-14"
     ],
     "ever_engaged": true
+   },
+   {
+    "deal": "HDI_VCI_KNX",
+    "stage": "New Submission",
+    "owner": "Michael Lipman",
+    "entered": "2026-12-16",
+    "companies": [
+     "Home Development Inc."
+    ],
+    "company_engaged_dates": [],
+    "ever_engaged": false
    }
   ],
   "from_builders_ever_engaged": 4,
@@ -333,15 +335,15 @@
   "arms": {
    "loop": {
     "builders": 24,
-    "touches": 48,
-    "emails_sent": 28,
-    "calls_logged": 20,
+    "touches": 52,
+    "emails_sent": 30,
+    "calls_logged": 22,
     "calls_spoken": 5,
     "replied": 3,
     "met": 0,
     "replied_or_met": 3,
     "submitted": 1,
-    "loop_complete": 0,
+    "loop_complete": 1,
     "window_open": 24,
     "in_reply_window": 0
    },
@@ -367,9 +369,9 @@
   "comparison": null,
   "comparison_note": "too early to compare: loop 24, control 27 builders; needs 120 in each arm",
   "call_exit": {
-   "connect_rate": 0.25,
+   "connect_rate": 0.22727272727272727,
    "below_exit": false,
-   "calls_logged": 20
+   "calls_logged": 22
   },
   "call_exit_rule": "logged calls connect below 1 in 20 (spoken = Connected or Verified Contact); flag needs at least 20 logged calls",
   "pulls_missing": [],
@@ -399,18 +401,18 @@
      "replies": null
     },
     "week_to_date": {
-     "emails_sent": 15,
+     "emails_sent": 16,
      "emails_bounced": 0,
      "calls_outbound": 6,
      "calls_inbound": 1,
      "calls_texted": null,
      "meetings": 0,
-     "touches": 21,
+     "touches": 22,
      "email_replies": 2,
      "call_replies_connected": null,
      "new_builders": 6,
      "engaged_entered": 3,
-     "submissions": 1,
+     "submissions": 2,
      "capital_review": 0,
      "replies": null
     },
@@ -431,13 +433,13 @@
      "replies": 4
     },
     "month_to_date": {
-     "emails_sent": 78,
+     "emails_sent": 79,
      "emails_bounced": 0,
      "calls_outbound": 10,
      "calls_inbound": 2,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 88,
+     "touches": 89,
      "email_replies": 7,
      "call_replies_connected": null,
      "new_builders": 14,
@@ -627,19 +629,19 @@
      "week_start": "2026-12-14",
      "week_end": "2026-12-16",
      "partial": true,
-     "emails_sent": 15,
+     "emails_sent": 16,
      "emails_bounced": 0,
      "calls_outbound": 6,
      "calls_inbound": 1,
      "calls_texted": null,
      "meetings": 0,
-     "touches": 21,
+     "touches": 22,
      "email_replies": 2,
      "call_replies_connected": null,
      "new_builders": 6,
      "replies": null,
      "engaged_entered": 3,
-     "submissions": 1,
+     "submissions": 2,
      "capital_review": 0
     }
    ],
@@ -1371,11 +1373,11 @@
     {
      "builder": "Anchor Loans",
      "company_id": "17682212985",
-     "touches": 16,
+     "touches": 17,
      "calls": 0,
      "texts_logged_as_calls": 0,
      "first_in_window": "2026-11-16",
-     "last_touch": "2026-12-15",
+     "last_touch": "2026-12-16",
      "next_touch_due": "call now (3 more call(s))",
      "status": "calls short",
      "new_builder_in_window": false
@@ -1383,11 +1385,11 @@
     {
      "builder": "Executive Construction Homes",
      "company_id": "60790990962",
-     "touches": 20,
+     "touches": 21,
      "calls": 0,
      "texts_logged_as_calls": 0,
      "first_in_window": "2026-11-16",
-     "last_touch": "2026-12-14",
+     "last_touch": "2026-12-16",
      "next_touch_due": "call now (3 more call(s))",
      "status": "calls short",
      "new_builder_in_window": false
@@ -1395,11 +1397,11 @@
     {
      "builder": "Executive Construction Homes",
      "company_id": "53509263397",
-     "touches": 22,
+     "touches": 23,
      "calls": 0,
      "texts_logged_as_calls": 0,
      "first_in_window": "2026-11-16",
-     "last_touch": "2026-12-14",
+     "last_touch": "2026-12-16",
      "next_touch_due": "call now (3 more call(s))",
      "status": "calls short",
      "new_builder_in_window": false
@@ -1438,7 +1440,7 @@
     "2026-11-23": 45,
     "2026-11-30": 71,
     "2026-12-07": 47,
-    "2026-12-14": 14
+    "2026-12-14": 18
    },
    "last_14_days": {
     "window": [
@@ -1454,7 +1456,7 @@
      "Busy": 1,
      "Number not in service": 1
     },
-    "emails_sent": 53,
+    "emails_sent": 54,
     "email_replies": 3,
     "sources": {
      "calls": "K2",
@@ -1514,13 +1516,13 @@
      "replies": null
     },
     "week_to_date": {
-     "emails_sent": 15,
+     "emails_sent": 18,
      "emails_bounced": 0,
-     "calls_outbound": 11,
+     "calls_outbound": 13,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 6,
-     "touches": 26,
+     "touches": 31,
      "email_replies": 12,
      "call_replies_connected": null,
      "new_builders": 1,
@@ -1546,13 +1548,13 @@
      "replies": 16
     },
     "month_to_date": {
-     "emails_sent": 64,
+     "emails_sent": 67,
      "emails_bounced": 0,
-     "calls_outbound": 29,
+     "calls_outbound": 31,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 12,
-     "touches": 93,
+     "touches": 98,
      "email_replies": 29,
      "call_replies_connected": null,
      "new_builders": 10,
@@ -1742,13 +1744,13 @@
      "week_start": "2026-12-14",
      "week_end": "2026-12-16",
      "partial": true,
-     "emails_sent": 15,
+     "emails_sent": 18,
      "emails_bounced": 0,
-     "calls_outbound": 11,
+     "calls_outbound": 13,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 6,
-     "touches": 26,
+     "touches": 31,
      "email_replies": 12,
      "call_replies_connected": null,
      "new_builders": 1,
@@ -2220,18 +2222,6 @@
      "new_builder_in_window": false
     },
     {
-     "builder": "Triple A Homes",
-     "company_id": "25182864790",
-     "touches": 3,
-     "calls": 1,
-     "texts_logged_as_calls": 0,
-     "first_in_window": "2026-12-04",
-     "last_touch": "2026-12-04",
-     "next_touch_due": "now (3 more touch(es), 2 call(s))",
-     "status": "touches short",
-     "new_builder_in_window": false
-    },
-    {
      "builder": "Banner Residential",
      "company_id": "38656436226",
      "touches": 4,
@@ -2380,6 +2370,18 @@
      "new_builder_in_window": false
     },
     {
+     "builder": "Triple A Homes",
+     "company_id": "25182864790",
+     "touches": 5,
+     "calls": 3,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-12-04",
+     "last_touch": "2026-12-16",
+     "next_touch_due": "now (1 more touch(es), 0 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
      "builder": "TruForge Homes",
      "company_id": "62139887013",
      "touches": 5,
@@ -2432,18 +2434,6 @@
      "fell_behind_yesterday": false
     },
     {
-     "builder": "Dalamar Homes",
-     "company_id": "22831272813",
-     "touches": 7,
-     "calls": 1,
-     "texts_logged_as_calls": 0,
-     "first_in_window": "2026-11-16",
-     "last_touch": "2026-12-04",
-     "next_touch_due": "call now (2 more call(s))",
-     "status": "calls short",
-     "new_builder_in_window": false
-    },
-    {
      "builder": "L&L Construction Group",
      "company_id": "59071986784",
      "touches": 7,
@@ -2480,6 +2470,18 @@
      "new_builder_in_window": false
     },
     {
+     "builder": "Dalamar Homes",
+     "company_id": "22831272813",
+     "touches": 8,
+     "calls": 1,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-12-16",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
      "builder": "Avenue One",
      "company_id": "60370376830",
      "touches": 11,
@@ -2508,7 +2510,7 @@
    "new_builder_names_window": [
     "impression homes (charlotte nc)"
    ],
-   "last_call_logged": "2026-12-15",
+   "last_call_logged": "2026-12-16",
    "incoming_emails_all_companies_by_week": {
     "2026-10-05": 50,
     "2026-10-12": 65,
@@ -2520,7 +2522,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 24
+    "2026-12-14": 25
    },
    "last_14_days": {
     "window": [
@@ -2528,16 +2530,16 @@
      "2026-12-16"
     ],
     "days": 14,
-    "calls_outbound": 26,
+    "calls_outbound": 28,
     "calls_connected": 7,
-    "connect_rate_pct": 27,
+    "connect_rate_pct": 25,
     "outcomes": {
-     "Left voicemail": 10,
-     "No answer": 8,
+     "Left voicemail": 11,
+     "No answer": 9,
      "Connected": 7,
      "Wrong number": 1
     },
-    "emails_sent": 52,
+    "emails_sent": 55,
     "email_replies": 26,
     "sources": {
      "calls": "K2",

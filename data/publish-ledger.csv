@@ -54,3 +54,5 @@ time_utc,app,version,artifact_version,sha256,commit,thread
 2026-12-16T10:58:41Z,gtm,v155,,dce6c4d31263e4198c4f5f74f99dd06e2fbe970b9d7ce9e254a32f71c91cdcb1,18920a3,Daily run (cloud)
 2026-12-16T10:58:41Z,reps,v206,,6e69862648db22005b694f75249e9b4f2efb0b6f6905e726065e1ba6acb07ba7,18920a3,Daily run (cloud)
 2026-12-16T16:40:43Z,gtm,outside-1024,1797434655-6d4f,805c94cefe2f50faf91ef88ff591a082e7cfb46b00866569aec24101b4112ae9,6032cf81,"outside publish 10:24 ET (Approved label, Signal Radar side; change on main 57501f8; recorded by main trunk so the refresh rebuilds from main)"
+2026-12-16T16:54:38Z,reps,v207,1797440072-1b49,5c579dbb7e61fff6dbf0cd2ad8d5ac1b315761b3c56eaf8703abd4fe5d1924b7,39ffa90,Data refresh
+2026-12-16T16:54:38Z,gtm,v157,1797440074-9887,8e02dd66956fab18a52aae8d7509f97025a98382b34a32905fd4bdeb586840e4,39ffa90,Data refresh

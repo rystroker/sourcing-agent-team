@@ -1,6 +1,6 @@
 ## Rough status per rep, 2026-12-16
 
-Approved by Ryan Stroker (2026-12-01). Activity: not on record: no scoreboard-raw folder. Only activity dated before 2026-12-16 counts; a slot vacated on day N refills on day N+1.
+Approved by Ryan Stroker (2026-12-01). Activity: ok. Only activity dated before 2026-12-16 counts; a slot vacated on day N refills on day N+1.
 
 | Rep | Slots used / allowed | Left today | Filled today (initial / refilled) | Calls logged (15 bd) | Plays on time (15 bd) | Growth check |
 |---|---|---|---|---|---|---|
@@ -11,7 +11,6 @@ Window for the growth check: 2026-11-24 to 2026-12-15. Ceiling 115 (rules daily_
 Definitions: a play is on time when its Loop step is done on or before its due business day; every call must be logged with a disposition.
 
 **Flags:**
-- activity not on record: no scoreboard-raw folder
 - mike: callbacks not on record (CB1 pull missing or capped)
 - ben: callbacks not on record (CB1 pull missing or capped)
 - rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)

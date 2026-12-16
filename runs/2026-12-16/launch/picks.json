@@ -1,14 +1,15 @@
 {
  "docs": [
   {
+   "id": "America_Intownhomes",
    "at": "2026-12-03T18:30:00Z",
    "builder": "America Intownhomes",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike",
-   "id": "America_Intownhomes"
+   "pick": "Mike"
   },
   {
+   "id": "Arthur_Rutenberg_Homes_franchise",
    "at": "2026-12-11T17:09:19.853Z",
    "builder": "Arthur Rutenberg Homes franchise",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -16,34 +17,34 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-11T17:09:19.853Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Arthur_Rutenberg_Homes_franchise"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Ascot_Homes",
    "at": "2026-12-03T18:30:00Z",
    "builder": "Ascot Homes",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike",
-   "id": "Ascot_Homes"
+   "pick": "Mike"
   },
   {
+   "id": "BUILD_RALEIGH__LLC",
    "at": "2026-12-03T18:30:00Z",
    "builder": "BUILD RALEIGH, LLC",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike",
-   "id": "BUILD_RALEIGH__LLC"
+   "pick": "Mike"
   },
   {
+   "id": "Baker_Residential",
    "at": "2026-12-03T18:30:00Z",
    "builder": "Baker Residential",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike",
-   "id": "Baker_Residential"
+   "pick": "Mike"
   },
   {
+   "id": "Ben_Stout_Construction",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Ben Stout Construction",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -52,26 +53,26 @@
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
    "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
-   "id": "Ben_Stout_Construction"
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders"
   },
   {
+   "id": "Better_Path_Homes",
    "at": "2026-12-03T18:30:00Z",
    "builder": "Better Path Homes",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Pass",
-   "id": "Better_Path_Homes"
+   "pick": "Pass"
   },
   {
+   "id": "CLEAR_CONSTRUCTION_GROUP",
    "at": "2026-12-11T13:37:02.437Z",
    "builder": "CLEAR CONSTRUCTION GROUP",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "",
-   "id": "CLEAR_CONSTRUCTION_GROUP"
+   "pick": ""
   },
   {
+   "id": "CMC_Enterprises",
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "CMC Enterprises",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -79,18 +80,18 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "CMC_Enterprises"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Caruso_Homes",
    "at": "2026-12-03T18:30:00Z",
    "builder": "Caruso Homes",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike",
-   "id": "Caruso_Homes"
+   "pick": "Mike"
   },
   {
+   "id": "City_Choice_Homes",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "City Choice Homes",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -99,10 +100,10 @@
    "pick": "Mike",
    "released_at": "2026-12-07T20:54:26.816Z",
    "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "skip_reason": "Engaged or later: HubSpot lifecycle Pipeline (owner departed)",
-   "id": "City_Choice_Homes"
+   "skip_reason": "Engaged or later: HubSpot lifecycle Pipeline (owner departed)"
   },
   {
+   "id": "Concept_8_Llc",
    "at": "2026-12-11T17:08:52.537Z",
    "builder": "Concept 8 Llc",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -111,10 +112,10 @@
    "pick": "Ben",
    "released_at": "2026-12-11T17:08:52.537Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
-   "id": "Concept_8_Llc"
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders"
   },
   {
+   "id": "Cross_Custom_Homes",
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Cross Custom Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -122,10 +123,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-11T17:17:44.639Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Cross_Custom_Homes"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "DESIGNER_CONSTRUCTION",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "DESIGNER CONSTRUCTION",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -134,18 +135,18 @@
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
    "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
-   "id": "DESIGNER_CONSTRUCTION"
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders"
   },
   {
+   "id": "DURHAM_BUILDING_CO_LLC",
    "at": "2026-12-03T18:30:00Z",
    "builder": "DURHAM BUILDING CO LLC",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike",
-   "id": "DURHAM_BUILDING_CO_LLC"
+   "pick": "Mike"
   },
   {
+   "id": "Evans_Coghill_Homes",
    "at": "2026-12-11T17:09:19.853Z",
    "builder": "Evans Coghill Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -153,10 +154,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-11T17:09:19.853Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Evans_Coghill_Homes"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Exeter_Building_Company",
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Exeter Building Company",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -164,10 +165,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Exeter_Building_Company"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Family_Building_Company",
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Family Building Company",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -175,10 +176,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-11T17:17:44.639Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Family_Building_Company"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Four_Corners_of_Charlotte",
    "at": "2026-12-11T17:08:52.537Z",
    "builder": "Four Corners of Charlotte",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -186,37 +187,37 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-11T17:08:52.537Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Four_Corners_of_Charlotte"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Giddens_Homes",
    "at": "2026-12-14T23:49:31.042Z",
    "builder": "Giddens Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
    "loaded_at": "2026-12-15T00:05:00Z",
    "pick": "Mike",
    "released_at": "2026-12-14T23:49:31.042Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Giddens_Homes"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Heaven_Dream_Homes",
    "builder": "Heaven Dream Homes",
    "by": "claude-suggested",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "suggested_at": "2026-12-10T22:08:08Z",
-   "why": "plat recorded 2026-08-06 (126 days ago), 14 lots, no construction loan on record",
-   "id": "Heaven_Dream_Homes"
+   "why": "plat recorded 2026-08-06 (126 days ago), 14 lots, no construction loan on record"
   },
   {
+   "id": "Hopper_Communities",
    "at": "2026-12-03T18:30:00Z",
    "builder": "Hopper Communities",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Ben",
-   "id": "Hopper_Communities"
+   "pick": "Ben"
   },
   {
+   "id": "Impression_Homes",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Impression Homes",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -224,10 +225,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
-   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "id": "Impression_Homes"
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw"
   },
   {
+   "id": "JR_Homes",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "JR Homes",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -236,10 +237,10 @@
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
    "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
-   "id": "JR_Homes"
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders"
   },
   {
+   "id": "JSJ_Builders",
    "at": "2026-12-11T17:08:52.537Z",
    "builder": "JSJ Builders",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -247,10 +248,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-11T17:08:52.537Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "JSJ_Builders"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Kinger_Homes",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Kinger Homes",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -258,18 +259,18 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-07T20:54:26.816Z",
-   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "id": "Kinger_Homes"
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw"
   },
   {
+   "id": "LAMCO_CUSTOM_BUILDERS",
    "at": "2026-12-11T13:37:01.743Z",
    "builder": "LAMCO CUSTOM BUILDERS",
    "by": "u_cQuDwvcyg278NcddMe9XLQ",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "",
-   "id": "LAMCO_CUSTOM_BUILDERS"
+   "pick": ""
   },
   {
+   "id": "LEMA_Properties",
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "LEMA Properties",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -278,18 +279,18 @@
    "pick": "",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "skip_reason": "Needs review: web presence (no builder website; employer email domains). Ryan: \"this example needs to be verfied further and should not make it to the allocation pool\"",
-   "id": "LEMA_Properties"
+   "skip_reason": "Needs review: web presence (no builder website; employer email domains). Ryan: \"this example needs to be verfied further and should not make it to the allocation pool\""
   },
   {
+   "id": "LKI_Realty",
    "at": "2026-12-11T13:37:11.064Z",
    "builder": "LKI Realty",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "",
-   "id": "LKI_Realty"
+   "pick": ""
   },
   {
+   "id": "Level_Up_Contracting",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Level Up Contracting",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -297,44 +298,44 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
-   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "id": "Level_Up_Contracting"
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw"
   },
   {
+   "id": "MX4_Real_Estate___Investments_Group___MX4_Construction",
    "at": "2026-12-11T13:36:54.976Z",
    "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "",
-   "id": "MX4_Real_Estate___Investments_Group___MX4_Construction"
+   "pick": ""
   },
   {
+   "id": "Mangum_Design-Build",
    "at": "2026-12-14T23:49:31.042Z",
    "builder": "Mangum Design-Build",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
    "loaded_at": "2026-12-15T00:05:00Z",
    "pick": "Ben",
    "released_at": "2026-12-14T23:49:31.042Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Mangum_Design-Build"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Marbella_Homes",
    "at": "2026-12-11T13:37:56.329Z",
    "builder": "Marbella Homes",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike",
-   "id": "Marbella_Homes"
+   "pick": "Mike"
   },
   {
+   "id": "Massengill_Design-Build",
    "at": "2026-12-03T18:30:00Z",
    "builder": "Massengill Design-Build",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike",
-   "id": "Massengill_Design-Build"
+   "pick": "Mike"
   },
   {
+   "id": "NEW_HOME_INC",
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "NEW HOME INC",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -343,10 +344,10 @@
    "pick": "Ben",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "skip_reason": "Duplicate of NEW HOME INC LLC (same HubSpot company); Ryan: \"A: Remove Fish Hawk\"",
-   "id": "NEW_HOME_INC"
+   "skip_reason": "Duplicate of NEW HOME INC LLC (same HubSpot company); Ryan: \"A: Remove Fish Hawk\""
   },
   {
+   "id": "NEW_HOME_INC_LLC",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "NEW HOME INC LLC",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -355,18 +356,18 @@
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
    "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
-   "id": "NEW_HOME_INC_LLC"
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders"
   },
   {
+   "id": "Nest_Homes",
    "at": "2026-12-03T18:30:00Z",
    "builder": "Nest Homes",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Pass",
-   "id": "Nest_Homes"
+   "pick": "Pass"
   },
   {
+   "id": "Newmark_Homes",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Newmark Homes",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -374,18 +375,18 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-07T20:54:26.816Z",
-   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "id": "Newmark_Homes"
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw"
   },
   {
+   "id": "Niblock_Homes",
    "at": "2026-12-03T18:30:00Z",
    "builder": "Niblock Homes",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Ben",
-   "id": "Niblock_Homes"
+   "pick": "Ben"
   },
   {
+   "id": "Northway_Homes",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Northway Homes",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -394,26 +395,26 @@
    "pick": "Mike",
    "released_at": "2026-12-07T20:54:26.816Z",
    "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "skip_reason": "Engaged or later: in Mike's My Engaged Builders",
-   "id": "Northway_Homes"
+   "skip_reason": "Engaged or later: in Mike's My Engaged Builders"
   },
   {
+   "id": "Olympia___Wright_Homes",
    "at": "2026-12-03T18:30:00Z",
    "builder": "Olympia & Wright Homes",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Pass",
-   "id": "Olympia___Wright_Homes"
+   "pick": "Pass"
   },
   {
+   "id": "Onyx_Land_Partners___BB_Residential_Group",
    "at": "2026-12-11T13:36:15.374Z",
    "builder": "Onyx Land Partners / BB Residential Group",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "",
-   "id": "Onyx_Land_Partners___BB_Residential_Group"
+   "pick": ""
   },
   {
+   "id": "PRECISION_CUSTOM_HOMES___RENOVATIONS",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "PRECISION CUSTOM HOMES & RENOVATIONS",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -422,10 +423,10 @@
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
    "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
-   "id": "PRECISION_CUSTOM_HOMES___RENOVATIONS"
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders"
   },
   {
+   "id": "Partners_in_Building",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Partners in Building",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -433,44 +434,44 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
-   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "id": "Partners_in_Building"
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw"
   },
   {
+   "id": "Phil_Stone_Homes",
    "at": "2026-12-11T13:36:47.572Z",
    "builder": "Phil Stone Homes",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "",
-   "id": "Phil_Stone_Homes"
+   "pick": ""
   },
   {
+   "id": "Pinnacle_Homes_USA",
    "at": "2026-12-03T18:30:00Z",
    "builder": "Pinnacle Homes USA",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Pass",
-   "id": "Pinnacle_Homes_USA"
+   "pick": "Pass"
   },
   {
+   "id": "Raleigh_Custom_Homes",
    "at": "2026-12-14T23:49:31.042Z",
    "builder": "Raleigh Custom Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
    "loaded_at": "2026-12-15T00:05:00Z",
    "pick": "Ben",
    "released_at": "2026-12-14T23:49:31.042Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Raleigh_Custom_Homes"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "RiverWILD",
    "at": "2026-12-03T18:30:00Z",
    "builder": "RiverWILD",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike",
-   "id": "RiverWILD"
+   "pick": "Mike"
   },
   {
+   "id": "Riverway_Homes",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Riverway Homes",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -478,10 +479,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
-   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "id": "Riverway_Homes"
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw"
   },
   {
+   "id": "Robuck_Homes",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Robuck Homes",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -490,10 +491,10 @@
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
    "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "requeued": "2026-12-14: Ryan's rule, engaged with no rep owner goes to the Rough (was skipped 2026-12-07: HubSpot Engaged, owner departed)",
-   "id": "Robuck_Homes"
+   "requeued": "2026-12-14: Ryan's rule, engaged with no rep owner goes to the Rough (was skipped 2026-12-07: HubSpot Engaged, owner departed)"
   },
   {
+   "id": "SHAIL_CONSTRUCTION",
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "SHAIL CONSTRUCTION",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -501,10 +502,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "SHAIL_CONSTRUCTION"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "SKYLINE_HOME_BUILDERS",
    "at": "2026-12-11T17:08:52.537Z",
    "builder": "SKYLINE HOME BUILDERS",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -512,10 +513,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-11T17:08:52.537Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "SKYLINE_HOME_BUILDERS"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "SSC",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "SSC",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -523,10 +524,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-07T20:54:26.816Z",
-   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "id": "SSC"
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw"
   },
   {
+   "id": "Sangster_Investments",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Sangster Investments",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -534,10 +535,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
-   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "id": "Sangster_Investments"
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw"
   },
   {
+   "id": "Scott_Lee_Homes",
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Scott Lee Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -545,10 +546,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Scott_Lee_Homes"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "South_Creek_Construction",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "South Creek Construction",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -556,10 +557,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-07T20:54:26.816Z",
-   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "id": "South_Creek_Construction"
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw"
   },
   {
+   "id": "Speight_Built",
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Speight Built",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -567,10 +568,10 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Speight_Built"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Stoneworks",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "Stoneworks",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -579,10 +580,10 @@
    "pick": "Ben",
    "released_at": "2026-12-07T20:54:26.816Z",
    "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
-   "id": "Stoneworks"
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders"
   },
   {
+   "id": "TL_Hardin_Group",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "TL Hardin Group",
    "by": "u_NXxNgLGlYHN4l5DZamJlTw",
@@ -590,18 +591,18 @@
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": "Mike",
    "released_at": "2026-12-07T20:54:26.816Z",
-   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
-   "id": "TL_Hardin_Group"
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw"
   },
   {
+   "id": "TRIPLE_A_HOMES_INC",
    "at": "2026-12-03T18:30:00Z",
    "builder": "TRIPLE A HOMES INC",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Ben",
-   "id": "TRIPLE_A_HOMES_INC"
+   "pick": "Ben"
   },
   {
+   "id": "Tiara_Homes",
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Tiara Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
@@ -610,34 +611,33 @@
    "pick": "",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "skip_reason": "Needs review: web presence (no Tiara site; contact's firm Cotton Custom Homes, tie unconfirmed). Ryan: B",
-   "id": "Tiara_Homes"
+   "skip_reason": "Needs review: web presence (no Tiara site; contact's firm Cotton Custom Homes, tie unconfirmed). Ryan: B"
   },
   {
+   "id": "TruForge_Homes",
    "at": "2026-12-03T18:30:00Z",
    "builder": "TruForge Homes",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Ben",
-   "id": "TruForge_Homes"
+   "pick": "Ben"
   },
   {
+   "id": "Veer_Homes",
    "at": "2026-12-14T23:49:31.042Z",
    "builder": "Veer Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
    "loaded_at": "2026-12-15T00:05:00Z",
    "pick": "Ben",
    "released_at": "2026-12-14T23:49:31.042Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Veer_Homes"
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "WEAVER_HOMES",
    "at": "2026-12-03T18:30:00Z",
    "builder": "WEAVER HOMES",
    "by": "claude-on-ryan",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike",
-   "id": "WEAVER_HOMES"
+   "pick": "Mike"
   }
  ]
 }

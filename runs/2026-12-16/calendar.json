@@ -16,7 +16,7 @@
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
 "wins": "",
-"wins_pulled_at": "2026-12-16T11:15:00Z"
+"wins_pulled_at": "2026-12-16T16:48:49Z"
 },
 "reps": {
 "ben": {
@@ -185,7 +185,7 @@
 "2026-12-15": {
 "calls": 11,
 "emails": 12,
-"replies": 4,
+"replies": 6,
 "meetings": 3,
 "wins": [
 {
@@ -271,12 +271,6 @@
 "kind": "submitted",
 "name": "WickendenPartners_Facility_CLT",
 "hubspot_name": "WickendenPartners_Facility_CLT",
-"tracked": true
-},
-{
-"kind": "submitted",
-"name": "HDI_VCI_KNX",
-"hubspot_name": "HDI_VCI_KNX",
 "tracked": true
 },
 {

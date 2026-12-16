@@ -1,6 +1,7 @@
 {
  "docs": [
   {
+   "id": "36311530405",
    "at": "2026-12-10T18:31:40.288Z",
    "builder": "Riverway Homes",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -17,10 +18,10 @@
    "rep": "ben",
    "stage_fix": "",
    "stage_ok": "Not asked",
-   "stage_ours": "Platted",
-   "id": "36311530405"
+   "stage_ours": "Platted"
   },
   {
+   "id": "39089794103",
    "at": "2026-12-10T23:24:57.623Z",
    "builder": "Concept 8 LLC",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -38,10 +39,10 @@
    "rep": "ben",
    "stage_fix": "",
    "stage_ok": "Not asked",
-   "stage_ours": "Plan in review",
-   "id": "39089794103"
+   "stage_ours": "Plan in review"
   },
   {
+   "id": "39089855536",
    "at": "2026-12-11T17:05:46.586Z",
    "builder": "Sangster Investments",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -59,10 +60,10 @@
    "rep": "ben",
    "stage_fix": "Already built",
    "stage_ok": "Fix",
-   "stage_ours": "Platted",
-   "id": "39089855536"
+   "stage_ours": "Platted"
   },
   {
+   "id": "61846618006",
    "at": "2026-12-10T18:32:11.589Z",
    "builder": "Designer Construction",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -79,10 +80,10 @@
    "rep": "ben",
    "stage_fix": "Plan approved",
    "stage_ok": "Fix",
-   "stage_ours": "Platted",
-   "id": "61846618006"
+   "stage_ours": "Platted"
   },
   {
+   "id": "62247088476",
    "at": "2026-12-11T13:51:56.286Z",
    "builder": "Level Up Contracting",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -100,10 +101,10 @@
    "rep": "ben",
    "stage_fix": "",
    "stage_ok": "Right",
-   "stage_ours": "Plan approved",
-   "id": "62247088476"
+   "stage_ours": "Plan approved"
   },
   {
+   "id": "62356597011",
    "at": "2026-12-11T16:28:27.316Z",
    "builder": "JR Homes",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -121,10 +122,10 @@
    "rep": "ben",
    "stage_fix": "",
    "stage_ok": "Right",
-   "stage_ours": "Plan approved",
-   "id": "62356597011"
+   "stage_ours": "Plan approved"
   },
   {
+   "id": "call_ben_39089794103_mxi6patg4m9j",
    "at": "2026-12-10T23:24:36.484Z",
    "builder": "Concept 8 LLC",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -134,10 +135,10 @@
    "outcome": "Connected",
    "project": "No qualifying project on record",
    "rep": "ben",
-   "tap": "mxi6patg4m9j",
-   "id": "call_ben_39089794103_mxi6patg4m9j"
+   "tap": "mxi6patg4m9j"
   },
   {
+   "id": "call_ben_39089794103_mxi6pwg9bbci",
    "at": "2026-12-10T23:25:06.671Z",
    "builder": "Concept 8 LLC",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -147,10 +148,10 @@
    "outcome": "Connected",
    "project": "No qualifying project on record",
    "rep": "ben",
-   "tap": "mxi6pwg9bbci",
-   "id": "call_ben_39089794103_mxi6pwg9bbci"
+   "tap": "mxi6pwg9bbci"
   },
   {
+   "id": "call_ben_39089855536_mxj8vhc51s51",
    "at": "2026-12-11T17:13:10.277Z",
    "builder": "Sangster Investments",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -164,10 +165,10 @@
    "outcome": "No answer",
    "project": "Church Street N Townhomes (unit 5)",
    "rep": "ben",
-   "tap": "mxj8vhc51s51",
-   "id": "call_ben_39089855536_mxj8vhc51s51"
+   "tap": "mxj8vhc51s51"
   },
   {
+   "id": "call_ben_39089917359_mxou5xof8k4u",
    "at": "2026-12-15T15:08:00.831Z",
    "builder": "Skyline Home Builders",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -182,10 +183,10 @@
    "outcome": "Connected",
    "project": "Cullen Living",
    "rep": "ben",
-   "tap": "mxou5xof8k4u",
-   "id": "call_ben_39089917359_mxou5xof8k4u"
+   "tap": "mxou5xof8k4u"
   },
   {
+   "id": "chk_20360324871_dan_hood_subdivision",
    "at": "2026-12-15T21:11:30.082Z",
    "builder": "Kinger Development Group (Kinger Homes)",
    "by": "u_cQuDwvcyg278NcddMe9XLQ",
@@ -205,10 +206,10 @@
    "site_code": "",
    "stage_fix": "Building",
    "stage_ok": "Fix",
-   "stage_ours": "Plan in review",
-   "id": "chk_20360324871_dan_hood_subdivision"
+   "stage_ours": "Plan in review"
   },
   {
+   "id": "chk_28686608824_summerdale_ii",
    "at": "2026-12-15T19:45:46.277Z",
    "builder": "Robuck Homes",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -228,10 +229,10 @@
    "site_code": "",
    "stage_fix": "Plan approved",
    "stage_ok": "Fix",
-   "stage_ours": "Plan in review",
-   "id": "chk_28686608824_summerdale_ii"
+   "stage_ours": "Plan in review"
   },
   {
+   "id": "chk_39089917359_cullen_living",
    "at": "2026-12-15T15:08:40.714Z",
    "builder": "Skyline Home Builders",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -251,10 +252,10 @@
    "site_code": "",
    "stage_fix": "",
    "stage_ok": "Not asked",
-   "stage_ours": "Platted",
-   "id": "chk_39089917359_cullen_living"
+   "stage_ours": "Platted"
   },
   {
+   "id": "chk_62356547696_rosewood_estates",
    "at": "2026-12-14T21:11:08.777Z",
    "builder": "Exeter Building Company",
    "by": "u_cQuDwvcyg278NcddMe9XLQ",
@@ -274,10 +275,10 @@
    "site_code": "",
    "stage_fix": "",
    "stage_ok": "Right",
-   "stage_ours": "Plat in review",
-   "id": "chk_62356547696_rosewood_estates"
+   "stage_ours": "Plat in review"
   },
   {
+   "id": "nt_39089794103_No_qualifying_project_on_record",
    "at": "2026-12-10T23:24:57.623Z",
    "builder": "Concept 8 LLC",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
@@ -285,8 +286,7 @@
    "kind": "not_theirs",
    "project": "No qualifying project on record",
    "rep": "ben",
-   "site_code": "",
-   "id": "nt_39089794103_No_qualifying_project_on_record"
+   "site_code": ""
   }
  ]
 }

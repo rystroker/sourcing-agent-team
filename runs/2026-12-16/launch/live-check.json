@@ -3,12 +3,12 @@
   "status": "pass",
   "message": "gtm: live page is outside-1024 as published by outside publish 10:24 ET (Approved label, Signal Radar side; change on main 57501f8; recorded by main trunk so the refresh rebuilds from main) (2026-12-16T16:40:43Z)",
   "live_sha256": "805c94cefe2f50faf91ef88ff591a082e7cfb46b00866569aec24101b4112ae9",
-  "checked_utc": "2026-12-16T16:40:43Z"
+  "checked_utc": "2026-12-16T16:54:25Z"
  },
  "reps": {
   "status": "pass",
-  "message": "reps: live page is v205 as published by Data refresh (2026-12-15T22:46:46Z)",
-  "live_sha256": "6acd88837e26d7bab2bfe1af227b8584ecdccefb4a74ffee1a988377b3b78153",
-  "checked_utc": "2026-12-16T10:57:48Z"
+  "message": "reps: live page is v206 as published by Daily run (cloud) (2026-12-16T10:58:41Z)",
+  "live_sha256": "6e69862648db22005b694f75249e9b4f2efb0b6f6905e726065e1ba6acb07ba7",
+  "checked_utc": "2026-12-16T16:54:25Z"
  }
 }
