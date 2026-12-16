@@ -33,6 +33,9 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
   take the lock.
 - `set` a new doc: `{status: "running", run: <this session id>, started_at: <date -u +%Y-%m-%dT%H:%M:%SZ>, fired_by: <task text>}`.
   If the db refuses the collection, go on without a lock and say so in the final line.
+- **Every write to a `data_refreshes` doc goes to both apps** (GTM and Sourcing, same doc id and data; Ryan, 2026-12-16):
+  each app's data badge reads its own copy live and shows "Refresh stopped <time>" with the reason, and today's count of
+  refreshes published vs started. A failed Sourcing write is noted in the final line, never a stop.
 
 ## 1. Set up
 - `git fetch origin main && git checkout -f -B main origin/main`. Today = `TZ=America/New_York date +%F`.
@@ -67,7 +70,10 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
 4. `python3 -I scripts/funnel.py --sync --date <today>`.
 
 ## 5. Build and check
-1. `python3 -I scripts/refresh_today.py --date <today>` must end **READY TO PUBLISH**, with no `--ack`. NOT READY: run each
+1. `python3 -I scripts/refresh_today.py --date <today> --mode refresh` must end **READY TO PUBLISH**, with no `--ack`.
+   Refresh mode is this run's own short list (Ryan, 2026-12-16): only bad data, a contact leak or overwriting someone's
+   work stops it (`reference/publish-blockers.json` refresh: true and refresh_blocks); lines under **WARNINGS FOR THE
+   MORNING RUN** never stop it. NOT READY: run each
    line it prints under BEFORE YOU PUBLISH that this runbook covers, rebuild once; still NOT READY = stop. Lines under
    **HELD, NOT BLOCKING** are leads waiting at their gate (`reference/publish-blockers.json` level "lead"): never a reason
    to stop; list their count in the final line.

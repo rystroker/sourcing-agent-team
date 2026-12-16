@@ -1233,6 +1233,14 @@ def check_health_time(run, root):
 BLOCK_HOME = {"registry": None, "script": None}   # None = the repo files (the self-test points them at plants)
 
 
+def refresh_blocks(root=None):
+    """check_run keys that can stop a Data refresh (reference/publish-blockers.json refresh_blocks)."""
+    try:
+        return set(json.load(open(os.path.join(root or ROOT, "reference", "publish-blockers.json"), encoding="utf-8")).get("refresh_blocks") or {})
+    except (OSError, ValueError):
+        return set()
+
+
 def check_publish_blockers(run, root):
     """Ryan, 2026-12-15 ("we must stop this from happening", "a"; the mentor's miss 1): any thread can add a check that stops
     the publish. Every id refresh_today.py raises must be in reference/publish-blockers.json, and an "app" check must name
@@ -1254,6 +1262,9 @@ def check_publish_blockers(run, root):
             bad.append(f"publish-blockers {k}: blocks the publish but the Data refresh runbook has no step {v.get('clears_by')!r} that clears it")
         elif lv == "stop" and not v.get("owner"):
             bad.append(f"publish-blockers {k}: needs a person but names no owner")
+    known = set(k for k, _, _ in CHECKS)
+    for k in sorted(set(reg.get("refresh_blocks") or {}) - known):
+        bad.append(f"publish-blockers refresh_blocks names {k!r}, which is not a check_run key")
     src = open(scr_p, encoding="utf-8").read()
     for k in sorted(set(re.findall(r'_todo\.(?:append|insert)\((?:0, )?\("([^"]+)"', src))):
         if k not in checks:
@@ -1626,6 +1637,8 @@ def main():
     ap.add_argument("--date"); ap.add_argument("--run-dir", default=None); ap.add_argument("--only", default="")
     ap.add_argument("--no-write", action="store_true"); ap.add_argument("--test", action="store_true")
     ap.add_argument("--baseline", default=None, help="the live build's findings (launch/build-checks.json as published)")
+    ap.add_argument("--refresh", action="store_true", help="Data refresh mode (Ryan, 2026-12-16): only the keys in "
+                    "reference/publish-blockers.json refresh_blocks can block; every other finding is a flag")
     a = ap.parse_args()
     if a.test:
         sys.exit(self_test())
@@ -1635,6 +1648,8 @@ def main():
     results = run_checks(run, ROOT, set(x for x in a.only.split(",") if x) or None)
     text = render(a.date, results)
     flags, days, rule = severity()
+    if a.refresh:   # the refresh's own short list: only the 3 dangers stop it (bad data, contact leak, overwrite)
+        flags = flags | (set(k for k, _, _ in CHECKS) - refresh_blocks())
     base = None
     if a.baseline and os.path.exists(a.baseline):
         try:

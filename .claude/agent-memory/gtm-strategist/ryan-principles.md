@@ -2246,6 +2246,11 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Quotes: "align. I want to use the Lead Gates as my "working" optimization report while I improve the Signal Radar as the actual workflow"; "a" (rebuild the Radar's tabs from the engine); "Yes".
 - Became: rules intake.gate_engine.radar = "engine". The Radar's tabs are 1 Ready for your approval (no gate held, contact on file, web check run), 2 Waiting on data, and held at a gate in the background; each held or waiting row names its gate. A lead is offered for approval only after its web check has run (the main trunk's ask: no approved lead waits for a web lookup). "triage" flips the Radar back. UX Lead: FIX applied (plain gate names, 12px chips).
 
+## 2026-12-16: The Data refresh checks only its own dangers (D-041, main trunk)
+- Context: the 7:37 am refresh stopped because the morning run's run-status.md lacked its APPS line, a morning-run check the refresh could not clear; D-039 typed only refresh_today's own items, not check_run's.
+- Quotes: "did everything run and refresh this morning ok?"; "fix the status line and tag every morning check - however is that enough to prevent this from happening in the future? cc from the lens of the systems enginner"; "yes, execute all five changes".
+- Became (D-041, trial to 2026-12-22): (1) refresh_today --mode refresh, its own short list; (2) only bad data, a contact leak or an overwrite stops a refresh, everything else warns; (3) scripts/run_status.py writes the APPS line from the publish ledger, and the pre-commit hook adds a missing one; (4) the data badge shows "Refresh stopped <time>" and the reason, live; (5) the badge shows today's refreshes published vs started.
+
 ## 2026-12-16: Gate engine pilot with 5 leads (D-040; asked in the Lead Verify Triage thread)
 - Quotes: "possible to publish the engine, and then use these leads as tests to work them through the app?"; "b" (a pilot, not a full cutover or a dry run).
 - Became (D-040, trial to 2026-12-19): no rule change. The Radar already lists the engine's "Ready for your approval" leads; Ryan approves 5 (SR Homes, Silver Hill Homes, Habitech, Envision, Pinnacle Homes USA) and presses Release, and each is followed through HubSpot (company, contact, Lead), the Pool and a rep's Rough. The other ready leads wait.
