@@ -273,6 +273,10 @@
   {
    "id": "D-041",
    "line": "The Data refresh runs its own short list (refresh_today.py --mode refresh): only bad data (pulls, health_time, health:hubspot), a contact leak (pii_tracked) or overwriting someone's work (build, ack_ryan, outside publish, live check) stops it; every other check is a warning for the morning run (reference/publish-blockers.json refresh_blocks, refresh: true). run-status.md's APPS line is written by scripts/run_status.py from data/publish-ledger.csv, and the pre-commit hook adds it when missing. Each app's data badge reads its own data_refreshes copy live: 'Refresh stopped <time>' with the reason, and today's refreshes published vs started. (D-041; trial, review 2026-12-22)"
+  },
+  {
+   "id": "D-042",
+   "line": "An outside publish holds only the app it changed: the other app still publishes (refresh_today HOLD in launch/build.json; tool_guard refuses the held app). Every app publish from a repo session is recorded in data/publish-ledger.csv by the PostToolUse hook scripts/ledger_hook.py the moment it succeeds. An edit made by the chat on an app page still holds that app until it is ported into code or Ryan says overwrite. (D-042; trial, review 2026-12-22)"
   }
  ]
 }

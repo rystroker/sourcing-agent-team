@@ -201,6 +201,18 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Artifact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/scripts/ledger_hook.py\"",
+            "timeout": 20
+          }
+        ]
+      }
     ]
   }
 }

@@ -27,6 +27,7 @@ One protocol, for every thread:
 7 publish both apps in one response, from runs/<d>/launch/ (tool_guard refuses an app publish with a pull over 2 h old,
          a hand-edited build, or an override without Ryan's words: D-036)
 7a record python3 -I scripts/publish_ledger.py --record --app gtm|reps --file <published html> --version vN --thread <name>
+         (the PostToolUse hook scripts/ledger_hook.py also records it the moment the publish succeeds; Ryan, 2026-12-16)
 8 push   commit runs/<d>/launch/* and data/publish-ledger.csv to main at once, message "republished (vN / vM)"
 ```
 

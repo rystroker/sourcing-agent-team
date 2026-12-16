@@ -198,6 +198,20 @@ def main():
         _lc = {}
     _lc_age = (_t.time() - os.path.getmtime(_lc_p)) if os.path.exists(_lc_p) else 1e9
     _blk = [f"{k}: {v.get('message', '')}" for k, v in _lc.items() if v.get("status") == "block"]
+    # Ryan, 2026-12-16 ("go fix the outside-publish problem"): one app's outside publish holds that app only. The other app
+    # still publishes (a bulkhead: an edit on Ryan's GTM page never leaves the reps on stale data). launch/build.json
+    # "hold" names the held app; tool_guard refuses publishing it until the edit is ported or Ryan says overwrite.
+    _held_apps = sorted(k for k, v in _lc.items() if v.get("status") == "block")
+    if _blk and len(_held_apps) < len({"gtm", "reps"} & set(_lc) | {"gtm", "reps"}):
+        print("\nHOLD (outside publish; this app is not republished, the other one is): " + " | ".join(_blk))
+        try:
+            _bp = os.path.join(ROOT, "runs", a.date, "launch", "build.json")
+            _b = json.load(open(_bp, encoding="utf-8"))
+            _b["hold"] = {k: _lc[k].get("message", "") for k in _held_apps}
+            json.dump(_b, open(_bp, "w", encoding="utf-8"), indent=1)
+        except (OSError, ValueError):
+            pass
+        _blk = []
     if _blk:
         _todo.insert(0, ("outside_publish", "OUTSIDE PUBLISH LIVE (port it into code first, or --ack with Ryan's yes to overwrite): " + " | ".join(_blk)))
     elif _lc_age > 3600 or not {"gtm", "reps"} <= set(_lc):

@@ -78,13 +78,18 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
    **HELD, NOT BLOCKING** are leads waiting at their gate (`reference/publish-blockers.json` level "lead"): never a reason
    to stop; list their count in the final line.
 2. `Artifact` `read` both apps; `python3 -I scripts/publish_ledger.py --check --app gtm --live <saved file> --date <today>`
-   and the same for `--app reps`. BLOCK (an outside publish is live) = stop: never publish over it.
+   and the same for `--app reps`, then `refresh_today.py --mode refresh` once more so it sees the check. BLOCK on **one**
+   app (an outside publish is live) holds that app only (Ryan, 2026-12-16): refresh_today prints **HOLD** and writes it to
+   `launch/build.json`; publish the other app, never the held one (tool_guard refuses it), and put
+   "<app> held: outside edit, <version>" in the lock doc's `result` and the final line, with an alert as for a stop.
+   BLOCK on both apps = stop.
 3. Confirm `runs/<today>/data-health.json` → `sources.hubspot.status == "ok"` and its headline reads "Last refresh <time> ET"
    with a time from this run. Otherwise stop.
 
 ## 6. Publish, record, push
 1. Publish `runs/<today>/launch/app.html` to the Sourcing app URL and `gtm-app.html` to the GTM app URL, in one response
-   (omit `capabilities`).
+   (omit `capabilities`); skip an app under HOLD (step 5.2). The publish hook (`scripts/ledger_hook.py`) records each
+   publish in the ledger at once; step 2 adds the version number.
 2. `python3 -I scripts/publish_ledger.py --record --app reps|gtm --file … --version vN --artifact-version … --thread "Data refresh"`.
 3. `git add -A data runs/<today>`, then `python3 -I lib/pii.py --clean-staged` (any phone or email becomes a token; never a blocked commit); `git ls-files -ci --exclude-standard` must print nothing. Commit
    "Data refresh: full HubSpot refresh (GTM vN / Reps vM)"; push to main (retry 4 times; on a non-fast-forward,

@@ -2254,3 +2254,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-16: Gate engine pilot with 5 leads (D-040; asked in the Lead Verify Triage thread)
 - Quotes: "possible to publish the engine, and then use these leads as tests to work them through the app?"; "b" (a pilot, not a full cutover or a dry run).
 - Became (D-040, trial to 2026-12-19): no rule change. The Radar already lists the engine's "Ready for your approval" leads; Ryan approves 5 (SR Homes, Silver Hill Homes, Habitech, Envision, Pinnacle Homes USA) and presses Release, and each is followed through HubSpot (company, contact, Lead), the Pool and a rep's Rough. The other ready leads wait.
+
+## 2026-12-16: An outside publish holds one app, never both; repo publishes record themselves (D-042, main trunk)
+- Context: refreshes stopped on unrecorded GTM publishes on 2026-12-15 4:57 PM (page chat) and 2026-12-16 10:24 AM; each stop also kept the reps' app stale although the Reps check passed.
+- Quote: "go fix the outside-publish problem - are you certain your plan will fix It?"
+- Became (D-042, trial to 2026-12-22): HOLD only the edited app, publish the other; ledger_hook.py records every repo publish automatically. Not fixed by code: an edit made by the chat on the app page itself, which no repo hook sees; it still holds that app (GTM) until ported or Ryan says overwrite.

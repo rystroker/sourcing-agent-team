@@ -79,6 +79,11 @@ def publish_gate(ti, spec, now=None):
         return True, f"Publish refused: no build record or data health for this run ({type(e).__name__}). Run scripts/refresh_today.py. {why}"
     if (b.get("outputs") or {}).get(m.group(2)) != hashlib.sha256(body).hexdigest():
         return True, f"Publish refused: {m.group(2)} is not the file make_app.py built (hash differs from launch/build.json). Rebuild. {why}"
+    held = b.get("hold") or {}   # Ryan, 2026-12-16: an app with a live outside edit is held; the other app still publishes
+    if ("gtm" if m.group(2) == "gtm-app.html" else "reps") in held:
+        return True, (f"Publish refused: {m.group(2)} is held because an outside edit is live on it "
+                      f"({str(held.get('gtm' if m.group(2) == 'gtm-app.html' else 'reps'))[:160]}). Port the edit into code, "
+                      f"or record it in data/publish-ledger.csv on Ryan's yes, then rebuild. {why}")
     ack = b.get("d021_ack") or {}
     if ack and str(ack.get("ryan_yes") or "").strip() and str(ack.get("ryan_yes")).strip() != str(ack.get("reason") or "").strip():
         return False, ""   # Ryan's own words, recorded by refresh_today --ryan-yes
@@ -322,7 +327,11 @@ def test():
             got = publish_gate(ti, pg, now)[0]
             if got != want:
                 fails.append(f"publish gate, {label}: blocked={got}, expected {want}")
-    print(f"tool_guard self-test: {len(cases) + 16 - len(fails)} of {len(cases) + 16} passed")
+        plant("2026-12-15T14:30:00Z")   # Ryan, 2026-12-16: a held app is refused even on a fresh build
+        _bj = os.path.join(run, "launch", "build.json"); _b = json.load(open(_bj)); _b["hold"] = {"reps": "outside edit"}; json.dump(_b, open(_bj, "w"))
+        if not publish_gate(pub, pg, now)[0]:
+            fails.append("publish gate, held app: not refused")
+    print(f"tool_guard self-test: {len(cases) + 17 - len(fails)} of {len(cases) + 17} passed")
     for f in fails:
         print("  FAIL", f)
     return 1 if fails else 0
