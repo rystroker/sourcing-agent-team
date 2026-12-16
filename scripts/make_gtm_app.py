@@ -346,7 +346,7 @@ def timeline(r, date):
 def explorer_radar_rows(t, date):
     """One door (Ryan, 2026-12-16, "combines all together into 1"): every never-allocated call-list project the engine has
     not held joins the Radar's rows, shaped as a lead, so "Ready for your approval" carries its Approve button (the click is
-    keyed on cl:<site_code>|<builder>, the engine's id). Returns {lead id or cl id: Signal Explorer row} for the caller."""
+    keyed on cl:<site_code>|<builder>, or pl:... for a Projects & land row the call list does not carry; the engine's id). Returns {lead id or cl id: Signal Explorer row} for the caller."""
     import signal_explorer as SE
     rows = SE.load(date)
     by = {}
@@ -357,7 +357,7 @@ def explorer_radar_rows(t, date):
     have = {r["id"] for r in t["rows"]}
     for x in rows:
         i, st = x.get("approve_id") or "", x.get("step") or ""
-        if (not i.startswith("cl:") or i in have or x.get("lead_ids") or x.get("allocated") != "none"
+        if (not i.startswith(("cl:", "pl:")) or i in have or x.get("lead_ids") or x.get("allocated") != "none"
                 or not st or st.startswith("held")):
             continue
         plat = "plat" in (x.get("stage") or "").lower()
@@ -367,7 +367,8 @@ def explorer_radar_rows(t, date):
                           "window": f"{x.get('stage', '')}, in the window", "stage": x.get("stage", ""), "date": x.get("filed", ""),
                           "date_label": "Plat recorded" if plat else "Plan filed", "lots": x.get("lots", ""), "builder_id": x.get("builder_id", ""),
                           "hubspot_id": hs, "hubspot_url": f"https://app.hubspot.com/contacts/20687613/record/0-2/{hs}" if hs else "",
-                          "source": "Call List (Projects & land), ranked " + (x.get("rank") or "-"), "checks": [], "suggest": "Verify",
+                          "source": ("Call List (Projects & land), ranked " + (x.get("rank") or "-")) if i.startswith("cl:")
+                          else "Projects & land (not on the Call List: " + (x.get("prioritizer") or "not scored") + ")", "checks": [], "suggest": "Verify",
                           "loan": "CLEAR" if "not_financed+" in (x.get("gate_sig") or "") else "", "placed": "", "hs_missing": [],
                           "new_to_list": "", "site_known": True, "contact": {}})
     return by

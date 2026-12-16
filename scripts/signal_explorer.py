@@ -29,7 +29,7 @@ HOME = os.path.join(ROOT, "data", "signal-explorer", "projects.csv")
 FUNNEL = os.path.join(ROOT, "data", "events", "funnel.csv")
 COLS = ["key", "sources", "builder", "builder_id", "company_id", "project", "site_code", "metro", "county", "lots", "stage",
         "filed", "rank", "approve_id", "lead_ids", "step", "hold", "gate_sig", "approved_at", "allocated", "rep", "allocated_on",
-        "status"]
+        "status", "rep_status", "rep_status_basis", "prioritizer"]
 SLOT_KINDS = ("slot", "exited", "removed")
 
 
@@ -89,9 +89,27 @@ def allocations(rough, funnel_rows, bid):
     return cur, past
 
 
-def build(leads, call_rows, gates_rows, rough, funnel_rows, bid, company, code_of=nl_code):
-    """Pure: the combined rows (each with its engine "gates" dict in memory; the CSV keeps gate_sig)."""
+def rep_status(kind, rep, sig):
+    """(Rep status, basis): In a Rough (a slot now) / Allocated (a slot before, or a current rep owns it in HubSpot) /
+    Touched (a rep's logged outreach, or a HubSpot lifecycle of Working or later) / "—" (none on record in today's pulls).
+    Ryan, 2026-12-16 ("A", relayed by the Lead Verify Triage thread)."""
+    sig = sig or {}
+    if kind == "current":
+        return "In a Rough", f"slot in {rep.title()}'s Rough"
+    if kind == "past":
+        return "Allocated", f"was in {rep.title()}'s Rough"
+    if sig.get("owner"):
+        return "Allocated", f"HubSpot owner {sig['owner']}"
+    if sig.get("touched"):
+        return "Touched", sig["touched"]
+    return "—", sig.get("none") or "no rep owner or logged touch in today's HubSpot pulls"
+
+
+def build(leads, call_rows, gates_rows, rough, funnel_rows, bid, company, code_of=nl_code, signals=None):
+    """Pure: the combined rows (each with its engine "gates" dict in memory; the CSV keeps gate_sig).
+    signals: {builder_id or "co:<company id>": {"owner": rep name, "touched": basis}} for the Rep status."""
     G = {g["id"]: g for g in gates_rows}
+    signals = signals or {}
     items = []
     for l in leads:
         items.append({"src": "Radar", "id": l["id"], "builder": l.get("builder", ""), "builder_id": l.get("builder_id") or bid(l.get("builder", "")),
@@ -105,10 +123,19 @@ def build(leads, call_rows, gates_rows, rough, funnel_rows, bid, company, code_o
                       "metro": r.get("metro") or r.get("market", ""), "county": r.get("county", ""),
                       "lots": r.get("lots") or str(r.get("units") or "").split(" ")[0], "stage": r.get("type") or r.get("stage", ""),
                       "filed": r.get("entered_stage_on", ""), "rank": r.get("rank", ""), "hint": (r.get("hubspot_company_id") or "").strip()})
+    for g in gates_rows:   # every other Projects & land row (Ryan, 2026-12-16, "A": "use all 318 Projects & land rows")
+        if str(g.get("id", "")).startswith("pl:"):
+            items.append({"src": "Projects & land", "id": g["id"], "builder": g.get("builder", ""), "builder_id": bid(g.get("builder", "")),
+                          "project": g.get("project", ""), "site_code": g.get("site_code", ""), "metro": g.get("metro", ""),
+                          "county": g.get("county", ""), "lots": g.get("lots") or "", "stage": g.get("type") or "", "filed": "",
+                          "rank": "", "hint": "", "prioritizer": g.get("prioritizer", "")})
     uf = _UF()
     for i, it in enumerate(items):
         uf.find(i)
-        for k in ("sc:" + it["site_code"] if it["site_code"] else "", "bp:" + it["builder_id"] + "|" + norm(it["project"]) if norm(it["project"]) else ""):
+        # a Projects & land row with a site code is its own project (phases share a name); by name only when it has no code
+        byname = norm(it["project"]) and not (it["src"] == "Projects & land" and it["site_code"])
+        sk = ("sc:" + it["site_code"] + ("|" + it["builder_id"] if it["src"] == "Projects & land" else "")) if it["site_code"] else ""
+        for k in (sk, "bp:" + it["builder_id"] + "|" + norm(it["project"]) if byname else ""):
             if k:
                 uf.union(i, k)
     groups = collections.defaultdict(list)
@@ -139,8 +166,9 @@ def build(leads, call_rows, gates_rows, rough, funnel_rows, bid, company, code_o
         step = g.get("step", "")
         status = (f"In {rep.title()}'s Rough" if kind == "current" else f"Was with {rep.title()}" if kind == "past"
                   else step or ("worked (attached to a builder already with a rep)" if radar else "not scored"))
+        rs, rsb = rep_status(kind, rep, signals.get(bidv) or signals.get("co:" + str(cid or "")))
         out.append({"key": f"{site}|{first['builder']}" if site else first["id"],
-                    "sources": " + ".join(s for s in ("Radar", "Call List") if any(x["src"] == s for x in grp)),
+                    "sources": " + ".join(s for s in ("Radar", "Call List", "Projects & land") if any(x["src"] == s for x in grp)),
                     "builder": first["builder"], "builder_id": bidv, "company_id": cid or "", "project": first["project"],
                     "site_code": site, "metro": (cl or first)["metro"] or first["metro"], "county": first["county"] or (cl or {}).get("county", ""),
                     "lots": first["lots"] or (cl or {}).get("lots", ""), "stage": first["stage"], "filed": first["filed"],
@@ -148,6 +176,8 @@ def build(leads, call_rows, gates_rows, rough, funnel_rows, bid, company, code_o
                     "lead_ids": " ".join(x["id"] for x in radar), "step": step,
                     "hold": "" if step == "Pool" else step, "gate_sig": g.get("sig", ""), "approved_at": g.get("approved_at", ""),
                     "allocated": kind, "rep": rep, "allocated_on": on, "status": status, "gates": g.get("gates") or {},
+                    "rep_status": rs, "rep_status_basis": rsb,
+                    "prioritizer": next((x.get("prioritizer", "") for x in grp if x.get("prioritizer")), ""),
                     "origin": g.get("origin") or ("lead" if radar else "ranked")})
     out.sort(key=lambda r: (r["allocated"] != "none", r["metro"], r["builder"].lower(), r["project"].lower()))
     return out
@@ -165,7 +195,47 @@ def inputs(date, gates_path=None):
     rough = json.load(open(rp, encoding="utf-8")) if os.path.exists(rp) else {}
     fun = [e for e in csv.DictReader(open(FUNNEL, encoding="utf-8")) if e.get("ts", "") <= date] if os.path.exists(FUNNEL) else []
     company = lambda b, h="": REG.best_company(name=b, hubspot_id=h or None) or h or ""
-    return leads, calls, G, rough, fun, PL.bid, company
+    return leads, calls, G, rough, fun, PL.bid, company, nl_code, rep_signals(date, PL.bid)
+
+
+def rep_signals(date, bid):
+    """{builder_id | "co:<id>": {"owner", "touched"}} from today's HubSpot pulls: the board pull (owner, last outreach),
+    the master ranking (owner, lifecycle) and the builder history (a rep's outbound call or email). Read-only files."""
+    import glob, team as T
+    names = {r["hubspot_name"] for r in T.reps()} | set(T.field("owner_id").values())
+    by_id = {v: r["hubspot_name"] for r in T.reps() for v in [r["owner_id"]]}
+    out = {}
+
+    def put(keys, **kw):
+        for k in keys:
+            if k and k not in ("co:", "n:"):
+                d = out.setdefault(k, {})
+                for a, b in kw.items():
+                    if b and not d.get(a):
+                        d[a] = b
+
+    def newest(name):
+        ps = sorted(p for p in glob.glob(os.path.join(ROOT, "runs", "*", name)) if p.split(os.sep)[-2 if "launch" not in name else -3] <= date)
+        return ps[-1] if ps else None
+    bp = newest(os.path.join("launch", "board-hubspot.json"))
+    for k, v in (json.load(open(bp, encoding="utf-8")) if bp else {}).items():
+        if k.startswith("_") or not isinstance(v, dict):
+            continue
+        own = v.get("owner") if v.get("owner") in names else by_id.get(str(v.get("owner") or ""), "")
+        lo = (v.get("last_outreach") or "").strip()
+        put([bid(v.get("hubspot_company_name") or k), bid(k), "co:" + str(v.get("hubspot_company_id") or "")],
+            owner=own, touched=f"last outreach {lo} (HubSpot)" if lo else "")
+    mp = newest("master-ranking.csv")
+    for r in (csv.DictReader(open(mp, encoding="utf-8")) if mp else []):
+        own = r.get("owner") if r.get("owner") in names else by_id.get(r.get("owner") or "", "")
+        lc = (r.get("lifecycle") or "").strip()
+        put([bid(r.get("builder", "")), "co:" + (r.get("hubspot_company_id") or "")], owner=own,
+            touched=f"HubSpot lifecycle {lc}" if lc[:1] in "3456789" else "")
+    hp = newest("builder-history.csv")
+    for r in (csv.DictReader(open(hp, encoding="utf-8")) if hp else []):
+        if r.get("direction") == "out" and r.get("kind") in ("call", "email") and r.get("who") in names:
+            put([bid(r.get("builder", "")), "co:" + (r.get("company_id") or "")], touched=f"{r['kind']} by {r['who']} {r.get('date', '')[:10]}")
+    return out
 
 
 def run(date, gates_path=None, out_dir=None):
@@ -186,10 +256,11 @@ def load(date=None):
     return list(csv.DictReader(open(p, encoding="utf-8"))) if os.path.exists(p) else []
 
 
-def summary(rows, leads_n, calls_n):
+def summary(rows, leads_n, calls_n, pl_n=0):
     c = collections.Counter(r["allocated"] for r in rows)
     both = [r for r in rows if r["sources"] == "Radar + Call List"]
-    return {"rows": len(rows), "inputs": leads_n + calls_n, "folded_projects": leads_n + calls_n - len(rows),
+    return {"rows": len(rows), "inputs": leads_n + calls_n + pl_n, "folded_projects": leads_n + calls_n + pl_n - len(rows),
+            "projects_and_land_rows": pl_n, "rep_status": dict(collections.Counter(r.get("rep_status", "") for r in rows)),
             "projects_in_both": len(both),
             "builders_in_both": len({r["builder_id"] for r in rows if "Radar" in r["sources"]} & {r["builder_id"] for r in rows if "Call List" in r["sources"]}),
             "allocated_current": c["current"], "allocated_past": c["past"], "allocated_none": c["none"],
@@ -239,9 +310,17 @@ def self_test():
     rough = {"reps": {"ben": {"slots": [{"builder": "Cato", "site_code": "S-1", "entered": "2026-12-10"}]}}}
     fun = [{"stage": "rough_record", "builder_id": "Bdune", "rep": "mike", "ts": "2026-12-02",
             "detail": json.dumps({"kind": "exited", "rec": {"builder": "Dune"}})}]
-    rows = build(leads, calls, G, rough, fun, bid, lambda b, h="": "", code_of=lambda l: "NL-" + l["id"])
+    # Projects & land rows (Ryan, 2026-12-16, "A"): two builders on one site are two projects; a third shares Cato's name
+    G += [{"id": "pl:S-9|Elm", "builder": "Elm", "project": "Ash", "site_code": "S-9", "step": "held: timely", "origin": "projects & land"},
+          {"id": "pl:S-9|Fox", "builder": "Fox", "project": "Ash", "site_code": "S-9", "step": "held: timely", "origin": "projects & land"}]
+    sig = {"Belm": {"owner": "Ben Conte"}, "Bfox": {"touched": "HubSpot lifecycle 3 - Working"}}
+    rows = build(leads, calls, G, rough, fun, bid, lambda b, h="": "", code_of=lambda l: "NL-" + l["id"], signals=sig)
     by = {r["builder"]: r for r in rows}
-    ok = len(rows) == 4 and by["Acme"]["sources"] == "Radar + Call List" and by["Acme"]["approve_id"] == "L1"
+    ok = len(rows) == 6 and by["Elm"]["sources"] == "Projects & land" and by["Elm"]["rep_status"] == "Allocated"
+    ok &= by["Fox"]["rep_status"] == "Touched" and by["Cato"]["rep_status"] == "In a Rough" and by["Acme"]["rep_status"] == "—"
+    ok &= by["Dune"]["rep_status"] == "Allocated"
+    rows = [r for r in rows if r["builder"] not in ("Elm", "Fox")]
+    ok &= len(rows) == 4 and by["Acme"]["sources"] == "Radar + Call List" and by["Acme"]["approve_id"] == "L1"
     ok &= by["Acme"]["site_code"] == "P-1" and by["Acme"]["allocated"] == "none"
     ok &= by["Cato"]["allocated"] == "current" and by["Cato"]["rep"] == "ben" and by["Cato"]["status"] == "In Ben's Rough"
     ok &= by["Dune"]["allocated"] == "past" and by["Dune"]["status"] == "Was with Mike"
@@ -266,4 +345,5 @@ if __name__ == "__main__":
     li = inputs(a.date, a.gates)
     rows = run(a.date, a.gates, a.out)
     led = [] if a.out else memorialize(rows, a.date)   # a dry run (--out) writes nothing to the ledger
-    print(json.dumps({**summary(rows, len(li[0]), len(li[1])), "ledger_received": len(led)}))
+    npl = sum(1 for g in li[2] if str(g.get("id", "")).startswith("pl:"))
+    print(json.dumps({**summary(rows, len(li[0]), len(li[1]), npl), "ledger_received": len(led)}))

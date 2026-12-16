@@ -294,8 +294,8 @@ def main():
     ENGINE = {g["id"]: g for g in json.load(open(gp_, encoding="utf-8")).get("rows", [])} \
         if LT.P["intake"].get("gate_engine", {}).get("mode") == "live" and os.path.exists(gp_) else {}
     for i, c in sorted(calls.items()):
-        if c.get("decision") != "Approve" or i.startswith("cl:"):
-            continue   # cl: a call-list project approved on the Radar: already on the board; its Lead comes from hubspot_sync
+        if c.get("decision") != "Approve" or i.startswith(("cl:", "pl:")):
+            continue   # cl:/pl: a Projects & land project approved on the Radar: already on the board; its Lead comes from hubspot_sync
         t, lead, res = rows.get(i), raw.get(i), loans.get(i, {})
         result = (res.get("result") or "").strip().upper()
         line = {"id": i, "builder": c.get("builder") or (t or {}).get("builder", ""), "project": c.get("project") or (t or {}).get("project", ""),

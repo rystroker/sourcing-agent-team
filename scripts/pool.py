@@ -43,7 +43,7 @@ def build(gates_rows, resolve=None, builder_id=None):
         contact = (G.get("contact_on_file") or {}).get("result") == "pass"
         alloc = g.get("allocated") or "none"   # Ryan, 2026-12-16: a project allocated to a rep, now or before, is never re-offered
         offer = g.get("step") == "Pool" and alloc == "none"
-        site = g.get("site_code") or (g["id"].split(":", 1)[1].split("|", 1)[0] if str(g["id"]).startswith("cl:") else "")
+        site = g.get("site_code") or (g["id"].split(":", 1)[1].split("|", 1)[0] if str(g["id"]).startswith(("cl:", "pl:")) and not str(g["id"]).startswith("pl:land:") else "")
         out.append({"key": f"{site}|{g.get('builder', '')}" if site else g["id"], "lead_id": g["id"], "origin": g.get("origin", "lead"),
                     "builder": g.get("builder", ""), "builder_id": builder_id(g.get("builder", "")),
                     "company_id": g.get("company_id") or resolve(g.get("builder", ""), ""),
