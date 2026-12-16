@@ -64,9 +64,11 @@ def allocations(rough, funnel_rows, bid):
     cur, past = {}, {}
     for rep, st in ((rough or {}).get("reps") or {}).items():
         for s in st.get("slots") or []:
+            if s.get("status") not in (None, "filled", "locked") or not (s.get("builder") or "").strip():
+                continue   # an open slot has no builder: never match it (blank-builder rows read "In Mike's Rough", 2026-12-16)
             v = ("current", rep, s.get("entered", ""))
             for k in (bid(s.get("builder", "")), "sc:" + (s.get("site_code") or ""), "co:" + str(s.get("company_id") or "")):
-                if k and k not in ("sc:", "co:"):
+                if k and k not in ("sc:", "co:", "n:"):
                     cur[k] = v
     for e in funnel_rows:
         if e.get("stage") != "rough_record":
@@ -81,7 +83,7 @@ def allocations(rough, funnel_rows, bid):
         v = ("past", e.get("rep", ""), e.get("ts", ""))
         for k in (e.get("builder_id") or bid(rec.get("builder", "")), "sc:" + (rec.get("site_code") or ""),
                   "co:" + str(rec.get("company_id") or "")):
-            if k and k not in ("sc:", "co:"):
+            if k and k not in ("sc:", "co:", "n:"):
                 if k not in past or v[2] < past[k][2]:
                     past[k] = v   # the first time the builder reached a rep
     return cur, past
@@ -194,6 +196,37 @@ def summary(rows, leads_n, calls_n):
             "ready_for_approval": sum(1 for r in rows if r["allocated"] == "none" and r["step"] == "your approval")}
 
 
+def ledger_ids(r):
+    """The ledger project_ids this row may already be recorded under: builder_id|site_code, |lead id, |key."""
+    b = r.get("builder_id") or ""
+    if not b or b.startswith("n:"):   # a filing that names no builder: its own id until the homebuilder gate names one
+        b = "nb:" + re.sub(r"[^A-Za-z0-9_.:-]", "", (r.get("lead_ids") or r.get("site_code") or r.get("key") or "").split(",")[0].strip())
+    xs = [r.get("site_code") or ""] + [x.strip() for x in (r.get("lead_ids") or "").replace(";", ",").split(",")] + [r.get("key") or ""]
+    return [f"{b}|{x}" for x in xs if x]
+
+
+def memorialize(rows, date, path=None):
+    """Ryan, 2026-12-16: "all 628 need to be memorialized on the ledger. don't wait for the switch over". Every combined
+    row with no event on the ledger gets one "ingested" event (outcome new), so the Project Ledger holds every
+    project in the Signal Explorer. Idempotent: a row already on the ledger, or recorded earlier, is skipped."""
+    import funnel as FN
+    path = path or FUNNEL
+    have = {e.get("project_id") for e in csv.DictReader(open(path, encoding="utf-8"))} if os.path.exists(path) else set()
+    new = []
+    for r in rows:
+        ids = ledger_ids(r)
+        if not ids or any(i in have for i in ids):
+            continue
+        e = FN._ev(date, r.get("builder") or "", r.get("company_id") or None, "", "ingested", "new", rep="",
+                   actor="script", src="signal-explorer", project=r.get("project") or "")
+        e["builder_id"], e["project_id"] = ids[0].split("|")[0], ids[0]
+        e["event_id"] = "ing:" + (r.get("key") or ids[0])
+        new.append(e); have.add(ids[0])
+    if new:
+        FN.append(new, path)
+    return new
+
+
 def self_test():
     bid = lambda n: "B" + norm(n).replace(" ", "")
     leads = [{"id": "L1", "builder": "Acme", "builder_id": "Bacme", "project": "Oak Hill", "county": "Harris", "metro": "Houston"},
@@ -215,6 +248,10 @@ def self_test():
     ok &= by["Zed"]["status"].startswith("worked") and by["Zed"]["sources"] == "Radar + Call List"
     s = summary(rows, 2, 4)
     ok &= s["folded_projects"] == 2 and s["allocated_current"] == 1 and s["ready_for_approval"] == 1
+    import tempfile
+    tp = os.path.join(tempfile.mkdtemp(), "funnel.csv")
+    m1 = memorialize(rows, "2026-12-16", tp); m2 = memorialize(rows, "2026-12-16", tp)
+    ok &= len(m1) == len(rows) and m2 == [] and all(e["stage"] == "ingested" for e in m1)
     print("signal_explorer self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -228,4 +265,5 @@ if __name__ == "__main__":
         sys.exit(self_test())
     li = inputs(a.date, a.gates)
     rows = run(a.date, a.gates, a.out)
-    print(json.dumps(summary(rows, len(li[0]), len(li[1]))))
+    led = [] if a.out else memorialize(rows, a.date)   # a dry run (--out) writes nothing to the ledger
+    print(json.dumps({**summary(rows, len(li[0]), len(li[1])), "ledger_received": len(led)}))

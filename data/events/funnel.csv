@@ -6921,3 +6921,263 @@ ts,builder_id,project_id,stage,outcome,reason,rep,actor,rule_version,source_ref,
 2026-12-16,B20a06d3e,B20a06d3e,rough_record,slot,,mike,script,,runs/2026-12-16/rough-state.json (load_picks.py),rr:mike:slot:1:2026-12-16:e9c9e228ede7,Baker Residential,Parc At Bradley Farm,"{""i"":1,""kind"":""slot"",""rec"":{""arm"":""loop"",""builder"":""Baker Residential"",""company_id"":""60502219407"",""entered"":""2026-12-16"",""filed"":""2026-01-07"",""flag"":""no mortgage data for Wake County: financing not checked"",""from_warm_list"":false,""key"":""S-37183-15049|Baker Residential"",""loop_start"":""2026-12-16"",""lots"":""25"",""metro"":""Raleigh / Wake"",""noLoan"":false,""owner"":""Michael Lipman"",""p_financed"":""0.5"",""project"":""Parc At Bradley Farm"",""project_set_by"":""Ryan's pick on the allocation board (2026-12-16)"",""refill"":false,""seq"":31,""site_code"":""S-37183-15049"",""slot"":2,""status"":""filled"",""type"":""plat recorded"",""why"":""Ryan's pick on the allocation board""}}",2026-12-16,2026-12-16T22:44:23Z,2
 2026-12-16,B280102f5,B280102f5,rough_record,slot,,mike,script,,runs/2026-12-16/rough-state.json (load_picks.py),rr:mike:slot:2:2026-12-16:3137cc193fa0,DURHAM BUILDING CO LLC,Preston Avenue Subdivision,"{""i"":2,""kind"":""slot"",""rec"":{""arm"":""control"",""builder"":""DURHAM BUILDING CO LLC"",""company_id"":""61846616928"",""entered"":""2026-12-16"",""filed"":""2024-01-08"",""flag"":""stale filing; loan screen unsure"",""from_warm_list"":false,""key"":""P-37063-10005|DURHAM BUILDING CO LLC"",""loop_start"":""2026-12-16"",""lots"":""20"",""metro"":""Raleigh / Durham"",""noLoan"":false,""owner"":"""",""p_financed"":""0.55"",""project"":""Preston Avenue Subdivision"",""project_set_by"":""Ryan's pick on the allocation board (2026-12-16)"",""refill"":false,""seq"":32,""site_code"":""P-37063-10005"",""slot"":3,""status"":""filled"",""type"":""plan filed"",""why"":""Ryan's pick on the allocation board""}}",2026-12-16,2026-12-16T22:44:23Z,2
 2026-12-16,B7fe0eea9,B7fe0eea9,rough_record,slot,,mike,script,,runs/2026-12-16/rough-state.json (load_picks.py),rr:mike:slot:3:2026-12-16:b3fa2b9a32b5,WEAVER HOMES,"Sandhills Real Estate Development, LLC","{""i"":3,""kind"":""slot"",""rec"":{""arm"":""loop"",""builder"":""WEAVER HOMES"",""company_id"":""61859839855"",""entered"":""2026-12-16"",""filed"":""2026-07-23"",""flag"":"""",""from_warm_list"":false,""key"":""P-37085-00071|WEAVER HOMES"",""loop_start"":""2026-12-16"",""lots"":""5"",""metro"":""Raleigh / Harnett"",""noLoan"":true,""owner"":""Michael Lipman"",""p_financed"":""0.23"",""project"":""Sandhills Real Estate Development, LLC"",""project_set_by"":""Ryan's pick on the allocation board (2026-12-16)"",""refill"":false,""seq"":33,""site_code"":""P-37085-00071"",""slot"":4,""status"":""filled"",""type"":""plan filed"",""why"":""Ryan's pick on the allocation board""}}",2026-12-16,2026-12-16T22:44:23Z,2
+2026-12-16,Be7c84a31,Be7c84a31|S-13117-00019,ingested,new,,,script,,signal-explorer,ing:S-13117-00019|Bowen & Bowen Homebuilders,Bowen & Bowen Homebuilders,River Manor,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bd67771af,Bd67771af|S-13117-00099,ingested,new,,,script,,signal-explorer,ing:S-13117-00099|David Patterson Homes,David Patterson Homes,Creekside Overlook,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bf61aa4ae,Bf61aa4ae|S-13117-00014,ingested,new,,,script,,signal-explorer,ing:S-13117-00014|EA Homes,EA Homes,Heirloom,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B1f5c4f17,B1f5c4f17|S-13117-00001,ingested,new,,,script,,signal-explorer,ing:S-13117-00001|Hoff Homes,Hoff Homes,Shady Shores,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc5c34399,Bc5c34399|S-13117-00140,ingested,new,,,script,,signal-explorer,ing:S-13117-00140|KM Homes,KM Homes,Glory Meadows,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc8a84e33,Bc8a84e33|S-13117-00181,ingested,new,,,script,,signal-explorer,ing:S-13117-00181|Patrick Malloy Communities,Patrick Malloy Communities,Broadhollow,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bb00fc3a7,Bb00fc3a7|S-13117-00114,ingested,new,,,script,,signal-explorer,ing:S-13117-00114|Peachland Homes,Peachland Homes,Manor Golf Course & Country Club,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bb1ce1be0,Bb1ce1be0|S-13117-00096,ingested,new,,,script,,signal-explorer,ing:S-13117-00096|Rivermont Homes,Rivermont Homes,Julian Ridge,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Ba0d239e9,Ba0d239e9|S-13117-00112,ingested,new,,,script,,signal-explorer,ing:S-13117-00112|Rockhaven Homes,Rockhaven Homes,Etowah Landing Ph 1a,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B576c4141,B576c4141|S-13117-00225,ingested,new,,,script,,signal-explorer,ing:S-13117-00225|Ronnie Rock LLC,Ronnie Rock LLC,Timber Rock Manor,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bb6e78a0c,Bb6e78a0c|NL-6722F588,ingested,new,,,script,,signal-explorer,ing:NL-6722F588|Southwyck Homes,Southwyck Homes,,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B0fbf9f58,B0fbf9f58|S-13117-00223,ingested,new,,,script,,signal-explorer,ing:S-13117-00223|Streetman Homes,Streetman Homes,Parc At Post Road,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B79ae98c1,B79ae98c1|S-13117-00185,ingested,new,,,script,,signal-explorer,ing:S-13117-00185|Suwanee Preserve,Suwanee Preserve,Suwanee Preserves,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B80e8ee0e,B80e8ee0e|S-13117-00213,ingested,new,,,script,,signal-explorer,ing:S-13117-00213|United Family Homes,United Family Homes,Bethelview Manor,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bf99b9633,Bf99b9633|S-13117-00062,ingested,new,,,script,,signal-explorer,ing:S-13117-00062|Waterford Homes,Waterford Homes,Arden On Lanier,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:10111785,nb:pi:10111785|NL-39250B68,ingested,new,,,script,,signal-explorer,ing:NL-39250B68|,,approval of the Oakmont Ridge,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B0f25b81a,B0f25b81a|S-48491-00348,ingested,new,,,script,,signal-explorer,ing:S-48491-00348|Baccus Jackson Custom Builders,Baccus Jackson Custom Builders,Villas At Cimarron Hills Pud,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B7156bbf1,B7156bbf1|S-48491-00328,ingested,new,,,script,,signal-explorer,ing:S-48491-00328|Blackburn Group Llc,Blackburn Group Llc,Heights At San Gabriel Condos,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B539ebec5,B539ebec5|S-48491-00121,ingested,new,,,script,,signal-explorer,ing:S-48491-00121|Caledonia Builders,Caledonia Builders,Northfork,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Be74c66ab,Be74c66ab|S-48491-00283,ingested,new,,,script,,signal-explorer,ing:S-48491-00283|Clark Wilson Builder,Clark Wilson Builder,Siena South,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bccf5a504,Bccf5a504|S-48491-00097,ingested,new,,,script,,signal-explorer,ing:S-48491-00097|GFO Home,GFO Home,Danielle'S Trace,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B787629c4,B787629c4|S-48491-00229,ingested,new,,,script,,signal-explorer,ing:S-48491-00229|JHJ DREAM HOMES OF TEXAS LP dba GRAND ENDEAVOR HOMES,JHJ DREAM HOMES OF TEXAS LP dba GRAND ENDEAVOR HOMES,Villa Torre,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B88d02da3,B88d02da3|S-48491-00113,ingested,new,,,script,,signal-explorer,ing:S-48491-00113|Jimmy Jacobs Homes,Jimmy Jacobs Homes,Tesoro,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B4b4bb2f8,B4b4bb2f8|S-48491-00169,ingested,new,,,script,,signal-explorer,ing:S-48491-00169|MileStone Community Builders,MileStone Community Builders,Sauls Ranch East,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B19224bea,B19224bea|S-48491-00334,ingested,new,,,script,,signal-explorer,ing:S-48491-00334|Pacesetter Homes,Pacesetter Homes,Saddlecreek Condo,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bd87d8f9f,Bd87d8f9f|S-48491-00258,ingested,new,,,script,,signal-explorer,ing:S-48491-00258|Risewell Homes,Risewell Homes,Bluffview,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bd63df6fa,Bd63df6fa|S-48491-00103,ingested,new,,,script,,signal-explorer,ing:S-48491-00103|ROC Homes,ROC Homes,Ridge At Cross Creek,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B5af0dbb9,B5af0dbb9|NL-026EC901,ingested,new,,,script,,signal-explorer,"ing:NL-026EC901|Santa Rita KC, LLC","Santa Rita KC, LLC",Santa Rita Ranch NW Ph 2 Sec 1,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bcef7e92e,Bcef7e92e|S-48491-00259,ingested,new,,,script,,signal-explorer,ing:S-48491-00259|Scott Felder Homes,Scott Felder Homes,East View Terrace,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B080ff4fc,B080ff4fc|S-48491-00313,ingested,new,,,script,,signal-explorer,ing:S-48491-00313|Sitterle Homes,Sitterle Homes,Cottages At Parmer Ranch Condo,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B96c805de,B96c805de|S-48491-00129,ingested,new,,,script,,signal-explorer,ing:S-48491-00129|Stylecraft,Stylecraft,Rancho San Gabriel,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc965336d,Bc965336d|S-48491-00106,ingested,new,,,script,,signal-explorer,"ing:S-48491-00106|Tshh, LLC","Tshh, LLC",Lidell Walker,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc36ac9a2,Bc36ac9a2|S-48491-00167,ingested,new,,,script,,signal-explorer,ing:S-48491-00167|VALE BUILDING GROUP INC,VALE BUILDING GROUP INC,Daniels Mountain,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650634,nb:pi:1650634|NL-4B390489,ingested,new,,,script,,signal-explorer,ing:NL-4B390489|,,2002 Floral Avenue Retaining Walls,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651445,nb:pi:1651445|NL-D3907264,ingested,new,,,script,,signal-explorer,ing:NL-D3907264|,,321 Latta Ave,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1649972,nb:pi:1649972|NL-9A85C305,ingested,new,,,script,,signal-explorer,ing:NL-9A85C305|,,3215 MASON DRIVE SUBDIVISION,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650762,nb:pi:1650762|NL-2C9E3D96,ingested,new,,,script,,signal-explorer,ing:NL-2C9E3D96|,,Adeline Single Family,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650786,nb:pi:1650786|NL-AD26D69B,ingested,new,,,script,,signal-explorer,ing:NL-AD26D69B|,,Alverton Subdivision,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:2711111,nb:pi:2711111|NL-530ADA3F,ingested,new,,,script,,signal-explorer,ing:NL-530ADA3F|,,Axial Northgate,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651446,nb:pi:1651446|NL-F0DB4803,ingested,new,,,script,,signal-explorer,ing:NL-F0DB4803|,,Camp Stewart Residential - Sketch Plan,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651422,nb:pi:1651422|NL-482F0A2D,ingested,new,,,script,,signal-explorer,ing:NL-482F0A2D|,,Carmel Road SF,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650709,nb:pi:1650709|NL-6CD9EA4E,ingested,new,,,script,,signal-explorer,ing:NL-6CD9EA4E|,,COUNTRYWOODS MOBILE HOME PARK,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651442,nb:pi:1651442|NL-FC6FB5AD,ingested,new,,,script,,signal-explorer,ing:NL-FC6FB5AD|,,Durham Baptist Subdivision,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650743,nb:pi:1650743|NL-9C642302,ingested,new,,,script,,signal-explorer,ing:NL-9C642302|,,Eagle Ridge Subdivision,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650777,nb:pi:1650777|NL-15AF6022,ingested,new,,,script,,signal-explorer,ing:NL-15AF6022|,,Harwood Residential,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650638,nb:pi:1650638|NL-624BE5B9,ingested,new,,,script,,signal-explorer,ing:NL-624BE5B9|,,Luyten,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650684,nb:pi:1650684|NL-5B3839CE,ingested,new,,,script,,signal-explorer,ing:NL-5B3839CE|,,Maples of Shopton,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651447,nb:pi:1651447|NL-A08B2806,ingested,new,,,script,,signal-explorer,ing:NL-A08B2806|,,Marvin Road Townhomes,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650641,nb:pi:1650641|NL-D6F4683C,ingested,new,,,script,,signal-explorer,ing:NL-D6F4683C|,,McCarron Woods Subdivision,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1980333,nb:pi:1980333|NL-11F19A06,ingested,new,,,script,,signal-explorer,ing:NL-11F19A06|,,Melvin Graham Matthews Landing,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651437,nb:pi:1651437|NL-1258F0E1,ingested,new,,,script,,signal-explorer,ing:NL-1258F0E1|,,Mooreland Farms Road,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650722,nb:pi:1650722|NL-AD15D4A0,ingested,new,,,script,,signal-explorer,ing:NL-AD15D4A0|,,Morningside,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651124,nb:pi:1651124|NL-E350DF36,ingested,new,,,script,,signal-explorer,ing:NL-E350DF36|,,MT HOLLY-HUNTERSVILLE ROAD SUBDIVISION,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651428,nb:pi:1651428|NL-A22AD3E0,ingested,new,,,script,,signal-explorer,ing:NL-A22AD3E0|,,Neal Road Residential,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650754,nb:pi:1650754|NL-F062CA62,ingested,new,,,script,,signal-explorer,ing:NL-F062CA62|,,Newell Townhome RTAP,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651424,nb:pi:1651424|NL-756A1340,ingested,new,,,script,,signal-explorer,ing:NL-756A1340|,,Olivia Catherine Way Site (Farmington),,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1649971,nb:pi:1649971|NL-7AD542EC,ingested,new,,,script,,signal-explorer,ing:NL-7AD542EC|,,Olympia & Wright at Moores Chapel,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651421,nb:pi:1651421|NL-6C4CE699,ingested,new,,,script,,signal-explorer,ing:NL-6C4CE699|,,Orchard Townhomes 4,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650689,nb:pi:1650689|NL-2035B1F6,ingested,new,,,script,,signal-explorer,ing:NL-2035B1F6|,,Oxbow 2,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1649939,nb:pi:1649939|NL-6924757E,ingested,new,,,script,,signal-explorer,ing:NL-6924757E|,,Rademacher Estates,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651418,nb:pi:1651418|NL-4D121CFA,ingested,new,,,script,,signal-explorer,ing:NL-4D121CFA|,,Raysmoor Drive Subdivision,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1649934,nb:pi:1649934|NL-DE75FF46,ingested,new,,,script,,signal-explorer,ing:NL-DE75FF46|,,Stonyford Duplexes,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651444,nb:pi:1651444|NL-0374FF72,ingested,new,,,script,,signal-explorer,ing:NL-0374FF72|,,Subdivision CI101,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650708,nb:pi:1650708|NL-AF0A6224,ingested,new,,,script,,signal-explorer,ing:NL-AF0A6224|,,Summerwell Mountain Island - RTAP,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1649970,nb:pi:1649970|NL-EDB4C7F0,ingested,new,,,script,,signal-explorer,ing:NL-EDB4C7F0|,,Sunset Creek II,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1650763,nb:pi:1650763|NL-C7F41591,ingested,new,,,script,,signal-explorer,ing:NL-C7F41591|,,Sunset Meadows RTAP,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651431,nb:pi:1651431|NL-FD2BF042,ingested,new,,,script,,signal-explorer,ing:NL-FD2BF042|,,University East Towns,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1651440,nb:pi:1651440|NL-DCBFBCD3,ingested,new,,,script,,signal-explorer,ing:NL-DCBFBCD3|,,William's Reserve Subdivision,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:1980335,nb:pi:1980335|NL-BD80C8D3,ingested,new,,,script,,signal-explorer,ing:NL-BD80C8D3|,,Williams Preserve; Chandler Commons LLC,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bdbff6f81,Bdbff6f81|S-37119-00635,ingested,new,,,script,,signal-explorer,ing:S-37119-00635|Accent Homes,Accent Homes,TUCKASEEGEE TOWNS,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc56a73fa,Bc56a73fa|S-45091-00094,ingested,new,,,script,,signal-explorer,ing:S-45091-00094|Avencia Homes,Avencia Homes,Riverwalk,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Ba3627bdc,Ba3627bdc|S-37179-00038,ingested,new,,,script,,signal-explorer,ing:S-37179-00038|Beechwood Organization (Beechwood Homes),Beechwood Organization (Beechwood Homes),Broadmoor,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B13450b5f,B13450b5f|S-37071-00123,ingested,new,,,script,,signal-explorer,ing:S-37071-00123|BELMONT RESERVE LLC,BELMONT RESERVE LLC,Belmont Reserve,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B82daa727,B82daa727|S-37071-00140,ingested,new,,,script,,signal-explorer,ing:S-37071-00140|BELMONT RESIDENTIAL LLC,BELMONT RESIDENTIAL LLC,Belmont Village,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B083a90a5,B083a90a5|S-45091-00251,ingested,new,,,script,,signal-explorer,ing:S-45091-00251|Beverly Homes,Beverly Homes,Allston,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B8862696a,B8862696a|NL-A0173CFA,ingested,new,,,script,,signal-explorer,ing:NL-A0173CFA|Blue Heel Homes,Blue Heel Homes,Dove Creek at Cornelius (Formerly Old Statesville Residential),,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2c02df3f,B2c02df3f|S-37025-00003,ingested,new,,,script,,signal-explorer,ing:S-37025-00003|Broadstreet Homes,Broadstreet Homes,Abbington,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B50a718d3,B50a718d3|S-37025-00165,ingested,new,,,script,,signal-explorer,ing:S-37025-00165|Brookline Homes,Brookline Homes,Woodsdale Pl Se,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Be5165a39,Be5165a39|S-45091-00103,ingested,new,,,script,,signal-explorer,ing:S-45091-00103|CANNON VILLAGE TMT LP,CANNON VILLAGE TMT LP,Cannon Village,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B42da3163,B42da3163|S-37119-00598,ingested,new,,,script,,signal-explorer,ing:S-37119-00598|Classica Homes,Classica Homes,ENCLAVE AT CARRINGTON,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B28b81a09,B28b81a09|S-37119-00052,ingested,new,,,script,,signal-explorer,ing:S-37119-00052|Coworkers inc,Coworkers inc,NORMAN PARK,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B124eac1c,B124eac1c|S-37119-00957,ingested,new,,,script,,signal-explorer,ing:S-37119-00957|Dorton Street Towns LLC,Dorton Street Towns LLC,TRAILHEAD TOWNHOMES,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B1204e972,B1204e972|S-37071-00036,ingested,new,,,script,,signal-explorer,ing:S-37071-00036|EL & TAYLORS LLC,EL & TAYLORS LLC,N. York Street,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bf3d22030,Bf3d22030|S-37119-00311,ingested,new,,,script,,signal-explorer,ing:S-37119-00311|Empire Communities (Empire Homes) / SouthCraft,Empire Communities (Empire Homes) / SouthCraft,ABERSHIRE SUBDIVISION,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B1dbb813b,B1dbb813b|S-37025-00012,ingested,new,,,script,,signal-explorer,ing:S-37025-00012|Essex Homes,Essex Homes,Grantham,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B0594b466,B0594b466|S-37071-00024,ingested,new,,,script,,signal-explorer,ing:S-37071-00024|Evans Coghill Homes  II,Evans Coghill Homes  II,Overlake,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B3cae03eb,B3cae03eb|S-45091-00018,ingested,new,,,script,,signal-explorer,ing:S-45091-00018|Four South Group,Four South Group,Handsmill On Lake Wylie,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bfb20c1a3,Bfb20c1a3|S-37179-00118,ingested,new,,,script,,signal-explorer,ing:S-37179-00118|Grand living Homes,Grand living Homes,The Bluffs At Wesley Chapel,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bda65356e,Bda65356e|S-37025-00090,ingested,new,,,script,,signal-explorer,ing:S-37025-00090|Graywood Companies,Graywood Companies,Beckenham,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B7b319c53,B7b319c53|S-37097-00006,ingested,new,,,script,,signal-explorer,ing:S-37097-00006|Greybrook Homes,Greybrook Homes,Harbor Watch,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Ba361b93f,Ba361b93f|S-37179-00204,ingested,new,,,script,,signal-explorer,ing:S-37179-00204|H & H Homes,H & H Homes,Arborwoods,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Be75e3527,Be75e3527|S-45091-00059,ingested,new,,,script,,signal-explorer,ing:S-45091-00059|Homes by Christopher,Homes by Christopher,Stonecrest Meadows,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bf0fbd71b,Bf0fbd71b|S-37025-00004,ingested,new,,,script,,signal-explorer,ing:S-37025-00004|HOMES OF CHARLOTTE LLC,HOMES OF CHARLOTTE LLC,Allen Mills,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Be785a5bf,Be785a5bf|S-37097-00188,ingested,new,,,script,,signal-explorer,ing:S-37097-00188|John R. McCormick Contracting,John R. McCormick Contracting,The Greens,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc7c51536,Bc7c51536|S-37179-00114,ingested,new,,,script,,signal-explorer,ing:S-37179-00114|Jones Homes Usa,Jones Homes Usa,Heritage At Marvin,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B1ca61c0f,B1ca61c0f|S-37119-00599,ingested,new,,,script,,signal-explorer,ing:S-37119-00599|KD RAYNA CHARLOTTE LLC,KD RAYNA CHARLOTTE LLC,RAYNA ESTATES TOWNHOMES,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B48860126,B48860126|S-37097-00098,ingested,new,,,script,,signal-explorer,ing:S-37097-00098|Kenson Homes,Kenson Homes,Carson Creek,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B740f14bd,B740f14bd|S-37109-00062,ingested,new,,,script,,signal-explorer,ing:S-37109-00062|Key Builders Inc,Key Builders Inc,Ridge View Acres,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9e48c195,B9e48c195|S-37119-00037,ingested,new,,,script,,signal-explorer,ing:S-37119-00037|Knotts Builders,Knotts Builders,MONTAGE,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B78f30779,B78f30779|S-37179-00044,ingested,new,,,script,,signal-explorer,ing:S-37179-00044|Linnane Homes,Linnane Homes,Twin Lakes - Non-Lake Front,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bd8bdda43,Bd8bdda43|S-45091-00019,ingested,new,,,script,,signal-explorer,ing:S-45091-00019|LNR AIV LLC,LNR AIV LLC,Elizabeth,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc77f687d,Bc77f687d|S-37071-00055,ingested,new,,,script,,signal-explorer,ing:S-37071-00055|Madison Simmons Homes,Madison Simmons Homes,Eagle Park,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B13106e33,B13106e33|S-37071-00070,ingested,new,,,script,,signal-explorer,ing:S-37071-00070|Marley Homes Construction,Marley Homes Construction,Village At Parkside,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2fe7e858,B2fe7e858|S-37097-00178,ingested,new,,,script,,signal-explorer,ing:S-37097-00178|Mcgee Huntley,Mcgee Huntley,Harris Farms Townhomes,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B7a67e01d,B7a67e01d|S-37025-00129,ingested,new,,,script,,signal-explorer,ing:S-37025-00129|Meeting Street Homes & Communities,Meeting Street Homes & Communities,The Villas At Tucker'S Walk,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B3de17f41,B3de17f41|S-37071-00149,ingested,new,,,script,,signal-explorer,ing:S-37071-00149|metropolitan group,metropolitan group,Tower Crest Of Belmont,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bfa08d729,Bfa08d729|S-37097-00196,ingested,new,,,script,,signal-explorer,ing:S-37097-00196|Nest Homes,Nest Homes,Kennerly,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B4216c742,B4216c742|S-37025-00094,ingested,new,,,script,,signal-explorer,ing:S-37025-00094|NewStyle Communities,NewStyle Communities,Courtyards At Harrisburg,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Baa8144d9,Baa8144d9|S-37097-00179,ingested,new,,,script,,signal-explorer,ing:S-37097-00179|North State Development (with Madison Simmons Homes & Communities),North State Development (with Madison Simmons Homes & Communities),Meadow Springs,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B5a885d53,B5a885d53|S-37119-00246,ingested,new,,,script,,signal-explorer,ing:S-37119-00246|Nova Triad Homes,Nova Triad Homes,THE RAPIDS,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bb4cc846f,Bb4cc846f|S-45091-00056,ingested,new,,,script,,signal-explorer,ing:S-45091-00056|NW Lake Wylie,NW Lake Wylie,Mclean-South Shore,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2f9af5df,B2f9af5df|S-37025-00101,ingested,new,,,script,,signal-explorer,ing:S-37025-00101|OAKLAWN PROJECT I LLC,OAKLAWN PROJECT I LLC,Oaklawn Development,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B34476518,B34476518|S-37025-00151,ingested,new,,,script,,signal-explorer,ing:S-37025-00151|Orleans Homes,Orleans Homes,Christenbury Commons Townhomes,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bbab153cc,Bbab153cc|S-37071-00012,ingested,new,,,script,,signal-explorer,ing:S-37071-00012|P & C Homes LLC,P & C Homes LLC,Florida Avenue,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B307c9b82,B307c9b82|S-37025-00050,ingested,new,,,script,,signal-explorer,ing:S-37025-00050|Peachtree Residential,Peachtree Residential,Cumberland,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc044985a,Bc044985a|S-37071-00019,ingested,new,,,script,,signal-explorer,ing:S-37071-00019|PoP Homes,PoP Homes,Hemlock Avenue,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B6e468146,B6e468146|S-37097-00069,ingested,new,,,script,,signal-explorer,ing:S-37097-00069|Princeton Homes,Princeton Homes,Fernleaf,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bde831bcb,Bde831bcb|S-37071-00127,ingested,new,,,script,,signal-explorer,ing:S-37071-00127|Profile Homes,Profile Homes,Union Road Profile Homes,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B61f82408,B61f82408|S-45091-00104,ingested,new,,,script,,signal-explorer,ing:S-45091-00104|PROJECT HOMES LLC,PROJECT HOMES LLC,Maybree Meadows,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc591f42b,Bc591f42b|S-37025-00166,ingested,new,,,script,,signal-explorer,ing:S-37025-00166|RES NC RESTORATION LLC,RES NC RESTORATION LLC,Mclain Road,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B765f213f,B765f213f|S-37025-00081,ingested,new,,,script,,signal-explorer,ing:S-37025-00081|RIVER ROCK CONSTRUCTION LLC,RIVER ROCK CONSTRUCTION LLC,Roberta Crossing,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Be7ff9939,Be7ff9939|S-37119-00810,ingested,new,,,script,,signal-explorer,ing:S-37119-00810|savalex homes,savalex homes,CAMBRIDGE PARK TOWNHOMES,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B5be21d33,B5be21d33|S-37071-00072,ingested,new,,,script,,signal-explorer,ing:S-37071-00072|SPC PHASE TWO LLC,SPC PHASE TWO LLC,Springs Creek,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B22a9ca5d,B22a9ca5d|S-37159-00978,ingested,new,,,script,,signal-explorer,ing:S-37159-00978|Spencer Lane Construction,Spencer Lane Construction,Plat 11149 (Goodnight),,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B04e91042,B04e91042|S-37109-00108,ingested,new,,,script,,signal-explorer,ing:S-37109-00108|Springs at Westport,Springs at Westport,Springs At Westport Llc Ph 4,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B56c5d032,B56c5d032|S-45057-00058,ingested,new,,,script,,signal-explorer,ing:S-45057-00058|Steven R. Harper Construction,Steven R. Harper Construction,Hunt Ridge,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bbf2a0601,Bbf2a0601|S-37071-00074,ingested,new,,,script,,signal-explorer,ing:S-37071-00074|Thomas Construction & Restoration,Thomas Construction & Restoration,Cramerton Mills,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B235645b2,B235645b2|S-37179-00034,ingested,new,,,script,,signal-explorer,ing:S-37179-00034|Victory Builders of America,Victory Builders of America,Rural Buford / State Line,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9f629b25,B9f629b25|S-37071-00006,ingested,new,,,script,,signal-explorer,ing:S-37071-00006|Wilson Family Builders,Wilson Family Builders,Cramer Woods,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B1ca066a9,B1ca066a9|S-37097-00097,ingested,new,,,script,,signal-explorer,ing:S-37097-00097|Windstone Crossing Inc,Windstone Crossing Inc,Windstone At Weathers Creek,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2e2c4fdf,B2e2c4fdf|S-45091-00042,ingested,new,,,script,,signal-explorer,ing:S-45091-00042|Wjh LLC,Wjh LLC,Ebenezer Village,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:6738403,nb:pi:6738403|NL-A68BC26C,ingested,new,,,script,,signal-explorer,ing:NL-A68BC26C|,,Boone�s Addition No. 2,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:6724873,nb:pi:6724873|NL-6CD0F504,ingested,new,,,script,,signal-explorer,ing:NL-6CD0F504|,,BRAZOS BEND RANCH MODEL PARK AND COLLECTOR ROAD,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:10083176,nb:pi:10083176|NL-EF5ED202,ingested,new,,,script,,signal-explorer,ing:NL-EF5ED202|,,Fox Creek Village,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:10016774,nb:pi:10016774|NL-80CE1372,ingested,new,,,script,,signal-explorer,ing:NL-80CE1372|,,Southland Addition,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi:6733051,nb:pi:6733051|NL-AD0FDA34,ingested,new,,,script,,signal-explorer,ing:NL-AD0FDA34|,,WALTER BURTON LEGACY SUBDIVISION,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9d0cf76a,B9d0cf76a|S-48157-00203,ingested,new,,,script,,signal-explorer,ing:S-48157-00203|518SCR Ltd,518SCR Ltd,Southlake,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B5a3abb6f,B5a3abb6f|S-48201-01143,ingested,new,,,script,,signal-explorer,ing:S-48201-01143|Arcada Homes LLC,Arcada Homes LLC,Old Yale Villas,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B7905739d,B7905739d|S-48201-00742,ingested,new,,,script,,signal-explorer,ing:S-48201-00742|Azul Houses,Azul Houses,Azul Homes 2nd,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9505086d,B9505086d|S-48167-00138,ingested,new,,,script,,signal-explorer,ing:S-48167-00138|Bayway Homes,Bayway Homes,Peacock Isles Sub,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B485615d9,B485615d9|S-48339-00079,ingested,new,,,script,,signal-explorer,ing:S-48339-00079|BRICKLAND HOMES,BRICKLAND HOMES,Chambers Creek,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B3a69d0ae,B3a69d0ae|S-48339-00316,ingested,new,,,script,,signal-explorer,ing:S-48339-00316|CamiSull 50 LLC,CamiSull 50 LLC,North Meadows,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Beb95ff1d,Beb95ff1d|S-48339-00015,ingested,new,,,script,,signal-explorer,ing:S-48339-00015|Carothers Executive Homes,Carothers Executive Homes,Kings Colony,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B5931fbc5,B5931fbc5|S-48339-00047,ingested,new,,,script,,signal-explorer,ing:S-48339-00047|CC SCOA III LP,CC SCOA III LP,The Highlands,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B0ffc3ed7,B0ffc3ed7|S-48157-00121,ingested,new,,,script,,signal-explorer,ing:S-48157-00121|Charleston CMI Ltd,Charleston CMI Ltd,Charleston Heights,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B0ce91043,B0ce91043|S-48157-00235,ingested,new,,,script,,signal-explorer,ing:S-48157-00235|Clarity Homes,Clarity Homes,Fulshear Lakes Creekside,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9f862d06,B9f862d06|S-48201-00673,ingested,new,,,script,,signal-explorer,ing:S-48201-00673|Contempo Builder,Contempo Builder,Palmi,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Ba3334ce9,Ba3334ce9|S-48167-00047,ingested,new,,,script,,signal-explorer,ing:S-48167-00047|Cp Ml 2024-Trm-SFR LLC,Cp Ml 2024-Trm-SFR LLC,Saltgrass Crossing,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B001f7f9b,B001f7f9b|S-48039-00043,ingested,new,,,script,,signal-explorer,ing:S-48039-00043|CW-Audubon LLC,CW-Audubon LLC,Creekhaven,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B93b45b18,B93b45b18|S-48201-00033,ingested,new,,,script,,signal-explorer,ing:S-48201-00033|DFC CYPRESS LLC,DFC CYPRESS LLC,Cypress Green,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bd9063c28,Bd9063c28|S-48339-00092,ingested,new,,,script,,signal-explorer,ing:S-48339-00092|DSLD Homes,DSLD Homes,Two Step Farm,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2b1087db,B2b1087db|S-48339-00039,ingested,new,,,script,,signal-explorer,ing:S-48339-00039|Dunhill Builders (DH Homes),Dunhill Builders (DH Homes),High Meadow West,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B98f66e69,B98f66e69|S-48201-01581,ingested,new,,,script,,signal-explorer,ing:S-48201-01581|EUROPA HOMES,EUROPA HOMES,Buckingham Place Estates,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B63ed8fb5,B63ed8fb5|S-48339-00160,ingested,new,,,script,,signal-explorer,ing:S-48339-00160|First America Homes,First America Homes,Cielo,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9480c03b,B9480c03b|S-48339-00076,ingested,new,,,script,,signal-explorer,ing:S-48339-00076|FURLONG INC,FURLONG INC,Lake Conroe Hills,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B42c8a6f0,B42c8a6f0|S-48339-00381,ingested,new,,,script,,signal-explorer,ing:S-48339-00381|HCH SANTA FE LLC,HCH SANTA FE LLC,The Enclave At Spring Branch,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B466150a5,B466150a5|S-48039-00032,ingested,new,,,script,,signal-explorer,ing:S-48039-00032|Heritage Homes (Lake Jackson),Heritage Homes (Lake Jackson),Heritage Oaks,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2c8adcfa,B2c8adcfa|S-48201-00174,ingested,new,,,script,,signal-explorer,ing:S-48201-00174|highland homes,highland homes,Bridgeland Central,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B1bc90f8c,B1bc90f8c|S-48339-00086,ingested,new,,,script,,signal-explorer,ing:S-48339-00086|HOMES BY ATH LLC,HOMES BY ATH LLC,Arrowhead Lakes,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B27b70e5b,B27b70e5b|S-48201-00951,ingested,new,,,script,,signal-explorer,ing:S-48201-00951|Houston Habitat for Humanity,Houston Habitat for Humanity,Anderson Homes,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B8ea0abe2,B8ea0abe2|S-48039-00168,ingested,new,,,script,,signal-explorer,ing:S-48039-00168|HOWARD STREET CONDOS LP,HOWARD STREET CONDOS LP,Palm Point Sd,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B8e199c05,B8e199c05|S-48339-00232,ingested,new,,,script,,signal-explorer,ing:S-48339-00232|J. Patrick Homes,J. Patrick Homes,Redbird Meadows,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bf5327716,Bf5327716|S-48339-00051,ingested,new,,,script,,signal-explorer,ing:S-48339-00051|Jamestown Estate Homes,Jamestown Estate Homes,Grand Central Park,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bd855f41f,Bd855f41f|S-48339-00099,ingested,new,,,script,,signal-explorer,ing:S-48339-00099|Kendall Homes,Kendall Homes,Rose Hill Estates,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B8d1a4676,B8d1a4676|S-48201-01183,ingested,new,,,script,,signal-explorer,ing:S-48201-01183|LEGION CUSTOM HOME BUILDERS LLC,LEGION CUSTOM HOME BUILDERS LLC,Martin Villas,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc111aa8e,Bc111aa8e|S-48201-00402,ingested,new,,,script,,signal-explorer,ing:S-48201-00402|Liberty Home Builders,Liberty Home Builders,Anderson Lake,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bf46c61a3,Bf46c61a3|S-48201-00343,ingested,new,,,script,,signal-explorer,ing:S-48201-00343|Lob West Inc,Lob West Inc,Oakberry Trails,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B6395452b,B6395452b|S-48339-00016,ingested,new,,,script,,signal-explorer,ing:S-48339-00016|LOOMIS HOMES INC,LOOMIS HOMES INC,Walden,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B1332e562,B1332e562|S-48339-00230,ingested,new,,,script,,signal-explorer,ing:S-48339-00230|MADISON BEND LTD,MADISON BEND LTD,Madison Bend,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Be8a6c6b4,Be8a6c6b4|S-48201-01313,ingested,new,,,script,,signal-explorer,ing:S-48201-01313|Marbella Homes LLC,Marbella Homes LLC,Marbella At Holman,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2443cd41,B2443cd41|S-48201-00630,ingested,new,,,script,,signal-explorer,ing:S-48201-00630|McVaugh Custom Homes,McVaugh Custom Homes,Royal Oaks Landing,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Ba6c53f62,Ba6c53f62|S-48201-00469,ingested,new,,,script,,signal-explorer,ing:S-48201-00469|Megatel Homes,Megatel Homes,Saint Tropez,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bb3db7a5f,Bb3db7a5f|S-48201-01518,ingested,new,,,script,,signal-explorer,ing:S-48201-01518|MTY Builders,MTY Builders,Paul Quinn Crossing,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B7d789c9d,B7d789c9d|S-48201-00005,ingested,new,,,script,,signal-explorer,ing:S-48201-00005|Newland Communities,Newland Communities,Elyson,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9feda689,B9feda689|S-48201-00764,ingested,new,,,script,,signal-explorer,ing:S-48201-00764|ORACLE TIDWELL ELLA LP,ORACLE TIDWELL ELLA LP,Commons At Ella Forest,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B3cd54f8b,B3cd54f8b|S-48039-00051,ingested,new,,,script,,signal-explorer,ing:S-48039-00051|Peltier Builders,Peltier Builders,Woodshore,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B7da7538b,B7da7538b|S-48157-00025,ingested,new,,,script,,signal-explorer,ing:S-48157-00025|PHHOU - SC 103 LLC,PHHOU - SC 103 LLC,Stonecreek Estates,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B64c82736,B64c82736|S-48039-00004,ingested,new,,,script,,signal-explorer,ing:S-48039-00004|POMONA HD SPECIALTY LLC,POMONA HD SPECIALTY LLC,Pomona,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bba61e536,Bba61e536|S-48157-00277,ingested,new,,,script,,signal-explorer,ing:S-48157-00277|Psalms Fine Homes,Psalms Fine Homes,Monet Estates,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bf34f1b5e,Bf34f1b5e|S-48339-00089,ingested,new,,,script,,signal-explorer,ing:S-48339-00089|Ravenna Homes,Ravenna Homes,Audubon Heron Run,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bdc8487af,Bdc8487af|S-48039-00063,ingested,new,,,script,,signal-explorer,ing:S-48039-00063|Savannah Plantation Homes,Savannah Plantation Homes,Lincoln Park,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B922cce8b,B922cce8b|S-48339-00033,ingested,new,,,script,,signal-explorer,ing:S-48339-00033|Schenck Builders,Schenck Builders,April Sound,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Be3d928ec,Be3d928ec|S-48339-00277,ingested,new,,,script,,signal-explorer,ing:S-48339-00277|Signorelli Company,Signorelli Company,Granger Pines,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9497b102,B9497b102|S-48167-00048,ingested,new,,,script,,signal-explorer,ing:S-48167-00048|Sterling Builders,Sterling Builders,Sterling Creek,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B6cceb57c,B6cceb57c|S-48339-00262,ingested,new,,,script,,signal-explorer,ing:S-48339-00262|STOECKER CORP,STOECKER CORP,The Lakes At Crockett Martin,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Be95c5541,Be95c5541|S-48201-00509,ingested,new,,,script,,signal-explorer,ing:S-48201-00509|STONEMANOR HOMES,STONEMANOR HOMES,Sur,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B455e89ae,B455e89ae|S-48157-00134,ingested,new,,,script,,signal-explorer,ing:S-48157-00134|Sullivan Brothers Family of Companies,Sullivan Brothers Family of Companies,Fulshear Lakes Hillside,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bdf7a130a,Bdf7a130a|S-48201-00977,ingested,new,,,script,,signal-explorer,ing:S-48201-00977|SZQ Properties,SZQ Properties,Highland Heights Place,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bbc8d3584,Bbc8d3584|S-48339-00077,ingested,new,,,script,,signal-explorer,ing:S-48339-00077|Terrenos Houston,Terrenos Houston,Deerwood,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2c745112,B2c745112|S-48339-00229,ingested,new,,,script,,signal-explorer,ing:S-48339-00229|TIPLER Group,TIPLER Group,Pine Island At Woodforest,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B321dec33,B321dec33|S-48157-00040,ingested,new,,,script,,signal-explorer,"ing:S-48157-00040|Tphtl Rogers, LLC","Tphtl Rogers, LLC",Pecan Ridge,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B95bb8e33,B95bb8e33|S-48201-00078,ingested,new,,,script,,signal-explorer,ing:S-48201-00078|TPHTM 529 LLC,TPHTM 529 LLC,Grand Mason,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B603d2be0,B603d2be0|S-48039-00001,ingested,new,,,script,,signal-explorer,ing:S-48039-00001|WS4 HOMES,WS4 HOMES,Bar X Ranch,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B054f7a7f,B054f7a7f|S-48201-01232,ingested,new,,,script,,signal-explorer,ing:S-48201-01232|ZOOM HOMES LLC,ZOOM HOMES LLC,Tuskegee Estates,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:19399458,nb:pi_raleigh:19399458|NL-E3EBCD98,ingested,new,,,script,,signal-explorer,ing:NL-E3EBCD98|,,1669 COLLINS MOUNTAIN RD CHAPEL HILL NC 27516,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:19550785,nb:pi_raleigh:19550785|NL-AC4D6D03,ingested,new,,,script,,signal-explorer,ing:NL-AC4D6D03|,,6603 HIGH ROCK RD EFLAND NC 27243,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:14950015,nb:pi_raleigh:14950015|NL-2F59956B,ingested,new,,,script,,signal-explorer,ing:NL-2F59956B|,,Belmont Subdivision,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:24073103,nb:pi_raleigh:24073103|NL-892336EE,ingested,new,,,script,,signal-explorer,ing:NL-892336EE|,,Bourdon Highlands,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:24074959,nb:pi_raleigh:24074959|NL-5C9622B3,ingested,new,,,script,,signal-explorer,ing:NL-5C9622B3|,,Courtyards at Oak Grove II,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:484265,nb:pi_raleigh:484265|NL-5D76E315,ingested,new,,,script,,signal-explorer,ing:NL-5D76E315|,,DSLC - 2321 NEW BERN TOWNHOMES,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:484474,nb:pi_raleigh:484474|NL-3B2CD833,ingested,new,,,script,,signal-explorer,ing:NL-3B2CD833|,,DSLC - DURHAM DR TOWNHOMES,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:484477,nb:pi_raleigh:484477|NL-7488BEE3,ingested,new,,,script,,signal-explorer,ing:NL-7488BEE3|,,DSLC - EVORA,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:484146,nb:pi_raleigh:484146|NL-D265EB0B,ingested,new,,,script,,signal-explorer,ing:NL-D265EB0B|,,DSLC - Spring Arces,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:484292,nb:pi_raleigh:484292|NL-FF651DC9,ingested,new,,,script,,signal-explorer,ing:NL-FF651DC9|,,DSLC - WINDY WOODS SUBDIVISION,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:502508,nb:pi_raleigh:502508|NL-EA8FFAE4,ingested,new,,,script,,signal-explorer,ing:NL-EA8FFAE4|,,Falls Lake Sanctuary,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:24294427,nb:pi_raleigh:24294427|NL-A3808E71,ingested,new,,,script,,signal-explorer,ing:NL-A3808E71|,,Morgan Meadows: Prelim,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:502411,nb:pi_raleigh:502411|NL-95220192,ingested,new,,,script,,signal-explorer,ing:NL-95220192|,,NC 42 Subdivision,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:10699073,nb:pi_raleigh:10699073|NL-9485809C,ingested,new,,,script,,signal-explorer,ing:NL-9485809C|,,New Hope Overlook First Plat Extension,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:1408273,nb:pi_raleigh:1408273|NL-986D461E,ingested,new,,,script,,signal-explorer,ing:NL-986D461E|,,Purnell Ridge,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:19551195,nb:pi_raleigh:19551195|NL-73B69A25,ingested,new,,,script,,signal-explorer,ing:NL-73B69A25|,,Subdivision - Exempt SUB26-0107,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:502412,nb:pi_raleigh:502412|NL-A75A7901,ingested,new,,,script,,signal-explorer,ing:NL-A75A7901|,,Willow Spring Sanctuary,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:508159,nb:pi_raleigh:508159|NL-6D197FF1,ingested,new,,,script,,signal-explorer,ing:NL-6D197FF1|,,WILLOW SPRINGS SANCTUARY,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,nb:pi_raleigh:508140,nb:pi_raleigh:508140|NL-2A1D50B7,ingested,new,,,script,,signal-explorer,ing:NL-2A1D50B7|,,Willow Springs Subdivision Ph 2,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B0e6ea993,B0e6ea993|S-37101-10109,ingested,new,,,script,,signal-explorer,ing:S-37101-10109|Barringer Homes,Barringer Homes,Hinnant Farm East Ph 1,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B77128743,B77128743|S-37183-35052,ingested,new,,,script,,signal-explorer,ing:S-37183-35052|BLUE HERON SIGNATURE HOMES LLC,BLUE HERON SIGNATURE HOMES LLC,Sanctuary At Falls Lake,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bc4c399ff,Bc4c399ff|S-37069-05006,ingested,new,,,script,,signal-explorer,ing:S-37069-05006|Bounty Construction,Bounty Construction,Marshall Landing,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B1fbb1e17,B1fbb1e17|S-37069-00084,ingested,new,,,script,,signal-explorer,ing:S-37069-00084|BRANDYWINE HOMES INC,BRANDYWINE HOMES INC,Sanders Grove,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B16ef3144,B16ef3144|S-37069-00085,ingested,new,,,script,,signal-explorer,ing:S-37069-00085|Braswell Custom Homes,Braswell Custom Homes,Sorrell Oaks,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B52b6b612,B52b6b612|S-37101-10095,ingested,new,,,script,,signal-explorer,ing:S-37101-10095|CARROLL CONSTRUCTION HOMES,CARROLL CONSTRUCTION HOMES,Graham'S Place Ph 1,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bd961b1ac,Bd961b1ac|S-37183-70058,ingested,new,,,script,,signal-explorer,ing:S-37183-70058|CATES BUILDING INC,CATES BUILDING INC,Shadow Ridge,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bccd6f645,Bccd6f645|S-37183-15048,ingested,new,,,script,,signal-explorer,ing:S-37183-15048|Chamberlain Homes,Chamberlain Homes,Old Mill Village - Lot5,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Becd7ccb8,Becd7ccb8|S-37101-05138,ingested,new,,,script,,signal-explorer,ing:S-37101-05138|Chesapeake Homes,Chesapeake Homes,Highgate Ph 5,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bd434c158,Bd434c158|S-37063-10013,ingested,new,,,script,,signal-explorer,ing:S-37063-10013|Copper Builders,Copper Builders,The Grove At Gordon St/Ph01-04,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B573beaa2,B573beaa2|S-37069-00077,ingested,new,,,script,,signal-explorer,ing:S-37069-00077|Davson Custom Homes Company,Davson Custom Homes Company,Pilot Ridge,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bad01c8a6,Bad01c8a6|S-37069-00050,ingested,new,,,script,,signal-explorer,ing:S-37069-00050|FIDELIS CONSTRUCTION INC,FIDELIS CONSTRUCTION INC,Huntsburg,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bff0d9da4,Bff0d9da4|S-37037-00007,ingested,new,,,script,,signal-explorer,ing:S-37037-00007|Fitch Creations,Fitch Creations,Bradford Place,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2c8fe2da,B2c8fe2da|S-37101-00093,ingested,new,,,script,,signal-explorer,ing:S-37101-00093|Fleming Homes,Fleming Homes,Dogeye Ph 2,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B07439bc1,B07439bc1|S-37183-05086,ingested,new,,,script,,signal-explorer,ing:S-37183-05086|Future Homes Inc. By Jim Thompson,Future Homes Inc. By Jim Thompson,The Preserve At Holland,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2cbb9b9a,B2cbb9b9a|S-37101-05195,ingested,new,,,script,,signal-explorer,ing:S-37101-05195|Gammon Communities,Gammon Communities,Oak Tree Townhomes,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2ba4b4ae,B2ba4b4ae|S-37183-70050,ingested,new,,,script,,signal-explorer,ing:S-37183-70050|GARMAN HOMES LLC,GARMAN HOMES LLC,Ponder,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Ba32cafcc,Ba32cafcc|S-37183-00054,ingested,new,,,script,,signal-explorer,ing:S-37183-00054|GEMSTONE HOMES LLC,GEMSTONE HOMES LLC,Mclaurin Farm,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bdd652918,Bdd652918|S-37101-10036,ingested,new,,,script,,signal-explorer,ing:S-37101-10036|GLENWOOD HOMES LLC,GLENWOOD HOMES LLC,Carolina Landing Ph 2 Sec 1,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bcf9dcf9d,Bcf9dcf9d|S-37069-00052,ingested,new,,,script,,signal-explorer,ing:S-37069-00052|Grand Tradition,Grand Tradition,Kettle Creek,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bcf9dcf9d,Bcf9dcf9d|S-37183-45019,ingested,new,,,script,,signal-explorer,ing:S-37183-45019|GRAND TRADITION LLC,GRAND TRADITION LLC,Pearl Street Twnhms Corr,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B5115c1e6,B5115c1e6|NL-3418D0F7,ingested,new,,,script,,signal-explorer,ing:NL-3418D0F7|GreyHill Development (Greyson Berry),GreyHill Development (Greyson Berry),,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9e92117e,B9e92117e|S-37037-00067,ingested,new,,,script,,signal-explorer,ing:S-37037-00067|HHHunt,HHHunt,Summit At Morgan,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bd00698cb,Bd00698cb|S-37037-00054,ingested,new,,,script,,signal-explorer,ing:S-37037-00054|HOMES BY DICKERSON INC,HOMES BY DICKERSON INC,Parkland Dr,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bff487e4e,Bff487e4e|S-37183-05082,ingested,new,,,script,,signal-explorer,"ing:S-37183-05082|ICG Homes, LLC","ICG Homes, LLC",Summerlin Estates,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B2ead53cb,B2ead53cb|S-37101-10064,ingested,new,,,script,,signal-explorer,"ing:S-37101-10064|Ken Harvey Homes, L.L.C.","Ken Harvey Homes, L.L.C.",Earp Farm West,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9b53b451,B9b53b451|S-37069-00042,ingested,new,,,script,,signal-explorer,ing:S-37069-00042|LAWRENCE HOMES,LAWRENCE HOMES,Harvest View Estates,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B71e84f82,B71e84f82|S-37183-35022,ingested,new,,,script,,signal-explorer,ing:S-37183-35022|LEGACY CUSTOM HOMES INC,LEGACY CUSTOM HOMES INC,Grant Avenue Townhomes,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B60ea7f31,B60ea7f31|S-37069-05013,ingested,new,,,script,,signal-explorer,ing:S-37069-05013|LILIUM HOMES INC,LILIUM HOMES INC,Royale,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bcf120d6f,Bcf120d6f|S-37101-10149,ingested,new,,,script,,signal-explorer,ing:S-37101-10149|MAGGIE WAY LLC,MAGGIE WAY LLC,Maggie Way Ph 4,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B5c33c373,B5c33c373|S-37101-05310,ingested,new,,,script,,signal-explorer,ing:S-37101-05310|McKee Homes,McKee Homes,"The Walk @ East Village Ph 4A,4B,4C",,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B26d49fda,B26d49fda|S-37069-00053,ingested,new,,,script,,signal-explorer,ing:S-37069-00053|McKinley Homes,McKinley Homes,Kinsley,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bb3c1eee0,Bb3c1eee0|S-37101-05295,ingested,new,,,script,,signal-explorer,ing:S-37101-05295|National Home Corporation,National Home Corporation,The Reserve At Four Oaks,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B0ce3d1ec,B0ce3d1ec|S-37037-00019,ingested,new,,,script,,signal-explorer,ing:S-37037-00019|Prewitt-Douglas Custom Homes,Prewitt-Douglas Custom Homes,Chapel Ridge,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Ba343e280,Ba343e280|S-37085-05026,ingested,new,,,script,,signal-explorer,ing:S-37085-05026|Reese Construction,Reese Construction,Cotton Farms,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B0b738d33,B0b738d33|S-37069-00013,ingested,new,,,script,,signal-explorer,ing:S-37069-00013|Satterwhite Construction,Satterwhite Construction,Brannon Manor,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B5d5f982a,B5d5f982a|S-37183-60049,ingested,new,,,script,,signal-explorer,"ing:S-37183-60049|SUPERIOR CUSTOM BUILDERS, INC","SUPERIOR CUSTOM BUILDERS, INC",Stonegate At St Andrews,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B01cdc8e2,B01cdc8e2|S-37037-00022,ingested,new,,,script,,signal-explorer,ing:S-37037-00022|The Tuscan Group,The Tuscan Group,Chestnut Creek,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Bbda1e686,Bbda1e686|S-37101-00198,ingested,new,,,script,,signal-explorer,ing:S-37101-00198|TLE Homes,TLE Homes,Riley Glenn,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B5ee30448,B5ee30448|NL-57BA5698,ingested,new,,,script,,signal-explorer,ing:NL-57BA5698|Triangle Wholesale Buyer (Olurinmade),Triangle Wholesale Buyer (Olurinmade),3332A S Alston Detached Rowhouses 02,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,Baacb49c5,Baacb49c5|S-37183-35011,ingested,new,,,script,,signal-explorer,ing:S-37183-35011|WARDSON CONSTRUCTION INC,WARDSON CONSTRUCTION INC,Carriage Farm,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B25fd3e95,B25fd3e95|S-37069-00065,ingested,new,,,script,,signal-explorer,ing:S-37069-00065|West Homes,West Homes,Oak Park,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9064c11c,B9064c11c|S-37119-00746,ingested,new,,,script,,signal-explorer,ing:S-37119-00746|Four Corners of Charlotte,Four Corners of Charlotte,LONG CREEK,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B3402dfe7,B3402dfe7|S-37159-00084,ingested,new,,,script,,signal-explorer,ing:S-37159-00084|Prespro Homes,Prespro Homes,Map Of The L.J. Kluttz Farm,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B712d0d52,B712d0d52|NL-9AD0688D,ingested,new,,,script,,signal-explorer,"ing:NL-9AD0688D|Brookfield (Brookfield City Place LLC, master developer)","Brookfield (Brookfield City Place LLC, master developer)",Gardenlight City Place Sec 2,,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B74410a88,B74410a88|S-37085-05070,ingested,new,,,script,,signal-explorer,ing:S-37085-05070|New Home Inc,New Home Inc,Plat 2026-667 (Day),,2026-12-16,2026-12-16T23:37:10Z,2
+2026-12-16,B9252caf6,B9252caf6|S-37183-30047,ingested,new,,,script,,signal-explorer,ing:S-37183-30047|Raleigh Custom Homes Inc.,Raleigh Custom Homes Inc.,Wellington Reserve,,2026-12-16,2026-12-16T23:37:10Z,2
