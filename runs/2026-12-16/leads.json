@@ -5859,7 +5859,7 @@
 "stage": "Checking",
 "pattern": "LOTS_UNKNOWN",
 "owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
+"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6155,7 +6155,7 @@
 "stage": "Checking",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6982,7 +6982,7 @@
 "stage": "Checking",
 "pattern": "LOTS_UNKNOWN",
 "owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
+"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7101,7 +7101,7 @@
 "stage": "Checking",
 "pattern": "LOTS_UNKNOWN",
 "owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
+"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7219,7 +7219,7 @@
 "stage": "Checking",
 "pattern": "LOTS_UNKNOWN",
 "owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
+"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7393,9 +7393,9 @@
 "date": "2026-08-25",
 "lots": "",
 "stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7406,8 +7406,8 @@
 "why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "pass",
+"why": "97 lots"
 },
 "not_financed": {
 "result": "pass",
@@ -7810,7 +7810,7 @@
 "stage": "Checking",
 "pattern": "LOTS_UNKNOWN",
 "owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
+"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
