@@ -274,7 +274,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 def loaded_projects(date):
     """[{signal_id, id, builder, builder_id, project, site_code, kind, filed, label}] for every Radar lead loaded to the
     Allocation Pool or waiting at its HubSpot gate (D-035; newest runs/<d>/radar-loaded.json on or before date), with its
-    stage facts from lead-triage.json."""
+    stage facts from lead-triage.json; and every approved call-list project (the Signal Explorer's one file)."""
     def newest(name):
         c = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", name)) if x.split(os.sep)[-2] <= date)
         return json.load(open(c[-1], encoding="utf-8")) if c else {}
@@ -290,6 +290,23 @@ def loaded_projects(date):
         out.append({"signal_id": f"AO-{b_id}-{r['site_code']}", "id": r["id"], "builder": r.get("builder_on_board") or r["builder"],
                     "project": r.get("project", ""), "site_code": r["site_code"], "kind": t.get("kind", ""),
                     "filed": t.get("date", ""), "label": t.get("date_label", "")})
+    # one door (Ryan, 2026-12-16, "combines all together into 1"): a call-list project Ryan approved on the Radar (id
+    # cl:<site_code>|<builder>) gets its Lead the same way, from the Signal Explorer's one project file; never one already
+    # allocated to a rep (it keeps its rep history)
+    import signal_explorer as SE
+    seen = {p["signal_id"] for p in out}
+    for r in SE.load(date):
+        if not (r.get("approve_id", "").startswith("cl:") and r.get("approved_at") and r.get("allocated") == "none"
+                and r.get("step") in ("Pool", "Needs HubSpot") and r.get("builder_id") and r.get("site_code")):
+            continue
+        k = f"AO-{r['builder_id']}-{r['site_code']}"
+        if k in seen:
+            continue
+        seen.add(k)
+        st = (r.get("stage") or "").lower()
+        out.append({"signal_id": k, "id": r["approve_id"], "builder": r["builder"], "project": r.get("project", ""),
+                    "site_code": r["site_code"], "kind": "Finished lots" if "plat" in st else "Land development",
+                    "filed": r.get("filed", ""), "label": "Plat recorded" if "plat" in st else "Plan filed" if "plan" in st else ""})
     return out
 
 

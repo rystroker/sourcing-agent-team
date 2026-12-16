@@ -280,16 +280,20 @@ def ranked_lead(r):
 
 def ranked_results(date, APR, src=None):
     """Engine rows for ranked projects. Approval is Ryan's Radar click on this id (same gate as any lead). HubSpot gate:
-    a company and a contact on record (the release adds the Lead; D-035)."""
+    a company, a contact and the project's Lead on record (the release makes the Lead; D-035)."""
     import facts as F, registry as REG
     src = src or contact_sources(date)
+    import release_creates as RC
+    LED, DONE = RC.ledger(), ("created", "verified", "linked", "owner_set")
     out = []
     for r in ranked_rows(date):
         x = ranked_lead(r)
         cid = REG.best_company(name=x["builder"], hubspot_id=x["company_hint"] or None) or x["company_hint"]
         wg = F.web_gate(x["builder"], cid or None, date)
         c = contact_any(x["builder"], cid, src)
-        miss = [m for m, ok in (("company", bool(cid)), ("contact", bool(c))) if not ok]
+        # D-035: the company, a contact and the project's Lead (made by the release, hubspot_sync.loaded_projects)
+        lk = f"AO-{REG.resolve(name=x['builder']) or ''}-{x['site_code']}"
+        miss = [m for m, ok in (("company", bool(cid)), ("contact", bool(c)), ("Lead", (LED.get(lk) or {}).get("status") in DONE)) if not ok]
         ctx = {"contact": c, "web": (wg[0], wg[1]), "tried": "", "approved": x["id"] in APR,
                "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False}
         o, step = evaluate(x, ctx)

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """The one door (Ryan, 2026-12-16: "way too much iteration ... older, past project decisions are affecting the new gate
 process"; plan "one door", agreed by the System Engineer and the GTM Strategist). runs/<d>/pool.json holds one row per
-project, from the gate engine only (runs/<d>/gates.json: Radar leads and every call-list project), and every consumer
-reads it: the Allocation Pool board, load_picks.py, rough.py's refill. Nothing reaches a rep around it.
+project, from the Signal Explorer's one project file (scripts/signal_explorer.py: Radar leads and every call-list project,
+deduped, with the gate engine's verdict and who it was allocated to), and every consumer reads it: the Allocation Pool board, load_picks.py, rough.py's refill. Nothing reaches a rep around it.
 
-  offer         yes when the engine's step is "Pool" (approved on the Radar, every gate passed, HubSpot in place)
+  offer         yes when the engine's step is "Pool" (approved on the Radar, every gate passed, HubSpot in place) and the
+                project was never allocated to a rep (Ryan, 2026-12-16: "Do not treat those separtely unless they've already
+                been allocated to a rep either currently or in the past"); else hold "allocated: current|past (rep)"
   hold          the step that holds it otherwise ("held: timely", "your approval", "Needs HubSpot", ...)
   passes_free   every free gate passes and a contact is on file (what a builder already in a Rough is checked against;
                 its approval came from Ryan's pick before the cutover)
@@ -39,13 +41,17 @@ def build(gates_rows, resolve=None, builder_id=None):
         G = g.get("gates") or {}
         held_free = [k for k in PRE if (G.get(k) or {}).get("result") == "held"]
         contact = (G.get("contact_on_file") or {}).get("result") == "pass"
+        alloc = g.get("allocated") or "none"   # Ryan, 2026-12-16: a project allocated to a rep, now or before, is never re-offered
+        offer = g.get("step") == "Pool" and alloc == "none"
         site = g.get("site_code") or (g["id"].split(":", 1)[1].split("|", 1)[0] if str(g["id"]).startswith("cl:") else "")
         out.append({"key": f"{site}|{g.get('builder', '')}" if site else g["id"], "lead_id": g["id"], "origin": g.get("origin", "lead"),
                     "builder": g.get("builder", ""), "builder_id": builder_id(g.get("builder", "")),
                     "company_id": g.get("company_id") or resolve(g.get("builder", ""), ""),
                     "project": g.get("project", ""), "site_code": site, "metro": g.get("metro", ""), "lots": g.get("lots"),
                     "rank": g.get("rank", ""), "order": i, "step": g.get("step", ""),
-                    "offer": "yes" if g.get("step") == "Pool" else "no", "hold": "" if g.get("step") == "Pool" else g.get("step", ""),
+                    "allocated": alloc, "rep": g.get("rep", ""),
+                    "offer": "yes" if offer else "no",
+                    "hold": "" if offer else (f"allocated: {alloc} ({g.get('rep', '')})" if alloc != "none" else g.get("step") or "not scored"),
                     "passes_free": bool(not held_free and contact), "free_hold": (held_free[0] if held_free else ("" if contact else "contact_on_file")),
                     "approved_at": g.get("approved_at", ""), "offer_builder": False})
     best = {}
@@ -83,16 +89,16 @@ def bid(name):
         return F.bkey(name)
 
 
-def run(date, out_dir=None):
-    gp = os.path.join(ROOT, "runs", date, "gates.json")
-    G = json.load(open(gp, encoding="utf-8"))["rows"]
-    import registry as REG
+def run(date, out_dir=None, gates_path=None):
+    """pool.json from the Signal Explorer's one project file (signal_explorer.py: both sources, deduped, with allocation)."""
+    import registry as REG, signal_explorer as SE
+    G = [{**r, "id": r["approve_id"]} for r in SE.run(date, gates_path, out_dir)]
     rows = build(G, resolve=lambda b, h="": REG.best_company(name=b, hubspot_id=h or None) or h or "", builder_id=bid)
     d = out_dir or os.path.join(ROOT, "runs", date)
     os.makedirs(d, exist_ok=True)
     summ = {"date": date, "projects": len(rows), "offer_yes": sum(r["offer"] == "yes" for r in rows),
             "builders_offered": sum(r["offer_builder"] for r in rows),
-            "holds": dict(collections.Counter((r["hold"] or "offered").split(":")[0] if r["hold"].startswith("held") else (r["hold"] or "offered") for r in rows).most_common())}
+            "holds": dict(collections.Counter((r["hold"] or "offered").split(" (")[0] if r["hold"].startswith(("held", "allocated")) else (r["hold"] or "offered") for r in rows).most_common())}
     json.dump({**summ, "rows": rows}, open(os.path.join(d, "pool.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     return summ, rows
 
@@ -168,6 +174,8 @@ def self_test():
     ok &= not rows[3]["passes_free"] and rows[3]["free_hold"] == "timely"
     ok &= not rows[4]["passes_free"] and rows[4]["free_hold"] == "contact_on_file"
     ok &= rows[0]["key"] == "S1|A" and rows[2]["key"] == "x1"
+    al = build([{**g("cl:S5|E", "E", "Pool", "1"), "allocated": "past", "rep": "mike"}])[0]
+    ok &= al["offer"] == "no" and al["hold"] == "allocated: past (mike)" and not al["offer_builder"]
     print("pool self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
