@@ -1004,7 +1004,7 @@
    "flag": "LLC NAME: CHECK PARENT"
   },
   "gate_engine": {
-   "mode": "shadow",
+   "mode": "live",
    "steps": [
     {
      "id": "timely",
@@ -1038,16 +1038,16 @@
      "path": "HubSpot MCP first, then Keenan's tab"
     },
     {
-     "id": "paid_lookup",
-     "when": "before_approval",
-     "cost": "paid",
-     "path": "Elementix",
-     "needs": "gates 1-5 all pass and no contact on file"
-    },
-    {
      "id": "approval",
      "when": "approval",
      "cost": "free"
+    },
+    {
+     "id": "paid_lookup",
+     "when": "after_approval",
+     "cost": "paid",
+     "path": "Elementix",
+     "needs": "Ryan's click, every gate passes, no contact on file; the last step before release to the Pool"
     },
     {
      "id": "hubspot",
@@ -1077,8 +1077,9 @@
    "expected_diffs": [
     "suggest: today no -> engine yes",
     "web:",
-    "waits until gates 1-5 pass",
-    "Needs HubSpot"
+    "waits until every gate passes",
+    "Needs HubSpot",
+    "after your approval"
    ],
    "radar": "engine",
    "ready_requires": [
