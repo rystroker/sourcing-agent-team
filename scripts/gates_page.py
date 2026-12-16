@@ -223,7 +223,7 @@ def model(G, L, prev):
             "prev": (prev or {}).get("built_at", ""), "checks": checks(G, L)}, cur
 
 
-CSS = """.tabs{background:var(--card);border-bottom:1px solid var(--line)}.tabs .wrap{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:0;background:none;padding:10px 12px;font:600 14px Inter;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent}.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand)}details.gd{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:4px 14px}details.gd>summary{cursor:pointer;font:600 15px Inter;padding:8px 0}details.gd dl{margin:0 0 8px}details.gd dt{font:600 12.5px Inter;color:var(--ink2);margin-top:8px}details.gd dd{margin:2px 0 0;font-size:14px;line-height:1.45}
+CSS = """.tabs{background:var(--card);border-bottom:1px solid var(--line)}.tabs .wrap{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:0;background:none;padding:10px 12px;font:600 14px Inter;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent}.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand)}details.gd{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:4px 14px}details.gd>summary{cursor:pointer;font:600 15px Inter;padding:8px 0}details.gd dl{margin:0 0 8px}details.gd dt{font:700 12.5px Inter;color:var(--ink);margin-top:8px}.gq{display:block;font:400 13px Inter;color:var(--ink2);margin-top:2px}details.gd dd{margin:2px 0 0;font-size:14px;line-height:1.45}
 :root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#111317);--card:light-dark(#FFFFFF,#1B1E25);--ink:light-dark(#111317,#F3F4F6);--ink2:light-dark(#4A5163,#B3B8C6);--line:light-dark(#DADDE3,#343946);--brand:#0073E6;--held:light-dark(#C62828,#FF8A80);--pass:light-dark(#1E7B4F,#5FD39A);--gate:light-dark(#EEF0F3,#23262F)}
 :root:not([data-theme=light]){}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
@@ -298,7 +298,7 @@ document.getElementById("ckq").addEventListener("input",ckDraw);document.getElem
 
 
 DOC_FIELDS = [("q", "The question"), ("pass", "Passes when"), ("held", "Held when"), ("wait", "Waits when"),
-              ("checks", "Checks run"), ("sources", "Sources and references"), ("who", "Who runs it, and when"),
+              ("checks", "Checks run"), ("sources", "Sources and references"), ("who", "Who runs it"),
               ("settings", "Page settings (the filter tab)"), ("gaps", "Known gaps")]
 
 
@@ -327,28 +327,28 @@ def gate_docs():
                  "a plan approved over 12 months ago with no plat.",
          "wait": "No stage date on record and none can be extrapolated.",
          "checks": "Code only: the stage and date on Keenan's row, his permit and sale counts, and the county medians for each step.",
-         "sources": "Keenan's sheet (Signal Explorer): stage, filing date, permits, sales. County medians: research/stage-timing.",
-         "who": "scripts/verify_rule.py gates() and facts.place(), every lead, every run. No person, no model.",
+         "sources": "Keenan's sheet (Signal Explorer): stage, filing date, permits, sales. County medians for each step.",
+         "who": "Automatic: every lead, every run. No person, no model.",
          "settings": "Hold past window + building (today's rule) · Hold past window only · Hold already building only · Off.",
          "gaps": "Undated plats get an estimated date; the rep confirms the stage on the call."},
         {"id": "builder", "name": "Builder research",
          "q": "Is the entity on the filing a real homebuilder (builds homes for sale), not a land holder, developer or nonprofit?",
-         "pass": f"\"Builder confirmed\" = Claude's role research says homebuilder, OR at least {BE['min_signals']} independent "
-                 f"signals agree: (1) role research = homebuilder; (2) the web check says yes (see Web lookup); (3) Keenan's "
+         "pass": f"\"Builder confirmed\" = our builder research says homebuilder, OR at least {BE['min_signals']} independent "
+                 f"signals agree: (1) our builder research = homebuilder; (2) the web check says yes (see Web lookup); (3) Keenan's "
                  f"Builders tab lists it as {', '.join(BE['builders_tab_types'])} with {BE['builders_tab_min_homes']}+ homes "
                  f"on record; (4) Keenan's own status \"{', '.join(BE['keenan_signal'])}\", which counts only next to another signal.",
          "held": "A hard \"not\": the name matches a not-a-builder pattern (nonprofit, land bank, land partners, master-plan "
                  "developer), research says developer, or the web lookup says not a homebuilder. Also held (D-049) when the "
                  "research ran on this filing and still could not confirm it (unknown or land holder); it returns when the filing changes.",
          "wait": "No role research yet on this filing and fewer signals than needed.",
-         "checks": "Role research in Elementix: does the entity (or a sister LLC sharing its principals) sell new homes to "
+         "checks": "Builder research in Elementix: does the entity (or a sister LLC sharing its principals) sell new homes to "
                    "individuals, take construction loans, hold lots on this site? Plus the web check and Keenan's tabs.",
          "sources": "Elementix entity deeds, mortgages and principals (links in each lead's facts); Keenan's Builders tab; "
-                    "the web check. Stored in data/verify/facts.csv (builder_role, source, gathered_on).",
-         "who": "The Lead Verify Triage thread researches; scripts/verify_rule.py builder_verdict() decides. Daily, new or changed filings only.",
+                    "the web check. Each lead keeps the result, its source and the date.",
+         "who": "The daily research run (new or changed filings only); the rule then decides automatically.",
          "settings": "Builder confirmed (today's rule) · Builder named (only a missing builder name or a hard \"not\" holds) · Off (only a hard \"not\" holds).",
          "gaps": "The research method (how many home sales count, what makes a land holder) is not written in an agent file yet; "
-                 "proposed fix: write it into builder-prioritization.md as a checklist so every run applies the same test."},
+                 "proposed fix: write it down as a checklist so every run applies the same test."},
         {"id": "web", "name": "Web lookup",
          "q": "Does the builder have its own website that shows a real, operating homebuilder?",
          "pass": "Either (a) domain evidence: HubSpot holds the company's own web domain, or a contact's email domain names the "
@@ -359,9 +359,8 @@ def gate_docs():
                  "company email. A site that is only a directory listing counts as no website.",
          "wait": f"No lookup yet and no domain evidence. Lookups re-run after {WEB['relook_days']} days.",
          "checks": "A web search \"<builder> <metro> home builder\", open the result, answer the three questions, record the URL.",
-         "sources": "HubSpot company domain; contact emails on Keenan's new-leads tab; the web search; ledger data/registry/web-lookups.csv.",
-         "who": f"A small model during the release run and the morning run (up to {WEB['daily_cap']} a day), recorded only "
-                "through scripts/web_lookup.py --record; facts.web_status() decides.",
+         "sources": "HubSpot company domain; contact emails on Keenan's new-leads tab; the web search and its log (URL, date).",
+         "who": f"The daily research run and the release run (up to {WEB['daily_cap']} lookups a day); the rule then decides automatically.",
          "settings": "Own website (today's rule: a lookup that found no site holds) · Lookup run (also holds a lead whose lookup "
                      "has not run yet) · Off.",
          "gaps": "Most passes today are domain evidence, not a visited site; proposed fix: require a recorded lookup (site, "
@@ -373,8 +372,8 @@ def gate_docs():
                  "no lot count in the Signal Explorer (D-050): held until the filing changes.",
          "wait": "Never: a missing count holds (D-043, D-050).",
          "checks": "Code only: the lots column, the project name patterns, the county case type.",
-         "sources": "Keenan's sheet / Signal Explorer (data/sheet-<date>/); facts lots_found with source.",
-         "who": "scripts/lead_triage.py and verify_rule.py gates(), every lead, every run.",
+         "sources": "Keenan's sheet / Signal Explorer; a count our research recorded, with its source.",
+         "who": "Automatic: every lead, every run.",
          "settings": f"Minimum lots (today {minlots}) · Count required (today) or optional.",
          "gaps": "County portals block automated reads, so a count not in the Signal Explorer is not searched for."},
         {"id": "loan", "name": "Loan check",
@@ -385,7 +384,7 @@ def gate_docs():
          "wait": "The check has not run, or the loan found is UNCLEAR (type unreadable).",
          "checks": "Four checks per loan: " + " · ".join(f"{k[2:].replace('_', ' ')}: {v}" for k, v in LS["four_checks"].items()) + ".",
          "sources": "Elementix recorded mortgages for the entity and the site (link per loan).",
-         "who": "The release run, after Ryan approves (lead-loan-checks-<date>.csv); verify_rule.py gates() reads it.",
+         "who": "The release run, after your approval.",
          "settings": "Loan in place holds (today) · Also hold loan intel (lot, land or bank-line loans).",
          "gaps": "Elementix has no open/closed field: \"still open\" means no satisfaction on record."},
         {"id": "parcel", "name": "Parcel owner",
@@ -394,8 +393,8 @@ def gate_docs():
          "held": "The owner is another builder, or bought the land after the filing with no tie to the builder.",
          "wait": "The parcel has not been read, or the owner is not tied either way. No address: n/a (D-051).",
          "checks": "Match the site to one parcel (exact, or street + county), read the owner and its principals, compare to the builder.",
-         "sources": "Elementix address match, deed and owner (deed link in facts); Keenan's plat owner note.",
-         "who": "The parcel pull (verify_queue.py --parcel-todo), the Triage thread; verify_rule.theirs() decides.",
+         "sources": "Elementix address match, deed and owner (deed link kept per lead); Keenan's plat owner note.",
+         "who": "The daily research run reads the parcel; the rule then decides automatically.",
          "settings": "Owner optional (today: a flag, not a hold) · Owner confirmed (hold unless tied).",
          "gaps": "Most leads are not parcel-checked yet, so this gate is a flag today."},
         {"id": "contact", "name": "HubSpot contact",
@@ -404,8 +403,8 @@ def gate_docs():
          "held": "Never held here. With no contact, the paid lookup runs after your click, only when every gate passes (D-048).",
          "wait": "No contact on file: shown, and the lead can still reach Ready.",
          "checks": f"HubSpot company and contacts, Keenan's tab; then, after approval, an Elementix officer contact lookup (up to {lk} a day).",
-         "sources": "HubSpot (the record); Keenan's tab; Elementix contact lookup (ledger data/registry/contact-lookups.csv).",
-         "who": "scripts/leads.py and unlock_queue.py; the release run buys lookups.",
+         "sources": "HubSpot (the record); Keenan's tab; Elementix contact lookup (each lookup logged, never bought twice).",
+         "who": "Automatic check every run; the release run buys lookups after your approval.",
          "settings": "Contact optional (today) · Contact required.",
          "gaps": "Phones and emails live in HubSpot, never in git; a lead with only a phone goes to Needs email."}]
 
@@ -443,7 +442,7 @@ def render(M, built_at):
 <tr class="ctl"><th></th><th></th>{''.join('<th class="heldn"></th>' for _ in CHECKS)}<th></th></tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
 </div>
 <div id="tab-docs" hidden><section class="band"><div class="wrap"><h2>How each gate works</h2><p class="note">Gates run left to right; a lead must pass each one. Numbers below are read from the live rules each build.</p>
-{''.join(f'<details class="gd" open><summary>{n+1}. {e(g["name"])}</summary><dl>' + ''.join(f'<dt>{e(lab)}</dt><dd>{e(g[k])}</dd>' for k, lab in DOC_FIELDS) + '</dl></details>' for n, g in enumerate(gate_docs()))}
+{''.join(f'<details class="gd"{" open" if n == 0 else ""}><summary>{n+1}. {e(g["name"])} <span class="gq">{e(g["q"])}</span></summary><dl>' + ''.join(f'<dt>{e(lab)}</dt><dd>{e(g[k])}</dd>' for k, lab in DOC_FIELDS) + '</dl></details>' for n, g in enumerate(gate_docs()))}
 </div></section></div>
 <script>document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{{document.querySelectorAll('.tabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));document.getElementById('tab-gates').hidden=b.dataset.tab!=='gates';document.getElementById('tab-docs').hidden=b.dataset.tab!=='docs';}}));</script>
 <script>{JS.replace('__DATA__', data).replace('__CHECKS_N__', json.dumps([n.lower() for _k, n, _s in CHECKS])).replace('__SRC__', json.dumps([src for _k, _n, src in CHECKS]))}</script></body></html>"""
