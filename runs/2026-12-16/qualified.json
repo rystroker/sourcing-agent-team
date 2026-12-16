@@ -249,16 +249,6 @@
     },
     {
      "result": "fail",
-     "why": "filed over 24 months ago (2023-11-03)",
-     "n": 1
-    },
-    {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record",
-     "n": 1
-    },
-    {
-     "result": "fail",
      "why": "already building: 10 of 10 lots permitted or sold (Keenan's tab)",
      "n": 1
     },
@@ -338,8 +328,18 @@
      "n": 1
     },
     {
+     "result": "unknown",
+     "why": "no date on record: plan approved, approval date not on record",
+     "n": 1
+    },
+    {
      "result": "fail",
      "why": "in review over 12 months (filed 2025-09-23)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2023-11-03)",
      "n": 1
     },
     {
@@ -5391,84 +5391,6 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "xcd92766a83",
-   "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-   "builder_id": "B18ca9524",
-   "project": "Mills Harris Estates",
-   "county": "Union",
-   "metro": "Charlotte",
-   "lots": 5,
-   "source": "lead tab",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2023-11-03)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2023-11-03)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
-    },
-    "project": {
-     "result": "pass",
-     "why": "5 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "x80e4cc841e",
-   "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-   "builder_id": "B18ca9524",
-   "project": "Providence Road Subdivision",
-   "county": "Union",
-   "metro": "Charlotte",
-   "lots": 39,
-   "source": "lead tab",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
-    },
-    "project": {
-     "result": "pass",
-     "why": "39 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check loan intel"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: no address"
     },
     "reachable": {
      "result": "pass",
@@ -14876,6 +14798,45 @@
    }
   },
   {
+   "id": "x80e4cc841e",
+   "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+   "builder_id": "B18ca9524",
+   "project": "Providence Road Subdivision",
+   "county": "Union",
+   "metro": "Charlotte",
+   "lots": 39,
+   "source": "lead tab (worked)",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record: plan approved, approval date not on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record: plan approved, approval date not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
+    },
+    "project": {
+     "result": "pass",
+     "why": "39 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check loan intel"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: no address"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
    "id": "pi:1675738",
    "builder": "Kinger Homes",
    "builder_id": "B4d40a271",
@@ -16268,6 +16229,45 @@
     "not_financed": {
      "result": "unknown",
      "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "xcd92766a83",
+   "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+   "builder_id": "B18ca9524",
+   "project": "Mills Harris Estates",
+   "county": "Union",
+   "metro": "Charlotte",
+   "lots": 5,
+   "source": "lead tab (worked)",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2023-11-03)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2023-11-03)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
+    },
+    "project": {
+     "result": "pass",
+     "why": "5 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check no address"
     },
     "theirs": {
      "result": "unknown",

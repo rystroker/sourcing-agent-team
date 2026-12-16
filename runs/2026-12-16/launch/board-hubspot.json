@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-16T20:41:48Z",
+ "_pulled_at": "2026-12-16T20:53:04Z",
  "_date": "2026-12-16",
  "Accent Homes": {
   "hubspot_company_id": "42473555539",
@@ -5543,26 +5543,20 @@
   "note": ""
  },
  "WEAVER HOMES": {
-  "hubspot_company_id": "61859839855",
+  "hubspot_company_id": "56012774916",
   "hubspot_company_name": "WEAVER HOMES",
   "owner": "Michael Lipman",
-  "last_outreach": "2026-12-09",
+  "last_outreach": "2026-07-28",
   "open_or_past_deals": 0,
   "contacts": [
    {
-    "name": "Frank Weaver",
-    "title": "Chairman",
-    "phone": "[phone:8d51a608d87cd764]",
-    "email": "[email:weavercompanies.com:48d109346081f215]"
-   },
-   {
-    "name": "Neal Mcleod",
-    "title": "Chief Financial Officer",
+    "name": "Chad Weaver",
+    "title": "President",
     "phone": "",
-    "email": "[email:weavercompanies.com:f4fd18c913184dcc]"
+    "email": "[email:weaverhomes.com:29d7f3de550f45c6]"
    }
   ],
-  "contacts_with_phone": 1,
+  "contacts_with_phone": 0,
   "contacts_with_email_only": 1,
   "note": ""
  },

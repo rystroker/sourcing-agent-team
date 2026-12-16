@@ -6,37 +6,31 @@
   "briefs": [],
   "build": [],
   "call_list": [],
-  "card_link": [
-   "mike: WEAVER HOMES links HubSpot 56012774916 (PA); its NC record is 61859839855"
-  ],
+  "card_link": [],
   "contact_record": [],
   "county": [],
   "dates": [
-   "Priority project with no date: PINNACLE HOMES USA \u00b7 Providence Road Subdivision (group 1)",
    "Priority project with no date: Evans Coghill Homes \u00b7 The Childers Subdivision (group 1)"
   ],
   "decisions": [],
-  "elementix": [
-   "Priority project with no usable Elementix screen: Silver Hill Homes \u00b7 Yellowstone Farm (new to Priority: no Elementix screen on record)"
-  ],
+  "elementix": [],
   "engage": [],
   "engaged_effort": [],
   "facts": [],
   "funnel": [
-   "Rough log: Pinnacle Homes USA (ben, 2026-12-16, slot) is in the funnel log but not in rough-state.json",
-   "Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, slot) is in the funnel log but not in rough-state.json",
-   "Rough log: TRIPLE A HOMES INC result: In Rough \u00b7 Loop day 1 (rough-state) vs In Rough \u00b7 day 1 (funnel log)"
+   "Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, removed) is in the funnel log but not in rough-state.json"
   ],
   "gtm": [],
-  "health": [
-   "Elementix refresh failed: 1 Priority project not checked"
-  ],
+  "health": [],
   "health_time": [],
   "held_off": [],
   "hubspot": [],
   "hubspot_link": [],
   "lead_door": [],
-  "leads": [],
+  "leads": [
+   "unlock-queue.csv (0) differs from leads.json (1)"
+  ],
   "loop": [],
   "meter": [],
   "not_theirs": [],

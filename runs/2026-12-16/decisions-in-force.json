@@ -305,6 +305,14 @@
   {
    "id": "D-049",
    "line": "Research that ran on a filing and found nothing holds the lead until the filing changes (rules intake.gate_engine.hold_when_researched: builder, lot_count). Builder research done (facts builder_role set) with no confirmation -> held 'builder not confirmed (research done)'; a lot-count search done (facts lots_checked_on) with no count -> held 'lot count not on record (search done)'. The lead re-enters when its fingerprint (builder, stage, date, Keenan's lots, address) changes. 'Waiting on data' shows only work that can still produce an answer: 92 -> 12 on 2026-12-16. (D-049)"
+  },
+  {
+   "id": "D-050",
+   "line": "The Signal Explorer (data/sheet-<d>/consolidated.csv) is the only source for a lot count. A lead with no lot count there or in our recorded facts is held at project, 'lot count not on record (Signal Explorer)', with no county-portal search (portals block automated reads); it returns when its filing changes (D-049 fingerprint). Waiting on data 12 -> 1 on 2026-12-16. (D-050)"
+  },
+  {
+   "id": "D-051",
+   "line": "A lead with no address (no loan check or parcel read possible) passes the loan gate with a NO ADDRESS flag, and the parcel-owner gate reads n/a, as the Allocation board treats NO ADDRESS (Ryan, 2026-12-07); the rep confirms the site on the call (rules intake.gate_engine.no_address: pass_flagged). Keystone moved from Waiting to Ready on 2026-12-16. (D-051)"
   }
  ]
 }
