@@ -2259,3 +2259,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: refreshes stopped on unrecorded GTM publishes on 2026-12-15 4:57 PM (page chat) and 2026-12-16 10:24 AM; each stop also kept the reps' app stale although the Reps check passed.
 - Quote: "go fix the outside-publish problem - are you certain your plan will fix It?"
 - Became (D-042, trial to 2026-12-22): HOLD only the edited app, publish the other; ledger_hook.py records every repo publish automatically. Not fixed by code: an edit made by the chat on the app page itself, which no repo hook sees; it still holds that app (GTM) until ported or Ryan says overwrite.
+
+## 2026-12-16: App changes come to the main trunk, not the page chat (main trunk)
+- Context: the 2026-12-15 4:57 PM GTM edit came from the chat on the app page; no repo hook sees such edits (D-042 contains them by holding only that app).
+- Quote: "c" (stop using the page chat for changes; comments come to this thread), then "Set it up".
+- Became: Ryan leaves comments on the apps; the scheduled task "App comments → main trunk (hourly)" (trig_014efELFN9qZNW4MsPqA54Uu, weekdays 8:07 am to 6:07 pm ET) wakes this thread to read new comments, make each change in code and reply on the thread; the Data refresh publishes. A live comment watch needs an approval a cloud session cannot request.
