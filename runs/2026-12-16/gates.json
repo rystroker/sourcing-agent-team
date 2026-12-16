@@ -8,10 +8,10 @@
 "held: timely": 70,
 "waiting on homebuilder, theirs": 33,
 "waiting on lot count": 24,
-"held: project": 18,
+"held: project": 20,
 "waiting on homebuilder": 17,
-"Needs HubSpot": 10,
 "waiting on homebuilder, not_financed, theirs": 9,
+"Needs HubSpot": 8,
 "your approval": 6,
 "waiting on homebuilder, project": 2,
 "waiting on homebuilder, not_financed": 1,
@@ -31,8 +31,8 @@
 },
 "project": {
 "pass": 189,
-"flag": 74,
-"held": 53
+"flag": 72,
+"held": 55
 },
 "not_financed": {
 "pass": 191,
@@ -58,8 +58,8 @@
 "wait": 6
 },
 "hubspot": {
-"n/a": 296,
-"flag": 19,
+"n/a": 300,
+"flag": 15,
 "pass": 1
 },
 "owner_set": {
@@ -4487,12 +4487,11 @@
 "id": "pi_raleigh:484100",
 "builder": "Habitech Builders",
 "project": "DSLC  - 3616 LOUISBURY ROAD",
-"step": "Needs HubSpot",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "held: project",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
 "evidence": {
-"project": "lot count not on record",
-"theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder",
-"hubspot": "Needs HubSpot: not read back yet"
+"project": "lot count not on record (buy box 5+): approved, not loaded",
+"theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -4504,8 +4503,8 @@
 "why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (buy box 5+): approved, not loaded"
 },
 "not_financed": {
 "result": "pass",
@@ -4528,8 +4527,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "held at project"
 },
 "owner_set": {
 "result": "n/a",
@@ -5883,12 +5882,11 @@
 "id": "pi_raleigh:484340",
 "builder": "ENVISION HOMES, LLC",
 "project": "DSLC - ENCLAVE AT DREWRY HILLS",
-"step": "Needs HubSpot",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "held: project",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
 "evidence": {
-"project": "lot count not on record",
-"theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder",
-"hubspot": "Needs HubSpot: not read back yet"
+"project": "lot count not on record (buy box 5+): approved, not loaded",
+"theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -5900,8 +5898,8 @@
 "why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (buy box 5+): approved, not loaded"
 },
 "not_financed": {
 "result": "pass",
@@ -5924,8 +5922,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "held at project"
 },
 "owner_set": {
 "result": "n/a",
@@ -14847,11 +14845,10 @@
 "builder": "SR Homes",
 "project": "Mckinley Crossing At Lanier",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
-"theirs": "parcel owner TARA HELLER not tied to the builder",
-"hubspot": "Needs HubSpot: not read back yet"
+"theirs": "parcel owner TARA HELLER not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -14887,8 +14884,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "held at project"
 },
 "owner_set": {
 "result": "n/a",
@@ -15963,11 +15960,10 @@
 "builder": "Silver Hill Homes",
 "project": "Yellowstone Farm",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
-"theirs": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA",
-"hubspot": "Needs HubSpot: not read back yet"
+"theirs": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
 },
 "gates": {
 "timely": {
@@ -16003,8 +15999,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "held at project"
 },
 "owner_set": {
 "result": "n/a",

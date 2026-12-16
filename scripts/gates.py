@@ -88,6 +88,10 @@ def evaluate(lead, ctx):
     # Ryan, 2026-12-16 (D-040 pilot, "Lots required for Ready"): the release's buy box needs 5+ lots on record, so a lead with
     # no lot count waits for it instead of being offered for approval (rules gate_engine.ready_requires)
     lots_unrun = "lot_count" in GE.get("ready_requires", []) and out["project"][0] == "flag" and "lot count" in str(out["project"][1])
+    if ctx.get("approved") and lots_unrun:
+        # Ryan, 2026-12-16 (Habitech, Envision): "then they should be filtered out and not passed through to the allocation
+        # pool". An approved lead with no lot count is held at project, as the release's buy box holds it (D-043)
+        out["project"] = ("held", "lot count not on record (buy box 5+): approved, not loaded")
     if ctx.get("approved"):
         out["approval"] = ("pass", "approved")
     elif held:
@@ -98,6 +102,8 @@ def evaluate(lead, ctx):
     hm = ctx.get("hubspot_missing")
     if not ctx.get("approved"):
         out["hubspot"] = ("n/a", "runs after approval")
+    elif out["project"][0] == "held":
+        out["hubspot"] = ("n/a", "held at project")
     elif hm:
         out["hubspot"] = ("flag", "Needs HubSpot: " + ", ".join(hm))
     else:
@@ -222,6 +228,9 @@ def self_test():
     o, s = evaluate(lots, C(contact="phone"))
     assert o["project"][0] == "flag" and s == ("waiting on lot count" if "lot_count" in GE.get("ready_requires", []) else "your approval"), \
         "Gracepoint: lots unknown is a flag; since 2026-12-16 it waits for the lot count before approval"
+    if "lot_count" in GE.get("ready_requires", []):
+        o, s_ = evaluate(lots, C(contact="phone", approved=True, hubspot_missing=["Lead"]))
+        assert o["project"][0] == "held" and s_ == "held: project" and o["hubspot"][0] == "n/a", "Habitech: approved, no lots = held, not Needs HubSpot"
     th = P(); th["gates"]["theirs"] = {"result": "fail", "why": "another builder"}
     assert evaluate(th, C())[0]["theirs"][0] == "flag" and evaluate(th, C(theirs_holds=True))[0]["theirs"][0] == "held"
     lf = P(); lf["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}
