@@ -14,7 +14,6 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - mike: callbacks not on record (CB1 pull missing or capped)
 - ben: callbacks not on record (CB1 pull missing or capped)
 - rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)
-- ben: Mangum Design-Build linked to HubSpot company 62792797277 (was 62640651127)
 - mike: Ascot Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)
 - mike: Caruso Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)
 - mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)

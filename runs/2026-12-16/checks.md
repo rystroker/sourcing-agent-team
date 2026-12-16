@@ -33,7 +33,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
 | Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
-| Every logged touch reaches its Rough card | FAIL | 1 |
+| Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
@@ -53,10 +53,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
-
-## Every logged touch reaches its Rough card
-
-- ben: Mangum Design-Build shows 0 touches but 1 are logged since 2026-12-14 (HubSpot record 62640651127; the slot tracks 62792797277)
 
 ## Publish gate
 

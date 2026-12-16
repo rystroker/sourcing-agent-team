@@ -29,16 +29,15 @@
   "mike: callbacks not on record (CB1 pull missing or capped)",
   "ben: callbacks not on record (CB1 pull missing or capped)",
   "rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)",
-  "ben: Mangum Design-Build linked to HubSpot company 62792797277 (was 62640651127)",
   "mike: Ascot Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)",
   "mike: Caruso Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)",
   "mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "1f6be6c5f96f0eca18924654fe438ae88415eb5b02288fcd0d8b8f9ac3b615df",
+  "builder-history.csv": "9bb82caa0ca361c9723ee495c89c9523202fd03f7314cf2c2b5ba1975076bea4",
   "launch/engage-checks.json": "28d2e6ed3b4d765c7854b464047e34aad0a4ad8c56596357163ae8439c728f8f",
-  "rough-activity-hubspot.csv": "cd78a52888c761b680507b69e1f338523decde0734b939e7f17bd8465d32d7a2"
+  "rough-activity-hubspot.csv": "e0d63ac61bd972cb3dd8d323766ee11033baa5be5b48b77f6b3b914b4963d70b"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-16)",
  "reps": {
@@ -3535,12 +3534,12 @@
     {
      "arm": "loop",
      "builder": "Mangum Design-Build",
-     "calls": 0,
+     "calls": 1,
      "calls_without_disposition": 0,
      "circles": [
       [
-       "o",
-       "Day 1 call + Email 1: not started",
+       "g",
+       "Day 1: call 2026-12-16 + Email 1 2026-12-16",
        "call+email"
       ],
       [
@@ -3550,45 +3549,45 @@
       ],
       [
        "o",
-       "Day 5 follow-up call: not started",
+       "Day 5 follow-up call: due 2026-12-22",
        "call"
       ],
       [
        "o",
-       "Day 6 Email 2: not started",
+       "Day 6 Email 2: due 2026-12-23",
        "email"
       ],
       [
        "o",
-       "Day 8 follow-up call: not started",
+       "Day 8 follow-up call: due 2026-12-28",
        "call"
       ],
       [
        "o",
-       "Day 10 Email 3: not started",
+       "Day 10 Email 3: due 2026-12-30",
        "email"
       ]
      ],
-     "company_id": "62792797277",
-     "day": 0,
-     "emails": 0,
+     "company_id": "62640651127",
+     "day": 1,
+     "emails": 1,
      "entered": "2026-12-14",
      "filed": "2026-10-06",
      "flag": "builder not on Builders tab; new; call now; loan screen not possible (Wake)",
      "from_warm_list": false,
      "key": "NL-0A998F1F|Mangum Design-Build",
-     "last_touch": null,
+     "last_touch": "2026-12-16",
      "loop_start": "2026-12-14",
-     "loop_started": null,
+     "loop_started": "2026-12-16",
      "loop_summary": {
       "days_late": 0,
       "finished": false,
-      "group": "notstarted",
+      "group": "later",
       "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
+      "next_due": "2026-12-22",
+      "next_label": "Day 5 follow-up call",
       "overdue": 0,
-      "steps_done": 0,
+      "steps_done": 2,
       "window_closed": false
      },
      "lots": "13",
@@ -3601,24 +3600,24 @@
        "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": null,
+       "done": "2026-12-16",
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 1 call",
        "live": true,
-       "status": "not started",
+       "status": "done on time",
        "step": 1
       },
       {
        "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": null,
+       "done": "2026-12-16",
        "due": "2026-12-16",
        "kind": "email",
        "label": "Day 1 Email 1",
        "live": true,
-       "status": "not started",
+       "status": "done on time",
        "step": 2
       },
       {
@@ -3642,7 +3641,7 @@
        "kind": "call",
        "label": "Day 5 follow-up call",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 4
       },
       {
@@ -3654,7 +3653,7 @@
        "kind": "email",
        "label": "Day 6 Email 2",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 5
       },
       {
@@ -3666,7 +3665,7 @@
        "kind": "call",
        "label": "Day 8 follow-up call",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 6
       },
       {
@@ -3678,7 +3677,7 @@
        "kind": "email",
        "label": "Day 10 Email 3",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 7
       }
      ],
@@ -3689,9 +3688,9 @@
      "site_code": "NL-0A998F1F",
      "slot": 14,
      "status": "filled",
-     "steps_done": 0,
+     "steps_done": 2,
      "texts": 0,
-     "touches": 0,
+     "touches": 2,
      "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
     },

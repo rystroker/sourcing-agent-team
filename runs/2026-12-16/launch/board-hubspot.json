@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-16T18:33:31Z",
+ "_pulled_at": "2026-12-16T18:42:25Z",
  "_date": "2026-12-16",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -6032,24 +6032,6 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
- "Mangum Design-Build": {
-  "hubspot_company_id": "62640651127",
-  "hubspot_company_name": "Mangum Design-Build",
-  "owner": "no owner",
-  "last_outreach": "2026-12-16",
-  "open_or_past_deals": 0,
-  "contacts": [
-   {
-    "name": "Kevin Mangum",
-    "title": "President",
-    "phone": "[phone:87c6934d07dc3a4b]",
-    "email": "[email:gmail.com:5854da5faca0d8c9]"
-   }
-  ],
-  "contacts_with_phone": 1,
-  "contacts_with_email_only": 0,
-  "note": ""
- },
  "Marbella Homes LLC": {
   "hubspot_company_id": "35140590456",
   "hubspot_company_name": "Marbella Homes",
@@ -7244,6 +7226,36 @@
   ],
   "contacts_with_phone": 2,
   "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "PINNACLE HOMES USA": {
+  "hubspot_company_id": "39090660132",
+  "hubspot_company_name": "PINNACLE HOMES USA",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-06-24",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Russell Benjamin",
+    "title": "Owner",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "Ben Russell",
+    "title": "Owner",
+    "phone": "",
+    "email": "[email:pinnaclehomesusa.net:a1372d5e884eef44]"
+   },
+   {
+    "name": "Pinnacle Homes",
+    "title": "",
+    "phone": "[phone:7289a63caa07ddaf]",
+    "email": "[email:pinnaclehomesusa.net:299eae71c7f305b2]"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "PRECISION CUSTOM HOMES & RENOVATIONS": {
