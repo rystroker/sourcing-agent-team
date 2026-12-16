@@ -1073,7 +1073,10 @@
     "waits until gates 1-5 pass",
     "Needs HubSpot"
    ],
-   "radar": "engine"
+   "radar": "engine",
+   "ready_requires": [
+    "lot_count"
+   ]
   },
   "builder_evidence": {
    "min_signals": 2,

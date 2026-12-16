@@ -1,24 +1,20 @@
 {
 "date": "2026-12-16",
-"rules_hash": "cd186c6168e4",
+"rules_hash": "3bedfb63f42c",
 "mode": "shadow",
 "leads": 316,
 "steps": {
 "held: homebuilder": 124,
 "held: timely": 70,
+"waiting on lot count": 33,
 "waiting on homebuilder, theirs": 32,
-"your approval": 24,
 "waiting on homebuilder": 16,
 "held: project": 12,
 "Needs HubSpot": 9,
 "waiting on homebuilder, not_financed, theirs": 9,
-"waiting on homebuilder, project": 5,
-"waiting on homebuilder, project, not_financed, theirs": 5,
-"waiting on homebuilder, project, theirs": 4,
-"waiting on project, theirs": 2,
-"waiting on project, not_financed": 1,
+"your approval": 7,
+"waiting on homebuilder, project": 2,
 "waiting on homebuilder, not_financed": 1,
-"waiting on project, not_financed, theirs": 1,
 "held: theirs": 1
 },
 "by_gate": {
@@ -57,8 +53,8 @@
 },
 "approval": {
 "pass": 20,
-"n/a": 272,
-"wait": 24
+"n/a": 289,
+"wait": 7
 },
 "hubspot": {
 "flag": 20,
@@ -72,7 +68,7 @@
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 28
+"suggest: today no -> engine yes": 11
 },
 "unexplained": 0,
 "rows": [
@@ -2049,7 +2045,7 @@
 "id": "pi:10025688",
 "builder": "D&KW Properties I LLC (plat owner)",
 "project": "Bianco Park South",
-"step": "waiting on homebuilder, project, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
@@ -2088,7 +2084,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -2281,8 +2277,8 @@
 "id": "pi:7080904",
 "builder": "Pelican Builders",
 "project": "Shiloh Hollister Park",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "parcel owner HOLLISTER HOUSTON INVESTMENTS LP not tied to the builder"
@@ -2317,8 +2313,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -2572,8 +2568,8 @@
 "id": "pi:10311602",
 "builder": "Lamerie / Justin Tipler",
 "project": "Pine Island at Woodforest Sec 5",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed? theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "not_financed": "loan check loan intel",
@@ -2609,8 +2605,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -2745,7 +2741,7 @@
 "id": "pi_raleigh:23996343",
 "builder": "HOMES BY DICKERSON INC",
 "project": "751 South, Excelsior Grand-Correction",
-"step": "waiting on project, not_financed",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder+ project? not_financed? theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
@@ -2783,7 +2779,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -2976,7 +2972,7 @@
 "id": "pi_raleigh:24137031",
 "builder": "Modern Real Estate Holdings (Fowler family)",
 "project": "1212 University Drive",
-"step": "waiting on homebuilder, project",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
@@ -3014,7 +3010,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -3034,7 +3030,7 @@
 "id": "pi:11520097",
 "builder": "CRH WU Investments (Richard Buxbaum)",
 "project": "ROSE HILL VILLAGE",
-"step": "waiting on homebuilder, project, not_financed, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
@@ -3074,7 +3070,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -3382,7 +3378,7 @@
 "id": "pi_raleigh:18503586",
 "builder": "PAKT CONSTRUCTION",
 "project": "Preserve West - Phase 1",
-"step": "waiting on project, not_financed, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder+ project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
@@ -3421,7 +3417,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -3673,8 +3669,8 @@
 "id": "pi:2712485",
 "builder": "Alan Simonini Homes",
 "project": "9426 Brief Rd",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "no exact parcel: 9426 Brief Rd, Mecklenburg County, NC"
@@ -3709,8 +3705,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -3964,8 +3960,8 @@
 "id": "pi_raleigh:19550038",
 "builder": "America's Home Place",
 "project": "201 HURDLE MILLS RD CEDAR GROVE NC 27231",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "parcel owner JOESPH KOEHLER not tied to the builder"
@@ -4000,8 +3996,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -4021,7 +4017,7 @@
 "id": "pi:11528887",
 "builder": "WHITESTONE CIVIL CONSTRUCTION, LLC",
 "project": "BERRY CREEK CROSSING",
-"step": "waiting on homebuilder, project, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
@@ -4060,7 +4056,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -4258,7 +4254,7 @@
 "id": "pi:11510688",
 "builder": "Wan Bridge",
 "project": "BELLAIRE TOWNHOMES",
-"step": "waiting on homebuilder, project, not_financed, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record",
@@ -4298,7 +4294,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -4435,8 +4431,8 @@
 "id": "pi_raleigh:484100",
 "builder": "Habitech Builders",
 "project": "DSLC  - 3616 LOUISBURY ROAD",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder"
@@ -4471,8 +4467,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -4551,7 +4547,7 @@
 "id": "pi_raleigh:24075171",
 "builder": "Toledo Builders",
 "project": "2638A and 2636 Kirk Rd",
-"step": "waiting on project, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
@@ -4589,7 +4585,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -4668,8 +4664,8 @@
 "id": "pi:11528834",
 "builder": "Risewell Homes",
 "project": "BRIGGS TRACT",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed? theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "not_financed": "loan check no address",
@@ -4705,8 +4701,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -5712,7 +5708,7 @@
 "id": "pi:10083225",
 "builder": "CV Group LLC",
 "project": "Bonita Grand Replat no 1 and Extension",
-"step": "waiting on homebuilder, project, not_financed, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
@@ -5752,7 +5748,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -5831,7 +5827,7 @@
 "id": "pi:1449711",
 "builder": "Edward Andrews Homes (eahomes.com)",
 "project": "Heirloom",
-"step": "waiting on project, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
@@ -5869,7 +5865,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -5889,8 +5885,8 @@
 "id": "pi_raleigh:484340",
 "builder": "ENVISION HOMES, LLC",
 "project": "DSLC - ENCLAVE AT DREWRY HILLS",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
@@ -5925,8 +5921,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -6120,8 +6116,8 @@
 "id": "pi:1449728",
 "builder": "David Patterson Homes; Hoff Homes",
 "project": "Shady Shores",
-"step": "your approval",
-"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
@@ -6157,8 +6153,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -6294,7 +6290,7 @@
 "id": "pi:1650757",
 "builder": "Lanier/Van Sickle Construction Services",
 "project": "Park South Towns RTAP",
-"step": "waiting on homebuilder, project, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
@@ -6333,7 +6329,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -6353,7 +6349,7 @@
 "id": "pi:4934505",
 "builder": "Homegrown Outdoor Services LLC",
 "project": "2470000054 Gillespie - Invitation Lane",
-"step": "waiting on homebuilder, project, not_financed, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
@@ -6393,7 +6389,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -6585,8 +6581,8 @@
 "id": "pi_raleigh:484345",
 "builder": "Waypoint Builders (Andrew Thompson)",
 "project": "DSLC - BROOKLYN TOWNES",
-"step": "your approval",
-"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
@@ -6622,8 +6618,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -6701,7 +6697,7 @@
 "id": "pi_raleigh:15734853",
 "builder": "East Facing Construction Inc",
 "project": "Everest Subdivision",
-"step": "waiting on homebuilder, project, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
@@ -6740,7 +6736,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -6933,8 +6929,8 @@
 "id": "pi:1454240",
 "builder": "SR Homes",
 "project": "Mckinley Crossing At Lanier",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "parcel owner TARA HELLER not tied to the builder"
@@ -6969,8 +6965,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -6990,7 +6986,7 @@
 "id": "pi:4934458",
 "builder": "Norman Merritt Investments LLC",
 "project": "2500000013 Norman Merritt Investments - Sutton Springs Rd",
-"step": "waiting on homebuilder, project",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
@@ -7028,7 +7024,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -7048,8 +7044,8 @@
 "id": "pi:1451197",
 "builder": "Peachtree Residential",
 "project": "Arden On Lanier",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
@@ -7084,8 +7080,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -7162,8 +7158,8 @@
 "id": "pi:1451101",
 "builder": "Almont Homes",
 "project": "Sierra Lake",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "parcel owner SCOTT ADAMS not tied to the builder"
@@ -7198,8 +7194,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -7276,7 +7272,7 @@
 "id": "pi:4923321",
 "builder": "D.R. Horton; DRB Homes; Lennar (site builders)",
 "project": "4840201087 - Warbler Eay",
-"step": "waiting on homebuilder, project, not_financed, theirs",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record",
@@ -7316,7 +7312,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -7336,8 +7332,8 @@
 "id": "pi:1456664",
 "builder": "Rockhaven Homes",
 "project": "Etowah Landing Phase 3",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "parcel owner ETOWAH LANDING INC not tied to the builder"
@@ -7372,8 +7368,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -7510,8 +7506,8 @@
 "id": "pi:1452587",
 "builder": "JW Collection",
 "project": "Laurel View",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "no exact parcel: MATHIS AIRPORT PKWY, Forsyth County, GA (no house number)"
@@ -7546,8 +7542,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -7743,8 +7739,8 @@
 "id": "pi:1451165",
 "builder": "Silver Hill Homes",
 "project": "Yellowstone Farm",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
@@ -7779,8 +7775,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -7858,7 +7854,7 @@
 "id": "pi_raleigh:477597",
 "builder": "JAKS Development Group (Schuller family)",
 "project": "Bridgeberry South",
-"step": "waiting on homebuilder, project",
+"step": "waiting on lot count",
 "sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
@@ -7896,7 +7892,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -8382,8 +8378,8 @@
 "id": "pi:1651423",
 "builder": "Durr Construction / Durr Capital Group",
 "project": "3444 Marvin Road",
-"step": "your approval",
-"sig": "timely+ homebuilder? project? not_financed? theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder? project? not_financed? theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
@@ -8419,8 +8415,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",
@@ -8498,8 +8494,8 @@
 "id": "pi_raleigh:477593",
 "builder": "Mangrum Building Custom Homes",
 "project": "The Nest Townhomes",
-"step": "your approval",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on lot count",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "theirs": "no exact parcel: S MAIN ST, Wake County, NC (no house number)"
@@ -8534,8 +8530,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "lot count first"
 },
 "hubspot": {
 "result": "n/a",

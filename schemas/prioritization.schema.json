@@ -2396,6 +2396,15 @@
         "engine",
         "triage"
        ]
+      },
+      "ready_requires": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "lot_count"
+        ]
+       }
       }
      }
     },
