@@ -5,7 +5,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Worker | Result | Findings |
 |---|---|---|
 | Engaged: the prospect made an effort | pass | 0 |
-| HubSpot link: every Rough builder has its company | pass | 0 |
+| HubSpot link: every Rough builder has its company | FAIL | 2 |
 | Builder Prioritization: Call List | pass | 0 |
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
@@ -31,17 +31,17 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
-| Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
+| Standards: events use the lifecycle's stages; field ownership current | FAIL | 3 |
 | The Loop: one definition, one function | pass | 0 |
-| Every logged touch reaches its Rough card | pass | 0 |
+| Every logged touch reaches its Rough card | FAIL | 1 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
 | Decisions register: valid, and its view is generated | pass | 0 |
 | Rough meters: the Pool board holds exactly each rep's Rough | pass | 0 |
 | Web presence: nobody held without a complete lookup | pass | 0 |
-| Pool: one row per builder (registry id) | FAIL | 1 |
-| Rough: every card links a live HubSpot company in its state | pass | 0 |
+| Pool: one row per builder (registry id) | FAIL | 2 |
+| Rough: every card links a live HubSpot company in its state | FAIL | 1 |
 | Held names: on no Call List, Pool card or create plan | pass | 0 |
 | Pool: every card in HubSpot shows its company link | FAIL | 162 |
 | Data health: the age shown matches the oldest pull listed | pass | 0 |
@@ -49,6 +49,11 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Morning run: run-status says whether the apps were published | pass | 0 |
 | Overrides: a build past due fixes carries Ryan's words | pass | 0 |
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
+
+## HubSpot link: every Rough builder has its company
+
+- ben: Silver Hill Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: DURHAM BUILDING CO LLC has no HubSpot company; run scripts/pull_company_match.py and rough.py
 
 ## Elementix: every Priority project loan-screened
 
@@ -63,9 +68,24 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - Elementix refresh failed: 1 Priority project not checked
 
+## Standards: events use the lifecycle's stages; field ownership current
+
+- event order: rough for TRIPLE A HOMES INC on 2026-12-16 with none of ['released', 'placed', 'qualified', 'attached', 'triage'] before it
+- event order: rough for Baker Residential on 2026-12-16 with none of ['released', 'placed', 'qualified', 'attached', 'triage'] before it
+- event order: rough for WEAVER HOMES on 2026-12-16 with none of ['released', 'placed', 'qualified', 'attached', 'triage'] before it
+
+## Every logged touch reaches its Rough card
+
+- ben: TRIPLE A HOMES INC shows 0 touches but 4 are logged since 2026-12-16 (HubSpot record 25182864790; the slot tracks 25182864790)
+
 ## Pool: one row per builder (registry id)
 
 - NEW HOME INC and NEW HOME INC LLC are one builder (B74410a88) but two rows on the Pool
+- Pinnacle Homes USA and PINNACLE HOMES USA are one builder (B18ca9524) but two rows on the Pool
+
+## Rough: every card links a live HubSpot company in its state
+
+- mike: WEAVER HOMES links HubSpot 56012774916 (PA); its NC record is 61859839855
 
 ## Pool: every card in HubSpot shows its company link
 
@@ -234,6 +254,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Publish gate
 
-Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, loop, meter, not_theirs, note, old_run_write, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, web, web_hold).
+Rule: no_regression; flags never block (county, dates, hubspot_link, touches).
 
-- Nothing blocks the publish.
+- BLOCKS: standards: 3 new finding(s), e.g. event order: rough for TRIPLE A HOMES INC on 2026-12-16 with none of ['released', 'placed', 'qualified', 'attached', 'triage'] before it
+- BLOCKS: one_row: 1 new finding(s), e.g. Pinnacle Homes USA and PINNACLE HOMES USA are one builder (B18ca9524) but two rows on the Pool
+- BLOCKS: card_link: 1 new finding(s), e.g. mike: WEAVER HOMES links HubSpot 56012774916 (PA); its NC record is 61859839855

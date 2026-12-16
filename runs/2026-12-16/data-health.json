@@ -1,17 +1,17 @@
 {
  "date": "2026-12-16",
- "built_at": "2026-12-16T20:08:12Z",
+ "built_at": "2026-12-16T20:18:42Z",
  "built_on_et": "2026-12-16",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-16T20:06:05Z",
+   "at": "2026-12-16T20:07:39Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 3:06 PM ET",
+   "headline": "Last refresh 3:07 PM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 3:06 PM ET",
+    "Allocation and Call Sheets: pulled 3:18 PM ET",
     "Scoreboard: pulled 3:07 PM ET",
-    "My Projects: pulled 3:06 PM ET",
+    "My Projects: pulled 3:18 PM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -104,8 +104,8 @@
     "Due: Silver Hill Homes \u00b7 new to Priority: no Elementix screen on record",
     "Due: PINNACLE HOMES USA \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-14",
     "Due: Giddens Homes \u00b7 last checked 2026-12-09: re-check after 7 days",
-    "Due: Four Corners of Charlotte \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-14",
     "Due: WEAVER HOMES \u00b7 last checked 2026-12-09: re-check after 7 days",
+    "Due: Four Corners of Charlotte \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-14",
     "Due: Family Building Company \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-14"
    ],
    "oldest": "2026-12-07",

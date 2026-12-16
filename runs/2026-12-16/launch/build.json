@@ -2,13 +2,7 @@
  "date": "2026-12-16",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "b7b75846b54901a3ba7fb5cdd13155b739908a791270cc54385cfe61f360da40",
-  "gtm-app.html": "29d047cbf0ce3fc365368fefd418320ddf52b5353d9d70e2a624614b13dad076"
- },
- "held": [
-  {
-   "id": "health:elementix",
-   "what": "Elementix: Run the Elementix loan check for the 1 unchecked Priority project(s) now. Publishing is blocked until they are screened."
-  }
- ]
+  "app.html": "dc0113005d7960d90cfd1cabeb30b878b29f0d88144cf15acf8029a6e76d3191",
+  "gtm-app.html": "b05549f4f5530f75b71d5d4bc587191dad28a245e5ea4c781070f937e2ca4aa8"
+ }
 }
