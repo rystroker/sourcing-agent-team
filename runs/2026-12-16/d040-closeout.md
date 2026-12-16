@@ -16,8 +16,6 @@ The pilot also exposed:
 
 Engine today (shadow): 8 Ready, 92 Waiting on data, 215 Held, 1 Pool. There were 0 unexplained diffs against the old path; the 13 diffs are all approval suggestions, and all are explained.
 
-## Finding at the last step: the Rough card does not carry the approved project
-`load_picks` gives a released builder the project from the master ranking (`rough.load_candidates`), not the lead Ryan approved, so the gate engine's decision is lost at the last step.
-- **Pinnacle Homes USA** sits in Ben's Rough with **Bluffton Park** (S-37025-00085), a stale filing with its plat recorded 2017-09-28. The approved lead was **Providence Road Subdivision** (Pool).
-- **Silver Hill Homes** sits in Ben's Rough with **Yellowstone Farm** (S-13117-00159; the master ranking marks it "stale filing; not loan-screened"). The gate engine holds that lead (pi:1451165) at project, because its county case BLV261617 is a home-business licence (D-044).
-- `check_rough_screen.py` reports 0 findings, so the screen check does not catch either case.
+## Finding at the last step (fixed on main by the main trunk, 80f5c339)
+- **Pinnacle:** `load_picks` matched picks by builder name, so Pinnacle took its first call-list row, Bluffton Park (a 2017 plat). It now loads the exact board row Ryan picked. Ben's slot is corrected to **Providence Road** (NL-B32E8157, 39 lots), and the correction is recorded in the funnel log.
+- **Question for Ryan, not a defect: Silver Hill Homes / Yellowstone Farm in Ben's Rough.** It is the Priority row Ryan picked on the Pool (a call-list project, not the held BLV lead pi:1451165). Picks skip the refill's loan-screen gate by design, and the master ranking marks this row "stale filing; not loan-screened".
