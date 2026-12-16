@@ -2245,3 +2245,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-15: The Signal Radar runs on the gate engine; the Lead gates page is the report (Signal Radar optimization thread)
 - Quotes: "align. I want to use the Lead Gates as my "working" optimization report while I improve the Signal Radar as the actual workflow"; "a" (rebuild the Radar's tabs from the engine); "Yes".
 - Became: rules intake.gate_engine.radar = "engine". The Radar's tabs are 1 Ready for your approval (no gate held, contact on file, web check run), 2 Waiting on data, and held at a gate in the background; each held or waiting row names its gate. A lead is offered for approval only after its web check has run (the main trunk's ask: no approved lead waits for a web lookup). "triage" flips the Radar back. UX Lead: FIX applied (plain gate names, 12px chips).
+
+## 2026-12-16: Gate engine pilot with 5 leads (D-040; asked in the Lead Verify Triage thread)
+- Quotes: "possible to publish the engine, and then use these leads as tests to work them through the app?"; "b" (a pilot, not a full cutover or a dry run).
+- Became (D-040, trial to 2026-12-19): no rule change. The Radar already lists the engine's "Ready for your approval" leads; Ryan approves 5 (SR Homes, Silver Hill Homes, Habitech, Envision, Pinnacle Homes USA) and presses Release, and each is followed through HubSpot (company, contact, Lead), the Pool and a rep's Rough. The other ready leads wait.
