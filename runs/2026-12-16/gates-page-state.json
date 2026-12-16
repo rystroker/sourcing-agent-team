@@ -79,8 +79,8 @@
 ]
 },
 "homebuilder": {
-"held": 236,
-"flag": 12,
+"held": 237,
+"flag": 11,
 "pass": 66,
 "held_ids": [
 "pi:10017471",
@@ -141,6 +141,7 @@
 "pi:1650502",
 "pi:11528887",
 "pi:10315572",
+"pi_raleigh:1408173",
 "pi_raleigh:24136885",
 "pi_raleigh:24136886",
 "pi:11510688",
@@ -430,7 +431,7 @@
 },
 "paid_lookup": {
 "held": 0,
-"flag": 1,
+"flag": 0,
 "pass": 1,
 "held_ids": []
 },
@@ -459,5 +460,5 @@
 "held_ids": []
 }
 },
-"built_at": "2026-12-16 16:00 ET"
+"built_at": "2026-12-16 16:01 ET"
 }

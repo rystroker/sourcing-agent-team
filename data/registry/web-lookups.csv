@@ -83,7 +83,6 @@ B969e0021,DIO Custom Homes (RF Property Holdings LLC),unknown,unknown,unknown,,2
 Bfb0de312,Telesis Construction Management LLC (not in Elementix),unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
 B4b6a7baf,Monarch Park LLC,unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
 B6f0302e3,Highlands at Highgrove LLC (David Raynor),unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
-B05d7f27d,Hayden Marshburn Custom Homes LLC,unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
 B3941564a,AFMC Holding Inc,unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
 B61e46ac6,Lanier/Van Sickle Construction Services,unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
 B06c01473,HIGGCO LLC,unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
@@ -201,3 +200,4 @@ B90f7eb9e,BP Acquisition Co LLC (Devin Solow),no,unknown,unknown,,2026-12-15,"Le
 B38d9a226,Innovent Capital LLC (Vibhu Sharma),no,unknown,unknown,,2026-12-15,"Lead Verify Triage (Claude), web search 2026-12-15: 3 searches: no Innovent Capital LLC found; Vibhu Sharma runs unrelated InnoVent Renewables (tire pyrolysis); looks like an investor LLC"
 Bd67771af,David Patterson Homes,yes,yes,yes,https://www.davidpattersonhomes.com,2026-12-15,"Lead Verify Triage (Claude), web search 2026-12-15: Own site fetched: David Patterson Homes Inc, Alpharetta GA, communities incl. Fireside Farms (sold out), news posts dated Dec 2026; plus 3 searches"
 B1d2adcb2,Ceballos Construction LLC,no,unknown,unknown,https://www.levelset.com/contractors/ceballos-construction-llc-houston-tx,2026-12-15,"Lead Verify Triage (Claude), web search 2026-12-15: 3 searches: only a Levelset subcontractor listing (522 E Witcher Ln Houston); ceballosconstruction.com is an unrelated CA concrete firm, not this one"
+B05d7f27d,Hayden Marshburn Custom Homes LLC,no,unknown,unknown,https://www.buildzoom.com/contractor/marshburn-hayden-c,2026-12-16,"Lead Verify Triage (Claude), web search 2026-12-16: no own website; only a BuildZoom contractor listing (licensed NC GC, 42 permits)"

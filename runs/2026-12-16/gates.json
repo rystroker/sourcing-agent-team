@@ -4,12 +4,11 @@
 "mode": "live",
 "leads": 314,
 "steps": {
-"held: homebuilder": 209,
+"held: homebuilder": 210,
 "held: timely": 69,
 "held: project": 26,
 "your approval": 8,
-"waiting on not_financed, theirs": 1,
-"waiting on homebuilder, theirs": 1
+"waiting on not_financed, theirs": 1
 },
 "by_gate": {
 "timely": {
@@ -17,9 +16,9 @@
 "held": 69
 },
 "homebuilder": {
-"held": 236,
+"held": 237,
 "pass": 66,
-"flag": 12
+"flag": 11
 },
 "project": {
 "pass": 187,
@@ -45,8 +44,7 @@
 "pass": 4
 },
 "paid_lookup": {
-"n/a": 312,
-"flag": 1,
+"n/a": 313,
 "pass": 1
 },
 "hubspot": {
@@ -4355,13 +4353,12 @@
 "id": "pi_raleigh:1408173",
 "builder": "Hayden Marshburn Custom Homes LLC",
 "project": "3636 BAILEY MEADOWS DR",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? approval- paid_lookup? hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "web: web lookup: no website found",
 "theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -4369,8 +4366,8 @@
 "why": "plan approved 2026-08-11 (127 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "pass",
@@ -4389,12 +4386,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "n/a",
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
