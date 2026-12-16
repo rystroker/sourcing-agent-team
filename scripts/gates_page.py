@@ -147,6 +147,44 @@ def checks(G, L, facts=None, web=None):
     return {"rows": rows, "summary": summary}
 
 
+def whatif(G, L):
+    """Per lead, each free gate's result reduced to a reason code, so the page can re-run the gates with Ryan's own settings
+    (Ryan, 2026-12-16: "improve the lead gates artifact so I can tweak the filter to see what gets pass through").
+    Codes only, read from the engine's own evidence; the page decides nothing anyone else sees."""
+    import re as _re
+    def code(k, v):
+        res, why = v.get("result", ""), (v.get("why") or "").lower()
+        if res == "pass":
+            return "pass"
+        if res == "flag":
+            return "flag"
+        if k == "timely":
+            return "building" if "already building" in why else "past"
+        if k == "homebuilder":
+            if why.startswith("not:") or "land developer" in why or "name matches" in why:
+                return "not"
+            if "no website" in why:
+                return "nosite"
+            if "not on record" in why:
+                return "norecord"
+            return "unconf"
+        if k == "project":
+            if "lot count not on record" in why:
+                return "nolots"
+            if "lots" in why and _re.search(r"\b\d+ lots", why):
+                return "few"
+            return "nothome"
+        return "held"
+    out = []
+    for r in G["rows"]:
+        g, x = r["gates"], L.get(r["id"], {})
+        m = _re.search(r"(\d+) lots", (g.get("project") or {}).get("why", "") or "")
+        lots = int(m.group(1)) if m else None
+        out.append([r["builder"], r["project"], x.get("metro", ""), r["step"],
+                    [code(k, g.get(k) or {}) for k in ("timely", "homebuilder", "project", "not_financed", "theirs")], lots])
+    return out
+
+
 def model(G, L, prev):
     ge, gates = rules()
     cur = state_of(G)
@@ -169,7 +207,7 @@ def model(G, L, prev):
     clean = sum(all(r["gates"][k]["result"] == "pass" for k in pre) for r in G["rows"])
     return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean,
             "ready": ready, "after": after, "steps": steps, "moved": moved(prev, cur),
-            "prev": (prev or {}).get("built_at", ""), "checks": checks(G, L)}, cur
+            "prev": (prev or {}).get("built_at", ""), "checks": checks(G, L), "whatif": whatif(G, L)}, cur
 
 
 CSS = """:root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#111317);--card:light-dark(#FFFFFF,#1B1E25);--ink:light-dark(#111317,#F3F4F6);--ink2:light-dark(#4A5163,#B3B8C6);--line:light-dark(#DADDE3,#343946);--brand:#0073E6;--held:light-dark(#C62828,#FF8A80);--pass:light-dark(#1E7B4F,#5FD39A);--gate:light-dark(#EEF0F3,#23262F)}
@@ -191,6 +229,9 @@ details.st{background:var(--card);border:1px solid var(--line);border-radius:10p
 .ck-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}.ck{border-collapse:collapse;width:100%;font-size:13px}.ck th,.ck td{padding:6px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.ck th{font:600 12px Inter;color:var(--ink2);border-top:0}
 .ck{table-layout:fixed}.ck th,.ck td{padding:5px 8px;vertical-align:middle}.ck th.c{width:10.5%;text-align:center}.ck td.lead{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck td.lead b{font-weight:600}.ck td.lead .s{color:var(--ink2)}.ck td.c{text-align:center;font-weight:700;font-size:15px}.c.run{color:var(--pass)}.c.not{color:var(--held)}.c.held{color:var(--held)}.c.na,.c.after{color:var(--ink2)}.c.after small{display:inline;font-size:10.5px}.ck td.c small{display:block;font:400 10.5px/1.2 Inter}.c.na small{display:inline;font-size:10.5px}.ck th .src{display:block;font-weight:400;font-size:10.5px}
 @media (max-width:640px){.ck{min-width:600px}}
+.wi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.wi-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px}.wi-g fieldset{border:0;margin:0;padding:0}.wi-g legend{font:600 13px Inter;margin-bottom:4px}.wi-g label{display:block;font-size:13px;margin:3px 0;color:var(--ink)}.wi-g label.lock{color:var(--ink2)}.wi-g input[type=range]{width:120px;vertical-align:middle}
+.wi-out{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin:12px 0 6px}.wi-out b{font:700 26px Montserrat,Inter,sans-serif}.wi-out .d{font-size:13px;color:var(--ink2)}.wi-out button{margin-left:auto;font:600 13px Inter;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.wi-list li .tag{font:600 11px Inter;padding:1px 6px;border-radius:6px;margin-left:6px}.tag.new{background:var(--pass);color:#fff}.tag.gone{background:var(--held);color:#fff}
 .list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 14px}.list li{list-style:none;padding:6px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}.list ul{margin:0;padding:0}"""
 
 JS = r"""const D=__DATA__;
@@ -213,7 +254,24 @@ const ckDraw=()=>{const q=document.getElementById("ckq").value.toLowerCase(),o=d
 const rs=C.rows.filter(r=>(!q||(r[0]+" "+r[1]+" "+r[2]+" "+r[3]).toLowerCase().includes(q))&&(!o||r[4].some(c=>c[0]==="not")));
 document.getElementById("ckn").textContent=`${rs.length} of ${C.rows.length} leads`;
 document.getElementById("ckrows").innerHTML=rs.map(r=>`<tr><td class="lead" title="${e(r[0]+" · "+(r[1]||"")+" · "+r[2]+" · "+r[3])}"><b>${e(r[0])}</b> · ${e(r[1]||"no project name")} <span class="s">· ${e(r[3])}</span></td>${r[4].map((c,i)=>`<td class="c ${c[0]}" title="${e(c[1])}">${c[0]==="run"?"✓":c[0]==="not"?`○<small>${e(C.summary[i].src)}</small>`:c[0]==="held"?"✕":c[0]==="after"?"<small>not needed</small>":"<small>n/a</small>"}</td>`).join("")}</tr>`).join("");};
-document.getElementById("ckq").addEventListener("input",ckDraw);document.getElementById("ckopen").addEventListener("change",ckDraw);ckDraw();"""
+document.getElementById("ckq").addEventListener("input",ckDraw);document.getElementById("ckopen").addEventListener("change",ckDraw);ckDraw();const W=D.whatif||[];const DEF={past:1,building:1,nosite:1,unconf:1,norecord:1,nolots:1,nothome:1,minlots:5,loanflag:0,parcelflag:0,hbflag:0,projflag:0};
+const passes=(r,S)=>{const [t,h,p,l,o]=r[4];
+if(t==="past"&&S.past)return false;if(t==="building"&&S.building)return false;
+if(h==="not")return false;if(h==="nosite"&&S.nosite)return false;if(h==="unconf"&&S.unconf)return false;if(h==="norecord"&&S.norecord)return false;if(h==="flag"&&S.hbflag)return false;
+if(p==="nothome"&&S.nothome)return false;if(p==="nolots"&&S.nolots)return false;if(p==="flag"&&S.projflag)return false;
+if(r[5]!=null&&r[5]<S.minlots)return false;if(p==="few"&&r[5]==null)return false;
+if(l==="held")return false;if(l==="flag"&&S.loanflag)return false;if(o==="held")return false;if(o==="flag"&&S.parcelflag)return false;return true;};
+const wiRead=()=>{const S={};document.querySelectorAll("#wi [data-k]").forEach(i=>{S[i.dataset.k]=i.type==="checkbox"?(i.checked?1:0):+i.value});return S;};
+const wiDraw=()=>{const S=wiRead();document.getElementById("wilots").textContent=S.minlots;
+const base=new Set(W.filter(r=>passes(r,DEF)).map(r=>r[0]+"|"+r[1])),now=W.filter(r=>passes(r,S)),nowK=new Set(now.map(r=>r[0]+"|"+r[1]));
+const add=now.filter(r=>!base.has(r[0]+"|"+r[1])).length,gone=[...base].filter(k=>!nowK.has(k));
+document.getElementById("wicount").textContent=now.length;
+document.getElementById("widelta").textContent=`vs today's rules (${base.size}): +${add} pass, −${gone.length} drop`;
+const rows=now.map(r=>`<li><b>${e(r[0])}</b> · ${e(r[1]||"no project name")}${r[2]?" · "+e(r[2]):""}${r[5]!=null?" · "+r[5]+" lots":""}${base.has(r[0]+"|"+r[1])?"":'<span class="tag new">new</span>'}<span class="w">${e(r[3])}</span></li>`)
+.concat(W.filter(r=>gone.includes(r[0]+"|"+r[1])).map(r=>`<li><b>${e(r[0])}</b> · ${e(r[1]||"no project name")}<span class="tag gone">drops</span></li>`));
+document.getElementById("wilist").innerHTML=rows.length?`<ul>${rows.join("")}</ul>`:'<p class="note">No lead passes with these settings.</p>';};
+const wiReset=()=>{document.querySelectorAll("#wi [data-k]").forEach(i=>{const v=DEF[i.dataset.k];if(i.type==="checkbox")i.checked=!!v;else i.value=v;});wiDraw();};
+if(document.getElementById("wi")){document.querySelectorAll("#wi [data-k]").forEach(i=>i.addEventListener("input",wiDraw));document.getElementById("wireset").addEventListener("click",wiReset);wiReset();}"""
 
 
 def render(M, built_at):
@@ -232,10 +290,19 @@ def render(M, built_at):
 <section class="band"><div class="wrap"><h2>Working: ready for your approval ({len(M['ready'])})</h2><div class="list" id="ready"></div>
 <h2 style="margin-top:18px">Approved: at HubSpot or in the Pool ({len(M['after'])})</h2><div class="list" id="after"></div>
 <p class="note">Held at gates 1–5 today: {held} gate results.</p></div></section>
+<section class="band"><div class="wrap"><h2>Try the gates: what passes?</h2><p class="note">Change a setting to see which leads would pass gates 1–5. This is a sandbox: nothing here changes the live rules. Ticked = that reason holds a lead (today's rules are the defaults). Locked rules always hold.</p>
+<div class="wi" id="wi"><div class="wi-g">
+<fieldset><legend>1 Timely</legend><label><input type="checkbox" data-k="past"> Hold: past the call window</label><label><input type="checkbox" data-k="building"> Hold: already building</label></fieldset>
+<fieldset><legend>2 Homebuilder</legend><label><input type="checkbox" data-k="nosite"> Hold: no website found</label><label><input type="checkbox" data-k="unconf"> Hold: builder not confirmed after research</label><label><input type="checkbox" data-k="norecord"> Hold: no builder named</label><label><input type="checkbox" data-k="hbflag"> Hold: web not checked yet</label><label class="lock">🔒 Not a builder / land developer always holds</label></fieldset>
+<fieldset><legend>3 Project</legend><label><input type="checkbox" data-k="nolots"> Hold: no lot count</label><label>Minimum lots: <input type="range" min="1" max="50" step="1" data-k="minlots"> <b id="wilots">5</b></label><label><input type="checkbox" data-k="nothome"> Hold: not a home-building filing</label><label><input type="checkbox" data-k="projflag"> Hold: product or stage to confirm</label></fieldset>
+<fieldset><legend>4 Not financed</legend><label><input type="checkbox" data-k="loanflag"> Hold: loan intel / unclear / not run</label><label class="lock">🔒 Construction loan in place always holds</label></fieldset>
+<fieldset><legend>5 Theirs (parcel owner)</legend><label><input type="checkbox" data-k="parcelflag"> Hold: parcel owner not confirmed</label></fieldset>
+</div><div class="wi-out"><b id="wicount">0</b><span>leads pass</span><span class="d" id="widelta"></span><button id="wireset" type="button">Reset to today's rules</button></div>
+<div class="list wi-list" id="wilist"></div></div></div></section>
 <section class="band"><div class="wrap"><h2>Checks run per lead</h2><p class="note"><b style="color:var(--pass)">✓</b> run (hover for the result) · <b style="color:var(--held)">○</b> to run: a live lead still owes this check (source shown) · <b style="color:var(--held)">✕</b> the gate that held the lead · <small>not needed</small> after that gate, nothing more is needed (hover shows any older result) · <small>n/a</small> can't run (no address, no builder named, or a county with no mortgage records). Columns follow the gate order, left to right. Lot count is what is on record, not a check.</p>
 <div class="ck-sum" id="cksum"></div>
 <div class="ck-bar"><input type="search" id="ckq" placeholder="Filter by builder, project, metro or step" aria-label="Filter leads"><label><input type="checkbox" id="ckopen"> Only leads with a check still to run</label><span class="note" id="ckn" style="margin:0"></span></div>
-<div class="ck-wrap"><table class="ck"><thead><tr><th>Lead · where it sits</th>{''.join(f'<th class="c">{e(n)}<span class="src">{e(src)}</span></th>' for _k, n, src in CHECKS)}</tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
+<div class="ck-wrap"><table class="ck"><thead><tr><th>Builder (as named on the filing) · project · status</th>{''.join(f'<th class="c">{e(n)}<span class="src">{e(src)}</span></th>' for _k, n, src in CHECKS)}</tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
 <script>{JS.replace('__DATA__', data)}</script></body></html>"""
 
 
