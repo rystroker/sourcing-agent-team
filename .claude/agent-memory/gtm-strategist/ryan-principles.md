@@ -2310,3 +2310,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: county portals block automated reads (Harris, Mecklenburg, TCEQ down); 0 of 22 lot counts found.
 - Quotes: "the Signal Explorer is where all the data lives - if lot count is not in there, assume we don't have access to that data" (relayed by the Lead Verify Triage thread); "yes, hold them and merge both branches".
 - Became (D-050): gate_engine.lots_source_only; no portal search; a lead with no Signal Explorer lot count is held until its filing changes. With the Triage thread's lots_checked_on data, Waiting on data 12 -> 1 (Keystone: no address).
+
+## 2026-12-16: No address passes the loan gate, flagged; parcel owner n/a (D-051; Signal Radar optimization thread)
+- Context: Keystone (and any lead with no address) could never get a loan or parcel check, so it waited forever.
+- Quote: "a" (like the Allocation board: loan passes with a NO ADDRESS flag, parcel owner n/a, the rep confirms the site).
+- Became (D-051): gate_engine.no_address = pass_flagged. Waiting on data 1 -> 0; Ready 9.

@@ -68,6 +68,13 @@ def evaluate(lead, ctx):
             out["homebuilder"] = ("flag", "web not checked yet: " + wwhy)
     # Ryan, 2026-12-16 ("yes, hold both until the filing changes"; D-049): research that ran on this filing and found
     # nothing holds the lead instead of leaving it waiting; it re-enters when the filing changes (verify_queue fingerprint)
+    if GE.get("no_address") == "pass_flagged":
+        # Ryan, 2026-12-16 ("a"): a lead with no address can never get a loan or parcel check; as on the Allocation board
+        # (Ryan, 2026-12-07), the loan gate passes with a NO ADDRESS flag and the parcel-owner gate is n/a; the rep confirms the site
+        if out["not_financed"][0] == "flag" and "no address" in str(out["not_financed"][1]).lower():
+            out["not_financed"] = ("pass", "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)")
+        if out["theirs"][0] == "flag" and ("no address" in str(out["theirs"][1]).lower() or "no street address" in str(out["theirs"][1]).lower()):
+            out["theirs"] = ("pass", "n/a: no address, no parcel to read (flagged; the rep confirms the site)")
     HR = GE.get("hold_when_researched") or []
     if "builder" in HR and ctx.get("builder_researched") and out["homebuilder"][0] == "flag" \
             and str(out["homebuilder"][1]).startswith("builder not confirmed"):
@@ -282,6 +289,11 @@ def self_test():
         assert evaluate(lo, C(contact="phone", lots_researched=True))[1] == "held: project", "D-049: lot search done = held"
         assert evaluate(lo, C(contact="phone"))[1] == ("held: project" if GE.get("lots_source_only") else "waiting on lot count"), \
             "no lot count in the Signal Explorer: held (lots_source_only), else waiting until searched"
+    if GE.get("no_address") == "pass_flagged":
+        na = P(); na["gates"]["not_financed"] = {"result": "unknown", "why": "loan check no address"}
+        na["gates"]["theirs"] = {"result": "unknown", "why": "no exact parcel: no address on record"}
+        o, s = evaluate(na, C(contact="phone"))
+        assert o["not_financed"][0] == "pass" and o["theirs"][0] == "pass" and s == "your approval", "Keystone: no address passes, flagged"
     th = P(); th["gates"]["theirs"] = {"result": "fail", "why": "another builder"}
     assert evaluate(th, C())[0]["theirs"][0] == "flag" and evaluate(th, C(theirs_holds=True))[0]["theirs"][0] == "held"
     lf = P(); lf["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}

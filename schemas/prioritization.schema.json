@@ -2431,6 +2431,13 @@
       },
       "lots_source_only": {
        "type": "boolean"
+      },
+      "no_address": {
+       "type": "string",
+       "enum": [
+        "pass_flagged",
+        "hold"
+       ]
       }
      }
     },

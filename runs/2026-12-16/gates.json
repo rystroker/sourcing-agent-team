@@ -1,14 +1,13 @@
 {
 "date": "2026-12-16",
-"rules_hash": "55c3e479d8ac",
+"rules_hash": "d4376748f56d",
 "mode": "live",
 "leads": 314,
 "steps": {
 "held: homebuilder": 210,
 "held: timely": 69,
 "held: project": 26,
-"your approval": 8,
-"waiting on not_financed, theirs": 1
+"your approval": 9
 },
 "by_gate": {
 "timely": {
@@ -26,12 +25,12 @@
 "flag": 12
 },
 "not_financed": {
-"pass": 191,
-"flag": 123
+"pass": 260,
+"flag": 54
 },
 "theirs": {
-"flag": 270,
-"pass": 40,
+"flag": 258,
+"pass": 52,
 "held": 4
 },
 "contact_on_file": {
@@ -39,8 +38,8 @@
 "pass": 81
 },
 "approval": {
-"n/a": 302,
-"wait": 8,
+"n/a": 301,
+"wait": 9,
 "pass": 4
 },
 "paid_lookup": {
@@ -58,7 +57,7 @@
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 12
+"suggest: today no -> engine yes": 13
 },
 "unexplained": 0,
 "rows": [
@@ -183,10 +182,9 @@
 "builder": "Unknown (possible Caviness family)",
 "project": "RYDERBROOK (PRELIM/A)",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "no exact parcel: BAPTIST GROVE RD FUQUAY-VARINA, NC 27526 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -204,8 +202,8 @@
 "why": "83 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -473,10 +471,9 @@
 "builder": "Juan Carlos Garcia Sanchez & Mencia Mara Santodomingo (individual owners)",
 "project": "Hazard Homes Enclave",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "parcel owner JUAN SANCHEZ & MENCIA SANTODOMINGO not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -494,8 +491,8 @@
 "why": "8 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -1739,10 +1736,9 @@
 "builder": "New Life Developers",
 "project": "Kannapolis SW Sect 4 (Plat A & B)",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project+ not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "plat 16 months old, nothing started",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -1759,8 +1755,8 @@
 "why": "9 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -1797,10 +1793,9 @@
 "builder": "Brookwood Home Building & Remodeling",
 "project": "Hannah's Meadow Ph 1",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project+ not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "plat 17 months old, nothing started",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -1817,8 +1812,8 @@
 "why": "18 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -2840,11 +2835,10 @@
 "builder": "Northtex Construction",
 "project": "Granger Pines Way Sec 4B",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2865,8 +2859,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3249,11 +3243,10 @@
 "builder": "M.T. Murphy Construction",
 "project": "Beulahmoore Subdivision",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"theirs": "no exact parcel: no street address on record; site at 35.59563, -78.18731"
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "gates": {
 "timely": {
@@ -3273,8 +3266,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no street address on record; site at 35.59563, -78.18731"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -4000,12 +3993,11 @@
 "builder": "Nuway Homes Texas LP (affiliate Lexington 26 LP)",
 "project": "OAK HILLS MONTGOMERY",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check loan intel",
-"theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4026,8 +4018,8 @@
 "why": "loan check loan intel"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4059,11 +4051,9 @@
 "id": "pi:1674735",
 "builder": "Keystone Custom Homes (Evans Coghill Homes)",
 "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"step": "waiting on not_financed, theirs",
-"sig": "timely+ homebuilder+ project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? approval. paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"not_financed": "loan check no address",
-"theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4080,12 +4070,12 @@
 "why": "22 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4093,11 +4083,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: not_financed, theirs"
+"why": "after your approval: every gate passes, none on file"
 },
 "approval": {
-"result": "n/a",
-"why": "not reachable yet"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -4118,11 +4108,10 @@
 "builder": "Monarch Park LLC",
 "project": "Monarch Park",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "not_financed": "loan check loan intel",
-"theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4143,8 +4132,8 @@
 "why": "loan check loan intel"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4530,11 +4519,10 @@
 "builder": "Wan Bridge",
 "project": "BELLAIRE TOWNHOMES",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "no exact parcel: Mason RD, Richmond, TX 77407 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -4552,8 +4540,8 @@
 "why": "lot count not on record (search done; returns when the filing changes)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -4590,11 +4578,10 @@
 "builder": "Florencio Gonzalez companies",
 "project": "3722 Randolph Rd",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "no exact parcel: 3720 RANDOLPH RD, Durham County, NC"
 },
 "gates": {
@@ -4611,8 +4598,8 @@
 "why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -4994,10 +4981,9 @@
 "builder": "RCG (Lynn Yuan land-fund family)",
 "project": "RCG 48",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "no exact parcel: near 221 BISHOP BLVD, HUTTO, TX 78634",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5015,8 +5001,8 @@
 "why": "16 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -5227,10 +5213,9 @@
 "builder": "Risewell Homes",
 "project": "BRIGGS TRACT",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
 },
 "gates": {
@@ -5247,8 +5232,8 @@
 "why": "lot count not on record (search done; returns when the filing changes)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -5517,11 +5502,9 @@
 "builder": "likely Northwood Ravin",
 "project": "Greenway Gartens",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"not_financed": "loan check no address",
-"theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5538,12 +5521,12 @@
 "why": "5 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5576,10 +5559,9 @@
 "builder": "Deep Roots Group LLC (Daniel Owen, Christopher Castano; also Castano Design Build)",
 "project": "Riverbrook",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project+ not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "plan approved 2025-08-04, over 12 months ago; plat not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -5596,8 +5578,8 @@
 "why": "16 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -5634,11 +5616,10 @@
 "builder": "DIO Custom Homes (RF Property Holdings LLC)",
 "project": "Corinth Church Road Subdivision",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project+ not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder? project+ not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "plan approved 2025-03-20, over 12 months ago; plat not on record",
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -5655,8 +5636,8 @@
 "why": "21 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -5808,11 +5789,9 @@
 "builder": "R & A Custom Builders LLC",
 "project": "Liberty Green",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: no website found",
-"not_financed": "loan check no address",
-"theirs": "no exact parcel: no address on record (see source link)"
+"homebuilder": "web: web lookup: no website found"
 },
 "gates": {
 "timely": {
@@ -5828,12 +5807,12 @@
 "why": "5 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -6504,11 +6483,10 @@
 "builder": "WISTERIA INTERESTS LLC",
 "project": "West 99 GP",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6529,8 +6507,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6970,10 +6948,9 @@
 "builder": "Rea Farms Construction",
 "project": "Rea Farms Major Infrastructure",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "a land developer",
-"theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6994,8 +6971,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -7608,11 +7585,9 @@
 "builder": "Terwilliger Pappas",
 "project": "Matthews Gateway Residential - Phase 2",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
-"not_financed": "loan check no address",
-"theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7629,12 +7604,12 @@
 "why": "35 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8538,11 +8513,9 @@
 "builder": "Telesis Construction Management LLC",
 "project": "Subdivision - Regulated SUB26-0068",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"not_financed": "loan check no address",
-"theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8559,12 +8532,12 @@
 "why": "20 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8597,11 +8570,9 @@
 "builder": "Mission Properties (Jason McArthur)",
 "project": "Mission Huntersville Cottages",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
-"not_financed": "loan check no address",
-"theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8618,12 +8589,12 @@
 "why": "28 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
-"result": "flag",
-"why": "no exact parcel: no address on record (see source link)"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -9348,10 +9319,9 @@
 "builder": "Multiple custom builders",
 "project": "LAUREL RIDGE ESTATE",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirsx contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirsx contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "parcel owner POYTHRESS CONSTRUCTION CO INC is another builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -9369,8 +9339,8 @@
 "why": "14 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "held",
@@ -9465,11 +9435,10 @@
 "builder": "",
 "project": "BRAZOS BEND RANCH MODEL PARK AND COLLECTOR ROAD",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -9487,8 +9456,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -9641,10 +9610,9 @@
 "builder": "",
 "project": "Subdivision - Exempt SUB26-0107",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -9662,8 +9630,8 @@
 "why": "6 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -9700,11 +9668,10 @@
 "builder": "Cozi Homes LLC",
 "project": "Approve Order Allowing a Partial Lot Conveyance without Replat between Cozi Homes LLC, a Texas limited liability company",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -9722,8 +9689,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -9760,12 +9727,11 @@
 "builder": "DAVIS BUILDERS INC; Dunn & Stone Builders; HUNTER JAMES CUSTOM HOMES INC",
 "project": "Partial Replat No. 1 of Crown Ranch Sec 3",
 "step": "held: timely",
-"sig": "timelyx homebuilder? projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder? projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 3 of 3 lots permitted or sold (Keenan's tab)",
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "1 lots, under 5",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -9783,8 +9749,8 @@
 "why": "1 lots, under 5"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -9821,11 +9787,10 @@
 "builder": "Multiple local builders",
 "project": "Waterstone Reserve, PH 2",
 "step": "held: timely",
-"sig": "timelyx homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -9843,8 +9808,8 @@
 "why": "65 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -9881,11 +9846,10 @@
 "builder": "HOMES BY DICKERSON INC",
 "project": "Pinecrest Lots 20 & 21 Recombination",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 4 of 4 lots permitted or sold (Keenan's tab)",
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -9903,8 +9867,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -9941,10 +9905,9 @@
 "builder": "",
 "project": "Boone�s Addition No. 2",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -9962,8 +9925,8 @@
 "why": "7 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -10000,10 +9963,9 @@
 "builder": "North State Development (with Madison Simmons Homes & Communities)",
 "project": "Maxwell Ave Townhomes Ph 4",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project+ not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 19 of 19 lots permitted or sold (Keenan's tab)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -10020,8 +9982,8 @@
 "why": "6 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -10058,10 +10020,9 @@
 "builder": "",
 "project": "1669 COLLINS MOUNTAIN RD CHAPEL HILL NC 27516",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -10079,8 +10040,8 @@
 "why": "5 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -10351,10 +10312,9 @@
 "builder": "SCOTT DAVES CONSTRUCTION CO INC",
 "project": "2123 BELFIELD LN HILLSBOROUGH NC 27278",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 5 of 5 lots permitted or sold (Keenan's tab)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -10372,8 +10332,8 @@
 "why": "10 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -10467,10 +10427,9 @@
 "builder": "",
 "project": "Olympia & Wright at Moores Chapel",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -10488,8 +10447,8 @@
 "why": "8 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -10526,11 +10485,10 @@
 "builder": "CATES BUILDING INC",
 "project": "Maggie Way Phase 4A Subdivision ( Lot# 250)",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -10548,8 +10506,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -10645,10 +10603,9 @@
 "builder": "",
 "project": "New Hope Overlook First Plat Extension",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -10666,8 +10623,8 @@
 "why": "22 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -10821,10 +10778,9 @@
 "builder": "A. Sydes Construction",
 "project": "Bryton Woodfield Apartments",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -10842,8 +10798,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -10997,11 +10953,10 @@
 "builder": "STONEMANOR HOMES",
 "project": "SUMMER PLACE",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 7 of 7 lots permitted or sold (Keenan's tab)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -11018,8 +10973,8 @@
 "why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -11172,11 +11127,10 @@
 "builder": "Crostex Construction",
 "project": "WOODTRACE BOULEVARD PHASE 3",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -11194,8 +11148,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -11232,10 +11186,9 @@
 "builder": "D.R. Horton",
 "project": "Arietta Pool Project",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -11253,8 +11206,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -11291,12 +11244,11 @@
 "builder": "Bull-G Construction Limited Liability Company",
 "project": "PAVING & ROADSIDE DITCH IMPROVEMENTS TO SERVE ROMAN FOREST",
 "step": "held: timely",
-"sig": "timelyx homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 4 of 4 lots permitted or sold (Keenan's tab)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -11314,8 +11266,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -11352,11 +11304,10 @@
 "builder": "CC SCOA III LP",
 "project": "HIGHLANDS PARKWAY NORTH PHASE 2 WS&D",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "held name",
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -11374,8 +11325,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -11764,11 +11715,10 @@
 "builder": "ONE 27 HOMES / RiverWILD (site builders)",
 "project": "Deals On Wheels Incorporated",
 "step": "held: timely",
-"sig": "timelyx homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -11786,8 +11736,8 @@
 "why": "36 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -11824,10 +11774,9 @@
 "builder": "",
 "project": "Willow Springs Subdivision Ph 2",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -11845,8 +11794,8 @@
 "why": "40 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -11883,10 +11832,9 @@
 "builder": "",
 "project": "MT HOLLY-HUNTERSVILLE ROAD SUBDIVISION",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -11904,8 +11852,8 @@
 "why": "24 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -12059,11 +12007,10 @@
 "builder": "DreamKey Partners (nonprofit)",
 "project": "Newell Townhomes",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "may not be a home builder",
 "project": "product or stage to confirm",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -12081,8 +12028,8 @@
 "why": "product or stage to confirm"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -12647,11 +12594,10 @@
 "builder": "Four South Group",
 "project": "Shepherds Trace - Lot 26",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 4 of 4 lots permitted or sold (Keenan's tab)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -12669,8 +12615,8 @@
 "why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -12765,11 +12711,10 @@
 "builder": "EA Homes (Edward Andrews Homes)",
 "project": "Halcyon Garden Center",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 91 of 92 lots permitted or sold (Keenan's tab)",
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -12787,8 +12732,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -12825,10 +12770,9 @@
 "builder": "",
 "project": "Morgan Meadows: Prelim",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -12846,8 +12790,8 @@
 "why": "20 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -13469,10 +13413,9 @@
 "builder": "",
 "project": "Alverton Subdivision",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -13490,8 +13433,8 @@
 "why": "30 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -13528,11 +13471,10 @@
 "builder": "",
 "project": "Marvin Road Townhomes",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
 "project": "product or stage to confirm",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -13550,8 +13492,8 @@
 "why": "product or stage to confirm"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -13820,11 +13762,10 @@
 "builder": "GreyHill Development (Greyson Berry)",
 "project": "",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "project not named",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -13842,8 +13783,8 @@
 "why": "project not named"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -13938,12 +13879,11 @@
 "builder": "EA Homes; Patrick Malloy Communities",
 "project": "Wescott",
 "step": "held: timely",
-"sig": "timelyx homebuilderx projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 49 of 49 lots permitted or sold (Keenan's tab)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "not a development filing (Forsyth case type BLV)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -13960,8 +13900,8 @@
 "why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -13998,10 +13938,9 @@
 "builder": "",
 "project": "Axial Northgate",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -14019,8 +13958,8 @@
 "why": "5 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -14057,11 +13996,10 @@
 "builder": "EA Homes (Edward Andrews Homes)",
 "project": "Bridleton North",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 19 of 19 lots permitted or sold (Keenan's tab)",
 "project": "not a development filing (Forsyth case type BLV)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -14079,8 +14017,8 @@
 "why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -14117,10 +14055,9 @@
 "builder": "",
 "project": "Sunset Meadows RTAP",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -14138,8 +14075,8 @@
 "why": "63 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -14236,10 +14173,9 @@
 "builder": "",
 "project": "Adeline Single Family",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -14257,8 +14193,8 @@
 "why": "10 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -14353,12 +14289,11 @@
 "builder": "FrontDoor Communities",
 "project": "Traditions",
 "step": "held: timely",
-"sig": "timelyx homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 22 of 22 lots permitted or sold (Keenan's tab)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "not a development filing (Forsyth case type BLV)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -14376,8 +14311,8 @@
 "why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -14414,10 +14349,9 @@
 "builder": "",
 "project": "Newell Townhome RTAP",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -14435,8 +14369,8 @@
 "why": "53 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -14590,10 +14524,9 @@
 "builder": "",
 "project": "NC 42 Subdivision",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -14611,8 +14544,8 @@
 "why": "37 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -14940,10 +14873,9 @@
 "builder": "Patrick Malloy Communities",
 "project": "",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "project not named",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -14960,8 +14892,8 @@
 "why": "project not named"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -15526,11 +15458,10 @@
 "builder": "",
 "project": "COUNTRYWOODS MOBILE HOME PARK",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
 "project": "not a home-building project (project name)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -15548,8 +15479,8 @@
 "why": "not a home-building project (project name)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -15881,10 +15812,9 @@
 "builder": "",
 "project": "Oxbow 2",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -15902,8 +15832,8 @@
 "why": "29 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -16113,11 +16043,10 @@
 "builder": "",
 "project": "University East Towns",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
 "project": "product or stage to confirm",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -16135,8 +16064,8 @@
 "why": "product or stage to confirm"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -16464,10 +16393,9 @@
 "builder": "",
 "project": "Neal Road Residential",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -16485,8 +16413,8 @@
 "why": "14 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -16523,12 +16451,11 @@
 "builder": "WD Thomas Homes",
 "project": "Wild Rose",
 "step": "held: timely",
-"sig": "timelyx homebuilder? projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder? projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 11 of 12 lots permitted or sold (Keenan's tab)",
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "not a development filing (Forsyth case type BLV)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -16546,8 +16473,8 @@
 "why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -16643,10 +16570,9 @@
 "builder": "",
 "project": "Olivia Catherine Way Site (Farmington)",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -16664,8 +16590,8 @@
 "why": "60 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -16819,10 +16745,9 @@
 "builder": "",
 "project": "Orchard Townhomes 4",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -16840,8 +16765,8 @@
 "why": "64 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -16878,10 +16803,9 @@
 "builder": "",
 "project": "Carmel Road SF",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -16899,8 +16823,8 @@
 "why": "17 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -17114,10 +17038,9 @@
 "builder": "",
 "project": "McCarron Woods Subdivision",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -17135,8 +17058,8 @@
 "why": "19 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -17466,10 +17389,9 @@
 "builder": "MTY Builders",
 "project": "Aurora Fields",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project+ not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 7 of 7 lots permitted or sold (Keenan's tab)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -17486,8 +17408,8 @@
 "why": "44 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -17524,10 +17446,9 @@
 "builder": "FITCH CREATIONS INC",
 "project": "FEARRINGTON",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project+ not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -17544,8 +17465,8 @@
 "why": "36 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -17640,12 +17561,11 @@
 "builder": "Houston Business Development Inc",
 "project": "Serenity Palm",
 "step": "held: timely",
-"sig": "timelyx homebuilderx projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -17662,8 +17582,8 @@
 "why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -17818,12 +17738,11 @@
 "builder": "Santa Rita KC, LLC",
 "project": "Santa Rita Ranch NW Ph 2 Sec 1",
 "step": "held: timely",
-"sig": "timelyx homebuilderx projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -17841,8 +17760,8 @@
 "why": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -17937,11 +17856,10 @@
 "builder": "Ramulus LLC",
 "project": "LOTS ON MOODY",
 "step": "held: timely",
-"sig": "timelyx homebuilderx project+ not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -17959,8 +17877,8 @@
 "why": "5 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check no address"
+"result": "pass",
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",

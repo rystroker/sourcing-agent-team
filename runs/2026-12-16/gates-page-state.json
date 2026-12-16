@@ -1,6 +1,6 @@
 {
 "date": "2026-12-16",
-"rules_hash": "55c3e479d8ac",
+"rules_hash": "d4376748f56d",
 "gates": {
 "timely": {
 "held": 69,
@@ -446,14 +446,14 @@
 },
 "not_financed": {
 "held": 0,
-"flag": 123,
-"pass": 191,
+"flag": 54,
+"pass": 260,
 "held_ids": []
 },
 "theirs": {
 "held": 4,
-"flag": 270,
-"pass": 40,
+"flag": 258,
+"pass": 52,
 "held_ids": [
 "pi_raleigh:10639138",
 "pi_raleigh:24136992",
@@ -498,5 +498,5 @@
 "held_ids": []
 }
 },
-"built_at": "2026-12-16 16:02 ET"
+"built_at": "2026-12-16 16:06 ET"
 }

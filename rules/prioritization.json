@@ -1090,7 +1090,8 @@
     "builder",
     "lot_count"
    ],
-   "lots_source_only": true
+   "lots_source_only": true,
+   "no_address": "pass_flagged"
   },
   "builder_evidence": {
    "min_signals": 2,
