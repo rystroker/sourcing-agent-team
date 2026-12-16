@@ -2324,3 +2324,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: the Radar (314 leads from the lead tabs) and the Call List (228 projects from Projects & land) overlap little: 33 builders, 3 identical projects.
 - Quote: "then create a single file that combines all together into 1 - and that lives in the Signal Explorer. Do not treat those separtely unless they've already been allocated to a rep either currently or in the past."
 - Became: one file data/signal-explorer/projects.csv (both sources, deduped by builder id and project), shown as the one table on the GTM app's Signal Explorer tab. Every never-allocated project takes one path: gate engine → Radar approval → Pool. Projects allocated to a rep now or in the past keep their rep history and are not re-queued. Built on branch claude/one-door with the cutover.
+
+## 2026-12-16: One-door cleanup merged for the 12-17 morning run (D-052, D-053; main trunk)
+- Quotes: "will the clean up and merge affect the projects in the Call Sheets or Allocation Pool tab?" → told: Call Sheets unchanged (every Rough builder stays; removals wait on the supply floor), Allocation Pool shows only gate-passed, Radar-approved projects (0 until he approves the 9 Ready); then "yes".
+- Became: claude/one-door merged to main (06267244): the Signal Explorer's one project file (628, all on the ledger), pool.json the one source for the board, refill and load_picks, check_run one_door + one_resolver. The 2026-12-17 6:02 AM run is the first to run on it.
