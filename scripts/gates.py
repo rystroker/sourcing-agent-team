@@ -209,6 +209,98 @@ def streak(paths=None):
     return out, [g for g, n in out.items() if n >= GE["cutover_days"]]
 
 
+# ---- One door (Ryan, 2026-12-16: "way too much iteration ... older, past project decisions are affecting the new gate
+# process"; plan "one door", agreed by the System Engineer and the GTM Strategist; Ryan: ranked projects are approved
+# "Radar, like all leads"). Ranked / next-up projects from the call list get engine rows too, keyed "cl:<site_code>|<builder>".
+
+def _int(x):
+    try:
+        return int(float(str(x).replace(",", "").strip()))
+    except (TypeError, ValueError):
+        return None
+
+
+def contact_sources(date):
+    """(board pull by builder key, board pull by company id, phones.csv on record, Keenan's leads tab) for contact_any."""
+    import facts as F
+    d = os.path.join(ROOT, "runs", date)
+    p = os.path.join(d, "launch", "board-hubspot.json")
+    b = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    by_name, by_id = {}, {}
+    for k, v in b.items():
+        if k.startswith("_") or not isinstance(v, dict):
+            continue
+        ok = any((c.get("phone") or c.get("email")) for c in (v.get("contacts") or []))
+        by_name[F.bkey(k)] = by_name.get(F.bkey(k), False) or ok
+        cid = str(v.get("hubspot_company_id") or v.get("company_id") or "")
+        if cid:
+            by_id[cid] = by_id.get(cid, False) or ok
+    return by_name, by_id, F.contacts_on_record(os.path.join(d, "phones.csv")), F.lead_contacts()
+
+
+def contact_any(builder, company_id, src):
+    """'hubspot' when a phone or email is on record anywhere we read (the live HubSpot board pull, the call list's
+    phones.csv, Keenan's leads tab), else ''. One definition, used by the engine for ranked projects (pick_gates retired)."""
+    import facts as F
+    by_name, by_id, on, leads = src
+    ok = by_id.get(str(company_id or "")) or by_name.get(F.bkey(builder)) or F.reachable(company_id, on) \
+        or any(leads.get(F.bkey(builder), (False, False)))
+    return "hubspot" if ok else ""
+
+
+def ranked_rows(date):
+    """Every call-list row that is not a Radar lead (NL- codes are leads already; SE): ranked, next up, stale filing,
+    unverified stage. The engine's timely gate decides; nothing reaches a rep around it."""
+    p = os.path.join(ROOT, "runs", date, "call-list.csv")
+    if not os.path.exists(p):
+        return []
+    return [r for r in csv.DictReader(open(p, encoding="utf-8"))
+            if not (r.get("site_code") or "").startswith("NL-") and r.get("builder")]
+
+
+def ranked_lead(r):
+    """Adapter (SE): a call-list row -> a leads.json-shaped row with verify_rule results for the 5 free gates."""
+    import facts as F
+    lots = _int(r.get("lots")) or _int(str(r.get("units") or "").split(" ")[0])   # the project's own lots (lots_in_play is a share)
+    win = (r.get("call_window") or "").strip()
+    ls = (r.get("loan_screened") or "").strip()
+    g = {"timely": {"result": "pass" if win == "in window" else "fail",
+                    "why": f"call window: {win or 'not on record'}" + (" (infill: no filing in its window)" if win == "infill" else "")},
+         "homebuilder": ({"result": "fail", "why": "held name (not a builder, or not yet mapped)"} if F.is_held(r["builder"])
+                         else {"result": "pass", "why": "on the master ranking (a mapped builder)"}),
+         "project": ({"result": "pass", "why": f"{lots} lots"} if lots and lots >= 5 else
+                     {"result": "fail", "why": f"{lots} lots (buy box 5+)"} if lots else {"result": "unknown", "why": "lot count not on record"}),
+         "not_financed": ({"result": "pass", "why": "loan screen: no site-tied loan"} if ls == "yes" else
+                          {"result": "unknown", "why": "loan screen not run" if ls in ("", "no") else f"loan screen: {ls}"}),
+         "theirs": {"result": "pass", "why": "registry not-theirs applied upstream"}}
+    return {"id": f"cl:{r.get('site_code', '')}|{r['builder']}", "builder": r["builder"], "project": r.get("project", ""),
+            "gates": g, "origin": "ranked", "site_code": r.get("site_code", ""), "metro": r.get("metro") or r.get("market", ""),
+            "lots": lots, "stage": r.get("stage", ""), "company_hint": (r.get("hubspot_company_id") or "").strip(), "rank": r.get("rank", "")}
+
+
+def ranked_results(date, APR, src=None):
+    """Engine rows for ranked projects. Approval is Ryan's Radar click on this id (same gate as any lead). HubSpot gate:
+    a company and a contact on record (the release adds the Lead; D-035)."""
+    import facts as F, registry as REG
+    src = src or contact_sources(date)
+    out = []
+    for r in ranked_rows(date):
+        x = ranked_lead(r)
+        cid = REG.best_company(name=x["builder"], hubspot_id=x["company_hint"] or None) or x["company_hint"]
+        wg = F.web_gate(x["builder"], cid or None, date)
+        c = contact_any(x["builder"], cid, src)
+        miss = [m for m, ok in (("company", bool(cid)), ("contact", bool(c))) if not ok]
+        ctx = {"contact": c, "web": (wg[0], wg[1]), "tried": "", "approved": x["id"] in APR,
+               "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False}
+        o, step = evaluate(x, ctx)
+        out.append({"id": x["id"], "builder": x["builder"], "project": x["project"], "step": step, "sig": sig(o), "origin": "ranked",
+                    "site_code": x["site_code"], "metro": x["metro"], "lots": x["lots"], "rank": x["rank"], "company_id": cid,
+                    "approved_at": APR.get(x["id"], ""),
+                    "evidence": {k: v[1] for k, v in o.items() if v[0] in ("held", "flag")},
+                    "gates": {k: {"result": v[0], "why": v[1]} for k, v in o.items()}})
+    return out
+
+
 def run(date, write=True):
     import facts as F, leads as LD, unlock_queue as UQ, verify_rule as VR
     L = json.load(open(os.path.join(ROOT, "runs", date, "leads.json"), encoding="utf-8"))["leads"]
@@ -240,6 +332,10 @@ def run(date, write=True):
                     "evidence": {k: v[1] for k, v in out.items() if v[0] in ("held", "flag")},
                     "gates": {k: {"result": v[0], "why": v[1]} for k, v in out.items()}})
         diffs += diff(x, out, step, old_view(x, unlock_ids, RL))
+    for r_ in res:
+        r_.setdefault("origin", "lead")
+        r_.setdefault("approved_at", APR.get(r_["id"], ""))
+    res += ranked_results(date, APR)   # one door: ranked projects through the same gates (no diffs: no "today" path for them)
     summary = {"date": date, "rules_hash": rh, "mode": GE["mode"], "leads": len(res), "steps": dict(collections.Counter(r["step"] for r in res).most_common()),
                "by_gate": {k: dict(collections.Counter(r["gates"][k]["result"] for r in res)) for k in ORDER},
                "diffs": dict(collections.Counter(d["what"] + ": today " + d["today"] + " -> engine " + d["engine"] for d in diffs)),
