@@ -22,7 +22,7 @@ pi:10025708,D & L Building Services LLC (Ali Akhavan),Clear path,,,LOTS_UNKNOWN,
 pi_raleigh:11270004,BBNE Development LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:10026350,Juan Carlos Garcia Sanchez & Mencia Mara Santodomingo (individual owners),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT;NO_ADDRESS
 pi_raleigh:11438128,TLM Properties of NC LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi:10023629,Chapter Investments HTX V LLC (plat owner),Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR,"Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+pi:10023629,Chapter Investments HTX V LLC (plat owner),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),
 pi:10022176,Construmex Investments LLC (Edgar Villanueva),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:10026205,Mesa Vieyra Enterprise LLC,Clear path,,,BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE,Confirm the builder builds homes (Claude); Confirm for-sale homes and a plan or plat stage (Claude),NO_CONTACT
 pi:10026370,AV Properties Joint Venture LLC (VMA Portfolios),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
@@ -45,9 +45,9 @@ pi_raleigh:24202760,Buildology Ventures,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UN
 pi:10311602,Lamerie / Justin Tipler,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
 pi:7078641,Cotton Oaks Estates LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),
 pi:10011445,Gore Investment Corp,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi_raleigh:23996343,HOMES BY DICKERSON INC,Clear path,,,LOAN_UNCLEAR;LOTS_UNKNOWN,"Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+pi_raleigh:23996343,HOMES BY DICKERSON INC,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
 pi:7080753,Brad Sweitzer (developer),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi_raleigh:19399487,Telesis Construction Management LLC (not in Elementix),Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR,"Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",NO_CONTACT
+pi_raleigh:19399487,Telesis Construction Management LLC (not in Elementix),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi_raleigh:24075137,Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi_raleigh:24137031,Modern Real Estate Holdings (Fowler family),Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),NO_CONTACT
 pi:11520097,CRH WU Investments (Richard Buxbaum),Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),NO_CONTACT
@@ -56,7 +56,7 @@ pi_raleigh:508129,Morgan Development,Clear path,,,BUILDER_UNCONFIRMED,Confirm th
 pi_raleigh:23996378; pi_raleigh:23996246,Triangle Wholesale Buyer (Olurinmade),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),
 pi_raleigh:477419,CR 1306 & 0 LLC (project LLC),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi_raleigh:18503586,PAKT CONSTRUCTION,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:2713338,Everwell Builders,Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR,"Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",NO_CONTACT
+pi:2713338,Everwell Builders,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:2712201,Trails End Custom Homes,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi_raleigh:506210,CSC Group LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi_raleigh:1408238,Goetze / Deacon Development,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT;NO_DATA
@@ -64,7 +64,7 @@ pi:2712485,Alan Simonini Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from
 pi_raleigh:24136710,443 Infinity LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi_raleigh:24202625,C L Harris Group,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
 pi:10315699,Nuway Homes Texas LP (affiliate Lexington 26 LP),Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:1650502,Monarch Park LLC,Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR,"Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",NO_CONTACT
+pi:1650502,Monarch Park LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi_raleigh:19550038,America's Home Place,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
 pi:11528887,"WHITESTONE CIVIL CONSTRUCTION, LLC",Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),NO_CONTACT
 pi:10315572,Elk Ridge Homes LLC,Clear path,,,LOAN_UNCLEAR;LOTS_UNKNOWN,"Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",NO_CONTACT
@@ -95,7 +95,7 @@ pi:10019507,Grand Estates Mutual LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm th
 pi:10025579,Ultramar Investments LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:10026858,Aeric Oaks LLC (Dhanesh Kumar; plat owner),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:10026910,Larsa Properties LLC (plat owner),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi:10083225,CV Group LLC,Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN,"Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",NO_CONTACT
+pi:10083225,CV Group LLC,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),NO_CONTACT
 pi:10026288,WISTERIA INTERESTS LLC,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),NO_CONTACT
 pi:1449711,Edward Andrews Homes (eahomes.com),Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
 pi_raleigh:484340,"ENVISION HOMES, LLC",Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),owned by Ben Conte
@@ -106,7 +106,7 @@ pi:1449728,David Patterson Homes; Hoff Homes,Clear path,,,BUILDER_UNCONFIRMED;LO
 pi:1650778,Carolinas Properties (Mukesh Guntaka),Clear path,,,LOAN_UNCLEAR;LOTS_UNKNOWN,"Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 pi:10019126,ZC Estates LLC (Daniel Zairick),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:1650757,Lanier/Van Sickle Construction Services,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN;PRODUCT_OR_STAGE,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude),NO_CONTACT
-pi:4934505,Homegrown Outdoor Services LLC,Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN,"Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",NO_CONTACT
+pi:4934505,Homegrown Outdoor Services LLC,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),NO_CONTACT
 pi_raleigh:484175,Development Partners,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT;NO_DATA
 pi_raleigh:484005,North Hills Investment Partners LLC / Pinellas Corporation,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT;NO_DATA
 pi:1650745,Carmel Crossings LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
@@ -143,6 +143,7 @@ pi:4934323,"Karrus Design, LLC",Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Co
 pi:1651423,Durr Construction / Durr Capital Group,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),
 pi:1651015,Ujenzi Partners,Clear path,,,LOAN_UNCLEAR;LOTS_UNKNOWN,"Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 pi_raleigh:477593,Mangrum Building Custom Homes,Clear path,,,LOTS_UNKNOWN;PRODUCT_OR_STAGE,Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude),NO_DATA
+pi_raleigh:988003,Gander Development (land developer),Reconsider,,,NOT_A_BUILDER,,
 pi_raleigh:508159,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT;NO_DATA
 pi_raleigh:11269822,Epic Construction Services LLC,Reconsider,,,NOT_A_BUILDER,,
 pi:10025650,Onyx Land Partners / BB Residential Group (Burbridge & Berlanga),Reconsider,,,NOT_A_BUILDER,,name matches a not-a-builder pattern

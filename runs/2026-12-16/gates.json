@@ -1418,7 +1418,7 @@
 "sig": "timely+ homebuilder? project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"not_financed": "loan check unclear"
+"not_financed": "loan check loan intel"
 },
 "gates": {
 "timely": {
@@ -1435,7 +1435,7 @@
 },
 "not_financed": {
 "result": "flag",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "pass",
@@ -2749,7 +2749,7 @@
 "sig": "timely+ homebuilder+ project? not_financed? theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"not_financed": "loan check unclear",
+"not_financed": "loan check loan intel",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2767,7 +2767,7 @@
 },
 "not_financed": {
 "result": "flag",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "pass",
@@ -2865,7 +2865,7 @@
 "sig": "timely+ homebuilder? project+ not_financed? theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"not_financed": "loan check unclear",
+"not_financed": "loan check loan intel",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2883,7 +2883,7 @@
 },
 "not_financed": {
 "result": "flag",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "pass",
@@ -3445,7 +3445,7 @@
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"not_financed": "loan check unclear",
+"not_financed": "loan check loan intel",
 "theirs": "parcel owner RCF I LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -3464,7 +3464,7 @@
 },
 "not_financed": {
 "result": "flag",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "flag",
@@ -3909,7 +3909,7 @@
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"not_financed": "loan check unclear",
+"not_financed": "loan check loan intel",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -3928,7 +3928,7 @@
 },
 "not_financed": {
 "result": "flag",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "flag",
@@ -5717,7 +5717,7 @@
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "lot count not on record",
-"not_financed": "loan check unclear",
+"not_financed": "loan check loan intel",
 "theirs": "parcel owner BONITA GRAND HOLDINGS QUALIFIED OPPORTUNITY FUND INC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5736,7 +5736,7 @@
 },
 "not_financed": {
 "result": "flag",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "flag",
@@ -6358,7 +6358,7 @@
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
-"not_financed": "loan check unclear",
+"not_financed": "loan check loan intel",
 "theirs": "no exact parcel: SIERRA RD, York County, SC (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6377,7 +6377,7 @@
 },
 "not_financed": {
 "result": "flag",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "flag",
