@@ -1,5 +1,5 @@
 #!/usr/bin/env python3 -I
-"""The gate engine, in SHADOW (D-038; Ryan, 2026-12-15: "all of these gates need to live in one place - and it should be
+"""The gate engine, live since D-048 (2026-12-16; first built in shadow, D-038; Ryan, 2026-12-15: "all of these gates need to live in one place - and it should be
 integrated with the project ledger"). It changes nothing anyone sees: it reads what the morning run already wrote and
 reports where the D-038 order would decide differently from today's code.
 
