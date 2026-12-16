@@ -4,8 +4,8 @@ Approved by Ryan Stroker (2026-12-01). Activity: ok. Only activity dated before 
 
 | Rep | Slots used / allowed | Left today | Filled today (initial / refilled) | Calls logged (15 bd) | Plays on time (15 bd) | Growth check |
 |---|---|---|---|---|---|---|
-| Michael Lipman | 16 / 25 | none | 0 (0 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
-| Ben Conte | 14 / 25 | TRIPLE A HOMES INC (finished its 6 live Loop steps) | 0 (0 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
+| Ben Conte | 18 / 25 | TRIPLE A HOMES INC (finished its 6 live Loop steps) | 4 (4 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
+| Michael Lipman | 19 / 25 | none | 3 (3 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
 
 Window for the growth check: 2026-11-24 to 2026-12-15. Ceiling 115 (rules daily_cap.hand_ceiling).
 Definitions: a play is on time when its Loop step is done on or before its due business day; every call must be logged with a disposition.
@@ -18,11 +18,17 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - mike: Caruso Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)
 - mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)
 - ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)
-
-### Michael Lipman: refills today
-
-- none
+- board picks loaded on Ryan's word (2026-12-16): 7 change(s)
 
 ### Ben Conte: refills today
 
-- none
+- slot 7: NEW HOME INC (loop; Fish Hawk Ranch- Phase 3, Lots 81-88; Raleigh / Johnston)
+- slot 13: Pinnacle Homes USA (control; Bluffton Park; Charlotte / Cabarrus)
+- slot 16: Silver Hill Homes (loop; Yellowstone Farm; Atlanta / Forsyth)
+- slot 18: TRIPLE A HOMES INC (control; Summit Terrace; Raleigh / Chatham)
+
+### Michael Lipman: refills today
+
+- slot 2: Baker Residential (loop; Parc At Bradley Farm; Raleigh / Wake)
+- slot 3: DURHAM BUILDING CO LLC (control; Preston Avenue Subdivision; Raleigh / Durham)
+- slot 4: WEAVER HOMES (loop; Sandhills Real Estate Development, LLC; Raleigh / Harnett)

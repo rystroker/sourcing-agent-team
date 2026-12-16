@@ -16,7 +16,7 @@
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
 "wins": "",
-"wins_pulled_at": "2026-12-16T20:03:43Z"
+"wins_pulled_at": "2026-12-16T20:23:40Z"
 },
 "reps": {
 "ben": {
@@ -190,7 +190,7 @@
 "wins": [
 {
 "kind": "engaged",
-"name": "Skyline Home Builders",
+"name": "SKYLINE HOME BUILDERS",
 "hubspot_name": "Skyline Homes",
 "tracked": true
 }
