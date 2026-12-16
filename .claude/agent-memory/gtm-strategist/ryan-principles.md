@@ -2305,3 +2305,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: the Lead Verify Triage thread's first daily queue: 22 lot counts unreadable (portals block automated reads), 69 builders already researched (36 unknown, 32 land holders). Re-running the same research changes nothing.
 - Quote: "yes, hold both until the filing changes".
 - Became (D-049): gate_engine.hold_when_researched [builder, lot_count]; new fact lots_checked_on; Waiting on data 92 -> 12.
+
+## 2026-12-16: The Signal Explorer is the only lot-count source (D-050; Signal Radar optimization thread)
+- Context: county portals block automated reads (Harris, Mecklenburg, TCEQ down); 0 of 22 lot counts found.
+- Quotes: "the Signal Explorer is where all the data lives - if lot count is not in there, assume we don't have access to that data" (relayed by the Lead Verify Triage thread); "yes, hold them and merge both branches".
+- Became (D-050): gate_engine.lots_source_only; no portal search; a lead with no Signal Explorer lot count is held until its filing changes. With the Triage thread's lots_checked_on data, Waiting on data 12 -> 1 (Keystone: no address).
