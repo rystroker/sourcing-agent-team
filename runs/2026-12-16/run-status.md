@@ -1,5 +1,7 @@
 # Run status, 2026-12-16 (scheduled daily run; cloud)
 
+APPS PUBLISHED: GTM v155 / Reps v206 (recorded in data/publish-ledger.csv). Status line added 09:30 ET by the main trunk thread; the run left it out.
+
 This was a cloud run from the GitHub checkout, unattended; nobody was asked anything.
 Started 2026-12-16 05:33:58 EST. Finished 2026-12-16 06:00 EST.
 
