@@ -19,14 +19,10 @@
   "facts": [],
   "funnel": [],
   "gtm": [],
-  "health": [
-   "HubSpot refresh failed: Not pulled today: Call Sheets history"
-  ],
+  "health": [],
   "health_time": [],
   "held_off": [],
-  "hubspot": [
-   "HubSpot history pull incomplete: emails-new, calls-new, meetings-new"
-  ],
+  "hubspot": [],
   "hubspot_link": [],
   "lead_door": [],
   "leads": [],

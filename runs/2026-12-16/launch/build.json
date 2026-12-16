@@ -2,7 +2,13 @@
  "date": "2026-12-16",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "af629b6e2446e6238c902a4bf42dd52496642ae22efcb65671705a3f10fb6218",
-  "gtm-app.html": "80716d2c102dcfd9efb261039fdec02390a022b8a6c9133070246b6ea9e483bb"
- }
+  "app.html": "374fc27645f10f22cd41e610e63e0fceebb678465e5beb9bdf1762add94a8e40",
+  "gtm-app.html": "3eff472873c3a5753db684b6bccfcf49a6fb3c1fcdd5d851bbaec2913f8a8b1e"
+ },
+ "held": [
+  {
+   "id": "health:elementix",
+   "what": "Elementix: Run the 12 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+  }
+ ]
 }
