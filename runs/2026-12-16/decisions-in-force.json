@@ -289,6 +289,10 @@
   {
    "id": "D-045",
    "line": "A lead reaches 'Ready for your approval' only with its builder confirmed (rules intake.gate_engine.ready_requires adds builder_confirmed): a 'builder not confirmed' flag waits as 'waiting on builder' for Claude's research; a hard 'not' stays held. Same release fixes: a lot count our research read (facts lots_found) fills a blank on Keenan's row, so the Radar, the release's buy box and the gates read one number (Risewell 82, Gracepoint 54, 9 leads); an approved lead leaves the Ready tab for Needs HubSpot; an approved lead with no lot count is held at project (Habitech, Envision: \"then they should be filtered out and not passed through to the allocation pool\"). (D-045)"
+  },
+  {
+   "id": "D-046",
+   "line": "One coordinated gating process: the Verify rule no longer decides (rules intake.verify.auto_decide.approve, auto_decide.reconsider_to_hold and promote_approve all false). The gate engine (intake.gate_engine, scripts/gates.py) is the only gate; a lead it passes waits in 'Ready for your approval', and only Ryan's click approves. data/verify/facts.csv stays the engine's evidence store (research lands through verify_queue --merge). On 2026-12-16 this returned 8 rule-approved leads, none yet in HubSpot, to Ready: Risewell, Gracepoint, Rockhaven, Marbella, Adeo, Marquis/Snyder, JS Development, SFA Caywood; Keystone waits on its loan and site checks. (D-046)"
   }
  ]
 }

@@ -818,10 +818,10 @@
    "pass_threshold_test": 8,
    "version": "2026-12-08.2-draft",
    "min_lots_from": "lot_band.min",
-   "promote_approve": true,
+   "promote_approve": false,
    "auto_decide": {
-    "approve": true,
-    "reconsider_to_hold": true
+    "approve": false,
+    "reconsider_to_hold": false
    },
    "timing_gate": {
     "pass_groups": [

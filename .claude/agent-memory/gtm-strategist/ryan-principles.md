@@ -2279,3 +2279,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: the Ready tab held 6 leads whose builder was not confirmed (land companies, a flipper pattern, 2-3 deeds), and Risewell (82 lots) and Gracepoint (54) showed "?" and were stopped at release for "no lots" because the Radar and the loader read only Keenan's lot column.
 - Quotes: "require builder confirmed to reach Ready"; "yes, require builder confirmed and merge"; on Habitech and Envision: "then they should be filtered out and not passed through to the allocation pool".
 - Became (D-045): ready_requires = [lot_count, builder_confirmed]; a lot count from our research (facts lots_found) fills a blank lots cell; approved leads show under Needs HubSpot, not Ready; an approved lead with no lot count is held at project. Ready 8 -> 0; the Verify Triage thread researches the 6 waiting on builder.
+
+## 2026-12-16: One coordinated gating process; the Verify rule is retired (D-046; Signal Radar optimization thread)
+- Context: SFA Caywood No 2 would have gone to HubSpot without Ryan's click: its research flipped the Verify verdict to Approve, and the 2026-12-09 rule ("A. Rule decides") counted that as his approval. 15 leads were rule-approved, 9 of them heading to HubSpot.
+- Quotes: "there should be no more verify rule, there should only be one coordinated gating process"; "yes, retire the verify rule and merge".
+- Became (D-046): intake.verify.auto_decide and promote_approve off. The gate engine is the only gate; only Ryan's click approves. Facts stay the evidence. 8 leads returned to Ready for his click.
