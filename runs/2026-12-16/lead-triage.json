@@ -3,9 +3,9 @@
 "date": "2026-12-16",
 "source": "Keenan's sheet, lead tabs, snapshot data/sheet-2026-12-15",
 "counts": {
-"Approve": 16,
-"Verify": 130,
-"Hold": 170
+"Approve": 17,
+"Verify": 123,
+"Hold": 176
 },
 "rows": [
 {
@@ -888,6 +888,63 @@
 "placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
+},
+{
+"id": "pi:1456664",
+"tab": "held",
+"builder": "Rockhaven Homes",
+"project": "Etowah Landing Phase 3",
+"county": "Forsyth",
+"metro": "Atlanta",
+"kind": "Land development",
+"order": 4,
+"window": "Plan filed: land development loan coming",
+"keenan_window": "plan filed: land development loan coming",
+"stage": "Plan filed",
+"date": "2026-08-25",
+"date_label": "Plan filed",
+"lots": "",
+"grade": "hold",
+"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record",
+"builder_confidence": "probable",
+"builder_basis": "Our 30 Nov site list shows Rockhaven Homes already building on this site; Elementix has only Rockhaven Homes Inc with 1 deed. Note: Elementix match is weak; the operating entity may have another name.",
+"new_to_list": "no (site already on Projects & land)",
+"target_fit": "in target",
+"builder_id": "Ba0d239e9",
+"hubspot_id": "31367822616",
+"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/31367822616",
+"on_call_sheet": "",
+"in_rough": "",
+"phone": false,
+"email": false,
+"address": "8705 OLD FEDERAL RD, Forsyth County, GA",
+"plat_owner": "",
+"principals": [],
+"source": "construction plan (ga_forsyth_plans); case RC260006; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/581fddd0-d0a6-43e2-a2dd-5812e2306a40",
+"loaded_on": "2026-11-02",
+"checks": [
+"lot count not on record"
+],
+"suggest": "Approve",
+"loan": "CLEAR",
+"loan_note": "checked 2026-12-14",
+"loan_detail": "Entity ROCKHAVEN HOMES INC matched, 0 loans; site 8705 Old Federal Rd matched, 0 mortgages. https://app.elementix.com/entity/294d5731-8aa1-569d-a7ef-d2566e3e7515",
+"verify": "Approve",
+"verify_fixes": "",
+"verify_codes": "OK",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
+"placed": "",
+"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
+"parcel_checked_on": "",
+"site_known": true
 },
 {
 "id": "pi:10025501",
@@ -5691,65 +5748,6 @@
 "site_known": false
 },
 {
-"id": "pi:1449711",
-"tab": "new",
-"builder": "Edward Andrews Homes (eahomes.com)",
-"project": "Heirloom",
-"county": "Forsyth",
-"metro": "Atlanta",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "On hearing agenda (plan filed)",
-"date": "2026-12-01",
-"date_label": "Plan filed",
-"lots": "",
-"grade": "good: verify",
-"grade_reason": "lot count not on record; earlier sections already building (74 of 99 lots on the site permitted or sold): confirm this filing is a new section",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data shows EA Homes building on this site. EA Homes LP has 1,868 GA deeds and 111 mortgages; EA Homes Assets LP is an affiliated landholder. Note: Atlanta regional builder, mid-size. Not on the national list. Elementix lists only closing signers, not officers.",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "Bc5d6002c",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "5110 TOKEN CHSE, Forsyth County, GA",
-"plat_owner": "",
-"principals": [
-"Wendy Hudson",
-"Heather Allen"
-],
-"source": "other plan (ga_forsyth_plans); hearing/agenda date, not the filing date; case BLV262469; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/e0f4934a-c16b-43c8-918e-e2bb00a2510a",
-"loaded_on": "2026-11-02",
-"checks": [
-"lot count not on record",
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "Entity EDWARD ANDREWS HOMES matched, 0 loans since 2024-12-14; site 5110 Token Chase matched, 0 mortgages. https://app.elementix.com/entity/a2829903-58b0-5ef9-b522-cc86c9fffc6f",
-"verify": "Clear path",
-"verify_fixes": "Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "LOTS_UNKNOWN",
-"contact": {
-"phone": false,
-"email": false,
-"src": []
-},
-"placed": "",
-"placed_why": "",
-"hs_missing": [],
-"placed_fix": "",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
 "id": "pi_raleigh:484340",
 "tab": "new",
 "builder": "ENVISION HOMES, LLC",
@@ -5965,66 +5963,6 @@
 "phone": false,
 "email": false,
 "src": []
-},
-"placed": "",
-"placed_why": "",
-"hs_missing": [],
-"placed_fix": "",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
-"id": "pi:1449728",
-"tab": "held",
-"builder": "David Patterson Homes; Hoff Homes",
-"project": "Shady Shores",
-"county": "Forsyth",
-"metro": "Atlanta",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-10-30",
-"date_label": "Plan filed",
-"lots": "",
-"grade": "hold",
-"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record; earlier sections already building (24 of 28 lots on the site permitted or sold): confirm this filing is a new section",
-"builder_confidence": "probable",
-"builder_basis": "Our 30 Nov site list shows David Patterson Homes and Hoff Homes already building on this site; both in Elementix (GA). Note: Hoff Homes: https://app.elementix.com/entity/c71148ac-065f-58da-9464-9a1adfddb1c8",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "Be0abcccc",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": true,
-"email": true,
-"address": "2825 IMPERIAL DR, Forsyth County, GA",
-"plat_owner": "",
-"principals": [
-"David Patterson",
-"Todd Vanderhoff"
-],
-"source": "other plan (ga_forsyth_plans); case VA260063; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/3d2d3999-eb46-4474-b803-e9048b1a4fe3",
-"loaded_on": "2026-11-02",
-"checks": [
-"lot count not on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-10",
-"loan_detail": "entity DAVID PATTERSON HOMES LLC (GA) found, 0 mortgages since 2026-10-30; site-level check not run; HubSpot 'Patterson Homes' (Ben Conte, Unresponsive) may be the same builder, not confirmed",
-"verify": "Clear path",
-"verify_fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
-"contact": {
-"phone": true,
-"email": true,
-"src": [
-"Keenan"
-]
 },
 "placed": "",
 "placed_why": "",
@@ -6787,65 +6725,6 @@
 "site_known": true
 },
 {
-"id": "pi:1454240",
-"tab": "held",
-"builder": "SR Homes",
-"project": "Mckinley Crossing At Lanier",
-"county": "Forsyth",
-"metro": "Atlanta",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-09-16",
-"date_label": "Plan filed",
-"lots": "",
-"grade": "hold",
-"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record",
-"builder_confidence": "probable",
-"builder_basis": "Our 30 Nov site list shows SR Homes and Smith Douglas Homes already building on this site; SR Homes is the small-to-mid builder.",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "Bf200cb86",
-"hubspot_id": "35412085923",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/35412085923",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "8020 GRACEN DR, Forsyth County, GA",
-"plat_owner": "",
-"principals": [
-"Robert Matthews"
-],
-"source": "other plan (ga_forsyth_plans); case BLV261925; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/31610b45-6f13-450e-a5fd-21bbb481e39d",
-"loaded_on": "2026-11-02",
-"checks": [
-"lot count not on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "Entity SR HOMES LLC (GA, via search, similarity 1.0) 0 loans since 2024-12-14; site 8020 Gracen Dr (found via search, Gainesville GA) 0 mortgages. https://app.elementix.com/entity/913288eb-9abc-598a-a06d-b628dcbb2251",
-"verify": "Clear path",
-"verify_fixes": "Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "LOTS_UNKNOWN",
-"contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
-},
-"placed": "Radar",
-"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
-"hs_missing": [],
-"placed_fix": "",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
 "id": "pi:4934458",
 "tab": "held",
 "builder": "Norman Merritt Investments LLC",
@@ -6905,66 +6784,6 @@
 "site_known": true
 },
 {
-"id": "pi:1451197",
-"tab": "held",
-"builder": "Peachtree Residential",
-"project": "Arden On Lanier",
-"county": "Forsyth",
-"metro": "Atlanta",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-09-10",
-"date_label": "Plan filed",
-"lots": "",
-"grade": "hold",
-"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record; earlier sections already building (8 of 14 lots on the site permitted or sold): confirm this filing is a new section",
-"builder_confidence": "probable",
-"builder_basis": "Our 30 Nov site list shows Peachtree Residential, PulteGroup and Waterford Homes already building on this site; Peachtree Residential LLC has 674 deeds and 348 mortgages in Elementix. Note: Waterford Homes not found in Elementix.",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "B307c9b82",
-"hubspot_id": "36239636764",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/36239636764",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "4635 CALLAN TRL, Forsyth County, GA",
-"plat_owner": "",
-"principals": [
-"David Borreson",
-"Sammy Hinton"
-],
-"source": "other plan (ga_forsyth_plans); case BLV261898; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/9e7d772f-fbab-4a94-b0f7-48e8f0d8a025",
-"loaded_on": "2026-11-02",
-"checks": [
-"lot count not on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = individual buyers (Taylor, $445,000 consumer purchase loan 2025-12-04, open) and Waterford Homes Georgia / WHB Contractors (SouthState Bank $1,410,000, 2025-07-02, status superseded, closed); neither is Peachtree Residential; where = 4635 Callan Trl matched exactly; kind = consumer purchase loan and a closed builder loan, no open construction loan; 0 construction loans. Related entities not screened.",
-"verify": "Clear path",
-"verify_fixes": "Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "LOTS_UNKNOWN",
-"contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
-},
-"placed": "",
-"placed_why": "",
-"hs_missing": [],
-"placed_fix": "",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
 "id": "pi:1651436",
 "tab": "held",
 "builder": "Real Estate Properties Holding LLC",
@@ -7014,63 +6833,6 @@
 "phone": false,
 "email": false,
 "src": []
-},
-"placed": "",
-"placed_why": "",
-"hs_missing": [],
-"placed_fix": "",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
-"id": "pi:1451101",
-"tab": "held",
-"builder": "Almont Homes",
-"project": "Sierra Lake",
-"county": "Forsyth",
-"metro": "Atlanta",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-09-01",
-"date_label": "Plan filed",
-"lots": "",
-"grade": "hold",
-"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record; earlier sections already building (99 of 212 lots on the site permitted or sold): confirm this filing is a new section",
-"builder_confidence": "probable",
-"builder_basis": "Our 30 Nov site list shows Almont Homes already building on this site; Almont Homes NE LLC is in Elementix. Note: No principals listed in Elementix.",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "B5b485a73",
-"hubspot_id": "31416043383",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/31416043383",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "4095 MAYHILL CIR, Forsyth County, GA",
-"plat_owner": "",
-"principals": [],
-"source": "other plan (ga_forsyth_plans); case ARC260012; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/dd013320-de46-432c-93d1-1eedb5daf7fe",
-"loaded_on": "2026-11-02",
-"checks": [
-"lot count not on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = individual homeowners (Adams), not Almont Homes; where = 4095 Mayhill Cir matched exactly; Regions Bank $25,000 home-equity loan recorded 2026-01-21, open; kind = consumer home equity, not construction; 0 construction loans. Related entities not screened.",
-"verify": "Clear path",
-"verify_fixes": "Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "LOTS_UNKNOWN",
-"contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
 },
 "placed": "",
 "placed_why": "",
@@ -7185,63 +6947,6 @@
 "phone": false,
 "email": false,
 "src": []
-},
-"placed": "",
-"placed_why": "",
-"hs_missing": [],
-"placed_fix": "",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
-"id": "pi:1456664",
-"tab": "held",
-"builder": "Rockhaven Homes",
-"project": "Etowah Landing Phase 3",
-"county": "Forsyth",
-"metro": "Atlanta",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-08-25",
-"date_label": "Plan filed",
-"lots": "",
-"grade": "hold",
-"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record",
-"builder_confidence": "probable",
-"builder_basis": "Our 30 Nov site list shows Rockhaven Homes already building on this site; Elementix has only Rockhaven Homes Inc with 1 deed. Note: Elementix match is weak; the operating entity may have another name.",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "Ba0d239e9",
-"hubspot_id": "31367822616",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/31367822616",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "8705 OLD FEDERAL RD, Forsyth County, GA",
-"plat_owner": "",
-"principals": [],
-"source": "construction plan (ga_forsyth_plans); case RC260006; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/581fddd0-d0a6-43e2-a2dd-5812e2306a40",
-"loaded_on": "2026-11-02",
-"checks": [
-"lot count not on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "Entity ROCKHAVEN HOMES INC matched, 0 loans; site 8705 Old Federal Rd matched, 0 mortgages. https://app.elementix.com/entity/294d5731-8aa1-569d-a7ef-d2566e3e7515",
-"verify": "Clear path",
-"verify_fixes": "Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "LOTS_UNKNOWN",
-"contact": {
-"phone": false,
-"email": true,
-"src": [
-"HubSpot"
-]
 },
 "placed": "",
 "placed_why": "",
@@ -7586,65 +7291,6 @@
 },
 "placed": "",
 "placed_why": "",
-"hs_missing": [],
-"placed_fix": "",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
-"id": "pi:1451165",
-"tab": "held",
-"builder": "Silver Hill Homes",
-"project": "Yellowstone Farm",
-"county": "Forsyth",
-"metro": "Atlanta",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-08-04",
-"date_label": "Plan filed",
-"lots": "",
-"grade": "hold",
-"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record; earlier sections already building (29 of 33 lots on the site permitted or sold): confirm this filing is a new section",
-"builder_confidence": "probable",
-"builder_basis": "Our 30 Nov site list shows Silver Hill Homes already building on this site; in Elementix (GA).",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "Bd87f5304",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": true,
-"email": true,
-"address": "2680 JOSEPH DR, Forsyth County, GA",
-"plat_owner": "",
-"principals": [
-"John Evans"
-],
-"source": "other plan (ga_forsyth_plans); case BLV261617; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/de8a7681-aa07-4629-978b-573b1dfcb717",
-"loaded_on": "2026-11-02",
-"checks": [
-"lot count not on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-10",
-"loan_detail": "entity SILVER HILL HOMES LLC (GA) found, 0 mortgages since 2026-08-04; site-level check not run; not found in HubSpot by name search",
-"verify": "Clear path",
-"verify_fixes": "Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "LOTS_UNKNOWN",
-"contact": {
-"phone": true,
-"email": true,
-"src": [
-"Keenan"
-]
-},
-"placed": "Radar",
-"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -12459,6 +12105,66 @@
 "site_known": true
 },
 {
+"id": "pi:1449711",
+"tab": "new",
+"builder": "Edward Andrews Homes (eahomes.com)",
+"project": "Heirloom",
+"county": "Forsyth",
+"metro": "Atlanta",
+"kind": "Land development",
+"order": 4,
+"window": "Plan filed: land development loan coming",
+"keenan_window": "plan filed: land development loan coming",
+"stage": "On hearing agenda (plan filed)",
+"date": "2026-12-01",
+"date_label": "Plan filed",
+"lots": "",
+"grade": "good: verify",
+"grade_reason": "lot count not on record; earlier sections already building (74 of 99 lots on the site permitted or sold): confirm this filing is a new section",
+"builder_confidence": "confirmed",
+"builder_basis": "Our data shows EA Homes building on this site. EA Homes LP has 1,868 GA deeds and 111 mortgages; EA Homes Assets LP is an affiliated landholder. Note: Atlanta regional builder, mid-size. Not on the national list. Elementix lists only closing signers, not officers.",
+"new_to_list": "no (site already on Projects & land)",
+"target_fit": "in target",
+"builder_id": "Bc5d6002c",
+"hubspot_id": "",
+"hubspot_url": "",
+"on_call_sheet": "",
+"in_rough": "",
+"phone": false,
+"email": false,
+"address": "5110 TOKEN CHSE, Forsyth County, GA",
+"plat_owner": "",
+"principals": [
+"Wendy Hudson",
+"Heather Allen"
+],
+"source": "other plan (ga_forsyth_plans); hearing/agenda date, not the filing date; case BLV262469; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/e0f4934a-c16b-43c8-918e-e2bb00a2510a",
+"loaded_on": "2026-11-02",
+"checks": [
+"lot count not on record",
+"no contact on record",
+"not a development filing (Forsyth case type BLV)"
+],
+"suggest": "Hold",
+"loan": "CLEAR",
+"loan_note": "checked 2026-12-14",
+"loan_detail": "Entity EDWARD ANDREWS HOMES matched, 0 loans since 2024-12-14; site 5110 Token Chase matched, 0 mortgages. https://app.elementix.com/entity/a2829903-58b0-5ef9-b522-cc86c9fffc6f",
+"verify": "Clear path",
+"verify_fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
+"placed": "",
+"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
+"parcel_checked_on": "",
+"site_known": true
+},
+{
 "id": "pi:1449356",
 "tab": "held",
 "builder": "Peachtree Residential; Sharp Residential",
@@ -12496,6 +12202,7 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 46 of 46 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -12556,6 +12263,7 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 61 of 61 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -12729,6 +12437,7 @@
 "lot count not on record",
 "no contact on record",
 "not a home-building project (project name)",
+"not a development filing (Forsyth case type BLV)",
 "already building: 91 of 92 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -12842,6 +12551,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 66 of 67 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -13129,7 +12839,8 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
-"project not named"
+"project not named",
+"not a development filing (Forsyth case type BLV)"
 ],
 "suggest": "Hold",
 "loan": "CLEAR",
@@ -13496,6 +13207,67 @@
 "site_known": true
 },
 {
+"id": "pi:1449728",
+"tab": "held",
+"builder": "David Patterson Homes; Hoff Homes",
+"project": "Shady Shores",
+"county": "Forsyth",
+"metro": "Atlanta",
+"kind": "Land development",
+"order": 4,
+"window": "Plan filed: land development loan coming",
+"keenan_window": "plan filed: land development loan coming",
+"stage": "Plan filed",
+"date": "2026-10-30",
+"date_label": "Plan filed",
+"lots": "",
+"grade": "hold",
+"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record; earlier sections already building (24 of 28 lots on the site permitted or sold): confirm this filing is a new section",
+"builder_confidence": "probable",
+"builder_basis": "Our 30 Nov site list shows David Patterson Homes and Hoff Homes already building on this site; both in Elementix (GA). Note: Hoff Homes: https://app.elementix.com/entity/c71148ac-065f-58da-9464-9a1adfddb1c8",
+"new_to_list": "no (site already on Projects & land)",
+"target_fit": "in target",
+"builder_id": "Be0abcccc",
+"hubspot_id": "",
+"hubspot_url": "",
+"on_call_sheet": "",
+"in_rough": "",
+"phone": true,
+"email": true,
+"address": "2825 IMPERIAL DR, Forsyth County, GA",
+"plat_owner": "",
+"principals": [
+"David Patterson",
+"Todd Vanderhoff"
+],
+"source": "other plan (ga_forsyth_plans); case VA260063; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/3d2d3999-eb46-4474-b803-e9048b1a4fe3",
+"loaded_on": "2026-11-02",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type VA)"
+],
+"suggest": "Hold",
+"loan": "CLEAR",
+"loan_note": "checked 2026-12-10",
+"loan_detail": "entity DAVID PATTERSON HOMES LLC (GA) found, 0 mortgages since 2026-10-30; site-level check not run; HubSpot 'Patterson Homes' (Ben Conte, Unresponsive) may be the same builder, not confirmed",
+"verify": "Clear path",
+"verify_fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
+"placed": "",
+"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
+"parcel_checked_on": "",
+"site_known": true
+},
+{
 "id": "pi:1649972",
 "tab": "held",
 "builder": "",
@@ -13813,6 +13585,7 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 49 of 49 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -13928,6 +13701,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 19 of 19 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -14044,6 +13818,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type VA)",
 "already building: 91 of 91 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -14268,6 +14043,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 22 of 22 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -14740,6 +14516,66 @@
 "site_known": true
 },
 {
+"id": "pi:1454240",
+"tab": "held",
+"builder": "SR Homes",
+"project": "Mckinley Crossing At Lanier",
+"county": "Forsyth",
+"metro": "Atlanta",
+"kind": "Land development",
+"order": 4,
+"window": "Plan filed: land development loan coming",
+"keenan_window": "plan filed: land development loan coming",
+"stage": "Plan filed",
+"date": "2026-09-16",
+"date_label": "Plan filed",
+"lots": "",
+"grade": "hold",
+"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record",
+"builder_confidence": "probable",
+"builder_basis": "Our 30 Nov site list shows SR Homes and Smith Douglas Homes already building on this site; SR Homes is the small-to-mid builder.",
+"new_to_list": "no (site already on Projects & land)",
+"target_fit": "in target",
+"builder_id": "Bf200cb86",
+"hubspot_id": "35412085923",
+"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/35412085923",
+"on_call_sheet": "",
+"in_rough": "",
+"phone": false,
+"email": false,
+"address": "8020 GRACEN DR, Forsyth County, GA",
+"plat_owner": "",
+"principals": [
+"Robert Matthews"
+],
+"source": "other plan (ga_forsyth_plans); case BLV261925; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/31610b45-6f13-450e-a5fd-21bbb481e39d",
+"loaded_on": "2026-11-02",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type BLV)"
+],
+"suggest": "Hold",
+"loan": "CLEAR",
+"loan_note": "checked 2026-12-14",
+"loan_detail": "Entity SR HOMES LLC (GA, via search, similarity 1.0) 0 loans since 2024-12-14; site 8020 Gracen Dr (found via search, Gainesville GA) 0 mortgages. https://app.elementix.com/entity/913288eb-9abc-598a-a06d-b628dcbb2251",
+"verify": "Clear path",
+"verify_fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
+"placed": "Radar",
+"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
+"hs_missing": [],
+"placed_fix": "",
+"parcel_checked_on": "",
+"site_known": true
+},
+{
 "id": "pi:1456659",
 "tab": "held",
 "builder": "Patrick Malloy Communities",
@@ -14945,6 +14781,7 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 20 of 20 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -14959,6 +14796,67 @@
 "email": true,
 "src": [
 "Keenan"
+]
+},
+"placed": "",
+"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
+"parcel_checked_on": "",
+"site_known": true
+},
+{
+"id": "pi:1451197",
+"tab": "held",
+"builder": "Peachtree Residential",
+"project": "Arden On Lanier",
+"county": "Forsyth",
+"metro": "Atlanta",
+"kind": "Land development",
+"order": 4,
+"window": "Plan filed: land development loan coming",
+"keenan_window": "plan filed: land development loan coming",
+"stage": "Plan filed",
+"date": "2026-09-10",
+"date_label": "Plan filed",
+"lots": "",
+"grade": "hold",
+"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record; earlier sections already building (8 of 14 lots on the site permitted or sold): confirm this filing is a new section",
+"builder_confidence": "probable",
+"builder_basis": "Our 30 Nov site list shows Peachtree Residential, PulteGroup and Waterford Homes already building on this site; Peachtree Residential LLC has 674 deeds and 348 mortgages in Elementix. Note: Waterford Homes not found in Elementix.",
+"new_to_list": "no (site already on Projects & land)",
+"target_fit": "in target",
+"builder_id": "B307c9b82",
+"hubspot_id": "36239636764",
+"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/36239636764",
+"on_call_sheet": "",
+"in_rough": "",
+"phone": false,
+"email": false,
+"address": "4635 CALLAN TRL, Forsyth County, GA",
+"plat_owner": "",
+"principals": [
+"David Borreson",
+"Sammy Hinton"
+],
+"source": "other plan (ga_forsyth_plans); case BLV261898; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/9e7d772f-fbab-4a94-b0f7-48e8f0d8a025",
+"loaded_on": "2026-11-02",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type BLV)"
+],
+"suggest": "Hold",
+"loan": "CLEAR",
+"loan_note": "checked 2026-12-09",
+"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = individual buyers (Taylor, $445,000 consumer purchase loan 2025-12-04, open) and Waterford Homes Georgia / WHB Contractors (SouthState Bank $1,410,000, 2025-07-02, status superseded, closed); neither is Peachtree Residential; where = 4635 Callan Trl matched exactly; kind = consumer purchase loan and a closed builder loan, no open construction loan; 0 construction loans. Related entities not screened.",
+"verify": "Clear path",
+"verify_fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
 ]
 },
 "placed": "",
@@ -15005,6 +14903,7 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 19 of 19 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -15189,6 +15088,64 @@
 "phone": false,
 "email": false,
 "src": []
+},
+"placed": "",
+"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
+"parcel_checked_on": "",
+"site_known": true
+},
+{
+"id": "pi:1451101",
+"tab": "held",
+"builder": "Almont Homes",
+"project": "Sierra Lake",
+"county": "Forsyth",
+"metro": "Atlanta",
+"kind": "Land development",
+"order": 4,
+"window": "Plan filed: land development loan coming",
+"keenan_window": "plan filed: land development loan coming",
+"stage": "Plan filed",
+"date": "2026-09-01",
+"date_label": "Plan filed",
+"lots": "",
+"grade": "hold",
+"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record; earlier sections already building (99 of 212 lots on the site permitted or sold): confirm this filing is a new section",
+"builder_confidence": "probable",
+"builder_basis": "Our 30 Nov site list shows Almont Homes already building on this site; Almont Homes NE LLC is in Elementix. Note: No principals listed in Elementix.",
+"new_to_list": "no (site already on Projects & land)",
+"target_fit": "in target",
+"builder_id": "B5b485a73",
+"hubspot_id": "31416043383",
+"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/31416043383",
+"on_call_sheet": "",
+"in_rough": "",
+"phone": false,
+"email": false,
+"address": "4095 MAYHILL CIR, Forsyth County, GA",
+"plat_owner": "",
+"principals": [],
+"source": "other plan (ga_forsyth_plans); case ARC260012; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/dd013320-de46-432c-93d1-1eedb5daf7fe",
+"loaded_on": "2026-11-02",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type ARC)"
+],
+"suggest": "Hold",
+"loan": "CLEAR",
+"loan_note": "checked 2026-12-09",
+"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = individual homeowners (Adams), not Almont Homes; where = 4095 Mayhill Cir matched exactly; Regions Bank $25,000 home-equity loan recorded 2026-01-21, open; kind = consumer home equity, not construction; 0 construction loans. Related entities not screened.",
+"verify": "Clear path",
+"verify_fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -15404,6 +15361,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 68 of 68 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -15462,6 +15420,7 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 22 of 22 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -15522,6 +15481,7 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 12 of 12 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -15663,6 +15623,66 @@
 "site_known": false
 },
 {
+"id": "pi:1451165",
+"tab": "held",
+"builder": "Silver Hill Homes",
+"project": "Yellowstone Farm",
+"county": "Forsyth",
+"metro": "Atlanta",
+"kind": "Land development",
+"order": 4,
+"window": "Plan filed: land development loan coming",
+"keenan_window": "plan filed: land development loan coming",
+"stage": "Plan filed",
+"date": "2026-08-04",
+"date_label": "Plan filed",
+"lots": "",
+"grade": "hold",
+"grade_reason": "builder probable, no shared-principal link (see builder_basis); lot count not on record; earlier sections already building (29 of 33 lots on the site permitted or sold): confirm this filing is a new section",
+"builder_confidence": "probable",
+"builder_basis": "Our 30 Nov site list shows Silver Hill Homes already building on this site; in Elementix (GA).",
+"new_to_list": "no (site already on Projects & land)",
+"target_fit": "in target",
+"builder_id": "Bd87f5304",
+"hubspot_id": "",
+"hubspot_url": "",
+"on_call_sheet": "",
+"in_rough": "",
+"phone": true,
+"email": true,
+"address": "2680 JOSEPH DR, Forsyth County, GA",
+"plat_owner": "",
+"principals": [
+"John Evans"
+],
+"source": "other plan (ga_forsyth_plans); case BLV261617; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/de8a7681-aa07-4629-978b-573b1dfcb717",
+"loaded_on": "2026-11-02",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type BLV)"
+],
+"suggest": "Hold",
+"loan": "CLEAR",
+"loan_note": "checked 2026-12-10",
+"loan_detail": "entity SILVER HILL HOMES LLC (GA) found, 0 mortgages since 2026-08-04; site-level check not run; not found in HubSpot by name search",
+"verify": "Clear path",
+"verify_fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
+"placed": "Radar",
+"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
+"hs_missing": [],
+"placed_fix": "",
+"parcel_checked_on": "",
+"site_known": true
+},
+{
 "id": "pi:1453889",
 "tab": "held",
 "builder": "David Patterson Homes; Rivermont Homes",
@@ -15700,6 +15720,7 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 16 of 16 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -16275,6 +16296,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 11 of 12 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",

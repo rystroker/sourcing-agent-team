@@ -4,16 +4,16 @@
 "source": "runs/2026-12-16/lead-triage.json",
 "stages": {
 "Worked": 103,
-"Not a fit": 170,
-"Checking": 136,
-"Ready": 8,
+"Not a fit": 176,
+"Checking": 129,
+"Ready": 9,
 "Pool": 1,
 "Needs contact": 1
 },
 "web_presence": {
-"yes": 140,
+"yes": 141,
 "no": 21,
-"unknown": 258
+"unknown": 257
 },
 "leads": [
 {
@@ -880,6 +880,65 @@
 "loan": "NO ADDRESS",
 "checks": [
 "no contact on record"
+]
+}
+},
+{
+"id": "pi:1456664",
+"builder": "Rockhaven Homes",
+"builder_id": "Ba0d239e9",
+"project": "Etowah Landing Phase 3",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-08-25",
+"lots": "",
+"stage": "Ready",
+"pattern": "rule passes",
+"owner": "Claude (load)",
+"next": "loads to the Pool on the next load",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 30 days to typical approval"
+},
+"homebuilder": {
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "97 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner ETOWAH LANDING INC not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Approve",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record"
 ]
 }
 },
@@ -5846,66 +5905,6 @@
 }
 },
 {
-"id": "pi:1449711",
-"builder": "Edward Andrews Homes (eahomes.com)",
-"builder_id": "Bc5d6002c",
-"project": "Heirloom",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-12-01",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "opens 2027-01-23"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner FORSYTH COUNTY not tied to the builder"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record",
-"no contact on record"
-]
-}
-},
-{
 "id": "pi_raleigh:484340",
 "builder": "ENVISION HOMES, LLC",
 "builder_id": "Bfd7f705c",
@@ -6138,65 +6137,6 @@
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
-]
-}
-},
-{
-"id": "pi:1449728",
-"builder": "David Patterson Homes; Hoff Homes",
-"builder_id": "Be0abcccc",
-"project": "Shady Shores",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-10-30",
-"lots": "",
-"stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "opens 2026-12-22"
-},
-"homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed: no evidence yet"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner KELLY DODSON not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
-"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
 ]
 }
 },
@@ -6969,65 +6909,6 @@
 }
 },
 {
-"id": "pi:1454240",
-"builder": "SR Homes",
-"builder_id": "Bf200cb86",
-"project": "Mckinley Crossing At Lanier",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-09-16",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 52 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner TARA HELLER not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "Radar",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
 "id": "pi:4934458",
 "builder": "Norman Merritt Investments LLC",
 "builder_id": "B2f9c22e2",
@@ -7088,65 +6969,6 @@
 }
 },
 {
-"id": "pi:1451197",
-"builder": "Peachtree Residential",
-"builder_id": "B307c9b82",
-"project": "Arden On Lanier",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-09-10",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 46 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 116 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
 "id": "pi:1651436",
 "builder": "Real Estate Properties Holding LLC",
 "builder_id": "B2e916f48",
@@ -7202,65 +7024,6 @@
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
-]
-}
-},
-{
-"id": "pi:1451101",
-"builder": "Almont Homes",
-"builder_id": "B5b485a73",
-"project": "Sierra Lake",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-09-01",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 37 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 320 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner SCOTT ADAMS not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
 ]
 }
 },
@@ -7378,65 +7141,6 @@
 "checks": [
 "lot count not on record",
 "no contact on record"
-]
-}
-},
-{
-"id": "pi:1456664",
-"builder": "Rockhaven Homes",
-"builder_id": "Ba0d239e9",
-"project": "Etowah Landing Phase 3",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-08-25",
-"lots": "",
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 30 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "97 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner ETOWAH LANDING INC not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
 ]
 }
 },
@@ -7793,65 +7497,6 @@
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
-]
-}
-},
-{
-"id": "pi:1451165",
-"builder": "Silver Hill Homes",
-"builder_id": "Bd87f5304",
-"project": "Yellowstone Farm",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-08-04",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 9 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "Radar",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
 ]
 }
 },
@@ -12861,6 +12506,67 @@
 }
 },
 {
+"id": "pi:1449711",
+"builder": "Edward Andrews Homes (eahomes.com)",
+"builder_id": "Bc5d6002c",
+"project": "Heirloom",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-12-01",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type BLV)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "opens 2027-01-23"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner FORSYTH COUNTY not tied to the builder"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"no contact on record",
+"not a development filing (Forsyth case type BLV)"
+]
+}
+},
+{
 "id": "pi:1449356",
 "builder": "Peachtree Residential; Sharp Residential",
 "builder_id": "B307c9b82",
@@ -12872,7 +12578,7 @@
 "date": "2026-12-01",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 46 of 46 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -12885,8 +12591,8 @@
 "why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -12916,6 +12622,7 @@
 "loan": "Not run",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 46 of 46 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -12932,7 +12639,7 @@
 "date": "2026-11-29",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 61 of 61 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -12945,8 +12652,8 @@
 "why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -12976,6 +12683,7 @@
 "loan": "Not run",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 61 of 61 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -13159,6 +12867,7 @@
 "lot count not on record",
 "no contact on record",
 "not a home-building project (project name)",
+"not a development filing (Forsyth case type BLV)",
 "already building: 91 of 92 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -13235,7 +12944,7 @@
 "date": "2026-11-18",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 66 of 67 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -13248,8 +12957,8 @@
 "why": "builder not confirmed: no evidence yet"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "pass",
@@ -13280,6 +12989,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 66 of 67 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -13580,7 +13290,8 @@
 "loan": "CLEAR",
 "checks": [
 "lot count not on record",
-"project not named"
+"project not named",
+"not a development filing (Forsyth case type BLV)"
 ]
 }
 },
@@ -13945,6 +13656,66 @@
 }
 },
 {
+"id": "pi:1449728",
+"builder": "David Patterson Homes; Hoff Homes",
+"builder_id": "Be0abcccc",
+"project": "Shady Shores",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-10-30",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type VA)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "opens 2026-12-22"
+},
+"homebuilder": {
+"result": "unknown",
+"why": "builder not confirmed: no evidence yet"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type VA)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner KELLY DODSON not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type VA)"
+]
+}
+},
+{
 "id": "pi:1649972",
 "builder": "",
 "builder_id": "",
@@ -14257,7 +14028,7 @@
 "date": "2026-10-21",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 49 of 49 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -14270,8 +14041,8 @@
 "why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -14301,6 +14072,7 @@
 "loan": "NO ADDRESS",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 49 of 49 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -14377,7 +14149,7 @@
 "date": "2026-10-12",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 19 of 19 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -14390,8 +14162,8 @@
 "why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -14422,6 +14194,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 19 of 19 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -14498,7 +14271,7 @@
 "date": "2026-10-12",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 91 of 91 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type VA)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -14511,8 +14284,8 @@
 "why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type VA)"
 },
 "not_financed": {
 "result": "pass",
@@ -14543,6 +14316,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type VA)",
 "already building: 91 of 91 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -14738,7 +14512,7 @@
 "date": "2026-10-05",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 22 of 22 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -14751,8 +14525,8 @@
 "why": "builder not confirmed: no evidence yet"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -14783,6 +14557,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 22 of 22 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -15268,6 +15043,66 @@
 }
 },
 {
+"id": "pi:1454240",
+"builder": "SR Homes",
+"builder_id": "Bf200cb86",
+"project": "Mckinley Crossing At Lanier",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-09-16",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type BLV)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 52 days to typical approval"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner TARA HELLER not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "Radar",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type BLV)"
+]
+}
+},
+{
 "id": "pi:1456659",
 "builder": "Patrick Malloy Communities",
 "builder_id": "Bc8a84e33",
@@ -15458,7 +15293,7 @@
 "date": "2026-09-14",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 20 of 20 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -15471,8 +15306,8 @@
 "why": "web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -15502,7 +15337,68 @@
 "loan": "Not run",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 20 of 20 lots permitted or sold (Keenan's tab)"
+]
+}
+},
+{
+"id": "pi:1451197",
+"builder": "Peachtree Residential",
+"builder_id": "B307c9b82",
+"project": "Arden On Lanier",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-09-10",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type BLV)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 46 days to typical approval"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 116 homes on record · agrees with Keenan"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type BLV)"
 ]
 }
 },
@@ -15518,7 +15414,7 @@
 "date": "2026-09-09",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 19 of 19 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -15531,8 +15427,8 @@
 "why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "pass",
@@ -15562,6 +15458,7 @@
 "loan": "CLEAR",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 19 of 19 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -15744,6 +15641,66 @@
 "checks": [
 "no contact on record",
 "builder not on record"
+]
+}
+},
+{
+"id": "pi:1451101",
+"builder": "Almont Homes",
+"builder_id": "B5b485a73",
+"project": "Sierra Lake",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-09-01",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type ARC)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 37 days to typical approval"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 320 homes on record · agrees with Keenan"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type ARC)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner SCOTT ADAMS not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type ARC)"
 ]
 }
 },
@@ -15940,7 +15897,7 @@
 "date": "2026-08-12",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 68 of 68 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -15953,8 +15910,8 @@
 "why": "builder not confirmed: no evidence yet"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -15985,6 +15942,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 68 of 68 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -16001,7 +15959,7 @@
 "date": "2026-08-10",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 22 of 22 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -16014,8 +15972,8 @@
 "why": "web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "pass",
@@ -16045,6 +16003,7 @@
 "loan": "CLEAR",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 22 of 22 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -16061,7 +16020,7 @@
 "date": "2026-08-07",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 12 of 12 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -16074,8 +16033,8 @@
 "why": "builder not confirmed: no evidence yet"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -16105,6 +16064,7 @@
 "loan": "Not run",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 12 of 12 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -16231,6 +16191,66 @@
 }
 },
 {
+"id": "pi:1451165",
+"builder": "Silver Hill Homes",
+"builder_id": "Bd87f5304",
+"project": "Yellowstone Farm",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-08-04",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type BLV)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 9 days to typical approval"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "Radar",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type BLV)"
+]
+}
+},
+{
 "id": "pi:1453889",
 "builder": "David Patterson Homes; Rivermont Homes",
 "builder_id": "B97b2ce05",
@@ -16242,7 +16262,7 @@
 "date": "2026-08-03",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 16 of 16 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -16255,8 +16275,8 @@
 "why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "pass",
@@ -16286,6 +16306,7 @@
 "loan": "CLEAR",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 16 of 16 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -16842,7 +16863,7 @@
 "date": "2026-07-10",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 11 of 12 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -16855,8 +16876,8 @@
 "why": "Verify facts: homebuilder; Builders tab: independent builder, 1 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -16887,6 +16908,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 11 of 12 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -19824,9 +19846,9 @@
 "date": "2026-11-09",
 "lots": 17,
 "stage": "Worked",
-"pattern": "HubSpot Disqualified",
-"owner": "Ron",
-"next": "joins the builder's record (owner cleanup)",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
 "gates": {},
 "web_presence": {
 "value": "yes",
@@ -19835,8 +19857,8 @@
 "unlock": null,
 "unlock_row": null,
 "was": {
-"attached": "owner cleanup",
-"why": "HubSpot Disqualified"
+"attached": "rough",
+"why": "in Ben's Rough"
 }
 },
 {
@@ -20958,9 +20980,9 @@
 "date": "2026-07-10",
 "lots": "",
 "stage": "Worked",
-"pattern": "HubSpot Disqualified",
-"owner": "Ron",
-"next": "joins the builder's record (owner cleanup)",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
 "gates": {},
 "web_presence": {
 "value": "yes",
@@ -20969,8 +20991,8 @@
 "unlock": null,
 "unlock_row": null,
 "was": {
-"attached": "owner cleanup",
-"why": "HubSpot Disqualified"
+"attached": "rough",
+"why": "in Ben's Rough"
 }
 },
 {
@@ -21395,8 +21417,8 @@
 "next": "joins the builder's record (rough)",
 "gates": {},
 "web_presence": {
-"value": "unknown",
-"source": "no data"
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,

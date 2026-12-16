@@ -350,7 +350,7 @@ def gates(row, facts, today=None, contact=None, tie=None):
         else:
             out["homebuilder"] = ("unknown", "builder not confirmed: " + "; ".join(bv[1]) + kn)
     # 2 a real project: 5+ single-family lots, named, a plan or plat
-    f2 = has("under ", "project not named", "not a home-building project")
+    f2 = has("under ", "project not named", "not a home-building project", "not a development filing")   # last: Ryan, 2026-12-16 (Forsyth case types)
     if f2 or (lots is not None and lots < RULES["min_lots"]):
         out["project"] = ("fail", (f2 or [f"{lots} lots, under {RULES['min_lots']}"])[0])
     elif lots is None:
@@ -485,6 +485,7 @@ def self_test():
     assert usable_address("2012 BLODGETT ST, HOUSTON, TX 77004") and not usable_address("")
     g = gates({"lots": "", "loan": "NO ADDRESS"}, {"builder_role": "homebuilder"})
     assert g["project"][0] == "unknown" and g["not_financed"][0] == "unknown" and g["theirs"][0] == "unknown"
+    assert gates({"checks": ["not a development filing (Forsyth case type BLV)"]}, {})["project"][0] == "fail"   # Ryan, 2026-12-16
     assert gates({"lots": "20"}, {"loan_result": "LOAN IN PLACE"})["not_financed"][0] == "fail"
     assert gates({"lots": "20"}, {"loan_result": "NO DATA"})["not_financed"][0] == "pass"
     import re as _re   # rules as data (chunk 3): every code the engine emits has one entry, and each gate names real codes

@@ -177,6 +177,16 @@ def worked_of(r, W, call_sheet):
     return None
 
 
+
+def excluded_case(source):
+    """The case-type prefix when a lead's source is a county case type the rules drop at intake (intake.triage.excluded_case_types)."""
+    for src, types in (TRI.get("excluded_case_types") or {}).items():
+        if f"({src})" in source:
+            m = re.search(r"\bcase ([A-Z]+)\d", source)
+            if m and m.group(1) in types:
+                return m.group(1)
+    return ""
+
 def triage_row(l, tab, today, held, rough):
     kind, order, words = window(l)
     try:
@@ -211,6 +221,11 @@ def triage_row(l, tab, today, held, rough):
         checks.append("project not named")
     elif NOT_A_HOME_PROJECT.search(proj):
         checks.append("not a home-building project (project name)")
+    ct = excluded_case(l.get("source") or "")
+    if ct:
+        # Ryan, 2026-12-16: "yes, drop those Forsyth permit types at intake" (business location verification, variance,
+        # model elevations are home businesses and single-house items, not development filings)
+        checks.append(f"not a development filing (Forsyth case type {ct})")
     m_ = PERMITS.search(l.get("lead_grade_reason") or "")
     if m_ and int(m_.group(2)) > 0 and BUILDING_SHARE is not None and int(m_.group(1)) >= BUILDING_SHARE * int(m_.group(2)):
         checks.append(f"already building: {m_.group(1)} of {m_.group(2)} lots permitted or sold (Keenan's tab)")

@@ -596,7 +596,14 @@
     "land partners",
     "land bank",
     "master.plan(ned)? developer"
-   ]
+   ],
+   "excluded_case_types": {
+    "ga_forsyth_plans": [
+     "BLV",
+     "VA",
+     "ARC"
+    ]
+   }
   },
   "gates": [
    {

@@ -2226,7 +2226,7 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": false,
+"phone": true,
 "email": true,
 "src": [
 "HubSpot"
@@ -2238,8 +2238,8 @@
 "placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true,
-"where": "owner cleanup",
-"why": "HubSpot Disqualified"
+"where": "rough",
+"why": "in Ben's Rough"
 },
 {
 "id": "x59b49bb399",
@@ -4123,6 +4123,7 @@
 "checks": [
 "lot count not on record",
 "project not named",
+"not a development filing (Forsyth case type BLV)",
 "already building: 64 of 67 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -4187,6 +4188,7 @@
 "checks": [
 "lot count not on record",
 "project not named",
+"not a development filing (Forsyth case type BLV)",
 "already building: 104 of 104 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -4250,6 +4252,7 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 19 of 19 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -4668,6 +4671,7 @@
 "loaded_on": "2026-11-02",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 68 of 68 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
@@ -4737,7 +4741,7 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": false,
+"phone": true,
 "email": true,
 "src": [
 "HubSpot"
@@ -4749,8 +4753,8 @@
 "placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true,
-"where": "owner cleanup",
-"why": "HubSpot Disqualified"
+"where": "rough",
+"why": "in Ben's Rough"
 },
 {
 "id": "pi_raleigh:483421",
