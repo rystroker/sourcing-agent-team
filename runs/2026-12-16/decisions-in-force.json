@@ -301,6 +301,10 @@
   {
    "id": "D-048",
    "line": "The gate engine is the one path for every lead (intake.gate_engine.mode live; the remaining 3 clean days per gate waived on Ryan's word). Ready = passes the gates plus D-043/D-045; approval = Ryan's click only (D-046). The paid contact lookup (Elementix, cap 25 a day) runs after the click, only when every gate passes and no contact is on file, as the last step before release to the Allocation Pool. The release never loads a lead the engine holds; scripts/unlock_queue.py buys only leads at engine step 'paid lookup'. 'Waiting on data' is the Lead Verify Triage thread's daily research queue. (D-048)"
+  },
+  {
+   "id": "D-049",
+   "line": "Research that ran on a filing and found nothing holds the lead until the filing changes (rules intake.gate_engine.hold_when_researched: builder, lot_count). Builder research done (facts builder_role set) with no confirmation -> held 'builder not confirmed (research done)'; a lot-count search done (facts lots_checked_on) with no count -> held 'lot count not on record (search done)'. The lead re-enters when its fingerprint (builder, stage, date, Keenan's lots, address) changes. 'Waiting on data' shows only work that can still produce an answer: 92 -> 12 on 2026-12-16. (D-049)"
   }
  ]
 }

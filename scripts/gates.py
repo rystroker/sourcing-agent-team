@@ -66,6 +66,14 @@ def evaluate(lead, ctx):
             out["homebuilder"] = ("held", "web: " + wwhy)
         elif w != "pass" and out["homebuilder"][0] == "pass":
             out["homebuilder"] = ("flag", "web not checked yet: " + wwhy)
+    # Ryan, 2026-12-16 ("yes, hold both until the filing changes"; D-049): research that ran on this filing and found
+    # nothing holds the lead instead of leaving it waiting; it re-enters when the filing changes (verify_queue fingerprint)
+    HR = GE.get("hold_when_researched") or []
+    if "builder" in HR and ctx.get("builder_researched") and out["homebuilder"][0] == "flag" \
+            and str(out["homebuilder"][1]).startswith("builder not confirmed"):
+        out["homebuilder"] = ("held", "builder not confirmed (research done; returns when the filing changes)")
+    if "lot_count" in HR and ctx.get("lots_researched") and out["project"][0] == "flag" and "lot count" in str(out["project"][1]):
+        out["project"] = ("held", "lot count not on record (search done; returns when the filing changes)")
     held = [k for k in PRE if out[k][0] == "held"]
     allpass = all(out[k][0] == "pass" for k in PRE if not (k == "theirs" and not ctx.get("theirs_holds")))
     c = ctx.get("contact") or ""
@@ -200,6 +208,8 @@ def run(date, write=True):
     lp = os.path.join(ROOT, "runs", date, "radar-loaded.json")   # the release run's D-035 read-back, per approved lead
     RL = {r["id"]: r for r in json.load(open(lp, encoding="utf-8"))["rows"]} if os.path.exists(lp) else {}
     HSM = {i: (r.get("hubspot") or {}).get("missing") for i, r in RL.items() if r.get("hubspot") is not None}
+    import verify_queue as VQ
+    FS = {f["id"]: f for f in csv.DictReader(open(VQ.STORE, encoding="utf-8"))} if os.path.exists(VQ.STORE) else {}
     rh, res, diffs = rules_hash(), [], []
     for x in L:
         if x.get("stage") == "Worked":
@@ -210,6 +220,10 @@ def run(date, write=True):
                "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
                "hubspot_missing": (HSM.get(x["id"], ["not read back yet"]) if x["id"] in APR else None),
                "owner_set": False, "theirs_holds": VR.AC["fail_holds"]}
+        f_ = FS.get(x["id"]) or {}
+        same = bool(r) and f_.get("fingerprint") == VQ.fingerprint(r)   # the research ran on this filing as it stands
+        ctx["builder_researched"] = same and bool((f_.get("builder_role") or "").strip())
+        ctx["lots_researched"] = same and bool((f_.get("lots_checked_on") or "").strip())
         out, step = evaluate(x, ctx)
         res.append({"id": x["id"], "builder": x.get("builder", ""), "project": x.get("project", ""), "step": step, "sig": sig(out),
                     "evidence": {k: v[1] for k, v in out.items() if v[0] in ("held", "flag")},
@@ -256,6 +270,12 @@ def self_test():
         bu = P(); bu["gates"]["homebuilder"] = {"result": "unknown", "why": "builder not confirmed: land company only"}
         assert evaluate(bu, C(contact="phone"))[1] == "waiting on builder", "Cotton Oaks: builder not confirmed waits, not Ready"
         assert evaluate(bu, C(contact="phone", web=("wait", "no lookup yet")))[1] == "waiting on web check", "web check comes first"
+    if GE.get("hold_when_researched"):
+        bu = P(); bu["gates"]["homebuilder"] = {"result": "unknown", "why": "builder not confirmed: land company only"}
+        assert evaluate(bu, C(contact="phone", builder_researched=True))[1] == "held: homebuilder", "D-049: researched, nothing found = held"
+        lo = P(); lo["gates"]["project"] = {"result": "unknown", "why": "lot count not on record"}
+        assert evaluate(lo, C(contact="phone", lots_researched=True))[1] == "held: project", "D-049: lot search done = held"
+        assert evaluate(lo, C(contact="phone"))[1] == "waiting on lot count", "no search yet: still waiting"
     th = P(); th["gates"]["theirs"] = {"result": "fail", "why": "another builder"}
     assert evaluate(th, C())[0]["theirs"][0] == "flag" and evaluate(th, C(theirs_holds=True))[0]["theirs"][0] == "held"
     lf = P(); lf["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}

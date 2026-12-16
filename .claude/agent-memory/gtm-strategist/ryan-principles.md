@@ -2300,3 +2300,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-16: The gate engine is the one path; paid lookup is the last step before release (D-047; Signal Radar optimization thread)
 - Quotes: "I want to close out the test and run the rest of the pipeline through the Radar"; "run the paid lookup only all other tests have passed, but we are missing contact Info. This happens In the Signal Radar, and Is the last step before It can be released to the Allocation Pool"; "yes, make the gate engine the only path and merge".
 - Became (D-048): intake.gate_engine.mode live (3-clean-day cutover waived). paid_lookup moved after approval; the release loads nothing the engine holds; unlock_queue buys only engine "paid lookup" leads. Today: Ready 8, Waiting 92, Held 215, Pool 1. Already-pooled rule approvals (Giddens, Veer, Mangum) stay in the Roughs.
+
+## 2026-12-16: Research done with no answer holds the lead until the filing changes (D-049; Signal Radar optimization thread)
+- Context: the Lead Verify Triage thread's first daily queue: 22 lot counts unreadable (portals block automated reads), 69 builders already researched (36 unknown, 32 land holders). Re-running the same research changes nothing.
+- Quote: "yes, hold both until the filing changes".
+- Became (D-049): gate_engine.hold_when_researched [builder, lot_count]; new fact lots_checked_on; Waiting on data 92 -> 12.

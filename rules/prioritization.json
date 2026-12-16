@@ -1085,6 +1085,10 @@
    "ready_requires": [
     "lot_count",
     "builder_confirmed"
+   ],
+   "hold_when_researched": [
+    "builder",
+    "lot_count"
    ]
   },
   "builder_evidence": {

@@ -3,11 +3,11 @@
 "snap": "2026-12-15",
 "source": "runs/2026-12-16/lead-triage.json",
 "stages": {
-"Worked": 103,
+"Worked": 105,
 "Not a fit": 156,
-"Checking": 158,
+"Checking": 157,
 "Ready": 0,
-"Pool": 1,
+"Pool": 0,
 "Needs contact": 1
 },
 "web_presence": {
@@ -5715,120 +5715,6 @@
 "codes": "TOO_LATE",
 "fixes": "",
 "placed": "",
-"loan": "NO ADDRESS",
-"checks": []
-}
-},
-{
-"id": "xcd92766a83",
-"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-"builder_id": "B18ca9524",
-"project": "Mills Harris Estates",
-"county": "Union",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2023-11-03",
-"lots": 5,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
-"gates": {
-"timely": {
-"result": "fail",
-"why": "filed over 24 months ago (2023-11-03)"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "5 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Reconsider",
-"codes": "TOO_LATE",
-"fixes": "",
-"placed": "",
-"loan": "NO ADDRESS",
-"checks": []
-}
-},
-{
-"id": "x80e4cc841e",
-"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-"builder_id": "B18ca9524",
-"project": "Providence Road Subdivision",
-"county": "Union",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "",
-"lots": 39,
-"stage": "Pool",
-"pattern": "loan NO ADDRESS",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "unknown",
-"why": "no date on record: plan approved, approval date not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "39 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check loan intel"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: no address"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "NO_DATE",
-"fixes": "Date the filing (Claude)",
-"placed": "Allocation",
 "loan": "NO ADDRESS",
 "checks": []
 }
@@ -19485,6 +19371,33 @@
 }
 },
 {
+"id": "x80e4cc841e",
+"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+"builder_id": "B18ca9524",
+"project": "Providence Road Subdivision",
+"county": "Union",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "",
+"lots": 39,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
+}
+},
+{
 "id": "pi:1675738",
 "builder": "Kinger Homes",
 "builder_id": "B4d40a271",
@@ -20439,6 +20352,33 @@
 "window": "Plat recorded (window not graded by Keenan)",
 "order": 1,
 "date": "2026-08-24",
+"lots": 5,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
+}
+},
+{
+"id": "xcd92766a83",
+"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+"builder_id": "B18ca9524",
+"project": "Mills Harris Estates",
+"county": "Union",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2023-11-03",
 "lots": 5,
 "stage": "Worked",
 "pattern": "in Ben's Rough",

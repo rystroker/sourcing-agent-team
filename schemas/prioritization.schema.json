@@ -2417,6 +2417,17 @@
          "builder_confirmed"
         ]
        }
+      },
+      "hold_when_researched": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "builder",
+         "lot_count"
+        ]
+       },
+       "uniqueItems": true
       }
      }
     },
