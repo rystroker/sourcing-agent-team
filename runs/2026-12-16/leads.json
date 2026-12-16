@@ -2128,17 +2128,17 @@
 "date": "2026-08-06",
 "lots": 12,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "12 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed: lean: only land / A&D loans on record"
+"result": "pass",
+"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
