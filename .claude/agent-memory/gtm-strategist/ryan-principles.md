@@ -2264,3 +2264,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: the 2026-12-15 4:57 PM GTM edit came from the chat on the app page; no repo hook sees such edits (D-042 contains them by holding only that app).
 - Quote: "c" (stop using the page chat for changes; comments come to this thread), then "Set it up".
 - Became: Ryan leaves comments on the apps; the scheduled task "App comments → main trunk (hourly)" (trig_014efELFN9qZNW4MsPqA54Uu, weekdays 8:07 am to 6:07 pm ET) wakes this thread to read new comments, make each change in code and reply on the thread; the Data refresh publishes. A live comment watch needs an approval a cloud session cannot request.
+
+## 2026-12-16: Lesson: check what an outside publish changed before recording it (main trunk)
+- I recorded the 10:24 ET GTM outside publish as the "Approved ✓" change (already on main) without checking its content. It was the page chat answering Ryan's gold-star legend comment; the 11:43 refresh overwrote it. Found by the first hourly comment sweep; ported to callsheet_shared.py (main b2b13923) and corrected on the comment.
+- Rule for me: before recording an outside publish so a refresh may replace it, read the app comments answered near its time and confirm each change is in code.
