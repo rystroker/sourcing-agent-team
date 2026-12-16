@@ -2,17 +2,7 @@
  "date": "2026-12-16",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "f3bb10388f39a42acf85d5a541a0abd1800ad327b165afd1384f37ab4529fda2",
-  "gtm-app.html": "6fca97bffda4f92396733782703844d3e683e14240bae5f063af2f7b438faee0"
- },
- "held": [
-  {
-   "id": "health:elementix",
-   "what": "Elementix: Run the 12 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
-  },
-  {
-   "id": "radar_web",
-   "what": "Web presence (Radar, before approval): look up 2 builder(s): python3 -I scripts/web_lookup.py --lead-queue --date 2026-12-16, then --record each (daily SKILL step 1a6)"
-  }
- ]
+  "app.html": "79f2197ec7b9ea1911f43f4672945b7ae48395d706e0e8ccd594a83cae925c57",
+  "gtm-app.html": "47c0e6e2c7f7ae2ad117569eb4efff903c29148d58f01c674eeae83b93fce7f9"
+ }
 }

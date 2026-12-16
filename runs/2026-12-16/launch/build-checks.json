@@ -40,7 +40,9 @@
   "ron": [],
   "rough": [],
   "rules": [],
-  "run_status": [],
+  "run_status": [
+   "run-status.md does not start with APPS PUBLISHED / APPS NOT PUBLISHED (first line: 'This was a cloud run from the GitHub checkout, unattended; nobody was asked anyt')"
+  ],
   "schema": [],
   "scoreboard": [],
   "standards": [],

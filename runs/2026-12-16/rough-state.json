@@ -1,5 +1,5 @@
 {
- "activity_status": "not on record: no scoreboard-raw folder",
+ "activity_status": "ok",
  "approval": {
   "approved_by": "Ryan Stroker",
   "approved_on": "2026-12-01",
@@ -26,7 +26,6 @@
  "approved": true,
  "date": "2026-12-16",
  "flags": [
-  "activity not on record: no scoreboard-raw folder",
   "mike: callbacks not on record (CB1 pull missing or capped)",
   "ben: callbacks not on record (CB1 pull missing or capped)",
   "rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)",

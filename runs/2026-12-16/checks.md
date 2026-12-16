@@ -46,7 +46,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Pool: every card in HubSpot shows its company link | pass | 0 |
 | Data health: the age shown matches the oldest pull listed | pass | 0 |
 | No script writes into an earlier run's folder | pass | 0 |
-| Morning run: run-status says whether the apps were published | pass | 0 |
+| Morning run: run-status says whether the apps were published | FAIL | 1 |
 | Overrides: a build past due fixes carries Ryan's words | pass | 0 |
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
 
@@ -54,8 +54,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
+## Morning run: run-status says whether the apps were published
+
+- run-status.md does not start with APPS PUBLISHED / APPS NOT PUBLISHED (first line: 'This was a cloud run from the GitHub checkout, unattended; nobody was asked anyt')
+
 ## Publish gate
 
 Rule: no_regression; flags never block (county, dates, hubspot_link, touches).
 
-- Nothing blocks the publish.
+- BLOCKS: run_status: 1 new finding(s), e.g. run-status.md does not start with APPS PUBLISHED / APPS NOT PUBLISHED (first line: 'This was a cloud run from the GitHub checkout, unattended; nobody was asked 

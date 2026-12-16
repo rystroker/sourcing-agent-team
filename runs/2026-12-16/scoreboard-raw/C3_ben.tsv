@@ -1,5 +1,5 @@
 # query: C3 ben [pulled 2026-12-16]
-# footer: Showing 3 of 1362 total results. [2026-12-16 morning run: re-pulled live]
+# footer: Showing 3 of 1362 total results. [2026-12-16 morning run: re-pulled live] [2026-12-16 mid-day refresh: re-pulled live, unchanged]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
 Impression Homes (Charlotte NC)	123685274752	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
 HOPPER COMMUNITIES	123685241865	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
