@@ -22,7 +22,11 @@
   "engage": [],
   "engaged_effort": [],
   "facts": [],
-  "funnel": [],
+  "funnel": [
+   "Rough log: Pinnacle Homes USA (ben, 2026-12-16, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: TRIPLE A HOMES INC result: In Rough \u00b7 Loop day 1 (rough-state) vs In Rough \u00b7 day 1 (funnel log)"
+  ],
   "gtm": [],
   "health": [
    "Elementix refresh failed: 1 Priority project not checked"
@@ -30,10 +34,7 @@
   "health_time": [],
   "held_off": [],
   "hubspot": [],
-  "hubspot_link": [
-   "ben: Silver Hill Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py",
-   "mike: DURHAM BUILDING CO LLC has no HubSpot company; run scripts/pull_company_match.py and rough.py"
-  ],
+  "hubspot_link": [],
   "lead_door": [],
   "leads": [],
   "loop": [],
@@ -42,13 +43,11 @@
   "note": [],
   "old_run_write": [],
   "one_row": [
-   "NEW HOME INC and NEW HOME INC LLC are one builder (B74410a88) but two rows on the Pool",
-   "Pinnacle Homes USA and PINNACLE HOMES USA are one builder (B18ca9524) but two rows on the Pool"
+   "NEW HOME INC and NEW HOME INC LLC are one builder (B74410a88) but two rows on the Pool"
   ],
   "pii_tracked": [],
   "pool_hubspot": [],
   "pool_link": [
-   "NEW HOME INC: in HubSpot but its Pool card shows no company link",
    "Raleigh Custom Homes Inc.: in HubSpot but its Pool card shows no company link",
    "Three Six Builders: in HubSpot but its Pool card shows no company link",
    "Toledo Builders: in HubSpot but its Pool card shows no company link",

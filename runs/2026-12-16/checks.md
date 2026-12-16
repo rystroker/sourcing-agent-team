@@ -5,7 +5,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Worker | Result | Findings |
 |---|---|---|
 | Engaged: the prospect made an effort | pass | 0 |
-| HubSpot link: every Rough builder has its company | FAIL | 2 |
+| HubSpot link: every Rough builder has its company | pass | 0 |
 | Builder Prioritization: Call List | pass | 0 |
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
@@ -23,7 +23,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
-| Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
+| Funnel log: the one record; the Rough view and Rough log match it | FAIL | 3 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
@@ -40,20 +40,15 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Decisions register: valid, and its view is generated | pass | 0 |
 | Rough meters: the Pool board holds exactly each rep's Rough | pass | 0 |
 | Web presence: nobody held without a complete lookup | pass | 0 |
-| Pool: one row per builder (registry id) | FAIL | 2 |
+| Pool: one row per builder (registry id) | FAIL | 1 |
 | Rough: every card links a live HubSpot company in its state | FAIL | 1 |
 | Held names: on no Call List, Pool card or create plan | pass | 0 |
-| Pool: every card in HubSpot shows its company link | FAIL | 162 |
+| Pool: every card in HubSpot shows its company link | FAIL | 161 |
 | Data health: the age shown matches the oldest pull listed | pass | 0 |
 | No script writes into an earlier run's folder | pass | 0 |
 | Morning run: run-status says whether the apps were published | pass | 0 |
 | Overrides: a build past due fixes carries Ryan's words | pass | 0 |
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
-
-## HubSpot link: every Rough builder has its company
-
-- ben: Silver Hill Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
-- mike: DURHAM BUILDING CO LLC has no HubSpot company; run scripts/pull_company_match.py and rough.py
 
 ## Elementix: every Priority project loan-screened
 
@@ -68,6 +63,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - Elementix refresh failed: 1 Priority project not checked
 
+## Funnel log: the one record; the Rough view and Rough log match it
+
+- Rough log: Pinnacle Homes USA (ben, 2026-12-16, slot) is in the funnel log but not in rough-state.json
+- Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, slot) is in the funnel log but not in rough-state.json
+- Rough log: TRIPLE A HOMES INC result: In Rough · Loop day 1 (rough-state) vs In Rough · day 1 (funnel log)
+
 ## Standards: events use the lifecycle's stages; field ownership current
 
 - event order: rough for TRIPLE A HOMES INC on 2026-12-16 with none of ['released', 'placed', 'qualified', 'attached', 'triage'] before it
@@ -81,7 +82,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 ## Pool: one row per builder (registry id)
 
 - NEW HOME INC and NEW HOME INC LLC are one builder (B74410a88) but two rows on the Pool
-- Pinnacle Homes USA and PINNACLE HOMES USA are one builder (B18ca9524) but two rows on the Pool
 
 ## Rough: every card links a live HubSpot company in its state
 
@@ -89,7 +89,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Pool: every card in HubSpot shows its company link
 
-- NEW HOME INC: in HubSpot but its Pool card shows no company link
 - Raleigh Custom Homes Inc.: in HubSpot but its Pool card shows no company link
 - Three Six Builders: in HubSpot but its Pool card shows no company link
 - Toledo Builders: in HubSpot but its Pool card shows no company link

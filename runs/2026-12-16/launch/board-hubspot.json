@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-16T20:23:16Z",
+ "_pulled_at": "2026-12-16T20:41:48Z",
  "_date": "2026-12-16",
  "Accent Homes": {
   "hubspot_company_id": "42473555539",
@@ -3279,6 +3279,60 @@
   ],
   "contacts_with_phone": 8,
   "contacts_with_email_only": 13,
+  "note": ""
+ },
+ "NEW HOME INC": {
+  "hubspot_company_id": "19238114686",
+  "hubspot_company_name": "NEW HOME INC",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-12-02",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Brian Raimundo",
+    "title": "tCommunity Sales Manager",
+    "phone": "",
+    "email": "[email:newhomeinc.com:6a4faa50dd701ae8]"
+   },
+   {
+    "name": "Debra Nagle",
+    "title": "New Home Sales Specialist",
+    "phone": "[phone:deafd963f1e2b1fb]",
+    "email": "[email:newhomeinc.com:5024b38df4b6a53a]"
+   },
+   {
+    "name": "Dallas Poulk",
+    "title": "Operations",
+    "phone": "[phone:46ee65b92235b046]",
+    "email": "[email:newhomeinc.com:7117d11ac287552a]"
+   },
+   {
+    "name": "Kala Dunn",
+    "title": "Sales Consultant",
+    "phone": "[phone:3fcee872bb63cd3f]",
+    "email": "[email:newhomeinc.com:b77cadf38bb01276]"
+   },
+   {
+    "name": "Matt Riley",
+    "title": "Owner/Partner",
+    "phone": "+19192394747 ext 104",
+    "email": "[email:newhomeinc.com:55b45454c5918b86]"
+   },
+   {
+    "name": "Mollie Rasor",
+    "title": "Owner",
+    "phone": "",
+    "email": "[email:ncvma.org:2030be85f36e8b1f]"
+   },
+   {
+    "name": "Rich Vantassel",
+    "title": "Owner",
+    "phone": "",
+    "email": "[email:reliabuilt.biz:6f8264f7c59a9496]"
+   }
+  ],
+  "contacts_with_phone": 4,
+  "contacts_with_email_only": 3,
   "note": ""
  },
  "NEW HOME INC LLC": {
