@@ -1082,7 +1082,8 @@
    ],
    "radar": "engine",
    "ready_requires": [
-    "lot_count"
+    "lot_count",
+    "builder_confirmed"
    ]
   },
   "builder_evidence": {

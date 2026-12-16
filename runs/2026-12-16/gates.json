@@ -1,18 +1,18 @@
 {
 "date": "2026-12-16",
-"rules_hash": "cf5758b54dac",
+"rules_hash": "3cef42cd30e9",
 "mode": "shadow",
 "leads": 316,
 "steps": {
 "held: homebuilder": 124,
 "held: timely": 70,
 "waiting on homebuilder, theirs": 33,
-"waiting on lot count": 24,
-"held: project": 18,
+"waiting on lot count": 22,
+"held: project": 20,
 "waiting on homebuilder": 17,
-"Needs HubSpot": 10,
 "waiting on homebuilder, not_financed, theirs": 9,
-"your approval": 6,
+"Needs HubSpot": 8,
+"waiting on builder": 8,
 "waiting on homebuilder, project": 2,
 "waiting on homebuilder, not_financed": 1,
 "Pool": 1,
@@ -31,8 +31,8 @@
 },
 "project": {
 "pass": 189,
-"flag": 74,
-"held": 53
+"flag": 72,
+"held": 55
 },
 "not_financed": {
 "pass": 191,
@@ -53,13 +53,12 @@
 "pass": 1
 },
 "approval": {
-"n/a": 290,
-"pass": 20,
-"wait": 6
+"n/a": 296,
+"pass": 20
 },
 "hubspot": {
-"n/a": 296,
-"flag": 19,
+"n/a": 300,
+"flag": 15,
 "pass": 1
 },
 "owner_set": {
@@ -71,7 +70,7 @@
 },
 "diffs": {
 "suggest: today yes -> engine no": 2,
-"suggest: today no -> engine yes": 11
+"suggest: today no -> engine yes": 5
 },
 "unexplained": 2,
 "rows": [
@@ -1468,8 +1467,8 @@
 "id": "pi:10023629",
 "builder": "Chapter Investments HTX V LLC (plat owner)",
 "project": "Chapter at Bland replat no 1",
-"step": "your approval",
-"sig": "timely+ homebuilder? project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on builder",
+"sig": "timely+ homebuilder? project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check loan intel"
@@ -1504,8 +1503,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "builder confirmed first"
 },
 "hubspot": {
 "result": "n/a",
@@ -2161,8 +2160,8 @@
 "id": "pi:10022686",
 "builder": "SFA Caywood No 2 LLC",
 "project": "Caywood Park replat no 1",
-"step": "your approval",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on builder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "no exact parcel: near 1421 CAYWOOD LN, HOUSTON, TX 77055"
@@ -2197,8 +2196,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "builder confirmed first"
 },
 "hubspot": {
 "result": "n/a",
@@ -2683,8 +2682,8 @@
 "id": "pi:7078641",
 "builder": "Cotton Oaks Estates LLC",
 "project": "Cotton Oaks Reserve",
-"step": "your approval",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on builder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "parcel owner PATRICK DREWS & AMY DREWS not tied to the builder"
@@ -2719,8 +2718,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "builder confirmed first"
 },
 "hubspot": {
 "result": "n/a",
@@ -3264,8 +3263,8 @@
 "id": "pi_raleigh:23996378; pi_raleigh:23996246",
 "builder": "Triangle Wholesale Buyer (Olurinmade)",
 "project": "3332A S Alston Detached Rowhouses 02",
-"step": "your approval",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on builder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "no exact parcel: 3328 A S ALSTON AVE, Durham County, NC"
@@ -3300,8 +3299,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "builder confirmed first"
 },
 "hubspot": {
 "result": "n/a",
@@ -4487,12 +4486,11 @@
 "id": "pi_raleigh:484100",
 "builder": "Habitech Builders",
 "project": "DSLC  - 3616 LOUISBURY ROAD",
-"step": "Needs HubSpot",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "held: project",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
 "evidence": {
-"project": "lot count not on record",
-"theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder",
-"hubspot": "Needs HubSpot: not read back yet"
+"project": "lot count not on record (buy box 5+): approved, not loaded",
+"theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -4504,8 +4502,8 @@
 "why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (buy box 5+): approved, not loaded"
 },
 "not_financed": {
 "result": "pass",
@@ -4528,8 +4526,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "held at project"
 },
 "owner_set": {
 "result": "n/a",
@@ -5883,12 +5881,11 @@
 "id": "pi_raleigh:484340",
 "builder": "ENVISION HOMES, LLC",
 "project": "DSLC - ENCLAVE AT DREWRY HILLS",
-"step": "Needs HubSpot",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "held: project",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
 "evidence": {
-"project": "lot count not on record",
-"theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder",
-"hubspot": "Needs HubSpot: not read back yet"
+"project": "lot count not on record (buy box 5+): approved, not loaded",
+"theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -5900,8 +5897,8 @@
 "why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "held",
+"why": "lot count not on record (buy box 5+): approved, not loaded"
 },
 "not_financed": {
 "result": "pass",
@@ -5924,8 +5921,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "held at project"
 },
 "owner_set": {
 "result": "n/a",
@@ -6522,7 +6519,7 @@
 "id": "pi_raleigh:484345",
 "builder": "Waypoint Builders (Andrew Thompson)",
 "project": "DSLC - BROOKLYN TOWNES",
-"step": "waiting on lot count",
+"step": "waiting on builder",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
@@ -6560,7 +6557,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "lot count first"
+"why": "builder confirmed first"
 },
 "hubspot": {
 "result": "n/a",
@@ -6813,8 +6810,8 @@
 "id": "pi:10010412",
 "builder": "Alexandra McCauley (Alexandra Megan Homes / Del Vega Investments)",
 "project": "Laverne Heights",
-"step": "your approval",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on builder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "parcel owner SEMHAR WOLDESLASSIE not tied to the builder"
@@ -6849,8 +6846,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "builder confirmed first"
 },
 "hubspot": {
 "result": "n/a",
@@ -6985,8 +6982,8 @@
 "id": "pi:1650716",
 "builder": "Doval Builders",
 "project": "HERSHEY STREET TOWNHOMES",
-"step": "your approval",
-"sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "waiting on builder",
+"sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "product or stage to confirm"
@@ -7021,8 +7018,8 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "builder confirmed first"
 },
 "hubspot": {
 "result": "n/a",
@@ -8033,7 +8030,7 @@
 "id": "pi:1651423",
 "builder": "Durr Construction / Durr Capital Group",
 "project": "3444 Marvin Road",
-"step": "waiting on lot count",
+"step": "waiting on builder",
 "sig": "timely+ homebuilder? project? not_financed? theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
@@ -8071,7 +8068,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "lot count first"
+"why": "builder confirmed first"
 },
 "hubspot": {
 "result": "n/a",
@@ -14847,11 +14844,10 @@
 "builder": "SR Homes",
 "project": "Mckinley Crossing At Lanier",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
-"theirs": "parcel owner TARA HELLER not tied to the builder",
-"hubspot": "Needs HubSpot: not read back yet"
+"theirs": "parcel owner TARA HELLER not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -14887,8 +14883,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "held at project"
 },
 "owner_set": {
 "result": "n/a",
@@ -15963,11 +15959,10 @@
 "builder": "Silver Hill Homes",
 "project": "Yellowstone Farm",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
-"theirs": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA",
-"hubspot": "Needs HubSpot: not read back yet"
+"theirs": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
 },
 "gates": {
 "timely": {
@@ -16003,8 +15998,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "held at project"
 },
 "owner_set": {
 "result": "n/a",

@@ -2274,3 +2274,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: the Lead Verify Triage thread read the county cases behind the pilot leads. SR Homes and Silver Hill were business location verifications for home offices; 4 more Forsyth leads were the same kind (a deck variance, a model elevation). Rockhaven / Etowah Landing Ph 3 is real (97 lots).
 - Quote: "yes, drop those Forsyth permit types and merge".
 - Became (D-044): rules intake.triage.excluded_case_types = {ga_forsyth_plans: [BLV, VA, ARC]}; such a lead is "not a development filing", Not a fit, and fails the project gate. 22 leads dropped, 6 live. Keenan's Forsyth "other plan" bucket is the source.
+
+## 2026-12-16: Builder confirmed required for Ready; our lot counts fill Keenan's blanks (D-045; Signal Radar optimization thread)
+- Context: the Ready tab held 6 leads whose builder was not confirmed (land companies, a flipper pattern, 2-3 deeds), and Risewell (82 lots) and Gracepoint (54) showed "?" and were stopped at release for "no lots" because the Radar and the loader read only Keenan's lot column.
+- Quotes: "require builder confirmed to reach Ready"; "yes, require builder confirmed and merge"; on Habitech and Envision: "then they should be filtered out and not passed through to the allocation pool".
+- Became (D-045): ready_requires = [lot_count, builder_confirmed]; a lot count from our research (facts lots_found) fills a blank lots cell; approved leads show under Needs HubSpot, not Ready; an approved lead with no lot count is held at project. Ready 8 -> 0; the Verify Triage thread researches the 6 waiting on builder.

@@ -313,7 +313,7 @@
 "window": "Plat in review: construction loan next",
 "order": 2,
 "date": "2026-11-19",
-"lots": "",
+"lots": 82,
 "stage": "Ready",
 "pattern": "rule passes",
 "owner": "Claude (load)",
@@ -357,9 +357,7 @@
 "fixes": "",
 "placed": "Radar",
 "loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
+"checks": []
 }
 },
 {
@@ -372,7 +370,7 @@
 "window": "Plat in review: construction loan next",
 "order": 2,
 "date": "2026-11-19",
-"lots": "",
+"lots": 54,
 "stage": "Ready",
 "pattern": "rule passes",
 "owner": "Claude (load)",
@@ -416,9 +414,7 @@
 "fixes": "",
 "placed": "Radar",
 "loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
+"checks": []
 }
 },
 {
@@ -893,7 +889,7 @@
 "window": "Plan filed: land development loan coming",
 "order": 4,
 "date": "2026-08-25",
-"lots": "",
+"lots": 97,
 "stage": "Ready",
 "pattern": "rule passes",
 "owner": "Claude (load)",
@@ -937,9 +933,7 @@
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
+"checks": []
 }
 },
 {
@@ -2484,7 +2478,7 @@
 "window": "Plat in review: construction loan next",
 "order": 2,
 "date": "2026-09-03",
-"lots": "",
+"lots": 196,
 "stage": "Checking",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
@@ -2529,7 +2523,6 @@
 "placed": "",
 "loan": "CLEAR",
 "checks": [
-"lot count not on record",
 "no contact on record"
 ]
 }
@@ -6624,7 +6617,7 @@
 "window": "Plan filed: land development loan coming",
 "order": 4,
 "date": "2026-09-24",
-"lots": "",
+"lots": 6,
 "stage": "Checking",
 "pattern": "LOAN_UNCLEAR",
 "owner": "Claude",
@@ -6668,9 +6661,7 @@
 "fixes": "Read the loan record: on this project's lots, and what kind (Claude)",
 "placed": "",
 "loan": "UNCLEAR",
-"checks": [
-"lot count not on record"
-]
+"checks": []
 }
 },
 {
@@ -8697,9 +8688,9 @@
 "window": "Plat recorded, in the window: construction loan now",
 "order": 1,
 "date": "2026-08-20",
-"lots": "",
+"lots": 1,
 "stage": "Not a fit",
-"pattern": "rule: UNDER_5_LOTS",
+"pattern": "1 lots, under 5",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -8742,7 +8733,7 @@
 "placed": "",
 "loan": "UNCLEAR",
 "checks": [
-"lot count not on record"
+"1 lots, under 5"
 ]
 }
 },
@@ -9287,7 +9278,7 @@
 "window": "Plat in review: construction loan next",
 "order": 2,
 "date": "2026-10-22",
-"lots": "",
+"lots": 1,
 "stage": "Not a fit",
 "pattern": "already building: 3 of 3 lots permitted or sold (Keenan's tab)",
 "owner": "nobody",
@@ -9332,9 +9323,9 @@
 "placed": "",
 "loan": "NO ADDRESS",
 "checks": [
-"lot count not on record",
 "no contact on record",
-"already building: 3 of 3 lots permitted or sold (Keenan's tab)"
+"already building: 3 of 3 lots permitted or sold (Keenan's tab)",
+"1 lots, under 5"
 ]
 }
 },
@@ -9348,9 +9339,9 @@
 "window": "Plat in review: construction loan next",
 "order": 2,
 "date": "2026-10-08",
-"lots": "",
+"lots": 2,
 "stage": "Not a fit",
-"pattern": "rule: UNDER_5_LOTS",
+"pattern": "2 lots, under 5",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -9393,8 +9384,8 @@
 "placed": "",
 "loan": "CLEAR",
 "checks": [
-"lot count not on record",
-"no contact on record"
+"no contact on record",
+"2 lots, under 5"
 ]
 }
 },
@@ -9707,7 +9698,7 @@
 "window": "Plat in review: construction loan next",
 "order": 2,
 "date": "2026-06-25",
-"lots": "",
+"lots": 1,
 "stage": "Not a fit",
 "pattern": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
 "owner": "nobody",
@@ -9752,9 +9743,9 @@
 "placed": "",
 "loan": "CLEAR",
 "checks": [
-"lot count not on record",
 "no contact on record",
-"already building: 2 of 2 lots permitted or sold (Keenan's tab)"
+"already building: 2 of 2 lots permitted or sold (Keenan's tab)",
+"1 lots, under 5"
 ]
 }
 },
@@ -17444,9 +17435,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
+"fixes": "Confirm the builder builds homes (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "placed": "",
 "loan": "NO DATA",
 "checks": [
@@ -17504,9 +17495,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "NO ADDRESS",
 "checks": [
@@ -17564,9 +17555,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "Not run",
 "checks": [
@@ -17683,9 +17674,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "CLEAR",
 "checks": [
@@ -17743,8 +17734,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
 "fixes": "",
 "placed": "",
 "loan": "Not run",
@@ -17803,9 +17794,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
+"fixes": "Confirm the builder builds homes (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "placed": "",
 "loan": "CLEAR",
 "checks": [
@@ -17863,8 +17854,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -17923,8 +17914,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "NO ADDRESS",
@@ -17982,8 +17973,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "NO ADDRESS",
@@ -18041,8 +18032,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -18102,8 +18093,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
 "fixes": "",
 "placed": "",
 "loan": "NO ADDRESS",
@@ -18162,8 +18153,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -18223,8 +18214,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -18284,9 +18275,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "NO ADDRESS",
 "checks": [
@@ -18345,8 +18336,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -18404,9 +18395,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "NO ADDRESS",
 "checks": [
@@ -18464,9 +18455,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "CLEAR",
 "checks": [
@@ -18524,9 +18515,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "CLEAR",
 "checks": [
@@ -18584,9 +18575,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN",
+"fixes": "Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "CLEAR",
 "checks": [
@@ -18645,9 +18636,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "CLEAR",
 "checks": [
@@ -18705,9 +18696,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
+"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
 "placed": "",
 "loan": "UNCLEAR",
 "checks": [

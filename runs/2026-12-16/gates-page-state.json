@@ -1,6 +1,6 @@
 {
 "date": "2026-12-16",
-"rules_hash": "cf5758b54dac",
+"rules_hash": "3cef42cd30e9",
 "gates": {
 "timely": {
 "held": 70,
@@ -220,10 +220,12 @@
 ]
 },
 "project": {
-"held": 53,
-"flag": 74,
+"held": 55,
+"flag": 72,
 "pass": 189,
 "held_ids": [
+"pi_raleigh:484100",
+"pi_raleigh:484340",
 "pi:1451351",
 "pi:6724873",
 "xbfbfbbfb15",
@@ -316,7 +318,7 @@
 },
 "hubspot": {
 "held": 0,
-"flag": 19,
+"flag": 15,
 "pass": 1,
 "held_ids": []
 },
@@ -333,5 +335,5 @@
 "held_ids": []
 }
 },
-"built_at": "2026-12-16 13:47 ET"
+"built_at": "2026-12-16 13:54 ET"
 }

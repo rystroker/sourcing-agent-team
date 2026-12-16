@@ -285,6 +285,10 @@
   {
    "id": "D-044",
    "line": "Forsyth (ga_forsyth_plans) cases of type BLV (business location verification), VA (variance) and ARC (residential model elevations) are held at intake as 'not a development filing' and fail the project gate (rules intake.triage.excluded_case_types). They are home businesses and single-house items the scraper's 'other plan' bucket let in. 2026-12-16: 22 leads dropped (19 BLV, 2 VA, 1 ARC), 6 live: SR Homes, Silver Hill, Peachtree / Arden On Lanier, Edward Andrews / Heirloom, David Patterson / Shady Shores, Almont / Sierra Lake. Evidence: runs/2026-12-16/verify/forsyth-case-reads.csv (county portal reads, Lead Verify Triage thread). (D-044)"
+  },
+  {
+   "id": "D-045",
+   "line": "A lead reaches 'Ready for your approval' only with its builder confirmed (rules intake.gate_engine.ready_requires adds builder_confirmed): a 'builder not confirmed' flag waits as 'waiting on builder' for Claude's research; a hard 'not' stays held. Same release fixes: a lot count our research read (facts lots_found) fills a blank on Keenan's row, so the Radar, the release's buy box and the gates read one number (Risewell 82, Gracepoint 54, 9 leads); an approved lead leaves the Ready tab for Needs HubSpot; an approved lead with no lot count is held at project (Habitech, Envision: \"then they should be filtered out and not passed through to the allocation pool\"). (D-045)"
   }
  ]
 }
