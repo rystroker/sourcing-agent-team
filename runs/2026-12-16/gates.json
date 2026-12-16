@@ -45,8 +45,8 @@
 "held": 4
 },
 "contact_on_file": {
-"flag": 223,
-"pass": 93
+"flag": 233,
+"pass": 83
 },
 "approval": {
 "n/a": 303,
@@ -2330,10 +2330,11 @@
 "builder": "Pelican Builders",
 "project": "Shiloh Hollister Park",
 "step": "waiting on lot count",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "parcel owner HOLLISTER HOUSTON INVESTMENTS LP not tied to the builder"
+"theirs": "parcel owner HOLLISTER HOUSTON INVESTMENTS LP not tied to the builder",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -2357,12 +2358,12 @@
 "why": "parcel owner HOLLISTER HOUSTON INVESTMENTS LP not tied to the builder"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "contact already on file"
+"why": "waits until every gate passes: project, theirs"
 },
 "approval": {
 "result": "n/a",
@@ -3839,10 +3840,11 @@
 "builder": "Alan Simonini Homes",
 "project": "9426 Brief Rd",
 "step": "waiting on lot count",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "no exact parcel: 9426 Brief Rd, Mecklenburg County, NC"
+"theirs": "no exact parcel: 9426 Brief Rd, Mecklenburg County, NC",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -3866,12 +3868,12 @@
 "why": "no exact parcel: 9426 Brief Rd, Mecklenburg County, NC"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "contact already on file"
+"why": "waits until every gate passes: project, theirs"
 },
 "approval": {
 "result": "n/a",
@@ -4188,10 +4190,11 @@
 "builder": "America's Home Place",
 "project": "201 HURDLE MILLS RD CEDAR GROVE NC 27231",
 "step": "waiting on lot count",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "parcel owner JOESPH KOEHLER not tied to the builder"
+"theirs": "parcel owner JOESPH KOEHLER not tied to the builder",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -4215,12 +4218,12 @@
 "why": "parcel owner JOESPH KOEHLER not tied to the builder"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "contact already on file"
+"why": "waits until every gate passes: project, theirs"
 },
 "approval": {
 "result": "n/a",
@@ -6691,10 +6694,11 @@
 "builder": "ENVISION HOMES, LLC",
 "project": "DSLC - ENCLAVE AT DREWRY HILLS",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file? approval+ paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record (buy box 5+): approved, not loaded",
-"theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
+"theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -6718,12 +6722,12 @@
 "why": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "contact already on file"
+"why": "waits until every gate passes: project, theirs"
 },
 "approval": {
 "result": "pass",
@@ -10948,11 +10952,12 @@
 "builder": "A. Sydes Construction",
 "project": "Bryton Woodfield Apartments",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed? theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed? theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "not a home-building project (project name)",
 "not_financed": "loan check no address",
-"theirs": "address check not run yet"
+"theirs": "address check not run yet",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -10976,8 +10981,8 @@
 "why": "address check not run yet"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -11006,11 +11011,12 @@
 "builder": "Alan Simonini Homes",
 "project": "Thomas Pool",
 "step": "held: project",
-"sig": "timely+ homebuilder? projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder? projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: web: hubspot domain",
 "project": "not a home-building project (project name)",
-"theirs": "address check not run yet"
+"theirs": "address check not run yet",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -11034,8 +11040,8 @@
 "why": "address check not run yet"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -13302,10 +13308,11 @@
 "builder": "Southwyck Homes",
 "project": "",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "project not named",
-"theirs": "address check not run yet"
+"theirs": "address check not run yet",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -13329,8 +13336,8 @@
 "why": "address check not run yet"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -13418,11 +13425,12 @@
 "builder": "Envision Homes",
 "project": "1125 Evans Road Sewer Extension",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 12 of 12 lots permitted or sold (Keenan's tab)",
 "project": "not a home-building project (project name)",
-"theirs": "address check not run yet"
+"theirs": "address check not run yet",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -13446,8 +13454,8 @@
 "why": "address check not run yet"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -15005,10 +15013,11 @@
 "builder": "SR Homes",
 "project": "Mckinley Crossing At Lanier",
 "step": "held: project",
-"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file? approval+ paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
-"theirs": "parcel owner TARA HELLER not tied to the builder"
+"theirs": "parcel owner TARA HELLER not tied to the builder",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -15032,8 +15041,8 @@
 "why": "parcel owner TARA HELLER not tied to the builder"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -15295,12 +15304,13 @@
 "builder": "Almont Homes; SR Homes",
 "project": "Hunters Walk",
 "step": "held: timely",
-"sig": "timelyx homebuilder? projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder? projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 19 of 19 lots permitted or sold (Keenan's tab)",
 "homebuilder": "builder not confirmed: web: hubspot domain",
 "project": "not a development filing (Forsyth case type BLV)",
-"theirs": "address check not run yet"
+"theirs": "address check not run yet",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -15324,8 +15334,8 @@
 "why": "address check not run yet"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
