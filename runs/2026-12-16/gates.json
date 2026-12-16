@@ -6,15 +6,16 @@
 "steps": {
 "held: homebuilder": 124,
 "held: timely": 70,
-"waiting on lot count": 33,
-"waiting on homebuilder, theirs": 32,
-"waiting on homebuilder": 16,
+"waiting on homebuilder, theirs": 33,
+"waiting on lot count": 29,
+"waiting on homebuilder": 17,
 "held: project": 12,
-"Needs HubSpot": 9,
+"Needs HubSpot": 11,
 "waiting on homebuilder, not_financed, theirs": 9,
-"your approval": 7,
+"your approval": 6,
 "waiting on homebuilder, project": 2,
 "waiting on homebuilder, not_financed": 1,
+"Pool": 1,
 "held: theirs": 1
 },
 "by_gate": {
@@ -52,13 +53,14 @@
 "pass": 1
 },
 "approval": {
-"pass": 20,
-"n/a": 289,
-"wait": 7
+"n/a": 291,
+"pass": 19,
+"wait": 6
 },
 "hubspot": {
-"flag": 20,
-"n/a": 296
+"n/a": 297,
+"flag": 18,
+"pass": 1
 },
 "owner_set": {
 "n/a": 316
@@ -68,21 +70,21 @@
 }
 },
 "diffs": {
+"suggest: today yes -> engine no": 2,
 "suggest: today no -> engine yes": 11
 },
-"unexplained": 0,
+"unexplained": 2,
 "rows": [
 {
 "id": "pi:10009651",
 "builder": "W & W Builders (Craig Weinstock)",
 "project": "Riverside Terrace Sec 6",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "theirs": "parcel owner SHARONDA LACY not tied to the builder",
-"contact_on_file": "none on file (HubSpot checked first)",
-"hubspot": "Needs HubSpot: not read back yet"
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -114,12 +116,12 @@
 "why": "held at homebuilder"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "held at homebuilder"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -594,14 +596,13 @@
 "id": "pi_raleigh:1408173",
 "builder": "Hayden Marshburn Custom Homes LLC",
 "project": "3636 BAILEY MEADOWS DR",
-"step": "Needs HubSpot",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup? approval+ hubspot? owner_set- enrolled-",
+"step": "waiting on homebuilder, theirs",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
 "contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email",
-"hubspot": "Needs HubSpot: not read back yet"
+"paid_lookup": "lookup done: bad_email"
 },
 "gates": {
 "timely": {
@@ -633,12 +634,12 @@
 "why": "lookup done: bad_email"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "not reachable yet"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -1872,12 +1873,11 @@
 "builder": "Phil Stone Homes",
 "project": "GOVERNORS CLUB STONEBROOK",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "theirs": "no exact parcel: 19000 STONE BROOK, Chatham County, NC",
-"contact_on_file": "none on file (HubSpot checked first)",
-"hubspot": "Needs HubSpot: not read back yet"
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "timely": {
@@ -1909,12 +1909,12 @@
 "why": "held at homebuilder"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "held at homebuilder"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -3265,10 +3265,9 @@
 "builder": "CLEAR CONSTRUCTION GROUP LLC",
 "project": "DSLC - 1013 GARDNER STREET",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: no website found",
-"hubspot": "Needs HubSpot: not read back yet"
+"homebuilder": "web: web lookup: no website found"
 },
 "gates": {
 "timely": {
@@ -3300,12 +3299,12 @@
 "why": "held at homebuilder"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "held at homebuilder"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -4431,11 +4430,12 @@
 "id": "pi_raleigh:484100",
 "builder": "Habitech Builders",
 "project": "DSLC  - 3616 LOUISBURY ROAD",
-"step": "waiting on lot count",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder"
+"theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder",
+"hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
 "timely": {
@@ -4467,12 +4467,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "lot count first"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -5013,8 +5013,8 @@
 "id": "x80e4cc841e",
 "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
 "project": "Providence Road Subdivision",
-"step": "your approval",
-"sig": "timely? homebuilder+ project+ not_financed? theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "timely? homebuilder+ project+ not_financed? theirs? contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "evidence": {
 "timely": "no date on record: plan approved, approval date not on record",
 "not_financed": "loan check loan intel",
@@ -5050,12 +5050,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -5071,13 +5071,12 @@
 "id": "pi:10083168",
 "builder": "AISLA LLC",
 "project": "Aisla Villas",
-"step": "Needs HubSpot",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval+ hubspot? owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: none_found",
-"hubspot": "Needs HubSpot: not read back yet"
+"paid_lookup": "lookup done: none_found"
 },
 "gates": {
 "timely": {
@@ -5109,12 +5108,12 @@
 "why": "lookup done: none_found"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "not reachable yet"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -5885,11 +5884,12 @@
 "id": "pi_raleigh:484340",
 "builder": "ENVISION HOMES, LLC",
 "project": "DSLC - ENCLAVE AT DREWRY HILLS",
-"step": "waiting on lot count",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
+"theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder",
+"hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
 "timely": {
@@ -5921,12 +5921,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "lot count first"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -6929,11 +6929,12 @@
 "id": "pi:1454240",
 "builder": "SR Homes",
 "project": "Mckinley Crossing At Lanier",
-"step": "waiting on lot count",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "parcel owner TARA HELLER not tied to the builder"
+"theirs": "parcel owner TARA HELLER not tied to the builder",
+"hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
 "timely": {
@@ -6965,12 +6966,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "lot count first"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -7739,11 +7740,12 @@
 "id": "pi:1451165",
 "builder": "Silver Hill Homes",
 "project": "Yellowstone Farm",
-"step": "waiting on lot count",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
+"theirs": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA",
+"hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
 "timely": {
@@ -7775,12 +7777,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "lot count first"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -8261,11 +8263,10 @@
 "builder": "LAMCO CUSTOM BUILDERS LLC",
 "project": "Bella Brook Place",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"theirs": "parcel owner ML CONSULTING OF SANFORD LLC not tied to the builder",
-"hubspot": "Needs HubSpot: not read back yet"
+"theirs": "parcel owner ML CONSULTING OF SANFORD LLC not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -8297,12 +8298,12 @@
 "why": "held at homebuilder"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "held at homebuilder"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -8532,64 +8533,6 @@
 "approval": {
 "result": "n/a",
 "why": "lot count first"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-}
-},
-{
-"id": "pi_raleigh:988003",
-"builder": "Gander Development (land developer)",
-"project": "Stancil Farms - Phase II",
-"step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
-"evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
-"theirs": "no exact parcel: STANCIL FARM RD, Wake County, NC (no house number)",
-"contact_on_file": "none on file (HubSpot checked first)"
-},
-"gates": {
-"timely": {
-"result": "pass",
-"why": "still in review, 46 days past typical approval"
-},
-"homebuilder": {
-"result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "8 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "no mortgage records (Wake County)"
-},
-"theirs": {
-"result": "flag",
-"why": "no exact parcel: STANCIL FARM RD, Wake County, NC (no house number)"
-},
-"contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at homebuilder"
-},
-"approval": {
-"result": "n/a",
-"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -17340,6 +17283,64 @@
 "theirs": {
 "result": "flag",
 "why": "address check not run yet"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at homebuilder"
+},
+"approval": {
+"result": "n/a",
+"why": "held at homebuilder"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pi_raleigh:988003",
+"builder": "Gander Development (land developer)",
+"project": "Stancil Farms - Phase II",
+"step": "held: homebuilder",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"evidence": {
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"theirs": "no exact parcel: STANCIL FARM RD, Wake County, NC (no house number)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"timely": {
+"result": "pass",
+"why": "still in review, 46 days past typical approval"
+},
+"homebuilder": {
+"result": "held",
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "8 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "no mortgage records (Wake County)"
+},
+"theirs": {
+"result": "flag",
+"why": "no exact parcel: STANCIL FARM RD, Wake County, NC (no house number)"
 },
 "contact_on_file": {
 "result": "flag",

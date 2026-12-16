@@ -1,12 +1,14 @@
 id,builder,project,what,gate,today,engine,engine_reason,explained
+pi:10009651,W & W Builders (Craig Weinstock),Riverside Terrace Sec 6,suggest,homebuilder,yes,no,held: homebuilder,no
+pi_raleigh:1408173,Hayden Marshburn Custom Homes LLC,3636 BAILEY MEADOWS DR,suggest,homebuilder,yes,no,"waiting on homebuilder, theirs",no
 pi:10023629,Chapter Investments HTX V LLC (plat owner),Chapter at Bland replat no 1,suggest,approval,no,yes,passes every gate before approval,yes
-pi_raleigh:10639132,Phil Stone Homes,GOVERNORS CLUB STONEBROOK,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10022686,SFA Caywood No 2 LLC,Caywood Park replat no 1,suggest,approval,no,yes,passes every gate before approval,yes
 pi:7078641,Cotton Oaks Estates LLC,Cotton Oaks Reserve,suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:23996378; pi_raleigh:23996246,Triangle Wholesale Buyer (Olurinmade),3332A S Alston Detached Rowhouses 02,suggest,approval,no,yes,passes every gate before approval,yes
-pi_raleigh:484350,CLEAR CONSTRUCTION GROUP LLC,DSLC - 1013 GARDNER STREET,suggest,approval,no,yes,passes every gate before approval,yes
+pi_raleigh:484100,Habitech Builders,DSLC  - 3616 LOUISBURY ROAD,suggest,approval,no,yes,passes every gate before approval,yes
 x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),Providence Road Subdivision,suggest,approval,no,yes,passes every gate before approval,yes
-pi:10083168,AISLA LLC,Aisla Villas,suggest,approval,no,yes,passes every gate before approval,yes
+pi_raleigh:484340,"ENVISION HOMES, LLC",DSLC - ENCLAVE AT DREWRY HILLS,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10010412,Alexandra McCauley (Alexandra Megan Homes / Del Vega Investments),Laverne Heights,suggest,approval,no,yes,passes every gate before approval,yes
+pi:1454240,SR Homes,Mckinley Crossing At Lanier,suggest,approval,no,yes,passes every gate before approval,yes
 pi:1650716,Doval Builders,HERSHEY STREET TOWNHOMES,suggest,approval,no,yes,passes every gate before approval,yes
-pi_raleigh:11271190,LAMCO CUSTOM BUILDERS LLC,Bella Brook Place,suggest,approval,no,yes,passes every gate before approval,yes
+pi:1451165,Silver Hill Homes,Yellowstone Farm,suggest,approval,no,yes,passes every gate before approval,yes
