@@ -1,17 +1,17 @@
 {
  "date": "2026-12-16",
- "built_at": "2026-12-16T16:53:33Z",
+ "built_at": "2026-12-16T19:14:54Z",
  "built_on_et": "2026-12-16",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-16T16:48:19Z",
+   "at": "2026-12-16T19:10:28Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 11:48 AM ET",
+   "headline": "Last refresh 2:10 PM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 11:48 AM ET",
-    "Scoreboard: pulled 11:53 AM ET",
-    "My Projects: pulled 11:48 AM ET",
+    "Allocation and Call Sheets: pulled 2:10 PM ET",
+    "Scoreboard: pulled 2:14 PM ET",
+    "My Projects: pulled 2:10 PM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -31,10 +31,10 @@
   },
   "sheet": {
    "status": "ok",
-   "headline": "Since yesterday: 0 new projects, 0 projects newly dated, 0 new leads",
+   "headline": "Since yesterday: 1 new projects, 0 projects newly dated, 0 new leads",
    "detail": [
     "Pulled today (2026-12-16).",
-    "Since the last pull (2026-12-15): 0 new projects, 0 projects newly dated, 0 new leads.",
+    "Since the last pull (2026-12-15): 1 new projects, 0 projects newly dated, 0 new leads.",
     "Keenan last edited the sheet Dec 14, 3:54 PM ET."
    ],
    "last_edit": "2026-12-14T20:54:13.874Z",
@@ -106,7 +106,7 @@
     "Due: WEAVER HOMES \u00b7 last checked 2026-12-09: re-check after 7 days",
     "Due: Family Building Company \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-14",
     "Due: Newmark Homes \u00b7 last checked 2026-12-09: re-check after 7 days",
-    "Due: TRIPLE A HOMES INC \u00b7 last checked 2026-12-09: re-check after 7 days"
+    "Due: Caruso Homes \u00b7 last checked 2026-12-09: re-check after 7 days"
    ],
    "oldest": "2026-12-07",
    "label": "Elementix",

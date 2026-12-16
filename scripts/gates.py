@@ -85,16 +85,30 @@ def evaluate(lead, ctx):
     # the main trunk, 2026-12-15: no approved lead waits for a web lookup. A lead is offered for approval only once its web
     # check has run (pass, or checked and inconclusive); one never looked up waits on the web check first
     web_unrun = w == "wait" and not str(wwhy).startswith("checked")
+    # Ryan, 2026-12-16 (D-040 pilot, "Lots required for Ready"): the release's buy box needs 5+ lots on record, so a lead with
+    # no lot count waits for it instead of being offered for approval (rules gate_engine.ready_requires)
+    lots_unrun = "lot_count" in GE.get("ready_requires", []) and out["project"][0] == "flag" and "lot count" in str(out["project"][1])
+    # Ryan, 2026-12-16 ("require builder confirmed to reach Ready"): a builder not yet confirmed (gate 2 a flag, web check
+    # already run) waits for Claude's research instead of being offered for approval; a hard "not" stays held
+    builder_unconf = "builder_confirmed" in GE.get("ready_requires", []) and out["homebuilder"][0] == "flag" and not web_unrun \
+        and str(out["homebuilder"][1]).startswith("builder not confirmed") and reach
+    if ctx.get("approved") and lots_unrun:
+        # Ryan, 2026-12-16 (Habitech, Envision): "then they should be filtered out and not passed through to the allocation
+        # pool". An approved lead with no lot count is held at project, as the release's buy box holds it (D-043)
+        out["project"] = ("held", "lot count not on record (buy box 5+): approved, not loaded")
     if ctx.get("approved"):
         out["approval"] = ("pass", "approved")
     elif held:
         out["approval"] = ("n/a", "held at " + held[0])
     else:
-        out["approval"] = ("n/a", "web check first") if web_unrun else \
+        out["approval"] = ("n/a", "web check first") if web_unrun else ("n/a", "builder confirmed first") if builder_unconf else \
+            ("n/a", "lot count first") if lots_unrun else \
             (("wait", "ready for your approval") if reach else ("n/a", "not reachable yet"))
     hm = ctx.get("hubspot_missing")
     if not ctx.get("approved"):
         out["hubspot"] = ("n/a", "runs after approval")
+    elif out["project"][0] == "held":
+        out["hubspot"] = ("n/a", "held at project")
     elif hm:
         out["hubspot"] = ("flag", "Needs HubSpot: " + ", ".join(hm))
     else:
@@ -108,6 +122,10 @@ def evaluate(lead, ctx):
         next(((k, out[k]) for k in ORDER[ORDER.index("hubspot"):] if out[k][0] == "flag"), None)
     if not nxt and not ctx.get("approved") and out["approval"][1] == "web check first":
         return out, "waiting on web check"
+    if not nxt and not ctx.get("approved") and out["approval"][1] == "builder confirmed first":
+        return out, "waiting on builder"
+    if not nxt and not ctx.get("approved") and out["approval"][1] == "lot count first":
+        return out, "waiting on lot count"
     step = ("held: " + nxt[0]) if nxt and nxt[1][0] == "held" else \
         ({"paid_lookup": "paid lookup", "approval": "your approval"}.get(nxt[0], nxt[0]) if nxt and nxt[1][0] == "wait" else
          ("Needs HubSpot" if nxt else ("Pool" if ctx.get("approved") else "waiting on " + (", ".join(k for k in PRE if out[k][0] == "flag" and not (k == "theirs" and not ctx.get("theirs_holds"))) or "contact"))))
@@ -215,7 +233,15 @@ def self_test():
     assert o["homebuilder"][0] == "flag" and o["paid_lookup"][0] == "n/a", "web not checked: a flag, and no paid lookup yet"
     lots = P(); lots["gates"]["project"] = {"result": "unknown", "why": "lot count not on record"}
     o, s = evaluate(lots, C(contact="phone"))
-    assert o["project"][0] == "flag" and s == "your approval", "Gracepoint: lots unknown is a flag, still suggestable"
+    assert o["project"][0] == "flag" and s == ("waiting on lot count" if "lot_count" in GE.get("ready_requires", []) else "your approval"), \
+        "Gracepoint: lots unknown is a flag; since 2026-12-16 it waits for the lot count before approval"
+    if "lot_count" in GE.get("ready_requires", []):
+        o, s_ = evaluate(lots, C(contact="phone", approved=True, hubspot_missing=["Lead"]))
+        assert o["project"][0] == "held" and s_ == "held: project" and o["hubspot"][0] == "n/a", "Habitech: approved, no lots = held, not Needs HubSpot"
+    if "builder_confirmed" in GE.get("ready_requires", []):
+        bu = P(); bu["gates"]["homebuilder"] = {"result": "unknown", "why": "builder not confirmed: land company only"}
+        assert evaluate(bu, C(contact="phone"))[1] == "waiting on builder", "Cotton Oaks: builder not confirmed waits, not Ready"
+        assert evaluate(bu, C(contact="phone", web=("wait", "no lookup yet")))[1] == "waiting on web check", "web check comes first"
     th = P(); th["gates"]["theirs"] = {"result": "fail", "why": "another builder"}
     assert evaluate(th, C())[0]["theirs"][0] == "flag" and evaluate(th, C(theirs_holds=True))[0]["theirs"][0] == "held"
     lf = P(); lf["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}
@@ -238,8 +264,12 @@ def self_test():
     assert o["approval"][1] == "web check first" and s == "waiting on web check", "never offered for approval before its web check"
     o, s = evaluate(P(), C(contact="phone", web=("wait", "checked: no website of its own confirmed")))
     assert s == "your approval", "a checked, inconclusive web lookup is a flag, not a wait"
+    if "lot_count" in GE.get("ready_requires", []):
+        nl = P(); nl["gates"]["project"] = {"result": "unknown", "why": "lot count not on record"}
+        o, s = evaluate(nl, C(contact="phone"))
+        assert o["approval"][1] == "lot count first" and s == "waiting on lot count", "no lot count: not offered for approval (D-040 pilot)"
     assert len(rules_hash()) == 12
-    print("gates self-test: 18 passed")
+    print("gates self-test: 19 passed")
 
 
 def main():

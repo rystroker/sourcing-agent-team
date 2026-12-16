@@ -596,7 +596,14 @@
     "land partners",
     "land bank",
     "master.plan(ned)? developer"
-   ]
+   ],
+   "excluded_case_types": {
+    "ga_forsyth_plans": [
+     "BLV",
+     "VA",
+     "ARC"
+    ]
+   }
   },
   "gates": [
    {
@@ -811,10 +818,10 @@
    "pass_threshold_test": 8,
    "version": "2026-12-08.2-draft",
    "min_lots_from": "lot_band.min",
-   "promote_approve": true,
+   "promote_approve": false,
    "auto_decide": {
-    "approve": true,
-    "reconsider_to_hold": true
+    "approve": false,
+    "reconsider_to_hold": false
    },
    "timing_gate": {
     "pass_groups": [
@@ -1073,7 +1080,11 @@
     "waits until gates 1-5 pass",
     "Needs HubSpot"
    ],
-   "radar": "engine"
+   "radar": "engine",
+   "ready_requires": [
+    "lot_count",
+    "builder_confirmed"
+   ]
   },
   "builder_evidence": {
    "min_signals": 2,

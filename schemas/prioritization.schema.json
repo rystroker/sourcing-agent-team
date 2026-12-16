@@ -1786,6 +1786,17 @@
         "minLength": 1
        },
        "uniqueItems": true
+      },
+      "excluded_case_types": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[A-Z]+$"
+        },
+        "uniqueItems": true
+       }
       }
      }
     },
@@ -2396,6 +2407,16 @@
         "engine",
         "triage"
        ]
+      },
+      "ready_requires": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "lot_count",
+         "builder_confirmed"
+        ]
+       }
       }
      }
     },

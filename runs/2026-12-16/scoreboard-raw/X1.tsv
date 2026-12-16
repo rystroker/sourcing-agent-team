@@ -1,3 +1,3 @@
 # query: X1 [pulled 2026-12-15 15:5x ET refresh]
-# footer: none [2026-12-15 morning run 05:5x ET: re-pulled live] [2026-12-15 mid-day refresh: re-pulled live, empty] [2026-12-15 13:4x ET refresh: re-pulled live, empty] [2026-12-15 17:4x ET refresh: re-read live, unchanged except as merged] [2026-12-16 morning run: re-pulled live, unchanged]
+# footer: none [2026-12-15 morning run 05:5x ET: re-pulled live] [2026-12-15 mid-day refresh: re-pulled live, empty] [2026-12-15 13:4x ET refresh: re-pulled live, empty] [2026-12-15 17:4x ET refresh: re-read live, unchanged except as merged] [2026-12-16 morning run: re-pulled live, unchanged] [2026-12-16 13:3x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 14:1x ET refresh: re-pulled live, empty]
 # empty

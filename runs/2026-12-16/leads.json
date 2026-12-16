@@ -4,944 +4,18 @@
 "source": "runs/2026-12-16/lead-triage.json",
 "stages": {
 "Worked": 103,
-"Not a fit": 169,
-"Checking": 140,
-"Ready": 6,
-"Pool": 0,
+"Not a fit": 156,
+"Checking": 158,
+"Ready": 0,
+"Pool": 1,
 "Needs contact": 1
 },
 "web_presence": {
-"yes": 140,
+"yes": 141,
 "no": 21,
-"unknown": 258
+"unknown": 257
 },
 "leads": [
-{
-"id": "pi:10009651",
-"builder": "W & W Builders (Craig Weinstock)",
-"builder_id": "B6233b28e",
-"project": "Riverside Terrace Sec 6",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-10-01",
-"lots": 42,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 44 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "42 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner SHARONDA LACY not tied to the builder"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "CLEAR",
-"checks": [
-"no contact on record"
-]
-}
-},
-{
-"id": "pi:10024355",
-"builder": "Marbella Homes LLC (Nidal Abuata)",
-"builder_id": "Be8a6c6b4",
-"project": "Winzer Heights",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-10-01",
-"lots": 39,
-"stage": "Ready",
-"pattern": "rule passes",
-"owner": "Claude (load)",
-"next": "loads to the Pool on the next load",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 44 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "39 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check loan intel"
-},
-"theirs": {
-"result": "pass",
-"why": "Keenan's plat: owner matches the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Needs HubSpot",
-"loan": "UNCLEAR",
-"checks": []
-}
-},
-{
-"id": "pi_raleigh:11517041",
-"builder": "Bridgeport Homes",
-"builder_id": "Bbb060b67",
-"project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
-"county": "Harnett",
-"metro": "Raleigh",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-09-28",
-"lots": 5,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 41 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "5 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check not checked"
-},
-"theirs": {
-"result": "pass",
-"why": "parcel owner BRIDGEPORT HOMES LLC is the builder (registry)"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "UNCLEAR",
-"checks": []
-}
-},
-{
-"id": "pi:10022365",
-"builder": "Adeo Homes LLC",
-"builder_id": "Bfdce903e",
-"project": "Braeswood Park Estate",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-09-03",
-"lots": 5,
-"stage": "Ready",
-"pattern": "rule passes",
-"owner": "Claude (load)",
-"next": "loads to the Pool on the next load",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 16 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "5 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner not on record not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Needs HubSpot",
-"loan": "CLEAR",
-"checks": []
-}
-},
-{
-"id": "pi:10026167",
-"builder": "LEMA Properties LP",
-"builder_id": "B98640020",
-"project": "Napoleon Gardens",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-08-06",
-"lots": 7,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "12 days past typical first permit, no permit on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "7 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "pass",
-"why": "parcel owner LEMA PROPERTIES LP is the builder (registry)"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "no",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "CLEAR",
-"checks": []
-}
-},
-{
-"id": "pi:10314658",
-"builder": "Risewell Homes",
-"builder_id": "Bd87d8f9f",
-"project": "The Canopies Sec 6",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-11-19",
-"lots": "",
-"stage": "Ready",
-"pattern": "rule passes",
-"owner": "Claude (load)",
-"next": "loads to the Pool on the next load",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 117 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "82 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner MARCIO FERREIRA not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
-"id": "pi:10314669",
-"builder": "Gracepoint Homes",
-"builder_id": "Bb44bb7ca",
-"project": "Kresston Sec 14",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-11-19",
-"lots": "",
-"stage": "Ready",
-"pattern": "rule passes",
-"owner": "Claude (load)",
-"next": "loads to the Pool on the next load",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 117 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "54 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner SUSANA SALAZAR not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
-"id": "pi_raleigh:1454113",
-"builder": "Marquis Homes / Snyder Hankins Custom Homes",
-"builder_id": "B610c473a",
-"project": "Averette Reserve Subdivision",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-10-14",
-"lots": 31,
-"stage": "Ready",
-"pattern": "rule passes",
-"owner": "Claude (load)",
-"next": "loads to the Pool on the next load",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-10-14 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-07: in the window, 81 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "31 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "no mortgage records (Wake County)"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Needs HubSpot",
-"loan": "NO DATA",
-"checks": []
-}
-},
-{
-"id": "pi:1674735",
-"builder": "Keystone Custom Homes (Evans Coghill Homes)",
-"builder_id": "Be1381962",
-"project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-09-02",
-"lots": 22,
-"stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-09-02 (105 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "web: hubspot domain; Builders tab: local builder, 2 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "22 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: no address on record (see source link)"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Needs contact",
-"loan": "ENTITY MATCH",
-"checks": []
-}
-},
-{
-"id": "pi_raleigh:1408173",
-"builder": "Hayden Marshburn Custom Homes LLC",
-"builder_id": "B05d7f27d",
-"project": "3636 BAILEY MEADOWS DR",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-08-11",
-"lots": 18,
-"stage": "Checking",
-"pattern": "web presence not checked yet",
-"owner": "Claude",
-"next": "web lookup on the next release run, then the loan check",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-08-11 (127 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "18 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "CLEAR",
-"checks": [
-"no contact on record"
-]
-}
-},
-{
-"id": "pi_raleigh:10699066",
-"builder": "Tiara Homes",
-"builder_id": "B0639ae20",
-"project": "Hickory Mountain Reserve First Plat 7-27-2026",
-"county": "Chatham",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-07-27",
-"lots": 48,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-07-27 (142 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "48 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "contact email: domain not the builder's"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "CLEAR",
-"checks": []
-}
-},
-{
-"id": "pi:2709688",
-"builder": "LKI Realty (Troy Knight)",
-"builder_id": "B8bb5d37d",
-"project": "7235 THERMAL FDP",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-07-15",
-"lots": 56,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-07-15 (154 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "56 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: 7235 THERMAL FDP, Mecklenburg County, NC"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "no",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "CLEAR",
-"checks": []
-}
-},
-{
-"id": "pi_raleigh:477677",
-"builder": "JS Development / Envision Homes group (Raleigh)",
-"builder_id": "B7fcc2103",
-"project": "Randall Farms Subdivision",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-07-01",
-"lots": 60,
-"stage": "Ready",
-"pattern": "rule passes",
-"owner": "Claude (load)",
-"next": "loads to the Pool on the next load",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-07-01 (168 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "60 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "pass",
-"why": "parcel owner JS DEVELOPMENT CO LLC is the builder (registry)"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Needs HubSpot",
-"loan": "CLEAR",
-"checks": [
-"no contact on record"
-]
-}
-},
-{
-"id": "pi_raleigh:508144",
-"builder": "Marquis Homes & Co",
-"builder_id": "B4538e20a",
-"project": "Clemons Falls Subdivision",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-07-01",
-"lots": 19,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-07-01 (168 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "19 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "no mortgage records (Wake County)"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: CREEDMOOR RD, Wake County, NC (no house number)"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "NO DATA",
-"checks": []
-}
-},
-{
-"id": "pi:10025281",
-"builder": "R & A Custom Builders LLC",
-"builder_id": "B1d7800a5",
-"project": "Liberty Green",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-12-03",
-"lots": 5,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "opens 2027-01-25"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "5 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: no address on record (see source link)"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "NO ADDRESS",
-"checks": [
-"no contact on record"
-]
-}
-},
-{
-"id": "pi:10025501",
-"builder": "MX4 Real Estate & Investments Group / MX4 Construction",
-"builder_id": "B35f26ccf",
-"project": "Oasis Residences",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, window not open yet",
-"order": 5,
-"date": "2026-11-12",
-"lots": 20,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 86 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "20 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "pass",
-"why": "parcel owner MX4 REAL ESTATE & INVESTMENTS GROUP LLC is the builder (registry)"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "no",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Radar",
-"loan": "CLEAR",
-"checks": [
-"no contact on record"
-]
-}
-},
 {
 "id": "pi:10017471",
 "builder": "CEDA Investments LLC",
@@ -1117,6 +191,122 @@
 "checks": [
 "no contact on record"
 ]
+}
+},
+{
+"id": "pi:10009651",
+"builder": "W & W Builders (Craig Weinstock)",
+"builder_id": "B6233b28e",
+"project": "Riverside Terrace Sec 6",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-10-01",
+"lots": 42,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 44 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "42 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner SHARONDA LACY not tied to the builder"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "",
+"loan": "Not run",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
+"id": "pi:10024355",
+"builder": "Marbella Homes LLC (Nidal Abuata)",
+"builder_id": "Be8a6c6b4",
+"project": "Winzer Heights",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-10-01",
+"lots": 39,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 44 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "39 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check loan intel"
+},
+"theirs": {
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Needs HubSpot",
+"loan": "UNCLEAR",
+"checks": []
 }
 },
 {
@@ -1357,6 +547,182 @@
 }
 },
 {
+"id": "pi_raleigh:11269822",
+"builder": "Epic Construction Services LLC",
+"builder_id": "B669f5d61",
+"project": "PRAP2609-0003 (PREDEV/A)",
+"county": "Harnett",
+"metro": "Raleigh",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-09-29",
+"lots": "",
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 42 days to typical first permit"
+},
+"homebuilder": {
+"result": "fail",
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+},
+"project": {
+"result": "unknown",
+"why": "lot count not on record"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "parcel owner EPIC CONSTRUCTION SERVICES LLC is the builder (registry)"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"no contact on record"
+]
+}
+},
+{
+"id": "pi_raleigh:11517041",
+"builder": "Bridgeport Homes",
+"builder_id": "Bbb060b67",
+"project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
+"county": "Harnett",
+"metro": "Raleigh",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-09-28",
+"lots": 5,
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 41 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "5 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check not checked"
+},
+"theirs": {
+"result": "pass",
+"why": "parcel owner BRIDGEPORT HOMES LLC is the builder (registry)"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Radar",
+"loan": "UNCLEAR",
+"checks": []
+}
+},
+{
+"id": "pi:10025232",
+"builder": "Cabletex Communications LLC",
+"builder_id": "Bc4a1d22b",
+"project": "Schurmier Residences",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-09-17",
+"lots": 33,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 30 days to typical first permit"
+},
+"homebuilder": {
+"result": "fail",
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "33 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
 "id": "pi:10023629",
 "builder": "Chapter Investments HTX V LLC (plat owner)",
 "builder_id": "B8422161e",
@@ -1406,8 +772,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": []
@@ -1588,6 +954,63 @@
 "checks": [
 "no contact on record"
 ]
+}
+},
+{
+"id": "pi:10022365",
+"builder": "Adeo Homes LLC",
+"builder_id": "Bfdce903e",
+"project": "Braeswood Park Estate",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-09-03",
+"lots": 5,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 16 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "5 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner not on record not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Needs HubSpot",
+"loan": "CLEAR",
+"checks": []
 }
 },
 {
@@ -1827,6 +1250,124 @@
 }
 },
 {
+"id": "pi:10013949",
+"builder": "KOA Group Inc",
+"builder_id": "Bce6703dc",
+"project": "Mason Garden Place",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-08-20",
+"lots": 14,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 2 days to typical first permit"
+},
+"homebuilder": {
+"result": "fail",
+"why": "a land developer"
+},
+"project": {
+"result": "pass",
+"why": "14 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
+"id": "pi:1451351",
+"builder": "Peachland Homes",
+"builder_id": "Bb00fc3a7",
+"project": "Tony Brown Custom Homes",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-08-20",
+"lots": 1,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 2 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "web: web lookup; Builders tab: independent builder, 4 homes on record · agrees with Keenan"
+},
+"project": {
+"result": "fail",
+"why": "1 lots, under 5"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check not checked"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "UNDER_5_LOTS",
+"fixes": "",
+"placed": "",
+"loan": "UNCLEAR",
+"checks": [
+"1 lots, under 5"
+]
+}
+},
+{
 "id": "pi_raleigh:10639132",
 "builder": "Phil Stone Homes",
 "builder_id": "B36826dc2",
@@ -1838,9 +1379,9 @@
 "date": "2026-08-13",
 "lots": 14,
 "stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"pattern": "BUILDER_UNCONFIRMED",
+"owner": "Claude",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1878,7 +1419,7 @@
 "verify": "Clear path",
 "codes": "BUILDER_UNCONFIRMED",
 "fixes": "Confirm the builder builds homes (Claude)",
-"placed": "Radar",
+"placed": "",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -2004,6 +1545,63 @@
 }
 },
 {
+"id": "pi:10026167",
+"builder": "LEMA Properties LP",
+"builder_id": "B98640020",
+"project": "Napoleon Gardens",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-08-06",
+"lots": 7,
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "12 days past typical first permit, no permit on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "7 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "parcel owner LEMA PROPERTIES LP is the builder (registry)"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "no",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Radar",
+"loan": "CLEAR",
+"checks": []
+}
+},
+{
 "id": "pi:10025688",
 "builder": "D&KW Properties I LLC (plat owner)",
 "builder_id": "Bf12aa5a9",
@@ -2075,17 +1673,17 @@
 "date": "2026-08-06",
 "lots": 12,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "12 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed: lean: only land / A&D loans on record"
+"result": "pass",
+"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -2112,10 +1710,295 @@
 "unlock_row": null,
 "was": {
 "suggest": "Verify",
-"verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED",
-"fixes": "Confirm the builder builds homes (Claude)",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
 "placed": "",
+"loan": "CLEAR",
+"checks": []
+}
+},
+{
+"id": "x725a84e15b",
+"builder": "New Life Developers",
+"builder_id": "B24354df7",
+"project": "Kannapolis SW Sect 4 (Plat A & B)",
+"county": "Cabarrus",
+"metro": "Charlotte",
+"window": "Plat recorded (window not graded by Keenan)",
+"order": 1,
+"date": "2025-07-31",
+"lots": 9,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "fail",
+"why": "plat 16 months old, nothing started"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "9 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "TOO_LATE",
+"fixes": "",
+"placed": "",
+"loan": "Not run",
+"checks": []
+}
+},
+{
+"id": "xc0a643171e",
+"builder": "Brookwood Home Building & Remodeling",
+"builder_id": "B1a0953ca",
+"project": "Hannah's Meadow Ph 1",
+"county": "Cabarrus",
+"metro": "Charlotte",
+"window": "Plat recorded (window not graded by Keenan)",
+"order": 1,
+"date": "2025-07-18",
+"lots": 18,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "fail",
+"why": "plat 17 months old, nothing started"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "18 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "TOO_LATE",
+"fixes": "",
+"placed": "",
+"loan": "NO ADDRESS",
+"checks": []
+}
+},
+{
+"id": "x52e901297b",
+"builder": "Red Dirt Properties of NC (owner-builder)",
+"builder_id": "B0bbe8b50",
+"project": "Kathryn Dr SE Townhomes (832 & 836 Kathryn Dr)",
+"county": "Cabarrus",
+"metro": "Charlotte",
+"window": "Plat recorded (window not graded by Keenan)",
+"order": 1,
+"date": "2025-07-17",
+"lots": 10,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "fail",
+"why": "plat 17 months old, nothing started"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "unknown",
+"why": "product or stage to confirm"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "no",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "TOO_LATE",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": []
+}
+},
+{
+"id": "pi:10314658",
+"builder": "Risewell Homes",
+"builder_id": "Bd87d8f9f",
+"project": "The Canopies Sec 6",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-11-19",
+"lots": 82,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 117 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "82 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner MARCIO FERREIRA not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Radar",
+"loan": "CLEAR",
+"checks": []
+}
+},
+{
+"id": "pi:10314669",
+"builder": "Gracepoint Homes",
+"builder_id": "Bb44bb7ca",
+"project": "Kresston Sec 14",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-11-19",
+"lots": 54,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 117 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "54 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner SUSANA SALAZAR not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Radar",
 "loan": "CLEAR",
 "checks": []
 }
@@ -2180,6 +2063,66 @@
 }
 },
 {
+"id": "pi:10312983",
+"builder": "Magnolia Escondido LLC",
+"builder_id": "B6b9a7409",
+"project": "Escondido Sec 11",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-11-05",
+"lots": "",
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plat in review 2026-11-05 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-29: in the window, 103 days to typical first permit"
+},
+"homebuilder": {
+"result": "fail",
+"why": "a land developer"
+},
+"project": {
+"result": "unknown",
+"why": "lot count not on record"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check unclear"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "Not run",
+"checks": [
+"lot count not on record",
+"no contact on record"
+]
+}
+},
+{
 "id": "pi:2714205",
 "builder": "Marius Covaci",
 "builder_id": "B413b70e7",
@@ -2235,6 +2178,123 @@
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
+]
+}
+},
+{
+"id": "pi_raleigh:1454113",
+"builder": "Marquis Homes / Snyder Hankins Custom Homes",
+"builder_id": "B610c473a",
+"project": "Averette Reserve Subdivision",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-10-14",
+"lots": 31,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plat in review 2026-10-14 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-07: in the window, 81 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "31 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "no mortgage records (Wake County)"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Needs HubSpot",
+"loan": "NO DATA",
+"checks": []
+}
+},
+{
+"id": "pi:10313227",
+"builder": "CHAMBERS TELGE LLC",
+"builder_id": "Bc8138a4e",
+"project": "Chambers Creek Sec 13 Amending Plat No. 1",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-10-08",
+"lots": 2,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plat in review 2026-10-08 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-01: in the window, 75 days to typical first permit"
+},
+"homebuilder": {
+"result": "unknown",
+"why": "builder not confirmed: lean: only land / A&D loans on record"
+},
+"project": {
+"result": "fail",
+"why": "2 lots, under 5"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "UNDER_5_LOTS",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"no contact on record",
+"2 lots, under 5"
 ]
 }
 },
@@ -2425,7 +2485,7 @@
 "window": "Plat in review: construction loan next",
 "order": 2,
 "date": "2026-09-03",
-"lots": "",
+"lots": 196,
 "stage": "Checking",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
@@ -2470,7 +2530,6 @@
 "placed": "",
 "loan": "CLEAR",
 "checks": [
-"lot count not on record",
 "no contact on record"
 ]
 }
@@ -2760,12 +2819,72 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
-"fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"codes": "LOTS_UNKNOWN",
+"fixes": "Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
 "lot count not on record"
+]
+}
+},
+{
+"id": "pi:10315833",
+"builder": "Northtex Construction",
+"builder_id": "Bf54b2d82",
+"project": "Granger Pines Way Sec 4B",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-06-25",
+"lots": "",
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plat in review 2026-06-25 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-19: 30 days past typical first permit, no permit on record"
+},
+"homebuilder": {
+"result": "fail",
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+},
+"project": {
+"result": "unknown",
+"why": "lot count not on record"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: no address on record (see source link)"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"no contact on record"
 ]
 }
 },
@@ -2878,8 +2997,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -3062,6 +3181,65 @@
 "loan": "LOAN INTEL",
 "checks": [
 "lot count not on record",
+"no contact on record"
+]
+}
+},
+{
+"id": "pi_raleigh:13796712",
+"builder": "Matthew Winslow / Michael Moss group (Youngsville NC)",
+"builder_id": "B43410dbc",
+"project": "River Landing Subdivision Phase 1",
+"county": "Franklin",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-11-04",
+"lots": 27,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-11-04 (42 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "fail",
+"why": "a land developer"
+},
+"project": {
+"result": "unknown",
+"why": "product or stage to confirm"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "Not run",
+"checks": [
 "no contact on record"
 ]
 }
@@ -3253,9 +3431,9 @@
 "date": "2026-10-19",
 "lots": 5,
 "stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -3293,7 +3471,7 @@
 "verify": "",
 "codes": "",
 "fixes": "",
-"placed": "Radar",
+"placed": "",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -3469,8 +3647,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -3893,6 +4071,63 @@
 }
 },
 {
+"id": "pi:1674735",
+"builder": "Keystone Custom Homes (Evans Coghill Homes)",
+"builder_id": "Be1381962",
+"project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-09-02",
+"lots": 22,
+"stage": "Needs contact",
+"pattern": "no contact found",
+"owner": "Claude",
+"next": "contact lookup or analysis",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-09-02 (105 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: local builder, 2 homes on record · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "22 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: no address on record (see source link)"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Needs contact",
+"loan": "ENTITY MATCH",
+"checks": []
+}
+},
+{
 "id": "pi:1650502",
 "builder": "Monarch Park LLC",
 "builder_id": "B4b6a7baf",
@@ -3942,8 +4177,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -4127,6 +4362,65 @@
 "loan": "UNCLEAR",
 "checks": [
 "lot count not on record",
+"no contact on record"
+]
+}
+},
+{
+"id": "pi_raleigh:1408173",
+"builder": "Hayden Marshburn Custom Homes LLC",
+"builder_id": "B05d7f27d",
+"project": "3636 BAILEY MEADOWS DR",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-08-11",
+"lots": 18,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-08-11 (127 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "18 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
 "no contact on record"
 ]
 }
@@ -4371,6 +4665,120 @@
 }
 },
 {
+"id": "pi_raleigh:10699066",
+"builder": "Tiara Homes",
+"builder_id": "B0639ae20",
+"project": "Hickory Mountain Reserve First Plat 7-27-2026",
+"county": "Chatham",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-07-27",
+"lots": 48,
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-07-27 (142 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "48 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "contact email: domain not the builder's"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Radar",
+"loan": "CLEAR",
+"checks": []
+}
+},
+{
+"id": "pi:2709688",
+"builder": "LKI Realty (Troy Knight)",
+"builder_id": "B8bb5d37d",
+"project": "7235 THERMAL FDP",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-07-15",
+"lots": 56,
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-07-15 (154 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "56 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: 7235 THERMAL FDP, Mecklenburg County, NC"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "no",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Radar",
+"loan": "CLEAR",
+"checks": []
+}
+},
+{
 "id": "pi:6724854",
 "builder": "Legacy At Harvest Green LLC",
 "builder_id": "Bb9e53a7e",
@@ -4481,10 +4889,129 @@
 "verify": "Clear path",
 "codes": "LOTS_UNKNOWN",
 "fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
+"placed": "Radar",
 "loan": "CLEAR",
 "checks": [
 "lot count not on record"
+]
+}
+},
+{
+"id": "pi_raleigh:477677",
+"builder": "JS Development / Envision Homes group (Raleigh)",
+"builder_id": "B7fcc2103",
+"project": "Randall Farms Subdivision",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-07-01",
+"lots": 60,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-07-01 (168 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "60 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "parcel owner JS DEVELOPMENT CO LLC is the builder (registry)"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Needs HubSpot",
+"loan": "CLEAR",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
+"id": "pi:11500804",
+"builder": "COOLEY CONSTRUCTION LLC",
+"builder_id": "B7676e561",
+"project": "MAGNOLIA VILLAGE SOUTH PHASE 2",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-07-01",
+"lots": "",
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-07-01 (168 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "fail",
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+},
+"project": {
+"result": "unknown",
+"why": "lot count not on record"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check loan intel"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner MHC MAGNOLIA VILLAGE LLC not tied to the builder"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "LOAN INTEL",
+"checks": [
+"lot count not on record",
+"no contact on record"
 ]
 }
 },
@@ -4545,6 +5072,63 @@
 "checks": [
 "no contact on record"
 ]
+}
+},
+{
+"id": "pi_raleigh:508144",
+"builder": "Marquis Homes & Co",
+"builder_id": "B4538e20a",
+"project": "Clemons Falls Subdivision",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-07-01",
+"lots": 19,
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-07-01 (168 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "19 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "no mortgage records (Wake County)"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: CREEDMOOR RD, Wake County, NC (no house number)"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Radar",
+"loan": "NO DATA",
+"checks": []
 }
 },
 {
@@ -5022,6 +5606,177 @@
 }
 },
 {
+"id": "x030027452b",
+"builder": "Deep Roots Group LLC (Daniel Owen, Christopher Castano; also Castano Design Build)",
+"builder_id": "B27644abd",
+"project": "Riverbrook",
+"county": "Union",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2025-08-04",
+"lots": 16,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "fail",
+"why": "plan approved 2025-08-04, over 12 months ago; plat not on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "16 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "TOO_LATE",
+"fixes": "",
+"placed": "",
+"loan": "Not run",
+"checks": []
+}
+},
+{
+"id": "x5398d74a5a",
+"builder": "DIO Custom Homes (RF Property Holdings LLC)",
+"builder_id": "B969e0021",
+"project": "Corinth Church Road Subdivision",
+"county": "Union",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2025-03-20",
+"lots": 21,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "fail",
+"why": "plan approved 2025-03-20, over 12 months ago; plat not on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "21 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "no",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "TOO_LATE",
+"fixes": "",
+"placed": "",
+"loan": "NO ADDRESS",
+"checks": []
+}
+},
+{
+"id": "xcd92766a83",
+"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+"builder_id": "B18ca9524",
+"project": "Mills Harris Estates",
+"county": "Union",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2023-11-03",
+"lots": 5,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "fail",
+"why": "filed over 24 months ago (2023-11-03)"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "5 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "TOO_LATE",
+"fixes": "",
+"placed": "",
+"loan": "NO ADDRESS",
+"checks": []
+}
+},
+{
 "id": "x80e4cc841e",
 "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
 "builder_id": "B18ca9524",
@@ -5032,10 +5787,10 @@
 "order": 3,
 "date": "",
 "lots": 39,
-"stage": "Checking",
-"pattern": "NO_DATE",
-"owner": "Claude",
-"next": "Date the filing (Claude)",
+"stage": "Pool",
+"pattern": "loan NO ADDRESS",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "unknown",
@@ -5073,8 +5828,8 @@
 "verify": "Clear path",
 "codes": "NO_DATE",
 "fixes": "Date the filing (Claude)",
-"placed": "",
-"loan": "LOAN INTEL",
+"placed": "Allocation",
+"loan": "NO ADDRESS",
 "checks": []
 }
 },
@@ -5090,9 +5845,9 @@
 "date": "2026-12-03",
 "lots": 10,
 "stage": "Checking",
-"pattern": "web presence not checked yet",
+"pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "web lookup on the next release run, then the loan check",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5130,7 +5885,7 @@
 "verify": "Clear path",
 "codes": "BUILDER_UNCONFIRMED",
 "fixes": "Confirm the builder builds homes (Claude)",
-"placed": "Radar",
+"placed": "",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -5192,6 +5947,65 @@
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": []
+}
+},
+{
+"id": "pi:10025281",
+"builder": "R & A Custom Builders LLC",
+"builder_id": "B1d7800a5",
+"project": "Liberty Green",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-12-03",
+"lots": 5,
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "opens 2027-01-25"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "5 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: no address on record (see source link)"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Radar",
+"loan": "NO ADDRESS",
+"checks": [
+"no contact on record"
+]
 }
 },
 {
@@ -5608,6 +6422,65 @@
 }
 },
 {
+"id": "pi:10026348",
+"builder": "Brittmoore Founders District LLC (plat owner)",
+"builder_id": "B4b9c6e2e",
+"project": "Winged Oaks",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-12-03",
+"lots": 20,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "opens 2027-01-25"
+},
+"homebuilder": {
+"result": "fail",
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "20 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check loan intel"
+},
+"theirs": {
+"result": "pass",
+"why": "parcel owner CANNON OFFICE OWNER LLC is the builder (registry)"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "LOAN INTEL",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
 "id": "pi:10026858",
 "builder": "Aeric Oaks LLC (Dhanesh Kumar; plat owner)",
 "builder_id": "Bdee22862",
@@ -5775,8 +6648,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -5846,66 +6719,6 @@
 }
 },
 {
-"id": "pi:1449711",
-"builder": "Edward Andrews Homes (eahomes.com)",
-"builder_id": "Bc5d6002c",
-"project": "Heirloom",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-12-01",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "opens 2027-01-23"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner FORSYTH COUNTY not tied to the builder"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record",
-"no contact on record"
-]
-}
-},
-{
 "id": "pi_raleigh:484340",
 "builder": "ENVISION HOMES, LLC",
 "builder_id": "Bfd7f705c",
@@ -5957,7 +6770,7 @@
 "verify": "Clear path",
 "codes": "LOTS_UNKNOWN",
 "fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
+"placed": "Radar",
 "loan": "CLEAR",
 "checks": [
 "lot count not on record"
@@ -6142,65 +6955,6 @@
 }
 },
 {
-"id": "pi:1449728",
-"builder": "David Patterson Homes; Hoff Homes",
-"builder_id": "Be0abcccc",
-"project": "Shady Shores",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-10-30",
-"lots": "",
-"stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "opens 2026-12-22"
-},
-"homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed: no evidence yet"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner KELLY DODSON not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
-"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
 "id": "pi:1650778",
 "builder": "Carolinas Properties (Mukesh Guntaka)",
 "builder_id": "B7ae89fcc",
@@ -6379,6 +7133,65 @@
 }
 },
 {
+"id": "pi:1650324",
+"builder": "Rea Farms Construction",
+"builder_id": "B6d1581c2",
+"project": "Rea Farms Major Infrastructure",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-10-05",
+"lots": 33,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 71 days to typical approval"
+},
+"homebuilder": {
+"result": "fail",
+"why": "a land developer"
+},
+"project": {
+"result": "pass",
+"why": "33 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: no address on record (see source link)"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
 "id": "pi:4934505",
 "builder": "Homegrown Outdoor Services LLC",
 "builder_id": "Bcd68cb60",
@@ -6428,8 +7241,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -6684,7 +7497,7 @@
 "window": "Plan filed: land development loan coming",
 "order": 4,
 "date": "2026-09-24",
-"lots": "",
+"lots": 6,
 "stage": "Checking",
 "pattern": "LOAN_UNCLEAR",
 "owner": "Claude",
@@ -6728,9 +7541,7 @@
 "fixes": "Read the loan record: on this project's lots, and what kind (Claude)",
 "placed": "",
 "loan": "UNCLEAR",
-"checks": [
-"lot count not on record"
-]
+"checks": []
 }
 },
 {
@@ -6969,61 +7780,61 @@
 }
 },
 {
-"id": "pi:1454240",
-"builder": "SR Homes",
-"builder_id": "Bf200cb86",
-"project": "Mckinley Crossing At Lanier",
-"county": "Forsyth",
-"metro": "Atlanta",
+"id": "pi:2709521",
+"builder": "Terwilliger Pappas",
+"builder_id": "B94f3dda3",
+"project": "Matthews Gateway Residential - Phase 2",
+"county": "Mecklenburg",
+"metro": "Charlotte",
 "window": "Plan filed: land development loan coming",
 "order": 4,
-"date": "2026-09-16",
-"lots": "",
+"date": "2026-09-14",
+"lots": 35,
 "stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
-"why": "in the window, 52 days to typical approval"
+"why": "in the window, 50 days to typical approval"
 },
 "homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
+"result": "fail",
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "pass",
+"why": "35 lots"
 },
 "not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
+"result": "unknown",
+"why": "loan check no address"
 },
 "theirs": {
 "result": "unknown",
-"why": "parcel owner TARA HELLER not tied to the builder"
+"why": "no exact parcel: no address on record (see source link)"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
-"value": "yes",
-"source": "hubspot domain"
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
 "was": {
 "suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
 "placed": "",
-"loan": "CLEAR",
+"loan": "NO ADDRESS",
 "checks": [
-"lot count not on record"
+"no contact on record"
 ]
 }
 },
@@ -7088,65 +7899,6 @@
 }
 },
 {
-"id": "pi:1451197",
-"builder": "Peachtree Residential",
-"builder_id": "B307c9b82",
-"project": "Arden On Lanier",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-09-10",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 46 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 116 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
 "id": "pi:1651436",
 "builder": "Real Estate Properties Holding LLC",
 "builder_id": "B2e916f48",
@@ -7202,65 +7954,6 @@
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
-]
-}
-},
-{
-"id": "pi:1451101",
-"builder": "Almont Homes",
-"builder_id": "B5b485a73",
-"project": "Sierra Lake",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-09-01",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 37 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 320 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner SCOTT ADAMS not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
 ]
 }
 },
@@ -7391,11 +8084,11 @@
 "window": "Plan filed: land development loan coming",
 "order": 4,
 "date": "2026-08-25",
-"lots": "",
+"lots": 97,
 "stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7406,8 +8099,8 @@
 "why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "pass",
+"why": "97 lots"
 },
 "not_financed": {
 "result": "pass",
@@ -7430,14 +8123,12 @@
 "unlock_row": null,
 "was": {
 "suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
 "placed": "",
 "loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
+"checks": []
 }
 },
 {
@@ -7797,65 +8488,6 @@
 }
 },
 {
-"id": "pi:1451165",
-"builder": "Silver Hill Homes",
-"builder_id": "Bd87f5304",
-"project": "Yellowstone Farm",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-08-04",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 9 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
 "id": "pi:1651028",
 "builder": "MCSW ALTURA LLC",
 "builder_id": "B03fbf2f9",
@@ -8153,6 +8785,65 @@
 }
 },
 {
+"id": "pi:2709675",
+"builder": "Mission Properties (Jason McArthur)",
+"builder_id": "B56421425",
+"project": "Mission Huntersville Cottages",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-07-10",
+"lots": 28,
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "still in review, 16 days past typical approval"
+},
+"homebuilder": {
+"result": "fail",
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "28 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: no address on record (see source link)"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "NO ADDRESS",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
 "id": "pi:10025267",
 "builder": "Hany Ahmed (landowner)",
 "builder_id": "Be8ad817a",
@@ -8341,9 +9032,9 @@
 "date": "2026-06-30",
 "lots": 19,
 "stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -8381,7 +9072,7 @@
 "verify": "",
 "codes": "",
 "fixes": "",
-"placed": "Radar",
+"placed": "",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -8674,11 +9365,70 @@
 "unlock_row": null,
 "was": {
 "suggest": "Verify",
-"verify": "",
-"codes": "",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
 "fixes": "",
 "placed": "",
 "loan": "NO DATA",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
+"id": "pi:10025501",
+"builder": "MX4 Real Estate & Investments Group / MX4 Construction",
+"builder_id": "B35f26ccf",
+"project": "Oasis Residences",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, window not open yet",
+"order": 5,
+"date": "2026-11-12",
+"lots": 20,
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 86 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "20 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "parcel owner MX4 REAL ESTATE & INVESTMENTS GROUP LLC is the builder (registry)"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "no",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Radar",
+"loan": "CLEAR",
 "checks": [
 "no contact on record"
 ]
@@ -8745,66 +9495,6 @@
 }
 },
 {
-"id": "pi_raleigh:11269822",
-"builder": "Epic Construction Services LLC",
-"builder_id": "B669f5d61",
-"project": "PRAP2609-0003 (PREDEV/A)",
-"county": "Harnett",
-"metro": "Raleigh",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-09-29",
-"lots": "",
-"stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 42 days to typical first permit"
-},
-"homebuilder": {
-"result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "pass",
-"why": "parcel owner EPIC CONSTRUCTION SERVICES LLC is the builder (registry)"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record",
-"no contact on record"
-]
-}
-},
-{
 "id": "pi:10025650",
 "builder": "Onyx Land Partners / BB Residential Group (Burbridge & Berlanga)",
 "builder_id": "Be7f8d8bb",
@@ -8860,65 +9550,6 @@
 "loan": "Not run",
 "checks": [
 "may not be a home builder"
-]
-}
-},
-{
-"id": "pi:10025232",
-"builder": "Cabletex Communications LLC",
-"builder_id": "Bc4a1d22b",
-"project": "Schurmier Residences",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-09-17",
-"lots": 33,
-"stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 30 days to typical first permit"
-},
-"homebuilder": {
-"result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "33 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "pass",
-"why": "Keenan's plat: owner matches the builder"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"no contact on record"
 ]
 }
 },
@@ -9039,124 +9670,6 @@
 "checks": [
 "no contact on record",
 "builder not on record"
-]
-}
-},
-{
-"id": "pi:10013949",
-"builder": "KOA Group Inc",
-"builder_id": "Bce6703dc",
-"project": "Mason Garden Place",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-08-20",
-"lots": 14,
-"stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 2 days to typical first permit"
-},
-"homebuilder": {
-"result": "fail",
-"why": "a land developer"
-},
-"project": {
-"result": "pass",
-"why": "14 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"no contact on record"
-]
-}
-},
-{
-"id": "pi:1451351",
-"builder": "Peachland Homes",
-"builder_id": "Bb00fc3a7",
-"project": "Tony Brown Custom Homes",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-08-20",
-"lots": "",
-"stage": "Not a fit",
-"pattern": "rule: UNDER_5_LOTS",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 2 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "web: web lookup; Builders tab: independent builder, 4 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "fail",
-"why": "1 lots, under 5"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check not checked"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "UNDER_5_LOTS",
-"fixes": "",
-"placed": "",
-"loan": "UNCLEAR",
-"checks": [
-"lot count not on record"
 ]
 }
 },
@@ -9340,177 +9853,6 @@
 }
 },
 {
-"id": "x725a84e15b",
-"builder": "New Life Developers",
-"builder_id": "B24354df7",
-"project": "Kannapolis SW Sect 4 (Plat A & B)",
-"county": "Cabarrus",
-"metro": "Charlotte",
-"window": "Plat recorded (window not graded by Keenan)",
-"order": 1,
-"date": "2025-07-31",
-"lots": 9,
-"stage": "Not a fit",
-"pattern": "rule: TOO_LATE",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "fail",
-"why": "plat 16 months old, nothing started"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "9 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "TOO_LATE",
-"fixes": "",
-"placed": "",
-"loan": "Not run",
-"checks": []
-}
-},
-{
-"id": "xc0a643171e",
-"builder": "Brookwood Home Building & Remodeling",
-"builder_id": "B1a0953ca",
-"project": "Hannah's Meadow Ph 1",
-"county": "Cabarrus",
-"metro": "Charlotte",
-"window": "Plat recorded (window not graded by Keenan)",
-"order": 1,
-"date": "2025-07-18",
-"lots": 18,
-"stage": "Not a fit",
-"pattern": "rule: TOO_LATE",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "fail",
-"why": "plat 17 months old, nothing started"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "18 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "TOO_LATE",
-"fixes": "",
-"placed": "",
-"loan": "NO ADDRESS",
-"checks": []
-}
-},
-{
-"id": "x52e901297b",
-"builder": "Red Dirt Properties of NC (owner-builder)",
-"builder_id": "B0bbe8b50",
-"project": "Kathryn Dr SE Townhomes (832 & 836 Kathryn Dr)",
-"county": "Cabarrus",
-"metro": "Charlotte",
-"window": "Plat recorded (window not graded by Keenan)",
-"order": 1,
-"date": "2025-07-17",
-"lots": 10,
-"stage": "Not a fit",
-"pattern": "rule: TOO_LATE",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "fail",
-"why": "plat 17 months old, nothing started"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "product or stage to confirm"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "no",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "TOO_LATE",
-"fixes": "",
-"placed": "",
-"loan": "CLEAR",
-"checks": []
-}
-},
-{
 "id": "pi_raleigh:19551195",
 "builder": "",
 "builder_id": "",
@@ -9567,66 +9909,6 @@
 "checks": [
 "no contact on record",
 "builder not on record"
-]
-}
-},
-{
-"id": "pi:10312983",
-"builder": "Magnolia Escondido LLC",
-"builder_id": "B6b9a7409",
-"project": "Escondido Sec 11",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-11-05",
-"lots": "",
-"stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-05 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-29: in the window, 103 days to typical first permit"
-},
-"homebuilder": {
-"result": "fail",
-"why": "a land developer"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check unclear"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
-"placed": "",
-"loan": "Not run",
-"checks": [
-"lot count not on record",
-"no contact on record"
 ]
 }
 },
@@ -9701,7 +9983,7 @@
 "window": "Plat in review: construction loan next",
 "order": 2,
 "date": "2026-10-22",
-"lots": "",
+"lots": 1,
 "stage": "Not a fit",
 "pattern": "already building: 3 of 3 lots permitted or sold (Keenan's tab)",
 "owner": "nobody",
@@ -9746,69 +10028,9 @@
 "placed": "",
 "loan": "NO ADDRESS",
 "checks": [
-"lot count not on record",
 "no contact on record",
-"already building: 3 of 3 lots permitted or sold (Keenan's tab)"
-]
-}
-},
-{
-"id": "pi:10313227",
-"builder": "CHAMBERS TELGE LLC",
-"builder_id": "Bc8138a4e",
-"project": "Chambers Creek Sec 13 Amending Plat No. 1",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-10-08",
-"lots": "",
-"stage": "Not a fit",
-"pattern": "rule: UNDER_5_LOTS",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-10-08 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-01: in the window, 75 days to typical first permit"
-},
-"homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed: lean: only land / A&D loans on record"
-},
-"project": {
-"result": "fail",
-"why": "2 lots, under 5"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "UNDER_5_LOTS",
-"fixes": "",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record",
-"no contact on record"
+"already building: 3 of 3 lots permitted or sold (Keenan's tab)",
+"1 lots, under 5"
 ]
 }
 },
@@ -10121,7 +10343,7 @@
 "window": "Plat in review: construction loan next",
 "order": 2,
 "date": "2026-06-25",
-"lots": "",
+"lots": 1,
 "stage": "Not a fit",
 "pattern": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
 "owner": "nobody",
@@ -10166,69 +10388,9 @@
 "placed": "",
 "loan": "CLEAR",
 "checks": [
-"lot count not on record",
 "no contact on record",
-"already building: 2 of 2 lots permitted or sold (Keenan's tab)"
-]
-}
-},
-{
-"id": "pi:10315833",
-"builder": "Northtex Construction",
-"builder_id": "Bf54b2d82",
-"project": "Granger Pines Way Sec 4B",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-06-25",
-"lots": "",
-"stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-06-25 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-19: 30 days past typical first permit, no permit on record"
-},
-"homebuilder": {
-"result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: no address on record (see source link)"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record",
-"no contact on record"
+"already building: 2 of 2 lots permitted or sold (Keenan's tab)",
+"1 lots, under 5"
 ]
 }
 },
@@ -10526,65 +10688,6 @@
 "loan": "CLEAR",
 "checks": [
 "already building: 9 of 9 lots permitted or sold (Keenan's tab)"
-]
-}
-},
-{
-"id": "pi_raleigh:13796712",
-"builder": "Matthew Winslow / Michael Moss group (Youngsville NC)",
-"builder_id": "B43410dbc",
-"project": "River Landing Subdivision Phase 1",
-"county": "Franklin",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-11-04",
-"lots": 27,
-"stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-11-04 (42 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "fail",
-"why": "a land developer"
-},
-"project": {
-"result": "unknown",
-"why": "product or stage to confirm"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
-"placed": "",
-"loan": "Not run",
-"checks": [
-"no contact on record"
 ]
 }
 },
@@ -11852,66 +11955,6 @@
 }
 },
 {
-"id": "pi:11500804",
-"builder": "COOLEY CONSTRUCTION LLC",
-"builder_id": "B7676e561",
-"project": "MAGNOLIA VILLAGE SOUTH PHASE 2",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-07-01",
-"lots": "",
-"stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-07-01 (168 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check loan intel"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner MHC MAGNOLIA VILLAGE LLC not tied to the builder"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
-"placed": "",
-"loan": "LOAN INTEL",
-"checks": [
-"lot count not on record",
-"no contact on record"
-]
-}
-},
-{
 "id": "pi:1651984",
 "builder": "Barringer Homes",
 "builder_id": "B0e6ea993",
@@ -12391,177 +12434,6 @@
 }
 },
 {
-"id": "x030027452b",
-"builder": "Deep Roots Group LLC (Daniel Owen, Christopher Castano; also Castano Design Build)",
-"builder_id": "B27644abd",
-"project": "Riverbrook",
-"county": "Union",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2025-08-04",
-"lots": 16,
-"stage": "Not a fit",
-"pattern": "rule: TOO_LATE",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "fail",
-"why": "plan approved 2025-08-04, over 12 months ago; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "16 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "TOO_LATE",
-"fixes": "",
-"placed": "",
-"loan": "Not run",
-"checks": []
-}
-},
-{
-"id": "x5398d74a5a",
-"builder": "DIO Custom Homes (RF Property Holdings LLC)",
-"builder_id": "B969e0021",
-"project": "Corinth Church Road Subdivision",
-"county": "Union",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2025-03-20",
-"lots": 21,
-"stage": "Not a fit",
-"pattern": "rule: TOO_LATE",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "fail",
-"why": "plan approved 2025-03-20, over 12 months ago; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "21 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "no",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "TOO_LATE",
-"fixes": "",
-"placed": "",
-"loan": "NO ADDRESS",
-"checks": []
-}
-},
-{
-"id": "xcd92766a83",
-"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-"builder_id": "B18ca9524",
-"project": "Mills Harris Estates",
-"county": "Union",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2023-11-03",
-"lots": 5,
-"stage": "Not a fit",
-"pattern": "rule: TOO_LATE",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "fail",
-"why": "filed over 24 months ago (2023-11-03)"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "5 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "TOO_LATE",
-"fixes": "",
-"placed": "",
-"loan": "NO ADDRESS",
-"checks": []
-}
-},
-{
 "id": "pi:10083176",
 "builder": "",
 "builder_id": "",
@@ -12861,40 +12733,40 @@
 }
 },
 {
-"id": "pi:10026348",
-"builder": "Brittmoore Founders District LLC (plat owner)",
-"builder_id": "B4b9c6e2e",
-"project": "Winged Oaks",
-"county": "Harris",
-"metro": "Houston",
+"id": "pi:1449711",
+"builder": "Edward Andrews Homes (eahomes.com)",
+"builder_id": "Bc5d6002c",
+"project": "Heirloom",
+"county": "Forsyth",
+"metro": "Atlanta",
 "window": "Plan filed: land development loan coming",
 "order": 4,
-"date": "2026-12-03",
-"lots": 20,
+"date": "2026-12-01",
+"lots": "",
 "stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
 "timely": {
 "result": "pass",
-"why": "opens 2027-01-25"
+"why": "opens 2027-01-23"
 },
 "homebuilder": {
-"result": "fail",
-"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "pass",
-"why": "20 lots"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
-"result": "unknown",
-"why": "loan check loan intel"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
-"result": "pass",
-"why": "parcel owner CANNON OFFICE OWNER LLC is the builder (registry)"
+"result": "unknown",
+"why": "parcel owner FORSYTH COUNTY not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -12909,13 +12781,15 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "placed": "",
-"loan": "LOAN INTEL",
+"loan": "CLEAR",
 "checks": [
-"no contact on record"
+"lot count not on record",
+"no contact on record",
+"not a development filing (Forsyth case type BLV)"
 ]
 }
 },
@@ -12931,7 +12805,7 @@
 "date": "2026-12-01",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 46 of 46 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -12944,8 +12818,8 @@
 "why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -12975,6 +12849,7 @@
 "loan": "Not run",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 46 of 46 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -12991,7 +12866,7 @@
 "date": "2026-11-29",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 61 of 61 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -13004,8 +12879,8 @@
 "why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -13035,6 +12910,7 @@
 "loan": "Not run",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 61 of 61 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -13218,6 +13094,7 @@
 "lot count not on record",
 "no contact on record",
 "not a home-building project (project name)",
+"not a development filing (Forsyth case type BLV)",
 "already building: 91 of 92 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -13294,7 +13171,7 @@
 "date": "2026-11-18",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 66 of 67 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -13307,8 +13184,8 @@
 "why": "builder not confirmed: no evidence yet"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "pass",
@@ -13339,6 +13216,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 66 of 67 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -13639,7 +13517,8 @@
 "loan": "CLEAR",
 "checks": [
 "lot count not on record",
-"project not named"
+"project not named",
+"not a development filing (Forsyth case type BLV)"
 ]
 }
 },
@@ -14004,6 +13883,66 @@
 }
 },
 {
+"id": "pi:1449728",
+"builder": "David Patterson Homes; Hoff Homes",
+"builder_id": "Be0abcccc",
+"project": "Shady Shores",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-10-30",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type VA)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "opens 2026-12-22"
+},
+"homebuilder": {
+"result": "unknown",
+"why": "builder not confirmed: no evidence yet"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type VA)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner KELLY DODSON not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type VA)"
+]
+}
+},
+{
 "id": "pi:1649972",
 "builder": "",
 "builder_id": "",
@@ -14316,7 +14255,7 @@
 "date": "2026-10-21",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 49 of 49 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -14329,8 +14268,8 @@
 "why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -14360,6 +14299,7 @@
 "loan": "NO ADDRESS",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 49 of 49 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -14436,7 +14376,7 @@
 "date": "2026-10-12",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 19 of 19 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -14449,8 +14389,8 @@
 "why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -14481,6 +14421,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 19 of 19 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -14557,7 +14498,7 @@
 "date": "2026-10-12",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 91 of 91 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type VA)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -14570,8 +14511,8 @@
 "why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type VA)"
 },
 "not_financed": {
 "result": "pass",
@@ -14602,6 +14543,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type VA)",
 "already building: 91 of 91 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -14727,65 +14669,6 @@
 }
 },
 {
-"id": "pi:1650324",
-"builder": "Rea Farms Construction",
-"builder_id": "B6d1581c2",
-"project": "Rea Farms Major Infrastructure",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-10-05",
-"lots": 33,
-"stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 71 days to typical approval"
-},
-"homebuilder": {
-"result": "fail",
-"why": "a land developer"
-},
-"project": {
-"result": "pass",
-"why": "33 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: no address on record (see source link)"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"no contact on record"
-]
-}
-},
-{
 "id": "pi:1449242",
 "builder": "FrontDoor Communities",
 "builder_id": "Be07ce9ef",
@@ -14797,7 +14680,7 @@
 "date": "2026-10-05",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 22 of 22 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -14810,8 +14693,8 @@
 "why": "builder not confirmed: no evidence yet"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -14842,6 +14725,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 22 of 22 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -15327,6 +15211,66 @@
 }
 },
 {
+"id": "pi:1454240",
+"builder": "SR Homes",
+"builder_id": "Bf200cb86",
+"project": "Mckinley Crossing At Lanier",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-09-16",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type BLV)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 52 days to typical approval"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner TARA HELLER not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "Radar",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type BLV)"
+]
+}
+},
+{
 "id": "pi:1456659",
 "builder": "Patrick Malloy Communities",
 "builder_id": "Bc8a84e33",
@@ -15383,65 +15327,6 @@
 "checks": [
 "lot count not on record",
 "project not named"
-]
-}
-},
-{
-"id": "pi:2709521",
-"builder": "Terwilliger Pappas",
-"builder_id": "B94f3dda3",
-"project": "Matthews Gateway Residential - Phase 2",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-09-14",
-"lots": 35,
-"stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 50 days to typical approval"
-},
-"homebuilder": {
-"result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "35 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: no address on record (see source link)"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
-"placed": "",
-"loan": "NO ADDRESS",
-"checks": [
-"no contact on record"
 ]
 }
 },
@@ -15517,7 +15402,7 @@
 "date": "2026-09-14",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 20 of 20 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -15530,8 +15415,8 @@
 "why": "web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -15561,7 +15446,68 @@
 "loan": "Not run",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 20 of 20 lots permitted or sold (Keenan's tab)"
+]
+}
+},
+{
+"id": "pi:1451197",
+"builder": "Peachtree Residential",
+"builder_id": "B307c9b82",
+"project": "Arden On Lanier",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-09-10",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type BLV)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 46 days to typical approval"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 116 homes on record · agrees with Keenan"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type BLV)"
 ]
 }
 },
@@ -15577,7 +15523,7 @@
 "date": "2026-09-09",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 19 of 19 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -15590,8 +15536,8 @@
 "why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "pass",
@@ -15621,6 +15567,7 @@
 "loan": "CLEAR",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 19 of 19 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -15803,6 +15750,66 @@
 "checks": [
 "no contact on record",
 "builder not on record"
+]
+}
+},
+{
+"id": "pi:1451101",
+"builder": "Almont Homes",
+"builder_id": "B5b485a73",
+"project": "Sierra Lake",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-09-01",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type ARC)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 37 days to typical approval"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 320 homes on record · agrees with Keenan"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type ARC)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner SCOTT ADAMS not tied to the builder"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type ARC)"
 ]
 }
 },
@@ -15999,7 +16006,7 @@
 "date": "2026-08-12",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 68 of 68 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -16012,8 +16019,8 @@
 "why": "builder not confirmed: no evidence yet"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -16044,6 +16051,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 68 of 68 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -16060,7 +16068,7 @@
 "date": "2026-08-10",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 22 of 22 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -16073,8 +16081,8 @@
 "why": "web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "pass",
@@ -16104,6 +16112,7 @@
 "loan": "CLEAR",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 22 of 22 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -16120,7 +16129,7 @@
 "date": "2026-08-07",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 12 of 12 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -16133,8 +16142,8 @@
 "why": "builder not confirmed: no evidence yet"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -16164,6 +16173,7 @@
 "loan": "Not run",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 12 of 12 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -16290,6 +16300,66 @@
 }
 },
 {
+"id": "pi:1451165",
+"builder": "Silver Hill Homes",
+"builder_id": "Bd87f5304",
+"project": "Yellowstone Farm",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-08-04",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "not a development filing (Forsyth case type BLV)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 9 days to typical approval"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
+},
+"project": {
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "Radar",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"not a development filing (Forsyth case type BLV)"
+]
+}
+},
+{
 "id": "pi:1453889",
 "builder": "David Patterson Homes; Rivermont Homes",
 "builder_id": "B97b2ce05",
@@ -16301,7 +16371,7 @@
 "date": "2026-08-03",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 16 of 16 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -16314,8 +16384,8 @@
 "why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "pass",
@@ -16345,6 +16415,7 @@
 "loan": "CLEAR",
 "checks": [
 "lot count not on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 16 of 16 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -16771,65 +16842,6 @@
 }
 },
 {
-"id": "pi:2709675",
-"builder": "Mission Properties (Jason McArthur)",
-"builder_id": "B56421425",
-"project": "Mission Huntersville Cottages",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-07-10",
-"lots": 28,
-"stage": "Not a fit",
-"pattern": "rule: NOT_A_BUILDER",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "still in review, 16 days past typical approval"
-},
-"homebuilder": {
-"result": "fail",
-"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "28 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: no address on record (see source link)"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
-"fixes": "",
-"placed": "",
-"loan": "NO ADDRESS",
-"checks": [
-"no contact on record"
-]
-}
-},
-{
 "id": "pi:1651428",
 "builder": "",
 "builder_id": "",
@@ -16901,7 +16913,7 @@
 "date": "2026-07-10",
 "lots": "",
 "stage": "Not a fit",
-"pattern": "already building: 11 of 12 lots permitted or sold (Keenan's tab)",
+"pattern": "not a development filing (Forsyth case type BLV)",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -16914,8 +16926,8 @@
 "why": "Verify facts: homebuilder; Builders tab: independent builder, 1 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "not a development filing (Forsyth case type BLV)"
 },
 "not_financed": {
 "result": "unknown",
@@ -16946,6 +16958,7 @@
 "checks": [
 "lot count not on record",
 "no contact on record",
+"not a development filing (Forsyth case type BLV)",
 "already building: 11 of 12 lots permitted or sold (Keenan's tab)"
 ]
 }
@@ -17481,9 +17494,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
+"fixes": "Confirm the builder builds homes (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "placed": "",
 "loan": "NO DATA",
 "checks": [
@@ -17541,9 +17554,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "NO ADDRESS",
 "checks": [
@@ -17601,9 +17614,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "Not run",
 "checks": [
@@ -17661,9 +17674,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "CLEAR",
 "checks": [
@@ -17721,8 +17734,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
 "fixes": "",
 "placed": "",
 "loan": "Not run",
@@ -17781,9 +17794,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
+"fixes": "Confirm the builder builds homes (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "placed": "",
 "loan": "CLEAR",
 "checks": [
@@ -17841,8 +17854,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -17901,8 +17914,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "NO ADDRESS",
@@ -17960,8 +17973,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "NO ADDRESS",
@@ -18019,8 +18032,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -18080,8 +18093,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
 "fixes": "",
 "placed": "",
 "loan": "NO ADDRESS",
@@ -19824,9 +19837,9 @@
 "date": "2026-11-09",
 "lots": 17,
 "stage": "Worked",
-"pattern": "HubSpot Disqualified",
-"owner": "Ron",
-"next": "joins the builder's record (owner cleanup)",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
 "gates": {},
 "web_presence": {
 "value": "yes",
@@ -19835,8 +19848,8 @@
 "unlock": null,
 "unlock_row": null,
 "was": {
-"attached": "owner cleanup",
-"why": "HubSpot Disqualified"
+"attached": "rough",
+"why": "in Ben's Rough"
 }
 },
 {
@@ -20958,9 +20971,9 @@
 "date": "2026-07-10",
 "lots": "",
 "stage": "Worked",
-"pattern": "HubSpot Disqualified",
-"owner": "Ron",
-"next": "joins the builder's record (owner cleanup)",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
 "gates": {},
 "web_presence": {
 "value": "yes",
@@ -20969,8 +20982,8 @@
 "unlock": null,
 "unlock_row": null,
 "was": {
-"attached": "owner cleanup",
-"why": "HubSpot Disqualified"
+"attached": "rough",
+"why": "in Ben's Rough"
 }
 },
 {
@@ -21395,8 +21408,8 @@
 "next": "joins the builder's record (rough)",
 "gates": {},
 "web_presence": {
-"value": "unknown",
-"source": "no data"
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,

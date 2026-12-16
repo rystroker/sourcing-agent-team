@@ -2268,3 +2268,23 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-16: Lesson: check what an outside publish changed before recording it (main trunk)
 - I recorded the 10:24 ET GTM outside publish as the "Approved ✓" change (already on main) without checking its content. It was the page chat answering Ryan's gold-star legend comment; the 11:43 refresh overwrote it. Found by the first hourly comment sweep; ported to callsheet_shared.py (main b2b13923) and corrected on the comment.
 - Rule for me: before recording an outside publish so a refresh may replace it, read the app comments answered near its time and confirm each change is in code.
+
+## 2026-12-16: Pilot result and lots required for Ready (D-040, D-043; Signal Radar optimization thread)
+- Pilot (D-040): Ryan approved and released 5 leads. Pinnacle Homes USA reached the Allocation Pool (HubSpot Lead 615236986120 created and read back). SR Homes, Silver Hill, Habitech and Envision passed web and loan but stopped at the release's buy box: no lot count on record.
+- Quote: "Lots required for Ready".
+- Became (D-043): rules intake.gate_engine.ready_requires = [lot_count]. A lead with no lot count waits in "Waiting on data" (Ready 24 → 7; 33 wait on a lot count); the Verify Triage thread reads the counts, starting with the 4 pilot leads.
+
+## 2026-12-16: Drop Forsyth permit types that are not development filings (D-044; Signal Radar optimization thread)
+- Context: the Lead Verify Triage thread read the county cases behind the pilot leads. SR Homes and Silver Hill were business location verifications for home offices; 4 more Forsyth leads were the same kind (a deck variance, a model elevation). Rockhaven / Etowah Landing Ph 3 is real (97 lots).
+- Quote: "yes, drop those Forsyth permit types and merge".
+- Became (D-044): rules intake.triage.excluded_case_types = {ga_forsyth_plans: [BLV, VA, ARC]}; such a lead is "not a development filing", Not a fit, and fails the project gate. 22 leads dropped, 6 live. Keenan's Forsyth "other plan" bucket is the source.
+
+## 2026-12-16: Builder confirmed required for Ready; our lot counts fill Keenan's blanks (D-045; Signal Radar optimization thread)
+- Context: the Ready tab held 6 leads whose builder was not confirmed (land companies, a flipper pattern, 2-3 deeds), and Risewell (82 lots) and Gracepoint (54) showed "?" and were stopped at release for "no lots" because the Radar and the loader read only Keenan's lot column.
+- Quotes: "require builder confirmed to reach Ready"; "yes, require builder confirmed and merge"; on Habitech and Envision: "then they should be filtered out and not passed through to the allocation pool".
+- Became (D-045): ready_requires = [lot_count, builder_confirmed]; a lot count from our research (facts lots_found) fills a blank lots cell; approved leads show under Needs HubSpot, not Ready; an approved lead with no lot count is held at project. Ready 8 -> 0; the Verify Triage thread researches the 6 waiting on builder.
+
+## 2026-12-16: One coordinated gating process; the Verify rule is retired (D-046; Signal Radar optimization thread)
+- Context: SFA Caywood No 2 would have gone to HubSpot without Ryan's click: its research flipped the Verify verdict to Approve, and the 2026-12-09 rule ("A. Rule decides") counted that as his approval. 15 leads were rule-approved, 9 of them heading to HubSpot.
+- Quotes: "there should be no more verify rule, there should only be one coordinated gating process"; "yes, retire the verify rule and merge".
+- Became (D-046): intake.verify.auto_decide and promote_approve off. The gate engine is the only gate; only Ryan's click approves. Facts stay the evidence. 8 leads returned to Ready for his click.
