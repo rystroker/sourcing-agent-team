@@ -1,9 +1,9 @@
 {
  "gtm": {
-  "status": "pass",
-  "message": "gtm: live page is v154 as published by Data refresh (2026-12-15T22:46:46Z)",
-  "live_sha256": "2932d9481fbc9aff05c8e0d425f47246be4f4f69c9e5318e82dbab8fd6567062",
-  "checked_utc": "2026-12-16T10:57:48Z"
+  "status": "block",
+  "message": "gtm: OUTSIDE PUBLISH FOUND. The live page is not v155 (published by Daily run (cloud) 2026-12-16T10:58:41Z). Someone changed it outside git (e.g. the chat on the app page). Port it: read live, diff, move the change into code. Or get Ryan's yes to overwrite. Do not publish over it.",
+  "live_sha256": "805c94cefe2f50faf91ef88ff591a082e7cfb46b00866569aec24101b4112ae9",
+  "checked_utc": "2026-12-16T16:37:58Z"
  },
  "reps": {
   "status": "pass",
