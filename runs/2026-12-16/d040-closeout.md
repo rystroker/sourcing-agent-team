@@ -14,8 +14,8 @@ The pilot also exposed:
 - **D-045:** builder confirmed required for Ready. Our lot counts fill Keenan's blanks: 9 leads, including Risewell (82) and Gracepoint (54), which the release had stopped for "no lots".
 - **D-046:** Verify rule retired. 15 leads had been approved by a rule, not a click; 8 of them were heading to HubSpot. Only Ryan's click approves now.
 
-Engine today (shadow): 8 Ready, 92 Waiting on data, 215 Held, 1 Pool. There were 0 unexplained diffs against the old path; the 13 diffs are all approval suggestions, and all are explained.
+Engine today (live since D-048): 8 Ready, 92 Waiting on data, 215 Held, 1 Pool. There were 0 unexplained diffs against the old path; the 13 diffs are all approval suggestions, and all are explained.
 
 ## Finding at the last step (fixed on main by the main trunk, 80f5c339)
 - **Pinnacle:** `load_picks` matched picks by builder name, so Pinnacle took its first call-list row, Bluffton Park (a 2017 plat). It now loads the exact board row Ryan picked. Ben's slot is corrected to **Providence Road** (NL-B32E8157, 39 lots), and the correction is recorded in the funnel log.
-- **Question for Ryan, not a defect: Silver Hill Homes / Yellowstone Farm in Ben's Rough.** It is the Priority row Ryan picked on the Pool (a call-list project, not the held BLV lead pi:1451165). Picks skip the refill's loan-screen gate by design, and the master ranking marks this row "stale filing; not loan-screened".
+- **Silver Hill Homes / Yellowstone Farm:** taken out of Ben's Rough by the main trunk under D-047 ("stop asking me to make a call on individual builders"). It was not loan-screened and has no HubSpot company; `load_picks` now refuses such picks on every release.
