@@ -375,6 +375,13 @@ def triage_section(date):
             r["suggest_triage"], r["gate_step"] = r.get("suggest"), st
             if st == "your approval":
                 r["suggest"] = "Approve"
+            elif st == "Needs HubSpot" and r.get("placed") not in ("Allocation", "Needs contact", "Needs email"):
+                # Ryan, 2026-12-16: an approved lead no longer sits in Ready with an Approve button; it waits for HubSpot
+                r["placed"] = "Needs HubSpot"
+                if not r.get("hs_missing"):
+                    w_ = str(((g.get("gates") or {}).get("hubspot") or {}).get("why", ""))
+                    m_ = [x.strip() for x in w_.split(":", 1)[-1].split(",") if x.strip()] if ":" in w_ else []
+                    r["hs_missing"] = [x for x in m_ if x != "not read back yet"] or ["company, contact and Lead (made at the next Release)"]
             elif st.startswith("held"):
                 r["suggest"] = "Hold"
                 k = st.split(": ", 1)[-1]

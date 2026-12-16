@@ -283,6 +283,16 @@ def main():
     AC_ = P["intake"]["address_check"]
     FS = {x["id"]: x for x in csv.DictReader(open(os.path.join(ROOT, "data", "verify", "facts.csv"), encoding="utf-8"))} \
         if os.path.exists(os.path.join(ROOT, "data", "verify", "facts.csv")) else {}
+    for r in out:
+        # Ryan, 2026-12-16 (Risewell 82 lots, Gracepoint 54 showed "?" and were held "no lots on record"): a lot count our
+        # research read from the plat or agenda (facts lots_found, with its source) fills a blank on Keenan's row, so the
+        # Radar, the release's buy box and the gates read one number
+        r["lots_source"] = "Keenan's sheet" if r["lots"] != "" else ""
+        if r["lots"] == "":
+            n = VR.lots_of({}, FS.get(r["id"]) or {})
+            if n:
+                r["lots"], r["lots_source"] = n, "our research (facts lots_found)"
+                r["checks"] = [c for c in r["checks"] if c != "lot count not on record"] + ([f"{n} lots, under {MIN_LOTS}"] if n < MIN_LOTS else [])
     LEDC = F.lookups(a.date)
     EXC = {}
     for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv"))):

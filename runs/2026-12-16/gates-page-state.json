@@ -1,6 +1,6 @@
 {
 "date": "2026-12-16",
-"rules_hash": "cf5758b54dac",
+"rules_hash": "3cef42cd30e9",
 "gates": {
 "timely": {
 "held": 70,
@@ -335,5 +335,5 @@
 "held_ids": []
 }
 },
-"built_at": "2026-12-16 13:50 ET"
+"built_at": "2026-12-16 13:52 ET"
 }
