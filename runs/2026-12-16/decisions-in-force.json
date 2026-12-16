@@ -277,6 +277,10 @@
   {
    "id": "D-042",
    "line": "An outside publish holds only the app it changed: the other app still publishes (refresh_today HOLD in launch/build.json; tool_guard refuses the held app). Every app publish from a repo session is recorded in data/publish-ledger.csv by the PostToolUse hook scripts/ledger_hook.py the moment it succeeds. An edit made by the chat on an app page still holds that app until it is ported into code or Ryan says overwrite. (D-042; trial, review 2026-12-22)"
+  },
+  {
+   "id": "D-043",
+   "line": "A lead needs a lot count on record to reach 'Ready for your approval' (rules intake.gate_engine.ready_requires: lot_count); without one it waits in 'Waiting on data' until Claude reads the count from the plat or agenda. The engine and the release's buy box (5+ lots) agree. Found in the D-040 pilot: 4 of 5 released leads (SR Homes, Silver Hill, Habitech, Envision) stopped at the buy box with no lot count (D-043)"
   }
  ]
 }

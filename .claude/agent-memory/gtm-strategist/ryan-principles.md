@@ -2265,7 +2265,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Quote: "c" (stop using the page chat for changes; comments come to this thread), then "Set it up".
 - Became: Ryan leaves comments on the apps; the scheduled task "App comments → main trunk (hourly)" (trig_014efELFN9qZNW4MsPqA54Uu, weekdays 8:07 am to 6:07 pm ET) wakes this thread to read new comments, make each change in code and reply on the thread; the Data refresh publishes. A live comment watch needs an approval a cloud session cannot request.
 
-## 2026-12-16: Pilot result and lots required for Ready (D-040, D-041; Signal Radar optimization thread)
+## 2026-12-16: Pilot result and lots required for Ready (D-040, D-043; Signal Radar optimization thread)
 - Pilot (D-040): Ryan approved and released 5 leads. Pinnacle Homes USA reached the Allocation Pool (HubSpot Lead 615236986120 created and read back). SR Homes, Silver Hill, Habitech and Envision passed web and loan but stopped at the release's buy box: no lot count on record.
 - Quote: "Lots required for Ready".
-- Became (D-041): rules intake.gate_engine.ready_requires = [lot_count]. A lead with no lot count waits in "Waiting on data" (Ready 24 → 7; 33 wait on a lot count); the Verify Triage thread reads the counts, starting with the 4 pilot leads.
+- Became (D-043): rules intake.gate_engine.ready_requires = [lot_count]. A lead with no lot count waits in "Waiting on data" (Ready 24 → 7; 33 wait on a lot count); the Verify Triage thread reads the counts, starting with the 4 pilot leads.
