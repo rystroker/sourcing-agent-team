@@ -1,0 +1,32 @@
+# query: SELECT hs_object_id, hs_timestamp, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-16' [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled]
+# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (6 rows); earlier rows carried [4th 2026-12-11 refresh: tail from 2026-12-08 re-pulled, identical] [2026-12-14: tail from 2026-12-07 re-pulled] [2026-12-14 afternoon refresh: tail from 2026-12-08 re-read live, unchanged] [2026-12-14 second afternoon refresh 14:55 ET: tail re-pulled] [2026-12-14 third refresh 17:07 ET: re-pulled live] [2026-12-14 fourth refresh 18:16 ET: tail from 2026-12-07 re-pulled live] [2026-12-15 mid-day refresh 11:3x ET: tail from 2026-12-10 re-pulled live (13 rows)] [2026-12-15 13:1x ET refresh: tail re-pulled live] [2026-12-15 13:4x ET refresh: tail re-pulled live] [2026-12-15 15:5x ET refresh: tail re-pulled live] [2026-12-15 17:2x ET refresh: tail from 2026-12-12 re-pulled live] [2026-12-15 17:4x ET refresh: tail re-pulled live] [2026-12-16 morning run: tail from 2026-12-11 re-pulled live]
+Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call outcome [hs_call_disposition]	Company [hs_object_id]
+NEW HOME INC LLC	122446465864	2026-12-02	73a0d17f-1163-4015-bdd5-ec830791da20	19238114686
+NEW HOME INC LLC	122446242652	2026-12-02	b2cf5968-551e-4856-9783-52b3da59a7d0	19238114686
+JR Homes of Alabama LLC	122450614022	2026-12-02	f240bbac-87c9-4f6e-bf70-924b57d47db7	31650454351
+Precision Custom Homes	122668824891	2026-12-03	b2cf5968-551e-4856-9783-52b3da59a7d0	31197305698
+Dalamar Homes	122701914383	2026-12-04	b2cf5968-551e-4856-9783-52b3da59a7d0	22831272813
+Triple A Homes	122695805953	2026-12-04	73a0d17f-1163-4015-bdd5-ec830791da20	25182864790
+Axhoj Enterprises	122726364549	2026-12-04	f240bbac-87c9-4f6e-bf70-924b57d47db7	61846618006
+Riverway Homes	122980091650	2026-12-07	17b47fee-58de-441e-a44c-c6300d46f273	36311530405
+Riverway Homes	122980044309	2026-12-07	73a0d17f-1163-4015-bdd5-ec830791da20	36311530405
+TruForge Homes	122979857475	2026-12-07	73a0d17f-1163-4015-bdd5-ec830791da20	62139887013
+TruForge Homes	122980021870	2026-12-07	73a0d17f-1163-4015-bdd5-ec830791da20	62139887013
+Partners in Building	123132210087	2026-12-10	b2cf5968-551e-4856-9783-52b3da59a7d0	35134229784
+Partners in Building	123132399261	2026-12-10	b2cf5968-551e-4856-9783-52b3da59a7d0	35134229784
+Concept Eight	123127035507	2026-12-10	73a0d17f-1163-4015-bdd5-ec830791da20	39089794103
+Concept Eight	123127037732	2026-12-10	f240bbac-87c9-4f6e-bf70-924b57d47db7	39089794103
+Sangster Investments, LLC	123150711112	2026-12-10	f240bbac-87c9-4f6e-bf70-924b57d47db7	39089855536
+Level Up Contracting	123136868932	2026-12-10	f240bbac-87c9-4f6e-bf70-924b57d47db7	62247088476
+HOPPER COMMUNITIES	123687515442	2026-12-15	73a0d17f-1163-4015-bdd5-ec830791da20	20360293642
+HOPPER COMMUNITIES	123687562647	2026-12-15	73a0d17f-1163-4015-bdd5-ec830791da20	20360293642
+HOPPER COMMUNITIES	123685241865	2026-12-15	b2cf5968-551e-4856-9783-52b3da59a7d0	20360293642
+Robuck Homes	123678217831	2026-12-15	b2cf5968-551e-4856-9783-52b3da59a7d0	28686608824
+Robuck Homes	123685598636	2026-12-15	f240bbac-87c9-4f6e-bf70-924b57d47db7	28686608824
+Cross Custom Homes	123678568213	2026-12-15	b2cf5968-551e-4856-9783-52b3da59a7d0	31664329076
+Sangster Investments, LLC	123264652555	2026-12-11	73a0d17f-1163-4015-bdd5-ec830791da20	39089855536
+Skyline Homes	123678102108	2026-12-15	f240bbac-87c9-4f6e-bf70-924b57d47db7	39089917359
+Skyline Homes	123678273034	2026-12-15	f240bbac-87c9-4f6e-bf70-924b57d47db7	39089917359
+Veer Development	123678654845	2026-12-15	b2cf5968-551e-4856-9783-52b3da59a7d0	61770317589
+TruForge Homes	123677314144	2026-12-15	b2cf5968-551e-4856-9783-52b3da59a7d0	62139887013
+Impression Homes (Charlotte NC)	123685274752	2026-12-15	b2cf5968-551e-4856-9783-52b3da59a7d0	62356610688

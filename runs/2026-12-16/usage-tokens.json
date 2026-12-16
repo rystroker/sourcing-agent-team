@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-16",
+ "note": "No subagents ran in this session (no Agent tool). Fresh tokens are metered by scripts/session_usage.py from the transcript.",
+ "agents": [],
+ "decisions": [
+  "match_hubspot.py: Decisions: 4 made (4 cached), 0 auto, 4 escalated, 0 shadow, 0 dry-run, 2148 Jev input tokens"
+ ]
+}
