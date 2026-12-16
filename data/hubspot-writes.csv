@@ -123,3 +123,5 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-14T19:46:06Z,AO-B94693bc7-NL-0A998F1F,Mangum Design-Build,verified,62640651127,270284651050,,"read back 2026-12-14: Lead 614810474027 on company 62640651127 + contact 270284651050; pipeline lead-pipeline-id, stage new-stage-id; owner blank",create_lead,,614810474027
 2026-12-15T00:13:07Z,AO-B6ee7a137-CMC,CMC Enterprises,owner_set,20622672555,155923504197|141872915723|18247589932,81820750,"Company + 3 contacts owner Ben Conte -> Michael Lipman on Ryan's yes (""yes change CMC to Mike"", D-028); read back 2026-12-15: Mike on all 4",owner_change,,
 2026-12-16T16:51:12Z,AO-B18ca9524-NL-B32E8157,PINNACLE HOMES USA,intent,39090660132,,,"create_lead: live duplicate search to run, then write; plan 2026-12-16",create_lead,,
+2026-12-16T16:51:47Z,AO-B18ca9524-NL-B32E8157,PINNACLE HOMES USA,created,39090660132,,,,create_lead,,615236986120
+2026-12-16T16:51:53Z,AO-B18ca9524-NL-B32E8157,PINNACLE HOMES USA,verified,39090660132,,,"read back: properties match, owner blank, company association in create result",create_lead,,615236986120

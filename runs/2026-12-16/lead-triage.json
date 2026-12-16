@@ -4,8 +4,8 @@
 "source": "Keenan's sheet, lead tabs, snapshot data/sheet-2026-12-15",
 "counts": {
 "Approve": 16,
-"Verify": 131,
-"Hold": 169
+"Verify": 130,
+"Hold": 170
 },
 "rows": [
 {
@@ -47,7 +47,7 @@
 "no contact on record"
 ],
 "suggest": "Approve",
-"loan": "CLEAR",
+"loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
 "verify": "Approve",
@@ -60,8 +60,8 @@
 "Elementix"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -585,8 +585,8 @@
 "Elementix"
 ]
 },
-"placed": "Radar",
-"placed_why": "web presence not checked yet: looked up on the next release run, then the loan check",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -1380,8 +1380,8 @@
 "loan_note": "RBI Private Lending (assigned to Churchill Funding I 2026-11-18); checked 2026-12-16",
 "loan_detail": "who: CHAPTER INVESTMENTS HTX V LLC, the plat owner; where: two loans name 16 Chapter Live Oak Ln addresses (9+7), all of the 16 lots; open: yes, no satisfaction on record, matures 2028-04-01; kind: refinance on collateral coded Vacant Land, no construction label in the record, so read as lot/land refinance (not construction); if it is a construction bundle the project would fail, settled by the Churchill/RBI loan terms. https://app.elementix.com/documents/mortgage/24d08284-a2e4-5e36-bf24-d31bac8279e9 ; https://app.elementix.com/documents/mortgage/c58c04ac-ecca-56e2-8471-1b0c1b963753",
 "verify": "Clear path",
-"verify_fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
-"verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
+"verify_fixes": "Confirm the builder builds homes (Claude)",
+"verify_codes": "BUILDER_UNCONFIRMED",
 "contact": {
 "phone": true,
 "email": true,
@@ -1851,8 +1851,8 @@
 "Elementix"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -2698,8 +2698,8 @@
 "loan_note": "George Mason Mortgage; checked 2026-12-16",
 "loan_detail": "who: DICKERSON INC (sister name of builder); where: 961 Anthem Ln, one address (lot count not on lead); open: yes, no satisfaction tied to either loan (a 2026-06-24 satisfaction at the address names Homes by Dickerson but no loan link); kind: small refinance ($126k) and extension ($402k) from a mortgage banker, per-property finance, not construction on the project's lots. https://app.elementix.com/documents/mortgage/7eb5478a-e39f-4c67-ac26-0332dd7d2e6a ; https://app.elementix.com/documents/mortgage/25d79c34-788a-475f-82be-1df309be934e",
 "verify": "Clear path",
-"verify_fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
+"verify_fixes": "Read the lot count from the plat or agenda (Claude)",
+"verify_codes": "LOTS_UNKNOWN",
 "contact": {
 "phone": false,
 "email": false,
@@ -2811,8 +2811,8 @@
 "loan_note": "The Fidelity Bank; Drees; checked 2026-12-16",
 "loan_detail": "who: Mebane Development LLC / 1 LLC, the land owner, not Telesis (no recorded link); where: 6600 Lebanon Rd matched exactly; open: yes both, no satisfaction; kind: purchase loan $800k on a $650k deed (land acquisition, bank) and $192k Drees refinance, neither construction. https://app.elementix.com/documents/mortgage/8a7ccf87-2941-4a20-82de-4576900288fc ; https://app.elementix.com/documents/mortgage/835276c1-79fe-489c-8d15-40df7bde19af",
 "verify": "Clear path",
-"verify_fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
-"verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
+"verify_fixes": "Confirm the builder builds homes (Claude)",
+"verify_codes": "BUILDER_UNCONFIRMED",
 "contact": {
 "phone": false,
 "email": false,
@@ -3223,8 +3223,8 @@
 "Elementix"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -3384,8 +3384,8 @@
 "loan_note": "Renovo Financial (assigned to US Bank Trust 2026-09-10); checked 2026-12-16",
 "loan_detail": "who: RCF I LLC (not named Everwell; same site; deed from Northway Homes 2025 LLC); where: 3707 Dashiel Dr exact match, 37 lots on lead; open: yes, no satisfaction, matures 2027-04-01; kind: purchase-coded private loan, $3.79M against a $1.45M deed (above price, may include a holdback, not labeled construction), so read as acquisition not construction. https://app.elementix.com/documents/mortgage/ebc0b383-b385-4480-9840-545c75b1f60e",
 "verify": "Clear path",
-"verify_fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
-"verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
+"verify_fixes": "Confirm the builder builds homes (Claude)",
+"verify_codes": "BUILDER_UNCONFIRMED",
 "contact": {
 "phone": false,
 "email": false,
@@ -3846,8 +3846,8 @@
 "loan_note": "Genesis Capital; checked 2026-12-16",
 "loan_detail": "who: MONARCH PARK LLC, named for the project; where: not confirmed, the only loan is 716 Marsh Rd, coded commercial day care, no project address on record; open: yes, no satisfaction; kind: purchase of a $5.4M deed property, not construction. https://app.elementix.com/documents/mortgage/a4f0d8d9-54ef-499f-92fd-a54898474a50",
 "verify": "Clear path",
-"verify_fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
-"verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
+"verify_fixes": "Confirm the builder builds homes (Claude)",
+"verify_codes": "BUILDER_UNCONFIRMED",
 "contact": {
 "phone": false,
 "email": false,
@@ -4379,8 +4379,8 @@
 "Keenan"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Radar",
+"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -4935,7 +4935,7 @@
 "loaded_on": "",
 "checks": [],
 "suggest": "Verify",
-"loan": "LOAN INTEL",
+"loan": "NO ADDRESS",
 "loan_note": "First National Bank; checked 2026-12-14",
 "loan_detail": "builder-level check (site not testable): matched PINNACLE HOMES USA LLC (NC). 1 loan: Union 2025-12-23 refinance, N Rocky River Rd Monroe (812-816), bank, no satisfaction on record. Project is Providence Road, so a different street (who: builder; where: not this project; open: yes; kind: bank_line/refinance). https://app.elementix.com/entity/8da7aec5-004c-5225-be8a-4054dc14e6bb",
 "verify": "Clear path",
@@ -4949,8 +4949,8 @@
 "HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check NO ADDRESS",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -5006,8 +5006,8 @@
 "email": false,
 "src": []
 },
-"placed": "Radar",
-"placed_why": "web presence not checked yet: looked up on the next release run, then the loan check",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -5620,8 +5620,8 @@
 "loan_note": "Bank of Springfield; checked 2026-12-16",
 "loan_detail": "who: Bonita Grand Holdings QOF Inc, co-owner of 15 Live Oak Aly (CV Group LLC itself has no loans since 2024); where: 15 Live Oak Aly exact; open: yes, no satisfaction, matures 2027-05-24; kind: purchase loan $3.15M on the 2024-05-24 land deed, bank, not construction (2026 mechanics liens show site work under way). https://app.elementix.com/documents/mortgage/d9e38390-0de7-495e-afe4-381725bb3dd7",
 "verify": "Clear path",
-"verify_fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
+"verify_fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "contact": {
 "phone": false,
 "email": false,
@@ -5799,8 +5799,8 @@
 "HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Radar",
+"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -6252,8 +6252,8 @@
 "loan_note": "Utopia Designs; checked 2026-12-16",
 "loan_detail": "who: HOMEGROWN OUTDOOR SERVICES LLC; where: parcel 247-00-00-054 named by the project code (also 055 and 056 same terms); open: yes, no satisfaction, matures 2027-03-18; kind: purchase-coded 12-month loan $400k on agricultural land bought for $154.8k, not labeled construction, read as land purchase; SouthState loans on Mission Rd are other parcels. https://app.elementix.com/documents/mortgage/ee94a66f-e383-4e2c-811d-d22e0c8901c5",
 "verify": "Clear path",
-"verify_fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
+"verify_fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "contact": {
 "phone": false,
 "email": false,
@@ -6838,8 +6838,8 @@
 "HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Radar",
+"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -7643,8 +7643,8 @@
 "Keenan"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Radar",
+"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -8153,8 +8153,8 @@
 "Elementix"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -8388,61 +8388,6 @@
 "src": [
 "Keenan"
 ]
-},
-"placed": "",
-"placed_why": "",
-"hs_missing": [],
-"placed_fix": "",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
-"id": "pi_raleigh:988003",
-"tab": "held",
-"builder": "Gander Development (land developer)",
-"project": "Stancil Farms - Phase II",
-"county": "Wake",
-"metro": "Raleigh",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-06-10",
-"date_label": "Plan filed",
-"lots": 8,
-"grade": "hold",
-"grade_reason": "builder not identified",
-"builder_confidence": "unclear",
-"builder_basis": "Gander Development (developer on filing; also applicant on Rock Quarry Rd improvements) not found as an exact entity; only unrelated Gander Lake Development LLC (Wayne County, sells lots to Neuse River Homes). Note: 8-lot phase II; Gander appears to be a Raleigh land developer - ask which builder buys.",
-"new_to_list": "yes",
-"target_fit": "check: builder unclear",
-"builder_id": "Ba57fcaeb",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "STANCIL FARM RD, Wake County, NC (no house number)",
-"plat_owner": "",
-"principals": [],
-"source": "preliminary plan (nc_wake_dev_plans); case PLG-006703-2026",
-"loaded_on": "2026-11-19",
-"checks": [
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "NO DATA",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09: Wake County has no mortgage records, so no loan check is possible (flag: no mortgage data)",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"contact": {
-"phone": false,
-"email": false,
-"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -16961,6 +16906,61 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
+"placed": "",
+"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
+"parcel_checked_on": "",
+"site_known": true
+},
+{
+"id": "pi_raleigh:988003",
+"tab": "held",
+"builder": "Gander Development (land developer)",
+"project": "Stancil Farms - Phase II",
+"county": "Wake",
+"metro": "Raleigh",
+"kind": "Land development",
+"order": 4,
+"window": "Plan filed: land development loan coming",
+"keenan_window": "plan filed: land development loan coming",
+"stage": "Plan filed",
+"date": "2026-06-10",
+"date_label": "Plan filed",
+"lots": 8,
+"grade": "hold",
+"grade_reason": "builder not identified",
+"builder_confidence": "unclear",
+"builder_basis": "Gander Development (developer on filing; also applicant on Rock Quarry Rd improvements) not found as an exact entity; only unrelated Gander Lake Development LLC (Wayne County, sells lots to Neuse River Homes). Note: 8-lot phase II; Gander appears to be a Raleigh land developer - ask which builder buys.",
+"new_to_list": "yes",
+"target_fit": "check: builder unclear",
+"builder_id": "Ba57fcaeb",
+"hubspot_id": "",
+"hubspot_url": "",
+"on_call_sheet": "",
+"in_rough": "",
+"phone": false,
+"email": false,
+"address": "STANCIL FARM RD, Wake County, NC (no house number)",
+"plat_owner": "",
+"principals": [],
+"source": "preliminary plan (nc_wake_dev_plans); case PLG-006703-2026",
+"loaded_on": "2026-11-19",
+"checks": [
+"no contact on record"
+],
+"suggest": "Hold",
+"loan": "NO DATA",
+"loan_note": "checked 2026-12-09",
+"loan_detail": "Elementix, checked 2026-12-09: Wake County has no mortgage records, so no loan check is possible (flag: no mortgage data)",
+"verify": "Reconsider",
+"verify_fixes": "",
+"verify_codes": "NOT_A_BUILDER",
 "contact": {
 "phone": false,
 "email": false,

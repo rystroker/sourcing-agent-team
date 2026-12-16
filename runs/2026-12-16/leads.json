@@ -4,10 +4,10 @@
 "source": "runs/2026-12-16/lead-triage.json",
 "stages": {
 "Worked": 103,
-"Not a fit": 169,
-"Checking": 140,
-"Ready": 6,
-"Pool": 0,
+"Not a fit": 170,
+"Checking": 136,
+"Ready": 8,
+"Pool": 1,
 "Needs contact": 1
 },
 "web_presence": {
@@ -27,10 +27,10 @@
 "order": 1,
 "date": "2026-10-01",
 "lots": 42,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"stage": "Ready",
+"pattern": "rule passes",
+"owner": "Claude (load)",
+"next": "loads to the Pool on the next load",
 "gates": {
 "timely": {
 "result": "pass",
@@ -68,8 +68,8 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Radar",
-"loan": "CLEAR",
+"placed": "",
+"loan": "Not run",
 "checks": [
 "no contact on record"
 ]
@@ -546,10 +546,10 @@
 "order": 3,
 "date": "2026-08-11",
 "lots": 18,
-"stage": "Checking",
-"pattern": "web presence not checked yet",
-"owner": "Claude",
-"next": "web lookup on the next release run, then the loan check",
+"stage": "Ready",
+"pattern": "rule passes",
+"owner": "Claude (load)",
+"next": "loads to the Pool on the next load",
 "gates": {
 "timely": {
 "result": "pass",
@@ -587,7 +587,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Radar",
+"placed": "",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -1406,8 +1406,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": []
@@ -1838,9 +1838,9 @@
 "date": "2026-08-13",
 "lots": 14,
 "stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"pattern": "BUILDER_UNCONFIRMED",
+"owner": "Claude",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1878,7 +1878,7 @@
 "verify": "Clear path",
 "codes": "BUILDER_UNCONFIRMED",
 "fixes": "Confirm the builder builds homes (Claude)",
-"placed": "Radar",
+"placed": "",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -2760,8 +2760,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
-"fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"codes": "LOTS_UNKNOWN",
+"fixes": "Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -2878,8 +2878,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -3253,9 +3253,9 @@
 "date": "2026-10-19",
 "lots": 5,
 "stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -3293,7 +3293,7 @@
 "verify": "",
 "codes": "",
 "fixes": "",
-"placed": "Radar",
+"placed": "",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -3469,8 +3469,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -3942,8 +3942,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Confirm the builder builds homes (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -4481,7 +4481,7 @@
 "verify": "Clear path",
 "codes": "LOTS_UNKNOWN",
 "fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
+"placed": "Radar",
 "loan": "CLEAR",
 "checks": [
 "lot count not on record"
@@ -5032,10 +5032,10 @@
 "order": 3,
 "date": "",
 "lots": 39,
-"stage": "Checking",
-"pattern": "NO_DATE",
-"owner": "Claude",
-"next": "Date the filing (Claude)",
+"stage": "Pool",
+"pattern": "loan NO ADDRESS",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "unknown",
@@ -5073,8 +5073,8 @@
 "verify": "Clear path",
 "codes": "NO_DATE",
 "fixes": "Date the filing (Claude)",
-"placed": "",
-"loan": "LOAN INTEL",
+"placed": "Allocation",
+"loan": "NO ADDRESS",
 "checks": []
 }
 },
@@ -5090,9 +5090,9 @@
 "date": "2026-12-03",
 "lots": 10,
 "stage": "Checking",
-"pattern": "web presence not checked yet",
+"pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "web lookup on the next release run, then the loan check",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5130,7 +5130,7 @@
 "verify": "Clear path",
 "codes": "BUILDER_UNCONFIRMED",
 "fixes": "Confirm the builder builds homes (Claude)",
-"placed": "Radar",
+"placed": "",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -5775,8 +5775,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -5957,7 +5957,7 @@
 "verify": "Clear path",
 "codes": "LOTS_UNKNOWN",
 "fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
+"placed": "Radar",
 "loan": "CLEAR",
 "checks": [
 "lot count not on record"
@@ -6428,8 +6428,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
-"fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
 "checks": [
@@ -7020,7 +7020,7 @@
 "verify": "Clear path",
 "codes": "LOTS_UNKNOWN",
 "fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
+"placed": "Radar",
 "loan": "CLEAR",
 "checks": [
 "lot count not on record"
@@ -7848,7 +7848,7 @@
 "verify": "Clear path",
 "codes": "LOTS_UNKNOWN",
 "fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
+"placed": "Radar",
 "loan": "CLEAR",
 "checks": [
 "lot count not on record"
@@ -8341,9 +8341,9 @@
 "date": "2026-06-30",
 "lots": 19,
 "stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -8381,7 +8381,7 @@
 "verify": "",
 "codes": "",
 "fixes": "",
-"placed": "Radar",
+"placed": "",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -8622,65 +8622,6 @@
 "loan": "NO DATA",
 "checks": [
 "lot count not on record"
-]
-}
-},
-{
-"id": "pi_raleigh:988003",
-"builder": "Gander Development (land developer)",
-"builder_id": "Ba57fcaeb",
-"project": "Stancil Farms - Phase II",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-06-10",
-"lots": 8,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "still in review, 46 days past typical approval"
-},
-"homebuilder": {
-"result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "8 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "no mortgage records (Wake County)"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: STANCIL FARM RD, Wake County, NC (no house number)"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "",
-"codes": "",
-"fixes": "",
-"placed": "",
-"loan": "NO DATA",
-"checks": [
-"no contact on record"
 ]
 }
 },
@@ -17609,6 +17550,65 @@
 "checks": [
 "no contact on record",
 "builder not on record"
+]
+}
+},
+{
+"id": "pi_raleigh:988003",
+"builder": "Gander Development (land developer)",
+"builder_id": "Ba57fcaeb",
+"project": "Stancil Farms - Phase II",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-06-10",
+"lots": 8,
+"stage": "Not a fit",
+"pattern": "rule: NOT_A_BUILDER",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "still in review, 46 days past typical approval"
+},
+"homebuilder": {
+"result": "fail",
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+},
+"project": {
+"result": "pass",
+"why": "8 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "no mortgage records (Wake County)"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: STANCIL FARM RD, Wake County, NC (no house number)"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
+"fixes": "",
+"placed": "",
+"loan": "NO DATA",
+"checks": [
+"no contact on record"
 ]
 }
 },
