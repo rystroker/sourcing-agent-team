@@ -71,7 +71,7 @@ TRIAGE_CSS = """
 #triage .tg-1row>td{padding:1px 8px 1px 0;height:22px;line-height:18px;vertical-align:middle}
 #triage .tg-1row .tg-acts .k-btn,#triage .tg-1row .k-btn.k-sm{min-height:0;height:19px;padding:0 7px;font-size:11px;line-height:17px}
 #triage th.tg-cc,#triage td.tg-cc{text-align:center;padding-left:6px;padding-right:6px}#triage .tg-1row>td.tg-co{white-space:nowrap;min-width:0}
-#triage .tg-co>div{flex-wrap:nowrap!important}#triage .tg-1row .k-chip{padding:1px 6px;font-size:11px;line-height:16px}
+#triage .tg-co>div{flex-wrap:nowrap!important}#triage .tg-1row .k-chip{padding:1px 6px;font-size:12px;line-height:16px}
 #triage .tg-co small{display:inline-block;max-width:170px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;cursor:help}
 #triage th:last-child,#triage .tg-1row>td:last-child{position:sticky;right:0;z-index:1;background:var(--k-surface);box-shadow:-6px 0 6px -6px rgba(0,0,0,.25)}#triage tr.tg-done>td:last-child{opacity:1}#triage tr.tg-done .tg-acts{opacity:.55}
 /* Ryan, 2026-12-14: one look in every view: fixed column widths (Verify, Held, Needs contact, Needs email line up) */
@@ -125,6 +125,8 @@ return Kit.chip("Not checked","neutral")+`<small>${why0.indexOf("personal email"
 /* Ryan, 2026-12-15 (D-035): "before any qualified leads are released fully to the allocated pool, there needs to be a HubSpot
    check": a lead whose company, contact or Lead is not yet in HubSpot waits in its own view, Needs HubSpot */
 const WAIT=["Needs contact","Needs email","Needs HubSpot"];
+/* Ryan, 2026-12-15 ("align", "a"): the tabs come from the gate engine when it scored the leads (gate_step on the rows) */
+const ENG=R.some(r=>r.gate_step);
 const OFF=r=>r.placed==="Allocation"||WAIT.includes(r.placed);
 /* Ryan, 2026-12-15 ("B"): two tabs where Ryan makes a call (Suggest approve, Verify first); held by rule, waiting on a
    contact and waiting on HubSpot run in the background, one click away. "Only Elementix can provide emails or Contacts
@@ -183,6 +185,10 @@ return ckNo("Not checked yet; the contact lookup runs at Release")}
 const SHORT={"lot count not on record":"No lot count","builder not on record":"No builder","not a home-building project":"Not homebuilding","already building":"Already building"};
 const shortCk=c=>{const k=String(c).replace(/\s*\(.*$/,"").replace(/:.*$/,"").trim();return SHORT[k.toLowerCase()]||(k.length>20?k.slice(0,18)+"…":k)};
 function otherCk(r){const P=[],l=loanOf(r),w=r.wg||["wait","",""],t=(x,y,tt)=>P.push(`<span title="${e(tt||"")}" style="cursor:help">${Kit.chip(x,y)}</span>`);
+/* Ryan, 2026-12-15 ("align"): what the gate engine says this lead is held at or waiting on, first in the row */
+const GN={timely:"Timely",homebuilder:"Homebuilder",project:"Project",not_financed:"Not financed",theirs:"Owns the land"},gn=s=>String(s).split(/,\s*/).map(k=>GN[k]||k).join(", ");
+if(r.gate_why&&r.suggest==="Hold")t("Held: "+gn(String(r.gate_step||"").replace(/^held: /,"")),"bad",r.gate_why);
+else if(r.gate_why&&r.suggest==="Verify")t("Waiting: "+gn(String(r.gate_why).replace(/^waiting on /,"")),"neutral",r.gate_why);
 if(/address/i.test(l)&&isPlat(r))t("No address","warn","Plat filing with no address or coordinates on record; the loan check can't run until Keenan adds them");
 if(/NO DATA/i.test(l))t("No County Data","neutral","This county has no mortgage records; the loan check can't run");
 (r.checks||[]).filter(c=>!/no contact|address|lot count not on record/i.test(c)).forEach(c=>t(shortCk(c),"warn",c));
@@ -261,10 +267,10 @@ const sk=view+gb+k,closed=!!shut[sk];
 return (gb==="none"?"":`<tr class="tg-gh"><td colspan="13"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"}</span>
 ${req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`)+
 (closed&&gb!=="none"?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="13"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
-root.querySelector(".tg-body").innerHTML=`<style>.tg-bg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px}.tg-bgl{border:0;background:none;padding:2px 4px;border-radius:4px;font:inherit;color:var(--k-text-2);cursor:pointer}.tg-bgl:hover{color:var(--k-action);text-decoration:underline}.tg-bgl[aria-pressed=true]{color:var(--k-text);background:var(--k-action-soft)}.tg-bgl small{font-size:12px}.tg-1row>td{white-space:nowrap;vertical-align:middle}.tg-1row .tg-b{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}.tg-1row>td.tg-1{max-width:240px;overflow:hidden;text-overflow:ellipsis;cursor:help}.tg-1row small{display:inline;margin-left:6px}.tg-1row .tg-acts{display:inline-flex;flex-wrap:nowrap;gap:4px}.tg-1row td .tg-hs{display:block;margin:2px 0 0;white-space:normal}</style><div class="tg-bar"><div class="k-seg" role="group" aria-label="Your call">${["Approve","Verify"].map((k,i)=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${i+1} ${k==="Approve"?"Suggest approve":"Verify first"}<span>${R.filter(r=>inView(r,k)).length}</span></button>`).join("")}</div>
+root.querySelector(".tg-body").innerHTML=`<style>.tg-bg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px}.tg-bgl{border:0;background:none;padding:2px 4px;border-radius:4px;font:inherit;color:var(--k-text-2);cursor:pointer}.tg-bgl:hover{color:var(--k-action);text-decoration:underline}.tg-bgl[aria-pressed=true]{color:var(--k-text);background:var(--k-action-soft)}.tg-bgl small{font-size:12px}.tg-1row>td{white-space:nowrap;vertical-align:middle}.tg-1row .tg-b{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}.tg-1row>td.tg-1{max-width:240px;overflow:hidden;text-overflow:ellipsis;cursor:help}.tg-1row small{display:inline;margin-left:6px}.tg-1row .tg-acts{display:inline-flex;flex-wrap:nowrap;gap:4px}.tg-1row td .tg-hs{display:block;margin:2px 0 0;white-space:normal}</style><div class="tg-bar"><div class="k-seg" role="group" aria-label="Your call">${["Approve","Verify"].map((k,i)=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${i+1} ${k==="Approve"?(ENG?"Ready for your approval":"Suggest approve"):(ENG?"Waiting on data":"Verify first")}<span>${R.filter(r=>inView(r,k)).length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
-<span class="tg-tally tg-bg">In the background: ${[["Contact","waiting on a contact","Elementix lookup"],["Needs HubSpot","waiting on HubSpot","Strategist"],["Hold","held by rule","review"]].map(([k,l,w])=>`<button type="button" class="tg-bgl" data-view="${k}" aria-pressed="${view===k}"><b>${R.filter(r=>inView(r,k)).length}</b> ${l} <small>(${w})</small></button>`).join(" · ")}${dec("Out")?` · <b>${dec("Out")}</b> not a fit`:""}</span>${relHtml()}</div>
+<span class="tg-tally tg-bg">In the background: ${[["Contact","waiting on a contact","Elementix lookup"],["Needs HubSpot","waiting on HubSpot","Strategist"],["Hold",ENG?"held at a gate":"held by rule","review"]].map(([k,l,w])=>`<button type="button" class="tg-bgl" data-view="${k}" aria-pressed="${view===k}"><b>${R.filter(r=>inView(r,k)).length}</b> ${l} <small>(${w})</small></button>`).join(" · ")}${dec("Out")?` · <b>${dec("Out")}</b> not a fit`:""}</span>${relHtml()}</div>
 <div class="k-tw"><table class="k-table tg-fix"><colgroup><col style="width:122px"><col style="width:200px"><col style="width:160px"><col style="width:84px"><col style="width:84px"><col style="width:112px"><col style="width:44px"><col style="width:78px"><col style="width:44px"><col style="width:44px"><col style="width:158px"><col style="width:220px"><col style="width:196px"></colgroup><thead><tr>${COLS.map(([lab,cls,tip],i)=>`<th${cls?` class="${cls}"`:""} aria-sort="${SRT.c===i?(SRT.d>0?"ascending":"descending"):"none"}"><button type="button" class="tg-sort" data-sort="${i}"${tip?` title="${tip}"`:""}>${lab}<span aria-hidden="true" class="tg-si">${SRT.c===i?(SRT.d>0?" ▲":" ▼"):" ⇅"}</span></button></th>`).join("")}</tr></thead><tbody>
 ${body||`<tr><td colspan="13">${view==="Needs HubSpot"?"None waiting on HubSpot.":view==="Contact"?"None waiting on a contact.":"No leads here."}</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
@@ -352,6 +358,29 @@ def triage_section(date):
         r["wg"] = list(F.web_gate(r.get("builder", ""), r.get("hubspot_id") or None, date, _wl))
         r["tl"] = timeline(r, date)
     t["rows"].sort(key=lambda r: F.web_last(r["web"]))   # stable: the triage order is kept inside each group
+    # Ryan, 2026-12-15 ("align": "I want to use the Lead Gates as my 'working' optimization report while I improve the Signal
+    # Radar as the actual workflow"; "a"): the Radar's tabs come from the gate engine (runs/<d>/gates.json) when rules
+    # intake.gate_engine.radar is "engine": Ready for your approval / Waiting on data / Held at a gate. The old triage call
+    # is kept as suggest_triage; a lead the engine has not scored keeps it.
+    ge = F.RULES["intake"].get("gate_engine") or {}
+    gp = os.path.join(ROOT, "runs", date, "gates.json")
+    if ge.get("radar") == "engine" and os.path.exists(gp):
+        G = {g["id"]: g for g in json.load(open(gp, encoding="utf-8")).get("rows", [])}
+        for r in t["rows"]:
+            g = G.get(r["id"])
+            if not g:
+                continue
+            st = g.get("step", "")
+            r["suggest_triage"], r["gate_step"] = r.get("suggest"), st
+            if st == "your approval":
+                r["suggest"] = "Approve"
+            elif st.startswith("held"):
+                r["suggest"] = "Hold"
+                k = st.split(": ", 1)[-1]
+                r["gate_why"] = ((g.get("gates") or {}).get(k) or {}).get("why", "")
+            elif st.startswith("waiting"):
+                r["suggest"] = "Verify"
+                r["gate_why"] = st
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2>'
             '<details class="k-cn"><summary>ⓘ How it works</summary>Each lead is web-checked before you decide. Approve leads, then press Release: loan check, contact lookup, HubSpot, then Allocation. A failed web check or a loan in place keeps the lead here. Hover any chip for its detail.</details></div>'
             '<div class="tg-body"></div><p class="tg-msg"></p></div></section>')

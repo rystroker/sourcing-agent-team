@@ -1,14 +1,14 @@
 {
  "reps": {
   "status": "pass",
-  "message": "reps: live page is v202 as published by Data refresh (2026-12-15T18:44:26Z)",
-  "live_sha256": "7ce4405f83394ff5b2b187c5a7fe796306883d8b75ee326b2b2a333569fb9af5",
-  "checked_utc": "2026-12-15T20:56:33Z"
+  "message": "reps: live page is v204 as published by Data refresh (2026-12-15T22:29:43Z)",
+  "live_sha256": "4954535a121692299af1e8a973addf73f93101fe822605fb989b9e105a143db6",
+  "checked_utc": "2026-12-15T22:46:32Z"
  },
  "gtm": {
   "status": "pass",
-  "message": "gtm: live page is outside-2157 as published by comment chat on the GTM page (outside; its grey labels ported to make_gtm_app.py; overwrite on Ryan's A) (2026-12-15T22:18:00Z)",
-  "live_sha256": "282869b50a9df460081297b7659aeb7bcb34a42ea3283e78584ead602ba6aa74",
-  "checked_utc": "2026-12-15T22:18:01Z"
+  "message": "gtm: live page is v153 as published by Data refresh (2026-12-15T22:29:43Z)",
+  "live_sha256": "a2d1d34bdb317851e17e2fa7412876f7388ea51201059c447bd8d3ccfe4a8620",
+  "checked_utc": "2026-12-15T22:46:30Z"
  }
 }

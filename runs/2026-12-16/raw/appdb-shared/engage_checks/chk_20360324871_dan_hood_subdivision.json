@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-15T21:11:30.082Z",
+  "builder": "Kinger Development Group (Kinger Homes)",
+  "by": "u_cQuDwvcyg278NcddMe9XLQ",
+  "company_id": "20360324871",
+  "financing": "Yes, lined up",
+  "history": [],
+  "kind": "check",
+  "loan_check_ours": "CLEAR",
+  "loan_check_result": "we missed a loan",
+  "loan_kind": "Construction (finished lots)",
+  "lots_fix": "",
+  "lots_ok": "Right",
+  "lots_ours": "38",
+  "project": "Dan Hood Subdivision",
+  "project_ok": "Right",
+  "rep": "mike",
+  "site_code": "",
+  "stage_fix": "Building",
+  "stage_ok": "Fix",
+  "stage_ours": "Plan in review"
+}

@@ -2389,6 +2389,13 @@
        "items": {
         "type": "string"
        }
+      },
+      "radar": {
+       "type": "string",
+       "enum": [
+        "engine",
+        "triage"
+       ]
       }
      }
     },

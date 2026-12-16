@@ -1,5 +1,5 @@
 # query: X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]
-# footer: none (row-level; 13 + 18 = 31 of 31 total objects; blank = property empty) [2026-12-15 13:4x ET refresh: re-read live, 14 + 19 = 33 of 33 rows] [2026-12-15 15:5x ET: Celestial Fund added (Mike now 15)]
+# footer: none (row-level; 13 + 18 = 31 of 31 total objects; blank = property empty) [2026-12-15 13:4x ET refresh: re-read live, 14 + 19 = 33 of 33 rows] [2026-12-15 15:5x ET: Celestial Fund added (Mike now 15)] [2026-12-15 17:4x ET refresh: re-read live, unchanged except as merged]
 name	owner	engaged_date	notes_last_contacted
 Roofstock	Michael Lipman	2025-07-21	2026-07-15
 Google	Michael Lipman		2026-11-17

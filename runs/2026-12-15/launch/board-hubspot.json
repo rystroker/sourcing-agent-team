@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-15T20:52:58Z",
+ "_pulled_at": "2026-12-15T22:41:12Z",
  "_date": "2026-12-15",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -1455,7 +1455,7 @@
   "hubspot_company_id": "44398484906",
   "hubspot_company_name": "Cape Companies",
   "owner": "no owner",
-  "last_outreach": "2026-01-06",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -1935,7 +1935,7 @@
   "hubspot_company_id": "22288524114",
   "hubspot_company_name": "Copper Builders",
   "owner": "Ben Conte",
-  "last_outreach": "2026-08-03",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 1,
   "contacts": [
    {
@@ -5528,6 +5528,48 @@
    }
   ],
   "contacts_with_phone": 4,
+  "contacts_with_email_only": 3,
+  "note": ""
+ },
+ "Kinger Development Group (Kinger Homes)": {
+  "hubspot_company_id": "20360324871",
+  "hubspot_company_name": "Kinger Development Group (Kinger Homes)",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-12-15",
+  "open_or_past_deals": 1,
+  "contacts": [
+   {
+    "name": "Binneey Tewani",
+    "title": "Leasing Consultant",
+    "phone": "",
+    "email": "[email:kingerhomes.com:ca10900fb8acec15]"
+   },
+   {
+    "name": "Dan Marr",
+    "title": "Construction Manager",
+    "phone": "",
+    "email": "[email:kingerhomes.com:711d4dea41e3ffa6]"
+   },
+   {
+    "name": "Dhanesh Kinger",
+    "title": "Owner",
+    "phone": "[phone:6836570f6f0977f8]",
+    "email": "[email:kingerhomes.com:c0113d96ae2ad01b]"
+   },
+   {
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "[email:kingerhomes.com:c8d67ccd6cacab23]"
+   },
+   {
+    "name": "Veeral Kinger",
+    "title": "Owner",
+    "phone": "[phone:6534da133e37b6c4]",
+    "email": "[email:kingerhomes.com:9710c7662146a8a1]"
+   }
+  ],
+  "contacts_with_phone": 2,
   "contacts_with_email_only": 3,
   "note": ""
  },

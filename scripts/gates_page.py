@@ -79,8 +79,8 @@ def moved(prev, cur):
     return out
 
 
-CHECKS = [("builder", "Builder research"), ("web", "Web lookup"), ("parcel", "Parcel owner"), ("loan", "Loan check"),
-          ("contact", "HubSpot contact"), ("lots", "Lot count")]
+CHECKS = [("builder", "Builder research", "Elementix"), ("web", "Web lookup", "Web"), ("parcel", "Parcel owner", "Elementix"),
+          ("loan", "Loan check", "Elementix"), ("contact", "HubSpot contact", "HubSpot"), ("lots", "Lot count", "Plat / agenda")]
 
 
 def checks(G, L, facts=None, web=None):
@@ -120,7 +120,7 @@ def checks(G, L, facts=None, web=None):
         rows.append([r["builder"], r["project"], x.get("metro", ""), r["step"], [b, wc, pc, lc, cc, lo]])
     rows.sort(key=lambda z: (z[3] != "your approval", z[3].startswith("held"), z[0].lower()))
     summary = [{"name": n, "run": sum(z[4][i][0] == "run" for z in rows), "not": sum(z[4][i][0] == "not" for z in rows),
-                "na": sum(z[4][i][0] == "na" for z in rows)} for i, (_k, n) in enumerate(CHECKS)]
+                "na": sum(z[4][i][0] == "na" for z in rows), "src": CHECKS[i][2]} for i, (_k, n, _s) in enumerate(CHECKS)]
     return {"rows": rows, "summary": summary}
 
 
@@ -166,7 +166,8 @@ details.st{background:var(--card);border:1px solid var(--line);border-radius:10p
 .ck-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 12px}.ck-sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2)}.ck-sum b{display:block;color:var(--ink);font:600 14px Inter}
 .ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}.ck-bar input[type=search]{flex:1 1 220px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:14px Inter}.ck-bar label{font-size:13px;color:var(--ink2)}
 .ck-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}.ck{border-collapse:collapse;width:100%;font-size:13px}.ck th,.ck td{padding:6px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.ck th{font:600 12px Inter;color:var(--ink2);border-top:0}
-.ck td.lead{min-width:190px}.ck td.lead b{font-weight:600}.ck td.c{min-width:96px;overflow-wrap:anywhere}.c.run::before{content:"✓ ";color:var(--pass);font-weight:700}.c.not{color:var(--held)}.c.not::before{content:"○ ";font-weight:700}.c.na{color:var(--ink2)}.c.na::before{content:"– "}
+.ck{table-layout:fixed}.ck th,.ck td{padding:5px 8px;vertical-align:middle}.ck th.c{width:12%;text-align:center}.ck td.lead{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck td.lead b{font-weight:600}.ck td.lead .s{color:var(--ink2)}.ck td.c{text-align:center;font-weight:700;font-size:15px}.c.run{color:var(--pass)}.c.not{color:var(--held)}.c.na{color:var(--ink2)}.ck td.c small{display:block;font:400 10.5px/1.2 Inter}.c.na small{display:inline;font-size:10.5px}.ck th .src{display:block;font-weight:400;font-size:10.5px}
+@media (max-width:640px){.ck{min-width:600px}}
 .list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 14px}.list li{list-style:none;padding:6px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}.list ul{margin:0;padding:0}"""
 
 JS = r"""const D=__DATA__;
@@ -184,11 +185,11 @@ document.getElementById("after").innerHTML=L(D.after,x=>`<li><b>${e(x[0])}</b> �
 document.getElementById("moved").innerHTML=D.moved.length?`<ul style="margin:0;padding-left:18px">${D.moved.map(m=>`<li><b>${e((D.steps.find(s=>s.id===m.gate)||{}).name||m.gate)}:</b> ${e(m.text)}</li>`).join("")}</ul>`:
 `<span class="note">${D.prev?"No change since the last build.":"First build: changes show here after the next one."}</span>`;
 const C=D.checks||{rows:[],summary:[]};
-document.getElementById("cksum").innerHTML=C.summary.map(s=>`<div><b>${e(s.name)}</b>${s.run} run · ${s.not} not run${s.na?` · ${s.na} can't run`:""}</div>`).join("");
+document.getElementById("cksum").innerHTML=C.summary.map(s=>`<div><b>${e(s.name)}</b>${s.run} run · ${s.not} not run${s.na?` · ${s.na} n/a`:""}<span class="note" style="display:block;margin:2px 0 0">source: ${e(s.src)}</span></div>`).join("");
 const ckDraw=()=>{const q=document.getElementById("ckq").value.toLowerCase(),o=document.getElementById("ckopen").checked;
 const rs=C.rows.filter(r=>(!q||(r[0]+" "+r[1]+" "+r[2]+" "+r[3]).toLowerCase().includes(q))&&(!o||r[4].some(c=>c[0]==="not")));
 document.getElementById("ckn").textContent=`${rs.length} of ${C.rows.length} leads`;
-document.getElementById("ckrows").innerHTML=rs.map(r=>`<tr><td class="lead"><b>${e(r[0])}</b> · ${e(r[1]||"no project name")}${r[2]?" · "+e(r[2]):""}<span class="w">${e(r[3])}</span></td>${r[4].map(c=>`<td class="c ${c[0]}">${e(c[1])}</td>`).join("")}</tr>`).join("");};
+document.getElementById("ckrows").innerHTML=rs.map(r=>`<tr><td class="lead" title="${e(r[0]+" · "+(r[1]||"")+" · "+r[2]+" · "+r[3])}"><b>${e(r[0])}</b> · ${e(r[1]||"no project name")} <span class="s">· ${e(r[3])}</span></td>${r[4].map((c,i)=>`<td class="c ${c[0]}" title="${e(c[1])}">${c[0]==="run"?"✓":c[0]==="not"?`○<small>${e(C.summary[i].src)}</small>`:"<small>n/a</small>"}</td>`).join("")}</tr>`).join("");};
 document.getElementById("ckq").addEventListener("input",ckDraw);document.getElementById("ckopen").addEventListener("change",ckDraw);ckDraw();"""
 
 
@@ -208,10 +209,10 @@ def render(M, built_at):
 <section class="band"><div class="wrap"><h2>Working: ready for your approval ({len(M['ready'])})</h2><div class="list" id="ready"></div>
 <h2 style="margin-top:18px">Approved: at HubSpot or in the Pool ({len(M['after'])})</h2><div class="list" id="after"></div>
 <p class="note">Held at gates 1–5 today: {held} gate results.</p></div></section>
-<section class="band"><div class="wrap"><h2>Checks run per lead</h2><p class="note"><b style="color:var(--pass)">✓</b> run (result and date) · <b style="color:var(--held)">○</b> not run yet · – can't run (no address, or a county with no mortgage records). Lot count is what is on record, not a check.</p>
+<section class="band"><div class="wrap"><h2>Checks run per lead</h2><p class="note"><b style="color:var(--pass)">✓</b> run (hover for the result) · <b style="color:var(--held)">○</b> not run yet, with the source still to check · <small>n/a</small> can't run (no address, or a county with no mortgage records). Lot count is what is on record, not a check.</p>
 <div class="ck-sum" id="cksum"></div>
 <div class="ck-bar"><input type="search" id="ckq" placeholder="Filter by builder, project, metro or step" aria-label="Filter leads"><label><input type="checkbox" id="ckopen"> Only leads with a check not run</label><span class="note" id="ckn" style="margin:0"></span></div>
-<div class="ck-wrap"><table class="ck"><thead><tr><th>Lead · where it sits</th>{''.join(f'<th>{e(n)}</th>' for _k, n in CHECKS)}</tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
+<div class="ck-wrap"><table class="ck"><thead><tr><th>Lead · where it sits</th>{''.join(f'<th class="c">{e(n)}<span class="src">{e(src)}</span></th>' for _k, n, src in CHECKS)}</tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
 <script>{JS.replace('__DATA__', data)}</script></body></html>"""
 
 

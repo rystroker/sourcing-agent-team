@@ -1,6 +1,6 @@
 {
  "notes": {
-  "blocked": "Loop follow-up calls and the status fields are the gaps (HubSpot pulls 2026-12-15 15:5x ET; Loop lateness from rough-state.json 16:25 UTC). Three biggest logging gaps: (1) Calls vs emails this month: Michael 9 calls vs 75 emails sent; Ben 29 calls vs 62 emails sent (Ben logged 0 calls on 2026-12-14, 11 on 2026-12-15; texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 15 of 17, Ben 19 of 31 (and 14 / 18 with no engaged_date; Ben 1 Engaged builder with nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps: Michael Ascot Homes (Day 6 Email 2 5 bd, Day 8 call 3 bd), Caruso Homes and RiverWILD (Day 8 calls 3 bd; RiverWILD Day 5 call 6 bd), BUILD RALEIGH and America Intownhomes (Day 5 calls 2 bd); Ben NEW HOME INC LLC (Day 5 call 5 bd, Day 6 Email 2 4 bd, Day 8 call 2 bd) and TRIPLE A HOMES INC (Day 5 call 3 bd, Day 6 Email 2 2 bd). Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; CB1 re-tried today); meeting outcome is blank for Michael; 4 Deals have no company link in D3/D4/D8. Decision for Ryan: none.",
+  "blocked": "Loop follow-up calls and the status fields are the gaps (HubSpot pulls 2026-12-15 17:4x ET; Loop lateness from rough-state.json 16:25 UTC). Three biggest logging gaps: (1) Calls vs emails this month: Michael 10 calls vs 78 emails sent; Ben 29 calls vs 64 emails sent (Ben logged 0 calls on 2026-12-14, 11 on 2026-12-15; texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 15 of 17, Ben 19 of 31 (and 14 / 18 with no engaged_date; Ben 1 Engaged builder with nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps: Michael Ascot Homes (Day 6 Email 2 5 bd, Day 8 call 3 bd), Caruso Homes and RiverWILD (Day 8 calls 3 bd; RiverWILD Day 5 call 6 bd), BUILD RALEIGH and America Intownhomes (Day 5 calls 2 bd); Ben NEW HOME INC LLC (Day 5 call 5 bd, Day 6 Email 2 4 bd, Day 8 call 2 bd) and TRIPLE A HOMES INC (Day 5 call 3 bd, Day 6 Email 2 2 bd). Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; CB1 re-tried today); meeting outcome is blank for Michael; 4 Deals have no company link in D3/D4/D8. Decision for Ryan: none.",
   "flags": [
    "Overdue 2+ business days, 2026-12-15: Michael Lipman: Ascot Homes: Day 6 Email 2 5 bd late, Day 8 follow-up call 3 bd late",
    "Overdue 2+ business days, 2026-12-15: Michael Lipman: BUILD RALEIGH, LLC: Day 5 follow-up call 2 bd late",
@@ -16,7 +16,7 @@
    "CB1 callbacks: callback_date / call_outcome not on COMPANY (error re-confirmed 2026-12-15)",
    "ARM-M and ARM-D empty for the 56 arm ids: no meetings or New Submissions yet"
   ],
-  "check": "Mid-day refresh 2026-12-15 (build 11:30 ET): tails re-pulled live from 2026-12-10 (E/C/M/K), 2026-12-07 (weekly, G2, D5/D6), D1-D8, G1, X1-X7, C3, ARM-E/C/R/M/D (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered; 'removed' slots excluded), B1/B4 for Ben in full (86 and 18 rows, footers match; Michael B1 77/B4 8 footers unchanged). Ben's 43 candidate new-builder ids are all covered by V2/V5 (empty). Spot re-checks: Michael emails 12-14: E1 9 = 9 distinct K1 activity ids, Ben calls 12-15 = 6 = K2 rows 6; D2 December 4 = 4 distinct deals in D4. Engagement: RWh/MWf re-pulled to run date+1, EM Ben Dec 27, Michael 28. Layout unchanged; no number estimated. Raw header/footer tags added to every changed file. | 13:10 ET refresh: tails from 2026-12-12 re-pulled live for E1/E2/E3/C1/C2/M1/K1/K2 (both reps), D1-D8, G1, G2, G2d, X1-X6, C3 re-read; changes vs 11:30: D2 December 4 to 5, G1 Ben Engaged 32 to 31, Ben sent emails 12-15 7 to 8, Michael incoming emails week 12-14 6 to 11. B1/B4 LIMIT 1 footers unchanged (86/77/18/8) and file rows = footer+1. ARM-* and X7 not re-pulled this refresh (carried from 11:30). Spot re-run: D2 Dec count and Ben's 12-15 sent emails agree with the screen. | 15:5x ET refresh: tails from 2026-12-11 re-pulled live for E1/E2/E3/C1/C2/M1/K1/K2/C3 (both reps), D1-D8, G1, G2, G2d, X1-X7 and ARM-E/C/R/M/D (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered). B1/B4 LIMIT 1 footers moved (Ben B1 86 to 88, B4 18 to 20; Michael B1 77 to 78, B4 8): B1/B4 re-pulled in full for both reps; added giddens homes to B1_mike and hopper communities to B4_ben (Hopper already in Ben's pre-window set B3). Giddens Homes (new Michael builder, first email 2026-12-15) verified by V2_mike/V5_mike (empty). Ben V2/V5 unchanged (44 ids, no new candidate). Spot checks: D2 December 5 = 5 distinct deals in D4 (HDI_VCI_KNX and DalamarHomes counted by aggregate only); Ben sent emails 2026-12-15 E1 10 = 10 distinct K1 activity ids dated 12-15 (Robuck x2, Harpeth, Cross, Skyline, Roots, Bridgetower, Sylvan, Avenue One, Veer, TruForge, Impression minus shared ids). Changes since 13:4x: Ben calls 12-15 6 to 11, emails 8 to 10; Michael emails 12-15 3; D2 Dec 4 to 5 (Kinger_Alderwood_CLT), X4 Michael 14 to 15, ARM-E 51 to 52, ARM-C 32 to 36, ARM-R 16, ARM-D 1. CB1 not on record. Layout unchanged; nothing estimated."
+  "check": "Mid-day refresh 2026-12-15 (build 11:30 ET): tails re-pulled live from 2026-12-10 (E/C/M/K), 2026-12-07 (weekly, G2, D5/D6), D1-D8, G1, X1-X7, C3, ARM-E/C/R/M/D (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered; 'removed' slots excluded), B1/B4 for Ben in full (86 and 18 rows, footers match; Michael B1 77/B4 8 footers unchanged). Ben's 43 candidate new-builder ids are all covered by V2/V5 (empty). Spot re-checks: Michael emails 12-14: E1 9 = 9 distinct K1 activity ids, Ben calls 12-15 = 6 = K2 rows 6; D2 December 4 = 4 distinct deals in D4. Engagement: RWh/MWf re-pulled to run date+1, EM Ben Dec 27, Michael 28. Layout unchanged; no number estimated. Raw header/footer tags added to every changed file. | 13:10 ET refresh: tails from 2026-12-12 re-pulled live for E1/E2/E3/C1/C2/M1/K1/K2 (both reps), D1-D8, G1, G2, G2d, X1-X6, C3 re-read; changes vs 11:30: D2 December 4 to 5, G1 Ben Engaged 32 to 31, Ben sent emails 12-15 7 to 8, Michael incoming emails week 12-14 6 to 11. B1/B4 LIMIT 1 footers unchanged (86/77/18/8) and file rows = footer+1. ARM-* and X7 not re-pulled this refresh (carried from 11:30). Spot re-run: D2 Dec count and Ben's 12-15 sent emails agree with the screen. | 15:5x ET refresh: tails from 2026-12-11 re-pulled live for E1/E2/E3/C1/C2/M1/K1/K2/C3 (both reps), D1-D8, G1, G2, G2d, X1-X7 and ARM-E/C/R/M/D (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered). B1/B4 LIMIT 1 footers moved (Ben B1 86 to 88, B4 18 to 20; Michael B1 77 to 78, B4 8): B1/B4 re-pulled in full for both reps; added giddens homes to B1_mike and hopper communities to B4_ben (Hopper already in Ben's pre-window set B3). Giddens Homes (new Michael builder, first email 2026-12-15) verified by V2_mike/V5_mike (empty). Ben V2/V5 unchanged (44 ids, no new candidate). Spot checks: D2 December 5 = 5 distinct deals in D4 (HDI_VCI_KNX and DalamarHomes counted by aggregate only); Ben sent emails 2026-12-15 E1 10 = 10 distinct K1 activity ids dated 12-15 (Robuck x2, Harpeth, Cross, Skyline, Roots, Bridgetower, Sylvan, Avenue One, Veer, TruForge, Impression minus shared ids). Changes since 13:4x: Ben calls 12-15 6 to 11, emails 8 to 10; Michael emails 12-15 3; D2 Dec 4 to 5 (Kinger_Alderwood_CLT), X4 Michael 14 to 15, ARM-E 51 to 52, ARM-C 32 to 36, ARM-R 16, ARM-D 1. CB1 not on record. Layout unchanged; nothing estimated. | 17:2x ET refresh: tails from 2026-12-12 re-pulled live for E1/E2/C1/K1/K2 (both reps), D1-D8, G1, G2, G2d, X1-X6; ARM-E/C/R tails from 2026-12-14 re-pulled (56 ids, diffed against cadence-arms.csv and rough-state slots rewritten 17:25 ET: all covered; ARM-E gained Hopper 12-15 and one Kinger email). B1/B4 full re-pull for Michael B1 (78), Ben B1 (88), Michael B4 (8): identical to files, no new candidate builders (LIMIT 1 footers count differently from the id+name grouping, so full pulls were used). X7, M1, E3, C2, C3, ARM-M/D not re-pulled this refresh (carried from 15:5x). Spot checks: Michael sent emails 12-15 E1 6 = 6 distinct K1 activity ids; D2 December 5 = 5 distinct deals in D4. Changes since 15:5x: Michael emails 12-15 3 to 6, Michael calls 12-15 0 to 1. CB1 not on record. Nothing estimated. | 17:4x ET refresh (build ~17:50 ET): tails from 2026-12-11 re-pulled live for E1/E2/C1/K1/K2/M1 (both reps), E3/C2 from week 12-07, D1-D8, G1, G2, G2d, X1-X7, C3, ARM-E/C/R/M/D in full (56 ids, rebuilt from the id list in the 12-15 ARM-E query; all covered by cadence-arms.csv and rough-state), B1/B4 in full for both reps (78/88/8/20 rows; no new candidate id vs the files, so V2/V5 unchanged), engagement RWh/MWf re-pulled to 12-16 (27/3 rows, as in files). Changes vs 15:5x/17:2x: Ben sent emails 12-15 11 to 12, Ben incoming-email count 12-15 6 to 4, Michael's 12-15 Giddens Homes call (123782019653) and Ben's Hopper email (123692325028) no longer appear in HubSpot (removed from K2_mike/K1_ben; Michael C1 still counts 1 outbound call 12-15 with no company link). Spot check: Ben E1 12-15 12 vs K1_ben 12-15 distinct activity ids; D2 Dec 5 = 5 distinct deals in D4. CB1 not on record. Nothing estimated."
  },
  "queries": {
   "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]",
@@ -79,7 +79,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-15",
- "generated_at": "2026-12-15T15:54:59-05:00",
+ "generated_at": "2026-12-15T17:45:00-05:00",
  "previous_run": "2026-12-14",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -399,13 +399,13 @@
      "replies": null
     },
     "week_to_date": {
-     "emails_sent": 12,
+     "emails_sent": 15,
      "emails_bounced": 0,
-     "calls_outbound": 5,
+     "calls_outbound": 6,
      "calls_inbound": 1,
      "calls_texted": null,
      "meetings": 0,
-     "touches": 17,
+     "touches": 21,
      "email_replies": 2,
      "call_replies_connected": null,
      "new_builders": 5,
@@ -431,13 +431,13 @@
      "replies": 4
     },
     "month_to_date": {
-     "emails_sent": 75,
+     "emails_sent": 78,
      "emails_bounced": 0,
-     "calls_outbound": 9,
+     "calls_outbound": 10,
      "calls_inbound": 2,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 84,
+     "touches": 88,
      "email_replies": 7,
      "call_replies_connected": null,
      "new_builders": 13,
@@ -627,13 +627,13 @@
      "week_start": "2026-12-14",
      "week_end": "2026-12-15",
      "partial": true,
-     "emails_sent": 12,
+     "emails_sent": 15,
      "emails_bounced": 0,
-     "calls_outbound": 5,
+     "calls_outbound": 6,
      "calls_inbound": 1,
      "calls_texted": null,
      "meetings": 0,
-     "touches": 17,
+     "touches": 21,
      "email_replies": 2,
      "call_replies_connected": null,
      "new_builders": 5,
@@ -1399,7 +1399,7 @@
     "2026-11-23": 45,
     "2026-11-30": 71,
     "2026-12-07": 47,
-    "2026-12-14": 12
+    "2026-12-14": 13
    },
    "last_14_days": {
     "window": [
@@ -1415,7 +1415,7 @@
      "Busy": 1,
      "Number not in service": 1
     },
-    "emails_sent": 60,
+    "emails_sent": 63,
     "email_replies": 5,
     "sources": {
      "calls": "K2",
@@ -1475,13 +1475,13 @@
      "replies": 8
     },
     "week_to_date": {
-     "emails_sent": 13,
+     "emails_sent": 15,
      "emails_bounced": 0,
      "calls_outbound": 11,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 24,
+     "touches": 26,
      "email_replies": 10,
      "call_replies_connected": null,
      "new_builders": 1,
@@ -1507,13 +1507,13 @@
      "replies": 16
     },
     "month_to_date": {
-     "emails_sent": 62,
+     "emails_sent": 64,
      "emails_bounced": 0,
      "calls_outbound": 29,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 11,
-     "touches": 91,
+     "touches": 93,
      "email_replies": 27,
      "call_replies_connected": null,
      "new_builders": 10,
@@ -1703,13 +1703,13 @@
      "week_start": "2026-12-14",
      "week_end": "2026-12-15",
      "partial": true,
-     "emails_sent": 13,
+     "emails_sent": 15,
      "emails_bounced": 0,
      "calls_outbound": 11,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 24,
+     "touches": 26,
      "email_replies": 10,
      "call_replies_connected": null,
      "new_builders": 1,
@@ -2481,7 +2481,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 22
+    "2026-12-14": 24
    },
    "last_14_days": {
     "window": [
@@ -2498,7 +2498,7 @@
      "Connected": 8,
      "Wrong number": 1
     },
-    "emails_sent": 56,
+    "emails_sent": 58,
     "email_replies": 27,
     "sources": {
      "calls": "K2",

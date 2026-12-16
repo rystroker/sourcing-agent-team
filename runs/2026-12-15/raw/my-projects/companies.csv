@@ -18,7 +18,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 21136524448,Trilogy Investment Group,81820750,opportunity,2025-10-29,2026-05-05,2026-07-28,3,Trilogy Investment Group
 21468796524,"Stoneworks Building Group,",404745642,customer,2025-10-27,2025-10-21,2026-10-30,3,Stoneworks
 22288524114,Copper Builders,404745642,salesqualifiedlead,2025-11-03,2025-07-29,2026-08-03,1,Copper Builders
-22831272813,Dalamar Homes,404745642,opportunity,2026-11-12,2026-12-04,2026-12-11,1,Dalamar Homes
+22831272813,Dalamar Homes,404745642,opportunity,2026-11-12,2026-12-04,2026-12-15,1,Dalamar Homes
 22840992538,Crosspointe Homes,404745642,opportunity,,2026-02-17,2026-09-02,1,Crosspointe Homes
 26592600219,Newcastle Homes,404745642,opportunity,2026-08-20,2025-01-14,2026-07-21,1,Newcastle Homes
 28234484895,RCM,404745642,salesqualifiedlead,2026-12-01,,2024-08-26,0,RCM
@@ -44,7 +44,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 35592628756,Trivik Builders,81820750,opportunity,,2026-03-10,2026-03-25,1,Trivik Builders
 35634229652,Amreston Homes,404745642,opportunity,,2025-10-14,2026-07-15,1,Amreston Homes
 35658908757,Peachtree Building Group,404745642,opportunity,,2026-05-27,2026-04-30,1,Peachtree Building Group
-35907423085,SOUTHERN IMPRESSION HOMES,404745642,opportunity,2025-09-10,2025-12-04,2026-09-30,2,SOUTHERN IMPRESSION HOMES
+35907423085,SOUTHERN IMPRESSION HOMES,404745642,opportunity,2025-09-10,2025-12-04,2026-12-15,2,SOUTHERN IMPRESSION HOMES
 36267256757,City Choice Homes,81820750,opportunity,,2025-09-24,2026-12-09,2,City Choice Homes
 36311530405,Riverway Homes,404745642,salesqualifiedlead,2026-12-07,2026-12-07,2026-12-07,0,Riverway Homes
 36370820200,Center Park Homes,404745642,opportunity,2025-09-15,2025-02-11,2026-12-10,1,Center Park Homes
@@ -64,10 +64,10 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 41298787344,Owais Developments,404745642,opportunity,2025-10-10,2025-10-06,2026-06-03,1,Owais Developments
 41413477293,Your Business,404745642,salesqualifiedlead,2026-11-30,,2026-11-30,0,Your Business
 42043669030,Havenn Homes,404745642,opportunity,,,2026-11-19,1,Havenn Homes
-44395542278,JK Equities,81820750,opportunity,,,2026-03-23,1,JK Equities
+44395542278,JK Equities,81820750,opportunity,,,2026-12-15,1,JK Equities
 45228462596,Bridgetower,404745642,opportunity,2025-11-03,2024-08-30,2026-12-15,2,Bridgetower
 49868859932,Broadtail Homes,404745642,salesqualifiedlead,2026-07-28,,,1,Broadtail Homes
-50113555871,HDI,81820750,opportunity,,2026-03-30,2026-12-10,2,HDI
+50113555871,HDI,81820750,opportunity,,2026-03-30,2026-12-15,2,HDI
 50526864518,Opencasa,81820750,opportunity,2026-07-23,2026-03-19,2026-08-25,2,Opencasa
 50631438935,New Peak Construction,404745642,customer,2026-08-03,2026-03-30,2026-12-09,3,New Peak Construction
 53359686689,Alpa Investments,404745642,customer,,,2026-11-12,7,Alpa Investments
