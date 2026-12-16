@@ -281,6 +281,10 @@
   {
    "id": "D-043",
    "line": "A lead needs a lot count on record to reach 'Ready for your approval' (rules intake.gate_engine.ready_requires: lot_count); without one it waits in 'Waiting on data' until Claude reads the count from the plat or agenda. The engine and the release's buy box (5+ lots) agree. Found in the D-040 pilot: 4 of 5 released leads (SR Homes, Silver Hill, Habitech, Envision) stopped at the buy box with no lot count (D-043)"
+  },
+  {
+   "id": "D-044",
+   "line": "Forsyth (ga_forsyth_plans) cases of type BLV (business location verification), VA (variance) and ARC (residential model elevations) are held at intake as 'not a development filing' and fail the project gate (rules intake.triage.excluded_case_types). They are home businesses and single-house items the scraper's 'other plan' bucket let in. 2026-12-16: 22 leads dropped (19 BLV, 2 VA, 1 ARC), 6 live: SR Homes, Silver Hill, Peachtree / Arden On Lanier, Edward Andrews / Heirloom, David Patterson / Shady Shores, Almont / Sierra Lake. Evidence: runs/2026-12-16/verify/forsyth-case-reads.csv (county portal reads, Lead Verify Triage thread). (D-044)"
   }
  ]
 }
