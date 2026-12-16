@@ -27,7 +27,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 29281365779,Smith Douglas Homes,404745642,salesqualifiedlead,2025-09-10,2026-03-24,2026-03-31,1,Smith Douglas Homes
 29284564405,Benjamin Stout Construction,404745642,opportunity,2025-09-22,2026-02-24,2026-09-16,2,Ben Stout Construction
 29285186464,Northway Homes,81820750,customer,,2025-05-02,2026-12-16,4,Northway Homes
-29955999753,Sutton Capital LLC,81820750,salesqualifiedlead,2025-09-15,,2026-12-08,1,Sutton Capital LLC
+29955999753,Sutton Capital LLC,81820750,salesqualifiedlead,2025-09-15,,2026-12-16,1,Sutton Capital LLC
 30627231373,Wickenden Partners,81820750,customer,2025-09-10,,2026-12-16,2,Wickenden Partners
 30629169545,On Top Building Company,404745642,opportunity,,2026-09-01,2026-09-01,2,On Top Building Company
 30635171844,Zenodro Homes,81820750,salesqualifiedlead,2026-12-07,2025-07-10,2026-12-08,0,Zenodro Homes
