@@ -81,8 +81,9 @@ def moved(prev, cur):
 
 # in gate order (gates.py): 2 homebuilder (builder research, web inside) · 3 project (lot count) · 4 not financed (loan)
 # · 5 theirs (parcel owner) · contact on file (HubSpot). Ryan, 2026-12-16: "re-order" left to right in gate order.
-CHECKS = [("builder", "Builder research", "Elementix"), ("web", "Web lookup", "Web"), ("lots", "Lot count", "Plat / agenda"),
+CHECKS = [("timely", "Timely", "Filing date"), ("builder", "Builder research", "Elementix"), ("web", "Web lookup", "Web"), ("lots", "Lot count", "Plat / agenda"),
           ("loan", "Loan check", "Elementix"), ("parcel", "Parcel owner", "Elementix"), ("contact", "HubSpot contact", "HubSpot")]
+GATE_OF = ["timely", "homebuilder", "homebuilder", "project", "not_financed", "theirs", "contact_on_file"]   # the gate each column feeds
 
 
 def checks(G, L, facts=None, web=None):
@@ -119,16 +120,30 @@ def checks(G, L, facts=None, web=None):
         cc = ["run", "HubSpot checked" + (": none" if cw.startswith("none") else ": on file")] if cw else ["not", "not run"]
         lots = next((str(v) for v in (x.get("lots"), f.get("lots_found")) if str(v or "").strip() not in ("", "0", "None")), "")
         lo = ["run", lots + " lots"] if lots else ["not", "not on record"]
-        cells = [b, wc, lo, lc, pc, cc]
-        if r["step"].startswith("held"):   # stopped at a gate on purpose: the remaining checks are skipped, not owed
-            cells = [["skip", "skipped: " + r["step"]] if c[0] == "not" else c for c in cells]
-        if not (r.get("builder") or "").strip() and cells[1][0] == "not":
-            cells[1] = ["na", "no builder named"]
+        tw = (g.get("timely") or {})
+        tc = ["run", tw.get("why", "in the window")] if tw.get("result") == "pass" else ["not", tw.get("why", "not checked")]
+        cells = [tc, b, wc, lo, lc, pc, cc]
+        if not (r.get("builder") or "").strip() and cells[2][0] == "not":
+            cells[2] = ["na", "no builder named"]
+        if r["step"].startswith("held"):
+            # Ryan, 2026-12-16 ("why would you skip gate and the run the next gate?", then "a"): a row reads left to right:
+            # the gate that held the lead shows a red x, and every check after it is "not needed", even where an older
+            # batch result exists (hover shows it)
+            hg = r["step"].split(": ", 1)[-1]
+            hwhy = (g.get(hg) or {}).get("why", "")
+            cols = [i for i, k in enumerate(GATE_OF) if k == hg]
+            if cols:
+                at = cols[-1] if hg == "homebuilder" and str(hwhy).startswith("web") else cols[0]
+                cells[at] = ["held", "held here: " + hwhy]
+                for i in range(at + 1, len(cells)):
+                    old_ = cells[i]
+                    cells[i] = ["after", "not needed: held at " + CHECKS[at][1].lower() + ("" if old_[0] != "run" else " (an earlier result: " + old_[1] + ")")]
         rows.append([r["builder"], r["project"], x.get("metro", ""), r["step"], cells])
     rows.sort(key=lambda z: (z[3] != "your approval", z[3].startswith("held"), z[0].lower()))
     summary = [{"name": n, "run": sum(z[4][i][0] == "run" for z in rows), "not": sum(z[4][i][0] == "not" for z in rows),
                 "na": sum(z[4][i][0] == "na" for z in rows),
-                "skip": sum(z[4][i][0] == "skip" for z in rows), "src": CHECKS[i][2]} for i, (_k, n, _s) in enumerate(CHECKS)]
+                "held": sum(z[4][i][0] == "held" for z in rows), "after": sum(z[4][i][0] == "after" for z in rows),
+                "src": CHECKS[i][2]} for i, (_k, n, _s) in enumerate(CHECKS)]
     return {"rows": rows, "summary": summary}
 
 
@@ -174,7 +189,7 @@ details.st{background:var(--card);border:1px solid var(--line);border-radius:10p
 .ck-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 12px}.ck-sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2)}.ck-sum b{display:block;color:var(--ink);font:600 14px Inter}
 .ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}.ck-bar input[type=search]{flex:1 1 220px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:14px Inter}.ck-bar label{font-size:13px;color:var(--ink2)}
 .ck-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}.ck{border-collapse:collapse;width:100%;font-size:13px}.ck th,.ck td{padding:6px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.ck th{font:600 12px Inter;color:var(--ink2);border-top:0}
-.ck{table-layout:fixed}.ck th,.ck td{padding:5px 8px;vertical-align:middle}.ck th.c{width:12%;text-align:center}.ck td.lead{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck td.lead b{font-weight:600}.ck td.lead .s{color:var(--ink2)}.ck td.c{text-align:center;font-weight:700;font-size:15px}.c.run{color:var(--pass)}.c.not{color:var(--held)}.c.na,.c.skip{color:var(--ink2)}.c.skip small{display:inline;font-size:10.5px}.ck td.c small{display:block;font:400 10.5px/1.2 Inter}.c.na small{display:inline;font-size:10.5px}.ck th .src{display:block;font-weight:400;font-size:10.5px}
+.ck{table-layout:fixed}.ck th,.ck td{padding:5px 8px;vertical-align:middle}.ck th.c{width:10.5%;text-align:center}.ck td.lead{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck td.lead b{font-weight:600}.ck td.lead .s{color:var(--ink2)}.ck td.c{text-align:center;font-weight:700;font-size:15px}.c.run{color:var(--pass)}.c.not{color:var(--held)}.c.held{color:var(--held)}.c.na,.c.after{color:var(--ink2)}.c.after small{display:inline;font-size:10.5px}.ck td.c small{display:block;font:400 10.5px/1.2 Inter}.c.na small{display:inline;font-size:10.5px}.ck th .src{display:block;font-weight:400;font-size:10.5px}
 @media (max-width:640px){.ck{min-width:600px}}
 .list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 14px}.list li{list-style:none;padding:6px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}.list ul{margin:0;padding:0}"""
 
@@ -193,11 +208,11 @@ document.getElementById("after").innerHTML=L(D.after,x=>`<li><b>${e(x[0])}</b> �
 document.getElementById("moved").innerHTML=D.moved.length?`<ul style="margin:0;padding-left:18px">${D.moved.map(m=>`<li><b>${e((D.steps.find(s=>s.id===m.gate)||{}).name||m.gate)}:</b> ${e(m.text)}</li>`).join("")}</ul>`:
 `<span class="note">${D.prev?"No change since the last build.":"First build: changes show here after the next one."}</span>`;
 const C=D.checks||{rows:[],summary:[]};
-document.getElementById("cksum").innerHTML=C.summary.map(s=>`<div><b>${e(s.name)}</b>${s.run} run · ${s.not} to run${s.skip?` · ${s.skip} skipped`:""}${s.na?` · ${s.na} n/a`:""}<span class="note" style="display:block;margin:2px 0 0">source: ${e(s.src)}</span></div>`).join("");
+document.getElementById("cksum").innerHTML=C.summary.map(s=>`<div><b>${e(s.name)}</b>${s.run} run · ${s.not} to run${s.held?` · ${s.held} held here`:""}${s.after?` · ${s.after} not needed`:""}${s.na?` · ${s.na} n/a`:""}<span class="note" style="display:block;margin:2px 0 0">source: ${e(s.src)}</span></div>`).join("");
 const ckDraw=()=>{const q=document.getElementById("ckq").value.toLowerCase(),o=document.getElementById("ckopen").checked;
 const rs=C.rows.filter(r=>(!q||(r[0]+" "+r[1]+" "+r[2]+" "+r[3]).toLowerCase().includes(q))&&(!o||r[4].some(c=>c[0]==="not")));
 document.getElementById("ckn").textContent=`${rs.length} of ${C.rows.length} leads`;
-document.getElementById("ckrows").innerHTML=rs.map(r=>`<tr><td class="lead" title="${e(r[0]+" · "+(r[1]||"")+" · "+r[2]+" · "+r[3])}"><b>${e(r[0])}</b> · ${e(r[1]||"no project name")} <span class="s">· ${e(r[3])}</span></td>${r[4].map((c,i)=>`<td class="c ${c[0]}" title="${e(c[1])}">${c[0]==="run"?"✓":c[0]==="not"?`○<small>${e(C.summary[i].src)}</small>`:c[0]==="skip"?"<small>skipped</small>":"<small>n/a</small>"}</td>`).join("")}</tr>`).join("");};
+document.getElementById("ckrows").innerHTML=rs.map(r=>`<tr><td class="lead" title="${e(r[0]+" · "+(r[1]||"")+" · "+r[2]+" · "+r[3])}"><b>${e(r[0])}</b> · ${e(r[1]||"no project name")} <span class="s">· ${e(r[3])}</span></td>${r[4].map((c,i)=>`<td class="c ${c[0]}" title="${e(c[1])}">${c[0]==="run"?"✓":c[0]==="not"?`○<small>${e(C.summary[i].src)}</small>`:c[0]==="held"?"✕":c[0]==="after"?"<small>not needed</small>":"<small>n/a</small>"}</td>`).join("")}</tr>`).join("");};
 document.getElementById("ckq").addEventListener("input",ckDraw);document.getElementById("ckopen").addEventListener("change",ckDraw);ckDraw();"""
 
 
@@ -217,7 +232,7 @@ def render(M, built_at):
 <section class="band"><div class="wrap"><h2>Working: ready for your approval ({len(M['ready'])})</h2><div class="list" id="ready"></div>
 <h2 style="margin-top:18px">Approved: at HubSpot or in the Pool ({len(M['after'])})</h2><div class="list" id="after"></div>
 <p class="note">Held at gates 1–5 today: {held} gate results.</p></div></section>
-<section class="band"><div class="wrap"><h2>Checks run per lead</h2><p class="note"><b style="color:var(--pass)">✓</b> run (hover for the result) · <b style="color:var(--held)">○</b> to run: a live lead still owes this check (source shown) · <small>skipped</small> not run on purpose: the lead is held at a gate · <small>n/a</small> can't run (no address, no builder named, or a county with no mortgage records). Columns follow the gate order, left to right. Lot count is what is on record, not a check.</p>
+<section class="band"><div class="wrap"><h2>Checks run per lead</h2><p class="note"><b style="color:var(--pass)">✓</b> run (hover for the result) · <b style="color:var(--held)">○</b> to run: a live lead still owes this check (source shown) · <b style="color:var(--held)">✕</b> the gate that held the lead · <small>not needed</small> after that gate, nothing more is needed (hover shows any older result) · <small>n/a</small> can't run (no address, no builder named, or a county with no mortgage records). Columns follow the gate order, left to right. Lot count is what is on record, not a check.</p>
 <div class="ck-sum" id="cksum"></div>
 <div class="ck-bar"><input type="search" id="ckq" placeholder="Filter by builder, project, metro or step" aria-label="Filter leads"><label><input type="checkbox" id="ckopen"> Only leads with a check still to run</label><span class="note" id="ckn" style="margin:0"></span></div>
 <div class="ck-wrap"><table class="ck"><thead><tr><th>Lead · where it sits</th>{''.join(f'<th class="c">{e(n)}<span class="src">{e(src)}</span></th>' for _k, n, src in CHECKS)}</tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
@@ -266,9 +281,10 @@ def self_test():
     C = checks(G, {"a": {"lots": 12}}, facts={"a": {"builder_role": "homebuilder", "gathered_on": "2026-12-15",
                                                      "checked_on": "2026-12-15", "parcel_match": "exact"}}, web={})
     a = next(z for z in C["rows"] if z[0] == "A Homes")[4]
-    assert [c[0] for c in a] == ["run", "not", "run", "not", "run", "run"], a
-    assert C["summary"][0]["run"] == 1 and C["summary"][0]["skip"] == 1 and C["summary"][0]["not"] == 0, C["summary"]   # B is held: skipped, not owed
-    assert [c[0] for c in next(z for z in C["rows"] if z[0] == "B LLC")[4]][:2] == ["skip", "skip"]
+    assert [c[0] for c in a] == ["run", "run", "not", "run", "not", "run", "run"], a
+    assert C["summary"][1]["run"] == 1 and C["summary"][1]["held"] == 1 and C["summary"][1]["not"] == 0, C["summary"]
+    # B is held at builder research: a red x there, "not needed" after it, never a later check run past a held gate
+    assert [c[0] for c in next(z for z in C["rows"] if z[0] == "B LLC")[4]] == ["run", "held"] + ["after"] * 5
     assert 'id="ckrows"' in h and "Checks run per lead" in h
     print("gates_page self-test: 9 passed")
 
