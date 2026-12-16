@@ -81,7 +81,7 @@ def moved(prev, cur):
 
 # in gate order (gates.py): 2 homebuilder (builder research, web inside) · 3 project (lot count) · 4 not financed (loan)
 # · 5 theirs (parcel owner) · contact on file (HubSpot). Ryan, 2026-12-16: "re-order" left to right in gate order.
-CHECKS = [("timely", "Timely", "Filing date"), ("builder", "Builder research", "Elementix"), ("web", "Web lookup", "Web"), ("lots", "Lot count", "Plat / agenda"),
+CHECKS = [("entity", "Entity named", "Signal Explorer"), ("timely", "Timely", "Filing date"), ("builder", "Builder research", "Elementix"), ("web", "Web lookup", "Web"), ("lots", "Lot count", "Plat / agenda"),
           ("loan", "Loan check", "Elementix"), ("parcel", "Parcel owner", "Elementix"), ("contact", "HubSpot contact", "HubSpot")]
 GATE_OF = ["timely", "homebuilder", "homebuilder", "project", "not_financed", "theirs", "contact_on_file"]   # the gate each column feeds
 
@@ -139,19 +139,23 @@ def checks(G, L, facts=None, web=None):
         lo = ["run", lots + " lots"] if lots else ["not", "not on record"]
         tw = (g.get("timely") or {})
         tc = ["run", tw.get("why", "in the window")] if tw.get("result") == "pass" else ["not", tw.get("why", "not checked")]
-        cells = [tc, b, wc, lo, lc, pc, cc]
-        if not (r.get("builder") or "").strip() and cells[2][0] == "not":
-            cells[2] = ["na", "no builder named"]
+        ew = g.get("entity_named") or {"result": "pass", "why": "named: " + (r.get("builder") or "")}
+        ec = ["run", ew.get("why", "")] if ew.get("result") == "pass" else ["not", ew.get("why", "")]
+        cells = [ec, tc, b, wc, lo, lc, pc, cc]
+        if not (r.get("builder") or "").strip() and cells[3][0] == "not":
+            cells[3] = ["na", "no builder named"]
         hc = _code("homebuilder", g.get("homebuilder") or {})
         pcode = _code("project", g.get("project") or {})
         m = __import__("re").search(r"(\d+) lots", (g.get("project") or {}).get("why", "") or "")
         nlots = int(m.group(1)) if m else (int(lots) if lots.isdigit() else None)
-        codes = [_code("timely", g.get("timely") or {}),
+        codes = ["pass" if ew.get("result") == "pass" else "held", _code("timely", g.get("timely") or {}),
                  hc if hc in ("not", "unconf", "norecord") else "pass",
                  hc if hc in ("nosite", "flag") else "pass",
                  pcode, _code("not_financed", g.get("not_financed") or {}), _code("theirs", g.get("theirs") or {}),
                  (g.get("contact_on_file") or {}).get("result", "flag")]
-        rows.append([r["builder"], r["project"], x.get("metro", ""), r["step"], cells, codes, nlots])
+        hw = ((x.get("gates") or {}).get("homebuilder") or g.get("homebuilder") or {})   # gate 2 before the web check
+        etype = "Developer" if str(hw.get("why", "")).startswith("Developer") else "Builder" if hw.get("result") == "pass" else "Unknown"
+        rows.append([r["builder"], r["project"], x.get("metro", ""), r["step"], cells, codes, nlots, etype])
     rows.sort(key=lambda z: (z[3] != "your approval", z[3].startswith("held"), z[0].lower()))
     summary = [{"name": n, "run": sum(z[4][i][0] == "run" for z in rows), "not": sum(z[4][i][0] == "not" for z in rows),
                 "na": sum(z[4][i][0] == "na" for z in rows),
@@ -217,8 +221,8 @@ def model(G, L, prev):
     ready = sorted([r["builder"], r["project"], L.get(r["id"], {}).get("metro", "")] for r in G["rows"] if r["step"] == "your approval")
     after = sorted([r["builder"], r["project"], r["step"]] for r in G["rows"] if r["step"] in ("Pool", "Needs HubSpot"))
     pre = [s["id"] for s in ge["steps"] if s["when"] == "before_approval" and s["cost"] == "free" and s["id"] != "contact_on_file"]
-    clean = sum(all(r["gates"][k]["result"] == "pass" for k in pre) for r in G["rows"])
-    return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean,
+    clean = sum(all((r["gates"].get(k) or {"result": "pass"})["result"] == "pass" for k in pre) for r in G["rows"])
+    return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean, "npre": len(pre),
             "ready": ready, "after": after, "steps": steps, "moved": moved(prev, cur),
             "prev": (prev or {}).get("built_at", ""), "checks": checks(G, L)}, cur
 
@@ -266,10 +270,10 @@ document.getElementById("ready").innerHTML=L(D.ready,x=>`<li><b>${e(x[0])}</b> �
 document.getElementById("after").innerHTML=L(D.after,x=>`<li><b>${e(x[0])}</b> · ${e(x[1]||"no project name")} · ${e(x[2])}</li>`);
 document.getElementById("moved").innerHTML=D.moved.length?`<ul style="margin:0;padding-left:18px">${D.moved.map(m=>`<li><b>${e((D.steps.find(s=>s.id===m.gate)||{}).name||m.gate)}:</b> ${e(m.text)}</li>`).join("")}</ul>`:
 `<span class="note">${D.prev?"No change since the last build.":"First build: changes show here after the next one."}</span>`;
-const C=D.checks||{rows:[],summary:[]};const NC=7;
-const DEF={timely:"both",builder:"confirmed",web:"site",minlots:5,lotsreq:"yes",loan:"inplace",parcel:"off",contact:"off"};
+const C=D.checks||{rows:[],summary:[]};const NC=8;
+const DEF={entity:"on",timely:"both",builder:"confirmed",web:"site",minlots:5,lotsreq:"yes",loan:"inplace",parcel:"off",contact:"off"};
 const ckS=()=>{const S={};document.querySelectorAll("#ck [data-k]").forEach(i=>S[i.dataset.k]=i.type==="number"?(+i.value||0):i.value);return S;};
-const fails=(r,i,S)=>{const c=r[5][i],n=r[6];switch(i){
+const fails=(r,i,S)=>{const c=r[5][i],n=r[6];if(i===0)return c==="held"&&S.entity!=="off";switch(i-1){
 case 0:return (c==="past"&&(S.timely==="both"||S.timely==="past"))||(c==="building"&&(S.timely==="both"||S.timely==="building"));
 case 1:return c==="not"||(c==="norecord"&&S.builder!=="off")||(c==="unconf"&&S.builder==="confirmed");
 case 2:return (c==="nosite"&&S.web!=="off")||(c==="flag"&&S.web==="checked");
@@ -288,7 +292,7 @@ const per=Array(NC).fill(0);res.forEach(x=>{if(x.f>=0)per[x.f]++;});
 document.querySelectorAll("#ck .heldn").forEach((el,i)=>el.textContent=per[i]?`${per[i]} held here`:"none held here");
 const rs=res.filter(x=>(!q||(x.r[0]+" "+x.r[1]+" "+x.r[2]+" "+x.r[3]).toLowerCase().includes(q))&&(o==="all"||(o==="pass"?x.f<0:x.f>=0)));
 document.getElementById("ckn").textContent=`${rs.length} of ${C.rows.length} leads`;
-document.getElementById("ckrows").innerHTML=rs.map(({r,f,f0})=>`<tr class="${f<0?"ok":""}"><td class="lead" title="${e(r[0])}"><b>${e(r[0])}</b></td><td class="lead" title="${e((r[1]||"")+" · "+r[2])}">${e(r[1]||"no project name")}</td>${r[4].map((c,i)=>
+document.getElementById("ckrows").innerHTML=rs.map(({r,f,f0})=>`<tr class="${f<0?"ok":""}"><td class="lead" title="${e(r[0])}"><b>${e(r[0])}</b></td><td class="lead" title="${e((r[1]||"")+" · "+r[2])}">${e(r[1]||"no project name")}</td><td class="lead">${e(r[7]||"")}</td>${r[4].map((c,i)=>
 f>=0&&i===f?`<td class="c held" title="${e("held here: "+c[1])}">✕</td>`:f>=0&&i>f?`<td class="c after" title="${e("not needed: held at "+CHECKS_N[f]+(c[0]==="run"?" (an earlier result: "+c[1]+")":""))}"><small>not needed</small></td>`:
 `<td class="c ${c[0]==="run"?"run":c[0]==="na"?"na":"not"}" title="${e(c[1])}">${c[0]==="run"?"✓":c[0]==="na"?"<small>n/a</small>":"○<small>"+e(SRC[i])+"</small>"}</td>`).join("")}<td class="c res ${f<0?"run":"held"}">${f<0?"passes":"held"}${(f<0)!==(f0<0)?`<span class="tag ${f<0?"new":"gone"}">${f<0?"new":"drops"}</span>`:""}</td></tr>`).join("");};
 const CHECKS_N=__CHECKS_N__,SRC=__SRC__;
@@ -410,7 +414,7 @@ def gate_docs():
 
 
 def render(M, built_at):
-    held = sum(len(s["held"]) for s in M["steps"][:5])
+    held = sum(len(s["held"]) for s in M["steps"][:M.get("npre", 5)])
     data = json.dumps(M, ensure_ascii=False).replace("</", "<\\/").replace("�", "\\ufffd")
     e = html.escape
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -418,7 +422,7 @@ def render(M, built_at):
 <style>{CSS}</style></head><body>
 <section class="hero"><div class="wrap"><h1>Lead gates</h1>
 <p>Every step a raw lead goes through on its way to a rep, and what is passing or held up at each one. Gates filter only; the GTM Strategist prioritizes once a lead is qualified.</p>
-<div class="sum"><div><b>{M['leads']}</b>leads checked</div><div><b>{M['clean']}</b>pass all 5 free gates</div><div><b>{len(M['ready'])}</b>ready for your approval</div><div><b>{len(M['after'])}</b>approved: HubSpot or Pool</div></div>
+<div class="sum"><div><b>{M['leads']}</b>leads checked</div><div><b>{M['clean']}</b>pass all {M.get('npre', 5)} free gates</div><div><b>{len(M['ready'])}</b>ready for your approval</div><div><b>{len(M['after'])}</b>approved: HubSpot or Pool</div></div>
 <p class="note" style="color:#fff;opacity:.85;margin-top:10px">Built {e(built_at)} from the run of {e(M['date'])} · rules {e(M['rules_hash'])} · {e(M['mode'])}: {'the gate engine is the one path; what it decides is what reps get (D-048)' if M['mode'] == 'live' else 'what the engine decides; reps see no change until a gate is switched on'}.</p></div></section>
 <nav class="tabs" role="tablist"><div class="wrap"><button role="tab" aria-selected="true" data-tab="gates">Gates &amp; filter</button><button role="tab" aria-selected="false" data-tab="docs">How each gate works</button></div></nav>
 <div id="tab-gates">
@@ -430,8 +434,9 @@ def render(M, built_at):
 <section class="band"><div class="wrap"><h2>Gates, left to right: what gets through</h2><p class="note">Each column is a gate, in order. A lead must pass every gate left to right to get through; the first gate it fails shows <b style="color:var(--held)">✕</b> and every column after it is <small>not needed</small>. Change the setting under a column heading to see what passes: a sandbox, nothing here changes the live rules. <b style="color:var(--pass)">✓</b> checked and passes (hover for the result) · <b style="color:var(--held)">○</b> not checked yet (source shown) · <small>n/a</small> can't be checked (no address, no builder named, or a county with no mortgage records).</p>
 <div class="ck-out"><b id="ckpass">0</b><span>leads get through</span><span class="d" id="ckdelta"></span><button id="ckreset" type="button">Reset to today's rules</button></div>
 <div class="ck-bar"><input type="search" id="ckq" placeholder="Filter by entity, project or metro" aria-label="Filter leads"><select id="ckopen" aria-label="Show"><option value="all">All leads</option><option value="pass">Get through</option><option value="held">Held</option></select><span class="note" id="ckn" style="margin:0"></span></div>
-<div class="ck-wrap" id="ck"><table class="ck"><thead><tr><th class="lead">Entity name</th><th class="lead">Project name</th>{''.join(f'<th class="c">{e(n)}<span class="src">{e(src)}</span></th>' for _k, n, src in CHECKS)}<th class="c">Result</th></tr>
-<tr class="ctl"><th></th><th></th>
+<div class="ck-wrap" id="ck"><table class="ck"><thead><tr><th class="lead">Entity name</th><th class="lead">Project name</th><th class="lead">Entity type</th>{''.join(f'<th class="c">{e(n)}<span class="src">{e(src)}</span></th>' for _k, n, src in CHECKS)}<th class="c">Result</th></tr>
+<tr class="ctl"><th></th><th></th><th></th>
+<th><select data-k="entity" aria-label="Entity named"><option value="on">Name required</option><option value="off">Off</option></select></th>
 <th><select data-k="timely" aria-label="Timely"><option value="both">Hold past window + building</option><option value="past">Hold past window</option><option value="building">Hold already building</option><option value="off">Off</option></select></th>
 <th><select data-k="builder" aria-label="Builder research"><option value="confirmed">Builder confirmed</option><option value="named">Builder named</option><option value="off">Off</option></select></th>
 <th><select data-k="web" aria-label="Web lookup"><option value="site" title="Holds a lead whose lookup found no site of its own">Own website</option><option value="checked">Lookup run</option><option value="off">Off</option></select></th>
@@ -439,7 +444,7 @@ def render(M, built_at):
 <th><select data-k="loan" aria-label="Loan check"><option value="inplace">Loan in place holds</option><option value="intel">+ loan intel holds</option></select></th>
 <th><select data-k="parcel" aria-label="Parcel owner"><option value="off">Owner optional</option><option value="confirmed">Owner confirmed</option></select></th>
 <th><select data-k="contact" aria-label="HubSpot contact"><option value="off">Contact optional</option><option value="required">Contact required</option></select></th><th></th></tr>
-<tr class="ctl"><th></th><th></th>{''.join('<th class="heldn"></th>' for _ in CHECKS)}<th></th></tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
+<tr class="ctl"><th></th><th></th><th></th>{''.join('<th class="heldn"></th>' for _ in CHECKS)}<th></th></tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
 </div>
 <div id="tab-docs" hidden><section class="band"><div class="wrap"><h2>How each gate works</h2><p class="note">Gates run left to right; a lead must pass each one. Numbers below are read from the live rules each build.</p>
 {''.join(f'<details class="gd"{" open" if n == 0 else ""}><summary>{n+1}. {e(g["name"])} <span class="gq">{e(g["q"])}</span></summary><dl>' + ''.join(f'<dt>{e(lab)}</dt><dd>{e(g[k])}</dd>' for k, lab in DOC_FIELDS) + '</dl></details>' for n, g in enumerate(gate_docs()))}
@@ -471,13 +476,14 @@ def build(date, rebuild=False):
 
 
 def self_test():
+    ORDER_FIRST = rules()[0]["steps"][0]["id"]
     G = {"date": "2026-12-15", "rules_hash": "x", "rows": [
         {"id": "a", "builder": "A Homes", "project": "P", "step": "your approval",
          "gates": {k: {"result": "pass", "why": ""} for k in NAME}},
         {"id": "b", "builder": "B LLC", "project": "Q", "step": "held: homebuilder",
          "gates": {**{k: {"result": "pass", "why": ""} for k in NAME}, "homebuilder": {"result": "held", "why": "web: no site"}}}]}
     M, cur = model(G, {}, None)
-    assert M["clean"] == 1 and [s["id"] for s in M["steps"]][0] == "timely" and len(M["ready"]) == 1
+    assert M["clean"] == 1 and [s["id"] for s in M["steps"]][0] == ORDER_FIRST and len(M["ready"]) == 1
     hb = next(s for s in M["steps"] if s["id"] == "homebuilder")
     assert hb["held"][0][0] == "B LLC" and hb["rule"], hb
     G["rows"][1]["gates"]["homebuilder"] = {"result": "pass", "why": ""}
@@ -490,7 +496,7 @@ def self_test():
     C = checks(G, {"a": {"lots": 12}}, facts={"a": {"builder_role": "homebuilder", "gathered_on": "2026-12-15",
                                                      "checked_on": "2026-12-15", "parcel_match": "exact"}}, web={})
     a = next(z for z in C["rows"] if z[0] == "A Homes")[4]
-    assert [c[0] for c in a] == ["run", "run", "not", "run", "not", "run", "run"], a
+    assert [c[0] for c in a] == ["run", "run", "run", "not", "run", "not", "run", "run"], a
     # the page re-runs the gates left to right from per-column reason codes (Ryan, 2026-12-16: "every gate must be passed")
     assert len(next(z for z in C["rows"] if z[0] == "B LLC")[5]) == len(CHECKS)
     assert _code("homebuilder", {"result": "held", "why": "builder not confirmed (research done)"}) == "unconf"
@@ -515,7 +521,7 @@ def main():
     if a.test:
         return self_test()
     out, M = build(a.date, a.rebuild)
-    print(f"{os.path.relpath(out, ROOT)}: {M['leads']} leads, {M['clean']} pass all 5 free gates, {len(M['ready'])} ready for approval; "
+    print(f"{os.path.relpath(out, ROOT)}: {M['leads']} leads, {M['clean']} pass all {M.get('npre', 5)} free gates, {len(M['ready'])} ready for approval; "
           f"{len(M['moved'])} gate(s) moved. Publish to {URL}")
 
 

@@ -2339,6 +2339,7 @@
          "id": {
           "type": "string",
           "enum": [
+           "entity_named",
            "timely",
            "homebuilder",
            "project",
@@ -2476,6 +2477,9 @@
       "builders_tab_min_homes": {
        "type": "integer",
        "minimum": 0
+      },
+      "developers_pass": {
+       "type": "boolean"
       }
      }
     }

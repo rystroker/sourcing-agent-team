@@ -27,7 +27,7 @@ The engine is a pure function of its inputs (evaluate); main() only gathers inpu
     python3 -I scripts/gates.py --date 2026-12-15
     python3 -I scripts/gates.py --test
 Stdlib only."""
-import argparse, collections, csv, hashlib, json, os, sys
+import argparse, collections, csv, glob, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -51,6 +51,12 @@ def _map(result, shadow=False):
     return "flag" if (shadow and m == "held") else m
 
 
+def named(v):
+    """A filing field that names someone: not blank, not "Unknown / likely / possible / (..)", not a placeholder."""
+    v = re.sub(r"^plat pdf:\s*", "", (v or "").strip(), flags=re.I)
+    return bool(v) and not re.match(r"^(\(|unknown|none|n/?a\b|likely|possible|owner name)", v, re.I)
+
+
 def evaluate(lead, ctx):
     """One lead -> {gate: (result, why)} in ORDER, and its next step. Pure: everything comes in lead and ctx.
     lead: a leads.json row. ctx: contact (phone/email/hubspot/bad/''), web ('pass'/'hold'/'wait', why), tried (a finished
@@ -60,6 +66,11 @@ def evaluate(lead, ctx):
     for k in PRE:
         r, why = (g.get(k) or {}).get("result", "unknown"), (g.get(k) or {}).get("why", "not checked")
         out[k] = (_map(r, shadow=(k == "theirs" and not ctx.get("theirs_holds"))), why)
+    # Ryan, 2026-12-16 ("a"; expert panel 7 of 7): gate 0, a company or person is named on the filing (builder, builder
+    # entity, lot-deed buyer or plat owner); otherwise held until a lot deed records the buyer
+    if "entity_named" in out:
+        nm = next((v for v in [lead.get("builder", "")] + list(ctx.get("entity_names") or []) if named(v)), "")
+        out["entity_named"] = ("pass", "named: " + nm) if nm else ("held", "no company named (returns when a lot deed records the buyer)")
     w, wwhy = ctx.get("web") or ("wait", "web check not run")
     if out["homebuilder"][0] != "held":   # web presence is a check inside gate 2
         if w == "hold":
@@ -317,6 +328,8 @@ def run(date, write=True):
     HSM = {i: (r.get("hubspot") or {}).get("missing") for i, r in RL.items() if r.get("hubspot") is not None}
     import verify_queue as VQ
     FS = {f["id"]: f for f in csv.DictReader(open(VQ.STORE, encoding="utf-8"))} if os.path.exists(VQ.STORE) else {}
+    cp = sorted(p for p in glob.glob(os.path.join(ROOT, "data", "sheet-*", "consolidated.csv")) if p.split(os.sep)[-2][6:] <= date)
+    CONS = {c["lead_id"]: c for c in csv.DictReader(open(cp[-1], encoding="utf-8")) if c.get("lead_id")} if cp else {}
     rh, res, diffs = rules_hash(), [], []
     for x in L:
         if x.get("stage") == "Worked":
@@ -327,6 +340,8 @@ def run(date, write=True):
                "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
                "hubspot_missing": (HSM.get(x["id"], ["not read back yet"]) if x["id"] in APR else None),
                "owner_set": False, "theirs_holds": VR.AC["fail_holds"]}
+        cx = CONS.get(x["id"].split(";")[0]) or {}
+        ctx["entity_names"] = [cx.get("builder_entity", ""), cx.get("land_deed_buyer", ""), cx.get("plat_pdf_owner", "") or r.get("plat_owner", "")]
         f_ = FS.get(x["id"]) or {}
         same = bool(r) and f_.get("fingerprint") == VQ.fingerprint(r)   # the research ran on this filing as it stands
         ctx["builder_researched"] = same and bool((f_.get("builder_role") or "").strip())
@@ -355,7 +370,7 @@ def run(date, write=True):
 
 
 def self_test():
-    P = lambda **k: {"id": "a", "gates": {g: {"result": "pass", "why": "ok"} for g in PRE}, **k}
+    P = lambda **k: {"id": "a", "builder": "Acme Homes", "gates": {g: {"result": "pass", "why": "ok"} for g in PRE}, **k}
     C = lambda **k: {"contact": "", "web": ("pass", "site"), "tried": "", "approved": False, "hubspot_missing": None, "theirs_holds": False, **k}
     o, s = evaluate(P(), C())
     assert o["paid_lookup"][0] == "n/a" and s == "your approval", "Ryan 2026-12-16: no contact, every gate passes = Ready; no lookup before the click"
@@ -394,6 +409,8 @@ def self_test():
         na["gates"]["theirs"] = {"result": "unknown", "why": "no exact parcel: no address on record"}
         o, s = evaluate(na, C(contact="phone"))
         assert o["not_financed"][0] == "pass" and o["theirs"][0] == "pass" and s == "your approval", "Keystone: no address passes, flagged"
+    assert evaluate(P(builder=""), C(contact="phone"))[1] == "held: entity_named", "gate 0: nobody named = held"
+    assert evaluate(P(builder=""), C(contact="phone", entity_names=["", "Acme Land LLC", ""]))[1] == "your approval", "a lot-deed buyer counts"
     th = P(); th["gates"]["theirs"] = {"result": "fail", "why": "another builder"}
     assert evaluate(th, C())[0]["theirs"][0] == "flag" and evaluate(th, C(theirs_holds=True))[0]["theirs"][0] == "held"
     lf = P(); lf["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}
@@ -404,7 +421,7 @@ def self_test():
     assert o["hubspot"][0] == "pass" and s == "Pool"
     assert evaluate(P(), C(tried="none_found"))[0]["paid_lookup"][0] == "flag", "never bought twice"
     assert evaluate(P(), C(contact="phone", approved=True, hubspot_missing=[], owner_set=True))[0]["enrolled"][0] == "n/a"
-    assert ORDER[:5] == PRE and ORDER[-1] == "enrolled" and "approval" in ORDER, "order read from rules gate_engine"
+    assert ORDER[:len(PRE)] == PRE and ORDER[-1] == "enrolled" and "approval" in ORDER, "order read from rules gate_engine"
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         H = "id,builder,project,what,gate,today,engine,engine_reason,explained\n"

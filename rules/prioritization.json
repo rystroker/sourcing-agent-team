@@ -1007,6 +1007,12 @@
    "mode": "live",
    "steps": [
     {
+     "id": "entity_named",
+     "when": "before_approval",
+     "cost": "free",
+     "path": "Signal Explorer: builder, builder_entity, land_deed_buyer, plat_pdf_owner"
+    },
+    {
      "id": "timely",
      "when": "before_approval",
      "cost": "free"
@@ -1104,7 +1110,8 @@
     "local",
     "independent"
    ],
-   "builders_tab_min_homes": 1
+   "builders_tab_min_homes": 1,
+   "developers_pass": true
   }
  },
  "geography": {

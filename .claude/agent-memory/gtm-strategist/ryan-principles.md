@@ -2332,3 +2332,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-16: Builders and developers both pass gate 2 (Lead Verify Triage thread; recorded by the main trunk)
 - Quotes: "I want to see both builders and developers, is that clear?", then "a".
 - Became: land developers who are not builders pass the homebuilder gate, labeled "Developer"; Ryan chooses at approval. CLAUDE.md "What we fund" updated (it read "Land developers who are not builders are not the focus"). The gate change is the Signal Radar thread's.
+
+## 2026-12-16: Entity named is the first gate; developers pass as Developer (D-054, D-055; Signal Radar optimization thread)
+- Context: expert panel (7 of 7) via the Lead Verify Triage thread; 31 of 103 Mecklenburg plats are developer-recorded and the builder takes title a median 31.7 weeks later.
+- Quotes: "I want to see both builders and developers, is that clear?" (relayed); "a" (both changes, given here).
+- Became: D-054 gate_engine first step entity_named (63 of 542 held: nobody named); D-055 builder_evidence.developers_pass, Entity type column (Builder 233 / Developer 5 / Unknown 304). CLAUDE.md's "land developers ... not the focus" line goes to the main trunk to update.

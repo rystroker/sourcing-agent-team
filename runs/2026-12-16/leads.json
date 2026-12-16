@@ -1270,8 +1270,8 @@
 "why": "in the window, 2 days to typical first permit"
 },
 "homebuilder": {
-"result": "fail",
-"why": "a land developer"
+"result": "pass",
+"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -2083,8 +2083,8 @@
 "why": "plat in review 2026-11-05 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-29: in the window, 103 days to typical first permit"
 },
 "homebuilder": {
-"result": "fail",
-"why": "a land developer"
+"result": "pass",
+"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
 },
 "project": {
 "result": "unknown",
@@ -3206,8 +3206,8 @@
 "why": "plan approved 2026-11-04 (42 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "fail",
-"why": "a land developer"
+"result": "pass",
+"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
 },
 "project": {
 "result": "unknown",
@@ -7049,8 +7049,8 @@
 "why": "in the window, 71 days to typical approval"
 },
 "homebuilder": {
-"result": "fail",
-"why": "a land developer"
+"result": "pass",
+"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -18204,8 +18204,8 @@
 "why": "Plat recorded, past the window"
 },
 "homebuilder": {
-"result": "fail",
-"why": "a land developer"
+"result": "pass",
+"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
