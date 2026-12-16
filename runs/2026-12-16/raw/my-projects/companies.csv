@@ -18,7 +18,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 21136524448,Trilogy Investment Group,81820750,opportunity,2025-10-29,2026-05-05,2026-07-28,3,Trilogy Investment Group
 21468796524,"Stoneworks Building Group,",404745642,customer,2025-10-27,2025-10-21,2026-10-30,3,Stoneworks
 22288524114,Copper Builders,404745642,salesqualifiedlead,2025-11-03,2025-07-29,2026-08-03,1,Copper Builders
-22831272813,Dalamar Homes,404745642,opportunity,2026-11-12,2026-12-04,2026-12-15,1,Dalamar Homes
+22831272813,Dalamar Homes,404745642,opportunity,2026-11-12,2026-12-04,2026-12-16,1,Dalamar Homes
 22840992538,Crosspointe Homes,404745642,opportunity,,2026-02-17,2026-09-02,1,Crosspointe Homes
 26592600219,Newcastle Homes,404745642,opportunity,2026-08-20,2025-01-14,2026-07-21,1,Newcastle Homes
 28234484895,RCM,404745642,salesqualifiedlead,2026-12-01,,2024-08-26,0,RCM
@@ -71,7 +71,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 50526864518,Opencasa,81820750,opportunity,2026-07-23,2026-03-19,2026-08-25,2,Opencasa
 50631438935,New Peak Construction,404745642,customer,2026-08-03,2026-03-30,2026-12-09,3,New Peak Construction
 53359686689,Alpa Investments,404745642,customer,,,2026-11-12,7,Alpa Investments
-53509263397,Executive Construction Homes,81820750,opportunity,,,2026-12-14,2,Executive Construction Homes
+53509263397,Executive Construction Homes,81820750,opportunity,,,2026-12-16,2,Executive Construction Homes
 53941782843,Option One,81820750,salesqualifiedlead,2026-12-02,,2026-12-08,0,Option One
 54348801352,River North Real Estate Partners,81820750,salesqualifiedlead,2026-12-15,,2026-12-15,0,River North Real Estate Partners
 55375878957,The Beach Company,404745642,salesqualifiedlead,2026-07-28,,2026-08-14,1,The Beach Company

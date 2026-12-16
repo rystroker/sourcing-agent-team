@@ -1,5 +1,5 @@
 {
- "activity_status": "not on record: no scoreboard-raw folder",
+ "activity_status": "ok",
  "approval": {
   "approved_by": "Ryan Stroker",
   "approved_on": "2026-12-01",
@@ -26,7 +26,6 @@
  "approved": true,
  "date": "2026-12-16",
  "flags": [
-  "activity not on record: no scoreboard-raw folder",
   "mike: callbacks not on record (CB1 pull missing or capped)",
   "ben: callbacks not on record (CB1 pull missing or capped)",
   "rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)",
@@ -36,9 +35,9 @@
   "ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "7b811cb5d0722d218e739b2334a755998cf628574a241fe790e90633d6f2d62e",
+  "builder-history.csv": "e4199569a9e04fccc04c7328007985df425aaa1bdad75b5555e83e8afb58c62a",
   "launch/engage-checks.json": "5fa843a089cc84a73a0cf9d22f909665558468854219e8a0eecfa54fc1f0d549",
-  "rough-activity-hubspot.csv": "c08a2c2eb0c81fba53c3383de3144ba0c63e6dda1669b534d15b2dfcb2d88d9e"
+  "rough-activity-hubspot.csv": "959ee66e9744ea71f1677c2e21863478186da8f9b206e3b3dae4ceeac0398f15"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-16)",
  "reps": {
@@ -2551,8 +2550,8 @@
     {
      "arm": "loop",
      "builder": "TRIPLE A HOMES INC",
-     "calls": 1,
-     "calls_without_disposition": 0,
+     "calls": 2,
+     "calls_without_disposition": 1,
      "circles": [
       [
        "g",
@@ -2593,7 +2592,7 @@
      "flag": "",
      "from_warm_list": false,
      "key": "S-37037-00068|TRIPLE A HOMES INC",
-     "last_touch": "2026-12-04",
+     "last_touch": "2026-12-16",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-04",
      "loop_summary": {
@@ -2706,7 +2705,7 @@
      "status": "filled",
      "steps_done": 2,
      "texts": 0,
-     "touches": 3,
+     "touches": 4,
      "type": "plat recorded",
      "why": "plat recorded 2026-04-13 (232 days ago), 9 lots"
     },

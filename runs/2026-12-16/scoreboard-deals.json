@@ -208,7 +208,7 @@
    "hold": null,
    "days_in_stage": 5,
    "stuck": false,
-   "stuck_over": 18
+   "stuck_over": 22
   },
   {
    "deal_id": "64519460970",
@@ -260,7 +260,7 @@
    "hold": null,
    "days_in_stage": 34,
    "stuck": true,
-   "stuck_over": 18
+   "stuck_over": 22
   },
   {
    "deal_id": "61624390814",
@@ -312,33 +312,7 @@
    "hold": null,
    "days_in_stage": 5,
    "stuck": false,
-   "stuck_over": 18
-  },
-  {
-   "deal_id": "69493541947",
-   "deal": "HDI_VCI_KNX",
-   "stage_id": "1322133851",
-   "stage": "Capital Review",
-   "owner_id": "81820750",
-   "amount": 6300000.0,
-   "requested_loan_amount": 6300000.0,
-   "units": 217.0,
-   "lots": 217.0,
-   "next_step": null,
-   "close_date": "2027-01-30",
-   "lost_reason": null,
-   "lost_note": null,
-   "former_stage": "Capital Review",
-   "entered_stage": "2026-12-11",
-   "created": "2026-12-11",
-   "submitted": "2026-12-11",
-   "capital_review": "2026-12-11",
-   "loi": null,
-   "lost": null,
-   "hold": null,
-   "days_in_stage": 5,
-   "stuck": false,
-   "stuck_over": 28
+   "stuck_over": 22
   },
   {
    "deal_id": "69881774736",
@@ -364,7 +338,33 @@
    "hold": null,
    "days_in_stage": 1,
    "stuck": false,
-   "stuck_over": 18
+   "stuck_over": 22
+  },
+  {
+   "deal_id": "69493541947",
+   "deal": "HDI_VCI_KNX",
+   "stage_id": "1158225588",
+   "stage": "New Submission",
+   "owner_id": "81820750",
+   "amount": 6300000.0,
+   "requested_loan_amount": 6300000.0,
+   "units": 217.0,
+   "lots": 217.0,
+   "next_step": null,
+   "close_date": "2027-01-30",
+   "lost_reason": null,
+   "lost_note": null,
+   "former_stage": "New Submission",
+   "entered_stage": "2026-12-16",
+   "created": "2026-12-11",
+   "submitted": "2026-12-16",
+   "capital_review": "2026-12-11",
+   "loi": null,
+   "lost": null,
+   "hold": null,
+   "days_in_stage": 0,
+   "stuck": false,
+   "stuck_over": 22
   }
  ],
  "cohort": [
@@ -2651,8 +2651,8 @@
   {
    "deal_id": "69493541947",
    "deal": "HDI_VCI_KNX",
-   "stage_id": "1322133851",
-   "stage": "Capital Review",
+   "stage_id": "1158225588",
+   "stage": "New Submission",
    "owner_id": "81820750",
    "amount": 6300000.0,
    "requested_loan_amount": 6300000.0,
@@ -2662,15 +2662,15 @@
    "close_date": "2027-01-30",
    "lost_reason": null,
    "lost_note": null,
-   "former_stage": "Capital Review",
-   "entered_stage": "2026-12-11",
+   "former_stage": "New Submission",
+   "entered_stage": "2026-12-16",
    "created": "2026-12-11",
-   "submitted": "2026-12-11",
+   "submitted": "2026-12-16",
    "capital_review": "2026-12-11",
    "loi": null,
    "lost": null,
    "hold": null,
-   "days_in_stage": 5
+   "days_in_stage": 0
   },
   {
    "deal_id": "69881774736",
@@ -2707,7 +2707,7 @@
    "lost": 61,
    "hold": 12,
    "lost_with_reason": 60,
-   "still_new_submission": 4,
+   "still_new_submission": 5,
    "median_days_sub_to_cr": 0,
    "median_days_cr_to_loi": 2,
    "median_days_sub_to_loi": 6
@@ -2773,8 +2773,8 @@
     "lost": 15,
     "hold": 3,
     "lost_with_reason": 14,
-    "still_new_submission": 3,
-    "median_days_sub_to_cr": 0,
+    "still_new_submission": 4,
+    "median_days_sub_to_cr": 4,
     "median_days_cr_to_loi": 0,
     "median_days_sub_to_loi": 5
    },
@@ -2794,7 +2794,7 @@
   }
  },
  "stage_median_days": {
-  "New Submission": 9,
+  "New Submission": 11,
   "Capital Review": 14
  },
  "late_stage_days": 45,
@@ -2803,5 +2803,5 @@
   "submitted_cohort": 97
  },
  "truncated": false,
- "pulled_at": "2026-12-16T10:37:07Z"
+ "pulled_at": "2026-12-16T15:24:36Z"
 }

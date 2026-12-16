@@ -79,7 +79,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-16",
- "generated_at": "2026-12-16T05:56:46-05:00",
+ "generated_at": "2026-12-16T10:25:55-05:00",
  "previous_run": "2026-12-15",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -177,7 +177,7 @@
    {
     "deal_id": "69493541947",
     "deal": "HDI_VCI_KNX",
-    "stage": "Capital Review",
+    "stage": "New Submission",
     "owner": "Michael Lipman",
     "entered": "2026-12-11",
     "companies": [
@@ -261,17 +261,6 @@
     "ever_engaged": true
    },
    {
-    "deal": "HDI_VCI_KNX",
-    "stage": "Capital Review",
-    "owner": "Michael Lipman",
-    "entered": "2026-12-11",
-    "companies": [
-     "Home Development Inc."
-    ],
-    "company_engaged_dates": [],
-    "ever_engaged": false
-   },
-   {
     "deal": "WickendenPartners_Facility_CLT",
     "stage": "New Submission",
     "owner": "Michael Lipman",
@@ -309,6 +298,17 @@
      "2026-12-14"
     ],
     "ever_engaged": true
+   },
+   {
+    "deal": "HDI_VCI_KNX",
+    "stage": "New Submission",
+    "owner": "Michael Lipman",
+    "entered": "2026-12-16",
+    "companies": [
+     "Home Development Inc."
+    ],
+    "company_engaged_dates": [],
+    "ever_engaged": false
    }
   ],
   "from_builders_ever_engaged": 4,
@@ -333,9 +333,9 @@
   "arms": {
    "loop": {
     "builders": 24,
-    "touches": 48,
+    "touches": 49,
     "emails_sent": 28,
-    "calls_logged": 20,
+    "calls_logged": 21,
     "calls_spoken": 5,
     "replied": 3,
     "met": 0,
@@ -367,9 +367,9 @@
   "comparison": null,
   "comparison_note": "too early to compare: loop 24, control 27 builders; needs 120 in each arm",
   "call_exit": {
-   "connect_rate": 0.25,
+   "connect_rate": 0.23809523809523808,
    "below_exit": false,
-   "calls_logged": 20
+   "calls_logged": 21
   },
   "call_exit_rule": "logged calls connect below 1 in 20 (spoken = Connected or Verified Contact); flag needs at least 20 logged calls",
   "pulls_missing": [],
@@ -399,18 +399,18 @@
      "replies": null
     },
     "week_to_date": {
-     "emails_sent": 15,
+     "emails_sent": 16,
      "emails_bounced": 0,
      "calls_outbound": 6,
      "calls_inbound": 1,
      "calls_texted": null,
      "meetings": 0,
-     "touches": 21,
+     "touches": 22,
      "email_replies": 2,
      "call_replies_connected": null,
      "new_builders": 6,
      "engaged_entered": 3,
-     "submissions": 1,
+     "submissions": 2,
      "capital_review": 0,
      "replies": null
     },
@@ -426,18 +426,18 @@
      "call_replies_connected": 0,
      "new_builders": 3,
      "engaged_entered": 2,
-     "submissions": 2,
+     "submissions": 1,
      "capital_review": 2,
      "replies": 4
     },
     "month_to_date": {
-     "emails_sent": 78,
+     "emails_sent": 79,
      "emails_bounced": 0,
      "calls_outbound": 10,
      "calls_inbound": 2,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 88,
+     "touches": 89,
      "email_replies": 7,
      "call_replies_connected": null,
      "new_builders": 14,
@@ -620,26 +620,26 @@
      "new_builders": 3,
      "replies": 4,
      "engaged_entered": 2,
-     "submissions": 2,
+     "submissions": 1,
      "capital_review": 2
     },
     {
      "week_start": "2026-12-14",
      "week_end": "2026-12-16",
      "partial": true,
-     "emails_sent": 15,
+     "emails_sent": 16,
      "emails_bounced": 0,
      "calls_outbound": 6,
      "calls_inbound": 1,
      "calls_texted": null,
      "meetings": 0,
-     "touches": 21,
+     "touches": 22,
      "email_replies": 2,
      "call_replies_connected": null,
      "new_builders": 6,
      "replies": null,
      "engaged_entered": 3,
-     "submissions": 1,
+     "submissions": 2,
      "capital_review": 0
     }
    ],
@@ -1371,11 +1371,11 @@
     {
      "builder": "Anchor Loans",
      "company_id": "17682212985",
-     "touches": 16,
+     "touches": 17,
      "calls": 0,
      "texts_logged_as_calls": 0,
      "first_in_window": "2026-11-16",
-     "last_touch": "2026-12-15",
+     "last_touch": "2026-12-16",
      "next_touch_due": "call now (3 more call(s))",
      "status": "calls short",
      "new_builder_in_window": false
@@ -1383,11 +1383,11 @@
     {
      "builder": "Executive Construction Homes",
      "company_id": "60790990962",
-     "touches": 20,
+     "touches": 21,
      "calls": 0,
      "texts_logged_as_calls": 0,
      "first_in_window": "2026-11-16",
-     "last_touch": "2026-12-14",
+     "last_touch": "2026-12-16",
      "next_touch_due": "call now (3 more call(s))",
      "status": "calls short",
      "new_builder_in_window": false
@@ -1395,11 +1395,11 @@
     {
      "builder": "Executive Construction Homes",
      "company_id": "53509263397",
-     "touches": 22,
+     "touches": 23,
      "calls": 0,
      "texts_logged_as_calls": 0,
      "first_in_window": "2026-11-16",
-     "last_touch": "2026-12-14",
+     "last_touch": "2026-12-16",
      "next_touch_due": "call now (3 more call(s))",
      "status": "calls short",
      "new_builder_in_window": false
@@ -1438,7 +1438,7 @@
     "2026-11-23": 45,
     "2026-11-30": 71,
     "2026-12-07": 47,
-    "2026-12-14": 14
+    "2026-12-14": 16
    },
    "last_14_days": {
     "window": [
@@ -1454,7 +1454,7 @@
      "Busy": 1,
      "Number not in service": 1
     },
-    "emails_sent": 53,
+    "emails_sent": 54,
     "email_replies": 3,
     "sources": {
      "calls": "K2",
@@ -1514,13 +1514,13 @@
      "replies": null
     },
     "week_to_date": {
-     "emails_sent": 15,
+     "emails_sent": 16,
      "emails_bounced": 0,
-     "calls_outbound": 11,
+     "calls_outbound": 12,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 6,
-     "touches": 26,
+     "touches": 28,
      "email_replies": 12,
      "call_replies_connected": null,
      "new_builders": 1,
@@ -1546,13 +1546,13 @@
      "replies": 16
     },
     "month_to_date": {
-     "emails_sent": 64,
+     "emails_sent": 65,
      "emails_bounced": 0,
-     "calls_outbound": 29,
+     "calls_outbound": 30,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 12,
-     "touches": 93,
+     "touches": 95,
      "email_replies": 29,
      "call_replies_connected": null,
      "new_builders": 10,
@@ -1742,13 +1742,13 @@
      "week_start": "2026-12-14",
      "week_end": "2026-12-16",
      "partial": true,
-     "emails_sent": 15,
+     "emails_sent": 16,
      "emails_bounced": 0,
-     "calls_outbound": 11,
+     "calls_outbound": 12,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 6,
-     "touches": 26,
+     "touches": 28,
      "email_replies": 12,
      "call_replies_connected": null,
      "new_builders": 1,
@@ -2220,18 +2220,6 @@
      "new_builder_in_window": false
     },
     {
-     "builder": "Triple A Homes",
-     "company_id": "25182864790",
-     "touches": 3,
-     "calls": 1,
-     "texts_logged_as_calls": 0,
-     "first_in_window": "2026-12-04",
-     "last_touch": "2026-12-04",
-     "next_touch_due": "now (3 more touch(es), 2 call(s))",
-     "status": "touches short",
-     "new_builder_in_window": false
-    },
-    {
      "builder": "Banner Residential",
      "company_id": "38656436226",
      "touches": 4,
@@ -2289,6 +2277,18 @@
      "texts_logged_as_calls": 0,
      "first_in_window": "2026-11-23",
      "last_touch": "2026-12-15",
+     "next_touch_due": "now (2 more touch(es), 1 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Triple A Homes",
+     "company_id": "25182864790",
+     "touches": 4,
+     "calls": 2,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-12-04",
+     "last_touch": "2026-12-16",
      "next_touch_due": "now (2 more touch(es), 1 call(s))",
      "status": "touches short",
      "new_builder_in_window": false
@@ -2432,18 +2432,6 @@
      "fell_behind_yesterday": false
     },
     {
-     "builder": "Dalamar Homes",
-     "company_id": "22831272813",
-     "touches": 7,
-     "calls": 1,
-     "texts_logged_as_calls": 0,
-     "first_in_window": "2026-11-16",
-     "last_touch": "2026-12-04",
-     "next_touch_due": "call now (2 more call(s))",
-     "status": "calls short",
-     "new_builder_in_window": false
-    },
-    {
      "builder": "L&L Construction Group",
      "company_id": "59071986784",
      "touches": 7,
@@ -2480,6 +2468,18 @@
      "new_builder_in_window": false
     },
     {
+     "builder": "Dalamar Homes",
+     "company_id": "22831272813",
+     "touches": 8,
+     "calls": 1,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-12-16",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
      "builder": "Avenue One",
      "company_id": "60370376830",
      "touches": 11,
@@ -2508,7 +2508,7 @@
    "new_builder_names_window": [
     "impression homes (charlotte nc)"
    ],
-   "last_call_logged": "2026-12-15",
+   "last_call_logged": "2026-12-16",
    "incoming_emails_all_companies_by_week": {
     "2026-10-05": 50,
     "2026-10-12": 65,
@@ -2520,7 +2520,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 24
+    "2026-12-14": 25
    },
    "last_14_days": {
     "window": [
@@ -2528,16 +2528,16 @@
      "2026-12-16"
     ],
     "days": 14,
-    "calls_outbound": 26,
+    "calls_outbound": 27,
     "calls_connected": 7,
-    "connect_rate_pct": 27,
+    "connect_rate_pct": 26,
     "outcomes": {
      "Left voicemail": 10,
-     "No answer": 8,
+     "No answer": 9,
      "Connected": 7,
      "Wrong number": 1
     },
-    "emails_sent": 52,
+    "emails_sent": 53,
     "email_replies": 26,
     "sources": {
      "calls": "K2",
