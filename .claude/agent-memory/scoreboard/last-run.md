@@ -30,3 +30,5 @@ Update: 2026-12-14 third refresh (17:07-17:10 ET, build 17:10; requested mid-day
 Update: 2026-12-15 mid-day refresh (11:30 ET build; requested full refresh before app republish; not committed). Tails from 2026-12-10; Ben B1/B4 pulled in full (footers moved 85 to 86, 14 to 18).
 
 Update: last run **2026-12-16** (Tuesday, unattended cloud run; previous 2026-12-15; not committed). WSTART 2026-10-19, CSTART 2026-11-30. cp -r 12-15 raw, tails from 2026-12-11, ARM list 56 ids reused (all covered by cadence-arms/rough-state).
+
+Update: 2026-12-16 afternoon refresh (14:14 ET build; requested data refresh; not committed). Tails from 2026-12-14 re-pulled over the existing raw dir; ARM list 56 ids reused; B1/B4 footers unchanged.
