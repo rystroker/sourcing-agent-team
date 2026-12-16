@@ -307,7 +307,8 @@ def self_test():
     if "lot_count" in GE.get("ready_requires", []):
         nl = P(); nl["gates"]["project"] = {"result": "unknown", "why": "lot count not on record"}
         o, s = evaluate(nl, C(contact="phone"))
-        assert o["approval"][1] == "lot count first" and s == "waiting on lot count", "no lot count: not offered for approval (D-040 pilot)"
+        assert s == ("held: project" if GE.get("lots_source_only") else "waiting on lot count") and o["approval"][0] == "n/a", \
+            "no lot count: not offered for approval (D-040 pilot); held when the Signal Explorer is the only source"
     assert len(rules_hash()) == 12
     print("gates self-test: 19 passed")
 
