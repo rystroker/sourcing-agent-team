@@ -3,17 +3,6 @@
 "triage": "runs/2026-12-16/radar-triage.json",
 "rows": [
 {
-"id": "pi:10009651",
-"builder": "W & W Builders (Craig Weinstock)",
-"project": "Riverside Terrace Sec 6",
-"loan": "CLEAR",
-"lender": "",
-"checked_on": "2026-12-09",
-"web": "hold",
-"where": "Radar",
-"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
-},
-{
 "id": "pi:10020720",
 "builder": "Riverway Homes",
 "project": "Estates at Knoll Street replat no 1",
@@ -143,17 +132,6 @@
 "why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
 },
 {
-"id": "pi:10083168",
-"builder": "AISLA LLC",
-"project": "Aisla Villas",
-"loan": "CLEAR",
-"lender": "no loan on the site or for the entity since Jan 2025",
-"checked_on": "2026-12-09",
-"web": "wait",
-"where": "Radar",
-"why": "web presence not checked yet: looked up on the next release run, then the loan check"
-},
-{
 "id": "pi:10314658",
 "builder": "Risewell Homes",
 "project": "The Canopies Sec 6",
@@ -168,6 +146,28 @@
 "id": "pi:10314669",
 "builder": "Gracepoint Homes",
 "project": "Kresston Sec 14",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Radar",
+"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
+},
+{
+"id": "pi:1451165",
+"builder": "Silver Hill Homes",
+"project": "Yellowstone Farm",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "pass",
+"where": "Radar",
+"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
+},
+{
+"id": "pi:1454240",
+"builder": "SR Homes",
+"project": "Mckinley Crossing At Lanier",
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-14",
@@ -388,33 +388,11 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
-"id": "pi_raleigh:10639132",
-"builder": "Phil Stone Homes",
-"project": "GOVERNORS CLUB STONEBROOK",
-"loan": "CLEAR",
-"lender": "no loan for the entity since Jun 2025",
-"checked_on": "2026-12-09",
-"web": "hold",
-"where": "Radar",
-"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
-},
-{
 "id": "pi_raleigh:10699066",
 "builder": "Tiara Homes",
 "project": "Hickory Mountain Reserve First Plat 7-27-2026",
 "loan": "CLEAR",
 "lender": "",
-"checked_on": "2026-12-09",
-"web": "hold",
-"where": "Radar",
-"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
-},
-{
-"id": "pi_raleigh:11271190",
-"builder": "LAMCO CUSTOM BUILDERS LLC",
-"project": "Bella Brook Place",
-"loan": "CLEAR",
-"lender": "no loan on the site; Lamco's only loan since 2025 is United Community Bank in Montgomery County, superseded",
 "checked_on": "2026-12-09",
 "web": "hold",
 "where": "Radar",
@@ -451,17 +429,6 @@
 ]
 },
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
-},
-{
-"id": "pi_raleigh:1408173",
-"builder": "Hayden Marshburn Custom Homes LLC",
-"project": "3636 BAILEY MEADOWS DR",
-"loan": "CLEAR",
-"lender": "no loan on record for the entity since Jun 2024",
-"checked_on": "2026-12-09",
-"web": "wait",
-"where": "Radar",
-"why": "web presence not checked yet: looked up on the next release run, then the loan check"
 },
 {
 "id": "pi_raleigh:1408175",
@@ -667,6 +634,17 @@
 ]
 },
 {
+"id": "pi_raleigh:484100",
+"builder": "Habitech Builders",
+"project": "DSLC  - 3616 LOUISBURY ROAD",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Radar",
+"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
+},
+{
 "id": "pi_raleigh:484236",
 "builder": "SHAIL CONSTRUCTION LLC",
 "project": "DSLC - Carolina Pines Multi-Family",
@@ -688,15 +666,15 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
-"id": "pi_raleigh:484350",
-"builder": "CLEAR CONSTRUCTION GROUP LLC",
-"project": "DSLC - 1013 GARDNER STREET",
+"id": "pi_raleigh:484340",
+"builder": "ENVISION HOMES, LLC",
+"project": "DSLC - ENCLAVE AT DREWRY HILLS",
 "loan": "CLEAR",
-"lender": "land acquisition loan only: Anchor Loans $420K on 1013 Gardner St (purchase, open past 2026-07-01 maturity); no construction loan",
+"lender": "",
 "checked_on": "2026-12-09",
-"web": "hold",
+"web": "pass",
 "where": "Radar",
-"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
 },
 {
 "id": "pi_raleigh:504993",
@@ -794,6 +772,24 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
+"id": "x80e4cc841e",
+"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+"project": "Providence Road Subdivision",
+"loan": "NO ADDRESS",
+"lender": "First National Bank",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check NO ADDRESS",
+"site_code": "NL-B32E8157",
+"builder_on_board": "PINNACLE HOMES USA",
+"hubspot": {
+"company_id": "39090660132",
+"lead_id": "615236986120",
+"missing": []
+}
+},
+{
 "id": "pi:11529258",
 "builder": "Giddens Homes",
 "project": "Scofield Farms Phase 2",
@@ -802,7 +798,7 @@
 "checked_on": "2026-12-09",
 "web": "pass",
 "where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
+"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
 "site_code": "NL-4DF1C0C8",
 "builder_on_board": "Giddens Homes",
 "hubspot": {
@@ -820,7 +816,7 @@
 "checked_on": "2026-12-11",
 "web": "pass",
 "where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
+"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
 "site_code": "NL-62122EC3",
 "builder_on_board": "Veer Homes",
 "hubspot": {
@@ -838,7 +834,7 @@
 "checked_on": "2026-12-09",
 "web": "pass",
 "where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
+"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
 "site_code": "NL-0A998F1F",
 "builder_on_board": "Mangum Design-Build",
 "hubspot": {
