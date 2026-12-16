@@ -2335,8 +2335,8 @@
 "why": "parcel owner HOLLISTER HOUSTON INVESTMENTS LP not tied to the builder"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -3870,8 +3870,8 @@
 "why": "no exact parcel: 9426 Brief Rd, Mecklenburg County, NC"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -4223,8 +4223,8 @@
 "why": "parcel owner JOESPH KOEHLER not tied to the builder"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -6755,16 +6755,26 @@
 "why": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
 "value": "yes",
 "source": "hubspot domain"
 },
-"unlock": null,
-"unlock_row": null,
+"unlock": 1,
+"unlock_row": {
+"order": 1,
+"id": "pi_raleigh:484340",
+"builder": "ENVISION HOMES, LLC",
+"project": "DSLC - ENCLAVE AT DREWRY HILLS",
+"metro": "Raleigh",
+"window": "Plan filed: land development loan coming",
+"loan": "CLEAR",
+"suggest": "Verify",
+"why": "no contact on record; loan CLEAR"
+},
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -11088,8 +11098,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -11148,8 +11158,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -13498,8 +13508,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -13619,8 +13629,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -15247,8 +15257,8 @@
 "why": "parcel owner TARA HELLER not tied to the builder"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -15548,8 +15558,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -18153,8 +18163,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -18214,8 +18224,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -18275,9 +18285,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "NO ADDRESS",
 "checks": [

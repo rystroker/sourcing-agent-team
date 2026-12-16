@@ -352,11 +352,9 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -3468,8 +3466,7 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan",
-"HubSpot"
+"Keenan"
 ]
 },
 "placed": "",
@@ -3530,8 +3527,7 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan",
-"HubSpot"
+"Keenan"
 ]
 },
 "placed": "",
@@ -3831,11 +3827,9 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -4204,11 +4198,9 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -4697,11 +4689,9 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -4761,11 +4751,9 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -4999,11 +4987,9 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -5965,11 +5951,9 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",

@@ -71,17 +71,24 @@ def evaluate(lead, ctx):
     c = ctx.get("contact") or ""
     out["contact_on_file"] = ("pass", {"phone": "a phone on file", "email": "a deliverable email on file", "hubspot": "a HubSpot contact"}[c]) \
         if c in ("phone", "email", "hubspot") else ("flag", "every email flagged" if c == "bad" else "none on file (HubSpot checked first)")
+    # Ryan, 2026-12-16: "run the paid lookup only all other tests have passed, but we are missing contact Info. This happens
+    # In the Signal Radar, and Is the last step before It can be released to the Allocation Pool": the lookup comes after
+    # your click, only when every gate passes and no contact is on file (rules gate_engine.steps: paid_lookup after approval)
+    lookup_ok = allpass and not held
+    flags = ", ".join(k for k in PRE if out[k][0] == "flag")
     if held:
         out["paid_lookup"] = ("n/a", "held at " + held[0])
     elif out["contact_on_file"][0] == "pass":
         out["paid_lookup"] = ("n/a", "contact already on file")
     elif ctx.get("tried"):
         out["paid_lookup"] = ("flag" if ctx["tried"] != "found" else "pass", "lookup done: " + ctx["tried"])
-    elif allpass:
-        out["paid_lookup"] = ("wait", "eligible: gates 1-5 pass, none on file")
+    elif not lookup_ok:
+        out["paid_lookup"] = ("n/a", "waits until every gate passes: " + flags)
+    elif not ctx.get("approved"):
+        out["paid_lookup"] = ("n/a", "after your approval: every gate passes, none on file")
     else:
-        out["paid_lookup"] = ("n/a", "waits until gates 1-5 pass: " + ", ".join(k for k in PRE if out[k][0] == "flag"))
-    reach = out["contact_on_file"][0] == "pass" or out["paid_lookup"][0] == "pass"
+        out["paid_lookup"] = ("wait", "eligible: approved, every gate passes, none on file")
+    reach = out["contact_on_file"][0] == "pass" or out["paid_lookup"][0] == "pass" or lookup_ok
     # the main trunk, 2026-12-15: no approved lead waits for a web lookup. A lead is offered for approval only once its web
     # check has run (pass, or checked and inconclusive); one never looked up waits on the web check first
     web_unrun = w == "wait" and not str(wwhy).startswith("checked")
@@ -109,6 +116,8 @@ def evaluate(lead, ctx):
         out["hubspot"] = ("n/a", "runs after approval")
     elif out["project"][0] == "held":
         out["hubspot"] = ("n/a", "held at project")
+    elif out["paid_lookup"][0] == "wait":
+        out["hubspot"] = ("n/a", "after the contact lookup")
     elif hm:
         out["hubspot"] = ("flag", "Needs HubSpot: " + ", ".join(hm))
     else:
@@ -224,7 +233,12 @@ def self_test():
     P = lambda **k: {"id": "a", "gates": {g: {"result": "pass", "why": "ok"} for g in PRE}, **k}
     C = lambda **k: {"contact": "", "web": ("pass", "site"), "tried": "", "approved": False, "hubspot_missing": None, "theirs_holds": False, **k}
     o, s = evaluate(P(), C())
-    assert o["paid_lookup"][0] == "wait" and s == "paid lookup", (o, s)
+    assert o["paid_lookup"][0] == "n/a" and s == "your approval", "Ryan 2026-12-16: no contact, every gate passes = Ready; no lookup before the click"
+    o, s = evaluate(P(), C(approved=True, hubspot_missing=["contact"]))
+    assert o["paid_lookup"][0] == "wait" and s == "paid lookup" and o["hubspot"][0] == "n/a", "after the click: the lookup is the last step before release"
+    fl = P(); fl["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}
+    o, s = evaluate(fl, C(approved=True, hubspot_missing=["contact"]))
+    assert o["paid_lookup"][0] == "n/a", "a gate not passed: never bought, even after the click"
     o, s = evaluate(P(), C(contact="hubspot"))
     assert o["paid_lookup"][0] == "n/a" and s == "your approval", "HubSpot checked first: no lookup bought"
     o, s = evaluate(P(), C(web=("hold", "no site")))

@@ -297,6 +297,10 @@
   {
    "id": "D-047",
    "line": "No agent asks Ryan to decide one builder. Questions to Ryan are about something repeatable that affects more than one builder. A builder that fails a gate does not progress: load_picks refuses a pick whose HubSpot company is already in a Rough, that has no HubSpot company, or whose project is not loan-screened, and lists it under problems. (D-047)"
+  },
+  {
+   "id": "D-048",
+   "line": "The gate engine is the one path for every lead (intake.gate_engine.mode live; the remaining 3 clean days per gate waived on Ryan's word). Ready = passes the gates plus D-043/D-045; approval = Ryan's click only (D-046). The paid contact lookup (Elementix, cap 25 a day) runs after the click, only when every gate passes and no contact is on file, as the last step before release to the Allocation Pool. The release never loads a lead the engine holds; scripts/unlock_queue.py buys only leads at engine step 'paid lookup'. 'Waiting on data' is the Lead Verify Triage thread's daily research queue. (D-048)"
   }
  ]
 }

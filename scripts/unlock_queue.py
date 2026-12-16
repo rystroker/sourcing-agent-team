@@ -169,6 +169,16 @@ def main():
     if not os.path.exists(lp):
         print(f"no runs/{a.date}/leads.json: run scripts/leads.py --date {a.date} first"); return 1
     q = sorted((x["unlock_row"] for x in json.load(open(lp, encoding="utf-8"))["leads"] if x.get("unlock")), key=lambda r: r["order"])
+    # Ryan, 2026-12-16: "run the paid lookup only all other tests have passed, but we are missing contact Info ... the last
+    # step before It can be released to the Allocation Pool". With the gate engine live, only a lead it puts at step
+    # "paid lookup" (approved, every gate passes, no contact on file) is bought
+    GE = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["intake"].get("gate_engine", {})
+    gp = os.path.join(ROOT, "runs", a.date, "gates.json")
+    if GE.get("mode") == "live":
+        if not os.path.exists(gp):
+            print(f"no runs/{a.date}/gates.json: run scripts/gates.py --date {a.date} first (the engine decides lookups)"); return 1
+        ok = {g["id"] for g in json.load(open(gp, encoding="utf-8"))["rows"] if g.get("step") == "paid lookup"}
+        q = [dict(r, order=n) for n, r in enumerate((r for r in q if r["id"] in ok), 1)]
     d = os.path.join(ROOT, "runs", a.date)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "unlock-queue.csv"), "w", newline="", encoding="utf-8") as f:

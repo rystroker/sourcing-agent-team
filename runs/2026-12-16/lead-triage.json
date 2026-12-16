@@ -2322,11 +2322,9 @@
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -3838,10 +3836,8 @@
 "verify_codes": "LOTS_UNKNOWN",
 "contact": {
 "phone": false,
-"email": true,
-"src": [
-"HubSpot"
-]
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -4187,11 +4183,9 @@
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
 "contact": {
-"phone": true,
+"phone": false,
 "email": false,
-"src": [
-"HubSpot"
-]
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -6704,11 +6698,9 @@
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "Radar",
 "placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
@@ -10934,10 +10926,8 @@
 "verify_codes": "NOT_A_BUILDER",
 "contact": {
 "phone": false,
-"email": true,
-"src": [
-"HubSpot"
-]
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -10995,10 +10985,8 @@
 "verify_codes": "NOT_A_BUILDER",
 "contact": {
 "phone": false,
-"email": true,
-"src": [
-"HubSpot"
-]
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -13291,11 +13279,9 @@
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -13410,11 +13396,9 @@
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -14977,11 +14961,9 @@
 "verify_fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "Radar",
 "placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
@@ -15279,11 +15261,9 @@
 "verify_fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot"
-]
+"phone": false,
+"email": false,
+"src": []
 },
 "placed": "",
 "placed_why": "",
@@ -17799,9 +17779,9 @@
 "loan_note": "checked 2026-12-09",
 "loan_detail": "Elementix, checked 2026-12-09 (four checks): where = 5010 FM 2218 Rd matched in Elementix; no mortgage recorded at the address since 2024-01; 0 construction loans. Builder-entity and related-entity mortgages not screened.",
 "lots_source": "Keenan's sheet",
-"verify": "",
+"verify": "Reconsider",
 "verify_fixes": "",
-"verify_codes": "",
+"verify_codes": "NOT_A_BUILDER",
 "contact": {
 "phone": false,
 "email": false,
@@ -17857,9 +17837,9 @@
 "loan_note": "checked 2026-12-09",
 "loan_detail": "Elementix, checked 2026-12-09: NO DATA: Wake County has no mortgage records in Elementix, so no loan check is possible (1500 Sweetwater Ln, Wake County); address not queried. 0 construction loans found (none visible).",
 "lots_source": "Keenan's sheet",
-"verify": "",
+"verify": "Approve",
 "verify_fixes": "",
-"verify_codes": "",
+"verify_codes": "OK",
 "contact": {
 "phone": false,
 "email": false,
@@ -17915,9 +17895,9 @@
 "loan_note": "checked 2026-12-09",
 "loan_detail": "Elementix, checked 2026-12-09: address given but did not match in Elementix (no recorded documents at it), no lat/long: no site-level check possible",
 "lots_source": "",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
+"verify": "Clear path",
+"verify_fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "contact": {
 "phone": false,
 "email": false,

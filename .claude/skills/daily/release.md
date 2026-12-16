@@ -44,9 +44,11 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
   project names counts as on the project). Note starts "builder-level check (site not testable)". Entity not found → NO ADDRESS.
 
 ## 3. Load, then ③ paid contacts
-- `python3 -I scripts/load_approved.py --date <today> --merge`, then `python3 -I scripts/leads.py --date <today>`, then
-  `python3 -I scripts/unlock_queue.py --date <today>`: the queue holds only approved leads whose web check passed and whose
-  loan is CLEAR / NO ADDRESS / NO DATA, oldest approval first, never one already looked up.
+- `python3 -I scripts/leads.py --date <today>` and `python3 -I scripts/gates.py --date <today>` (the gate engine, live: the
+  one gating process; Ryan, 2026-12-16), then `python3 -I scripts/load_approved.py --date <today> --merge` (a lead the
+  engine holds is never loaded), `leads.py` and `gates.py` again, then `python3 -I scripts/unlock_queue.py --date <today>`:
+  the queue holds only leads the engine puts at step "paid lookup": approved by Ryan, every gate passes, no contact on
+  file ("the last step before It can be released to the Allocation Pool"), never one already looked up.
 - For each queued lead (cap 25 a day, `scripts/tool_guard.py`): Elementix `search` (entity) → `get_entity_associated_people`
   → the officer per `intake.contacts.officer` → `get_contact_status` (free); already unlocked → `get_contact_info` (free);
   else `submit_contact_enrichment` then `get_contact_info`. A contact under a common name must match the builder.
