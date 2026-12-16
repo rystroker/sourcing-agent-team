@@ -35,7 +35,7 @@ pi_raleigh:10639132,Phil Stone Homes,Clear path,,,BUILDER_UNCONFIRMED,Confirm th
 pi:11529161,PHAU - LARIAT 108 LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:10025647,AZ Homes LLC (Mohammad Albitar),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:10025688,D&KW Properties I LLC (plat owner),Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:10022686,SFA Caywood No 2 LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),
+pi:10022686,SFA Caywood No 2 LLC,Approve,,,OK,,
 pi:7080990,Lakhany family (LK POP Holdings / Lakhany Holdings),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:2714205,Marius Covaci,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:7080904,Pelican Builders,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
@@ -301,13 +301,3 @@ pi:10009978,MTY Builders,Approve,,,OK,,NO_CONTACT;NO_ADDRESS
 pi_raleigh:10639127,FITCH CREATIONS INC,Approve,,,OK,,NO_CONTACT;NO_ADDRESS
 pi_raleigh:505808,UPRIGHT BUILDERS,Approve,,,OK,,NO_CONTACT
 pi:10025376,Houston Business Development Inc,Reconsider,,,NOT_A_BUILDER,,
-pi:6592135,Platinum Gymkhana LP,Reconsider,,,NOT_A_BUILDER,,not a home-building project (project name)
-pi_raleigh:505582,SATTERWHITE CONSTRUCTION INC,Approve,,,OK,,NO_CONTACT
-pi:12717170; pi:10113830,"Santa Rita KC, LLC",Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),NO_CONTACT;NO_ADDRESS
-pi:10025301,KA Housing & Development LLC,Reconsider,,,NOT_A_BUILDER,,
-pi:6733013,Ramulus LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT;NO_ADDRESS
-pi:10025314,Urban Arc Properties LLC (plat owner),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi:10025420,Landroad Construction LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi:10025070,Ceballos Construction LLC,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:10021720,Brown Investment Group 23,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi:10025245,Contempo Builder,Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR,"Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",NO_CONTACT

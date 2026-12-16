@@ -10,9 +10,9 @@
 "waiting on lot count": 22,
 "held: project": 20,
 "waiting on homebuilder": 17,
+"Needs HubSpot": 9,
 "waiting on homebuilder, not_financed, theirs": 9,
-"Needs HubSpot": 8,
-"waiting on builder": 8,
+"waiting on builder": 7,
 "waiting on homebuilder, project": 2,
 "waiting on homebuilder, not_financed": 1,
 "Pool": 1,
@@ -53,12 +53,12 @@
 "pass": 1
 },
 "approval": {
-"n/a": 296,
-"pass": 20
+"n/a": 295,
+"pass": 21
 },
 "hubspot": {
-"n/a": 300,
-"flag": 15,
+"n/a": 299,
+"flag": 16,
 "pass": 1
 },
 "owner_set": {
@@ -70,7 +70,7 @@
 },
 "diffs": {
 "suggest: today yes -> engine no": 2,
-"suggest: today no -> engine yes": 5
+"suggest: today no -> engine yes": 6
 },
 "unexplained": 2,
 "rows": [
@@ -2160,11 +2160,12 @@
 "id": "pi:10022686",
 "builder": "SFA Caywood No 2 LLC",
 "project": "Caywood Park replat no 1",
-"step": "waiting on builder",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "no exact parcel: near 1421 CAYWOOD LN, HOUSTON, TX 77055"
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"theirs": "no exact parcel: near 1421 CAYWOOD LN, HOUSTON, TX 77055",
+"hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
 "timely": {
@@ -2173,7 +2174,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed: lean: only land / A&D loans on record"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -2196,12 +2197,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "builder confirmed first"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
