@@ -6,11 +6,11 @@
 "steps": {
 "held: homebuilder": 124,
 "held: timely": 70,
-"waiting on lot count": 33,
 "waiting on homebuilder, theirs": 32,
+"waiting on lot count": 32,
 "waiting on homebuilder": 16,
 "held: project": 12,
-"Needs HubSpot": 9,
+"Needs HubSpot": 10,
 "waiting on homebuilder, not_financed, theirs": 9,
 "your approval": 7,
 "waiting on homebuilder, project": 2,
@@ -29,8 +29,8 @@
 "flag": 115
 },
 "project": {
-"pass": 188,
-"flag": 95,
+"pass": 189,
+"flag": 94,
 "held": 33
 },
 "not_financed": {
@@ -52,13 +52,13 @@
 "pass": 1
 },
 "approval": {
-"pass": 20,
-"n/a": 289,
+"pass": 21,
+"n/a": 288,
 "wait": 7
 },
 "hubspot": {
-"flag": 20,
-"n/a": 296
+"flag": 21,
+"n/a": 295
 },
 "owner_set": {
 "n/a": 316
@@ -68,7 +68,7 @@
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 11
+"suggest: today no -> engine yes": 12
 },
 "unexplained": 0,
 "rows": [
@@ -7332,11 +7332,11 @@
 "id": "pi:1456664",
 "builder": "Rockhaven Homes",
 "project": "Etowah Landing Phase 3",
-"step": "waiting on lot count",
-"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"project": "lot count not on record",
-"theirs": "parcel owner ETOWAH LANDING INC not tied to the builder"
+"theirs": "parcel owner ETOWAH LANDING INC not tied to the builder",
+"hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
 "timely": {
@@ -7348,8 +7348,8 @@
 "why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
 },
 "project": {
-"result": "flag",
-"why": "lot count not on record"
+"result": "pass",
+"why": "97 lots"
 },
 "not_financed": {
 "result": "pass",
@@ -7368,12 +7368,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "lot count first"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
