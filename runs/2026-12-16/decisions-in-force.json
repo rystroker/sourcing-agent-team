@@ -293,6 +293,10 @@
   {
    "id": "D-046",
    "line": "One coordinated gating process: the Verify rule no longer decides (rules intake.verify.auto_decide.approve, auto_decide.reconsider_to_hold and promote_approve all false). The gate engine (intake.gate_engine, scripts/gates.py) is the only gate; a lead it passes waits in 'Ready for your approval', and only Ryan's click approves. data/verify/facts.csv stays the engine's evidence store (research lands through verify_queue --merge). On 2026-12-16 this returned 8 rule-approved leads, none yet in HubSpot, to Ready: Risewell, Gracepoint, Rockhaven, Marbella, Adeo, Marquis/Snyder, JS Development, SFA Caywood; Keystone waits on its loan and site checks. (D-046)"
+  },
+  {
+   "id": "D-047",
+   "line": "No agent asks Ryan to decide one builder. Questions to Ryan are about something repeatable that affects more than one builder. A builder that fails a gate does not progress: load_picks refuses a pick whose HubSpot company is already in a Rough, that has no HubSpot company, or whose project is not loan-screened, and lists it under problems. (D-047)"
   }
  ]
 }

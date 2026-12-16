@@ -230,6 +230,20 @@ def main():
             if R.F.is_held(b):
                 problems.append(f"{b}: a held name (not a builder, or not yet mapped); not added")
                 continue
+            # Ryan, 2026-12-16: "stop asking me to make a call on individual builders ... Otherwise assume you should not
+            # allow it to progress". A pick that fails a gate is refused here, never brought to him one builder at a time.
+            _in_rough = {str(x.get("company_id")): (t_, x.get("builder")) for t_, rp in st["reps"].items() for x in rp["slots"]
+                         if x.get("status") == "filled" and x.get("company_id")}
+            if c.get("company_id") and str(c["company_id"]) in _in_rough and _in_rough[str(c["company_id"])][1] != b:
+                problems.append(f"{b}: its HubSpot company {c['company_id']} is already in {_in_rough[str(c['company_id'])][0]}'s Rough "
+                                f"as {_in_rough[str(c['company_id'])][1]}; one slot per builder; not added")
+                continue
+            if not c.get("company_id"):
+                problems.append(f"{b}: no HubSpot company on record (D-035: the Pool needs one); not added")
+                continue
+            if "not loan-screened" in str(c.get("flag") or ""):
+                problems.append(f"{b}: {c.get('project') or 'its project'} is not loan-screened; not added until the screen runs")
+                continue
             if cur:
                 plan.append(f"move    {b} from {cur[0]}'s Rough to {tag}'s")
                 if a.apply:

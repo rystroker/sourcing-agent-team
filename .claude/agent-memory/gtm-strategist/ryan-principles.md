@@ -2292,3 +2292,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-16: D-040 pilot closed; run the pipeline through the Radar (main trunk relay; Signal Radar optimization thread)
 - Quotes (relayed by the main trunk): "a" (close the test with Pinnacle alone, no replacement leads); "I want to close out the test and run the rest of the pipeline through the Radar".
 - Became: close-out at runs/2026-12-16/d040-closeout.md. Pinnacle reached the Pool and was allocated to Ben; the other 4 led to D-043, D-044, D-045 and D-046. Full engine cutover (waiving the 3 clean days per gate) goes to Ryan as an A/B first.
+
+## 2026-12-16: No single-builder calls; a builder that fails a gate does not progress (D-047, main trunk)
+- Quote: "stop asking me to make a call on individual builders. Anything you ask needs to be a decision on something that is repeatable and affects more than just one builder. Otherwise assume you should not allow it to progress".
+- Became (D-047): CLAUDE.md "Decisions" row; load_picks refuses a pick whose HubSpot company already holds a Rough slot, that has no HubSpot company, or whose project is not loan-screened. Applied today: Silver Hill Homes (Yellowstone Farm, not loan-screened, no company) and the duplicate NEW HOME INC slot (company already in slot 10) left Ben's Rough.
