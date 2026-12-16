@@ -257,6 +257,14 @@
   {
    "id": "D-037",
    "line": "HubSpot is the only store of builder phones and emails. Tracked files hold tokens ([phone:<hash>] / [email:<domain>:<hash>], lib/pii.py); pages read the values live from HubSpot (Kit.who). The build redacts before the apps embed data (refresh_today --redact-run); the commit step redacts staged files (pii.py --clean-staged) instead of blocking; check_run pii_tracked covers every tracked file; tool_guard blocks force-adds. Supersedes contacts_git. Git history is not rewritten (Ryan, 2026-12-15: \"A\") (D-037; trial, review 2026-12-22)"
+  },
+  {
+   "id": "D-038",
+   "line": "Gates filter only (pass, flag or hold); the GTM Strategist prioritizes once a lead is qualified. Order: gates 1-5 (free) -> contact on file (HubSpot first, then Keenan's tab) -> the Elementix paid lookup only when gates 1-5 all pass and HubSpot has no contact -> sales manager approves -> HubSpot records (company, contact, Lead; D-035 door) -> Allocation Pool. Page: Lead gates artifact A8cL7eyaEXS3fhAoLSEfgc. Engine (rules/gates.json, scripts/gates.py) not built yet (D-038)"
+  },
+  {
+   "id": "D-039",
+   "line": "A problem with one lead holds that lead, never the publish. Every check refresh_today.py raises is typed in reference/publish-blockers.json: 'lead' items are listed under HELD and the publish goes ahead; 'app' items block and must name the Data refresh runbook step that clears them (check_run 'blockers' fails one that doesn't); 'stop' items need a named person. A Data refresh that finds one running queues the request instead of dropping it and the running refresh serves it; every stop alerts Ryan with the step, reason and owner. The web check moves to approval (Signal Radar thread). (D-039; trial, review 2026-12-22)"
   }
  ]
 }

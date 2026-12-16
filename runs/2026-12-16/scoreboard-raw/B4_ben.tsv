@@ -1,0 +1,23 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]
+# footer: Showing 19 of 19 total results. [2026-12-11 refresh: full set re-read; added new home inc llc (missing)] [2026-12-14 mid-day refresh: total re-read via LIMIT 1 = 14, unchanged] [2026-12-14 second afternoon refresh: tail ids added if absent: 0] [2026-12-14 fourth refresh 18:16 ET: re-read live, unchanged] [2026-12-15 mid-day refresh 11:3x ET: re-pulled in full live, 18 of 18] [2026-12-15 13:4x ET refresh: tail from 2026-12-09 re-pulled live; ids already in set keep earlier minimum] [2026-12-15 15:5x ET: hopper communities added; live LIMIT 1 total 20] [2026-12-15 17:4x ET refresh: re-read live, unchanged except as merged]
+Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
+new home inc llc	2026-12-02T14:36:05.601Z	19238114686
+dalamar homes	2026-12-04T15:23:40.507Z	22831272813
+triple a homes	2026-12-04T14:40:25.593Z	25182864790
+robuck homes	2026-12-15T14:55:11.323Z	28686608824
+precision custom homes	2026-12-03T20:54:35.503Z	31197305698
+jr homes of alabama llc	2026-12-02T16:35:10.152Z	31650454351
+cross custom homes	2026-12-15T16:04:55.767Z	31664329076
+partners in building	2026-12-10T17:04:59.521Z	35134229784
+riverway homes	2026-12-07T23:20:14.859Z	36311530405
+concept eight	2026-12-10T15:30:46.636Z	39089794103
+sangster investments, llc	2026-12-10T19:21:48.215Z	39089855536
+skyline homes	2026-12-15T15:04:53.138Z	39089917359
+kdm development	2026-10-14T16:58:06.911Z	50795994908
+lnd homes	2026-10-14T17:07:46.793Z	54150679342
+veer development	2026-12-15T15:24:22.982Z	61770317589
+axhoj enterprises	2026-12-04T18:38:07.390Z	61846618006
+truforge homes	2026-12-07T22:42:01.741Z	62139887013
+level up contracting	2026-12-10T17:32:47.835Z	62247088476
+impression homes (charlotte nc)	2026-12-15T18:26:16.770Z	62356610688
+hopper communities	2026-12-15T18:46:03.330Z	20360293642

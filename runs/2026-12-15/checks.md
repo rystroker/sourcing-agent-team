@@ -28,7 +28,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One build: published apps match a fresh build | pass | 0 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
 | Leads: every lead has its website fact | pass | 0 |
-| Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
+| Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
 | Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
@@ -48,6 +48,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | No script writes into an earlier run's folder | pass | 0 |
 | Morning run: run-status says whether the apps were published | pass | 0 |
 | Overrides: a build past due fixes carries Ryan's words | pass | 0 |
+| Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
 
 ## Priority dates: every Priority project dated
 

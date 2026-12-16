@@ -1,0 +1,851 @@
+{
+"date": "2026-12-16",
+"triage": "runs/2026-12-16/radar-triage.json",
+"rows": [
+{
+"id": "pi:10009651",
+"builder": "W & W Builders (Craig Weinstock)",
+"project": "Riverside Terrace Sec 6",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi:10020720",
+"builder": "Riverway Homes",
+"project": "Estates at Knoll Street replat no 1",
+"loan": "CLEAR",
+"lender": "no loan on the site; Riverway Builders LLC borrows from Hancock Whitney Bank",
+"checked_on": "2026-12-07",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-7ADDD948",
+"builder_on_board": "Riverway Homes",
+"hubspot": {
+"company_id": "36311530405",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:10022365",
+"builder": "Adeo Homes LLC",
+"project": "Braeswood Park Estate",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"site_code": "NL-B8F7951C",
+"builder_on_board": "Adeo Homes",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
+},
+{
+"id": "pi:10024355",
+"builder": "Marbella Homes LLC",
+"project": "Winzer Heights",
+"loan": "UNCLEAR",
+"lender": "Prosperity Bank",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check UNCLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
+"site_code": "NL-C6C9795D",
+"builder_on_board": "Marbella Homes",
+"hubspot": {
+"company_id": "35140590456",
+"lead_id": "",
+"missing": [
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"contact",
+"lead"
+]
+},
+{
+"id": "pi:10025281",
+"builder": "R & A Custom Builders LLC",
+"project": "Liberty Green",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi:10025501",
+"builder": "MX4 Real Estate & Investments Group / MX4 Construction",
+"project": "Oasis Residences",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi:10025658",
+"builder": "SKYLINE HOME BUILDERS LLC",
+"project": "Cullen Living",
+"loan": "CLEAR",
+"lender": "no loan on the site; Skyline Home Builders borrows from Third Coast Bank and Virgo Finance elsewhere in Houston",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-E4602F0C",
+"builder_on_board": "SKYLINE HOME BUILDERS",
+"hubspot": {
+"company_id": "39089917359",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:10026167",
+"builder": "LEMA Properties LP",
+"project": "Napoleon Gardens",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi:10083168",
+"builder": "AISLA LLC",
+"project": "Aisla Villas",
+"loan": "CLEAR",
+"lender": "no loan on the site or for the entity since Jan 2025",
+"checked_on": "2026-12-09",
+"web": "wait",
+"where": "Radar",
+"why": "web presence not checked yet: looked up on the next release run, then the loan check"
+},
+{
+"id": "pi:10314658",
+"builder": "Risewell Homes",
+"project": "The Canopies Sec 6",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Radar",
+"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
+},
+{
+"id": "pi:10314669",
+"builder": "Gracepoint Homes",
+"project": "Kresston Sec 14",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Radar",
+"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
+},
+{
+"id": "pi:1649959",
+"builder": "Kinger Development Group (Kinger Homes)",
+"project": "Towns at Hayden Way",
+"loan": "CLEAR",
+"lender": "partial only: Genesis Capital $3.9M open on 19 addresses incl. Hayden Way (19 of 46 lots, 41%)",
+"checked_on": "2026-12-07",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-C1E54791",
+"builder_on_board": "Kinger Homes",
+"hubspot": {
+"company_id": "20360324871",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:1650362",
+"builder": "Four Corners of Charlotte",
+"project": "Hirva Rose",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check NO ADDRESS",
+"site_code": "NL-B71F8C17",
+"builder_on_board": "Four Corners of Charlotte",
+"hubspot": {
+"company_id": "17254256248",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:1674727",
+"builder": "Impression Homes",
+"project": "The Reserve At Smith Circle",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-E8A694FD",
+"builder_on_board": "Impression Homes",
+"hubspot": {
+"company_id": "62356610688",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:1674735",
+"builder": "Keystone Custom Homes (Evans Coghill Homes)",
+"project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
+"loan": "ENTITY MATCH",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Needs contact",
+"why": "approved, loan check ENTITY MATCH; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup"
+},
+{
+"id": "pi:1675468",
+"builder": "South Creek Construction (Bluestream Partners)",
+"project": "Bailey's Forest Ph 1 Map 1",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-57BBFD28",
+"builder_on_board": "South Creek Construction",
+"hubspot": {
+"company_id": "62247134311",
+"lead_id": "",
+"missing": [
+"contact",
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it"
+},
+{
+"id": "pi:1675738",
+"builder": "Kinger Homes",
+"project": "Dan Hood Subdivision",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-96CACF97",
+"builder_on_board": "Kinger Homes",
+"hubspot": {
+"company_id": "20360324871",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:1676257",
+"builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
+"project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
+"loan": "UNCLEAR",
+"lender": "Ascent Developer Solutions (private money, unaddressed)",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-BAAB8970",
+"builder_on_board": "Arthur Rutenberg Homes franchise",
+"hubspot": {
+"company_id": "56005535671",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:2709688",
+"builder": "LKI Realty (Troy Knight)",
+"project": "7235 THERMAL FDP",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi:2712501",
+"builder": "Northway Homes",
+"project": "Blacksmith Simple EC plan",
+"loan": "NO ADDRESS",
+"lender": "cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere",
+"checked_on": "2026-12-07",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check NO ADDRESS",
+"site_code": "NL-1E1D7BFB",
+"builder_on_board": "Northway Homes",
+"hubspot": {
+"company_id": "29285186464",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:6591897",
+"builder": "Partners in Building",
+"project": "Deer Run Estates",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-802299C6",
+"builder_on_board": "Partners in Building",
+"hubspot": {
+"company_id": "35134229784",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:6724566",
+"builder": "Cross Custom Homes",
+"project": "FULSHEAR ROSE ESTATES",
+"loan": "UNCLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-444F8925",
+"builder_on_board": "Cross Custom Homes",
+"hubspot": {
+"company_id": "31664329076",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:10639132",
+"builder": "Phil Stone Homes",
+"project": "GOVERNORS CLUB STONEBROOK",
+"loan": "CLEAR",
+"lender": "no loan for the entity since Jun 2025",
+"checked_on": "2026-12-09",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi_raleigh:10699066",
+"builder": "Tiara Homes",
+"project": "Hickory Mountain Reserve First Plat 7-27-2026",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi_raleigh:11271190",
+"builder": "LAMCO CUSTOM BUILDERS LLC",
+"project": "Bella Brook Place",
+"loan": "CLEAR",
+"lender": "no loan on the site; Lamco's only loan since 2025 is United Community Bank in Montgomery County, superseded",
+"checked_on": "2026-12-09",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi_raleigh:11517041",
+"builder": "Bridgeport Homes",
+"project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
+"loan": "UNCLEAR",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi_raleigh:11517480",
+"builder": "TL Hardin Group",
+"project": "TL Hardin",
+"loan": "CLEAR",
+"lender": "Garner Douglas (land, Pace Land)",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-249226CA",
+"builder_on_board": "TL Hardin Group",
+"hubspot": {
+"company_id": "62247136864",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:1408173",
+"builder": "Hayden Marshburn Custom Homes LLC",
+"project": "3636 BAILEY MEADOWS DR",
+"loan": "CLEAR",
+"lender": "no loan on record for the entity since Jun 2024",
+"checked_on": "2026-12-09",
+"web": "wait",
+"where": "Radar",
+"why": "web presence not checked yet: looked up on the next release run, then the loan check"
+},
+{
+"id": "pi_raleigh:1408175",
+"builder": "Speight Built, Llc",
+"project": "6812 BRIXLEY CIR RALEIGH 27614",
+"loan": "CLEAR",
+"lender": "land purchase loan only: private lender Zhang Jun $717K on 6812 Brixley Cir (vacant land); no construction loan",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-1A957E00",
+"builder_on_board": "Speight Built",
+"hubspot": {
+"company_id": "62356545637",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:1454113",
+"builder": "Marquis Homes / Snyder Hankins Custom Homes",
+"project": "Averette Reserve Subdivision",
+"loan": "NO DATA",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check NO DATA; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"site_code": "NL-22B19152",
+"builder_on_board": "Marquis Homes / Snyder Hankins Custom Homes",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
+},
+{
+"id": "pi_raleigh:14880695",
+"builder": "Robuck Homes",
+"project": "Summerdale II",
+"loan": "CLEAR",
+"lender": "no loan on the site; Robuck Homes Triangle LLC borrows from Pinnacle Bank and United Community Bank",
+"checked_on": "2026-12-07",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-14A4808F",
+"builder_on_board": "Robuck Homes",
+"hubspot": {
+"company_id": "28686608824",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:19399255",
+"builder": "Family Building Company",
+"project": "Subdivision - Regulated SUB26-0062",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check NO ADDRESS",
+"site_code": "NL-963E09EF",
+"builder_on_board": "Family Building Company",
+"hubspot": {
+"company_id": "55592634253",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:2502283",
+"builder": "Scott Lee Homes",
+"project": "Big Pine 2",
+"loan": "UNCLEAR",
+"lender": "United Community Bank",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-755C6957",
+"builder_on_board": "Scott Lee Homes",
+"hubspot": {
+"company_id": "56015122979",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:2502308",
+"builder": "NEW HOME INC LLC",
+"project": "Fish Hawk Ranch- Phase 3, Lots 81-88",
+"loan": "UNCLEAR",
+"lender": "open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown",
+"checked_on": "2026-12-07",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-7330A68E",
+"builder_on_board": "NEW HOME INC",
+"hubspot": {
+"company_id": "19238114686",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:2574254",
+"builder": "RiverWILD",
+"project": "Country Store Meadows Subdivision",
+"loan": "CLEAR",
+"lender": "no site-tied loan; RiverWILD Homes LLC borrows from United Community Bank and North State Bank",
+"checked_on": "2026-12-07",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-D42617C3",
+"builder_on_board": "RiverWILD",
+"hubspot": {
+"company_id": "62362749024",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:2574292",
+"builder": "JSJ Builders",
+"project": "Earp Farm East Subdivision ( Lots # 1 thru 13 )",
+"loan": "CLEAR",
+"lender": "no site-tied loan; JSJ Builders Inc borrows from United Community Bank and First National Bank lenders",
+"checked_on": "2026-12-07",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-38D55749",
+"builder_on_board": "JSJ Builders",
+"hubspot": {
+"company_id": "29214346911",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:477677",
+"builder": "JS Development / Envision Homes group (Raleigh)",
+"project": "Randall Farms Subdivision",
+"loan": "CLEAR",
+"lender": "land loans only: Providence Bank $4,507,100 and Metrolina Funding 1 $1,000,000 (JS Development Co LLC), both purchase loans on farm land",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: possible duplicate: Envision Homes 30377209750 (owner Ben; shares principals per Verify facts); Ryan to decide link vs new company",
+"site_code": "NL-E199417D",
+"builder_on_board": "JS Development / Envision Homes group",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Ryan: link or new",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
+},
+{
+"id": "pi_raleigh:484236",
+"builder": "SHAIL CONSTRUCTION LLC",
+"project": "DSLC - Carolina Pines Multi-Family",
+"loan": "CLEAR",
+"lender": "no loan on the site or for the entity since Jan 2025",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-79FCB5AA",
+"builder_on_board": "SHAIL CONSTRUCTION",
+"hubspot": {
+"company_id": "62356544840",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:484350",
+"builder": "CLEAR CONSTRUCTION GROUP LLC",
+"project": "DSLC - 1013 GARDNER STREET",
+"loan": "CLEAR",
+"lender": "land acquisition loan only: Anchor Loans $420K on 1013 Gardner St (purchase, open past 2026-07-01 maturity); no construction loan",
+"checked_on": "2026-12-09",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi_raleigh:504993",
+"builder": "Caruso Homes",
+"project": "Green Drive Development",
+"loan": "CLEAR",
+"lender": "no loan on the site; Caruso entities borrow from Flagstar Bank and a mortgage banker elsewhere",
+"checked_on": "2026-12-07",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-B04F8B64",
+"builder_on_board": "Caruso Homes",
+"hubspot": {
+"company_id": "21136298077",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:508130",
+"builder": "Raleigh Custom Homes Inc.",
+"project": "2101 RESERVE LN RALEIGH 27606",
+"loan": "CLEAR",
+"lender": "open Farmers & Merchants loans on 3 of 17 lots (about 18%); below the 75% line",
+"checked_on": "2026-12-07",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-58004326",
+"builder_on_board": "Raleigh Custom Homes",
+"hubspot": {
+"company_id": "17254262139",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:508137",
+"builder": "Exeter Building Company",
+"project": "ROSEWOOD ESTATES",
+"loan": "CLEAR",
+"lender": "no loan on Rosewood Estates found; Exeter Building Co borrows from North State Bank and Central Trust Bank on land and houses elsewhere",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-9427132A",
+"builder_on_board": "Exeter Building Company",
+"hubspot": {
+"company_id": "62356547696",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:508144",
+"builder": "Marquis Homes & Co",
+"project": "Clemons Falls Subdivision",
+"loan": "NO DATA",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi_raleigh:6699335",
+"builder": "SHAIL CONSTRUCTION LLC",
+"project": "Cottages at Wellington",
+"loan": "CLEAR",
+"lender": "no loan on the site or for the entity since Jan 2025",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-B847A8C4",
+"builder_on_board": "SHAIL CONSTRUCTION",
+"hubspot": {
+"company_id": "62356544840",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:11529258",
+"builder": "Giddens Homes",
+"project": "Scofield Farms Phase 2",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
+"site_code": "NL-4DF1C0C8",
+"builder_on_board": "Giddens Homes",
+"hubspot": {
+"company_id": "62640898333",
+"lead_id": "614810846603",
+"missing": []
+}
+},
+{
+"id": "pi:1650484",
+"builder": "Veer Homes",
+"project": "Aria Townes (Sardis Road)",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-11",
+"web": "pass",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
+"site_code": "NL-62122EC3",
+"builder_on_board": "Veer Homes",
+"hubspot": {
+"company_id": "61770317589",
+"lead_id": "614810343734",
+"missing": []
+}
+},
+{
+"id": "pi_raleigh:987975",
+"builder": "Mangum Design-Build",
+"project": "800 STRADELLA RD RALEIGH 27614",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
+"site_code": "NL-0A998F1F",
+"builder_on_board": "Mangum Design-Build",
+"hubspot": {
+"company_id": "62640651127",
+"lead_id": "614810474027",
+"missing": []
+}
+}
+]
+}

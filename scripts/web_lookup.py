@@ -165,15 +165,16 @@ def self_test():
     # approved is not queued; oldest approval first
     calls = {"a": {"decision": "Approve", "at": "2026-12-16"}, "b": {"decision": "Approve", "at": "2026-12-15"},
              "c": {"decision": "Hold"}, "d": {"decision": "Approve", "at": "2026-12-15"}, "e": {"decision": "Approve", "at": "2026-12-15"},
-             "f": {"decision": "Approve", "at": "2026-12-01"}}   # f: approved before gate_from, keeps its old path
+             "f": {"decision": "Approve", "at": "2026-12-01"}}   # f: an older approval (Ryan, 2026-12-15, "b": every approval is web-checked)
     rows = {"a": {"builder": "Zeta Homes Qq"}, "b": {"builder": "Beta Homes Qq"}, "c": {"builder": "Gamma Homes Qq"},
             "d": {"builder": "Example Builder Co"}, "e": {"builder": "Pool Homes Qq", "placed": "Allocation"}, "f": {"builder": "Old Homes Qq"}}
     q = lead_queue("2026-12-14", L_ := {F.bkey("Example Builder Co"): L[0]}, calls, rows)
-    assert [x["id"] for x in q] == ["b", "a", "c", "f"], q   # Ryan, 2026-12-14 ("a"): approved first, then every other Radar lead
+    want = ["f", "b", "a", "c"] if F.web_gated("2026-12-01") else ["b", "a", "c", "f"]   # approved first (oldest first), then the rest
+    assert [x["id"] for x in q] == want, q   # Ryan, 2026-12-14 ("a")
     old = WEB.get("before_approval")
     WEB["before_approval"] = False
     try:
-        assert [x["id"] for x in lead_queue("2026-12-14", L_, calls, rows)] == ["b", "a"]
+        assert [x["id"] for x in lead_queue("2026-12-14", L_, calls, rows)] == [i for i in want if i != "c"]   # approved leads only
     finally:
         WEB["before_approval"] = old
     assert F.web_gate("Example Builder Co", None, "2026-12-14", L_)[0] in ("hold", "pass")

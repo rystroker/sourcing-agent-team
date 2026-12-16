@@ -61,3 +61,11 @@ Ryan asked why the expert panel missed that a builder loan records when the buil
 - Caruso Homes / Copia Pines reads as a Beazer community (Outreach Prep web lookup): asked Ryan whether to hold as builder unverified.
 - strategist_status.py --section overdue crashes when the Scoreboard has no cadence rows (1st of the month): run the sections one at a time.
 - Cap retired: ranked list 5 -> 57. Builder Prioritization reused the 11-30 HubSpot exports; ask for a live re-export.
+
+## 2026-12-16 (Wednesday unattended cloud run; no Agent tool in the session)
+- Ran Builder Prioritization as scripts myself; every scripted HubSpot pull ran through pull_queue (30 queries, harvest reads a subagent's own transcript fine). The Scoreboard's hand-saved pulls did not run, so nothing published; both apps are built in runs/2026-12-16/launch/.
+- Order that works without subagents: app-db reads -> pull_queue (company-match, lead-hubspot, rough-activity, scoreboard-deals) -> new_leads --emit -> lead_triage -> verify_queue --verdicts -> lead_triage -> load_approved -> leads -> prioritize -> match_hubspot -> build_call_list -> master_ranking -> rough.py -> pull_queue (history, board, my-projects) -> window_rank.py --date D --out D --today D -> refresh_today.py.
+- load_approved.py "kept" rule reads the same day's radar-loaded.json: on a fresh folder copy yesterday's in first (filed in the improvements inbox). decisions-loan.csv key column is `key`, not the first column.
+- Baseline today (scoreboard-deals pull): December 5 Project submissions (Ben 2, Mike 3), 4 entered Capital Review; 2026 cohort 97 submitted, 51 reached Capital Review (53%); Ben 24 of 41 (59%).
+- Rough: Mike 16 of 25, Ben 15 of 25, 0 refill suggestions; the Pool is empty behind the HubSpot gate (D-035) and web-presence holds. Supply into the Rough is now the constraint alongside late Loop calls.
+- Open with Ryan: run the HubSpot creates; pull back Ascot, Caruso, RiverWILD (Mike) and NEW HOME INC (Ben); Kinger owner (company Ben, deal Mike); Robuck owner blank (engaged with Ben Dec 15).

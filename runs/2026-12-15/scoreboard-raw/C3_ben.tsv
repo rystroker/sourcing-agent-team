@@ -1,6 +1,6 @@
-# query: C3 ben [pulled 2026-12-14 mid-day refresh]
-# footer: Showing 3 of 1358 total results. [2026-12-15 morning run 05:5x ET: re-pulled live] [2026-12-15 mid-day refresh 11:3x ET: re-pulled live] [2026-12-15 13:4x ET refresh: re-pulled live]
+# query: C3 ben [pulled 2026-12-15 15:5x ET refresh]
+# footer: Showing 3 of 1362 total results. [2026-12-15 morning run 05:5x ET: re-pulled live] [2026-12-15 mid-day refresh 11:3x ET: re-pulled live] [2026-12-15 13:4x ET refresh: re-pulled live] [2026-12-15 17:4x ET refresh: re-pulled live]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
 Veer Development	123678654845	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
-Robuck Homes	123678217831	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
-Impression Homes (Charlotte NC)	123685274752	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
+HOPPER COMMUNITIES	123687515442	2026-12-15	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20
+Skyline Homes	123678102108	2026-12-15	Outbound (OUTBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7

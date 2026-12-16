@@ -1,0 +1,166 @@
+{
+ "pulled_at": "2026-12-16T11:15:00Z",
+ "window_start": "2026-12-02",
+ "engaged": [
+  {
+   "id": "9127659193",
+   "name": "Mandrake Capital Partners, LLC",
+   "owner": "404745642",
+   "day": "2026-12-02"
+  },
+  {
+   "id": "19238114686",
+   "name": "NEW HOME INC LLC",
+   "owner": "404745642",
+   "day": "2026-12-02"
+  },
+  {
+   "id": "20360324871",
+   "name": "KINGER DEVELOPMENT & INVESTMENTS LLC",
+   "owner": "404745642",
+   "day": "2026-12-14"
+  },
+  {
+   "id": "30635171844",
+   "name": "Zenodro Homes",
+   "owner": "81820750",
+   "day": "2026-12-07"
+  },
+  {
+   "id": "31197305698",
+   "name": "Precision Custom Homes",
+   "owner": "404745642",
+   "day": "2026-12-03"
+  },
+  {
+   "id": "31213872452",
+   "name": "MMG Real Estate Advisors",
+   "owner": "404745642",
+   "day": "2026-12-08"
+  },
+  {
+   "id": "31650454351",
+   "name": "JR Homes of Alabama LLC",
+   "owner": "404745642",
+   "day": "2026-12-02"
+  },
+  {
+   "id": "35134229784",
+   "name": "Partners in Building",
+   "owner": "404745642",
+   "day": "2026-12-10"
+  },
+  {
+   "id": "36311530405",
+   "name": "Riverway Homes",
+   "owner": "404745642",
+   "day": "2026-12-07"
+  },
+  {
+   "id": "39089794103",
+   "name": "Concept Eight",
+   "owner": "404745642",
+   "day": "2026-12-10"
+  },
+  {
+   "id": "39089855536",
+   "name": "Sangster Investments, LLC",
+   "owner": "404745642",
+   "day": "2026-12-10"
+  },
+  {
+   "id": "39089917359",
+   "name": "Skyline Homes",
+   "owner": "404745642",
+   "day": "2026-12-15"
+  },
+  {
+   "id": "54348801352",
+   "name": "River North Real Estate Partners",
+   "owner": "81820750",
+   "day": "2026-12-14"
+  },
+  {
+   "id": "55647434501",
+   "name": "Celestial Fund",
+   "owner": "81820750",
+   "day": "2026-12-15"
+  },
+  {
+   "id": "55829198641",
+   "name": "Viera Builders",
+   "owner": "81820750",
+   "day": "2026-12-10"
+  },
+  {
+   "id": "60369826838",
+   "name": "ARK Homes",
+   "owner": "404745642",
+   "day": "2026-12-02"
+  },
+  {
+   "id": "61846618006",
+   "name": "Axhoj Enterprises",
+   "owner": "404745642",
+   "day": "2026-12-04"
+  },
+  {
+   "id": "62247088476",
+   "name": "Level Up Contracting",
+   "owner": "404745642",
+   "day": "2026-12-10"
+  },
+  {
+   "id": "62356547696",
+   "name": "Exeter Building Company",
+   "owner": "81820750",
+   "day": "2026-12-14"
+  }
+ ],
+ "submitted": [
+  {
+   "id": "67307161436",
+   "name": "WickendenPartners_Facility_CLT",
+   "owner": "81820750",
+   "day": "2026-12-11"
+  },
+  {
+   "id": "69493415508",
+   "name": "DalamarHomes_BorrowingBase",
+   "owner": "404745642",
+   "day": "2026-12-11"
+  },
+  {
+   "id": "69493541947",
+   "name": "HDI_VCI_KNX",
+   "owner": "81820750",
+   "day": "2026-12-11"
+  },
+  {
+   "id": "69881774736",
+   "name": "Kinger_Alderwood_CLT",
+   "owner": "81820750",
+   "day": "2026-12-15"
+  }
+ ],
+ "capital_review": [
+  {
+   "id": "66950161710",
+   "name": "TNGCommunities_CeresChattahoochee_ATL",
+   "owner": "404745642",
+   "day": "2026-12-09"
+  },
+  {
+   "id": "67307161436",
+   "name": "WickendenPartners_Facility_CLT",
+   "owner": "81820750",
+   "day": "2026-12-11"
+  },
+  {
+   "id": "69493541947",
+   "name": "HDI_VCI_KNX",
+   "owner": "81820750",
+   "day": "2026-12-11"
+  }
+ ]
+}

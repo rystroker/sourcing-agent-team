@@ -122,3 +122,6 @@ Check: Playwright (system Chrome) at 1280, 1440, 1920 light and dark and 900 lig
 
 ## Independent review 2026-11-28: 3 frameworks, desktop version (by the GTM Strategist)
 Rendered the Day Sheet at 1440x900 and looked: list beside detail, next action dominant, call questions on screen, keys legend, HubSpot opens in a new tab (6 _blank links). Rules: no volume rewards, no rankings, diamond imagery only in "never" text, current ranking order. Follow-ups: Ben's engagement shows "not on record" although his blended rate (25%, runs/2026-11-27/reply-rate-by-touches.md) exists; the "filing" line reads "subdivided" where the sheet means plat recorded; the generator's "why" text slips need a source fix. Status: reviewed, draft for Ryan.
+
+## Gate check 2026-12-15: Builder Coverage Guide (docs/manual), updated to Reps v196 / GTM v144 (self-check only; independent review owed)
+Changed: 10 stale items, 5 images retaken (blurred, pins re-placed), no claude.ai links. Flags: live Reps app tooltip still says "full update every hour at :17" (hourly Publisher retired, D-014); Scoreboard "Cadence: 6 touches in 15 business days" vs CLAUDE.md 7 in 10.
