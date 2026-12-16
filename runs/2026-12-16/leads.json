@@ -1370,7 +1370,7 @@
 "stage": "Checking",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1386,7 +1386,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "pass",
@@ -1409,7 +1409,7 @@
 "codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
 "fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
 "placed": "",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "checks": []
 }
 },
@@ -2722,9 +2722,9 @@
 "date": "2026-07-23",
 "lots": "",
 "stage": "Checking",
-"pattern": "LOAN_UNCLEAR",
+"pattern": "LOTS_UNKNOWN",
 "owner": "Claude",
-"next": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2740,7 +2740,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "pass",
@@ -2763,7 +2763,7 @@
 "codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
 "fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "checks": [
 "lot count not on record"
 ]
@@ -2842,7 +2842,7 @@
 "stage": "Checking",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2858,7 +2858,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "pass",
@@ -2881,7 +2881,7 @@
 "codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
 "fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
 "placed": "",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "checks": [
 "no contact on record"
 ]
@@ -3433,7 +3433,7 @@
 "stage": "Checking",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -3449,7 +3449,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -3472,7 +3472,7 @@
 "codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
 "fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
 "placed": "",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "checks": [
 "no contact on record"
 ]
@@ -3906,7 +3906,7 @@
 "stage": "Checking",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -3922,7 +3922,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -3945,7 +3945,7 @@
 "codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
 "fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude)",
 "placed": "",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "checks": [
 "no contact on record"
 ]
@@ -5739,7 +5739,7 @@
 "stage": "Checking",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5755,7 +5755,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -5778,7 +5778,7 @@
 "codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
 "fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "checks": [
 "lot count not on record",
 "no contact on record"
@@ -6392,7 +6392,7 @@
 "stage": "Checking",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6408,7 +6408,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -6431,7 +6431,7 @@
 "codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
 "fixes": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "checks": [
 "lot count not on record",
 "no contact on record"

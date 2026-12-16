@@ -1515,7 +1515,7 @@
 "no contact on record"
 ],
 "suggest": "Verify",
-"loan": "Not run",
+"loan": "CLEAR",
 "loan_note": "",
 "loan_detail": "",
 "verify": "",
@@ -1529,8 +1529,8 @@
 "Elementix"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -5042,8 +5042,8 @@
 "Elementix"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -5689,8 +5689,8 @@
 "Elementix"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
