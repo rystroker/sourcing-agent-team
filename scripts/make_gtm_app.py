@@ -229,7 +229,9 @@ return `<tr class="tg-gh"><td colspan="13"><div class="tg-ghi"><button type="but
    (db loan_requests, kind "release"); Ryan, 2026-12-14 (D-029): the button starts the on-demand "Radar release" run (the
    hourly Publisher was retired 2026-12-11); it runs the web check, the loan check, the contact lookup and
    the load to Allocation, then marks it done. Call sheets still change only in the morning. */
-const pend=()=>R.filter(r=>D[r.id]==="Approve"&&!OFF(r)).map(r=>r.id);
+/* Ryan, 2026-12-17 ("why does it say release 5 approvals"): Release counts only approvals on rows the gates still pass;
+   an approval on a project now held at a gate (or already with a rep) never counts and never releases */
+const pend=()=>R.filter(r=>D[r.id]==="Approve"&&!OFF(r)&&r.suggest==="Approve").map(r=>r.id);
 const hm=t=>{try{return new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})}catch(_){return ""}};
 /* Ryan, 2026-12-14 (D-029): "Release button launches the run, morning run as backstop". The button saves the release, then
    starts the on-demand task "Radar release" through the Claude Code Remote connector (as Ryan). If that cannot start, the
