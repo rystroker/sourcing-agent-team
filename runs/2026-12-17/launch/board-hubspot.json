@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-17T20:40:57Z",
+ "_pulled_at": "2026-12-17T22:40:44Z",
  "_date": "2026-12-17",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -4038,7 +4038,7 @@
   "hubspot_company_id": "35147584072",
   "hubspot_company_name": "Gracepoint Homes",
   "owner": "no owner",
-  "last_outreach": "2026-04-01",
+  "last_outreach": "2026-12-17",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -6074,8 +6074,15 @@
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Nidal Abuata",
+    "title": "President",
+    "phone": "[phone:a1a3f432b958eb4d]",
+    "email": "[email:marbellahomes.us:6e5318d48d3aec84]"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -6085,8 +6092,15 @@
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Nidal Abuata",
+    "title": "President",
+    "phone": "[phone:a1a3f432b958eb4d]",
+    "email": "[email:marbellahomes.us:6e5318d48d3aec84]"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -7309,7 +7323,7 @@
    {
     "name": "Ben Russell",
     "title": "Owner",
-    "phone": "",
+    "phone": "[phone:460b8cb89e8fddb2]",
     "email": "[email:pinnaclehomesusa.net:a1372d5e884eef44]"
    },
    {
@@ -7319,8 +7333,8 @@
     "email": "[email:pinnaclehomesusa.net:299eae71c7f305b2]"
    }
   ],
-  "contacts_with_phone": 1,
-  "contacts_with_email_only": 1,
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "PRECISION CUSTOM HOMES & RENOVATIONS": {
@@ -7756,7 +7770,7 @@
    {
     "name": "Ben Russell",
     "title": "Owner",
-    "phone": "",
+    "phone": "[phone:460b8cb89e8fddb2]",
     "email": "[email:pinnaclehomesusa.net:a1372d5e884eef44]"
    },
    {
@@ -7766,8 +7780,8 @@
     "email": "[email:pinnaclehomesusa.net:299eae71c7f305b2]"
    }
   ],
-  "contacts_with_phone": 1,
-  "contacts_with_email_only": 1,
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "PoP Homes": {

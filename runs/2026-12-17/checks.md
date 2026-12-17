@@ -20,20 +20,20 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
-| Triage: no lead from a builder already worked | pass | 0 |
+| Triage: no lead from a builder already worked | FAIL | 1 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
-| Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
+| Funnel log: the one record; the Rough view and Rough log match it | FAIL | 1 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
-| Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
+| Leads: one file; views agree; no failed gate in the Pool | FAIL | 1 |
 | Leads: every lead has its website fact | pass | 0 |
 | Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
 | Standards: events use the lifecycle's stages; field ownership current | FAIL | 4 |
 | The Loop: one definition, one function | pass | 0 |
-| Every logged touch reaches its Rough card | pass | 0 |
+| Every logged touch reaches its Rough card | FAIL | 1 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
@@ -52,10 +52,23 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | FAIL | 3 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
 
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
+
+## Triage: no lead from a builder already worked
+
+- Marbella Homes LLC (Nidal Abuata) (pi:10024355): already worked (company in a Rough) but on the triage list
+
+## Funnel log: the one record; the Rough view and Rough log match it
+
+- Rough log: Gracepoint Homes result: In Rough · day 1 (rough-state) vs In Rough · Loop day 1 (funnel log)
+
+## Leads: one file; views agree; no failed gate in the Pool
+
+- unlock-queue.csv (3) differs from leads.json (0)
 
 ## Standards: events use the lifecycle's stages; field ownership current
 
@@ -63,6 +76,10 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - event SR Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
 - event Habitech Builders: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
 - event ENVISION HOMES, LLC: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+
+## Every logged touch reaches its Rough card
+
+- ben: Gracepoint Homes shows 0 touches but 3 are logged since 2026-12-17 (HubSpot record 35147584072; the slot tracks 35147584072)
 
 ## One door: every Rough slot and callable Pool row comes through the gate engine (pool.json)
 
@@ -72,6 +89,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Publish gate
 
-Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, web, web_hold).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, views_agree, web, web_hold).
 
 - Nothing blocks the publish.

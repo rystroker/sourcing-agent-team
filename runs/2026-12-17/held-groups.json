@@ -1,10 +1,27 @@
 {
  "date": "2026-12-17",
- "source": "runs/2026-12-17/gates.json (gate engine, the ledger's qualified event); data/signal-explorer/projects.csv",
+ "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
+ "as_of": "2026-12-17T22:43:42Z",
+ "rules_hash": "7c9c0534394d",
+ "steps": {
+  "held: homebuilder": 142,
+  "held: entity_named": 63,
+  "Pool": 3,
+  "held: project": 54,
+  "held: address": 55,
+  "held: timely": 425,
+  "Needs HubSpot": 2,
+  "your approval": 18,
+  "held: not_financed": 16,
+  "waiting on homebuilder, not_financed": 7,
+  "waiting on homebuilder": 5,
+  "waiting on not_financed": 2,
+  "held: allocated": 11
+ },
  "gates_rows": 803,
- "not_in_pool": 669,
- "held": 669,
- "passed": 0,
+ "not_in_pool": 655,
+ "held": 637,
+ "passed": 18,
  "allocated_left_out": {
   "with a rep now": 79,
   "with a rep before": 50
@@ -12,8 +29,8 @@
  "by_who": {
   "Keenan's sheet data": 30,
   "A rule change (Ryan)": 44,
-  "Research a thread can do": 78,
-  "Stays held": 517
+  "Research a thread can do": 79,
+  "Stays held": 484
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -5633,7 +5650,7 @@
   {
    "gate": "homebuilder",
    "label": "Homebuilder",
-   "held": 135,
+   "held": 136,
    "groups": [
     {
      "label": "Builder not confirmed (research done)",
@@ -7328,6 +7345,30 @@
       }
      ],
      "count": 1
+    },
+    {
+     "label": "Other",
+     "clears": "Read the reasons in the group",
+     "who": "research",
+     "missing": "Read the reasons in the group",
+     "sources": [
+      "web"
+     ],
+     "rows": [
+      {
+       "id": "pl:S-48201-00138|A CARING SAFE PLACE INC",
+       "builder": "A CARING SAFE PLACE INC",
+       "project": "Liberty Road Manor",
+       "market": "Houston",
+       "lots": "8",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "web: web lookup: not a homebuilder"
+      }
+     ],
+     "count": 1
     }
    ]
   },
@@ -7979,421 +8020,6 @@
       }
      ],
      "count": 2
-    }
-   ]
-  },
-  {
-   "gate": "not_financed",
-   "label": "Not financed",
-   "held": 33,
-   "groups": [
-    {
-     "label": "Loan screen not run yet",
-     "clears": "The next morning loan screen",
-     "who": "none",
-     "missing": "Whether a construction loan already covers the lots",
-     "sources": [
-      "auto"
-     ],
-     "rows": [
-      {
-       "id": "pl:S-13117-00008|Southwyck Homes",
-       "builder": "Southwyck Homes",
-       "project": "Vickery",
-       "market": "Atlanta",
-       "lots": "19",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48491-00001|EHT OF TEXAS",
-       "builder": "EHT OF TEXAS",
-       "project": "Santa Rita Ranch",
-       "market": "Austin",
-       "lots": "74",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48491-00134|GFO Home",
-       "builder": "GFO Home",
-       "project": "Lariat Secs",
-       "market": "Austin",
-       "lots": "11",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48491-00032|GFO Home",
-       "builder": "GFO Home",
-       "project": "Lariat",
-       "market": "Austin",
-       "lots": "16",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48491-00001|Santa Rita KC, LLC",
-       "builder": "Santa Rita KC, LLC",
-       "project": "Santa Rita Ranch",
-       "market": "Austin",
-       "lots": "96",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-37071-00051|Knotts Builders",
-       "builder": "Knotts Builders",
-       "project": "Bailey'S Farm",
-       "market": "Charlotte",
-       "lots": "6",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-37119-00135|Nest Homes",
-       "builder": "Nest Homes",
-       "project": "CLARK VILLAGE TOWNHOMES",
-       "market": "Charlotte",
-       "lots": "94",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-37071-00002|NW Lake Wylie",
-       "builder": "NW Lake Wylie",
-       "project": "South Shores",
-       "market": "Charlotte",
-       "lots": "72",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48201-00138|A CARING SAFE PLACE INC",
-       "builder": "A CARING SAFE PLACE INC",
-       "project": "Liberty Road Manor",
-       "market": "Houston",
-       "lots": "8",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48157-00006|Daybreak Custom Homes of Houston LLC",
-       "builder": "Daybreak Custom Homes of Houston LLC",
-       "project": "Fulbrook",
-       "market": "Houston",
-       "lots": "39",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48339-00001|Design Tech Homes",
-       "builder": "Design Tech Homes",
-       "project": "Republic Grand Ranch",
-       "market": "Houston",
-       "lots": "5",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48201-00459|EHT OF TEXAS",
-       "builder": "EHT OF TEXAS",
-       "project": "Bridgeland Creekland Village",
-       "market": "Houston",
-       "lots": "12",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48201-00053|Empire  Homes",
-       "builder": "Empire  Homes",
-       "project": "Dellrose",
-       "market": "Houston",
-       "lots": "73",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48157-00006|Fairmont Homes",
-       "builder": "Fairmont Homes",
-       "project": "Fulbrook",
-       "market": "Houston",
-       "lots": "28",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48201-00027|HMH Lifestyles LP",
-       "builder": "HMH Lifestyles LP",
-       "project": "Sunterra",
-       "market": "Houston",
-       "lots": "61",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48339-00079|Jamestown Estate Homes",
-       "builder": "Jamestown Estate Homes",
-       "project": "Chambers Creek",
-       "market": "Houston",
-       "lots": "12",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48339-00406|JCM CUSTOM HOME & CONSTRUCTION LLC",
-       "builder": "JCM CUSTOM HOME & CONSTRUCTION LLC",
-       "project": "Crockett Martin Estates",
-       "market": "Houston",
-       "lots": "6",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48201-00163|JOHN MICHAEL LLC",
-       "builder": "JOHN MICHAEL LLC",
-       "project": "Sunset Heights",
-       "market": "Houston",
-       "lots": "14",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48201-00138|LAWRENCE BUILDERS LLC",
-       "builder": "LAWRENCE BUILDERS LLC",
-       "project": "Liberty Road Manor",
-       "market": "Houston",
-       "lots": "7",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48339-00100|Magnolia Escondido LLC",
-       "builder": "Magnolia Escondido LLC",
-       "project": "Escondido",
-       "market": "Houston",
-       "lots": "124",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48339-00198|Mendoza Home Builders",
-       "builder": "Mendoza Home Builders",
-       "project": "Bluejack National",
-       "market": "Houston",
-       "lots": "8",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48201-00665|Pelican Builders",
-       "builder": "Pelican Builders",
-       "project": "Memorial Green",
-       "market": "Houston",
-       "lots": "26",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48201-00017|Quintessa Homes",
-       "builder": "Quintessa Homes",
-       "project": "Highland Heights Annex",
-       "market": "Houston",
-       "lots": "7",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48201-00007|Ravenna Homes",
-       "builder": "Ravenna Homes",
-       "project": "Bridgeland Parkland Village",
-       "market": "Houston",
-       "lots": "92",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48339-00026|Ravenna Homes",
-       "builder": "Ravenna Homes",
-       "project": "The Woodlands Hills",
-       "market": "Houston",
-       "lots": "84",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48339-00001|Royal Texan Homes LLC",
-       "builder": "Royal Texan Homes LLC",
-       "project": "Republic Grand Ranch",
-       "market": "Houston",
-       "lots": "17",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48339-00106|Signorelli Company",
-       "builder": "Signorelli Company",
-       "project": "Magnolia Springs",
-       "market": "Houston",
-       "lots": "11",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48339-00097|Signorelli Company",
-       "builder": "Signorelli Company",
-       "project": "Caney Mills",
-       "market": "Houston",
-       "lots": "129",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48201-00139|SREI LLC",
-       "builder": "SREI LLC",
-       "project": "Highland Heights",
-       "market": "Houston",
-       "lots": "9",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-48339-00415|STONEMANOR HOMES",
-       "builder": "STONEMANOR HOMES",
-       "project": "Summer Place",
-       "market": "Houston",
-       "lots": "6",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-37135-00029|GARMAN HOMES LLC",
-       "builder": "GARMAN HOMES LLC",
-       "project": "Tupelo Junction South Ph3",
-       "market": "Raleigh",
-       "lots": "30",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-37037-00075|Upright Builders",
-       "builder": "Upright Builders",
-       "project": "The Vineyards",
-       "market": "Raleigh",
-       "lots": "11",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      },
-      {
-       "id": "pl:S-37037-00075|WAGONER HOMES INC",
-       "builder": "WAGONER HOMES INC",
-       "project": "The Vineyards",
-       "market": "Raleigh",
-       "lots": "5",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)"
-      }
-     ],
-     "count": 33
     }
    ]
   }

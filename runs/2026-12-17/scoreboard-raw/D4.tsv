@@ -1,5 +1,5 @@
 # query: D4 [pulled 2026-12-14]
-# footer: Showing 9 of 9 total results. [2026-12-17 ~15:0x ET data-refresh re-pull: re-read live, identical rows] [2026-12-17 ~15:4x ET data-refresh re-pull: re-read live, unchanged]
+# footer: Showing 10 of 10 total results. [2026-12-17 ~15:0x ET data-refresh re-pull: re-read live, identical rows] [2026-12-17 ~15:4x ET data-refresh re-pull: re-read live, unchanged] [2026-12-17 17:40 ET final data-refresh: full re-pulled, CHANGED]
 Deal Name	Deal Stage	Company name	Deal	Deal owner	Lifecycle Stage	New Submission entered	Company entered Engaged
 NovaCasa_BellaBrooke_RDU	HOLD (1387982883)	Center Street Lending	68837055927	Ben Conte (404745642)	6 - Customer (customer)	2026-12-01	Unassigned
 NovaCasa_BellaBrooke_RDU	HOLD (1387982883)	i Fund Cities	68837055927	Ben Conte (404745642)	6 - Customer (customer)	2026-12-01	Unassigned
@@ -10,3 +10,4 @@ NovaCasa_BellaBrooke_RDU	HOLD (1387982883)	Nova Casa	68837055927	Ben Conte (4047
 NovaCasa_BellaBrooke_RDU	HOLD (1387982883)	L&L Construction Group	68837055927	Ben Conte (404745642)	5 - Pipeline (opportunity)	2026-12-01	2026-11-06
 DalamarHomes_BorrowingBase	New Submission (1158225588)	Dalamar Homes	69493415508	Ben Conte (404745642)	5 - Pipeline (opportunity)	2026-12-11	2026-11-12
 Kinger_Alderwood_CLT	New Submission (1158225588)	KINGER DEVELOPMENT & INVESTMENTS LLC	69881774736	Michael Lipman (81820750)	5 - Pipeline (opportunity)	2026-12-15	2026-12-14
+TSGResidential_DavidsonCarwash_CLT	Capital Review (1322133851)	TSG Residential	69990306439	Ben Conte (404745642)	5 - Pipeline (opportunity)	2026-12-17	2026-10-02

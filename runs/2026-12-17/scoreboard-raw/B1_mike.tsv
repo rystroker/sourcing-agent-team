@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]
-# footer: Showing 84 of 84 total results. [2026-12-17 ~15:0x ET data-refresh re-pull: full re-pulled live, identical ids] [2026-12-17 ~15:4x ET data-refresh re-pull: re-read live, unchanged]
+# footer: Showing 86 of 86 total results. [2026-12-17 ~15:0x ET data-refresh re-pull: full re-pulled live, identical ids] [2026-12-17 ~15:4x ET data-refresh re-pull: re-read live, unchanged] [2026-12-17 17:41 ET final data-refresh: full re-pulled, CHANGED]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2026-11-24T17:21:38.482Z	Unassigned
 information management network	2026-12-01T22:01:42.756Z	9150293279
@@ -85,3 +85,5 @@ shail construction llc	2026-12-14T16:14:49.477Z	62356544840
 exeter building company	2026-12-14T15:16:47.641Z	62356547696
 riverwild	2026-12-01T18:38:23.795Z	62362749024
 giddens homes	2026-12-15T18:24:24.204Z	62640898333
+judd builders	2026-12-17T21:21:19.215Z	42501060609
+lock 7 development	2026-12-17T21:17:24.303Z	29862442061
