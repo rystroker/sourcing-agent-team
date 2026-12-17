@@ -92,7 +92,10 @@ def bid(name):
 def run(date, out_dir=None, gates_path=None):
     """pool.json from the Signal Explorer's one project file (signal_explorer.py: both sources, deduped, with allocation)."""
     import registry as REG, signal_explorer as SE
-    G = [{**r, "id": r["approve_id"]} for r in SE.run(date, gates_path, out_dir)]
+    se_rows = SE.run(date, gates_path, out_dir)
+    if not out_dir:   # every project in the table is on the Project Ledger the moment it appears (Ryan, 2026-12-17)
+        SE.memorialize(se_rows, date)
+    G = [{**r, "id": r["approve_id"]} for r in se_rows]
     rows = build(G, resolve=lambda b, h="": REG.best_company(name=b, hubspot_id=h or None) or h or "", builder_id=bid)
     d = out_dir or os.path.join(ROOT, "runs", date)
     os.makedirs(d, exist_ok=True)

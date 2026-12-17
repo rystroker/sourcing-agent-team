@@ -1313,6 +1313,22 @@ def check_one_door(run, root):
     return bad
 
 
+def check_ledger_table(run, root):
+    """Ryan, 2026-12-17: "the ledger is the source of truth"; the Builder Signal Master Data Table "needs to align with the
+    ledger". Every project row in the day's table (runs/<d>/signal-explorer.csv) has an event on the Project Ledger
+    (data/events/funnel.csv) under one of its ledger ids (signal_explorer.ledger_ids)."""
+    p = os.path.join(run, "signal-explorer.csv")
+    if not os.path.exists(p):
+        return []
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import signal_explorer as SE
+    fp = ONE_HOME["funnel"] or os.path.join(ROOT, "data", "events", "funnel.csv")
+    have = {e.get("project_id") for e in csv.DictReader(open(fp, encoding="utf-8"))} if os.path.exists(fp) else set()
+    miss = [r for r in csv.DictReader(open(p, encoding="utf-8")) if not any(i in have for i in SE.ledger_ids(r))]
+    return [f"Ledger: {len(miss)} project(s) in the table have no Project Ledger event, e.g. "
+            + "; ".join(f"{r.get('builder')} · {r.get('project')}" for r in miss[:3])] if miss else []
+
+
 def check_one_resolver(run, root):
     """One resolver (SE): each slot entered on or after the cutover holds the HubSpot company pool.json gave its builder."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -1375,7 +1391,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("ack_ryan", "Overrides: a build past due fixes carries Ryan's words", check_ack_ryan_yes),
           ("blockers", "Publish blockers: each typed, and each blocking one cleared by a Data refresh step", check_publish_blockers),
           ("one_door", "One door: every Rough slot and callable Pool row comes through the gate engine (pool.json)", check_one_door),
-          ("one_resolver", "One resolver: each slot holds the HubSpot company pool.json gives its builder", check_one_resolver)]
+          ("one_resolver", "One resolver: each slot holds the HubSpot company pool.json gives its builder", check_one_resolver),
+          ("ledger_table", "Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger", check_ledger_table)]
 
 
 def run_checks(run, root, only=None):
@@ -1582,6 +1599,13 @@ def self_test():
         _w = csv.DictWriter(_f, fieldnames=["ts", "stage", "builder", "src", "detail"]); _w.writeheader()
         _w.writerow({"ts": "2099-01-03", "stage": "rough_record", "builder": "Planted Hand Builder", "src": "hand edit", "detail": '{"kind": "slot", "i": 1}'})
     ONE_HOME["funnel"] = _ff
+    _sx = os.path.join(tmp, "signal-explorer.csv")   # plant: a table row with no ledger event
+    _sxr = list(csv.DictReader(open(_sx, encoding="utf-8"))) if os.path.exists(_sx) else []
+    _sxc = list(_sxr[0].keys()) if _sxr else ["key", "builder", "builder_id", "project", "site_code", "lead_ids"]
+    _sxr.append({**{k: "" for k in _sxc}, "key": "S-PLANT|Planted Ledger Builder", "builder": "Planted Ledger Builder",
+                 "builder_id": "Bplanted0", "project": "Planted", "site_code": "S-PLANT"})
+    with open(_sx, "w", newline="", encoding="utf-8") as _f:
+        _w = csv.DictWriter(_f, fieldnames=_sxc); _w.writeheader(); _w.writerows(_sxr)
     _cl = os.path.join(tmp, "call-list.csv")   # plant: an Allocation builder not in HubSpot
     _rows = list(csv.DictReader(open(_cl, encoding="utf-8"))) if os.path.exists(_cl) else []
     _cols = list(_rows[0].keys()) if _rows else ["builder", "call_window", "hubspot_company_id"]
