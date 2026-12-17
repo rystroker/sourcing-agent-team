@@ -2369,3 +2369,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-17 — Approvals retracted on held projects
 - Ryan: "then retract the approvals on them" (after learning SR Homes, Envision Homes and Habitech Builders were approved Dec 16 and are now held at the lot-count gate)
 - Became: their GTM triage decisions set to blank (the app's own undo), 12:20 PM ET. If a filing later shows a lot count they come back to "Ready for your approval" like any lead.
+
+## 2026-12-17 — Release counts only approvals that still pass
+- Ryan: "yes, merge the Release-count fix" (after "why does it say release 5 approvals" with 4 selected)
+- Became: the Signal Radar's Release button counts only approvals on rows the gates still pass; Silver Hill's Dec 16 approval (held at the lot-count gate) retracted under the same rule as SR Homes, Envision and Habitech.
