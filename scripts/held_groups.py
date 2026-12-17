@@ -105,7 +105,6 @@ def build(date, gates, table, pool):
             if k:
                 P.setdefault(k, r)
     out = {g: collections.OrderedDict() for g, _ in GATE}
-    appr = collections.OrderedDict()
     skipped = collections.Counter()
     for r in gates.get("rows", []):
         step = r.get("step") or ""
@@ -123,11 +122,8 @@ def build(date, gates, table, pool):
             lab, clears, who = classify(g, why)
             grp = out.setdefault(g, collections.OrderedDict()).setdefault(lab, {"label": lab, "clears": clears, "who": who, "rows": []})
             grp["rows"].append(dict(row, why=why))
-        elif step == "your approval":
-            lab = {"current": "With a rep now: never re-offered", "past": "With a rep before: never re-offered"}.get(alloc, "Never with a rep: waiting for your click")
-            clears = "Your approval on the Signal Radar" if alloc == "none" else "Nothing: a project with a rep, now or before, is never re-offered"
-            grp = appr.setdefault(lab, {"label": lab, "clears": clears, "who": "ryan" if alloc == "none" else "none", "rows": []})
-            grp["rows"].append(dict(row, why="passes the gates; waiting at your approval"))
+        elif step == "your approval":   # passed every gate: not pushed back, so not in this view (Ryan, 2026-12-17)
+            skipped["passed"] += 1
     gl = dict(GATE)
     res = []
     for g in [x for x, _ in GATE] + [x for x in out if x not in gl]:
@@ -138,18 +134,13 @@ def build(date, gates, table, pool):
             x["count"] = len(x["rows"])
             x["rows"].sort(key=lambda y: (y["market"], y["builder"].lower()))
         res.append({"gate": g, "label": gl.get(g, g), "held": sum(x["count"] for x in groups), "groups": groups})
-    ag = sorted(appr.values(), key=lambda x: -len(x["rows"]))
-    for x in ag:
-        x["count"] = len(x["rows"])
-    if ag:
-        res.append({"gate": "approval", "label": "Passed every gate: waiting at your approval", "held": sum(x["count"] for x in ag), "groups": ag})
     by_who = collections.Counter()
     for s in res:
         for x in s["groups"]:
             by_who[x["who"]] += x["count"]
     return {"date": date, "source": "runs/%s/gates.json (gate engine, the ledger's qualified event); data/signal-explorer/projects.csv" % date,
-            "gates_rows": len(gates.get("rows", [])), "not_in_pool": sum(s["held"] for s in res), "held": sum(s["held"] for s in res if s["gate"] != "approval"),
-            "passed": sum(s["held"] for s in res if s["gate"] == "approval"),
+            "gates_rows": len(gates.get("rows", [])), "not_in_pool": sum(s["held"] for s in res) + skipped["passed"], "held": sum(s["held"] for s in res if s["gate"] != "approval"),
+            "passed": skipped["passed"],
             "allocated_left_out": {"with a rep now": skipped["current"], "with a rep before": skipped["past"]},
             "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "sections": res}
 
@@ -190,7 +181,7 @@ def main():
     if a.test:
         return test()
     res = write(a.date)
-    print("held-groups (allocated left out: %s): %d held at a gate + %d passed, waiting at approval = %d of %d not in the Pool, %d groups -> runs/%s/held-groups.json"
+    print("held-groups (allocated left out: %s): %d held at a gate (%d passed every gate, not shown) = %d of %d not in the Pool, %d groups -> runs/%s/held-groups.json"
           % (res["allocated_left_out"], res["held"], res["passed"], res["not_in_pool"], res["gates_rows"], sum(len(s["groups"]) for s in res["sections"]), a.date))
     for s in res["sections"]:
         print("  %-13s %4d  %s" % (s["label"], s["held"], "; ".join("%s %d" % (x["label"], x["count"]) for x in s["groups"][:4])))
@@ -211,12 +202,11 @@ def test():
          {"approve_id": "e", "allocated": "current"}]
     r = build("2026-01-01", g, t, {"rows": [{"lead_id": "b", "metro": "Raleigh", "lots": ""}]})
     S = {s["gate"]: s for s in r["sections"]}
-    ok = r["not_in_pool"] == 4 and r["held"] == 3 and r["passed"] == 1 and r["allocated_left_out"]["with a rep now"] == 1 and [s["gate"] for s in r["sections"]] == ["timely", "project", "approval"]
+    ok = r["not_in_pool"] == 4 and r["held"] == 3 and r["passed"] == 1 and r["allocated_left_out"]["with a rep now"] == 1 and [s["gate"] for s in r["sections"]] == ["timely", "project"]
     ok &= S["timely"]["groups"][0]["who"] == "none" and S["timely"]["groups"][0]["rows"][0]["market"] == "Houston"
     ok &= S["timely"]["groups"][0]["rows"][0]["rep"] == "Touched"
     ok &= {x["label"] for x in S["project"]["groups"]} == {"Lot count not on record", "Other"}
     ok &= S["project"]["groups"][0]["rows"][0]["market"] in ("Raleigh", "")
-    ok &= {x["label"] for x in S["approval"]["groups"]} == {"Never with a rep: waiting for your click"}
     print("held_groups --test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
