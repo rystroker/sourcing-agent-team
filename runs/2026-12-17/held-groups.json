@@ -12,8 +12,8 @@
  "by_who": {
   "Keenan's sheet data": 30,
   "A rule change (Ryan)": 44,
-  "Research a thread can do": 111,
-  "Stays held": 484
+  "Research a thread can do": 78,
+  "Stays held": 517
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -25,7 +25,8 @@
   "keenan": "Keenan adds it to his sheet",
   "county": "Look up the county filing",
   "elementix": "Elementix deed or loan search",
-  "web": "Web search on the builder"
+  "web": "Web search on the builder",
+  "auto": "Runs on its own each morning"
  },
  "no_data": 38,
  "sections": [
@@ -802,6 +803,398 @@
       }
      ],
      "count": 63
+    }
+   ]
+  },
+  {
+   "gate": "address",
+   "label": "Address",
+   "held": 31,
+   "groups": [
+    {
+     "label": "No street address or lat/long",
+     "clears": "Nothing until a location is on record",
+     "who": "research",
+     "missing": "The site's street address or lat/long",
+     "sources": [
+      "elementix",
+      "county"
+     ],
+     "rows": [
+      {
+       "id": "pl:land:cimarron-hills|Sitterle Homes",
+       "builder": "Sitterle Homes",
+       "project": "CIMARRON HILLS",
+       "market": "Austin",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:matthews|Ashland Custom Homes",
+       "builder": "Ashland Custom Homes",
+       "project": "MATTHEWS",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "xc0a643171e",
+       "builder": "Brookwood Home Building & Remodeling",
+       "project": "Hannah's Meadow Ph 1",
+       "market": "Charlotte",
+       "lots": "18",
+       "filed": "2025-07-18",
+       "stage": "Plat recorded (window not graded by Keenan)",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:southwest-dallas-2d|Carolina Elite Builders",
+       "builder": "Carolina Elite Builders",
+       "project": "Southwest Dallas 2D",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:laboratory-rd|Carolina Elite Builders",
+       "builder": "Carolina Elite Builders",
+       "project": "LABORATORY RD",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "x030027452b",
+       "builder": "Deep Roots Group LLC (Daniel Owen, Christopher Castano; also Castano Design Build)",
+       "project": "Riverbrook",
+       "market": "Charlotte",
+       "lots": "16",
+       "filed": "2025-08-04",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:1651123",
+       "builder": "DreamKey Partners (nonprofit)",
+       "project": "Newell Townhomes",
+       "market": "Charlotte",
+       "lots": "54",
+       "filed": "2026-06-05",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:plat-16-178|Grand living Homes",
+       "builder": "Grand living Homes",
+       "project": "PLAT 16-178",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:2709675",
+       "builder": "Mission Properties (Jason McArthur)",
+       "project": "Mission Huntersville Cottages",
+       "market": "Charlotte",
+       "lots": "28",
+       "filed": "2026-07-10",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:1650502",
+       "builder": "Monarch Park LLC",
+       "project": "Monarch Park",
+       "market": "Charlotte",
+       "lots": "37",
+       "filed": "2026-08-26",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "x725a84e15b",
+       "builder": "New Life Developers",
+       "project": "Kannapolis SW Sect 4 (Plat A & B)",
+       "market": "Charlotte",
+       "lots": "9",
+       "filed": "2025-07-31",
+       "stage": "Plat recorded (window not graded by Keenan)",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:2709776",
+       "builder": "North State Development (with Madison Simmons Homes & Communities)",
+       "project": "Maxwell Ave Townhomes Ph 4",
+       "market": "Charlotte",
+       "lots": "6",
+       "filed": "2026-08-06",
+       "stage": "Plat in review: construction loan next",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:harbortowne|NW Lake Wylie",
+       "builder": "NW Lake Wylie",
+       "project": "Harbortowne",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:south-shore|NW Lake Wylie",
+       "builder": "NW Lake Wylie",
+       "project": "SOUTH SHORE",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:york-rd-youngblood-rd|Orleans Homes",
+       "builder": "Orleans Homes",
+       "project": "YORK RD / YOUNGBLOOD RD",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:P-37119-00387|Orleans Homes",
+       "builder": "Orleans Homes",
+       "project": "Youngblood South Phase 1",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "",
+       "stage": "Project (plan filed)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:P-37119-00055|Orleans Homes",
+       "builder": "Orleans Homes",
+       "project": "Boyce Road Subdivision",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "",
+       "stage": "Project (plan filed)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:fox-run-burtonwood|Orleans Homes",
+       "builder": "Orleans Homes",
+       "project": "FOX RUN/BURTONWOOD",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:2709521",
+       "builder": "Terwilliger Pappas",
+       "project": "Matthews Gateway Residential - Phase 2",
+       "market": "Charlotte",
+       "lots": "35",
+       "filed": "2026-09-14",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:10315729",
+       "builder": "CC SCOA III LP",
+       "project": "HIGHLANDS PARKWAY NORTH PHASE 2 WS&D",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-07-29",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "Touched",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:10315876",
+       "builder": "Cozi Homes LLC",
+       "project": "Approve Order Allowing a Partial Lot Conveyance without Replat between Cozi Homes LLC, a Texas limited liability company",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-11-05",
+       "stage": "Plat in review: construction loan next",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:10314757",
+       "builder": "Crostex Construction",
+       "project": "WOODTRACE BOULEVARD PHASE 3",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-08-05",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:10312747",
+       "builder": "DAVIS BUILDERS INC; Dunn & Stone Builders; HUNTER JAMES CUSTOM HOMES INC",
+       "project": "Partial Replat No. 1 of Crown Ranch Sec 3",
+       "market": "Houston",
+       "lots": "1",
+       "filed": "2026-10-22",
+       "stage": "Plat in review: construction loan next",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:18500-fm-1484-rd-conroe-tx-77303|LAMAR HOMES INC",
+       "builder": "LAMAR HOMES INC",
+       "project": "18500 FM 1484 RD, CONROE TX 77303",
+       "market": "Houston",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:10315833",
+       "builder": "Northtex Construction",
+       "project": "Granger Pines Way Sec 4B",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-06-25",
+       "stage": "Plat in review: construction loan next",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:395164|Signorelli Company",
+       "builder": "Signorelli Company",
+       "project": "395164",
+       "market": "Houston",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:405115|Signorelli Company",
+       "builder": "Signorelli Company",
+       "project": "405115",
+       "market": "Houston",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi:10314161",
+       "builder": "STONEMANOR HOMES",
+       "project": "SUMMER PLACE",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-08-19",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pl:land:forest-creek-estates-subdivision|Hoeken Design Build, Llc",
+       "builder": "Hoeken Design Build, Llc",
+       "project": "FOREST CREEK ESTATES SUBDIVISION",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "",
+       "stage": "Builder land (not subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi_raleigh:2573986",
+       "builder": "ONE 27 HOMES / RiverWILD (site builders)",
+       "project": "Deals On Wheels Incorporated",
+       "market": "Raleigh",
+       "lots": "36",
+       "filed": "2026-06-29",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      },
+      {
+       "id": "pi_raleigh:19550786",
+       "builder": "Telesis Construction Management LLC",
+       "project": "Subdivision - Regulated SUB26-0068",
+       "market": "Raleigh",
+       "lots": "20",
+       "filed": "2026-07-20",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+      }
+     ],
+     "count": 31
     }
    ]
   },
@@ -7590,408 +7983,17 @@
    ]
   },
   {
-   "gate": "address",
-   "label": "address",
-   "held": 31,
-   "groups": [
-    {
-     "label": "Other",
-     "clears": "Read the reasons in the group",
-     "who": "research",
-     "missing": "Read the reasons in the group",
-     "sources": [
-      "web"
-     ],
-     "rows": [
-      {
-       "id": "pl:land:cimarron-hills|Sitterle Homes",
-       "builder": "Sitterle Homes",
-       "project": "CIMARRON HILLS",
-       "market": "Austin",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:matthews|Ashland Custom Homes",
-       "builder": "Ashland Custom Homes",
-       "project": "MATTHEWS",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "xc0a643171e",
-       "builder": "Brookwood Home Building & Remodeling",
-       "project": "Hannah's Meadow Ph 1",
-       "market": "Charlotte",
-       "lots": "18",
-       "filed": "2025-07-18",
-       "stage": "Plat recorded (window not graded by Keenan)",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:southwest-dallas-2d|Carolina Elite Builders",
-       "builder": "Carolina Elite Builders",
-       "project": "Southwest Dallas 2D",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:laboratory-rd|Carolina Elite Builders",
-       "builder": "Carolina Elite Builders",
-       "project": "LABORATORY RD",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "x030027452b",
-       "builder": "Deep Roots Group LLC (Daniel Owen, Christopher Castano; also Castano Design Build)",
-       "project": "Riverbrook",
-       "market": "Charlotte",
-       "lots": "16",
-       "filed": "2025-08-04",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:1651123",
-       "builder": "DreamKey Partners (nonprofit)",
-       "project": "Newell Townhomes",
-       "market": "Charlotte",
-       "lots": "54",
-       "filed": "2026-06-05",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:plat-16-178|Grand living Homes",
-       "builder": "Grand living Homes",
-       "project": "PLAT 16-178",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:2709675",
-       "builder": "Mission Properties (Jason McArthur)",
-       "project": "Mission Huntersville Cottages",
-       "market": "Charlotte",
-       "lots": "28",
-       "filed": "2026-07-10",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:1650502",
-       "builder": "Monarch Park LLC",
-       "project": "Monarch Park",
-       "market": "Charlotte",
-       "lots": "37",
-       "filed": "2026-08-26",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "x725a84e15b",
-       "builder": "New Life Developers",
-       "project": "Kannapolis SW Sect 4 (Plat A & B)",
-       "market": "Charlotte",
-       "lots": "9",
-       "filed": "2025-07-31",
-       "stage": "Plat recorded (window not graded by Keenan)",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:2709776",
-       "builder": "North State Development (with Madison Simmons Homes & Communities)",
-       "project": "Maxwell Ave Townhomes Ph 4",
-       "market": "Charlotte",
-       "lots": "6",
-       "filed": "2026-08-06",
-       "stage": "Plat in review: construction loan next",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:harbortowne|NW Lake Wylie",
-       "builder": "NW Lake Wylie",
-       "project": "Harbortowne",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:south-shore|NW Lake Wylie",
-       "builder": "NW Lake Wylie",
-       "project": "SOUTH SHORE",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:york-rd-youngblood-rd|Orleans Homes",
-       "builder": "Orleans Homes",
-       "project": "YORK RD / YOUNGBLOOD RD",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:P-37119-00387|Orleans Homes",
-       "builder": "Orleans Homes",
-       "project": "Youngblood South Phase 1",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "",
-       "stage": "Project (plan filed)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:P-37119-00055|Orleans Homes",
-       "builder": "Orleans Homes",
-       "project": "Boyce Road Subdivision",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "",
-       "stage": "Project (plan filed)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:fox-run-burtonwood|Orleans Homes",
-       "builder": "Orleans Homes",
-       "project": "FOX RUN/BURTONWOOD",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:2709521",
-       "builder": "Terwilliger Pappas",
-       "project": "Matthews Gateway Residential - Phase 2",
-       "market": "Charlotte",
-       "lots": "35",
-       "filed": "2026-09-14",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:10315729",
-       "builder": "CC SCOA III LP",
-       "project": "HIGHLANDS PARKWAY NORTH PHASE 2 WS&D",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-07-29",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "Touched",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:10315876",
-       "builder": "Cozi Homes LLC",
-       "project": "Approve Order Allowing a Partial Lot Conveyance without Replat between Cozi Homes LLC, a Texas limited liability company",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-11-05",
-       "stage": "Plat in review: construction loan next",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:10314757",
-       "builder": "Crostex Construction",
-       "project": "WOODTRACE BOULEVARD PHASE 3",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-08-05",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:10312747",
-       "builder": "DAVIS BUILDERS INC; Dunn & Stone Builders; HUNTER JAMES CUSTOM HOMES INC",
-       "project": "Partial Replat No. 1 of Crown Ranch Sec 3",
-       "market": "Houston",
-       "lots": "1",
-       "filed": "2026-10-22",
-       "stage": "Plat in review: construction loan next",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:18500-fm-1484-rd-conroe-tx-77303|LAMAR HOMES INC",
-       "builder": "LAMAR HOMES INC",
-       "project": "18500 FM 1484 RD, CONROE TX 77303",
-       "market": "Houston",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:10315833",
-       "builder": "Northtex Construction",
-       "project": "Granger Pines Way Sec 4B",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-06-25",
-       "stage": "Plat in review: construction loan next",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:395164|Signorelli Company",
-       "builder": "Signorelli Company",
-       "project": "395164",
-       "market": "Houston",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:405115|Signorelli Company",
-       "builder": "Signorelli Company",
-       "project": "405115",
-       "market": "Houston",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi:10314161",
-       "builder": "STONEMANOR HOMES",
-       "project": "SUMMER PLACE",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-08-19",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pl:land:forest-creek-estates-subdivision|Hoeken Design Build, Llc",
-       "builder": "Hoeken Design Build, Llc",
-       "project": "FOREST CREEK ESTATES SUBDIVISION",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "",
-       "stage": "Builder land (not subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi_raleigh:2573986",
-       "builder": "ONE 27 HOMES / RiverWILD (site builders)",
-       "project": "Deals On Wheels Incorporated",
-       "market": "Raleigh",
-       "lots": "36",
-       "filed": "2026-06-29",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      },
-      {
-       "id": "pi_raleigh:19550786",
-       "builder": "Telesis Construction Management LLC",
-       "project": "Subdivision - Regulated SUB26-0068",
-       "market": "Raleigh",
-       "lots": "20",
-       "filed": "2026-07-20",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-      }
-     ],
-     "count": 31
-    }
-   ]
-  },
-  {
    "gate": "not_financed",
-   "label": "not_financed",
+   "label": "Not financed",
    "held": 33,
    "groups": [
     {
-     "label": "Other",
-     "clears": "Read the reasons in the group",
-     "who": "research",
-     "missing": "Read the reasons in the group",
+     "label": "Loan screen not run yet",
+     "clears": "The next morning loan screen",
+     "who": "none",
+     "missing": "Whether a construction loan already covers the lots",
      "sources": [
-      "web"
+      "auto"
      ],
      "rows": [
       {

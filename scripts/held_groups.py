@@ -19,7 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 # Gate labels as the app shows them today (plain names await Ryan's A/B in the main trunk thread)
-GATE = [("entity_named", "Entity named"), ("timely", "Timely"), ("homebuilder", "Homebuilder"), ("project", "Project")]
+GATE = [("entity_named", "Entity named"), ("address", "Address"), ("timely", "Timely"), ("homebuilder", "Homebuilder"), ("project", "Project"),
+        ("not_financed", "Not financed")]
 
 # Who can clear a group (Ryan's brief, 2026-12-17)
 WHO = {"keenan": "Keenan's sheet data", "ryan": "A rule change (Ryan)", "research": "Research a thread can do",
@@ -79,7 +80,7 @@ PATTERNS = [
 # Ryan, 2026-12-17 ("a"): the view answers "what data could qualify it". Per group: the missing fact and where it could come
 # from. Sources: keenan (Keenan's sheet), county (a county record), elementix (deeds, loans), web (a web search).
 # An empty source list = no data would qualify it (folded into one closed row).
-SOURCES = {"keenan": "Keenan adds it to his sheet", "county": "Look up the county filing", "elementix": "Elementix deed or loan search", "web": "Web search on the builder"}
+SOURCES = {"keenan": "Keenan adds it to his sheet", "county": "Look up the county filing", "elementix": "Elementix deed or loan search", "web": "Web search on the builder", "auto": "Runs on its own each morning"}
 DATA = {
     "No company named on the filing": ("Who bought the lots or is building them", ["elementix", "county"]),
     "Already building: lots permitted": ("Lots not yet permitted or sold (permit counts run low)", ["county", "elementix"]),
@@ -101,9 +102,15 @@ DATA = {
     "Builder not on record": ("The builder's name", ["keenan", "county"]),
     "Lot count not on record": ("The lot count", ["county", "keenan"]),
     "Project not named": ("The project name", ["keenan", "county"]),
+    "No street address or lat/long": ("The site's street address or lat/long", ["elementix", "county"]),
+    "Loan screen not run yet": ("Whether a construction loan already covers the lots", ["auto"]),
     "Held name (rules)": ("", []), "Not a home-building project": ("", []),
     "Not a development filing (Forsyth case type)": ("", []), "Under 5 lots": ("", []),
 }
+PATTERNS += [
+    ("address", r"no location on record", "No street address or lat/long", "Nothing until a location is on record", "research"),
+    ("not_financed", r"loan screen not run", "Loan screen not run yet", "The next morning loan screen", "none"),
+]
 OTHER = ("Other", "Read the reasons in the group", "research")
 
 
