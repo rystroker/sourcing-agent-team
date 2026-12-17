@@ -607,7 +607,7 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-game .g-p table{font-size:17px;margin-top:14px}#s-game .g-p td{padding:10px 0;vertical-align:middle;color:#FFFFFF;font-weight:600}
 #s-game .g-p td.n{font:400 34px/1 "Press Start 2P",monospace;color:#FFFFFF;text-shadow:0 0 8px #0073E6;width:2.6em}
 #s-game .g-p td.x{font-size:13px;color:#C9D6EA;font-weight:400}#s-game .g-p .g-win{font-size:13px}
-#s-game .g-sc{font-size:30px;margin:10px 0 6px}
+#s-game .g-vs{margin-top:14px}#s-game .g-sc{font-size:25.5px;margin:10px 0 6px}   /* Ryan, 2026-12-17: total scores 15% smaller (30px -> 25.5px) */
 #s-game .g-strip{max-width:760px;gap:4px;margin-top:12px}#s-game .g-w{padding:4px 3px;border-width:1px}#s-game .g-w.live{border-width:2px}
 #s-game .g-vs{max-width:920px}#s-game .g-strip{max-width:920px}
 #s-game .g-wl,#s-game .g-ww{font-size:9px}#s-game .g-wd,#s-game .g-ws{font-size:10px;min-height:0;white-space:normal;line-height:1.3}#s-game .g-ww{margin-top:3px;gap:3px}#s-game .g-w .g-coin{width:12px;height:12px}
@@ -980,7 +980,9 @@ const pend=c=>(c.pending?` <small>· ${c.pending} pending</small>`:"")+(c.droppe
 const card=(r,i)=>`<div class="g-p${i===0&&lead>0?" lead":""}"><div class="g-nm">${[...L.reps].map(x=>x.name).sort().indexOf(r.name)===0?"1P":"2P"} ${e(r.name)}</div><div class="g-sc">${big(r.score)}</div><div class="g-pt">score</div>
 <table>${Gm.labels.map(([k,l])=>`<tr><td>${e(l)}${k==="submissions"?pend(r.counts):""}${k==="submissions"&&r.counts[k]>0?' <span class="g-win">★ win</span>':""}</td><td class="n">${r.counts[k]}</td><td class="x">× ${big(P[k])}</td></tr>`).join("")}</table>
 <div class="g-lr">Levels won this round: <b>${Gm.levels_won[r.name]||0}</b></div></div>`;
-const tile=w=>{const nm=w.kind==="level"?`Stage ${w.level}`:"Warm-up",win=w.winner,sc=w.reps.map(x=>`${e(x.name)} ${k(x.score)}`).join(" · ");
+/* Ryan, 2026-12-17: "Change Stage 1 to Week [#] - we are currently on week 3": weeks count from the Rough's first week (Mon 2026-11-30 = Week 1) */
+const WK1=Date.parse("2026-11-30T12:00:00"),wkn=d=>Math.round((Date.parse(d+"T12:00:00")-WK1)/(7*864e5))+1;
+const tile=w=>{const nm=w.kind==="level"?`Week ${wkn(w.week[0])}`:"Warm-up",win=w.winner,sc=w.reps.map(x=>`${e(x.name)} ${k(x.score)}`).join(" · ");
 return `<div class="g-w ${w.status}${w.kind==="past"?" past":""}"><div class="g-wl">${nm}</div><div class="g-wd">${wd(w.week[0])} to ${wd(w.week[1])}</div>
 <div class="g-ww">${w.status==="future"?"Ready?":win==null?"no points":win==="tie"?"Tie":(w.status==="live"?"leading: "+e(win):COIN+e(win))}</div><div class="g-ws">${w.status==="future"?"":sc}</div></div>`};
 /* Ryan, 2026-12-15: "Remove Capital Review and LOI as a counted stage for points - this is a top of funnel focus" */
@@ -989,7 +991,6 @@ const lg=[["+"+big(P.engaged),"New builder engaged","a builder from your Rough r
 ["0","Capital Review and Deals","no points: this game is the top of the funnel"],
 ["0","Calls and emails","they move builders along; they score nothing"],["COIN","Each week is a level","most points that week wins it, and a coin; 4 levels make a round"]];
 el.innerHTML=`<div class="g-h">${L?`Level ${L.level} of 4 · ${wd(L.week[0])} to ${wd(L.week[1])} · ${Gm.level_days_left} day${Gm.level_days_left===1?"":"s"} left`:`Round ${Gm.round}`}</div>
-<div class="g-st">${!L?"":lead>0?`${e(R[0].name)} leads Level ${L.level} by ${big(lead)}`:`Level ${L.level} · tie · ${big(R[0].score)}`}</div>
 ${L?`<div class="g-vs">${card(R[0],0)}<div class="g-v">VS</div>${card(R[1],1)}</div>`:""}
 <div class="g-strip">${Gm.weeks.map(tile).join("")}</div>
 <div class="g-lg" aria-label="How points work">${lg.map(([v,t,d])=>`<div class="g-li"><b${t==="Project submission"?' class="g-winb"':""}>${v==="COIN"?COIN:e(v)}</b><span><em>${e(t)}</em> ${e(d)}</span></div>`).join("")}</div>
