@@ -516,13 +516,15 @@ LIVE_UNPACK = ("((n,E)=>{const R=Array.from({length:n},()=>({}));for(const[k,t,U
                "if(t==='d')b.forEach((v,i)=>{if(v!==null)R[i][k]=f(v)});else{let i=0;b[0].forEach((g,j)=>{i+=g;R[i][k]=f(b[1][j])})}}return R})")
 
 
-SX_CSS = ("#sx-one{border:1px solid var(--k-border,#D5D9E0);border-radius:10px;padding:16px 18px;margin:0 0 14px}"
-          "#sx-one h2{margin:0 0 2px;font-size:17px}#sx-one .note{color:var(--k-text-2,#555);font-size:13px;margin:0 0 10px}"
-          "#sx-one .tw{overflow-x:auto}#sx-one table{width:100%;border-collapse:collapse;font-size:13.5px}"
-          "#sx-one th{text-align:left;font-size:12px;color:var(--k-text-2,#555);padding:6px 10px 6px 0;border-bottom:1px solid var(--k-border,#D5D9E0)}"
-          "#sx-one td{padding:6px 10px 6px 0;border-bottom:1px solid var(--k-border,#D5D9E0);vertical-align:top}#sx-one td.k{font-weight:600}"
-          "#sx-one td.d{white-space:nowrap}details.card>summary{cursor:pointer;padding:8px 0;font-weight:600}"
-          "@media(max-width:700px){#sx-one thead{display:none}#sx-one tr,#sx-one td{display:block}#sx-one td{border:0;padding:1px 0}#sx-one tr{border-bottom:1px solid var(--k-border,#D5D9E0);padding:6px 0}}")
+# Ryan, 2026-12-17 ("you destroyed the formatting on the Signal Explorer when you merged the underlying data"; then "the most
+# recent tab was showing a projects tab as well as a builder tab", "A"): Keenan's Radar leads the tab again with its
+# Builders | Projects switch, and the Projects view is the one combined list (D-053), in the Radar's own look (bx.css)
+SX_CSS = ("#sx-one .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-one table.bxg{width:100%;min-width:1080px}"
+          "#sx-one .bxg tbody tr{cursor:default}#sx-one .bxg td.src{color:var(--muted);font-size:12px}"
+          "#sx-one .bxg td .pill{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}"
+          "#sx-one .bxg th[data-k]:after{content:attr(data-o);color:var(--accent);margin-left:4px}"
+          "#radar.v-p #f-age,#radar.v-p #f-stage,#radar.v-p .tog:has(#f-sold),#radar.v-p .chip[data-metro=Dallas],#radar.v-p #metros .chip .n{display:none!important}"
+          "@media(max-width:700px){#sx-one table.bxg{min-width:900px}}")
 
 
 def status_group(x):
@@ -548,24 +550,33 @@ def explorer_table(date):
     mk = sorted({d[2] for d in data if d[2]})
     sg = ["Ready for your approval", "Waiting on data", "Held at a gate", "Approved: HubSpot next", "In the Pool", "With a rep now", "With a rep before", "Not scored"]
     cnt = collections.Counter(d[7] for d in data)
-    opt = lambda vals, lab: f'<option value="">{lab}</option>' + "".join(f'<option>{e(v)}</option>' for v in vals)
-    return (f'<section class="card" id="sx-one" aria-label="Every project, one list"><h2>Every project · {len(rows)}</h2>'
-            f'<p class="note">One list: Keenan\'s lead tabs (the Radar) and the Call List (Projects &amp; land), each project once. '
-            f'A project never given to a rep goes one way: the gates, then your approval on the Signal Radar, then the Pool. '
-            f'One already with a rep, now or before, stays with that rep and shows here only. '
-            + " · ".join(f"{e(k)} {cnt[k]}" for k in sg if cnt[k]) + '</p>'
-            f'<div class="sx-f"><label>Market <select id="sx-m">{opt(mk, "All markets")}</select></label> '
-            f'<label>Status <select id="sx-s">{opt([k for k in sg if cnt[k]], "All statuses")}</select></label> <span id="sx-n"></span></div>'
-            '<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Stage</th><th>Filed</th>'
-            '<th>Source</th><th>Status</th></tr></thead><tbody id="sx-b"></tbody></table></div></section>'
-            '<style>.sx-f{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 8px}.sx-f select{font:inherit;padding:2px 6px}</style>'
+    th = lambda k, lab, w, num=False: f'<th data-k="{k}" style="width:{w}"{" class=num" if num else ""}>{lab}</th>'
+    head = (th(0, "Builder", "18%") + th(1, "Project", "15%") + th(2, "Market", "8%") + th(3, "Lots", "5%", True)
+            + th(4, "Stage", "21%") + th(5, "Filed", "8%") + th(6, "Source", "9%") + th(8, "Status", "16%"))
+    opt = "".join(f'<option value="{e(k)}">{e(k)} ({cnt[k]})</option>' for k in sg if cnt[k])
+    return ('<section class="gsec" id="sx-one" aria-label="Every project, one list" hidden><div class="gtool"><h2>Projects</h2>'
+            '<span class="cnt" id="sx-n"></span>'
+            f'<select class="bx-sel" id="sx-s" aria-label="Status"><option value="">Status: any</option>{opt}</select>'
+            '<span class="hint">One list: Keenan\'s lead tabs (the Radar) and the Call List, each project once. Never with a rep: '
+            'the gates, then your approval on the Signal Radar, then the Pool. With a rep, now or before: shown here only · click a header to sort</span></div>'
+            f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="sx-b"></tbody></table></div></section>'
             '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'   # Keenan's lost characters, escaped as on the Radar
-            'const m=document.getElementById("sx-m"),s=document.getElementById("sx-s"),b=document.getElementById("sx-b"),n=document.getElementById("sx-n");'
-            'const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
-            'function draw(){const R=D.filter(d=>(!m.value||d[2]===m.value)&&(!s.value||d[7]===s.value));n.textContent=R.length+" shown";'
-            'b.innerHTML=R.map(d=>`<tr><td class="k">${E(d[0])}</td><td>${E(d[1])}</td><td>${E(d[2])}</td><td>${E(d[3])}</td><td>${E(d[4])}</td>'
-            '<td class="d">${E(d[5])}</td><td>${E(d[6])}</td><td>${E(d[8])}</td></tr>`).join("")}'
-            'm.onchange=draw;s.onchange=draw;draw()})();</script>')
+            'const s=document.getElementById("sx-s"),b=document.getElementById("sx-b"),n=document.getElementById("sx-n"),q=document.getElementById("f-q");'
+            'let mk="",sk=-1,sd=1;const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
+            'const stc=t=>{t=t.toLowerCase();return t.includes("stall")?"st-stalled":t.includes("build")?"st-building":t.includes("plat")||t.includes("lots")||t.includes("subdivided")?"st-lots-ready":t?"st-land":""};'
+            'const sgc=g=>g==="Ready for your approval"?"age-3":g==="With a rep now"?"hs-hot":g==="In the Pool"||g==="Approved: HubSpot next"?"hs-new":g==="With a rep before"?"hs-open":g==="Held at a gate"?"":"hs-unc";'
+            'function draw(){const t=(q&&q.value||"").trim().toLowerCase();let R=D.filter(d=>(!mk||d[2]===mk)&&(!s.value||d[7]===s.value)&&(!t||(d[0]+" "+d[1]).toLowerCase().includes(t)));'
+            'if(sk>=0)R=R.slice().sort((x,y)=>{const a=x[sk],c=y[sk];if(sk===3)return((+a||-1)-(+c||-1))*sd;return String(a).localeCompare(String(c))*sd});'
+            'n.textContent=R.length+" / "+D.length;'
+            'b.innerHTML=R.length?R.map(d=>`<tr><td class="nm" title="${E(d[0])}">${E(d[0])}</td><td title="${E(d[1])}">${E(d[1])}</td><td>${E(d[2])}</td><td class="num">${E(d[3])}</td>'
+            '<td title="${E(d[4])}">${d[4]?`<span class="pill ${stc(d[4])}">${E(d[4])}</span>`:""}</td><td class="num" style="text-align:left">${E(d[5])}</td><td class="src">${E(d[6])}</td>'
+            '<td title="${E(d[8])}"><span class="pill ${sgc(d[7])}">${E(d[8])}</span></td></tr>`).join(""):`<tr class="none"><td colspan="8">No project matches these filters.</td></tr>`}'
+            # the Radar's own market chips, search and Reset drive this list too
+            'const M=document.getElementById("metros");if(M)M.addEventListener("click",ev=>{const x=ev.target.closest(".chip");if(x){mk=x.dataset.metro||"";draw()}});'
+            'if(q)q.addEventListener("input",draw);const r=document.getElementById("f-reset");if(r)r.addEventListener("click",()=>{mk="";s.value="";setTimeout(draw)});'
+            'document.querySelectorAll("#sx-one th[data-k]").forEach(h=>h.onclick=()=>{const k=+h.dataset.k;sd=sk===k?-sd:1;sk=k;'
+            'document.querySelectorAll("#sx-one th[data-k]").forEach(o=>o.dataset.o=o===h?(sd>0?"▲":"▼"):"");draw()});'
+            's.onchange=draw;draw()})();</script>')
 
 
 def radar_page(date=None):
@@ -586,8 +597,15 @@ def radar_page(date=None):
     # Ryan, 2026-12-16 ("combines all together into 1"): the one project table leads the tab; Keenan's source views
     # (his consolidated tab, builders, HubSpot matches) stay below, folded, for reference only
     one = explorer_table(date) if date else ""
-    return (f"<style>{SX_CSS}</style>\n{one}\n<details class=\"card\"><summary>Keenan's source views (his consolidated tab, builders, "
-            f"HubSpot matches)</summary>\n<style>{css}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n</script></details>")
+    if one:   # the Projects view shows the one list; Keenan's own projects grid stays in the page, never shown (its draws still run)
+        sec, scr = one.split("<script>", 1)
+        idx = idx.replace('<section class="gsec" id="plive" aria-label="Projects" hidden>', sec + '<section class="gsec" id="plive-keenan" aria-label="Projects" hidden>', 1)
+        idx = idx.replace("setHidden('#plive'", "setHidden('#sx-one'")
+        code = code.replace("setHidden('#plive', v !== 'p')", "setHidden('#sx-one', v !== 'p')")
+        tail = "\n<script>" + scr
+    else:
+        tail = ""
+    return (f"<style>{css}</style>\n<style>{SX_CSS}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n</script>{tail}")
 
 
 def signal_radar_page(date):

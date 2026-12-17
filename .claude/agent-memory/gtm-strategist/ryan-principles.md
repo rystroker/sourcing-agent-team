@@ -2353,3 +2353,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Ryan: "the ledger is the source of truth - it should be the source of truth"
 - Context: the Signal Radar showed 4 Ready while the gate engine (on the project ledger) had 29: 5 rows kept stale "Needs HubSpot/contact" placements from the retired auto-approve, and 20 ranked call-list projects never showed.
 - Became: every app surface (Signal Radar tabs, counts, Pool) reads each project's step from the ledger. The Signal Radar thread implements it.
+## 2026-12-17 — Signal Explorer layout restored
+- Ryan: "you destroyed the formatting on the Signal Explorer when you merged the underlying data"; "the most recent tab was showing a projects tab as well as a builder tab"; picked "A" (Projects tab = the one 894-project list); "Yes" to merge.
+- Became: Keenan's Builder Stage Radar leads the Signal Explorer again with Builders | Projects; the Projects view is the D-053 combined list in the Radar's look, driven by its market chips, search and Reset (commit 363050f).
+- Lesson: a data merge must keep the tab's look; compare before/after screenshots before publishing.
