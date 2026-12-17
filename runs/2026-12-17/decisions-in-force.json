@@ -375,8 +375,8 @@
    "line": "The Radar release run pushes its results (ledger, hubspot-writes, runs/<date>) straight to main while it holds the run-queue lock; a branch only when a push still fails after one rebase, then the main trunk merges it any time (D-066)"
   },
   {
-   "id": "D-NEW-numbering",
-   "line": "A new decision on a branch gets D-NEW-<tag>, never a number. The main trunk numbers it at merge with scripts/decisions.py --number (same token replaced in the files the merge changed); tool_guard refuses a push to main while data/decisions.csv has a D-NEW row (D-NEW-numbering)"
+   "id": "D-068",
+   "line": "A new decision on a branch gets D-NEW-<tag>, never a number. The main trunk numbers it at merge with scripts/decisions.py --number (same token replaced in the files the merge changed); tool_guard refuses a push to main while data/decisions.csv has a D-NEW row (D-068)"
   },
   {
    "id": "D-067",
