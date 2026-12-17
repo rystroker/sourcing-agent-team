@@ -154,9 +154,31 @@ def build(date, gates, table, pool):
             "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "sections": res}
 
 
+def write(date):
+    """Build runs/<date>/held-groups.json from that day's gates.json, Signal Explorer table and pool.json; the result, or None."""
+    d = os.path.join(ROOT, "runs", date)
+    gp = os.path.join(d, "gates.json")
+    if not os.path.exists(gp):
+        return None
+    gates = json.load(open(gp, encoding="utf-8"))
+    tp = os.path.join(d, "signal-explorer.csv")
+    tp = tp if os.path.exists(tp) else os.path.join(ROOT, "data", "signal-explorer", "projects.csv")
+    table = list(csv.DictReader(open(tp, encoding="utf-8"))) if os.path.exists(tp) else []
+    pp = os.path.join(d, "pool.json")
+    pool = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) else {}
+    res = build(date, gates, table, pool)
+    json.dump(res, open(os.path.join(d, "held-groups.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    return res
+
+
 def load(date):
-    """The day's held-groups file, or None."""
-    p = os.path.join(ROOT, "runs", date, "held-groups.json")
+    """The day's held groups, rebuilt whenever its inputs (gates.json, the table, pool.json) are newer than the file, so
+    every app build shows the current gate results (the morning run and each refresh), never a stale copy."""
+    d = os.path.join(ROOT, "runs", date)
+    p = os.path.join(d, "held-groups.json")
+    ins = [os.path.join(d, f) for f in ("gates.json", "signal-explorer.csv", "pool.json") if os.path.exists(os.path.join(d, f))]
+    if ins and (not os.path.exists(p) or max(os.path.getmtime(x) for x in ins) > os.path.getmtime(p)):
+        return write(date)
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
 
@@ -167,15 +189,7 @@ def main():
     a = ap.parse_args()
     if a.test:
         return test()
-    d = os.path.join(ROOT, "runs", a.date)
-    gates = json.load(open(os.path.join(d, "gates.json"), encoding="utf-8"))
-    tp = os.path.join(d, "signal-explorer.csv")
-    tp = tp if os.path.exists(tp) else os.path.join(ROOT, "data", "signal-explorer", "projects.csv")
-    table = list(csv.DictReader(open(tp, encoding="utf-8")))
-    pp = os.path.join(d, "pool.json")
-    pool = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) else {}
-    res = build(a.date, gates, table, pool)
-    json.dump(res, open(os.path.join(d, "held-groups.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    res = write(a.date)
     print("held-groups (allocated left out: %s): %d held at a gate + %d passed, waiting at approval = %d of %d not in the Pool, %d groups -> runs/%s/held-groups.json"
           % (res["allocated_left_out"], res["held"], res["passed"], res["not_in_pool"], res["gates_rows"], sum(len(s["groups"]) for s in res["sections"]), a.date))
     for s in res["sections"]:

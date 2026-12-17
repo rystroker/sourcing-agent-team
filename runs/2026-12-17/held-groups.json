@@ -1,19 +1,19 @@
 {
  "date": "2026-12-17",
  "source": "runs/2026-12-17/gates.json (gate engine, the ledger's qualified event); data/signal-explorer/projects.csv",
- "gates_rows": 808,
- "not_in_pool": 687,
- "held": 678,
- "passed": 9,
+ "gates_rows": 807,
+ "not_in_pool": 682,
+ "held": 677,
+ "passed": 5,
  "allocated_left_out": {
-  "with a rep now": 71,
+  "with a rep now": 72,
   "with a rep before": 50
  },
  "by_who": {
-  "Keenan's sheet data": 44,
-  "A rule change (Ryan)": 123,
-  "Research a thread can do": 47,
-  "Stays held": 473
+  "Keenan's sheet data": 45,
+  "A rule change (Ryan)": 119,
+  "Research a thread can do": 48,
+  "Stays held": 470
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -796,7 +796,7 @@
   {
    "gate": "timely",
    "label": "Timely",
-   "held": 447,
+   "held": 445,
    "groups": [
     {
      "label": "Outside the call window (Call List)",
@@ -942,18 +942,6 @@
        "market": "Atlanta",
        "lots": "8",
        "filed": "2025-02-27",
-       "stage": "plat recorded",
-       "rep": "Touched",
-       "origin": "ranked",
-       "why": "call window: not in a window"
-      },
-      {
-       "id": "cl:S-13117-00112|Rockhaven Homes",
-       "builder": "Rockhaven Homes",
-       "project": "Etowah Landing Ph 1a",
-       "market": "Atlanta",
-       "lots": "91",
-       "filed": "not on record",
        "stage": "plat recorded",
        "rep": "Touched",
        "origin": "ranked",
@@ -2208,7 +2196,7 @@
        "why": "call window: not in a window"
       }
      ],
-     "count": 117
+     "count": 116
     },
     {
      "label": "Infill: no filing in its window",
@@ -2243,18 +2231,6 @@
        "id": "cl:S-48339-00089|EHT OF TEXAS",
        "builder": "EHT OF TEXAS",
        "project": "Audubon Heron Run",
-       "market": "",
-       "lots": "",
-       "filed": "",
-       "stage": "",
-       "rep": "",
-       "origin": "ranked",
-       "why": "call window: infill (infill: no filing in its window)"
-      },
-      {
-       "id": "cl:S-48339-00082|Gracepoint Homes",
-       "builder": "Gracepoint Homes",
-       "project": "Kresston",
        "market": "",
        "lots": "",
        "filed": "",
@@ -2390,18 +2366,6 @@
        "market": "Austin",
        "lots": "62",
        "filed": "2025-05-02",
-       "stage": "plat recorded",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "ranked",
-       "why": "call window: infill (infill: no filing in its window)"
-      },
-      {
-       "id": "cl:S-48491-00258|Risewell Homes",
-       "builder": "Risewell Homes",
-       "project": "Bluffview",
-       "market": "Austin",
-       "lots": "20",
-       "filed": "2026-02-04",
        "stage": "plat recorded",
        "rep": "Rep owns it in HubSpot",
        "origin": "ranked",
@@ -3236,7 +3200,7 @@
        "why": "call window: infill (infill: no filing in its window)"
       }
      ],
-     "count": 85
+     "count": 83
     },
     {
      "label": "Stalled on the county record",
@@ -5672,6 +5636,18 @@
      "who": "keenan",
      "rows": [
       {
+       "id": "pl:S-13117-00112|Rockhaven Homes",
+       "builder": "Rockhaven Homes",
+       "project": "Etowah Landing Ph 1a",
+       "market": "Atlanta",
+       "lots": "91",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no date on record"
+      },
+      {
        "id": "pl:S-48491-00134|GFO Home",
        "builder": "GFO Home",
        "project": "Lariat Secs",
@@ -5852,7 +5828,7 @@
        "why": "no date on record"
       }
      ],
-     "count": 15
+     "count": 16
     },
     {
      "label": "Plat recorded, past the window",
@@ -6255,7 +6231,7 @@
   {
    "gate": "homebuilder",
    "label": "Homebuilder",
-   "held": 139,
+   "held": 140,
    "groups": [
     {
      "label": "Builder not confirmed (research done)",
@@ -7531,6 +7507,18 @@
        "why": "web: web lookup: no website found"
       },
       {
+       "id": "pi:10022686",
+       "builder": "SFA Caywood No 2 LLC",
+       "project": "Caywood Park replat no 1",
+       "market": "Houston",
+       "lots": "12",
+       "filed": "2026-08-06",
+       "stage": "Plat recorded, in the window: construction loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found"
+      },
+      {
        "id": "pi:10009651",
        "builder": "W & W Builders (Craig Weinstock)",
        "project": "Riverside Terrace Sec 6",
@@ -7771,7 +7759,7 @@
        "why": "web: web lookup: no website found"
       }
      ],
-     "count": 44
+     "count": 45
     },
     {
      "label": "Web says not a homebuilder; Keenan says builder",
@@ -8373,7 +8361,7 @@
   {
    "gate": "approval",
    "label": "Passed every gate: waiting at your approval",
-   "held": 9,
+   "held": 5,
    "groups": [
     {
      "label": "Never with a rep: waiting for your click",
@@ -8401,42 +8389,6 @@
        "filed": "2026-09-03",
        "stage": "Plat recorded, in the window: construction loan now",
        "rep": "",
-       "origin": "lead",
-       "why": "passes the gates; waiting at your approval"
-      },
-      {
-       "id": "pi:10022686",
-       "builder": "SFA Caywood No 2 LLC",
-       "project": "Caywood Park replat no 1",
-       "market": "Houston",
-       "lots": "12",
-       "filed": "2026-08-06",
-       "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "passes the gates; waiting at your approval"
-      },
-      {
-       "id": "pi:10314658",
-       "builder": "Risewell Homes",
-       "project": "The Canopies Sec 6",
-       "market": "Houston",
-       "lots": "82",
-       "filed": "2026-11-19",
-       "stage": "Plat in review: construction loan next",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "lead",
-       "why": "passes the gates; waiting at your approval"
-      },
-      {
-       "id": "pi:10314669",
-       "builder": "Gracepoint Homes",
-       "project": "Kresston Sec 14",
-       "market": "Houston",
-       "lots": "54",
-       "filed": "2026-11-19",
-       "stage": "Plat in review: construction loan next",
-       "rep": "Rep owns it in HubSpot",
        "origin": "lead",
        "why": "passes the gates; waiting at your approval"
       },
@@ -8475,21 +8427,9 @@
        "rep": "",
        "origin": "lead",
        "why": "passes the gates; waiting at your approval"
-      },
-      {
-       "id": "pi:1456664",
-       "builder": "Rockhaven Homes",
-       "project": "Etowah Landing Phase 3",
-       "market": "Atlanta",
-       "lots": "97",
-       "filed": "2026-08-25",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "Touched",
-       "origin": "lead",
-       "why": "passes the gates; waiting at your approval"
       }
      ],
-     "count": 9
+     "count": 5
     }
    ]
   }
