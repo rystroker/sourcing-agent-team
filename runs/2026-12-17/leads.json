@@ -3,11 +3,11 @@
 "snap": "2026-12-17",
 "source": "runs/2026-12-17/lead-triage.json",
 "stages": {
-"Worked": 105,
+"Worked": 109,
 "Not a fit": 156,
-"Checking": 151,
+"Checking": 150,
 "Ready": 0,
-"Pool": 6,
+"Pool": 3,
 "Needs contact": 1
 },
 "web_presence": {
@@ -1885,120 +1885,6 @@
 "codes": "TOO_LATE",
 "fixes": "",
 "placed": "",
-"loan": "CLEAR",
-"checks": []
-}
-},
-{
-"id": "pi:10314658",
-"builder": "Risewell Homes",
-"builder_id": "Bd87d8f9f",
-"project": "The Canopies Sec 6",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-11-19",
-"lots": 82,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 116 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "82 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner MARCIO FERREIRA not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "CLEAR",
-"checks": []
-}
-},
-{
-"id": "pi:10314669",
-"builder": "Gracepoint Homes",
-"builder_id": "Bb44bb7ca",
-"project": "Kresston Sec 14",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-11-19",
-"lots": 54,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 116 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "54 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner SUSANA SALAZAR not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
 "loan": "CLEAR",
 "checks": []
 }
@@ -5251,65 +5137,6 @@
 }
 },
 {
-"id": "pi:11528834",
-"builder": "Risewell Homes",
-"builder_id": "Bd87d8f9f",
-"project": "BRIGGS TRACT",
-"county": "Williamson",
-"metro": "Austin",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-06-22",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-06-22 (178 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "NO ADDRESS",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
 "id": "pi:1649912",
 "builder": "FOX CREEK ESTATES LLC",
 "builder_id": "B57013a15",
@@ -7958,63 +7785,6 @@
 "lot count not on record",
 "no contact on record"
 ]
-}
-},
-{
-"id": "pi:1456664",
-"builder": "Rockhaven Homes",
-"builder_id": "Ba0d239e9",
-"project": "Etowah Landing Phase 3",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-08-25",
-"lots": 97,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 29 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "97 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner ETOWAH LANDING INC not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "CLEAR",
-"checks": []
 }
 },
 {
@@ -18767,6 +18537,60 @@
 }
 },
 {
+"id": "pi:10314658",
+"builder": "Risewell Homes",
+"builder_id": "Bd87d8f9f",
+"project": "The Canopies Sec 6",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-11-19",
+"lots": 82,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
+}
+},
+{
+"id": "pi:10314669",
+"builder": "Gracepoint Homes",
+"builder_id": "Bb44bb7ca",
+"project": "Kresston Sec 14",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-11-19",
+"lots": 54,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
+}
+},
+{
 "id": "pi_raleigh:24075229",
 "builder": "Caruso Homes (carusohomes.com)",
 "builder_id": "B880edc0d",
@@ -19061,6 +18885,33 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
+}
+},
+{
+"id": "pi:11528834",
+"builder": "Risewell Homes",
+"builder_id": "Bd87d8f9f",
+"project": "BRIGGS TRACT",
+"county": "Williamson",
+"metro": "Austin",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-06-22",
+"lots": "",
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
 }
 },
 {
@@ -20951,6 +20802,33 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
+}
+},
+{
+"id": "pi:1456664",
+"builder": "Rockhaven Homes",
+"builder_id": "Ba0d239e9",
+"project": "Etowah Landing Phase 3",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-08-25",
+"lots": 97,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
 }
 },
 {

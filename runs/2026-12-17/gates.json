@@ -10,8 +10,9 @@
 "held: address": 55,
 "held: project": 30,
 "held: allocated": 9,
-"your approval": 5,
-"Pool": 3
+"Pool": 6,
+"paid lookup": 1,
+"Needs HubSpot": 1
 },
 "by_gate": {
 "entity_named": {
@@ -52,17 +53,18 @@
 },
 "approval": {
 "n/a": 789,
-"wait": 14,
-"pass": 4
+"pass": 9,
+"wait": 9
 },
 "paid_lookup": {
-"n/a": 806,
+"n/a": 805,
+"wait": 1,
 "pass": 1
 },
 "hubspot": {
-"n/a": 803,
-"flag": 1,
-"pass": 3
+"n/a": 799,
+"pass": 6,
+"flag": 2
 },
 "owner_set": {
 "n/a": 807
@@ -353,8 +355,8 @@
 "id": "pi:10024355",
 "builder": "Marbella Homes LLC (Nidal Abuata)",
 "project": "Winzer Heights",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
 "evidence": {
 "not_financed": "loan check loan intel"
 },
@@ -396,12 +398,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -413,7 +415,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T18:55:29.813Z"
 },
 {
 "id": "pi:10025708",
@@ -1164,8 +1166,8 @@
 "id": "pi:10022365",
 "builder": "Adeo Homes LLC",
 "project": "Braeswood Park Estate",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
 "evidence": {
 "theirs": "parcel owner not on record not tied to the builder"
 },
@@ -1207,12 +1209,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -1224,7 +1226,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T19:11:49.367Z"
 },
 {
 "id": "pi:10026291",
@@ -2583,8 +2585,8 @@
 "id": "pi_raleigh:1454113",
 "builder": "Marquis Homes / Snyder Hankins Custom Homes",
 "project": "Averette Reserve Subdivision",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
 "evidence": {
 "theirs": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)"
 },
@@ -2626,12 +2628,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -2643,7 +2645,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T18:55:30.478Z"
 },
 {
 "id": "pi:10313227",
@@ -4758,8 +4760,8 @@
 "id": "pi:1674735",
 "builder": "Keystone Custom Homes (Evans Coghill Homes)",
 "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? approval+ paid_lookup. hubspot- owner_set- enrolled-",
 "evidence": {
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -4797,16 +4799,16 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "after your approval: every gate passes, none on file"
+"result": "wait",
+"why": "eligible: approved, every gate passes, none on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
 "result": "n/a",
-"why": "runs after approval"
+"why": "after the contact lookup"
 },
 "owner_set": {
 "result": "n/a",
@@ -4818,7 +4820,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T18:55:31.161Z"
 },
 {
 "id": "pi:1650502",
@@ -5711,10 +5713,11 @@
 "id": "pi_raleigh:477677",
 "builder": "JS Development / Envision Homes group (Raleigh)",
 "project": "Randall Farms Subdivision",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? approval. paid_lookup+ hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? approval+ paid_lookup+ hubspot? owner_set- enrolled-",
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"hubspot": "Needs HubSpot: company, contact, lead"
 },
 "gates": {
 "entity_named": {
@@ -5754,12 +5757,12 @@
 "why": "lookup done: found"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -5771,7 +5774,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T18:55:31.928Z"
 },
 {
 "id": "pi:11500804",
@@ -58338,7 +58341,7 @@
 "site_code": "S-37119-00746",
 "metro": "Charlotte",
 "lots": 53,
-"rank": "34",
+"rank": "37",
 "company_id": "17254256248",
 "approved_at": "",
 "evidence": {
