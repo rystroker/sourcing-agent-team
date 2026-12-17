@@ -8126,3 +8126,5 @@ ts,builder_id,project_id,stage,outcome,reason,rep,actor,rule_version,source_ref,
 2026-12-17,B37e0ba20,B37e0ba20|S-37037-00043,ingested,new,,,script,,signal-explorer,ing:S-37037-00043|TRIPLE A HOMES INC,TRIPLE A HOMES INC,Laurel Ridge Estate,,2026-12-17,2026-12-17T16:18:15Z,2
 2026-12-17,B37e0ba20,B37e0ba20|S-37037-00085,ingested,new,,,script,,signal-explorer,ing:S-37037-00085|TRIPLE A HOMES INC,TRIPLE A HOMES INC,Wolf Creek,,2026-12-17,2026-12-17T16:18:15Z,2
 2026-12-17,B7fe0eea9,B7fe0eea9|S-37101-10293,ingested,new,,,script,,signal-explorer,ing:S-37101-10293|WEAVER HOMES,WEAVER HOMES,Everette Landing,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Be2dd994e,Be2dd994e,touch,email out,,mike,Michael Lipman,,runs/2026-12-17/builder-history.csv,123832748716,Giddens Homes,,,2026-12-17,2026-12-17T16:41:40Z,2
+2026-12-17,Be2dd994e,Be2dd994e,touch,call in,Connected,mike,Michael Lipman,,runs/2026-12-17/builder-history.csv,123876336418,Giddens Homes,,,2026-12-17,2026-12-17T16:41:40Z,2

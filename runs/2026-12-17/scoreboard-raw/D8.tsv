@@ -1,5 +1,5 @@
 # query: D8 [pulled 2026-12-14]
-# footer: Showing 11 of 11 total results. [2026-12-16 14:1x ET refresh: re-pulled live] [2026-12-16 15:0x ET mid-day refresh: re-pulled live, unchanged] [2026-12-16 ~22:5x UTC refresh: re-pulled live, unchanged] [2026-12-17 morning run: re-pulled live, unchanged] [2026-12-17 ~07:4x ET refresh: tail from 2026-12-16 / live total re-read, unchanged] [2026-12-17 data-refresh run: tail from 2026-12-14 re-pulled live]
+# footer: Showing 11 of 11 total results. [2026-12-17 ~11:4x ET refresh: full re-pulled live]
 Deal Name [dealname]	Deal Stage [dealstage]	Company name [name]	Deal [hs_object_id]	Deal owner [hubspot_owner_id]	Date entered "LOI Issued (Builder Deal Pipeline)" [hs_v2_date_entered_1158225589]
 Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	Anchor Loans	65162429248	Michael Lipman (81820750)	2026-11-04
 NewPeak_1203WildGinger_JAC	Funded - Closed (1158225593)	Center Street Lending	66467765297	Ben Conte (404745642)	2026-11-04

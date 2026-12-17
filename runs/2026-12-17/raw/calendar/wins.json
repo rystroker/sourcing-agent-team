@@ -1,5 +1,5 @@
 {
- "pulled_at": "2026-12-17T14:43:51Z",
+ "pulled_at": "2026-12-17T16:38:56Z",
  "window_start": "2026-12-03",
  "engaged": [
   {
@@ -57,6 +57,12 @@
    "day": "2026-12-15"
   },
   {
+   "id": "45366948725",
+   "name": "Oakwood Strategic Capital LLC",
+   "owner": "404745642",
+   "day": "2026-12-17"
+  },
+  {
    "id": "54348801352",
    "name": "River North Real Estate Partners",
    "owner": "81820750",
@@ -73,6 +79,12 @@
    "name": "Viera Builders",
    "owner": "81820750",
    "day": "2026-12-10"
+  },
+  {
+   "id": "60949285233",
+   "name": "Brookridge Capital",
+   "owner": "404745642",
+   "day": "2026-12-17"
   },
   {
    "id": "61846618006",
@@ -123,6 +135,12 @@
    "name": "Kinger_Alderwood_CLT",
    "owner": "81820750",
    "day": "2026-12-15"
+  },
+  {
+   "id": "69990293558",
+   "name": "Banner_Ridgeville_CHS",
+   "owner": "404745642",
+   "day": "2026-12-17"
   }
  ],
  "capital_review": [

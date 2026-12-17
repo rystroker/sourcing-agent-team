@@ -51,6 +51,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
+| Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
 
 ## Priority dates: every Priority project dated
 
@@ -58,6 +59,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Publish gate
 
-Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, web, web_hold).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, web, web_hold).
 
 - Nothing blocks the publish.
