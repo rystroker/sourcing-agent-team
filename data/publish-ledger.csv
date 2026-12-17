@@ -138,3 +138,7 @@ time_utc,app,version,artifact_version,sha256,commit,thread
 2026-12-17T23:12:19Z,gtm,auto,,efec359bde84b8838df888cda6cd91f69816f9cf3b1b1f93cb17d7812f4951f2,9cf0c4c,recorded by the publish hook (scripts/ledger_hook.py)
 2026-12-17T23:12:23Z,reps,v228,1797549136-d7c1,cf9f8155ff5de4ab8860da998bddeb18f93a6fd45c2e011042c9c5e4c260fadb,9cf0c4c,Pick release
 2026-12-17T23:12:23Z,gtm,v177,1797549138-06d6,efec359bde84b8838df888cda6cd91f69816f9cf3b1b1f93cb17d7812f4951f2,9cf0c4c,Pick release
+2026-12-17T23:57:16Z,reps,auto,,2e19611c9e66ff35724b4fd693a6a6a8875bffdd0ee347f18915a7f2f4925786,508d61e,recorded by the publish hook (scripts/ledger_hook.py)
+2026-12-17T23:57:18Z,gtm,auto,,dcd1bf20febd82986be5372fe8bed950b605824a5410d0fa0e3e628c7bdbc44d,508d61e,recorded by the publish hook (scripts/ledger_hook.py)
+2026-12-17T23:57:23Z,reps,v229,1797551835-25ed,2e19611c9e66ff35724b4fd693a6a6a8875bffdd0ee347f18915a7f2f4925786,508d61e,Data refresh
+2026-12-17T23:57:23Z,gtm,v178,1797551837-6971,dcd1bf20febd82986be5372fe8bed950b605824a5410d0fa0e3e628c7bdbc44d,508d61e,Data refresh

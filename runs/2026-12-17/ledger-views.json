@@ -1,35 +1,31 @@
 {
  "Gate Tuning": {
-  "as_of": "2026-12-17T23:03:05Z",
+  "as_of": "2026-12-17T23:54:29Z",
   "by_gate": {
    "timely": {
-    "held": 443,
-    "pass": 360
+    "held": 533,
+    "pass": 266
    }
   },
-  "projects": 803,
-  "rules_hash": "7c9c0534394d"
+  "projects": 799,
+  "rules_hash": "e02c41d75028"
  },
  "Held view": {
-  "as_of": "2026-12-17T23:03:05Z",
-  "projects": 803,
-  "rules_hash": "7c9c0534394d",
+  "as_of": "2026-12-17T23:54:29Z",
+  "projects": 799,
+  "rules_hash": "e02c41d75028",
   "steps": {
    "Needs HubSpot": 2,
-   "Pool": 3,
    "held: address": 55,
-   "held: allocated": 11,
+   "held: allocated": 9,
    "held: entity_named": 58,
-   "held: homebuilder": 139,
-   "held: not_financed": 16,
-   "held: project": 64,
-   "held: timely": 412,
-   "waiting on homebuilder": 7,
-   "waiting on homebuilder, not_financed": 7,
+   "held: homebuilder": 134,
+   "held: project": 30,
+   "held: timely": 502,
+   "waiting on homebuilder": 1,
    "waiting on homebuilder, theirs": 5,
-   "waiting on not_financed": 4,
    "waiting on theirs": 1,
-   "your approval": 19
+   "your approval": 2
   }
  },
  "Lead gates page": {
@@ -94,9 +90,9 @@
   "rules_hash": "7c9c0534394d"
  },
  "Signal Radar": {
-  "as_of": "2026-12-17T23:03:05Z",
-  "ready": 19,
-  "rules_hash": "7c9c0534394d",
+  "as_of": "2026-12-17T23:54:29Z",
+  "ready": 2,
+  "rules_hash": "e02c41d75028",
   "step_mismatch": 0
  }
 }

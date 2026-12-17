@@ -84,15 +84,13 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Ledger views: every view's totals equal the Project Ledger's (D-067)
 
-- Gate Tuning: projects 803 vs ledger 799
-- Gate Tuning: by_gate {"timely": {"held": 443, "pass": 360}} vs ledger {"timely": {"held": 442, "pass": 357}}
-- Held view: projects 803 vs ledger 799
-- Held view: steps {"Needs HubSpot": 2, "Pool": 3, "held: address": 55, "held: allocated": 11, "held: entity_named": 58, "held: homebuilder": 139, "held: not_financed": 16, "held: vs ledger {"Needs HubSpot": 2, "Pool": 0, "held: address": 55, "held: allocated": 11, "held: entity_named": 58, "held: homebuilder": 139, "held: not_financed": 16, "held:
+- Lead gates page: passed 17 vs ledger 9
+- Lead gates page: ready 19 vs ledger 2
+- Lead gates page: by_gate {"address": {"held": 68, "pass": 731}, "allocated": {"held": 11}, "approval": {"pass": 3}, "contact_on_file": {"flag": 449, "pass": 350}, "enrolled": {}, "entit vs ledger {"address": {"held": 68, "pass": 731}, "allocated": {"held": 9}, "approval": {"pass": 3}, "contact_on_file": {"flag": 445, "pass": 354}, "enrolled": {}, "entity
+- Lead gates page: rules 7c9c0534394d vs ledger e02c41d75028
 
 ## Publish gate
 
-Rule: no_regression; flags never block (county, dates, hubspot_link, touches, views_agree).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, views_agree, web, web_hold).
 
-- BLOCKS: leads: 1 new finding(s), e.g. unlock-queue.csv (1) differs from leads.json (0)
-- BLOCKS: standards: 4 new finding(s), e.g. event Silver Hill Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
-- BLOCKS: one_door: 6 new finding(s), e.g. ben: Adeo Homes entered 2026-12-17 but the gate engine did not offer it
+- Nothing blocks the publish.

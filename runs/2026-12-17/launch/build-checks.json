@@ -66,10 +66,10 @@
   ],
   "triage": [],
   "views_agree": [
-   "Gate Tuning: projects 803 vs ledger 799",
-   "Gate Tuning: by_gate {\"timely\": {\"held\": 443, \"pass\": 360}} vs ledger {\"timely\": {\"held\": 442, \"pass\": 357}}",
-   "Held view: projects 803 vs ledger 799",
-   "Held view: steps {\"Needs HubSpot\": 2, \"Pool\": 3, \"held: address\": 55, \"held: allocated\": 11, \"held: entity_named\": 58, \"held: homebuilder\": 139, \"held: not_financed\": 16, \"held: vs ledger {\"Needs HubSpot\": 2, \"Pool\": 0, \"held: address\": 55, \"held: allocated\": 11, \"held: entity_named\": 58, \"held: homebuilder\": 139, \"held: not_financed\": 16, \"held:"
+   "Lead gates page: passed 17 vs ledger 9",
+   "Lead gates page: ready 19 vs ledger 2",
+   "Lead gates page: by_gate {\"address\": {\"held\": 68, \"pass\": 731}, \"allocated\": {\"held\": 11}, \"approval\": {\"pass\": 3}, \"contact_on_file\": {\"flag\": 449, \"pass\": 350}, \"enrolled\": {}, \"entit vs ledger {\"address\": {\"held\": 68, \"pass\": 731}, \"allocated\": {\"held\": 9}, \"approval\": {\"pass\": 3}, \"contact_on_file\": {\"flag\": 445, \"pass\": 354}, \"enrolled\": {}, \"entity",
+   "Lead gates page: rules 7c9c0534394d vs ledger e02c41d75028"
   ],
   "web": [],
   "web_hold": []
