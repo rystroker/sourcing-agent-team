@@ -142,10 +142,12 @@ def evaluate(lead, ctx):
         out["paid_lookup"] = ("flag" if ctx["tried"] != "found" else "pass", "lookup done: " + ctx["tried"])
     elif not lookup_ok:
         out["paid_lookup"] = ("n/a", "waits until every gate passes: " + flags)
-    elif not ctx.get("approved"):
+    elif not ctx.get("approved") and _P["intake"]["placement"].get("unlock_requires") == "approved":
         out["paid_lookup"] = ("n/a", "after your approval: every gate passes, none on file")
     else:
-        out["paid_lookup"] = ("wait", "eligible: approved, every gate passes, none on file")
+        # D-069 (Ryan, 2026-12-17: "a contact lookup comes after all other checks have been implemented, no after Sale
+        # Manager approval"): eligible once every gate passes and nothing is on file, before the approval click
+        out["paid_lookup"] = ("wait", "eligible: every gate passes, none on file")
     reach = out["contact_on_file"][0] == "pass" or out["paid_lookup"][0] == "pass" or lookup_ok
     # the main trunk, 2026-12-15: no approved lead waits for a web lookup. A lead is offered for approval only once its web
     # check has run (pass, or checked and inconclusive); one never looked up waits on the web check first
@@ -401,6 +403,7 @@ def ranked_results(date, APR, src=None, xs=None):
     src = src or contact_sources(date)
     import release_creates as RC
     LED, DONE = RC.ledger(), ("created", "verified", "linked", "owner_set")
+    TRIED = F.lookups(date)   # D-069: a project row's paid lookup outcome (data/registry/contact-lookups.csv), as for Radar leads
     out = []
     for x in (xs if xs is not None else [ranked_lead(r) for r in ranked_rows(date)]):
         cid = REG.best_company(name=x["builder"], hubspot_id=x["company_hint"] or None) or x["company_hint"]
@@ -409,7 +412,7 @@ def ranked_results(date, APR, src=None, xs=None):
         # D-035: the company, a contact and the project's Lead (made by the release, hubspot_sync.loaded_projects)
         lk = f"AO-{REG.resolve(name=x['builder']) or ''}-{x['site_code']}"
         miss = [m for m, ok in (("company", bool(cid)), ("contact", bool(c)), ("Lead", (LED.get(lk) or {}).get("status") in DONE)) if not ok]
-        ctx = {"contact": c, "web": (wg[0], wg[1]), "tried": "", "approved": x["id"] in APR,
+        ctx = {"contact": c, "web": (wg[0], wg[1]), "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
                "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False}
         SL = site_locations(date)
         ctx["location"] = best_location(SL.get("sc:" + x["site_code"] + "|" + x["builder"]), SL.get("sc:" + x["site_code"]) if x["site_code"] else None)
@@ -659,7 +662,9 @@ def self_test():
     P = lambda **k: {"id": "a", "builder": "Acme Homes", "gates": {g: {"result": "pass", "why": "ok"} for g in PRE}, **k}
     C = lambda **k: {"contact": "", "web": ("pass", "site"), "tried": "", "approved": False, "hubspot_missing": None, "theirs_holds": False, **k}
     o, s = evaluate(P(), C())
-    assert o["paid_lookup"][0] == "n/a" and s == "your approval", "Ryan 2026-12-16: no contact, every gate passes = Ready; no lookup before the click"
+    assert o["paid_lookup"][0] == "wait" and s == "paid lookup", "D-069: no contact, every gate passes = the paid lookup, before the click"
+    o, s = evaluate(P(), C(tried="found"))
+    assert o["paid_lookup"][0] == "pass" and s == "your approval", "D-069: after a found lookup, ready for approval"
     o, s = evaluate(P(), C(approved=True, hubspot_missing=["contact"]))
     assert o["paid_lookup"][0] == "wait" and s == "paid lookup" and o["hubspot"][0] == "n/a", "after the click: the lookup is the last step before release"
     fl = P(); fl["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}

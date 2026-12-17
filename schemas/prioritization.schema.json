@@ -2082,6 +2082,7 @@
        "type": "string",
        "enum": [
         "approved",
+        "gates_passed",
         "suggested"
        ]
       },

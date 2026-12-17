@@ -177,14 +177,21 @@ def main():
     if GE.get("mode") == "live":
         if not os.path.exists(gp):
             print(f"no runs/{a.date}/gates.json: run scripts/gates.py --date {a.date} first (the engine decides lookups)"); return 1
-        ok = {g["id"] for g in json.load(open(gp, encoding="utf-8"))["rows"] if g.get("step") == "paid lookup"}
-        q = [dict(r, order=n) for n, r in enumerate((r for r in q if r["id"] in ok), 1)]
+        G = [g for g in json.load(open(gp, encoding="utf-8"))["rows"] if g.get("step") == "paid lookup"]
+        ok = {g["id"] for g in G}
+        q = [r for r in q if r["id"] in ok]
+        # D-069: every origin the engine puts at "paid lookup" (Projects & land and ranked projects too, not only Radar leads)
+        seen = {r["id"] for r in q}
+        q += [{"id": g["id"], "builder": g.get("builder", ""), "project": g.get("project", ""), "metro": g.get("metro", ""), "window": "",
+               "loan": "CLEAR", "suggest": "", "why": "no contact on record; every gate passes (" + (g["gates"].get("not_financed") or {}).get("why", "") + ")"}
+              for g in G if g["id"] not in seen]
+        q = [dict(r, order=n) for n, r in enumerate(q, 1)]
     d = os.path.join(ROOT, "runs", a.date)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "unlock-queue.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(q)
     n = json.load(open(os.path.join(ROOT, ".claude", "guardrails.json"), encoding="utf-8"))["capped"]["Elementix"]["per_day"]
-    print(f"{len(q)} approved leads may get a contact unlock (loan {' or '.join(PL['unlock_loan_results'])}, no contact anywhere); "
+    print(f"{len(q)} leads (every gate passed) may get a contact unlock (loan {' or '.join(PL['unlock_loan_results'])}, no contact anywhere); "
           f"up to {n} unlocks today; runs/{a.date}/unlock-queue.csv")
     return 0
 

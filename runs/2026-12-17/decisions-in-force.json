@@ -381,6 +381,10 @@
   {
    "id": "D-067",
    "line": "The Project Ledger (data/events/funnel.csv) is the one record of every project's gate results and step: one 'qualified' event per gate-run row (all origins) per change, outcome from the engine step, reason = the full gate signature in rules order, detail.engine + as_of, rule_version = gates.rules_hash(). The Signal Explorer, Signal Radar, Lead gates page, Held view, Gate Tuning and the Scoreboard funnel counts are views of it (scripts/ledger_view.py); none computes its own gate verdict. All views rebuild in the same refresh (gates.py, then funnel.py --sync, then pool.py and the pages), stamped with the ledger's one as-of time and rules hash. check_run views_agree fails when any view's totals (projects, per-gate held/flag/pass, passed, ready, approved) differ from the ledger. Gate Tuning settings stay a sandbox: a gate change goes live only on Ryan's yes via rules/prioritization-log.csv (scripts/rules_log.py), like any rule (D-067)"
+  },
+  {
+   "id": "D-069",
+   "line": "The paid Elementix contact lookup runs once every other gate passes and no contact is on file, before the sales manager's approval (rules intake.placement.unlock_requires gates_passed; gate_engine step paid_lookup moved before approval). Loan rule unchanged: only a CLEAR loan check, NO ADDRESS or Wake NO DATA (Ryan, 2026-12-09). Daily cap 25 unchanged. A project with no contact shows 'paid lookup' until the lookup ends, then 'Ready for your approval'. Applies to every origin (Radar leads, Projects & land, ranked). (D-069)"
   }
  ]
 }

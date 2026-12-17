@@ -2482,3 +2482,7 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 - Ryan: "merge the research branch, pass rep-confirmed projects"
 - Became: claude/latlong-research merged as the record behind the lat/long decision. Address gate: a project passes flagged "site known to the rep" when the rep's Quick check marks project and stage right AND financing is not lined up (built by the Signal Radar thread as D-NEW-rep-confirmed-site; JR Homes / McKee Road and Exeter / Rosewood stay held: both "Yes, lined up").
 - Ryan: "merge everything now instead of waiting" (5:20 PM ET): ops-audit (D-066, D-068 numbering), ledger-views (D-067), mvp-msp, feedback-all-gates, held-triage, latlong-research merged under the run-queue lock; the 5:37 PM Data refresh publishes them.
+
+## 2026-12-17 — Contact lookup before approval (Held Leads Triage thread)
+- Ryan: "run those projects through the loan screen now- I want to see these put all the way through"; then "change my rule - a contact lookup comes after all other checks have been implemented, no after Sale Manager approval".
+- Became: D-069. The paid lookup runs once every gate passes, before the approval click (replaces 2026-12-14 "only once new leads are approved"). Also: Projects & land rows now read the loan screen (they were always "not run"), and 30 D-065 projects were screened in Elementix (0 drops).
