@@ -134,3 +134,6 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-17T17:11:46Z,AO-Bd87d8f9f-NL-424A26FF,Risewell Homes,verified,31357608234,,,"read back: properties match, owner blank, primary company 31357608234 on the Lead",create_lead,,615622886457
 2026-12-17T17:11:47Z,AO-Bb44bb7ca-NL-7090AEA5,Gracepoint Homes,verified,35147584072,,,"read back: properties match, owner blank, primary company 35147584072 on the Lead",create_lead,,615623458081
 2026-12-17T17:11:47Z,AO-Ba0d239e9-NL-F6B39195,Rockhaven Homes,verified,31367822616,,,"read back: properties match, owner blank, primary company 31367822616 on the Lead",create_lead,,615623440032
+2026-12-17T18:58:11Z,B610c473a,Marquis Homes / Snyder Hankins Custom Homes,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-17",create_company,,
+2026-12-17T18:58:11Z,Bfdce903e,Adeo Homes,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-17",create_company,,
+2026-12-17T18:58:11Z,c:Be8a6c6b4|pool|1,Marbella Homes,intent,35140590456,,,"create_contact: live duplicate search to run, then write; plan 2026-12-17",create_contact,,
