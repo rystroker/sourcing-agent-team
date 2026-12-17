@@ -2467,3 +2467,8 @@ Ryan: "go" (chunk 4: chain the morning instead of fixed times). Became: the Dail
 Ryan: "yes, let Release push to main". This is the yes release.md step 5 waited for. Became D-066: the Radar release run
 pushes to main while it holds the run-queue lock (tool_guard main_writers allows it); release/<date> only as a fallback
 when a push still fails after one rebase. Closes audit problem 6 (Adeo, Marbella, Marquis sat on a branch at 2:10 PM).
+
+## 2026-12-17 — Decision numbers are given at merge (operations audit thread)
+Ryan: "go with D-NEW numbered at merge" (asked: how to stop two threads taking the same D-number, as D-057 was taken twice).
+Became D-NEW-numbering (numbered by the main trunk at merge): branches write D-NEW-<tag>; scripts/decisions.py --number
+gives the next D-### and replaces the token in the merged files; tool_guard refuses a push to main with a D-NEW row left.
