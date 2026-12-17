@@ -76,6 +76,7 @@ def evaluate(lead, ctx):
     if "address" in out:
         kind, txt = ctx["location"] if ctx.get("location") else ("street", "location not checked")
         out["address"] = ("pass", txt) if kind == "street" else ("pass", "coordinates only: " + txt) if kind == "coords" else \
+            ("pass", "no house number: confirm the site with the builder (" + txt + ")") if kind == "nohouse" else \
             ("held", "no location on record (no street address or lat/long; returns when Keenan adds one)")
     w, wwhy = ctx.get("web") or ("wait", "web check not run")
     if out["homebuilder"][0] != "held":   # web presence is a check inside gate 2
@@ -277,6 +278,10 @@ def location(address, lat, lon):
     a = (address or "").strip()
     if VR.usable_address(a):
         return "street", a
+    # Ryan, 2026-12-17 ("no house number would not stop a lead from moving through, it should be flagged to the rep
+    # however"; "A"): a street with no house number ("Mason Rd (no house number)", "near 221 Bishop Blvd") passes, flagged
+    if a and re.search(r"[a-z]{3}", a, re.I) and not re.match(r"^\s*(no (street )?address|no house number\s*$|unknown|none|n/?a\b)", a, re.I):
+        return "nohouse", a
     try:
         la, lo = float(lat), float(lon)
         if la and lo:
@@ -315,7 +320,8 @@ def site_locations(date):
 def best_location(*vals):
     """The best of several (address, lat, lon) sources: a street address first, then coordinates."""
     ks = [location(*v) for v in vals if v]
-    return next((k for k in ks if k[0] == "street"), None) or next((k for k in ks if k[0] == "coords"), None) or (ks[0] if ks else ("none", "no address or lat/long"))
+    return next((k for k in ks if k[0] == "street"), None) or next((k for k in ks if k[0] == "nohouse"), None) or \
+        next((k for k in ks if k[0] == "coords"), None) or (ks[0] if ks else ("none", "no address or lat/long"))
 
 
 def ranked_rows(date):
@@ -581,8 +587,10 @@ def self_test():
         o, s = evaluate(na, C(contact="phone"))
         assert o["not_financed"][0] == "pass" and o["theirs"][0] == "pass" and s == "your approval", "Keystone: no address passes, flagged"
     assert evaluate(P(builder=""), C(contact="phone"))[1] == "held: entity_named", "gate 0: nobody named = held"
-    assert location("12 Oak St", "", "") == ("street", "12 Oak St") and location("near 2 Elm Rd", "35.1", "-80.2")[0] == "coords"
-    assert location("no house number", "", "")[0] == "none"
+    assert location("12 Oak St", "", "") == ("street", "12 Oak St") and location("", "35.1", "-80.2")[0] == "coords"
+    assert location("no house number", "", "")[0] == "none" and location("no address on record", "", "")[0] == "none"
+    assert location("Mason RD, Richmond (no house number)", "", "")[0] == "nohouse" and location("near 221 Bishop Blvd", "", "")[0] == "nohouse"
+    assert evaluate(P(), C(contact="phone", location=("nohouse", "Mason Rd")))[0]["address"][1].startswith("no house number"), "passes, flagged"
     assert evaluate(P(), C(contact="phone", location=("none", "")))[1] == "held: address", "D-057: no location on record = held"
     o_, s_ = evaluate(P(), C(contact="phone", location=("coords", "35.10000, -80.20000")))
     assert s_ == "your approval" and o_["address"][1].startswith("coordinates only"), "lat/long only passes, labeled"
@@ -632,7 +640,7 @@ def self_test():
     st = pl_lead({**row, "stage": "Stalled"}, {"status": "dropped", "drop_reason": "outside_lot_band", "drop_detail": "3 lots", "lots_n": "3"},
                  dt.date(2026, 12, 16), {})
     assert st["gates"]["timely"]["why"] == "stalled on the county record" and st["gates"]["project"]["result"] == "fail"
-    print("gates self-test: 29 passed")
+    print("gates self-test: 32 passed")
 
 
 def main():

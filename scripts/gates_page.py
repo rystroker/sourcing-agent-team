@@ -336,9 +336,9 @@ def gate_docs():
          "gaps": "A named entity can still be a developer or the wrong party; gates 3 and 7 check that."},
         {"id": "address", "name": "Address",
          "q": "Is the project's location on record?",
-         "pass": "A street address with a house number. Lat/long only also passes, labeled \"coordinates only\".",
-         "held": "Neither a street address nor lat/long (\"no house number\", \"near ...\", \"no address on record\" count as neither). "
-                 "It returns when Keenan adds an address or coordinates (Ryan, 2026-12-17, D-058).",
+         "pass": "A street address. A street with no house number passes flagged \"no house number: confirm the site with the builder\". Lat/long only passes, labeled \"coordinates only\".",
+         "held": "No street at all and no lat/long (\"no address on record\" counts as none). "
+                 "It returns when Keenan adds an address or coordinates (Ryan, 2026-12-17, D-058). Validation flags (address not at site, wrong county) follow with D-059.",
          "wait": "Never: the location is on the row or it is not.",
          "checks": "Code only: the address read the way the parcel lookup reads it, then the lat/long.",
          "sources": "Keenan's sheet (Signal Explorer): address, lat, lon; the call list's candidates for ranked projects.",

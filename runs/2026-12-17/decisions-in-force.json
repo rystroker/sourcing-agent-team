@@ -340,7 +340,11 @@
   },
   {
    "id": "D-058",
-   "line": "A new gate 2, Address, runs after Entity named and before Timely. A street address (house number + street) passes; lat/long only passes, labeled 'coordinates only'; neither is held 'no location on record' and returns when Keenan adds an address or lat/long. Rows with neither no longer reach D-051's NO ADDRESS pass at Loan and Parcel; D-051 stays in force for coordinates-only rows until the lat/long map-area checks land. (D-058)"
+   "line": "A new gate 2, Address, runs after Entity named and before Timely. A street address passes. A street with no house number ('Mason Rd (no house number)', 'near 221 Bishop Blvd') passes, flagged 'no house number: confirm the site with the builder' for the rep. Lat/long only passes, labeled 'coordinates only'. No street and no lat/long is held 'no location on record' and returns when Keenan adds one. D-051's NO ADDRESS pass at Loan and Parcel stays for coordinates-only rows until the lat/long map-area checks land. (D-058)"
+  },
+  {
+   "id": "D-059",
+   "line": "Address validation runs with the Address gate and only flags, never holds: 'address not at site' when the matched parcel is over about 300 m from the Signal Explorer lat/long or outside the site outline (the loan and parcel checks then use the map area); 'wrong county' when the parcel's county differs from the lead's; placeholder addresses are flagged as in D-058. To build: the parcel pull must save the parcel's own lat/long and county (schemas/pulls/parcel-owners.csv.json), and the map-area checks come from the lat/long research. (D-059)"
   }
  ]
 }

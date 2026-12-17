@@ -4,11 +4,11 @@
 "mode": "live",
 "leads": 807,
 "steps": {
-"held: timely": 500,
-"held: homebuilder": 135,
-"held: address": 65,
+"held: timely": 505,
+"held: homebuilder": 137,
 "held: entity_named": 63,
-"held: project": 27,
+"held: address": 55,
+"held: project": 30,
 "held: allocated": 9,
 "your approval": 5,
 "Pool": 3
@@ -19,8 +19,8 @@
 "held": 63
 },
 "address": {
-"pass": 725,
-"held": 82
+"pass": 739,
+"held": 68
 },
 "timely": {
 "pass": 271,
@@ -231,7 +231,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.49931, -78.82999"
+"why": "no house number: confirm the site with the builder (BAPTIST GROVE RD FUQUAY-VARINA, NC 27526 (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -502,7 +502,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.45383, -78.83294"
+"why": "no house number: confirm the site with the builder (CHRISTIAN LIGHT RD FUQUAY-VARINA, NC 27526 (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -1311,7 +1311,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.62629, -95.42227"
+"why": "no house number: confirm the site with the builder (near 13825 AMBROSE ST, HOUSTON, TX 77045)"
 },
 "timely": {
 "result": "pass",
@@ -1718,7 +1718,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 30.69811, -97.89979"
+"why": "no house number: confirm the site with the builder (near 503 OUTRIDER CT, LIBERTY HILL, TX 78642)"
 },
 "timely": {
 "result": "pass",
@@ -1920,7 +1920,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.92316, -95.35377"
+"why": "no house number: confirm the site with the builder (near 14409 MAELINE ST, HOUSTON, TX 77039)"
 },
 "timely": {
 "result": "pass",
@@ -1988,7 +1988,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.79531, -95.47471"
+"why": "no house number: confirm the site with the builder (near 1421 CAYWOOD LN, HOUSTON, TX 77055)"
 },
 "timely": {
 "result": "pass",
@@ -2391,7 +2391,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.86464, -95.67042"
+"why": "no house number: confirm the site with the builder (near 17333 W LITTLE YORK RD, HOUSTON, TX 77084)"
 },
 "timely": {
 "result": "pass",
@@ -2595,7 +2595,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.95174, -78.45190"
+"why": "no house number: confirm the site with the builder (AVERETTE RD, Wake County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -2800,7 +2800,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 30.73884, -97.52087"
+"why": "no house number: confirm the site with the builder (COUNTY ROAD 330, GRANGER, TX 76530 (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -3687,7 +3687,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 30.04890, -95.69291"
+"why": "no house number: confirm the site with the builder (near 19255 CYPRESS ROSEHILL RD, CYPRESS, TX 77377)"
 },
 "timely": {
 "result": "pass",
@@ -3756,7 +3756,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 36.12418, -78.37721"
+"why": "no house number: confirm the site with the builder (near 2467 WEST RIVER RD, FRANKLINTON, Franklin County, NC)"
 },
 "timely": {
 "result": "pass",
@@ -4161,7 +4161,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 36.08328, -78.59380"
+"why": "no house number: confirm the site with the builder (BRUCE GARNER RD, Granville County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -4433,7 +4433,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.89870, -78.41455"
+"why": "no house number: confirm the site with the builder (MITCHELL MILL RD, Wake County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -4975,7 +4975,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 30.68626, -97.65695"
+"why": "no house number: confirm the site with the builder (near N IH 35, GEORGETOWN, TX 78626 (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -5320,7 +5320,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.69288, -95.73995"
+"why": "no house number: confirm the site with the builder (Mason RD, Richmond, TX 77407 (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -5442,10 +5442,9 @@
 "id": "pi_raleigh:10699066",
 "builder": "Tiara Homes",
 "project": "Hickory Mountain Reserve First Plat 7-27-2026",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web: web lookup: no website found",
 "theirs": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)"
 },
@@ -5455,8 +5454,8 @@
 "why": "named: Tiara Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (Pleasant Hill Church Rd, Chatham County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -5484,11 +5483,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -5591,7 +5590,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.66274, -95.70504"
+"why": "no house number: confirm the site with the builder (Madden RD, Richmond, TX 77407 (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -5862,7 +5861,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 30.61620, -97.61390"
+"why": "no house number: confirm the site with the builder (near 221 BISHOP BLVD, HUTTO, TX 78634)"
 },
 "timely": {
 "result": "pass",
@@ -5929,7 +5928,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.99527, -78.68966"
+"why": "no house number: confirm the site with the builder (CREEDMOOR RD, Wake County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -6066,7 +6065,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 30.55213, -97.53994"
+"why": "no house number: confirm the site with the builder (MAGER LN, HUTTO, TX 78634 (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -6133,7 +6132,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 30.59963, -97.62358"
+"why": "no house number: confirm the site with the builder (CR 110, GEORGETOWN, TX 78626 (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -6744,7 +6743,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.87045, -95.44817"
+"why": "no house number: confirm the site with the builder (near 2422 LUCKY ST, HOUSTON, TX 77088)"
 },
 "timely": {
 "result": "pass",
@@ -7829,7 +7828,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.23505, -78.97413"
+"why": "no house number: confirm the site with the builder (ANDOVER WAY SPRING LAKE, NC 28390 (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -7897,7 +7896,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.87516, -95.43313"
+"why": "no house number: confirm the site with the builder (near 8114 JAMES FRANKLIN, HOUSTON, TX 77088)"
 },
 "timely": {
 "result": "pass",
@@ -8102,7 +8101,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.14560, -80.84540"
+"why": "no house number: confirm the site with the builder (near 6310 PARK SOUTH DR CHARLOTTE, NC)"
 },
 "timely": {
 "result": "pass",
@@ -8239,7 +8238,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 34.99230, -81.29931"
+"why": "no house number: confirm the site with the builder (SIERRA RD, York County, SC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -8374,7 +8373,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.85780, -78.65778"
+"why": "no house number: confirm the site with the builder (near 5826 HAWKS BEND LN, Wake County, NC)"
 },
 "timely": {
 "result": "pass",
@@ -8577,7 +8576,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 34.83720, -81.01531"
+"why": "no house number: confirm the site with the builder (near 916 JASON LYLE DR, York County, SC)"
 },
 "timely": {
 "result": "pass",
@@ -9459,7 +9458,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 34.09634, -84.16471"
+"why": "no house number: confirm the site with the builder (MATHIS AIRPORT PKWY, Forsyth County, GA (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -9597,7 +9596,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 34.85105, -81.00602"
+"why": "no house number: confirm the site with the builder (REID RD, York County, SC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -9665,7 +9664,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.83082, -95.34846"
+"why": "no house number: confirm the site with the builder (near 2014 MCDANIEL ST, HOUSTON, TX 77093)"
 },
 "timely": {
 "result": "pass",
@@ -9733,7 +9732,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.26608, -80.97623"
+"why": "no house number: confirm the site with the builder (SAM WILSON RD, Mecklenburg County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -9938,7 +9937,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.22027, -80.86701"
+"why": "no house number: confirm the site with the builder (near 1700 DUNKIRK DR CHARLOTTE, NC)"
 },
 "timely": {
 "result": "pass",
@@ -10603,10 +10602,9 @@
 "id": "pi_raleigh:477593",
 "builder": "Mangrum Building Custom Homes",
 "project": "The Nest Townhomes",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: S MAIN ST, Wake County, NC (no house number)"
 },
@@ -10616,8 +10614,8 @@
 "why": "named: Mangrum Building Custom Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (S MAIN ST, Wake County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -10645,11 +10643,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -10671,10 +10669,9 @@
 "id": "pi_raleigh:988003",
 "builder": "Gander Development (land developer)",
 "project": "Stancil Farms - Phase II",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "theirs": "no exact parcel: STANCIL FARM RD, Wake County, NC (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -10685,8 +10682,8 @@
 "why": "named: Gander Development (land developer)"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (STANCIL FARM RD, Wake County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -10714,11 +10711,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -10889,7 +10886,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.59975, -95.41010"
+"why": "no house number: confirm the site with the builder (near 621 FELLOWS RD, HOUSTON, TX 77047)"
 },
 "timely": {
 "result": "pass",
@@ -11081,10 +11078,9 @@
 "builder": "",
 "project": "BRAZOS BEND RANCH MODEL PARK AND COLLECTOR ROAD",
 "step": "held: entity_named",
-"sig": "entity_namedx addressx timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "entity_namedx address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "builder not on record",
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet",
@@ -11096,8 +11092,8 @@
 "why": "no company named (returns when a lot deed records the buyer)"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (Highway 36, Needville, TX 77461 (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -11498,10 +11494,9 @@
 "id": "pi_raleigh:1408275",
 "builder": "Multiple local builders",
 "project": "Waterstone Reserve, PH 2",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "address check not run yet",
@@ -11513,8 +11508,8 @@
 "why": "named: Multiple local builders"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (near 7532 CAIRNESFORD WAY, Wake County, NC)"
 },
 "timely": {
 "result": "held",
@@ -11542,11 +11537,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -12255,10 +12250,9 @@
 "builder": "",
 "project": "Olympia & Wright at Moores Chapel",
 "step": "held: entity_named",
-"sig": "entity_namedx addressx timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "entity_namedx address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "builder not on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -12269,8 +12263,8 @@
 "why": "no company named (returns when a lot deed records the buyer)"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (OLD MOORES CHAPEL RD CHARLOTTE, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -12324,10 +12318,9 @@
 "id": "pi_raleigh:2573960",
 "builder": "CATES BUILDING INC",
 "project": "Maggie Way Phase 4A Subdivision ( Lot# 250)",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet",
@@ -12339,8 +12332,8 @@
 "why": "named: CATES BUILDING INC"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (near STOTTS MILL RD, Johnston County, NC (no house number))"
 },
 "timely": {
 "result": "held",
@@ -12368,11 +12361,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -12602,10 +12595,9 @@
 "id": "pi:1675464",
 "builder": "Ashland Custom Homes",
 "project": "Reverdy Lane (Sub-Infra/BMP)",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "already building: 6 of 6 lots permitted or sold (Keenan's tab)",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -12616,8 +12608,8 @@
 "why": "named: Ashland Custom Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (near 1427 MOONSTONE DR MATTHEWS, NC)"
 },
 "timely": {
 "result": "held",
@@ -12645,11 +12637,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -13149,10 +13141,9 @@
 "id": "pi:1652147",
 "builder": "D.R. Horton",
 "project": "Arietta Pool Project",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -13163,8 +13154,8 @@
 "why": "named: D.R. Horton"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (near 3920 RIVER RIDGE RD CHARLOTTE, NC)"
 },
 "timely": {
 "result": "pass",
@@ -13192,11 +13183,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -13855,7 +13846,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.58574, -78.69481"
+"why": "no house number: confirm the site with the builder (OLD STAGE RD, Wake County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -13910,10 +13901,9 @@
 "builder": "",
 "project": "MT HOLLY-HUNTERSVILLE ROAD SUBDIVISION",
 "step": "held: entity_named",
-"sig": "entity_namedx addressx timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "entity_namedx address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "builder not on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -13924,8 +13914,8 @@
 "why": "no company named (returns when a lot deed records the buyer)"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (near 2614 MT HOLLY-HUNTERSVILLE RD CHARLOTTE, NC)"
 },
 "timely": {
 "result": "pass",
@@ -14273,7 +14263,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.87730, -95.44564"
+"why": "no house number: confirm the site with the builder (near 8405 BURG ST, HOUSTON, TX 77088)"
 },
 "timely": {
 "result": "pass",
@@ -15030,7 +15020,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.50822, -78.81868"
+"why": "no house number: confirm the site with the builder (BAPTIST GROVE RD, Harnett County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -15718,7 +15708,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 36.02829, -78.63370"
+"why": "no house number: confirm the site with the builder (PURNELL RD, Wake County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -15858,7 +15848,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.03694, -80.85113"
+"why": "no house number: confirm the site with the builder (near 15640 MARVIN RD CHARLOTTE, NC)"
 },
 "timely": {
 "result": "pass",
@@ -16395,10 +16385,9 @@
 "builder": "",
 "project": "Axial Northgate",
 "step": "held: entity_named",
-"sig": "entity_namedx addressx timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "entity_namedx address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "builder not on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -16409,8 +16398,8 @@
 "why": "no company named (returns when a lot deed records the buyer)"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (CHURCH ST, Mecklenburg County, NC (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -16966,7 +16955,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.26185, -80.91944"
+"why": "no house number: confirm the site with the builder (near 1601 TODDVILLE RD CHARLOTTE, NC)"
 },
 "timely": {
 "result": "pass",
@@ -17502,10 +17491,9 @@
 "id": "pi:1456659",
 "builder": "Patrick Malloy Communities",
 "project": "",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "project": "project not named",
 "theirs": "address check not run yet"
 },
@@ -17515,8 +17503,8 @@
 "why": "named: Patrick Malloy Communities"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (HUBERT MARTIN RD, Forsyth County, GA (no house number))"
 },
 "timely": {
 "result": "pass",
@@ -17544,11 +17532,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -17845,10 +17833,9 @@
 "id": "pi:1651948",
 "builder": "CAROLINA CUSTOM HOMES LLC; Carolina Serenity homes; Classica Homes",
 "project": "Pool Build",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilderx projectx not_financedx theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilderx projectx not_financedx theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "not a home-building project (project name)",
@@ -17862,8 +17849,8 @@
 "why": "named: CAROLINA CUSTOM HOMES LLC; Carolina Serenity homes; Classica Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (near 531 BELTON ST CHARLOTTE, NC)"
 },
 "timely": {
 "result": "held",
@@ -17891,11 +17878,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -21039,7 +21026,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.36465, -95.90413"
+"why": "no house number: confirm the site with the builder (Moody RD, Needville, TX 77461 (no house number))"
 },
 "timely": {
 "result": "held",
@@ -21108,7 +21095,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 29.61112, -95.36297"
+"why": "no house number: confirm the site with the builder (near 13623 SEGREST DR, HOUSTON, TX 77047)"
 },
 "timely": {
 "result": "held",
@@ -21301,10 +21288,9 @@
 "id": "pi:10021720",
 "builder": "Brown Investment Group 23",
 "project": "Parkhurst Cove",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "address check not run yet",
@@ -21316,8 +21302,8 @@
 "why": "named: Brown Investment Group 23"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "no house number: confirm the site with the builder (near 8206 PARKHURST DR, HOUSTON, TX 77028)"
 },
 "timely": {
 "result": "held",
@@ -21345,11 +21331,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -35352,7 +35338,7 @@
 },
 "address": {
 "result": "pass",
-"why": "coordinates only: 35.14888, -80.69539"
+"why": "no house number: confirm the site with the builder (near 3401 DAN HOOD RD MINT HILL, NC)"
 },
 "timely": {
 "result": "held",
