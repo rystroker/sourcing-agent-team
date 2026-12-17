@@ -2495,4 +2495,6 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 ## 2026-12-17 — Ready means every check shows (main trunk)
 - Ryan: "I don't see all checks complete when looking at the radar signal page". 15 of 19 Ready rows looked unfinished: 8 LOAN INTEL and 3 lookup-found contacts were display bugs, Empire Homes (lookup found no one) belonged in Needs contact (bug), 3 loan checks UNCLEAR.
 - Asked: UNCLEAR loan → A hold off Ready / B reach Ready flagged, rep asks about financing on the call. Ryan: "B".
-- Became: branch claude/ready-checks (D-NEW-unclear, numbered at merge); LOAN INTEL and UNCLEAR pass flagged.
+- Became: branch claude/ready-checks (D-072, numbered at merge); LOAN INTEL and UNCLEAR pass flagged.
+- Ryan: "since when does 'Timeline' represent 'recent activity' unrelated to a deed, plan or plat filing?" Options A keep D-065 / B undo / C deeds only. Ryan: "b".
+- Became: D-073 (supersedes D-065). Timely reads only filing dates; rules timely_activity.fields emptied. UNCLEAR loan "B" became D-072.

@@ -119,7 +119,7 @@ def evaluate(lead, ctx):
         out["not_financed"] = ("pass", ("map area: " if str(out["not_financed"][1]).startswith("map area") else "")
                                + "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)")
     # Ryan, 2026-12-17 ("B": "Let it reach Ready with an 'UNCLEAR' flag, and the rep asks about financing on the call";
-    # D-NEW-unclear): a loan on or near the site whose type is unreadable passes, flagged
+    # D-072): a loan on or near the site whose type is unreadable passes, flagged
     if out["not_financed"][0] == "flag" and re.search(r"loan check (unclear|unsure)", str(out["not_financed"][1]), re.I):
         out["not_financed"] = ("pass", ("map area: " if str(out["not_financed"][1]).startswith("map area") else "")
                                + "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)")
@@ -780,7 +780,7 @@ def self_test():
     assert evaluate(li, C())[0]["paid_lookup"][0] == "n/a", "loan intel buys no contact (unlock_loan_results)"
     un = P(); un["gates"]["not_financed"] = {"result": "unknown", "why": "loan check unclear"}
     o, s = evaluate(un, C(contact="hubspot"))
-    assert o["not_financed"][0] == "pass" and o["not_financed"][1].startswith("UNCLEAR:") and s == "your approval", "D-NEW-unclear: Ready, flagged"
+    assert o["not_financed"][0] == "pass" and o["not_financed"][1].startswith("UNCLEAR:") and s == "your approval", "D-072: Ready, flagged"
     assert evaluate(un, C())[0]["paid_lookup"][0] == "n/a", "UNCLEAR buys no contact (unlock_loan_results)"
     o, s = evaluate(P(), C(web=("hold", "no site")))
     assert o["homebuilder"][0] == "held" and s == "held: homebuilder" and o["paid_lookup"][0] == "n/a", "W & W: checked, no site"
@@ -879,9 +879,12 @@ def self_test():
     st = pl_lead({**row, "stage": "Stalled"}, {"status": "dropped", "drop_reason": "outside_lot_band", "drop_detail": "3 lots", "lots_n": "3"},
                  dt.date(2026, 12, 16), {})
     assert st["gates"]["timely"]["why"] == "stalled on the county record" and st["gates"]["project"]["result"] == "fail"
-    # D-065: a stalled row with a lot purchase in the last 12 months is active; one older than the window stays stalled
-    act = pl_lead({**row, "stage": "Stalled", "latest_lot_purchase_on": "2026-10-08"}, {"status": "dropped", "lots_n": "20"}, dt.date(2026, 12, 16), {})
-    assert act["gates"]["timely"]["result"] == "pass" and act["gates"]["timely"]["why"].startswith("active on the county record: lot purchase 2026-10-08")
+    # D-073 (Ryan, 2026-12-17, "b", undoes D-065): only filing dates date Timely; recent activity no longer passes a stalled row
+    act = pl_lead({**row, "stage": "Stalled", "latest_lot_purchase_on": "2026-10-08", "latest_loan_on": "2026-11-01"}, {"status": "dropped", "lots_n": "20"}, dt.date(2026, 12, 16), {})
+    if (GE.get("timely_activity") or {}).get("fields"):
+        assert act["gates"]["timely"]["result"] == "pass" and act["gates"]["timely"]["why"].startswith("active on the county record")
+    else:
+        assert act["gates"]["timely"]["result"] == "fail" and act["gates"]["timely"]["why"] == "stalled on the county record", act["gates"]["timely"]
     old = pl_lead({**row, "stage": "Stalled", "latest_lot_purchase_on": "2024-01-02"}, {"status": "dropped", "lots_n": "20"}, dt.date(2026, 12, 16), {})
     assert old["gates"]["timely"]["result"] == "fail"
     bld = pl_lead({**row, "latest_loan_on": "2026-10-01"}, {"status": "dropped", "drop_reason": "homes_mostly_permitted", "drop_detail": "30 of 40", "lots_n": "40"}, dt.date(2026, 12, 16), {})

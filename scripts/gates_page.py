@@ -351,8 +351,10 @@ def gate_docs():
          "pass": f"The stage and date put it in call-window group 1, 2 or 4: a plat recorded inside {CW['plat_lead_days']} days, "
                  f"a plan approved inside 12 months (AD&C loan closes at approval), or a hearing / council vote inside "
                  f"{CW['scheduled_decision']['before_days']} days. An extrapolated date passes, labeled \"est.\". "
-                 f"Also passes, as \"active on the county record\", a stalled, old or undated project with a lot purchase, home permit "
-                 f"or loan on the record in the last {(GE.get('timely_activity') or {}).get('days', 365)} days (D-065).",
+                 + (f" Also passes, as \"active on the county record\", a stalled, old or undated project with a lot purchase, home permit "
+                    f"or loan on the record in the last {(GE.get('timely_activity') or {}).get('days', 365)} days (D-065)."
+                    if (GE.get('timely_activity') or {}).get('fields') else
+                    " Only filing dates count (plat, plan or deed); recent loans, permits or lot purchases do not (Ryan, 2026-12-17, D-065 undone)."),
          "held": f"Filed over {cap} months ago; already building (over half the lots permitted or sold); past its window; "
                  "a plan approved over 12 months ago with no plat.",
          "wait": "No stage date on record and none can be extrapolated.",
@@ -412,7 +414,7 @@ def gate_docs():
          "pass": f"CLEAR: no open construction loans covering {cov}%+ of its lots. NO DATA (Wake County, no mortgage records) "
                  "passes, flagged. NO ADDRESS passes, flagged; the rep confirms the site (D-051). LOAN INTEL (lot, land, A&D, tract "
                  "or bank-line loan, no construction loan on the site) passes, flagged. UNCLEAR (a loan on or near the site, type "
-                 "unreadable) passes, flagged; the rep asks about financing on the call (D-NEW-unclear). Neither buys a paid contact lookup.",
+                 "unreadable) passes, flagged; the rep asks about financing on the call (D-072). Neither buys a paid contact lookup.",
          "held": f"LOAN IN PLACE: open construction loans on its own lots cover {cov}%+ of them (the lender is shown).",
          "wait": "The check has not run.",
          "checks": "Four checks per loan: " + " · ".join(f"{k[2:].replace('_', ' ')}: {v}" for k, v in LS["four_checks"].items()) + ".",

@@ -1158,11 +1158,7 @@
    },
    "timely_activity": {
     "days": 365,
-    "fields": [
-     "latest_lot_purchase_on",
-     "site_latest_home_permit_on",
-     "latest_loan_on"
-    ],
+    "fields": [],
     "plat_date_from_sheet": true
    },
    "rep_confirmed_site": {
