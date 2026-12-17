@@ -2407,3 +2407,16 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Became: gate 2 Address (after Entity named). 2026-12-17: 598 street, 127 coordinates only, 82 neither of 807 rows; 65 newly held at Address; no Ready lead held (the 10 otherwise-passing rows held there are already with a rep). On branch `claude/loan-screen-holds`, held for the batch merge.
 - Then (relayed): "no house number would not stop a lead from moving through, it should be flagged to the rep however"; asked directly: "A: Yes, pass it flagged". Became: 598 street, 56 no house number (pass, flagged), 85 coordinates only, 68 neither (held; 55 newly) of 807; Ready unchanged.
 - And address validation (relayed "A"; asked directly: "A: Yes, flag both"): D-059, flags only ("address not at site" over ~300 m or outside the outline; "wrong county"). To build once the parcel pull saves the parcel's lat/long and county.
+## 2026-12-17 — Gate logic handoff to a colleague (handoff thread)
+- Quotes: "I want to hand off this builder priortization and gates / filtering optimization project to a colleague"; "this is not a system / coding project, it's a logic and workflow gating project"; picked "A: Propose gate changes".
+- Became: the colleague studies hold reasons and brings Ryan A/B proposals with before → after counts; Ryan decides (ground rule 6, D-047 unchanged); a Claude thread applies and logs. No repo onboarding note (not a coding handoff). Handoff page: https://claude.ai/artifact/3hRHirxngFwA6QDVzDED9j (private; Ryan shares it). Colleague's name not yet given.
+
+## 2026-12-17 — Pick release rebuilds the triage list; the rep feedback panel is not a "not theirs" card
+- Ryan, on release `pr_20261217185501` blocked by check_run "triage" (4 filings of 3 just-loaded builders still on the triage list): "I need to push this through, and then fix the problem".
+- Became: `.claude/skills/daily/pick-release.md` step 2.6 runs `lead_triage.py` and `leads.py` after the load, before the funnel sync.
+- Asked: the next block was check_run "not_theirs" on the new rep feedback panel (Riverway Homes · Estates at Knoll Street replat no 1, Ben's own "not theirs" answer); A: the check skips the panel's rows, B: the panel leaves those rows out, C: wait. Quote: "a".
+- Became: `scripts/check_run.py` `_projects_shown` skips a row whose basis is "rep: not their project" (the record of the answer, not a card).
+
+## 2026-12-17 — Held at a gate view: focus on what data could qualify a held lead (Held Leads Triage thread)
+- Ryan: "given the ledger, I don't want to see leads that were already allocated to a rep"; "dont put the approvals at top, I only want to focus on leads that got pushed back to determine if there is more data I can find or extrapolate that would qualify them"; "a" (regroup by the missing fact and where to find it); "a" (merge).
+- Became: Signal Explorer's Held view shows only projects pushed back at a gate and never allocated on the ledger (677 on 2026-12-17), grouped by gate and reason, each with the missing fact that could qualify it and where to find it (Keenan's sheet, county record, Elementix, web search); groups no data would qualify (under 5 lots, not single-family, Forsyth case types, held name; 14) fold into one closed row. Expert panel (7 of 7 agree with changes): runs/2026-12-17/dryruns/held-triage-panel/panel.md.
