@@ -5,7 +5,7 @@
 "entity_named": {
 "held": 58,
 "flag": 0,
-"pass": 745,
+"pass": 741,
 "held_ids": [
 "pi_raleigh:11269607",
 "pi:1674739",
@@ -70,7 +70,7 @@
 "address": {
 "held": 68,
 "flag": 0,
-"pass": 735,
+"pass": 731,
 "held_ids": [
 "x725a84e15b",
 "xc0a643171e",
@@ -143,9 +143,9 @@
 ]
 },
 "timely": {
-"held": 443,
+"held": 442,
 "flag": 0,
-"pass": 360,
+"pass": 357,
 "held_ids": [
 "x725a84e15b",
 "xc0a643171e",
@@ -176,7 +176,6 @@
 "pi_raleigh:2573986",
 "pi_raleigh:11269372",
 "x4caf0bb330",
-"pi:10011668",
 "pi:1449356",
 "pi:1449927",
 "pi:4928441",
@@ -593,9 +592,9 @@
 ]
 },
 "homebuilder": {
-"held": 264,
+"held": 263,
 "flag": 170,
-"pass": 369,
+"pass": 366,
 "held_ids": [
 "pi:10017471",
 "pi:10026528",
@@ -651,6 +650,7 @@
 "pi:1650502",
 "pi:11528887",
 "pi:10315572",
+"pi_raleigh:24136992",
 "pi_raleigh:1408173",
 "pi_raleigh:24136885",
 "pi_raleigh:24136886",
@@ -737,7 +737,6 @@
 "pi:1649970",
 "pi_raleigh:10699073",
 "pi:2713317",
-"pi_raleigh:24136992",
 "pi:10314757",
 "pi:11502798",
 "pi:10315729",
@@ -752,7 +751,6 @@
 "x4caf0bb330",
 "pi:10083176",
 "pi:12744454",
-"pi:10011668",
 "pi:10016774",
 "pi:1449356",
 "pi_raleigh:24074959",
@@ -866,7 +864,7 @@
 "project": {
 "held": 211,
 "flag": 12,
-"pass": 580,
+"pass": 576,
 "held_ids": [
 "pi:10025708",
 "pi_raleigh:11269822",
@@ -889,6 +887,7 @@
 "pi_raleigh:19550038",
 "pi:11528887",
 "pi:10315572",
+"pi_raleigh:24136992",
 "pi_raleigh:24136885",
 "pi_raleigh:24136886",
 "pi:11510688",
@@ -930,7 +929,6 @@
 "pi:2713317",
 "pi:10311572",
 "pi:10314161",
-"pi_raleigh:24136992",
 "pi:10314757",
 "pi:1652147",
 "pi:11502798",
@@ -1083,8 +1081,8 @@
 },
 "not_financed": {
 "held": 399,
-"flag": 91,
-"pass": 313,
+"flag": 90,
+"pass": 310,
 "held_ids": [
 "pi:10025650",
 "pi:10083176",
@@ -1489,8 +1487,8 @@
 },
 "theirs": {
 "held": 3,
-"flag": 257,
-"pass": 543,
+"flag": 254,
+"pass": 542,
 "held_ids": [
 "pi_raleigh:10639138",
 "pi:1649947",
@@ -1499,8 +1497,8 @@
 },
 "contact_on_file": {
 "held": 0,
-"flag": 450,
-"pass": 353,
+"flag": 449,
+"pass": 350,
 "held_ids": []
 },
 "paid_lookup": {
@@ -1512,13 +1510,13 @@
 "approval": {
 "held": 0,
 "flag": 0,
-"pass": 6,
+"pass": 3,
 "held_ids": []
 },
 "hubspot": {
 "held": 0,
 "flag": 3,
-"pass": 3,
+"pass": 0,
 "held_ids": []
 },
 "owner_set": {
@@ -1552,5 +1550,5 @@
 ]
 }
 },
-"built_at": "2026-12-17 18:14 ET"
+"built_at": "2026-12-17 18:24 ET"
 }

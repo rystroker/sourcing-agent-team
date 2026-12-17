@@ -52,7 +52,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | FAIL | 6 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 4 |
 
 ## Priority dates: every Priority project dated
 
@@ -82,8 +82,17 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - ben: Rockhaven Homes entered 2026-12-17 but the gate engine did not offer it
 - mike: Marquis Homes / Snyder Hankins Custom Homes entered 2026-12-17 but the gate engine did not offer it
 
+## Ledger views: every view's totals equal the Project Ledger's (D-067)
+
+- Gate Tuning: projects 803 vs ledger 799
+- Gate Tuning: by_gate {"timely": {"held": 443, "pass": 360}} vs ledger {"timely": {"held": 442, "pass": 357}}
+- Held view: projects 803 vs ledger 799
+- Held view: steps {"Needs HubSpot": 2, "Pool": 3, "held: address": 55, "held: allocated": 11, "held: entity_named": 58, "held: homebuilder": 139, "held: not_financed": 16, "held: vs ledger {"Needs HubSpot": 2, "Pool": 0, "held: address": 55, "held: allocated": 11, "held: entity_named": 58, "held: homebuilder": 139, "held: not_financed": 16, "held:
+
 ## Publish gate
 
 Rule: no_regression; flags never block (county, dates, hubspot_link, touches, views_agree).
 
-- Nothing blocks the publish.
+- BLOCKS: leads: 1 new finding(s), e.g. unlock-queue.csv (1) differs from leads.json (0)
+- BLOCKS: standards: 4 new finding(s), e.g. event Silver Hill Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+- BLOCKS: one_door: 6 new finding(s), e.g. ben: Adeo Homes entered 2026-12-17 but the gate engine did not offer it

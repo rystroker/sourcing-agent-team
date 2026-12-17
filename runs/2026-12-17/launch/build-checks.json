@@ -65,7 +65,12 @@
    "ben: Gracepoint Homes shows 0 touches but 3 are logged since 2026-12-17 (HubSpot record 35147584072; the slot tracks 35147584072)"
   ],
   "triage": [],
-  "views_agree": [],
+  "views_agree": [
+   "Gate Tuning: projects 803 vs ledger 799",
+   "Gate Tuning: by_gate {\"timely\": {\"held\": 443, \"pass\": 360}} vs ledger {\"timely\": {\"held\": 442, \"pass\": 357}}",
+   "Held view: projects 803 vs ledger 799",
+   "Held view: steps {\"Needs HubSpot\": 2, \"Pool\": 3, \"held: address\": 55, \"held: allocated\": 11, \"held: entity_named\": 58, \"held: homebuilder\": 139, \"held: not_financed\": 16, \"held: vs ledger {\"Needs HubSpot\": 2, \"Pool\": 0, \"held: address\": 55, \"held: allocated\": 11, \"held: entity_named\": 58, \"held: homebuilder\": 139, \"held: not_financed\": 16, \"held:"
+  ],
   "web": [],
   "web_hold": []
  }

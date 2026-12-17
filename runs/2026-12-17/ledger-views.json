@@ -33,41 +33,40 @@
   }
  },
  "Lead gates page": {
-  "after": 5,
-  "as_of": "2026-12-17T23:03:05Z",
+  "after": 2,
+  "as_of": "2026-12-17T23:24:51Z",
   "by_gate": {
    "address": {
     "held": 68,
-    "pass": 735
+    "pass": 731
    },
    "allocated": {
     "held": 11
    },
    "approval": {
-    "pass": 6
+    "pass": 3
    },
    "contact_on_file": {
-    "flag": 450,
-    "pass": 353
+    "flag": 449,
+    "pass": 350
    },
    "enrolled": {},
    "entity_named": {
     "held": 58,
-    "pass": 745
+    "pass": 741
    },
    "homebuilder": {
     "flag": 170,
-    "held": 264,
-    "pass": 369
+    "held": 263,
+    "pass": 366
    },
    "hubspot": {
-    "flag": 3,
-    "pass": 3
+    "flag": 3
    },
    "not_financed": {
-    "flag": 91,
+    "flag": 90,
     "held": 399,
-    "pass": 313
+    "pass": 310
    },
    "owner_set": {},
    "paid_lookup": {
@@ -77,20 +76,20 @@
    "project": {
     "flag": 12,
     "held": 211,
-    "pass": 580
+    "pass": 576
    },
    "theirs": {
-    "flag": 257,
+    "flag": 254,
     "held": 3,
-    "pass": 543
+    "pass": 542
    },
    "timely": {
-    "held": 443,
-    "pass": 360
+    "held": 442,
+    "pass": 357
    }
   },
   "passed": 17,
-  "projects": 803,
+  "projects": 799,
   "ready": 19,
   "rules_hash": "7c9c0534394d"
  },

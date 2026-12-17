@@ -1,11 +1,11 @@
 {
 "date": "2026-12-17",
-"built_at": "2026-12-17T23:03:05Z",
+"built_at": "2026-12-17T23:24:51Z",
 "rules_hash": "7c9c0534394d",
 "mode": "live",
-"leads": 803,
+"leads": 799,
 "steps": {
-"held: timely": 412,
+"held: timely": 411,
 "held: homebuilder": 139,
 "held: project": 64,
 "held: entity_named": 58,
@@ -17,71 +17,69 @@
 "waiting on homebuilder, not_financed": 7,
 "waiting on homebuilder, theirs": 5,
 "waiting on not_financed": 4,
-"Pool": 3,
 "Needs HubSpot": 2,
 "waiting on theirs": 1
 },
 "by_gate": {
 "entity_named": {
-"pass": 745,
+"pass": 741,
 "held": 58
 },
 "address": {
-"pass": 735,
+"pass": 731,
 "held": 68
 },
 "timely": {
-"pass": 360,
-"held": 443
+"pass": 357,
+"held": 442
 },
 "homebuilder": {
-"held": 264,
-"pass": 369,
-"flag": 170
+"held": 263,
+"flag": 170,
+"pass": 366
 },
 "project": {
-"pass": 580,
+"pass": 576,
 "held": 211,
 "flag": 12
 },
 "not_financed": {
-"pass": 313,
-"flag": 91,
+"pass": 310,
+"flag": 90,
 "held": 399
 },
 "theirs": {
-"flag": 257,
-"pass": 543,
+"flag": 254,
+"pass": 542,
 "held": 3
 },
 "contact_on_file": {
-"flag": 450,
-"pass": 353
+"flag": 449,
+"pass": 350
 },
 "paid_lookup": {
-"n/a": 798,
+"n/a": 794,
 "pass": 4,
 "flag": 1
 },
 "approval": {
-"n/a": 767,
-"pass": 6,
+"n/a": 766,
+"pass": 3,
 "wait": 30
 },
 "hubspot": {
-"n/a": 797,
-"pass": 3,
+"n/a": 796,
 "flag": 3
 },
 "owner_set": {
-"n/a": 803
+"n/a": 799
 },
 "enrolled": {
-"n/a": 803
+"n/a": 799
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 6
+"suggest: today no -> engine yes": 3
 },
 "unexplained": 0,
 "rows": [
@@ -299,7 +297,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "theirs": "parcel owner SHARONDA LACY not tied to the builder",
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "every email flagged"
 },
 "gates": {
 "entity_named": {
@@ -332,7 +330,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "none on file (HubSpot checked first)"
+"why": "every email flagged"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -357,72 +355,6 @@
 },
 "origin": "lead",
 "approved_at": ""
-},
-{
-"id": "pi:10024355",
-"builder": "Marbella Homes LLC (Nidal Abuata)",
-"project": "Winzer Heights",
-"step": "Pool",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
-"evidence": {
-"not_financed": "loan check loan intel"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Marbella Homes LLC (Nidal Abuata)"
-},
-"address": {
-"result": "pass",
-"why": "1903 DOLLY WRIGHT ST, HOUSTON, TX 77088"
-},
-"timely": {
-"result": "pass",
-"why": "in the window, 43 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "39 lots"
-},
-"not_financed": {
-"result": "flag",
-"why": "loan check loan intel"
-},
-"theirs": {
-"result": "pass",
-"why": "Keenan's plat: owner matches the builder"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
-},
-"approval": {
-"result": "pass",
-"why": "approved"
-},
-"hubspot": {
-"result": "pass",
-"why": "company, contact and Lead read back"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": "2026-12-17T18:55:29.813Z"
 },
 {
 "id": "pi:10025708",
@@ -1171,72 +1103,6 @@
 "approved_at": ""
 },
 {
-"id": "pi:10022365",
-"builder": "Adeo Homes LLC",
-"project": "Braeswood Park Estate",
-"step": "Pool",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
-"evidence": {
-"theirs": "parcel owner not on record not tied to the builder"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Adeo Homes LLC"
-},
-"address": {
-"result": "pass",
-"why": "8211 LORRIE DR, HOUSTON, TX 77025 · FLAG address not at site: the parcel is 0.8 km from the site's lat/long (loan and parcel use the map area)"
-},
-"timely": {
-"result": "pass",
-"why": "in the window, 15 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "5 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "map area: loan check NO DATA"
-},
-"theirs": {
-"result": "flag",
-"why": "parcel owner not on record not tied to the builder"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
-},
-"approval": {
-"result": "pass",
-"why": "approved"
-},
-"hubspot": {
-"result": "pass",
-"why": "company, contact and Lead read back"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": "2026-12-17T19:11:49.367Z"
-},
-{
 "id": "pi:10026291",
 "builder": "Parker Keaton Properties LLC",
 "project": "Farmer Park Residences",
@@ -1312,7 +1178,7 @@
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045",
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "every email flagged"
 },
 "gates": {
 "entity_named": {
@@ -1345,7 +1211,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "none on file (HubSpot checked first)"
+"why": "every email flagged"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -1647,11 +1513,10 @@
 "builder": "Phil Stone Homes",
 "project": "GOVERNORS CLUB STONEBROOK",
 "step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"theirs": "no exact parcel: 19000 STONE BROOK, Chatham County, NC",
-"contact_on_file": "none on file (HubSpot checked first)"
+"theirs": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
 },
 "gates": {
 "entity_named": {
@@ -1683,8 +1548,8 @@
 "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "a phone on file"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -2457,72 +2322,6 @@
 },
 "origin": "lead",
 "approved_at": ""
-},
-{
-"id": "pi_raleigh:1454113",
-"builder": "Marquis Homes / Snyder Hankins Custom Homes",
-"project": "Averette Reserve Subdivision",
-"step": "Pool",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
-"evidence": {
-"theirs": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Marquis Homes / Snyder Hankins Custom Homes"
-},
-"address": {
-"result": "pass",
-"why": "no house number: confirm the site with the builder (AVERETTE RD, Wake County, NC (no house number))"
-},
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-10-14 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-07: in the window, 80 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "31 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "no mortgage records (Wake County)"
-},
-"theirs": {
-"result": "flag",
-"why": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
-},
-"approval": {
-"result": "pass",
-"why": "approved"
-},
-"hubspot": {
-"result": "pass",
-"why": "company, contact and Lead read back"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": "2026-12-17T18:55:30.478Z"
 },
 {
 "id": "pi:10313227",
@@ -4976,6 +4775,74 @@
 "approved_at": ""
 },
 {
+"id": "pi_raleigh:24136992",
+"builder": "Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)",
+"project": "120 Broadway Townhomes-Correction",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"evidence": {
+"homebuilder": "web: web lookup: no website found",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"theirs": "no exact parcel: 710 NORTH ST, Durham County, NC"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)"
+},
+"address": {
+"result": "pass",
+"why": "710 NORTH ST, Durham County, NC"
+},
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-08-18 (121 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "held",
+"why": "web: web lookup: no website found"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "flag",
+"why": "no exact parcel: 710 NORTH ST, Durham County, NC"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a phone on file"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at homebuilder"
+},
+"approval": {
+"result": "n/a",
+"why": "held at homebuilder"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+},
+"origin": "lead",
+"approved_at": ""
+},
+{
 "id": "pi_raleigh:1408173",
 "builder": "Hayden Marshburn Custom Homes LLC",
 "project": "3636 BAILEY MEADOWS DR",
@@ -4984,7 +4851,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "every email flagged"
 },
 "gates": {
 "entity_named": {
@@ -5017,7 +4884,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "none on file (HubSpot checked first)"
+"why": "every email flagged"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -6479,7 +6346,7 @@
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "every email flagged"
 },
 "gates": {
 "entity_named": {
@@ -6512,7 +6379,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "none on file (HubSpot checked first)"
+"why": "every email flagged"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -12682,74 +12549,6 @@
 "approved_at": ""
 },
 {
-"id": "pi_raleigh:24136992",
-"builder": "Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)",
-"project": "120 Broadway Townhomes-Correction",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"evidence": {
-"homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"theirs": "no exact parcel: 710 NORTH ST, Durham County, NC"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)"
-},
-"address": {
-"result": "pass",
-"why": "710 NORTH ST, Durham County, NC"
-},
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-08-18 (121 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "held",
-"why": "web: web lookup: no website found"
-},
-"project": {
-"result": "held",
-"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "flag",
-"why": "no exact parcel: 710 NORTH ST, Durham County, NC"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at homebuilder"
-},
-"approval": {
-"result": "n/a",
-"why": "held at homebuilder"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": ""
-},
-{
 "id": "pi_raleigh:507935",
 "builder": "TRIPP LOYD BUILDERS LLC",
 "project": "4828 PARKER MEADOW DR RALEIGH 27614",
@@ -14183,74 +13982,6 @@
 "approval": {
 "result": "n/a",
 "why": "held at project"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": ""
-},
-{
-"id": "pi:10011668",
-"builder": "Adeo Homes LLC",
-"project": "Bennington Square Park",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"evidence": {
-"timely": "already building: 13 of 13 lots permitted or sold (Keenan's tab)",
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"theirs": "address check not run yet"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Adeo Homes LLC"
-},
-"address": {
-"result": "pass",
-"why": "5123 E CROSSTIMBERS ST, HOUSTON, TX 77016"
-},
-"timely": {
-"result": "held",
-"why": "already building: 13 of 13 lots permitted or sold (Keenan's tab)"
-},
-"homebuilder": {
-"result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
-},
-"project": {
-"result": "pass",
-"why": "5 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "flag",
-"why": "address check not run yet"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at timely"
-},
-"approval": {
-"result": "n/a",
-"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",

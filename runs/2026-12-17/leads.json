@@ -231,7 +231,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -442,9 +442,9 @@
 "date": "2026-09-30",
 "lots": 25,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -677,9 +677,9 @@
 "date": "2026-09-17",
 "lots": 16,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -996,7 +996,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -1147,9 +1147,9 @@
 "date": "2026-08-20",
 "lots": 14,
 "stage": "Checking",
-"pattern": "no facts yet",
+"pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "gather facts (morning run)",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1290,8 +1290,8 @@
 "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
@@ -1324,9 +1324,9 @@
 "date": "2026-08-11",
 "lots": 81,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1383,9 +1383,9 @@
 "date": "2026-08-06",
 "lots": 6,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1499,9 +1499,9 @@
 "date": "2026-08-06",
 "lots": "",
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2084,9 +2084,9 @@
 "date": "2026-09-15",
 "lots": 7,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2202,9 +2202,9 @@
 "date": "2026-09-03",
 "lots": 196,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2380,9 +2380,9 @@
 "date": "2026-08-06",
 "lots": 27,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2792,9 +2792,9 @@
 "date": "2026-11-13",
 "lots": "",
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4178,7 +4178,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -4331,9 +4331,9 @@
 "date": "2026-08-07",
 "lots": "",
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4801,9 +4801,9 @@
 "date": "2026-07-01",
 "lots": 16,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5155,9 +5155,9 @@
 "date": "2026-06-11",
 "lots": 81,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5472,7 +5472,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -5621,9 +5621,9 @@
 "date": "2026-12-03",
 "lots": 70,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5739,9 +5739,9 @@
 "date": "2026-12-03",
 "lots": 23,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5857,9 +5857,9 @@
 "date": "2026-12-03",
 "lots": 5,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5916,9 +5916,9 @@
 "date": "2026-12-03",
 "lots": 7,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6271,9 +6271,9 @@
 "date": "2026-12-03",
 "lots": "",
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6508,9 +6508,9 @@
 "date": "2026-11-12",
 "lots": 18,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6626,9 +6626,9 @@
 "date": "2026-10-15",
 "lots": 54,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6685,9 +6685,9 @@
 "date": "2026-10-05",
 "lots": "",
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6804,9 +6804,9 @@
 "date": "2026-10-05",
 "lots": "",
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6982,9 +6982,9 @@
 "date": "2026-09-28",
 "lots": 51,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -8162,9 +8162,9 @@
 "date": "2026-07-23",
 "lots": 81,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -8399,9 +8399,9 @@
 "date": "2026-07-09",
 "lots": 7,
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -8635,9 +8635,9 @@
 "date": "2026-06-26",
 "lots": "",
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "LOTS_UNKNOWN",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -8695,9 +8695,9 @@
 "date": "2026-06-25",
 "lots": "",
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
