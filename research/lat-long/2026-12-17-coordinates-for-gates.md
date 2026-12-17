@@ -39,3 +39,15 @@ loan check CLEAR for the builder (no open builder construction loan) with "loan 
 
 Rules unchanged: lot count still comes only from the Signal Explorer (D-050); a lot-sale count is evidence, not a
 lot count. Recorded the usual way (verify_queue --merge, lead-loan-checks CSV), every fact with its Elementix link.
+
+## Test on 25 leads (2026-12-17), results in runs/2026-12-17/dryruns/latlong-25/area-search-results.csv
+6 live leads + 19 held at "Entity named" (no company on the filing); a box sized from outline_acres around lat/long.
+| Outcome | Leads |
+|---|---|
+| Firm help: owner and/or builder found, or loan read possible | 6 (Keystone, Averette Reserve, Sunset Creek II = NVR, Stonyford, Orchard Townhomes 4 = ALP developer, Eagle Ridge loan only) |
+| Partial help: candidate owner/builder or loan, tie by location only | 3 (Newell Townhome = Aveline LLC $5M loan, Fox Creek Village = NSPT Homes, William's Reserve = Olympia & Wright) |
+| Loans the address check missed | 3 (Averette $4.24M land loan in Wake, 321 Latta land loan, Oakmont 2022 land loan) |
+| Named builder absent from the site area (red flag) | 2 (Risewell / Canopies Sec 6, Gracepoint / Kresston Sec 14) |
+| No help | 16 (infill boxes catch neighbours; Forsyth GA has no Elementix coverage) |
+Limits: boxes on a filing point or geocoded address mostly return neighbours; a site polygon (site_outline_geojson,
+dropped at import today) should fix most of that. "Open" = no satisfaction on record.
