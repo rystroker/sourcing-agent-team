@@ -44,6 +44,8 @@ Data refresh or landed on branches. Three rules, D-060 to D-062:
   `reference/run-queue.md`) and releases it after the push, so no Data refresh or release builds from a main that moves under it.
 - **One decision desk (D-061).** Threads do not ask Ryan questions. They send them to the main trunk, which puts them on
   one slate ("Decisions waiting", in the dashboard and its reply to Ryan), each in his format, one at a time.
+- **No "verify it published" reminders** (Ryan, 2026-12-17, "go"): the Health check (`.claude/skills/daily/health.md`, 7:06,
+  11:06, 3:06, 6:06 ET) reads every run's result and the comments, and reports only when something is wrong or new.
 - **Rep screens change once a day (D-062).** A change to a rep-facing file (list in "main_writers" "rep_facing") merges
   only after the 5:37 PM Data refresh and goes live with the next morning run. HubSpot data still refreshes all day.
 

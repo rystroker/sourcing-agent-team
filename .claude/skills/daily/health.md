@@ -1,0 +1,36 @@
+# Health check + app comments (weekdays 7:06 AM, 11:06 AM, 3:06 PM, 6:06 PM ET, into the main trunk thread)
+
+Ryan, 2026-12-17 ("go", run queue chunk 3; ops audit `runs/2026-12-17/ops-audit/`): one scheduled check replaces the
+6:17 AM publish check (task disabled, not deleted), the hourly comment sweep (this task, rescheduled) and every one-off
+"verify it published" reminder. It runs in the main trunk thread, which is not the publisher (the Data refresh is), so the
+check stays independent. 11:06 and 3:06 come just before the merge windows; 6:06 after the 5:37 PM Data refresh.
+Read-only except the comment replies in step 5. Never publish, never fire a refresh to "fix" a check here without
+saying so: an alert goes to Ryan on the one decision slate (D-061).
+
+## 1. Set up
+`git fetch origin main`; today = `TZ=America/New_York date +%F`. GTM app https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S,
+Sourcing app https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz.
+
+## 2. The run queue
+`ArtifactData list` GTM `run_queue` with `out_dir`; `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --health`.
+ALERT lines: a lock held 30+ minutes, a job queued 30+ minutes, a job blocked today.
+
+## 3. Runs and publishes
+- `ArtifactData list` GTM `data_refreshes`: today's docs. Alert on a `blocked` doc newer than the last `done`, or (8 AM to
+  6 PM) no `done` refresh in the last 2.5 hours.
+- `loan_requests` (kind release) and `pick_releases`: alert on `requested` 30+ minutes or `blocked` today.
+- `git log origin/main -1 --format=%ci` vs the newest `data/publish-ledger.csv` row's commit: main has non-run commits
+  newer than the last publish = "merged, not live yet" (name the commits; the next Data refresh publishes them).
+- **7:06 only** (the old 6:17 check): `runs/<today>/run-status.md` on main, first non-heading line ("APPS PUBLISHED" or
+  "APPS NOT PUBLISHED: <reason>"); `Artifact read` both apps and `python3 -I scripts/publish_ledger.py --check --app gtm|reps
+  --live <saved read file> --date <today>`. A BLOCK = someone changed a live page outside git.
+
+## 4. App comments (was the hourly sweep; Ryan, 2026-12-16, "c")
+`ArtifactComments` read on both apps. For each comment by Ryan newer than the last check that no Claude reply answers:
+make the change in code on a branch, run the checks, and merge it in the next merge window (D-060; rep-facing files after
+5:37 PM, D-062). Reply on the thread: what changed, and when it goes live. If ArtifactComments is not available, say
+"comments not checked" in the report.
+
+## 5. Report
+Nothing to report (no alert, no new comment): say nothing to Ryan. Otherwise one message in his format: bold first line,
+at most 5 bullets (alert, source, who fixes it), one next step. Questions for Ryan go on the decision slate (D-061).
