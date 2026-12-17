@@ -5,10 +5,11 @@
 "leads": 808,
 "steps": {
 "held: timely": 537,
-"held: homebuilder": 148,
+"held: homebuilder": 149,
 "held: entity_named": 63,
 "held: project": 31,
-"your approval": 29
+"your approval": 25,
+"Needs HubSpot": 3
 },
 "by_gate": {
 "entity_named": {
@@ -20,9 +21,9 @@
 "held": 537
 },
 "homebuilder": {
-"held": 269,
+"held": 270,
 "pass": 370,
-"flag": 169
+"flag": 168
 },
 "project": {
 "pass": 584,
@@ -43,8 +44,8 @@
 "pass": 358
 },
 "approval": {
-"n/a": 775,
-"wait": 29,
+"n/a": 779,
+"wait": 25,
 "pass": 4
 },
 "paid_lookup": {
@@ -52,7 +53,8 @@
 "pass": 1
 },
 "hubspot": {
-"n/a": 808
+"n/a": 804,
+"flag": 4
 },
 "owner_set": {
 "n/a": 808
@@ -62,7 +64,7 @@
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 13
+"suggest: today no -> engine yes": 9
 },
 "unexplained": 0,
 "rows": [
@@ -1852,11 +1854,12 @@
 "id": "pi:10022686",
 "builder": "SFA Caywood No 2 LLC",
 "project": "Caywood Park replat no 1",
-"step": "your approval",
-"sig": "entity_named+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot? owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"theirs": "no exact parcel: near 1421 CAYWOOD LN, HOUSTON, TX 77055"
+"homebuilder": "web: web lookup: no website found",
+"theirs": "no exact parcel: near 1421 CAYWOOD LN, HOUSTON, TX 77055",
+"hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
 "entity_named": {
@@ -1868,8 +1871,8 @@
 "why": "13 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "pass",
@@ -1889,15 +1892,15 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "contact already on file"
+"why": "held at homebuilder"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -1909,7 +1912,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T17:06:32.923Z"
 },
 {
 "id": "x725a84e15b",
@@ -2104,10 +2107,11 @@
 "id": "pi:10314658",
 "builder": "Risewell Homes",
 "project": "The Canopies Sec 6",
-"step": "your approval",
-"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot? owner_set- enrolled-",
 "evidence": {
-"theirs": "parcel owner MARCIO FERREIRA not tied to the builder"
+"theirs": "parcel owner MARCIO FERREIRA not tied to the builder",
+"hubspot": "Needs HubSpot: lead"
 },
 "gates": {
 "entity_named": {
@@ -2143,12 +2147,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -2160,16 +2164,17 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T17:06:33.907Z"
 },
 {
 "id": "pi:10314669",
 "builder": "Gracepoint Homes",
 "project": "Kresston Sec 14",
-"step": "your approval",
-"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot? owner_set- enrolled-",
 "evidence": {
-"theirs": "parcel owner SUSANA SALAZAR not tied to the builder"
+"theirs": "parcel owner SUSANA SALAZAR not tied to the builder",
+"hubspot": "Needs HubSpot: lead"
 },
 "gates": {
 "entity_named": {
@@ -2205,12 +2210,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -2222,7 +2227,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T17:06:35.023Z"
 },
 {
 "id": "pi:7080990",
@@ -5302,7 +5307,7 @@
 "builder": "Habitech Builders",
 "project": "DSLC  - 3616 LOUISBURY ROAD",
 "step": "held: project",
-"sig": "entity_named+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder"
@@ -5341,12 +5346,12 @@
 "why": "held at project"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
-"why": "held at project"
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -5358,7 +5363,7 @@
 }
 },
 "origin": "lead",
-"approved_at": "2026-12-16T16:48:39.017Z"
+"approved_at": ""
 },
 {
 "id": "pi_raleigh:477677",
@@ -7214,7 +7219,7 @@
 "builder": "ENVISION HOMES, LLC",
 "project": "DSLC - ENCLAVE AT DREWRY HILLS",
 "step": "held: project",
-"sig": "entity_named+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
@@ -7253,12 +7258,12 @@
 "why": "held at project"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
-"why": "held at project"
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -7270,7 +7275,7 @@
 }
 },
 "origin": "lead",
-"approved_at": "2026-12-16T16:48:46.350Z"
+"approved_at": ""
 },
 {
 "id": "pi_raleigh:19550784",
@@ -8683,10 +8688,11 @@
 "id": "pi:1456664",
 "builder": "Rockhaven Homes",
 "project": "Etowah Landing Phase 3",
-"step": "your approval",
-"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot? owner_set- enrolled-",
 "evidence": {
-"theirs": "parcel owner ETOWAH LANDING INC not tied to the builder"
+"theirs": "parcel owner ETOWAH LANDING INC not tied to the builder",
+"hubspot": "Needs HubSpot: lead"
 },
 "gates": {
 "entity_named": {
@@ -8722,12 +8728,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -8739,7 +8745,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T17:06:32.159Z"
 },
 {
 "id": "pi:10010357",
@@ -16375,7 +16381,7 @@
 "builder": "SR Homes",
 "project": "Mckinley Crossing At Lanier",
 "step": "held: project",
-"sig": "entity_named+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "parcel owner TARA HELLER not tied to the builder"
@@ -16414,12 +16420,12 @@
 "why": "held at project"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
-"why": "held at project"
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -16431,7 +16437,7 @@
 }
 },
 "origin": "lead",
-"approved_at": "2026-12-16T16:48:53.751Z"
+"approved_at": ""
 },
 {
 "id": "pi:1456659",
@@ -17542,7 +17548,7 @@
 "builder": "Silver Hill Homes",
 "project": "Yellowstone Farm",
 "step": "held: project",
-"sig": "entity_named+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
@@ -17581,12 +17587,12 @@
 "why": "held at project"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
-"why": "held at project"
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -17598,7 +17604,7 @@
 }
 },
 "origin": "lead",
-"approved_at": "2026-12-16T16:49:00.025Z"
+"approved_at": ""
 },
 {
 "id": "pi:1453889",
@@ -40220,71 +40226,6 @@
 }
 },
 {
-"id": "cl:S-37119-00746|Four Corners of Charlotte",
-"builder": "Four Corners of Charlotte",
-"project": "LONG CREEK",
-"step": "your approval",
-"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-37119-00746",
-"metro": "Charlotte",
-"lots": 53,
-"rank": "31",
-"company_id": "17254256248",
-"approved_at": "",
-"evidence": {},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Four Corners of Charlotte"
-},
-"timely": {
-"result": "pass",
-"why": "call window: in window"
-},
-"homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
-},
-"project": {
-"result": "pass",
-"why": "53 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan screen: no site-tied loan"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
-},
-"approval": {
-"result": "wait",
-"why": "ready for your approval"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-}
-},
-{
 "id": "cl:S-37183-05033|Massengill Design-Build",
 "builder": "Massengill Design-Build",
 "project": "Holland Bluffs",
@@ -55086,6 +55027,71 @@
 "approval": {
 "result": "n/a",
 "why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "cl:S-37119-00746|Four Corners of Charlotte",
+"builder": "Four Corners of Charlotte",
+"project": "LONG CREEK",
+"step": "your approval",
+"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"origin": "ranked",
+"site_code": "S-37119-00746",
+"metro": "Charlotte",
+"lots": 53,
+"rank": "31",
+"company_id": "17254256248",
+"approved_at": "",
+"evidence": {},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Four Corners of Charlotte"
+},
+"timely": {
+"result": "pass",
+"why": "call window: in window"
+},
+"homebuilder": {
+"result": "pass",
+"why": "on the master ranking (a mapped builder)"
+},
+"project": {
+"result": "pass",
+"why": "53 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan screen: no site-tied loan"
+},
+"theirs": {
+"result": "pass",
+"why": "registry not-theirs applied upstream"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "contact already on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",

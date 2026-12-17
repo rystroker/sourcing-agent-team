@@ -89,7 +89,6 @@ B06c01473,HIGGCO LLC,unknown,unknown,unknown,,2026-12-14,"web search (sonnet), R
 B235b662a,S Ramirez Investments LLC / BC Encompass Holding LLC (plat owners),unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
 Be7c84a31,Bowen & Bowen Homebuilders,unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
 B4ceb1f87,Unknown (possible Caviness family),unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
-B158c6cd9,SFA Caywood No 2 LLC,unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
 B8422161e,Chapter Investments HTX V LLC (plat owner),unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
 Bcf7b371b,Heaven Dream Homes LLC,unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
 Ba60449ca,Brad Sweitzer (developer),unknown,unknown,unknown,,2026-12-14,"web search (sonnet), Radar re-check 2026-12-14: no own site confirmed"
@@ -201,3 +200,4 @@ B05d7f27d,Hayden Marshburn Custom Homes LLC,no,unknown,unknown,https://www.build
 Bce6703dc,KOA Group Inc,no,unknown,unknown,https://www.bing.com/search?q=KOA%20Group%20Inc,2026-12-16,"Lead Verify Triage (Claude), web search 2026-12-16: no own website found; only unrelated builders/directories"
 B6d1581c2,Rea Farms Construction,no,unknown,unknown,https://www.bing.com/search?q=Rea%20Farms%20Construction,2026-12-16,"Lead Verify Triage (Claude), web search 2026-12-16: no own website found; only unrelated builders/directories"
 B43410dbc,Matthew Winslow / Michael Moss group (Youngsville NC),no,unknown,unknown,https://www.bing.com/search?q=River+Landing+Subdivision+Youngsville,2026-12-16,"Lead Verify Triage (Claude), web search 2026-12-16: no website for the named individuals' group; only unrelated River Landing communities"
+B158c6cd9,SFA Caywood No 2 LLC,no,unknown,unknown,none,2026-12-17,Radar release 2026-12-17 (haiku web search: no page names the LLC; Autograph Homes lists a Caywood community but no tie to the LLC on record)
