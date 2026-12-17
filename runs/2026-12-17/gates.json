@@ -5,18 +5,18 @@
 "leads": 803,
 "steps": {
 "held: timely": 425,
-"held: homebuilder": 141,
+"held: homebuilder": 142,
 "held: entity_named": 63,
 "held: address": 55,
 "held: project": 54,
 "your approval": 18,
 "held: not_financed": 16,
-"waiting on web check": 12,
 "held: allocated": 11,
+"waiting on homebuilder, not_financed": 7,
+"waiting on homebuilder": 5,
 "Pool": 3,
 "Needs HubSpot": 2,
-"waiting on homebuilder, not_financed": 2,
-"waiting on not_financed": 1
+"waiting on not_financed": 2
 },
 "by_gate": {
 "entity_named": {
@@ -32,9 +32,9 @@
 "held": 456
 },
 "homebuilder": {
-"held": 270,
-"pass": 365,
-"flag": 168
+"held": 272,
+"pass": 367,
+"flag": 164
 },
 "project": {
 "pass": 580,
@@ -21920,7 +21920,7 @@
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -21940,7 +21940,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "held",
@@ -21999,7 +21999,7 @@
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -22019,7 +22019,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "held",
@@ -22063,7 +22063,7 @@
 "id": "pl:S-37071-00002|NW Lake Wylie",
 "builder": "NW Lake Wylie",
 "project": "South Shores",
-"step": "waiting on web check",
+"step": "waiting on homebuilder, not_financed",
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37071-00002",
@@ -22076,7 +22076,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan check unclear",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -22095,7 +22095,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -22119,7 +22119,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -23511,7 +23511,7 @@
 "id": "pl:S-48157-00006|Daybreak Custom Homes of Houston LLC",
 "builder": "Daybreak Custom Homes of Houston LLC",
 "project": "Fulbrook",
-"step": "waiting on web check",
+"step": "waiting on homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48157-00006",
@@ -23524,7 +23524,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -23542,7 +23542,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -23566,7 +23566,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -23586,7 +23586,7 @@
 "id": "pl:S-48157-00006|Fairmont Homes",
 "builder": "Fairmont Homes",
 "project": "Fulbrook",
-"step": "waiting on web check",
+"step": "waiting on homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48157-00006",
@@ -23599,7 +23599,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -23617,7 +23617,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -23641,7 +23641,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -23963,7 +23963,7 @@
 "id": "pl:S-48201-00459|EHT OF TEXAS",
 "builder": "EHT OF TEXAS",
 "project": "Bridgeland Creekland Village",
-"step": "waiting on web check",
+"step": "waiting on homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48201-00459",
@@ -23976,7 +23976,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -23994,7 +23994,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -24018,7 +24018,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -24491,7 +24491,7 @@
 "id": "pl:S-48201-00139|SREI LLC",
 "builder": "SREI LLC",
 "project": "Highland Heights",
-"step": "waiting on web check",
+"step": "waiting on homebuilder, not_financed",
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48201-00139",
@@ -24504,7 +24504,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan check unclear",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -24523,7 +24523,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -24547,7 +24547,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -24874,8 +24874,8 @@
 "id": "pl:S-48201-00138|A CARING SAFE PLACE INC",
 "builder": "A CARING SAFE PLACE INC",
 "project": "Liberty Road Manor",
-"step": "waiting on web check",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48201-00138",
 "metro": "Houston",
@@ -24887,7 +24887,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web: web lookup: not a homebuilder",
 "not_financed": "loan check loan intel",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -24905,8 +24905,8 @@
 "why": "active on the county record: loan 2026-10-29 (was: stalled on the county record (Project (subdivided) / Stalled))"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "held",
+"why": "web: web lookup: not a homebuilder"
 },
 "project": {
 "result": "pass",
@@ -24926,11 +24926,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: homebuilder, not_financed"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -24950,7 +24950,7 @@
 "id": "pl:S-48201-00138|LAWRENCE BUILDERS LLC",
 "builder": "LAWRENCE BUILDERS LLC",
 "project": "Liberty Road Manor",
-"step": "waiting on web check",
+"step": "waiting on homebuilder, not_financed",
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48201-00138",
@@ -24963,7 +24963,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan check unclear",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -24982,7 +24982,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -25006,7 +25006,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -25257,8 +25257,8 @@
 "id": "pl:S-48201-00017|Quintessa Homes",
 "builder": "Quintessa Homes",
 "project": "Highland Heights Annex",
-"step": "waiting on web check",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "waiting on not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48201-00017",
 "metro": "Houston",
@@ -25270,7 +25270,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan check unclear",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -25288,8 +25287,8 @@
 "why": "active on the county record: loan 2026-08-27 (was: stalled on the county record (Project (subdivided) / Stalled))"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "pass",
@@ -25309,11 +25308,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: homebuilder, not_financed"
+"why": "waits until every gate passes: not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -25561,7 +25560,7 @@
 "builder": "Quintessa Homes",
 "project": "Westview Terrace",
 "step": "held: project",
-"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48201-00183",
 "metro": "Houston",
@@ -25573,7 +25572,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
 "project": "3 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -25592,8 +25590,8 @@
 "why": "active on the county record: loan 2026-10-20 (was: stalled on the county record)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "held",
@@ -25712,7 +25710,7 @@
 "id": "pl:S-48201-00027|HMH Lifestyles LP",
 "builder": "HMH Lifestyles LP",
 "project": "Sunterra",
-"step": "waiting on web check",
+"step": "waiting on homebuilder, not_financed",
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48201-00027",
@@ -25725,7 +25723,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan check loan intel",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -25744,7 +25742,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -25768,7 +25766,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -26686,7 +26684,7 @@
 "id": "pl:S-48339-00406|JCM CUSTOM HOME & CONSTRUCTION LLC",
 "builder": "JCM CUSTOM HOME & CONSTRUCTION LLC",
 "project": "Crockett Martin Estates",
-"step": "waiting on web check",
+"step": "waiting on homebuilder, not_financed",
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed? theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48339-00406",
@@ -26699,7 +26697,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan check loan intel",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -26718,7 +26716,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -26742,7 +26740,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -29657,7 +29655,7 @@
 "id": "pl:S-48491-00001|EHT OF TEXAS",
 "builder": "EHT OF TEXAS",
 "project": "Santa Rita Ranch",
-"step": "waiting on web check",
+"step": "waiting on homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48491-00001",
@@ -29670,7 +29668,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -29688,7 +29686,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -29712,7 +29710,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -30646,7 +30644,7 @@
 "id": "pl:S-48201-00163|JOHN MICHAEL LLC",
 "builder": "JOHN MICHAEL LLC",
 "project": "Sunset Heights",
-"step": "waiting on web check",
+"step": "waiting on homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48201-00163",
@@ -30659,7 +30657,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -30677,7 +30675,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -30701,7 +30699,7 @@
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -34218,7 +34216,7 @@
 "prioritizer": "candidate",
 "evidence": {
 "timely": "already building (not prioritized)",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -34237,7 +34235,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -35799,7 +35797,7 @@
 "prioritizer": "dropped: homes_mostly_permitted",
 "evidence": {
 "timely": "already building: 15 of 19 lots already permitted",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -35818,7 +35816,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -36851,7 +36849,7 @@
 "prioritizer": "dropped: homes_mostly_permitted",
 "evidence": {
 "timely": "already building: 60 of 65 lots already permitted",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -36870,7 +36868,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -37003,7 +37001,7 @@
 "prioritizer": "dropped: homes_mostly_permitted",
 "evidence": {
 "timely": "already building: 41 of 41 lots already permitted",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -37022,7 +37020,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -37158,7 +37156,7 @@
 "prioritizer": "dropped: homes_mostly_permitted",
 "evidence": {
 "timely": "already building: 400 of 409 lots already permitted",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -37177,7 +37175,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -37907,7 +37905,7 @@
 "builder": "A CARING SAFE PLACE INC",
 "project": "Holleman",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financedx theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48201-00526",
 "metro": "Houston",
@@ -37920,7 +37918,7 @@
 "prioritizer": "dropped: homes_mostly_permitted",
 "evidence": {
 "timely": "already building: 3 of 5 lots already permitted",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web: web lookup: not a homebuilder",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -37938,8 +37936,8 @@
 "why": "already building: 3 of 5 lots already permitted"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "held",
+"why": "web: web lookup: not a homebuilder"
 },
 "project": {
 "result": "pass",
@@ -45616,7 +45614,7 @@
 "approved_at": "",
 "evidence": {
 "timely": "call window: infill (infill: no filing in its window)",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -45635,7 +45633,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -53365,7 +53363,7 @@
 "approved_at": "",
 "evidence": {
 "timely": "call window: not in a window",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -53384,7 +53382,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
