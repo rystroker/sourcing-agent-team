@@ -369,6 +369,10 @@
   {
    "id": "D-064",
    "line": "A Project submission (= a 'deal sourced' in the 2027 budget model) is a project whose rep has filled six AveOS (AOS) Project Summary fields, the minimum Gavin needs to share it with capital: market (MSA / submarket), product (home type), number of units, loan purpose, requested loan amount, requested close date. The MVP goal is output sized from the 2027 plan: 540 in FY2027 (20 a month Q1-27, 45 Q2, 55 Q3, 60 Q4; about 10 per effective sourcer a month). Until the count reads AOS, HubSpot's New Submission stage stays the count (D-064)"
+  },
+  {
+   "id": "D-066",
+   "line": "The Radar release run pushes its results (ledger, hubspot-writes, runs/<date>) straight to main while it holds the run-queue lock; a branch only when a push still fails after one rebase, then the main trunk merges it any time (D-066)"
   }
  ]
 }
