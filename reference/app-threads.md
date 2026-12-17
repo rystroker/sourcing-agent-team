@@ -10,7 +10,7 @@ with the steps below; the 6:02 am morning run refreshes HubSpot and publishes on
 LEADS (Radar → triage → Verify → Allocation Pool → contacts → HubSpot creates) and REPS (Rough → Loop → call sheets →
 Scoreboard → pulls). They hand off at the Allocation Pool. Handoff: `reference/handoff-leads-2026-12-09.md`.
 
-One protocol, for every thread:
+One protocol, for every thread (since 2026-12-17 steps 3 to 8 belong to the main trunk; see the next section):
 
 ```
 1 sync   git fetch && git merge origin/main         (never build on a stale checkout)
@@ -30,6 +30,20 @@ One protocol, for every thread:
          (the PostToolUse hook scripts/ledger_hook.py also records it the moment the publish succeeds; Ryan, 2026-12-16)
 8 push   commit runs/<d>/launch/* and data/publish-ledger.csv to main at once, message "republished (vN / vM)"
 ```
+
+## One merger, one decision desk, rep screens once a day (Ryan, 2026-12-17: "2 and 3 and implement the one-merger")
+Operations audit (`runs/2026-12-17/ops-audit/`): 15 sessions pushed to main on 2026-12-17, so changes missed the 2-hourly
+Data refresh or landed on branches. Three rules, D-060 to D-062:
+- **One merger (D-060).** Only the main trunk thread merges and pushes to main. The Daily run, the Data refresh and the
+  Pick release push their own run files. Every other thread pushes a branch and sends the main trunk one line with
+  send_message: branch, what changed, Ryan's words. `scripts/tool_guard.py` refuses a push to main from any other cloud
+  session (`.claude/guardrails.json` "main_writers"). The main trunk runs `python3 -I scripts/merge_desk.py <branches>`
+  and merges what it says MERGE NOW: in the 15 minutes before the 11:37 AM and 3:37 PM Data refresh, or after the
+  5:37 PM one. Release branches and urgent data fixes (a stopped publish, a wrong number live) merge any time.
+- **One decision desk (D-061).** Threads do not ask Ryan questions. They send them to the main trunk, which puts them on
+  one slate ("Decisions waiting", in the dashboard and its reply to Ryan), each in his format, one at a time.
+- **Rep screens change once a day (D-062).** A change to a rep-facing file (list in "main_writers" "rep_facing") merges
+  only after the 5:37 PM Data refresh and goes live with the next morning run. HubSpot data still refreshes all day.
 
 ## No hand edits to the Rough or the picks (Ryan, 2026-12-16: "way too much iteration"; one-door plan)
 - No thread edits `runs/<d>/rough-state.json`, the funnel log's Rough records or the GTM `picks` db by hand. Slots change
