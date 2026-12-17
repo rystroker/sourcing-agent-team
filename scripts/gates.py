@@ -419,7 +419,7 @@ def pl_rows(date):
 
 
 def recent_activity(r, today):
-    """D-063: the newest dated activity on Keenan's row inside rules intake.gate_engine.timely_activity.days, as
+    """D-065: the newest dated activity on Keenan's row inside rules intake.gate_engine.timely_activity.days, as
     "lot purchase 2026-10-08", or "" (fields and window are rule parameters)."""
     import datetime as dt
     ta = GE.get("timely_activity") or {}
@@ -458,14 +458,14 @@ def pl_lead(r, c, today=None, plat_on=None):
         if ta.get("plat_date_from_sheet") and plat_on is not None and re.match(r"\d{4}-\d{2}-\d{2}$", sd):
             key = ((r.get("site_code") or "").strip(), (r.get("builder") or "").strip())
             if not re.match(r"\d{4}-\d{2}-\d{2}$", plat_on.get(key, "") or ""):
-                po = {**plat_on, key: sd}   # D-063: the sheet's own plat date when the plat-date file has none
+                po = {**plat_on, key: sd}   # D-065: the sheet's own plat date when the plat-date file has none
         g_, _k, v = F.window(c, today, po)
         timely = ({"result": "pass", "why": f"in window: {v}"} if g_ in F.IN_WINDOW else
                   {"result": "fail", "why": (f"infill: {v}" if g_ in F.INFILL else v) or "no call window"})
     act = recent_activity(r, today)
     if timely["result"] == "fail" and act and not timely["why"].startswith(("already building", "land,")) \
             and not timely["why"].startswith("infill"):
-        # D-063 (Ryan, 2026-12-17, "a"): a held project with a lot purchase, home permit or loan on the county record in the
+        # D-065 (Ryan, 2026-12-17, "a"): a held project with a lot purchase, home permit or loan on the county record in the
         # last 12 months is active, not stalled, old or undated; it goes on to the loan screen
         timely = {"result": "pass", "why": f"active on the county record: {act} (was: {timely['why']})"}
     if drop in ("builder_unverified", "excluded"):
@@ -671,7 +671,7 @@ def self_test():
     st = pl_lead({**row, "stage": "Stalled"}, {"status": "dropped", "drop_reason": "outside_lot_band", "drop_detail": "3 lots", "lots_n": "3"},
                  dt.date(2026, 12, 16), {})
     assert st["gates"]["timely"]["why"] == "stalled on the county record" and st["gates"]["project"]["result"] == "fail"
-    # D-063: a stalled row with a lot purchase in the last 12 months is active; one older than the window stays stalled
+    # D-065: a stalled row with a lot purchase in the last 12 months is active; one older than the window stays stalled
     act = pl_lead({**row, "stage": "Stalled", "latest_lot_purchase_on": "2026-10-08"}, {"status": "dropped", "lots_n": "20"}, dt.date(2026, 12, 16), {})
     assert act["gates"]["timely"]["result"] == "pass" and act["gates"]["timely"]["why"].startswith("active on the county record: lot purchase 2026-10-08")
     old = pl_lead({**row, "stage": "Stalled", "latest_lot_purchase_on": "2024-01-02"}, {"status": "dropped", "lots_n": "20"}, dt.date(2026, 12, 16), {})
