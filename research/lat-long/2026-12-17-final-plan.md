@@ -186,3 +186,9 @@ Dropped from earlier rooms' lists: red flag (room 2 decision 4), lot bankers (ro
 | 9 | Rooms 1–2: the 2026-12-17 dryrun CSV needs redaction | It holds no names, and its only commit (`08adb0ce`) is the redacted one | `git log` on the folder |
 | 10 | Room 2: "Elementix MCP returned a Wake loan, so MCP coverage ≠ Keenan's coverage" | Keenan's own sheet shows the same Wake loan (pi_raleigh:1454113, Town Bank $4.2M, "loan on the site but unsure"); the sources agree; the "n/a" field misled | consolidated.csv |
 | 11 | Engine size | The engine has 807 leads (pl 268, cl 225, pi 210, pi_raleigh 96, 8 other); the sheet has 634 rows, of which 518 join | gates.json |
+
+## Go/no-go G2 result (2026-12-17): NO-GO
+Deed sweep on the 44 untested "Entity named" holds (runs/2026-12-17/dryruns/entity-named-deeds/results.csv):
+2 name a company on a site deed (both Lennar Carolinas LLC, a national builder: Shaw Ridge III, Courtyards at Oak
+Grove II), 21 no company tied to the site, 21 no location at all (now held at the Address gate, D-058). Target was
+≥ 11 of 44. Median 2 calls per searched lead. Chunks 5–7 (build the sweep for gate 0) are not started.

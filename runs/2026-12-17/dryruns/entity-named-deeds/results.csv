@@ -1,0 +1,45 @@
+id,company_on_site,role,tie,verdict,calls_used,evidence
+pi_raleigh:11269607,none,unknown,nearby only,no,2,"1 business-purpose deed since 2021 in box: one company seller (Ingle Property Group LLC) selling a manufactured home to an individual, resale pattern, not clearly the 78.6-acre site; https://app.elementix.com/documents/deed/007e94c9-56ec-5b7f-be68-544e1af28e51"
+pi_raleigh:508159,none,investor,nearby only,no,2,"3 deeds in box: FAB Real Estate Services LLC bought and resold one existing house (buy 2022-10, sell 2022-12 to individuals) = resale, not the site land; https://app.elementix.com/documents/deed/7d14e658-15f0-4ce3-a763-114cbc689316"
+pi_raleigh:19551195,none,unknown,none,no location,0,"no address, point or outline"
+pi_raleigh:1408273,none,unknown,nearby only,no,2,"0 business-purpose deeds since 2021 in box; 4 non-BP deeds, all individuals/trusts (4 sales between individuals); no company"
+pi_raleigh:508140,none,unknown,nearby only,no,2,1 business-purpose deed since 2021 in box: transfer between individuals; no company
+pi_raleigh:24074959,Lennar Carolinas LLC,homebuilder,deed on site,names a company,2,"17 BP deeds in box since 2021: 15 new-home sales by Lennar Carolinas LLC to individuals/trusts (2025-11 to 2026-05) on Odette Way inside the outline, plus 2 bulk lot purchases by Lennar from TPG AG EHC III Multi State 6 LLC (2025-10, 2025-12); may be phase I lots next to phase II plan; https://app.elementix.com/documents/deed/395a838c-f3ca-4d0c-97d4-55c3493e2f74 ; https://app.elementix.com/documents/deed/4b48d87f-03fa-4b8e-beb4-34e71d32ba73"
+pi_raleigh:484477,none,investor,nearby only,no,2,"4 BP deeds in box: Secure Inc (2025 purchase of one house), Magenta Machinery LLC (2023) and Progress Raleigh LLC (2021, rental buyer) each bought one existing house from individuals; resale/rental pattern on existing lots, not the site; https://app.elementix.com/documents/deed/a050cfeb-430d-4ead-ad2f-6bef3e8f1ef0"
+pi_raleigh:502508,none,unknown,nearby only,no,2,0 BP deeds since 2021 in box; 1 non-BP deed between individuals (2022); no company
+pi:2711111,none,unknown,none,no location,0,"no address, point or outline"
+pi_raleigh:502411,none,investor,nearby only,no,2,"1 BP deed in box: Covenant Property Investments Inc bought one manufactured home from individuals (2026-08), investor pattern, not the site land; https://app.elementix.com/documents/deed/8c36a519-c5e2-537a-9efd-8b5304a6349b"
+pi:1980333,none,unknown,nearby only,no,2,2 BP deeds in box: family trust holders only (trust transfer 2026-05; 2023 sale of the 2801 Sam Newell Rd parcel to a family irrevocable trust); no operating company
+pi:1650689,none,unknown,none,no location,0,"no address, point or outline"
+pi:1651428,none,unknown,none,no location,0,"no address, point or outline"
+pi_raleigh:484265,none,investor,nearby only,no,2,"5 BP deeds in box: JG Miller Estates LLC bought and resold one house same day (2026-04) to Triangle Homes & Rehab Inc; OP SPE Summit LLC bought (2025-08) and resold one house to an individual (2026-03); flip/resale pattern on existing lots, outline is 1.4 acres; https://app.elementix.com/documents/deed/2eda93ee-111d-464a-9931-ad578d843e70"
+pi:1650638,none,unknown,none,no location,0,"blank row, no address, point or outline"
+pi_raleigh:24075137,LENNAR CAROLINAS LLC,homebuilder,deed on site,names a company,2,"44 deeds since 2021-01 in box; first 25 business-purpose read: 14 new-home sales by Lennar Carolinas LLC to individuals on Cozybrook Trl/Gooding St inside the outline, plus 7 to MRP LIBERTY LLC (investor, rental listings); Lennar bought the land from TPG AG EHC III MULTI STATE 6 LLC (2026-07-20, 2026-09-21, 2026-10-20); also 1 STARLIGHT HOMES NORTH CAROLINA LLC townhouse sale at the east edge; page 2 not read; https://app.elementix.com/documents/deed/6d5c8643-65c9-41cd-baf6-467b045ba09c https://app.elementix.com/documents/deed/76850168-bdb4-4f6b-ad93-b0120d7b5e37"
+pi:6733051,none,unknown,nearby only,no,2,"2 deeds since 2021-01 in box, both between individuals (0 company grantees); no company on record"
+pi:6738403,,,,no location,0,"no address, point or outline on record"
+pi:1649971,,,,no location,0,"street name only, no house number, no coordinates"
+pi:1651124,,,,no location,0,no location data on input row
+pi_raleigh:24294427,none,unknown,nearby only,no,1,0 deeds since 2021-01 in the box around the filing point
+pi_raleigh:484474,none,unknown,nearby only,no,2,"8 deeds since 2021-01 in box (outline 0.4 acre at 3952 Durham Dr); none names that address; only company parties are neighbours: MECHANICAL BLVD LLC (vacant land 1600 Mechanical Blvd, 2022-05-13) and commercial sellers; https://app.elementix.com/documents/deed/fd9a84c2-7d7e-49a8-949f-27d406b0d948"
+pi:1650786,,,,no location,0,"no address, point or outline on record"
+pi:1650763,,,,no location,0,"no address, point or outline on record"
+pi:1980335,none,unknown,nearby only,no,2,"11 deeds since 2021-01 in box; none at 2318 Williams Rd; neighbours only: WGH NORTH CAROLINA LLC sold 1 home to individuals (2024-01-18, Ballade Dr), OPENDOOR PROPERTY C LLC resale (2022), AEF VENTURES LLC bought 1 house (2021-12); rest individuals; https://app.elementix.com/documents/deed/5a138c79-f1e9-4286-b103-5c877f15ebc8"
+pi_raleigh:19550785,none,unknown,nearby only,no,2,"4 deeds since 2021-01 in box; none at 6603 High Rock Rd; only a living trust as grantor, otherwise individuals; no company"
+pi:1651431,,,,no location,0,"no address, point or outline on record"
+pi:1651424,,,,no location,0,"no address, point or outline on record"
+pi:1650641,,,,no location,0,no location data on input row
+pi:1650634,,,,no location,0,no location data on input row
+pi:1674739,none,unknown,none,no,0,"no location: no address, point or outline on record"
+pi:6724873,none,unknown,none,no,0,"no location: no address, point or outline on record"
+pi_raleigh:19399458,none,unknown,none,no,1,0 deeds since 2021-01-01 in the site box; no company found
+pi_raleigh:10699073,NEW HOME INC LLC,homebuilder,nearby only,no,2,"5 deeds since 2021 in box (3 business-purpose): NEW HOME INC LLC bought 3 parcels (177/215/229 New Hope Church Rd) in 2021 and made 3 sales 2023-2024 (2 to individuals, 1 to a trust); the lead address 252 is not among them, so tie not proven; worth a manual look https://app.elementix.com/documents/deed/c81bd232-95b1-5d7a-8772-e71bffe55eb4 https://app.elementix.com/documents/deed/7c2077de-fb8d-5c86-bfa5-50cb143493cc"
+pi_raleigh:24073103,none,unknown,none,no,0,"no location: no address, point or outline on record"
+pi_raleigh:484292,none,unknown,nearby only,no,3,"4 deeds in box, 0 business-purpose; all 4 are individual or trust owners of homes; no company"
+pi_raleigh:502412,none,unknown,none,no,1,0 deeds since 2021-01-01 in the site box; no company found
+pi:1651447,DRB GROUP NORTH CAROLINA LLC,homebuilder,nearby only,no,2,"56 deeds in box, 25 read: 14 DRB sales of finished townhomes (11 to individuals, 3 to companies) on Ballancroft Pkwy and Felix Ln, an existing community, no deed for the 1.4-acre outline or 15640 Marvin Rd https://app.elementix.com/documents/deed/5df64dfe-ef44-4ed3-a4e3-050a18af038a https://app.elementix.com/documents/deed/836ab16e-85bf-4359-8511-133d8d1a3411"
+pi:1650762,none,unknown,none,no,0,"no location: no address, point or outline on record"
+pi_raleigh:14950015,none,unknown,nearby only,no,3,"4 deeds in box, 0 business-purpose; all individual transfers (family, non-arms-length); no company"
+pi:1650709,none,unknown,none,no,0,"no location: no address, point or outline on record"
+pi_raleigh:484146,none,unknown,nearby only,no,3,"6 deeds in box, 0 business-purpose; all individual or trust home owners; no company"
+pi:1651422,none,unknown,none,no,0,"no location: no address, point or outline on record"
+pi:1651418,none,unknown,none,no,0,"no location: no address, point or outline on record"
