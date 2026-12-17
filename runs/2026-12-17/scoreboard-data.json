@@ -89,7 +89,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-17",
- "generated_at": "2026-12-17T14:24:19-05:00",
+ "generated_at": "2026-12-17T15:03:25-05:00",
  "previous_run": "2026-12-16",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -129,7 +129,7 @@
  },
  "holiday_yesterday": null,
  "headline": {
-  "capital_review_this_month": 5,
+  "capital_review_this_month": 6,
   "capital_review_last_month": 2,
   "capital_review_by_month": {
    "2026-01": 0,
@@ -143,7 +143,7 @@
    "2026-09": 6,
    "2026-10": 9,
    "2026-11": 2,
-   "2026-12": 5
+   "2026-12": 6
   },
   "months_with_zero_capital_review": [
    "2026-01",
@@ -208,7 +208,7 @@
   "deals_dated_first_of_month": [
    "NovaCasa_BellaBrooke_RDU"
   ],
-  "submissions_this_month": 6,
+  "submissions_this_month": 7,
   "submissions_last_month": 5,
   "deals_loi_this_month": 1,
   "deals_loi_last_month": 3,
@@ -258,7 +258,7 @@
    "2026-09": 8,
    "2026-10": 8,
    "2026-11": 5,
-   "2026-12": 6
+   "2026-12": 7
   }
  },
  "engaged_to_submissions": {
@@ -346,11 +346,11 @@
   ],
   "from_builders_ever_engaged": 5,
   "submissions_total": 6,
-  "engaged_now_total": 125,
+  "engaged_now_total": 124,
   "engaged_now_by_owner": {
    "Ben Conte": 33,
    "Unassigned": 26,
-   "Ryan Stroker": 24,
+   "Ryan Stroker": 23,
    "Michael Lipman": 18,
    "Gavin OHara": 8,
    "Jeremy King": 5,
@@ -1534,7 +1534,7 @@
     "2026-11-23": 45,
     "2026-11-30": 71,
     "2026-12-07": 47,
-    "2026-12-14": 30
+    "2026-12-14": 31
    },
    "last_14_days": {
     "window": [
@@ -1621,8 +1621,8 @@
      "call_replies_connected": null,
      "new_builders": 3,
      "engaged_entered": 4,
-     "submissions": 1,
-     "capital_review": 1,
+     "submissions": 2,
+     "capital_review": 2,
      "replies": null
     },
     "trailing_week": {
@@ -1850,8 +1850,8 @@
      "new_builders": 3,
      "replies": null,
      "engaged_entered": 4,
-     "submissions": 1,
-     "capital_review": 1
+     "submissions": 2,
+     "capital_review": 2
     }
    ],
    "cadence_summary": {
@@ -2658,7 +2658,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 39
+    "2026-12-14": 40
    },
    "last_14_days": {
     "window": [
