@@ -1449,6 +1449,16 @@ def severity(root=None):
     return set(c.get("flag") or []), int(c.get("flag_escalate_days") or 3), c.get("publish_rule") or "no_regression"
 
 
+def lead_checks(root=None):
+    """check_run keys reference/publish-blockers.json types level "lead": listed as warnings, never a stop."""
+    try:
+        c = json.load(open(os.path.join(root or ROOT, "reference", "publish-blockers.json"), encoding="utf-8")).get("checks") or {}
+    except (OSError, ValueError):
+        return set()
+    keys = {k for k, _, _ in CHECKS}
+    return {k for k, v in c.items() if k in keys and v.get("level") == "lead"}
+
+
 def gate(results, flags, baseline, rule="no_regression"):
     """Pure. results [(key, label, findings)]; baseline {key: [findings]} of the live build, or None (no live build
     known). -> (blocking [(key, new findings)], flagged [(key, findings)]). no_regression: a blocking check stops the
@@ -1760,6 +1770,7 @@ def self_test():
     g2 = gate(R, {"touches"}, None)
     gok = g1 == ([("build", ["x"]), ("rules", ["new"])], [("touches", ["w"])]) and g2[0] == [("build", ["x"]), ("rules", ["old", "new"])] \
         and gate(R, {"touches"}, {"rules": ["old", "new"], "build": ["x"]})[0] == []
+    gok &= "views_agree" in lead_checks() and "views_agree" not in refresh_blocks()   # D-067: a warning, never a stop
     print(f"  Publish gate: {'flags never block; only new findings block' if gok else 'WRONG'}")
     ok &= gok
     print("self-test:", "PASS" if ok else "FAIL")
@@ -1782,6 +1793,7 @@ def main():
     results = run_checks(run, ROOT, set(x for x in a.only.split(",") if x) or None)
     text = render(a.date, results)
     flags, days, rule = severity()
+    flags |= lead_checks()   # check_run keys typed "lead" in reference/publish-blockers.json warn, never block (views_agree, D-067)
     if a.refresh:   # the refresh's own short list: only the 3 dangers stop it (bad data, contact leak, overwrite)
         flags = flags | (set(k for k, _, _ in CHECKS) - refresh_blocks())
     base = None

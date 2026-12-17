@@ -433,7 +433,11 @@ def triage_section(date):
         if x and x.get("allocated") not in (None, "", "none"):
             r["suggest"], r["gate_why"], r["allocated"] = "Hold", f"{x['status']}: already allocated (rep history kept, not re-queued)", x["allocated"]
     if ge.get("radar") == "engine" and os.path.exists(gp):   # what the Radar shows, for check_run views_agree (D-067)
-        rdy = {r["id"] for r in t["rows"] if r.get("suggest") == "Approve"}
+        # per project, not per row: a Ready row stands for every engine id the Signal Explorer folded into it
+        rdy = set()
+        for r in t["rows"]:
+            if r.get("suggest") == "Approve":
+                rdy |= {r["id"]} | {i for i in ((SEX.get(r["id"]) or {}).get("engine_ids") or "").split(";") if i}
         shown = [r for r in t["rows"] if r["id"] in G]
         LV.record(date, "Signal Radar", {"ready": len({i for i in rdy if (G.get(i) or {}).get("step") == "your approval"}),
                                          "step_mismatch": sum(1 for r in shown if r.get("gate_step") and r["gate_step"] != G[r["id"]]["step"]),
