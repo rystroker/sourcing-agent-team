@@ -2416,3 +2416,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Became: `.claude/skills/daily/pick-release.md` step 2.6 runs `lead_triage.py` and `leads.py` after the load, before the funnel sync.
 - Asked: the next block was check_run "not_theirs" on the new rep feedback panel (Riverway Homes · Estates at Knoll Street replat no 1, Ben's own "not theirs" answer); A: the check skips the panel's rows, B: the panel leaves those rows out, C: wait. Quote: "a".
 - Became: `scripts/check_run.py` `_projects_shown` skips a row whose basis is "rep: not their project" (the record of the answer, not a card).
+
+## 2026-12-17 — Held at a gate view: focus on what data could qualify a held lead (Held Leads Triage thread)
+- Ryan: "given the ledger, I don't want to see leads that were already allocated to a rep"; "dont put the approvals at top, I only want to focus on leads that got pushed back to determine if there is more data I can find or extrapolate that would qualify them"; "a" (regroup by the missing fact and where to find it); "a" (merge).
+- Became: Signal Explorer's Held view shows only projects pushed back at a gate and never allocated on the ledger (677 on 2026-12-17), grouped by gate and reason, each with the missing fact that could qualify it and where to find it (Keenan's sheet, county record, Elementix, web search); groups no data would qualify (under 5 lots, not single-family, Forsyth case types, held name; 14) fold into one closed row. Expert panel (7 of 7 agree with changes): runs/2026-12-17/dryruns/held-triage-panel/panel.md.
