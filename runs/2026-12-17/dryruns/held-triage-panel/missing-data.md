@@ -11,3 +11,13 @@ Call List rows (cl:) are not on the consolidated sheet, so they are not in this 
 | No company named | 63 | 54 on the sheet: builder, builder_entity, land_deed_buyer, plat_pdf_owner all blank; address on all 54, lat/long on 42 | Owner lookup by address (Elementix) can name the company |
 | Builder not confirmed + No website | 123 | 110 on the sheet have a builder name and address; homes_sold and first_lot_deed_on blank on all 110 | Elementix entity deeds can show lots sold to buyers (homes built to sell) |
 | Lot count not on record | 12 | lots = "not on record" on 10 of 10 joined; acres on 2 | Plat PDF / county plat needed; acres-based estimate possible on 2 |
+
+## Dry run (Ryan: "c")
+
+**Gate reads the data already on the sheet.** Of 67 contradicted holds: 28 still fail Project (under 5 lots), 7 fail Homebuilder (held name 6, no website 1),
+36 would go to the loan screen and then approval (1,200 lots; 16 with a contact on file; Stalled 25, Plat over 12 months 6, No date 5).
+Caveat: recent lot buys or permits do not prove unbuilt lots; the loan screen and the already-building check still run.
+
+**Elementix on held rows with an address (sample of 20 of 164):** found something on 13, cleared a gate on 5 (25%): no company named 1 of 10,
+builder not confirmed 1 of 6, no website 2 of 4 (one more with a name-match caveat). 43 Elementix calls, about 220k tokens for 20 rows.
+Results: elementix-sample-results.json.
