@@ -2365,3 +2365,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-17 — Ledger gate-result fix merged
 - Ryan: "yes, merge the ledger fix" (after "why are only 9 qualified leads on the ledger when i'm being told 29 are qualified?")
 - Became: funnel.qualified writes every project's gate result (ranked and Projects & land too; no-builder filings under nb: ids); check_run "ledger_table" fails any gate result that is not the newest on the ledger.
+
+## 2026-12-17 — Approvals retracted on held projects
+- Ryan: "then retract the approvals on them" (after learning SR Homes, Envision Homes and Habitech Builders were approved Dec 16 and are now held at the lot-count gate)
+- Became: their GTM triage decisions set to blank (the app's own undo), 12:20 PM ET. If a filing later shows a lot count they come back to "Ready for your approval" like any lead.
