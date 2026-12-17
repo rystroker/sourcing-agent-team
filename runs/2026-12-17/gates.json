@@ -2,77 +2,79 @@
 "date": "2026-12-17",
 "rules_hash": "021aeecf37cc",
 "mode": "live",
-"leads": 807,
+"leads": 803,
 "steps": {
 "held: timely": 505,
 "held: homebuilder": 137,
 "held: entity_named": 63,
 "held: address": 55,
-"held: project": 30,
+"held: project": 29,
 "held: allocated": 9,
-"your approval": 5,
-"Pool": 3
+"Pool": 3,
+"paid lookup": 1,
+"Needs HubSpot": 1
 },
 "by_gate": {
 "entity_named": {
-"pass": 744,
+"pass": 740,
 "held": 63
 },
 "address": {
-"pass": 739,
+"pass": 735,
 "held": 68
 },
 "timely": {
-"pass": 271,
+"pass": 267,
 "held": 536
 },
 "homebuilder": {
 "held": 270,
-"pass": 369,
+"pass": 365,
 "flag": 168
 },
 "project": {
-"pass": 583,
-"held": 212,
+"pass": 580,
+"held": 211,
 "flag": 12
 },
 "not_financed": {
-"pass": 287,
+"pass": 283,
 "flag": 65,
 "held": 455
 },
 "theirs": {
-"flag": 254,
+"flag": 250,
 "pass": 549,
 "held": 4
 },
 "contact_on_file": {
 "flag": 450,
-"pass": 357
+"pass": 353
 },
 "approval": {
-"n/a": 789,
-"wait": 14,
-"pass": 4
+"n/a": 788,
+"pass": 6,
+"wait": 9
 },
 "paid_lookup": {
-"n/a": 806,
+"n/a": 801,
+"wait": 1,
 "pass": 1
 },
 "hubspot": {
-"n/a": 803,
-"flag": 1,
-"pass": 3
+"n/a": 798,
+"pass": 3,
+"flag": 2
 },
 "owner_set": {
-"n/a": 807
+"n/a": 803
 },
 "enrolled": {
-"n/a": 807
+"n/a": 803
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 9
+"suggest: today no -> engine yes": 6
 },
 "unexplained": 0,
 "rows": [
@@ -353,8 +355,8 @@
 "id": "pi:10024355",
 "builder": "Marbella Homes LLC (Nidal Abuata)",
 "project": "Winzer Heights",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
 "evidence": {
 "not_financed": "loan check loan intel"
 },
@@ -396,12 +398,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -413,7 +415,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T18:55:29.813Z"
 },
 {
 "id": "pi:10025708",
@@ -1164,8 +1166,8 @@
 "id": "pi:10022365",
 "builder": "Adeo Homes LLC",
 "project": "Braeswood Park Estate",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
 "evidence": {
 "theirs": "parcel owner not on record not tied to the builder"
 },
@@ -1207,12 +1209,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -1224,7 +1226,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T18:55:29.147Z"
 },
 {
 "id": "pi:10026291",
@@ -2242,138 +2244,6 @@
 "approved_at": ""
 },
 {
-"id": "pi:10314658",
-"builder": "Risewell Homes",
-"project": "The Canopies Sec 6",
-"step": "Pool",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
-"evidence": {
-"theirs": "parcel owner MARCIO FERREIRA not tied to the builder"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Risewell Homes"
-},
-"address": {
-"result": "pass",
-"why": "21702 PIPER BETEL RD, SPLENDORA, TX 77372"
-},
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 116 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "82 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "flag",
-"why": "parcel owner MARCIO FERREIRA not tied to the builder"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
-},
-"approval": {
-"result": "pass",
-"why": "approved"
-},
-"hubspot": {
-"result": "pass",
-"why": "company, contact and Lead read back"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": "2026-12-17T17:06:33.907Z"
-},
-{
-"id": "pi:10314669",
-"builder": "Gracepoint Homes",
-"project": "Kresston Sec 14",
-"step": "Pool",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
-"evidence": {
-"theirs": "parcel owner SUSANA SALAZAR not tied to the builder"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Gracepoint Homes"
-},
-"address": {
-"result": "pass",
-"why": "26408 N WAYLAND CHASE, MONTGOMERY, TX 77316"
-},
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 116 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "54 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "flag",
-"why": "parcel owner SUSANA SALAZAR not tied to the builder"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
-},
-"approval": {
-"result": "pass",
-"why": "approved"
-},
-"hubspot": {
-"result": "pass",
-"why": "company, contact and Lead read back"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": "2026-12-17T17:06:35.023Z"
-},
-{
 "id": "pi:7080990",
 "builder": "Lakhany family (LK POP Holdings / Lakhany Holdings)",
 "project": "Cordoba Estates",
@@ -2583,8 +2453,8 @@
 "id": "pi_raleigh:1454113",
 "builder": "Marquis Homes / Snyder Hankins Custom Homes",
 "project": "Averette Reserve Subdivision",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
 "evidence": {
 "theirs": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)"
 },
@@ -2626,12 +2496,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -2643,7 +2513,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T18:55:30.478Z"
 },
 {
 "id": "pi:10313227",
@@ -4758,8 +4628,8 @@
 "id": "pi:1674735",
 "builder": "Keystone Custom Homes (Evans Coghill Homes)",
 "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? approval. paid_lookup- hubspot- owner_set- enrolled-",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? approval+ paid_lookup. hubspot- owner_set- enrolled-",
 "evidence": {
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -4797,16 +4667,16 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "after your approval: every gate passes, none on file"
+"result": "wait",
+"why": "eligible: approved, every gate passes, none on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
 "result": "n/a",
-"why": "runs after approval"
+"why": "after the contact lookup"
 },
 "owner_set": {
 "result": "n/a",
@@ -4818,7 +4688,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T18:55:31.161Z"
 },
 {
 "id": "pi:1650502",
@@ -5711,10 +5581,11 @@
 "id": "pi_raleigh:477677",
 "builder": "JS Development / Envision Homes group (Raleigh)",
 "project": "Randall Farms Subdivision",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? approval. paid_lookup+ hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? approval+ paid_lookup+ hubspot? owner_set- enrolled-",
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"hubspot": "Needs HubSpot: company, contact, lead"
 },
 "gates": {
 "entity_named": {
@@ -5754,12 +5625,12 @@
 "why": "lookup done: found"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -5771,7 +5642,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-17T18:55:31.928Z"
 },
 {
 "id": "pi:11500804",
@@ -6098,73 +5969,6 @@
 "approval": {
 "result": "n/a",
 "why": "held at homebuilder"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": ""
-},
-{
-"id": "pi:11528834",
-"builder": "Risewell Homes",
-"project": "BRIGGS TRACT",
-"step": "held: project",
-"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
-"evidence": {
-"project": "lot count not on record (search done; returns when the filing changes)",
-"theirs": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Risewell Homes"
-},
-"address": {
-"result": "pass",
-"why": "no house number: confirm the site with the builder (CR 110, GEORGETOWN, TX 78626 (no house number))"
-},
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-06-22 (178 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "held",
-"why": "lot count not on record (search done; returns when the filing changes)"
-},
-"not_financed": {
-"result": "pass",
-"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
-},
-"theirs": {
-"result": "flag",
-"why": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at project"
-},
-"approval": {
-"result": "n/a",
-"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -9237,72 +9041,6 @@
 },
 "origin": "lead",
 "approved_at": ""
-},
-{
-"id": "pi:1456664",
-"builder": "Rockhaven Homes",
-"project": "Etowah Landing Phase 3",
-"step": "Pool",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
-"evidence": {
-"theirs": "parcel owner ETOWAH LANDING INC not tied to the builder"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Rockhaven Homes"
-},
-"address": {
-"result": "pass",
-"why": "8705 OLD FEDERAL RD, Forsyth County, GA"
-},
-"timely": {
-"result": "pass",
-"why": "in the window, 29 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "97 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "flag",
-"why": "parcel owner ETOWAH LANDING INC not tied to the builder"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
-},
-"approval": {
-"result": "pass",
-"why": "approved"
-},
-"hubspot": {
-"result": "pass",
-"why": "company, contact and Lead read back"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": "2026-12-17T17:06:32.159Z"
 },
 {
 "id": "pi:10010357",
@@ -58338,7 +58076,7 @@
 "site_code": "S-37119-00746",
 "metro": "Charlotte",
 "lots": 53,
-"rank": "34",
+"rank": "37",
 "company_id": "17254256248",
 "approved_at": "",
 "evidence": {

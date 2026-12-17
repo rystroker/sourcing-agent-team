@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-17T18:40:29Z",
+ "_pulled_at": "2026-12-17T19:20:40Z",
  "_date": "2026-12-17",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -113,6 +113,24 @@
   ],
   "contacts_with_phone": 0,
   "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "Adeo Homes": {
+  "hubspot_company_id": "62907190587",
+  "hubspot_company_name": "Adeo Homes",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Raphael Ogbongbemiga",
+    "title": "President",
+    "phone": "[phone:8bfe561754cb710e]",
+    "email": "[email:adeohomes.com:78631c709a469975]"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "Alan Simonini Homes": {
@@ -6050,6 +6068,17 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
+ "Marbella Homes": {
+  "hubspot_company_id": "35140590456",
+  "hubspot_company_name": "Marbella Homes",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
  "Marbella Homes LLC": {
   "hubspot_company_id": "35140590456",
   "hubspot_company_name": "Marbella Homes",
@@ -6058,6 +6087,24 @@
   "open_or_past_deals": 0,
   "contacts": [],
   "contacts_with_phone": 0,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "Marquis Homes / Snyder Hankins Custom Homes": {
+  "hubspot_company_id": "62906387557",
+  "hubspot_company_name": "Marquis Homes / Snyder Hankins Custom Homes",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Thomas Hankins",
+    "title": "President",
+    "phone": "[phone:11db836f74736278]",
+    "email": "[email:snyderhankins.com:04bfd50a093bba2f]"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },

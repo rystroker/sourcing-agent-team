@@ -25,14 +25,20 @@
   "hubspot": [],
   "hubspot_link": [],
   "lead_door": [],
-  "leads": [],
+  "leads": [
+   "unlock-queue.csv (1) differs from leads.json (0)"
+  ],
   "ledger_table": [],
   "loop": [],
   "meter": [],
   "not_theirs": [],
   "note": [],
   "old_run_write": [],
-  "one_door": [],
+  "one_door": [
+   "ben: Gracepoint Homes entered 2026-12-17 but the gate engine did not offer it",
+   "ben: Risewell Homes entered 2026-12-17 but the gate engine did not offer it",
+   "ben: Rockhaven Homes entered 2026-12-17 but the gate engine did not offer it"
+  ],
   "one_resolver": [],
   "one_row": [],
   "pii_tracked": [],

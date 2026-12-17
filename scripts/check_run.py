@@ -948,6 +948,10 @@ def _projects_shown(v, builder="", under_others=False):
     "Their other projects")."""
     out = []
     if isinstance(v, dict):
+        if v.get("basis") == "rep: not their project":
+            # the rep feedback panel (scripts/gate_feedback.py) records the rep's "not theirs" answer itself: that row is
+            # the record of the answer, not a card showing the project (Ryan, 2026-12-17: "a")
+            return out
         b = v.get("sheet_builder") or v.get("builder") or builder
         name = v.get("project") if isinstance(v.get("project"), str) else (v.get("name") if under_others else None)
         if b and name:

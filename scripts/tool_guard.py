@@ -101,6 +101,46 @@ def publish_gate(ti, spec, now=None):
     return False, ""
 
 
+PUSH_MAIN = re.compile(r"(?:^|[\n;|&(])\s*(?:sudo\s+)?git(?:\s+-C\s+\S+)?\s+push\b([^;&|\n]*)")
+
+
+def main_push(cmd, cwd=None):
+    """True when a Bash command pushes to main: an explicit main / HEAD:main refspec, or a bare push while on main."""
+    import subprocess
+    for m in PUSH_MAIN.finditer(cmd):
+        args = [a for a in m.group(1).split() if not a.startswith("-")]
+        if any(a in ("main", "refs/heads/main") or a.endswith(":main") or a.endswith(":refs/heads/main") for a in args):
+            return True
+        if len(args) <= 1:   # `git push` or `git push origin`: goes to the current branch
+            try:
+                br = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd or ROOT,
+                                    capture_output=True, text=True, timeout=5).stdout.strip()
+            except Exception:
+                br = ""
+            if br == "main":
+                return True
+    return False
+
+
+def main_writer(env, spec, transcript):
+    """Ryan, 2026-12-17 (D-060): may this session push to main?"""
+    if spec.get("allow_local") and not env.get("CLAUDE_CODE_REMOTE"):
+        return True
+    if spec.get("allow_unattended") and str(env.get("CLAUDE_CODE_SESSION_ATTENDED", "")).lower() in ("0", "false", "no"):
+        return True
+    sid = str(env.get("CLAUDE_CODE_REMOTE_SESSION_ID", ""))
+    if any(sid.split("_", 1)[-1] == s.split("_", 1)[-1] for s in spec.get("sessions", [])):
+        return True
+    if transcript and spec.get("run_prompts"):
+        try:
+            first = session_usage.first_prompt(session_usage.main_of(transcript))
+        except Exception:
+            first = ""
+        if any(mk in first for mk in spec["run_prompts"]):
+            return True
+    return False
+
+
 def decide(event, env, g):
     """(block, reason) for one PreToolUse event."""
     name = event.get("tool_name") or ""
@@ -112,6 +152,11 @@ def decide(event, env, g):
         for r in g.get("bash_rules") or []:
             if re.search(r.get("pattern", "$^"), cmd):
                 return True, f"Blocked by the team's guardrails ({r.get('name')}): {r.get('rule', '')}"
+        mw = g.get("main_writers") or {}
+        if mw and main_push(cmd, event.get("cwd")) and not main_writer(env, mw, event.get("transcript_path") or ""):
+            return True, (f"Blocked by the team's guardrails (one merger): {mw.get('rule', '')} Push your branch "
+                          f"(git push -u origin <branch>) and send the main trunk thread "
+                          f"(session_0126ACQhn3PHD5szN9Ce9TQH) one line with send_message.")
     server, tool = split_mcp(name)
     if tool:
         for system, spec in g.get("blocked", {}).items():
@@ -219,6 +264,9 @@ def check():
 def test():
     g = load()
     attended, unatt = {"CLAUDE_CODE_SESSION_ATTENDED": "1"}, {"CLAUDE_CODE_SESSION_ATTENDED": "0"}
+    child = {"CLAUDE_CODE_REMOTE": "true", "CLAUDE_CODE_SESSION_ATTENDED": "1", "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_0126ACQkpcFUR3HQXVHgHBAd"}
+    trunk = dict(child, CLAUDE_CODE_REMOTE_SESSION_ID="cse_0126ACQhn3PHD5szN9Ce9TQH")
+    run = dict(child, CLAUDE_CODE_SESSION_ATTENDED="0")
     cases = [
         ("mcp__Gmail__send_message", attended, True),
         ("mcp__123a550e-d600-4a05-9569-4c3a055ed50d__send_message", attended, True),
@@ -262,6 +310,14 @@ def test():
         ("Bash", attended, True, {"command": "ls && git add -f runs/x"}),
         ("Bash", attended, False, {"command": "git add runs/2026-12-15/scoreboard.md"}),
         ("Bash", attended, False, {"command": "rm -f x; git add y"}),
+        # Ryan, 2026-12-17 (D-060): one merger
+        ("Bash", child, True, {"command": "git push origin HEAD:main"}),
+        ("Bash", child, True, {"command": "git fetch && git push -u origin main"}),
+        ("Bash", child, False, {"command": "git push -u origin claude/held-triage"}),
+        ("Bash", child, False, {"command": "echo 'never git push origin main'"}),
+        ("Bash", trunk, False, {"command": "git push origin HEAD:main"}),
+        ("Bash", run, False, {"command": "git push origin HEAD:main"}),
+        ("Bash", attended, False, {"command": "git push origin HEAD:main"}),   # Ryan's Mac
     ]
     fails = []
     for case in cases:

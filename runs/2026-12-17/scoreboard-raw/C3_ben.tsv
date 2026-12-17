@@ -1,5 +1,5 @@
 # query: C3 ben [pulled 2026-12-17]
-# footer: Showing 3 of 1367 total results. [2026-12-17 ~13:4x ET refresh: full re-pulled live]
+# footer: Showing 3 of 1367 total results. [2026-12-17 ~13:4x ET refresh: full re-pulled live] [2026-12-17 ~14:2x ET data-refresh re-pull: tail re-read live, unchanged]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
 Mangum Design-Build	123802073755	2026-12-16	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
 Triple A Homes	123784591653	2026-12-16	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20
