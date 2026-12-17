@@ -3,11 +3,11 @@
 "snap": "2026-12-17",
 "source": "runs/2026-12-17/lead-triage.json",
 "stages": {
-"Worked": 109,
-"Not a fit": 156,
-"Checking": 150,
+"Worked": 113,
+"Not a fit": 154,
+"Checking": 151,
 "Ready": 0,
-"Pool": 3,
+"Pool": 0,
 "Needs contact": 1
 },
 "web_presence": {
@@ -250,63 +250,6 @@
 "checks": [
 "no contact on record"
 ]
-}
-},
-{
-"id": "pi:10024355",
-"builder": "Marbella Homes LLC (Nidal Abuata)",
-"builder_id": "Be8a6c6b4",
-"project": "Winzer Heights",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-10-01",
-"lots": 39,
-"stage": "Pool",
-"pattern": "loan UNCLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 43 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "39 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check loan intel"
-},
-"theirs": {
-"result": "pass",
-"why": "Keenan's plat: owner matches the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "UNCLEAR",
-"checks": []
 }
 },
 {
@@ -954,63 +897,6 @@
 "checks": [
 "no contact on record"
 ]
-}
-},
-{
-"id": "pi:10022365",
-"builder": "Adeo Homes LLC",
-"builder_id": "Bfdce903e",
-"project": "Braeswood Park Estate",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-09-03",
-"lots": 5,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 15 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "5 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner not on record not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "CLEAR",
-"checks": []
 }
 },
 {
@@ -2065,63 +1951,6 @@
 "checks": [
 "no contact on record"
 ]
-}
-},
-{
-"id": "pi_raleigh:1454113",
-"builder": "Marquis Homes / Snyder Hankins Custom Homes",
-"builder_id": "B610c473a",
-"project": "Averette Reserve Subdivision",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-10-14",
-"lots": 31,
-"stage": "Pool",
-"pattern": "loan NO DATA",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-10-14 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-07: in the window, 80 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "31 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "no mortgage records (Wake County)"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "NO DATA",
-"checks": []
 }
 },
 {
@@ -4249,6 +4078,65 @@
 "checks": [
 "lot count not on record",
 "no contact on record"
+]
+}
+},
+{
+"id": "pi_raleigh:24136992",
+"builder": "Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)",
+"builder_id": "B30489abc",
+"project": "120 Broadway Townhomes-Correction",
+"county": "Durham",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-08-18",
+"lots": "",
+"stage": "Checking",
+"pattern": "LOTS_UNKNOWN",
+"owner": "Claude",
+"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-08-18 (121 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+},
+"project": {
+"result": "unknown",
+"why": "lot count not on record"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: 710 NORTH ST, Durham County, NC"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record"
 ]
 }
 },
@@ -10947,66 +10835,6 @@
 }
 },
 {
-"id": "pi_raleigh:24136992",
-"builder": "Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)",
-"builder_id": "B30489abc",
-"project": "120 Broadway Townhomes-Correction",
-"county": "Durham",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-08-18",
-"lots": "",
-"stage": "Not a fit",
-"pattern": "parcel owned by someone else: parcel owner NORTH & BROADWAY TOWNHOMES OWNERS ASSN INC bought on 2026-08-24, after the filing (2026-08-18), not tied to the builder",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-08-18 (121 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: 710 NORTH ST, Durham County, NC"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
-"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record",
-"parcel owned by someone else: parcel owner NORTH & BROADWAY TOWNHOMES OWNERS ASSN INC bought on 2026-08-24, after the filing (2026-08-18), not tied to the builder"
-]
-}
-},
-{
 "id": "pi_raleigh:507935",
 "builder": "TRIPP LOYD BUILDERS LLC",
 "builder_id": "B58442170",
@@ -12266,65 +12094,6 @@
 "loan": "CLEAR",
 "checks": [
 "3 lots, under 5"
-]
-}
-},
-{
-"id": "pi:10011668",
-"builder": "Adeo Homes LLC",
-"builder_id": "Bfdce903e",
-"project": "Bennington Square Park",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-12-03",
-"lots": 5,
-"stage": "Not a fit",
-"pattern": "already building: 13 of 13 lots permitted or sold (Keenan's tab)",
-"owner": "nobody",
-"next": "watch for a new filing",
-"gates": {
-"timely": {
-"result": "fail",
-"why": "already building: 13 of 13 lots permitted or sold (Keenan's tab)"
-},
-"homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed: web: web lookup"
-},
-"project": {
-"result": "pass",
-"why": "5 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Hold",
-"verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED",
-"fixes": "Confirm the builder builds homes (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"already building: 13 of 13 lots permitted or sold (Keenan's tab)"
 ]
 }
 },
@@ -17688,8 +17457,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -17749,8 +17518,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
 "fixes": "",
 "placed": "",
 "loan": "NO ADDRESS",
@@ -17809,8 +17578,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Reconsider",
+"codes": "NOT_A_BUILDER",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -17870,8 +17639,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
+"verify": "Approve",
+"codes": "OK",
 "fixes": "",
 "placed": "",
 "loan": "CLEAR",
@@ -17931,9 +17700,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "NO ADDRESS",
 "checks": [
@@ -19239,6 +19008,33 @@
 }
 },
 {
+"id": "pi:10024355",
+"builder": "Marbella Homes LLC (Nidal Abuata)",
+"builder_id": "Be8a6c6b4",
+"project": "Winzer Heights",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-10-01",
+"lots": 39,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
+}
+},
+{
 "id": "pi:1675738",
 "builder": "Kinger Homes",
 "builder_id": "B4d40a271",
@@ -20265,6 +20061,33 @@
 }
 },
 {
+"id": "pi:10011668",
+"builder": "Adeo Homes LLC",
+"builder_id": "Bfdce903e",
+"project": "Bennington Square Park",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-12-03",
+"lots": 5,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
+}
+},
+{
 "id": "pi:1666554",
 "builder": "Blackburn Group Llc",
 "builder_id": "B7156bbf1",
@@ -20724,6 +20547,33 @@
 }
 },
 {
+"id": "pi:10022365",
+"builder": "Adeo Homes LLC",
+"builder_id": "Bfdce903e",
+"project": "Braeswood Park Estate",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-09-03",
+"lots": 5,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
+}
+},
+{
 "id": "pi:1449358",
 "builder": "Paran Homes",
 "builder_id": "Bf7003d1c",
@@ -21126,6 +20976,33 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
+}
+},
+{
+"id": "pi_raleigh:1454113",
+"builder": "Marquis Homes / Snyder Hankins Custom Homes",
+"builder_id": "B610c473a",
+"project": "Averette Reserve Subdivision",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-10-14",
+"lots": 31,
+"stage": "Worked",
+"pattern": "in Mike's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Mike's Rough"
 }
 },
 {

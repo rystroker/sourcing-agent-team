@@ -20,7 +20,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
-| Triage: no lead from a builder already worked | FAIL | 1 |
+| Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
@@ -58,10 +58,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
-## Triage: no lead from a builder already worked
-
-- Marbella Homes LLC (Nidal Abuata) (pi:10024355): already worked (company in a Rough) but on the triage list
-
 ## Leads: one file; views agree; no failed gate in the Pool
 
 - unlock-queue.csv (1) differs from leads.json (0)
@@ -88,6 +84,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Publish gate
 
-Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, views_agree, web, web_hold).
+Rule: no_regression; flags never block (county, dates, hubspot_link, touches, views_agree).
 
 - Nothing blocks the publish.
