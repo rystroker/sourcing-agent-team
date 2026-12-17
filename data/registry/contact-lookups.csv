@@ -17,3 +17,6 @@ pi:11529258,Giddens Homes,2026-12-14,found,"Already unlocked (get_contact_status
 pi_raleigh:987975,Mangum Design-Build,2026-12-14,found,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,yes
 pi:10023688,Famori family (Videlle Builders LLC),2026-12-14,bad_email,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,no
 pi:10025281,R & A Custom Builders LLC,2026-12-14,found,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,yes
+pl:S-37037-00075|Upright Builders,Upright Builders,2026-12-17,found,"SOS officer, signer on 205 docs; email deliverable, domain matches builder",yes,yes
+pl:S-48201-00053|Empire  Homes,Empire  Homes,2026-12-17,no_officer,exact-name entity has no associated people on record; no paid call,no,no
+pl:S-48339-00198|Mendoza Home Builders,Mendoza Home Builders,2026-12-17,found,"SOS officer, owner per lookup; company domain matches; phone/email confidence [removed], lookup log shows some identity ambiguity so confirm on call",yes,yes

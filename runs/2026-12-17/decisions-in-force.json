@@ -385,6 +385,10 @@
   {
    "id": "D-069",
    "line": "A project held at the Address gate passes, flagged 'site known to the rep (<rep>, Quick check <date>)', when that rep's Quick check marks the project Right and the stage Right or fixed (not yet building) and financing is not 'Yes, lined up'. A gate does not overrule a rep's first-hand answer unless the money is already there. (D-069)"
+  },
+  {
+   "id": "D-070",
+   "line": "The paid Elementix contact lookup runs once every other gate passes and no contact is on file, before the sales manager's approval (rules intake.placement.unlock_requires gates_passed; gate_engine step paid_lookup moved before approval). Loan rule unchanged: only a CLEAR loan check, NO ADDRESS or Wake NO DATA (Ryan, 2026-12-09). Daily cap 25 unchanged. A project with no contact shows 'paid lookup' until the lookup ends, then 'Ready for your approval'. Applies to every origin (Radar leads, Projects & land, ranked). (D-070)"
   }
  ]
 }

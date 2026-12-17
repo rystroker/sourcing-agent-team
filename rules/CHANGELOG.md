@@ -164,3 +164,7 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 ## 2026-12-17 — D-065 Timely reads recent county activity
 - Change: a held project with a lot purchase, home permit or loan on Keenan's record in the last 12 months passes Timely ("active on the county record"); a no-date row reads the sheet's plat date. Ryan: "a".
 - Score before/after: no labeled eval rows for the Timely gate; dry run 2026-12-17: 80 Projects & land projects newly pass Timely (51 to the loan screen, 25 held at Project, 4 at Homebuilder).
+
+## 2026-12-17 — D-070 Contact lookup before approval
+- Change: the paid Elementix contact lookup runs once every other gate passes and no contact is on file, before the approval click (was: after approval). Ryan: "change my rule - a contact lookup comes after all other checks have been implemented, no after Sale Manager approval".
+- Score before/after: no eval rows; 3 projects queued on 2026-12-17.

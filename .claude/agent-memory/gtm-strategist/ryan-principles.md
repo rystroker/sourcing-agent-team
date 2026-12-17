@@ -2486,3 +2486,6 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 ## 2026-12-17 — D-069 rep-confirmed site + loan screen for Projects & land
 - Ryan: "pass rep-confirmed projects" → D-069 (rules intake.gate_engine.rep_confirmed_site). Open on the slate: should "Self-funded" also count as financing in place (Level Up Contracting answered "Self-funded")?
 - Ryan (to the Held Leads Triage thread): "run those projects through the loan screen now - I want to see these put all the way through" → Projects & land rows now read the loan screen (bug fix: they were held at not_financed forever); 30 D-065 projects screened, 0 dropped; 18 at "your approval".
+## 2026-12-17 — Contact lookup before approval (Held Leads Triage thread)
+- Ryan: "run those projects through the loan screen now- I want to see these put all the way through"; then "change my rule - a contact lookup comes after all other checks have been implemented, no after Sale Manager approval".
+- Became: D-070. The paid lookup runs once every gate passes, before the approval click (replaces 2026-12-14 "only once new leads are approved"). Also: Projects & land rows now read the loan screen (they were always "not run"), and 30 D-065 projects were screened in Elementix (0 drops).
