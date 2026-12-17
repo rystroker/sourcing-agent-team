@@ -15,7 +15,7 @@ import argparse, datetime, glob, json, os, sys
 
 STALE_MIN = 60     # a lock held this long is dead (same as the three runbooks' 60 minutes)
 LATE_MIN = 30      # health: a running job or a queued job older than this is an alert
-ORDER = {"merge": 0, "release": 1, "pick": 2, "refresh": 3}   # what runs next when several wait: merges first, refresh last
+ORDER = {"daily": 0, "merge": 1, "release": 2, "pick": 3, "refresh": 4}   # next when several wait: the morning run first, refresh last
 
 
 def iso(t):
@@ -132,6 +132,8 @@ def test():
     f2 = finish(dict(held, j6=({"kind": "release", "status": "queued", "requested_at": t(2), "fired_by": "Release doc r1"}, 1)), "j1", "done", "", now)
     ok.append(f2["text"] == "Release doc r1" and f2["trigger"].startswith("trig_"))   # the next run gets its own task text
     ok.append(health(dead, now)["do"] == "ALERT" and health({}, now)["do"] == "OK")
+    morning = {"lock": ({"holder": "daily:2026-12-17", "kind": "daily", "since": t(10)}, 4)}
+    ok.append(start(morning, "refresh", "", "refresh:r1", now)["do"] == "QUEUE")    # the 7:37 refresh waits for a late morning run
     print(f"run_queue self-test: {sum(ok)} of {len(ok)} passed")
     return 0 if all(ok) else 1
 

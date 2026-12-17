@@ -2440,3 +2440,8 @@ Ryan: "go" (asked: chunk 3, one health run; turn off the 6:17 AM publish check a
 .claude/skills/daily/health.md: the comment sweep task (trig_014efELFN9qZNW4MsPqA54Uu) runs it at 7:06, 11:06, 3:06 and
 6:06 PM ET into the main trunk; the morning publish check (trig_01WpCuvqh3U2MPRL2kjRpyWh) is disabled once that is live;
 no more one-off "verify" reminders.
+
+## 2026-12-17 — The morning run joins the run queue (operations audit thread)
+Ryan: "go" (chunk 4: chain the morning instead of fixed times). Became: the Daily run takes the run_queue lock
+(kind daily, first in line) and, when it ends, starts any Data refresh or Release that queued behind it
+(.claude/skills/daily/SKILL.md, scripts/run_queue.py). The Source Repoint shadow keeps its 6:25 slot until it ends Dec 22.
