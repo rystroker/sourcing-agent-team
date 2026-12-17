@@ -59,6 +59,22 @@ def match(x, rows):
     return c[0] if len(c) == 1 else None
 
 
+GATE_NAMES = {"entity_named": "Entity named", "address": "Address", "timely": "Timely", "homebuilder": "Builder research",
+              "project": "Lot count", "not_financed": "Loan check", "theirs": "Parcel owner", "allocated": "Already with a rep"}
+
+
+def full_verdict(lab, g):
+    """The engine's whole verdict on the checked project: held_at (the gate holding it, '' when it passes every gate),
+    and full_agree: a timely project the engine holds at a gate other than "allocated" is a disagreement at that gate;
+    a not-timely project the engine passes is a disagreement ("passes"); unclear or no project = None."""
+    if not g or lab not in ("timely", "not timely"):
+        return {"held_at": "", "full_agree": None}
+    st = str(g.get("step") or "")
+    k = st.split(": ", 1)[1] if st.startswith("held: ") else ""
+    passes = not k or k == "allocated"
+    return {"held_at": GATE_NAMES.get(k, k), "full_agree": passes == (lab == "timely")}
+
+
 def build(docs, rows, fb=FB):
     out = []
     for x in docs:
@@ -71,7 +87,7 @@ def build(docs, rows, fb=FB):
         out.append({"at": str(x.get("at", ""))[:10], "rep": str(x.get("rep", "")).title(), "builder": x.get("builder", ""),
                     "project": x.get("project", ""), "label": lab, "basis": basis, "financing": x.get("financing") or "",
                     "gate_why": ((g or {}).get("gates", {}).get("timely") or {}).get("why", "") if g else "project no longer in today's run",
-                    "code": code, "passes": passes})
+                    "code": code, "passes": passes, **full_verdict(lab, g)})
     out.sort(key=lambda r: r["at"], reverse=True)
     lab = [r for r in out if r["label"] in ("timely", "not timely") and r["code"]]
     agree = {s["setting"]: sum(1 for r in lab if r["passes"][s["setting"]] == (r["label"] == "timely")) for s in fb["timely_settings"]}
@@ -81,7 +97,15 @@ def build(docs, rows, fb=FB):
     if len(lab) >= fb["suggest_min_labels"] and agree[best] - agree[t] >= fb["suggest_min_net"]:
         suggest = {"to": best, "label": next(s["label"] for s in fb["timely_settings"] if s["setting"] == best), "gain": agree[best] - agree[t]}
     watch = [r for r in lab if r["passes"][t] != (r["label"] == "timely")]
+    # Ryan, 2026-12-17 ("given the quick check feedback, do our new gates better represent actual opportunities?"): grade
+    # each answer against the engine's whole verdict too, so a wrong hold at any gate shows (JR Homes held at Address)
+    full = [r for r in out if r["full_agree"] is not None]
+    by_gate = {}
+    for r in full:
+        if not r["full_agree"]:
+            by_gate.setdefault(r["held_at"] or "passes", []).append(r["builder"])
     return {"rows": out, "labeled": len(lab), "agree": agree, "today": t, "suggest": suggest, "watch": watch,
+            "full_graded": len(full), "full_agree": sum(1 for r in full if r["full_agree"]), "by_gate": by_gate,
             "settings": fb["timely_settings"], "min_labels": fb["suggest_min_labels"], "min_net": fb["suggest_min_net"]}
 
 
@@ -114,7 +138,11 @@ def self_test():
     m = build(docs * 3, rows)
     assert m["suggest"] and m["suggest"]["to"] == 3 and m["suggest"]["gain"] == 3, m["suggest"]
     assert match({"builder": "Nobody", "project": "X"}, rows) is None
-    print("gate_feedback self-test: 7 passed")
+    ra = [dict(rows[2], step="held: address")]
+    m = build([ck(builder="Cole Homes", project="Ash Lane", company_id="3")], ra)
+    assert m["rows"][0]["held_at"] == "Address" and m["full_agree"] == 0 and m["by_gate"] == {"Address": ["Cole Homes"]}, m["by_gate"]
+    assert build([ck(builder="Cole Homes", project="Ash Lane", company_id="3")], [dict(rows[2], step="held: allocated")])["full_agree"] == 1
+    print("gate_feedback self-test: 9 passed")
 
 
 if __name__ == "__main__":
