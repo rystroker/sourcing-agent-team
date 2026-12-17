@@ -2472,3 +2472,8 @@ when a push still fails after one rebase. Closes audit problem 6 (Adeo, Marbella
 Ryan: "go with D-NEW numbered at merge" (asked: how to stop two threads taking the same D-number, as D-057 was taken twice).
 Became D-NEW-numbering (numbered by the main trunk at merge): branches write D-NEW-<tag>; scripts/decisions.py --number
 gives the next D-### and replaces the token in the merged files; tool_guard refuses a push to main with a D-NEW row left.
+## 2026-12-17: Ledger fix sent to the main trunk (MVP/MSP thread)
+- Context: the Lead gates page (803 leads, 7 pass, 5 approved, 9 checks), the Project Ledger (913 projects, 17 'Pool' of which 14 stale, only the old 6 gates on 332 rows) and the Signal Explorer (894 projects, 5 passed) disagree. Also corrected in the thread: 106 projects had no gate verdict (not "passed"); 5 of 894 pass all gates.
+- Quote: "send the ledger fix to the main trunk".
+- Became: message to the main trunk: the ledger records all 7 gates (map names) plus Address for every project; the Lead gates page and the Signal Radar read counts from the ledger; check_run fails when the three totals differ.
+- 2026-12-17, same thread. Asked: should the Gate Tuning, Signal Radar, Signal Explorer, Lead gates page and the ledger all stay updated alike (A add an "all views alike" rule to the ledger fix; B ledger fix only). Quote: "yes, the ledger MUST be the source of truth". Became: sent to the main trunk for a decisions.csv row: every view reads the Project Ledger, all rebuild in one refresh with one as-of time and rules hash, check_run fails on any differing total; Gate Tuning stays a sandbox until the Sales Manager's yes.
