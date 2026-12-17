@@ -2401,3 +2401,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-17 — Held Leads tab merged
 - Ryan: "yes, merge the Held Leads tab"
 - Became: Signal Explorer "Held at a gate" view (scripts/held_groups.py), groups by gate and shared reason with who can clear each; the groups rebuild from the newest gate results at every app build (morning run and each refresh).
+
+## 2026-12-17 — Address gate: hold leads with no location on record (D-058)
+- Ryan (relayed by the Lead Verify Triage thread): "we need to add an address gate to the gate engine", then "hold leads with no location on record". Asked directly: "A: Yes, build as specced".
+- Became: gate 2 Address (after Entity named). 2026-12-17: 598 street, 127 coordinates only, 82 neither of 807 rows; 65 newly held at Address; no Ready lead held (the 10 otherwise-passing rows held there are already with a rep). On branch `claude/loan-screen-holds`, held for the batch merge.

@@ -1,11 +1,11 @@
 {
 "date": "2026-12-17",
-"rules_hash": "e2f9721a6f75",
+"rules_hash": "64bc7621f55e",
 "gates": {
 "entity_named": {
 "held": 63,
 "flag": 0,
-"pass": 745,
+"pass": 744,
 "held_ids": [
 "pi_raleigh:11269607",
 "pi_raleigh:24075137",
@@ -72,8 +72,97 @@
 "pi:1650634"
 ]
 },
+"address": {
+"held": 82,
+"flag": 0,
+"pass": 725,
+"held_ids": [
+"x725a84e15b",
+"xc0a643171e",
+"pi:10315833",
+"pi:1650502",
+"pi_raleigh:10699066",
+"pi:1674739",
+"x030027452b",
+"x5398d74a5a",
+"pi:2709521",
+"pi_raleigh:19550786",
+"pi:2709675",
+"pi_raleigh:477593",
+"pi_raleigh:988003",
+"pi:6724873",
+"pi_raleigh:19551195",
+"pi:10315876",
+"pi:10312747",
+"pi_raleigh:1408275",
+"pi:6738403",
+"pi:2709776",
+"pi:1649971",
+"pi_raleigh:2573960",
+"pi:1675464",
+"pi:10314161",
+"pi:10314757",
+"pi:1652147",
+"pi:10315729",
+"pi_raleigh:2573986",
+"pi:1651124",
+"pi:1651123",
+"pi:1650786",
+"pi:2711111",
+"pi:1650763",
+"pi:1650762",
+"pi:1456659",
+"pi:1651948",
+"pi:1650709",
+"pi:1650689",
+"pi:1651431",
+"pi:1651428",
+"pi:1651424",
+"pi:1651422",
+"pi:1650641",
+"pi:10021720",
+"pl:land:cimarron-hills|Sitterle Homes",
+"pl:land:southwest-dallas-2d|Carolina Elite Builders",
+"pl:land:harbortowne|NW Lake Wylie",
+"pl:land:south-shore|NW Lake Wylie",
+"pl:land:laboratory-rd|Carolina Elite Builders",
+"pl:land:york-rd-youngblood-rd|Orleans Homes",
+"pl:P-37119-00387|Orleans Homes",
+"pl:P-37119-00055|Orleans Homes",
+"pl:land:fox-run-burtonwood|Orleans Homes",
+"pl:land:matthews|Ashland Custom Homes",
+"pl:land:plat-16-178|Grand living Homes",
+"pl:land:fluor-central-development-tract|America Intownhomes",
+"pl:land:18500-fm-1484-rd-conroe-tx-77303|LAMAR HOMES INC",
+"pl:land:395164|Signorelli Company",
+"pl:land:405115|Signorelli Company",
+"pl:land:1410-sherron-rd|Hopper Communities",
+"pl:land:1524-pasture-ln|Hopper Communities",
+"pl:land:1564-pasture-ln|Hopper Communities",
+"pl:land:166900-76-7649|RiverWILD",
+"pl:land:270300-57-2300|RiverWILD",
+"pl:land:forest-creek-estates-subdivision|Hoeken Design Build, Llc",
+"pl:land:golden-oak|Exeter Building Company",
+"pl:land:6348-tryon-rd|SHAIL CONSTRUCTION LLC",
+"pl:P-48201-00253|Robuck Homes",
+"pl:P-48201-00203|Robuck Homes",
+"pl:P-48201-00202|Robuck Homes",
+"pl:land:0482160000022|City Choice Homes",
+"cl:P-37119-00420|Hopper Communities",
+"cl:P-37085-10040|Ben Stout Construction",
+"cl:P-37085-00071|WEAVER HOMES",
+"cl:P-48201-00141|City Choice Homes",
+"cl:P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS",
+"cl:P-48201-00206|Stoneworks",
+"cl:P-37183-30015|Concept 8 Llc",
+"cl:P-48201-00145|America Intownhomes",
+"cl:P-37119-00120|JR Homes",
+"cl:P-37183-30017|BUILD RALEIGH, LLC",
+"cl:P-37063-10005|DURHAM BUILDING CO LLC"
+]
+},
 "timely": {
-"held": 537,
+"held": 536,
 "flag": 0,
 "pass": 271,
 "held_ids": [
@@ -147,6 +236,7 @@
 "pi:10025245",
 "pi:10025373",
 "pi_raleigh:11268823",
+"pl:S-13117-00112|Rockhaven Homes",
 "pl:S-48491-00134|GFO Home",
 "pl:S-48491-00032|GFO Home",
 "pl:land:cimarron-hills|Sitterle Homes",
@@ -378,6 +468,7 @@
 "pl:S-48339-00039|Harrisburg Homes",
 "pl:S-48339-00039|Jamestown Estate Homes",
 "pl:S-48339-00039|MJ AHH LLC",
+"pl:S-48339-00082|Gracepoint Homes",
 "pl:S-48339-00162|First America Homes",
 "pl:S-48339-00162|HCH SANTA FE LLC",
 "pl:S-48339-00044|Harrisburg Homes",
@@ -413,7 +504,6 @@
 "cl:S-37101-05310|McKee Homes",
 "cl:S-13117-00185|Suwanee Preserve",
 "cl:S-48339-00082|Sanders Custom Builder",
-"cl:S-48339-00082|Gracepoint Homes",
 "cl:S-45091-00059|Homes by Christopher",
 "cl:S-48039-00043|CW-Audubon LLC",
 "cl:S-48039-00168|HOWARD STREET CONDOS LP",
@@ -421,7 +511,6 @@
 "cl:S-48339-00089|Ravenna Homes",
 "cl:S-37097-00179|North State Development (with Madison Simmons Homes & Communities)",
 "cl:S-48201-00509|STONEMANOR HOMES",
-"cl:S-48491-00258|Risewell Homes",
 "cl:S-48491-00129|Stylecraft",
 "cl:S-37183-70050|GARMAN HOMES LLC",
 "cl:S-37183-05082|ICG Homes, LLC",
@@ -504,7 +593,6 @@
 "cl:S-37101-05195|Gammon Communities",
 "cl:S-37101-10109|Barringer Homes",
 "cl:S-37101-05295|National Home Corporation",
-"cl:S-13117-00112|Rockhaven Homes",
 "cl:S-13117-00181|Patrick Malloy Communities",
 "cl:S-37025-00151|Orleans Homes",
 "cl:S-48201-00033|DFC CYPRESS LLC",
@@ -617,9 +705,9 @@
 ]
 },
 "homebuilder": {
-"held": 269,
-"flag": 169,
-"pass": 370,
+"held": 270,
+"flag": 168,
+"pass": 369,
 "held_ids": [
 "pi:10017471",
 "pi:10026528",
@@ -646,6 +734,7 @@
 "pi:10025647",
 "pi:10026167",
 "pi:10025688",
+"pi:10022686",
 "x52e901297b",
 "pi:7080990",
 "pi:2714205",
@@ -895,7 +984,7 @@
 "project": {
 "held": 212,
 "flag": 12,
-"pass": 584,
+"pass": 583,
 "held_ids": [
 "pi:10025708",
 "pi_raleigh:11269822",
@@ -1112,9 +1201,9 @@
 ]
 },
 "not_financed": {
-"held": 454,
+"held": 455,
 "flag": 65,
-"pass": 289,
+"pass": 287,
 "held_ids": [
 "pi:10025650",
 "pi:10083176",
@@ -1126,6 +1215,7 @@
 "pi:1449964",
 "pi:1449466",
 "pi:1481187",
+"pl:S-13117-00112|Rockhaven Homes",
 "pl:S-48491-00134|GFO Home",
 "pl:S-48491-00032|GFO Home",
 "pl:land:cimarron-hills|Sitterle Homes",
@@ -1364,6 +1454,7 @@
 "pl:S-48339-00039|Harrisburg Homes",
 "pl:S-48339-00039|Jamestown Estate Homes",
 "pl:S-48339-00039|MJ AHH LLC",
+"pl:S-48339-00082|Gracepoint Homes",
 "pl:S-48339-00162|First America Homes",
 "pl:S-48339-00162|HCH SANTA FE LLC",
 "pl:S-48339-00044|Harrisburg Homes",
@@ -1459,7 +1550,6 @@
 "cl:S-37101-05195|Gammon Communities",
 "cl:S-37101-10109|Barringer Homes",
 "cl:S-37101-05295|National Home Corporation",
-"cl:S-13117-00112|Rockhaven Homes",
 "cl:S-13117-00181|Patrick Malloy Communities",
 "cl:S-37025-00151|Orleans Homes",
 "cl:S-48201-00033|DFC CYPRESS LLC",
@@ -1575,7 +1665,7 @@
 "theirs": {
 "held": 4,
 "flag": 254,
-"pass": 550,
+"pass": 549,
 "held_ids": [
 "pi_raleigh:10639138",
 "pi_raleigh:24136992",
@@ -1586,7 +1676,7 @@
 "contact_on_file": {
 "held": 0,
 "flag": 450,
-"pass": 358,
+"pass": 357,
 "held_ids": []
 },
 "paid_lookup": {
@@ -1603,8 +1693,8 @@
 },
 "hubspot": {
 "held": 0,
-"flag": 0,
-"pass": 0,
+"flag": 1,
+"pass": 3,
 "held_ids": []
 },
 "owner_set": {
@@ -1620,31 +1710,21 @@
 "held_ids": []
 },
 "allocated": {
-"held": 19,
+"held": 9,
 "flag": 0,
 "pass": 0,
 "held_ids": [
-"cl:P-37119-00420|Hopper Communities",
 "cl:S-48339-00082|Newmark Homes",
-"cl:P-37085-10040|Ben Stout Construction",
-"cl:P-37085-00071|WEAVER HOMES",
-"cl:P-48201-00141|City Choice Homes",
 "cl:S-37085-00039|NEW HOME INC LLC",
 "cl:S-37085-05091|Ascot Homes",
-"cl:P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS",
-"cl:P-48201-00206|Stoneworks",
-"cl:P-37183-30015|Concept 8 Llc",
-"cl:P-48201-00145|America Intownhomes",
-"cl:S-37119-00746|Four Corners of Charlotte",
 "cl:S-37183-05033|Massengill Design-Build",
 "cl:S-37037-00068|TRIPLE A HOMES INC",
-"cl:P-37119-00120|JR Homes",
 "cl:S-37183-15049|Baker Residential",
 "cl:S-37025-00078|Niblock Homes",
 "cl:S-37119-00549|DESIGNER CONSTRUCTION",
-"cl:P-37183-30017|BUILD RALEIGH, LLC"
+"cl:S-37119-00746|Four Corners of Charlotte"
 ]
 }
 },
-"built_at": "2026-12-17 09:01 ET"
+"built_at": "2026-12-17 13:55 ET"
 }

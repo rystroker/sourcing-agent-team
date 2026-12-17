@@ -1013,6 +1013,12 @@
      "path": "Signal Explorer: builder, builder_entity, land_deed_buyer, plat_pdf_owner"
     },
     {
+     "id": "address",
+     "when": "before_approval",
+     "cost": "free",
+     "path": "Signal Explorer: address, lat, lon"
+    },
+    {
      "id": "timely",
      "when": "before_approval",
      "cost": "free"

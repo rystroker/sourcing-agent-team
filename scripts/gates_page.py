@@ -81,7 +81,7 @@ def moved(prev, cur):
 
 # in gate order (gates.py): 2 homebuilder (builder research, web inside) · 3 project (lot count) · 4 not financed (loan)
 # · 5 theirs (parcel owner) · contact on file (HubSpot). Ryan, 2026-12-16: "re-order" left to right in gate order.
-CHECKS = [("entity", "Entity named", "Signal Explorer"), ("timely", "Timely", "Filing date"), ("builder", "Builder research", "Elementix"), ("web", "Web lookup", "Web"), ("lots", "Lot count", "Plat / agenda"),
+CHECKS = [("entity", "Entity named", "Signal Explorer"), ("address", "Address", "Signal Explorer"), ("timely", "Timely", "Filing date"), ("builder", "Builder research", "Elementix"), ("web", "Web lookup", "Web"), ("lots", "Lot count", "Plat / agenda"),
           ("loan", "Loan check", "Elementix"), ("parcel", "Parcel owner", "Elementix"), ("contact", "HubSpot contact", "HubSpot")]
 GATE_OF = ["timely", "homebuilder", "homebuilder", "project", "not_financed", "theirs", "contact_on_file"]   # the gate each column feeds
 
@@ -141,14 +141,16 @@ def checks(G, L, facts=None, web=None):
         tc = ["run", tw.get("why", "in the window")] if tw.get("result") == "pass" else ["not", tw.get("why", "not checked")]
         ew = g.get("entity_named") or {"result": "pass", "why": "named: " + (r.get("builder") or "")}
         ec = ["run", ew.get("why", "")] if ew.get("result") == "pass" else ["not", ew.get("why", "")]
-        cells = [ec, tc, b, wc, lo, lc, pc, cc]
-        if not (r.get("builder") or "").strip() and cells[3][0] == "not":
-            cells[3] = ["na", "no builder named"]
+        aw = g.get("address") or {"result": "pass", "why": "location not checked"}
+        ac = ["run", aw.get("why", "")] if aw.get("result") == "pass" else ["not", aw.get("why", "")]
+        cells = [ec, ac, tc, b, wc, lo, lc, pc, cc]
+        if not (r.get("builder") or "").strip() and cells[4][0] == "not":
+            cells[4] = ["na", "no builder named"]
         hc = _code("homebuilder", g.get("homebuilder") or {})
         pcode = _code("project", g.get("project") or {})
         m = __import__("re").search(r"(\d+) lots", (g.get("project") or {}).get("why", "") or "")
         nlots = int(m.group(1)) if m else (int(lots) if lots.isdigit() else None)
-        codes = ["pass" if ew.get("result") == "pass" else "held", _code("timely", g.get("timely") or {}),
+        codes = ["pass" if ew.get("result") == "pass" else "held", "pass" if aw.get("result") == "pass" else "held", _code("timely", g.get("timely") or {}),
                  hc if hc in ("not", "unconf", "norecord") else "pass",
                  hc if hc in ("nosite", "flag") else "pass",
                  pcode, _code("not_financed", g.get("not_financed") or {}), _code("theirs", g.get("theirs") or {}),
@@ -270,10 +272,10 @@ document.getElementById("ready").innerHTML=L(D.ready,x=>`<li><b>${e(x[0])}</b> �
 document.getElementById("after").innerHTML=L(D.after,x=>`<li><b>${e(x[0])}</b> · ${e(x[1]||"no project name")} · ${e(x[2])}</li>`);
 document.getElementById("moved").innerHTML=D.moved.length?`<ul style="margin:0;padding-left:18px">${D.moved.map(m=>`<li><b>${e((D.steps.find(s=>s.id===m.gate)||{}).name||m.gate)}:</b> ${e(m.text)}</li>`).join("")}</ul>`:
 `<span class="note">${D.prev?"No change since the last build.":"First build: changes show here after the next one."}</span>`;
-const C=D.checks||{rows:[],summary:[]};const NC=8;
-const DEF={entity:"on",timely:"both",builder:"confirmed",web:"site",minlots:5,lotsreq:"yes",loan:"inplace",parcel:"off",contact:"off"};
+const C=D.checks||{rows:[],summary:[]};const NC=9;
+const DEF={entity:"on",address:"on",timely:"both",builder:"confirmed",web:"site",minlots:5,lotsreq:"yes",loan:"inplace",parcel:"off",contact:"off"};
 const ckS=()=>{const S={};document.querySelectorAll("#ck [data-k]").forEach(i=>S[i.dataset.k]=i.type==="number"?(+i.value||0):i.value);return S;};
-const fails=(r,i,S)=>{const c=r[5][i],n=r[6];if(i===0)return c==="held"&&S.entity!=="off";switch(i-1){
+const fails=(r,i,S)=>{const c=r[5][i],n=r[6];if(i===0)return c==="held"&&S.entity!=="off";if(i===1)return c==="held"&&S.address!=="off";switch(i-2){
 case 0:return (c==="past"&&(S.timely==="both"||S.timely==="past"))||(c==="building"&&(S.timely==="both"||S.timely==="building"));
 case 1:return c==="not"||(c==="norecord"&&S.builder!=="off")||(c==="unconf"&&S.builder==="confirmed");
 case 2:return (c==="nosite"&&S.web!=="off")||(c==="flag"&&S.web==="checked");
@@ -322,6 +324,27 @@ def gate_docs():
     ex = "; ".join(f"{src}: {', '.join(t)}" for src, t in (I["triage"].get("excluded_case_types") or {}).items())
     dirs = ", ".join(WEB["not_a_website"][:6])
     return [
+        {"id": "entity", "name": "Entity named",
+         "q": "Is a company or person named on the filing?",
+         "pass": "The builder, the builder entity, the lot-deed buyer or the plat owner is a named company or person.",
+         "held": "Nobody is named (blank, \"unknown\", \"likely ...\", \"owner name\"). It returns when a lot deed records the buyer.",
+         "wait": "Never: the names are on the Signal Explorer row or they are not.",
+         "checks": "Code only: the four name fields, read for a real name.",
+         "sources": "Keenan's sheet (Signal Explorer): builder, builder_entity, land_deed_buyer, plat_pdf_owner.",
+         "who": "Automatic: every lead, every run.",
+         "settings": "Name required (today) or Off.",
+         "gaps": "A named entity can still be a developer or the wrong party; gates 3 and 7 check that."},
+        {"id": "address", "name": "Address",
+         "q": "Is the project's location on record?",
+         "pass": "A street address with a house number. Lat/long only also passes, labeled \"coordinates only\".",
+         "held": "Neither a street address nor lat/long (\"no house number\", \"near ...\", \"no address on record\" count as neither). "
+                 "It returns when Keenan adds an address or coordinates (Ryan, 2026-12-17, D-058).",
+         "wait": "Never: the location is on the row or it is not.",
+         "checks": "Code only: the address read the way the parcel lookup reads it, then the lat/long.",
+         "sources": "Keenan's sheet (Signal Explorer): address, lat, lon; the call list's candidates for ranked projects.",
+         "who": "Automatic: every lead, every run.",
+         "settings": "Location required (today) or Off.",
+         "gaps": "Coordinates-only rows still pass the Loan and Parcel gates flagged \"NO ADDRESS\" until the lat/long map-area checks land; an address is not yet checked against the map."},
         {"id": "timely", "name": "Timely",
          "q": "Is the filing in or near its call window, and not already building?",
          "pass": f"The stage and date put it in call-window group 1, 2 or 4: a plat recorded inside {CW['plat_lead_days']} days, "
@@ -437,6 +460,7 @@ def render(M, built_at):
 <div class="ck-wrap" id="ck"><table class="ck"><thead><tr><th class="lead">Entity name</th><th class="lead">Project name</th><th class="lead">Entity type</th>{''.join(f'<th class="c">{e(n)}<span class="src">{e(src)}</span></th>' for _k, n, src in CHECKS)}<th class="c">Result</th></tr>
 <tr class="ctl"><th></th><th></th><th></th>
 <th><select data-k="entity" aria-label="Entity named"><option value="on">Name required</option><option value="off">Off</option></select></th>
+<th><select data-k="address" aria-label="Address"><option value="on">Location required</option><option value="off">Off</option></select></th>
 <th><select data-k="timely" aria-label="Timely"><option value="both">Hold past window + building</option><option value="past">Hold past window</option><option value="building">Hold already building</option><option value="off">Off</option></select></th>
 <th><select data-k="builder" aria-label="Builder research"><option value="confirmed">Builder confirmed</option><option value="named">Builder named</option><option value="off">Off</option></select></th>
 <th><select data-k="web" aria-label="Web lookup"><option value="site" title="Holds a lead whose lookup found no site of its own">Own website</option><option value="checked">Lookup run</option><option value="off">Off</option></select></th>
@@ -496,7 +520,7 @@ def self_test():
     C = checks(G, {"a": {"lots": 12}}, facts={"a": {"builder_role": "homebuilder", "gathered_on": "2026-12-15",
                                                      "checked_on": "2026-12-15", "parcel_match": "exact"}}, web={})
     a = next(z for z in C["rows"] if z[0] == "A Homes")[4]
-    assert [c[0] for c in a] == ["run", "run", "run", "not", "run", "not", "run", "run"], a
+    assert [c[0] for c in a] == ["run", "run", "run", "run", "not", "run", "not", "run", "run"], a
     # the page re-runs the gates left to right from per-column reason codes (Ryan, 2026-12-16: "every gate must be passed")
     assert len(next(z for z in C["rows"] if z[0] == "B LLC")[5]) == len(CHECKS)
     assert _code("homebuilder", {"result": "held", "why": "builder not confirmed (research done)"}) == "unconf"
@@ -505,9 +529,9 @@ def self_test():
     assert next(z for z in C["rows"] if z[0] == "A Homes")[6] == 12
     assert 'id="ckrows"' in h and "Entity name" in h and 'data-k="minlots"' in h
     D = gate_docs()
-    assert [d["id"] for d in D] == ["timely", "builder", "web", "lots", "loan", "parcel", "contact"]
+    assert [d["id"] for d in D] == ["entity", "address", "timely", "builder", "web", "lots", "loan", "parcel", "contact"]
     assert all(d.get(k) for d in D for k, _ in DOC_FIELDS), "every gate answers every question"
-    assert str(json.load(open(os.path.join(ROOT, "rules", "prioritization.json")))["intake"]["builder_evidence"]["min_signals"]) in D[1]["pass"]
+    assert str(json.load(open(os.path.join(ROOT, "rules", "prioritization.json")))["intake"]["builder_evidence"]["min_signals"]) in D[3]["pass"]
     assert "How each gate works" in render(M2, "now")
     print("gates_page self-test: 9 passed")
 
