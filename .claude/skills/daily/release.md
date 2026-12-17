@@ -24,7 +24,8 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
   `out_dir`, then `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --start --kind release --key "<the doc's ids, comma-joined>"
   --job "release:<doc id>" --fired-by "Release doc <doc id>"`. Make exactly the `writes` it prints (`batch`, pinned). **TAKE**: go on.
   **QUEUE**: leave the doc `requested`; end with "RELEASE QUEUED behind <holder>" (the holder starts this run when it ends). **DUPLICATE**: set the doc `done`, `result: "same leads as <job>: nothing new"`; end. A refused pinned write = another run won: list again and repeat once;
-  refused again = treat as QUEUE.
+  refused again = treat as QUEUE. If the db refuses the collection itself (an error, not a version conflict), go on
+  without the queue and say so in the final line: a queue fault must never stop a run.
 - **Lock:** `ArtifactData` `update` the doc with `if_version` = the version you read: `status: "running"`, `run`: this
   session's id, `started_at` (clock: `date -u +%Y-%m-%dT%H:%M:%SZ`). If the pinned write fails, another run has it: stop.
 

@@ -36,7 +36,8 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
   --job "refresh:<the new data_refreshes doc id>" --fired-by "<this task's text>"`. Make exactly the `writes` it prints (`batch`, pinned). **TAKE**: go on.
   **QUEUE**: `set` this run's `data_refreshes` doc `{status: "queued", requested_at, fired_by, behind: <holder>}` and end with
   "DATA REFRESH QUEUED behind <holder>" (the holder fires this task when it ends). **DUPLICATE**: (a refresh has no key, so never.) A refused pinned write = another run won: list again and repeat once;
-  refused again = treat as QUEUE.
+  refused again = treat as QUEUE. If the db refuses the collection itself (an error, not a version conflict), go on
+  without the queue and say so in the final line: a queue fault must never stop a run.
 - `set` a new doc: `{status: "running", run: <this session id>, started_at: <date -u +%Y-%m-%dT%H:%M:%SZ>, fired_by: <task text>}`.
   If the db refuses the collection, go on without a lock and say so in the final line.
 - **Every write to a `data_refreshes` doc goes to both apps** (GTM and Sourcing, same doc id and data; Ryan, 2026-12-16):

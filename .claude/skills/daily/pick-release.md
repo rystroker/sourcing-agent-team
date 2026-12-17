@@ -18,7 +18,8 @@ Hard rules: never contact anyone; HubSpot read-only here (no writes); never chan
   `out_dir`, then `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --start --kind pick --key "<the doc's builders, comma-joined>"
   --job "pick:<doc id>" --fired-by "Pick release doc <doc id>"`. Make exactly the `writes` it prints (`batch`, pinned). **TAKE**: go on.
   **QUEUE**: leave the doc `requested`; end with "PICK RELEASE QUEUED behind <holder>". **DUPLICATE**: set the doc `done`, `result: "same builders as <job>: nothing new"`; end. A refused pinned write = another run won: list again and repeat once;
-  refused again = treat as QUEUE.
+  refused again = treat as QUEUE. If the db refuses the collection itself (an error, not a version conflict), go on
+  without the queue and say so in the final line: a queue fault must never stop a run.
 - **Lock:** `update` the newest such doc with `if_version` = the version read: `status: "running"`, `run`: this session's
   id, `started_at` (`date -u +%Y-%m-%dT%H:%M:%SZ`). A failed pinned write = another run has it: stop. Older waiting docs
   are covered by this run; mark them `done` with `result: "covered by <doc id>"` at the end.
