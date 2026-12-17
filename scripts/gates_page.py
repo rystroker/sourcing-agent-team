@@ -2,7 +2,8 @@
 """The Lead gates page, generated (Ryan, 2026-12-15: "my goal is establish the workflow and gates engine so that I can see
 what's working and what's being held up"; "I need this to refresh as I adjust the gates").
 
-One page, rebuilt in about a minute from the rules and today's lead data, never by hand:
+One page, rebuilt in about a minute from the rules and the Project Ledger (D-067: every step and count is the ledger's
+newest "qualified" event per project, scripts/ledger_view.py; gates.json fills only the text), never by hand:
   the workflow   every step of rules intake.gate_engine in order: when it runs, what it costs, its rule, in plain words,
                  and today's held / flag / pass counts
   what moved     each gate's counts against the last build (runs/<d>/gates-page-state.json)
@@ -224,7 +225,7 @@ def model(G, L, prev):
     after = sorted([r["builder"], r["project"], r["step"]] for r in G["rows"] if r["step"] in ("Pool", "Needs HubSpot"))
     pre = [s["id"] for s in ge["steps"] if s["when"] == "before_approval" and s["cost"] == "free" and s["id"] != "contact_on_file"]
     clean = sum(all((r["gates"].get(k) or {"result": "pass"})["result"] == "pass" for k in pre) for r in G["rows"])
-    return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean, "npre": len(pre),
+    return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "as_of": G.get("as_of", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean, "npre": len(pre),
             "ready": ready, "after": after, "steps": steps, "moved": moved(prev, cur),
             "prev": (prev or {}).get("built_at", ""), "checks": checks(G, L)}, cur
 
@@ -446,7 +447,7 @@ def render(M, built_at):
 <section class="hero"><div class="wrap"><h1>Lead gates</h1>
 <p>Every step a raw lead goes through on its way to a rep, and what is passing or held up at each one. Gates filter only; the GTM Strategist prioritizes once a lead is qualified.</p>
 <div class="sum"><div><b>{M['leads']}</b>leads checked</div><div><b>{M['clean']}</b>pass all {M.get('npre', 5)} free gates</div><div><b>{len(M['ready'])}</b>ready for your approval</div><div><b>{len(M['after'])}</b>approved: HubSpot or Pool</div></div>
-<p class="note" style="color:#fff;opacity:.85;margin-top:10px">Built {e(built_at)} from the run of {e(M['date'])} · rules {e(M['rules_hash'])} · {e(M['mode'])}: {'the gate engine is the one path; what it decides is what reps get (D-048)' if M['mode'] == 'live' else 'what the engine decides; reps see no change until a gate is switched on'}.</p></div></section>
+<p class="note" style="color:#fff;opacity:.85;margin-top:10px">Built {e(built_at)} from the Project Ledger as of {e(M.get('as_of') or M['date'])} · rules {e(M['rules_hash'])} · {e(M['mode'])}: {'the gate engine is the one path; what it decides is what reps get (D-048)' if M['mode'] == 'live' else 'what the engine decides; reps see no change until a gate is switched on'}.</p></div></section>
 <nav class="tabs" role="tablist"><div class="wrap"><button role="tab" aria-selected="true" data-tab="gates">Gates &amp; filter</button><button role="tab" aria-selected="false" data-tab="docs">How each gate works</button></div></nav>
 <div id="tab-gates">
 <section class="band"><div class="wrap"><h2>What moved since the last build</h2><div class="moved" id="moved"></div></div></section>
@@ -479,10 +480,14 @@ def render(M, built_at):
 
 def build(date, rebuild=False):
     if rebuild:
-        for args in (["verify_queue.py", "--date", date, "--verdicts"], ["leads.py", "--date", date], ["gates.py", "--date", date]):
+        for args in (["verify_queue.py", "--date", date, "--verdicts"], ["leads.py", "--date", date], ["gates.py", "--date", date],
+                     ["funnel.py", "--sync", "--date", date]):   # D-067: the page reads the gate results back from the ledger
             subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", args[0])] + args[1:], check=True, stdout=subprocess.DEVNULL)
     d = os.path.join(ROOT, "runs", date)
     G = json.load(open(os.path.join(d, "gates.json"), encoding="utf-8"))
+    import ledger_view as LV   # D-067: every count and step on the page is the Project Ledger's (the newest qualified event)
+    G["rows"] = LV.rows(date, G.get("rows", []))
+    G["as_of"], G["rules_hash"] = LV.stamp(date)
     L = {x["id"]: x for x in json.load(open(os.path.join(d, "leads.json"), encoding="utf-8"))["leads"]}
     sp = sorted(p for p in glob.glob(os.path.join(ROOT, "runs", "*", "gates-page-state.json")) if p.split(os.sep)[-2] <= date)
     prev = json.load(open(sp[-1], encoding="utf-8")) if sp else None
@@ -496,7 +501,15 @@ def build(date, rebuild=False):
     out = os.path.join(d, "lead-gates.html")
     open(out, "w", encoding="utf-8").write(render(M, now))
     json.dump({**cur, "built_at": now}, open(os.path.join(d, "gates-page-state.json"), "w", encoding="utf-8"), indent=0)
+    LV.record(date, "Lead gates page", shown(M, cur))
     return out, M
+
+
+def shown(M, cur):
+    """The page's own counts, from what it displays (check_run views_agree compares them with the ledger's)."""
+    by = {k: {r: v[r] for r in ("held", "flag", "pass") if v[r]} for k, v in cur["gates"].items()}
+    return {"projects": M["leads"], "passed": M["clean"], "ready": len(M["ready"]), "after": len(M["after"]), "by_gate": by,
+            "rules_hash": M["rules_hash"], "as_of": M.get("as_of", "")}
 
 
 def self_test():

@@ -20,8 +20,10 @@ data is there and the lead misses the metric). An outage or a check not run is a
 The engine is a pure function of its inputs (evaluate); main() only gathers inputs and writes:
     runs/<d>/gates.json             every lead, every gate, the next step
     runs/<d>/gates-diff.csv         each lead where the engine and today's code disagree, with the reason
-    The ledger: scripts/funnel.py qualified() reads gates.json and writes each lead's engine result (step, signature,
-    evidence, rule_version = rules hash) on its "qualified" event, whenever it changes. No side file.
+    The ledger: scripts/funnel.py qualified() reads gates.json and writes each project's engine result (step, signature,
+    evidence, as_of = built_at, rule_version = rules hash) on its "qualified" event, whenever it changes. No side file.
+    D-067: every view reads the gate result back from the ledger (scripts/ledger_view.py), so run funnel.py --sync right
+    after this script and before pool.py and the pages.
     python3 -I scripts/gates.py --streak   per gate, days in a row with 0 unexplained diffs; ready at cutover_days
 
     python3 -I scripts/gates.py --date 2026-12-15
@@ -579,7 +581,9 @@ def run(date, write=True):
     res += pl_results(date, APR, src_)   # all 318 Projects & land rows (Ryan, 2026-12-16, "A")
     res += ranked_results(date, APR, src_)   # one door: ranked projects through the same gates (no diffs: no "today" path for them)
     apply_allocation(res, date)
-    summary = {"date": date, "rules_hash": rh, "mode": GE["mode"], "leads": len(res), "steps": dict(collections.Counter(r["step"] for r in res).most_common()),
+    import datetime as _dt   # the one "as of" stamp: funnel.qualified carries it onto the ledger (detail.as_of, D-067)
+    built = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    summary = {"date": date, "built_at": built, "rules_hash": rh, "mode": GE["mode"], "leads": len(res), "steps": dict(collections.Counter(r["step"] for r in res).most_common()),
                "by_gate": {k: dict(collections.Counter(r["gates"][k]["result"] for r in res)) for k in ORDER},
                "diffs": dict(collections.Counter(d["what"] + ": today " + d["today"] + " -> engine " + d["engine"] for d in diffs)),
                "unexplained": sum(d["explained"] == "no" for d in diffs)}

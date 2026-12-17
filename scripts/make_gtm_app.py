@@ -402,7 +402,8 @@ def triage_section(date):
     ge = F.RULES["intake"].get("gate_engine") or {}
     gp = os.path.join(ROOT, "runs", date, "gates.json")
     if ge.get("radar") == "engine" and os.path.exists(gp):
-        G = {g["id"]: g for g in json.load(open(gp, encoding="utf-8")).get("rows", [])}
+        import ledger_view as LV   # D-067: the step is the Project Ledger's, never computed here
+        G = {g["id"]: g for g in LV.rows(date, json.load(open(gp, encoding="utf-8")).get("rows", []))}
         for r in t["rows"]:
             g = G.get(r["id"])
             if not g:
@@ -431,6 +432,12 @@ def triage_section(date):
         x = SEX.get(r["id"])
         if x and x.get("allocated") not in (None, "", "none"):
             r["suggest"], r["gate_why"], r["allocated"] = "Hold", f"{x['status']}: already allocated (rep history kept, not re-queued)", x["allocated"]
+    if ge.get("radar") == "engine" and os.path.exists(gp):   # what the Radar shows, for check_run views_agree (D-067)
+        rdy = {r["id"] for r in t["rows"] if r.get("suggest") == "Approve"}
+        shown = [r for r in t["rows"] if r["id"] in G]
+        LV.record(date, "Signal Radar", {"ready": len({i for i in rdy if (G.get(i) or {}).get("step") == "your approval"}),
+                                         "step_mismatch": sum(1 for r in shown if r.get("gate_step") and r["gate_step"] != G[r["id"]]["step"]),
+                                         "rules_hash": LV.stamp(date)[1], "as_of": LV.stamp(date)[0]})
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2>'
             '<details class="k-cn"><summary>ⓘ How it works</summary>Each lead is web-checked before you decide. Approve leads, then press Release: loan check, contact lookup, HubSpot, then Allocation. A failed web check or a loan in place keeps the lead here. Hover any chip for its detail.</details></div>'
             '<div class="tg-body"></div><p class="tg-msg"></p></div></section>')
@@ -585,7 +592,8 @@ def explorer_details(date, rows, live):
         K[("pb", norm(p.get("project")), b)].add(p["row_id"])
     rd = os.path.join(ROOT, "runs", date)
     gp = os.path.join(rd, "gates.json")
-    G = {g["id"]: g for g in json.load(open(gp, encoding="utf-8")).get("rows", [])} if os.path.exists(gp) else {}
+    import ledger_view as LV   # D-067: each gate's result is the Project Ledger's
+    G = {g["id"]: g for g in LV.rows(date, json.load(open(gp, encoding="utf-8")).get("rows", []))} if os.path.exists(gp) else {}
     lp = os.path.join(rd, "leads.json")
     L = {l["id"]: l for l in json.load(open(lp, encoding="utf-8")).get("leads", [])} if os.path.exists(lp) else {}
     snaps = sorted(d for d in glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??")) if os.path.basename(d)[6:] <= date)
@@ -1111,11 +1119,15 @@ def feedback_section(date):
     """Ryan, 2026-12-17: "Keep a running quick check feedback table at the top of the GTM Strategist Tab, next to a dynamic
     timely gate settings, along with a notification panel that shows a very visual notification when theres been feedback
     that suggest a settings change". Data: scripts/gate_feedback.py (rules intake.gate_engine.feedback)."""
-    import gate_feedback as GF, gates_page as GP
+    import gate_feedback as GF, gates_page as GP, ledger_view as LV
     m = GF.load(date)
-    gp = os.path.join(ROOT, "runs", date, "gates.json")
-    G = json.load(open(gp, encoding="utf-8"))["rows"] if os.path.exists(gp) else []
+    G = m.get("gate_rows") or []   # the Project Ledger's verdicts (D-067), the rows the feedback was graded against
     codes = [GP._code("timely", (g.get("gates") or {}).get("timely") or {}) for g in G]
+    if G:   # what Gate Tuning shows, for check_run views_agree; its settings stay a sandbox (a change goes live only on Ryan's yes, rules_log.py)
+        tc = collections.Counter(((g.get("gates") or {}).get("timely") or {}).get("result", "") for g in G)
+        as_of, rh = LV.stamp(date)
+        LV.record(date, "Gate Tuning", {"projects": len(G), "by_gate": {"timely": {k: tc[k] for k in ("held", "flag", "pass") if tc[k]}},
+                                        "rules_hash": rh, "as_of": as_of})
     for s_ in m["settings"]:
         s_["pass_n"] = sum(1 for c in codes if c not in s_["holds"])
     D = {k: m[k] for k in ("rows", "labeled", "agree", "today", "suggest", "settings", "min_labels", "min_net")}

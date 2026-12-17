@@ -9,7 +9,7 @@ answers, never from ours:
   not timely  the project is not theirs, there is no qualifying project, or the stage (as confirmed or fixed) is building
   timely      the project is right and its stage is before building (platted, plan approved, plan in review...)
   unclear     the rep did not ask the stage
-It is set against the engine's Timely verdict for that project (runs/<d>/gates.json, today's data) and, for each of the 4
+It is set against the engine's Timely verdict for that project (the Project Ledger's, D-067; today's data) and, for each of the 4
 Timely settings, whether that setting would have passed it. A setting that agrees with suggest_min_net more labels than
 today's, over at least suggest_min_labels labels, is a suggested change. Reads only; writes nothing.
 
@@ -90,7 +90,10 @@ def load(date):
     docs = [d.get("data", d) for d in (json.load(open(pj, encoding="utf-8")).get("docs", []) if os.path.exists(pj) else [])]
     gp = os.path.join(ROOT, "runs", date, "gates.json")
     rows = json.load(open(gp, encoding="utf-8"))["rows"] if os.path.exists(gp) else []
-    return build(docs, rows)
+    if rows:   # D-067: the verdict is the Project Ledger's (scripts/ledger_view.py); gates.json fills the text only
+        import ledger_view as LV
+        rows = LV.rows(date, rows)
+    return {**build(docs, rows), "gate_rows": rows}
 
 
 def self_test():
