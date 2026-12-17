@@ -148,3 +148,9 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-17T19:00:09Z,AO-Bfdce903e-NL-B8F7951C,Adeo Homes,intent,62907190587,,,"create_lead: live duplicate search to run, then write; plan 2026-12-17",create_lead,,
 2026-12-17T19:00:09Z,AO-Be8a6c6b4-NL-C6C9795D,Marbella Homes,intent,35140590456,,,"create_lead: live duplicate search to run, then write; plan 2026-12-17",create_lead,,
 2026-12-17T19:00:09Z,AO-B610c473a-NL-22B19152,Marquis Homes / Snyder Hankins Custom Homes,intent,62906387557,,,"create_lead: live duplicate search to run, then write; plan 2026-12-17",create_lead,,
+2026-12-17T19:00:31Z,AO-Bfdce903e-NL-B8F7951C,Adeo Homes,created,62907190587,270873175906,,,create_lead,,615910592844
+2026-12-17T19:00:31Z,AO-Be8a6c6b4-NL-C6C9795D,Marbella Homes,created,35140590456,271076227717,,,create_lead,,615623467302
+2026-12-17T19:00:31Z,AO-B610c473a-NL-22B19152,Marquis Homes / Snyder Hankins Custom Homes,created,62906387557,271076225310,,,create_lead,,615910592845
+2026-12-17T19:00:37Z,AO-Bfdce903e-NL-B8F7951C,Adeo Homes,verified,62907190587,270873175906,,"read back: properties match, owner blank, primary company 62907190587 and primary contact 270873175906 on the Lead",create_lead,,615910592844
+2026-12-17T19:00:37Z,AO-Be8a6c6b4-NL-C6C9795D,Marbella Homes,verified,35140590456,271076227717,,"read back: properties match, owner blank, primary company 35140590456 and primary contact 271076227717 on the Lead",create_lead,,615623467302
+2026-12-17T19:00:37Z,AO-B610c473a-NL-22B19152,Marquis Homes / Snyder Hankins Custom Homes,verified,62906387557,271076225310,,"read back: properties match, owner blank, primary company 62906387557 and primary contact 271076225310 on the Lead",create_lead,,615910592845

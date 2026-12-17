@@ -276,7 +276,7 @@
 "loaded_on": "2026-11-16",
 "checks": [],
 "suggest": "Verify",
-"loan": "LOAN INTEL",
+"loan": "UNCLEAR",
 "loan_note": "Prosperity Bank; checked 2026-12-14",
 "loan_detail": "Entity MARBELLA HOMES LLC (TX) matched; 1 loan since 2024-12 (Prosperity Bank $1.6M refi 2025-02-28 at 6104 Gehring St, other site, open); site 1903 Dolly Wright St has no mortgages; A builder/Bank, B not this project, C open, D unsure; https://app.elementix.com/entity/02a598f9-9a48-5d37-9dff-0787336d81e7",
 "lots_source": "Keenan's sheet",
@@ -287,11 +287,12 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check UNCLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -979,11 +980,12 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -2199,11 +2201,12 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check NO DATA",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -4053,7 +4056,7 @@
 "loaded_on": "2026-11-17",
 "checks": [],
 "suggest": "Verify",
-"loan": "NO ADDRESS",
+"loan": "ENTITY MATCH",
 "loan_note": "checked 2026-12-14",
 "loan_detail": "builder-level check: entity not found in Elementix",
 "lots_source": "Keenan's sheet",
@@ -4065,8 +4068,8 @@
 "email": false,
 "src": []
 },
-"placed": "",
-"placed_why": "",
+"placed": "Needs contact",
+"placed_why": "approved, loan check ENTITY MATCH; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -4894,10 +4897,14 @@
 "Elementix"
 ]
 },
-"placed": "",
-"placed_why": "",
-"hs_missing": [],
-"placed_fix": "",
+"placed": "Needs HubSpot",
+"placed_why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: possible duplicate: Envision Homes 30377209750 (owner Ben; shares principals per Verify facts); Ryan to decide link vs new company",
+"hs_missing": [
+"company",
+"contact",
+"lead"
+],
+"placed_fix": "Ryan: link or new",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12332,7 +12339,8 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
 "placed": "",
