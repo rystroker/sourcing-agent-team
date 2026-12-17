@@ -86,6 +86,11 @@ def evaluate(lead, ctx):
             out["not_financed"] = ("pass", "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)")
         if out["theirs"][0] == "flag" and ("no address" in str(out["theirs"][1]).lower() or "no street address" in str(out["theirs"][1]).lower()):
             out["theirs"] = ("pass", "n/a: no address, no parcel to read (flagged; the rep confirms the site)")
+    # CLAUDE.md cost lever 2 (Ryan's rule, ryan-principles): "only 'loan screen not run' holds a row". A flag never stops
+    # "ready for your approval", so a loan screen or loan check that never ran is held here instead, for every origin; it
+    # returns when the morning screen runs. NO ADDRESS (D-051) and Wake "no mortgage data" have other reasons and still pass.
+    if out["not_financed"][0] == "flag" and re.match(r"loan (screen|check) not run", str(out["not_financed"][1]), re.I):
+        out["not_financed"] = ("held", "loan screen not run (held until screened; returns when the morning screen runs)")
     HR = GE.get("hold_when_researched") or []
     if "builder" in HR and ctx.get("builder_researched") and out["homebuilder"][0] == "flag" \
             and str(out["homebuilder"][1]).startswith("builder not confirmed"):
@@ -494,7 +499,12 @@ def self_test():
     th = P(); th["gates"]["theirs"] = {"result": "fail", "why": "another builder"}
     assert evaluate(th, C())[0]["theirs"][0] == "flag" and evaluate(th, C(theirs_holds=True))[0]["theirs"][0] == "held"
     lf = P(); lf["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}
-    assert evaluate(lf, C())[0]["not_financed"][0] == "flag", "an outage or a check not run is never a hold"
+    assert evaluate(lf, C(contact="phone"))[1] == "held: not_financed", "lever 2: only 'loan screen not run' holds a row"
+    for ls, step in (("no", "held: not_financed"), ("yes", "your approval")):
+        rx = ranked_lead({"builder": "Acme Homes", "site_code": "S-9", "lots": "20", "call_window": "in window", "loan_screened": ls})
+        assert evaluate(rx, C(contact="hubspot"))[1] == step, f"Signal Explorer project, loan_screened={ls}: {step}"
+    un = P(); un["gates"]["not_financed"] = {"result": "unknown", "why": "loan screen: unsure"}
+    assert evaluate(un, C(contact="phone"))[1] == "your approval", "an unsure screen stays a flag (Priority UNCLEAR), not a hold"
     o, s = evaluate(P(), C(contact="phone", approved=True, hubspot_missing=["contact"]))
     assert o["hubspot"][0] == "flag" and s == "Needs HubSpot"
     o, s = evaluate(P(), C(contact="phone", approved=True, hubspot_missing=[]))
@@ -531,7 +541,7 @@ def self_test():
     st = pl_lead({**row, "stage": "Stalled"}, {"status": "dropped", "drop_reason": "outside_lot_band", "drop_detail": "3 lots", "lots_n": "3"},
                  dt.date(2026, 12, 16), {})
     assert st["gates"]["timely"]["why"] == "stalled on the county record" and st["gates"]["project"]["result"] == "fail"
-    print("gates self-test: 22 passed")
+    print("gates self-test: 25 passed")
 
 
 def main():
