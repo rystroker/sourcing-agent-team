@@ -1,0 +1,77 @@
+{
+ "file": "runs/<date>/area-checks.csv",
+ "raw": "",
+ "format": "csv",
+ "producer": "the Builder Prioritization agent: for each row of runs/<date>/verify/area-todo.csv, Elementix list_transactions with `bounds` exactly as given: deeds (isBusinessPurpose true, dateStart = 36 months before the run) for the current company owner of the site land; mortgages (isBusinessPurpose true, same window) whose borrower is that owner, the lead's builder or a related LLC, read with the four checks (who, where, still open, kind). Homebuyers' loans are noted only as loan intel. Read-only, never an unlock, never an individual's name (count individuals).",
+ "readers": [
+  "scripts/verify_queue.py --merge (data/verify/facts.csv, AREA_COLS)",
+  "scripts/gates.py gates 4 (not financed) and 5 (theirs) for coordinates-only sites"
+ ],
+ "about": "One row per coordinates-only site read today (Ryan, 2026-12-17: \"stop the deed search, use lat/long for loan and parcel checks\"). area_owner_type COMPANY / PERSON / none; area_loan_result CLEAR / LOAN INTEL / LOAN IN PLACE / UNCLEAR / NO DATA (nothing recorded in the area: never read as CLEAR).",
+ "columns": [
+  "id",
+  "area_bounds",
+  "area_owner",
+  "area_owner_type",
+  "area_loan_result",
+  "area_loan_note",
+  "area_doc_url",
+  "area_checked_on"
+ ],
+ "row": {
+  "type": "object",
+  "required": [
+   "id",
+   "area_bounds",
+   "area_owner",
+   "area_owner_type",
+   "area_loan_result",
+   "area_loan_note",
+   "area_doc_url",
+   "area_checked_on"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "\\S"
+   },
+   "area_bounds": {
+    "type": "string",
+    "pattern": "^\\{.*north.*\\}$"
+   },
+   "area_owner": {
+    "type": "string"
+   },
+   "area_owner_type": {
+    "type": "string",
+    "enum": [
+     "COMPANY",
+     "PERSON",
+     "none"
+    ]
+   },
+   "area_loan_result": {
+    "type": "string",
+    "enum": [
+     "CLEAR",
+     "LOAN INTEL",
+     "LOAN IN PLACE",
+     "UNCLEAR",
+     "NO DATA"
+    ]
+   },
+   "area_loan_note": {
+    "type": "string"
+   },
+   "area_doc_url": {
+    "type": "string",
+    "pattern": "^$|^https://app\\.elementix\\.com/"
+   },
+   "area_checked_on": {
+    "type": "string",
+    "pattern": "^20\\d{2}-\\d{2}-\\d{2}$"
+   }
+  }
+ }
+}
