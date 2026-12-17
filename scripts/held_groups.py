@@ -78,7 +78,7 @@ PATTERNS = [
 # Ryan, 2026-12-17 ("a"): the view answers "what data could qualify it". Per group: the missing fact and where it could come
 # from. Sources: keenan (Keenan's sheet), county (a county record), elementix (deeds, loans), web (a web search).
 # An empty source list = no data would qualify it (folded into one closed row).
-SOURCES = {"keenan": "Keenan's sheet", "county": "County record", "elementix": "Elementix", "web": "Web search"}
+SOURCES = {"keenan": "Keenan adds it to his sheet", "county": "Look up the county filing", "elementix": "Elementix deed or loan search", "web": "Web search on the builder"}
 DATA = {
     "No company named on the filing": ("Who bought the lots or is building them", ["elementix", "county"]),
     "Already building: lots permitted": ("Lots not yet permitted or sold (permit counts run low)", ["county", "elementix"]),
