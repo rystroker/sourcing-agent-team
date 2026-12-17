@@ -2428,3 +2428,9 @@ Became D-060 (only the main trunk merges to main; tool_guard.py enforces it; scr
 D-061 (threads send their questions to the main trunk), D-062 (rep-facing changes merge after 5:37 PM, live next morning).
 Releases still push to release/<date> (no yes recorded for release-to-main). Review 2027-01-07: misses (merged but not
 live), pushes refused, Ryan's open questions.
+
+## 2026-12-17 — One run queue and lock, built directly (operations audit thread)
+Ryan: "b" (asked: A = combine the scheduled tasks now, then build the queue; B = skip the interim step and build the
+run queue and lock directly). Became reference/run-queue.md and scripts/run_queue.py (chunk 1 of 4): every run that
+writes main, the apps or HubSpot takes one lock in GTM db `run_queue`, queues behind it, refuses duplicates; a health
+run replaces the publish check and verify reminders (chunk 3, trigger changes on his yes).
