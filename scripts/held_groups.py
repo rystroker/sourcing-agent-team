@@ -92,6 +92,8 @@ def rep_status(t, allocated):
     if allocated == "past":
         return "With a rep before"
     s = (t or {}).get("rep_status") or ""
+    if s == "Allocated":   # the table's "Allocated" = a rep owns the company in HubSpot, not an allocation on the ledger
+        return "Rep owns it in HubSpot"
     return "" if s in ("", "—") else s
 
 
@@ -104,10 +106,14 @@ def build(date, gates, table, pool):
                 P.setdefault(k, r)
     out = {g: collections.OrderedDict() for g, _ in GATE}
     appr = collections.OrderedDict()
+    skipped = collections.Counter()
     for r in gates.get("rows", []):
         step = r.get("step") or ""
         t, p = T.get(r["id"]) or {}, P.get(r["id"]) or {}
         alloc = t.get("allocated") or p.get("allocated") or "none"
+        if alloc in ("current", "past"):   # Ryan, 2026-12-17: "given the ledger, I don't want to see leads that were already allocated to a rep"
+            skipped[alloc] += 1
+            continue
         row = {"id": r["id"], "builder": r.get("builder") or t.get("builder") or "", "project": r.get("project") or t.get("project") or "",
                "market": ((t.get("metro") or p.get("metro") or "").split(" / ")[0]), "lots": t.get("lots") or p.get("lots") or "",
                "filed": t.get("filed") or "", "stage": t.get("stage") or "", "rep": rep_status(t, alloc), "origin": r.get("origin") or ""}
@@ -144,6 +150,7 @@ def build(date, gates, table, pool):
     return {"date": date, "source": "runs/%s/gates.json (gate engine, the ledger's qualified event); data/signal-explorer/projects.csv" % date,
             "gates_rows": len(gates.get("rows", [])), "not_in_pool": sum(s["held"] for s in res), "held": sum(s["held"] for s in res if s["gate"] != "approval"),
             "passed": sum(s["held"] for s in res if s["gate"] == "approval"),
+            "allocated_left_out": {"with a rep now": skipped["current"], "with a rep before": skipped["past"]},
             "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "sections": res}
 
 
@@ -169,8 +176,8 @@ def main():
     pool = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) else {}
     res = build(a.date, gates, table, pool)
     json.dump(res, open(os.path.join(d, "held-groups.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    print("held-groups: %d held at a gate + %d passed, waiting at approval = %d of %d not in the Pool, %d groups -> runs/%s/held-groups.json"
-          % (res["held"], res["passed"], res["not_in_pool"], res["gates_rows"], sum(len(s["groups"]) for s in res["sections"]), a.date))
+    print("held-groups (allocated left out: %s): %d held at a gate + %d passed, waiting at approval = %d of %d not in the Pool, %d groups -> runs/%s/held-groups.json"
+          % (res["allocated_left_out"], res["held"], res["passed"], res["not_in_pool"], res["gates_rows"], sum(len(s["groups"]) for s in res["sections"]), a.date))
     for s in res["sections"]:
         print("  %-13s %4d  %s" % (s["label"], s["held"], "; ".join("%s %d" % (x["label"], x["count"]) for x in s["groups"][:4])))
     other = sum(x["count"] for s in res["sections"] for x in s["groups"] if x["label"] == "Other")
@@ -190,12 +197,12 @@ def test():
          {"approve_id": "e", "allocated": "current"}]
     r = build("2026-01-01", g, t, {"rows": [{"lead_id": "b", "metro": "Raleigh", "lots": ""}]})
     S = {s["gate"]: s for s in r["sections"]}
-    ok = r["not_in_pool"] == 5 and r["held"] == 3 and r["passed"] == 2 and [s["gate"] for s in r["sections"]] == ["timely", "project", "approval"]
+    ok = r["not_in_pool"] == 4 and r["held"] == 3 and r["passed"] == 1 and r["allocated_left_out"]["with a rep now"] == 1 and [s["gate"] for s in r["sections"]] == ["timely", "project", "approval"]
     ok &= S["timely"]["groups"][0]["who"] == "none" and S["timely"]["groups"][0]["rows"][0]["market"] == "Houston"
     ok &= S["timely"]["groups"][0]["rows"][0]["rep"] == "Touched"
     ok &= {x["label"] for x in S["project"]["groups"]} == {"Lot count not on record", "Other"}
     ok &= S["project"]["groups"][0]["rows"][0]["market"] in ("Raleigh", "")
-    ok &= {x["label"] for x in S["approval"]["groups"]} == {"Never with a rep: waiting for your click", "With a rep now: never re-offered"}
+    ok &= {x["label"] for x in S["approval"]["groups"]} == {"Never with a rep: waiting for your click"}
     print("held_groups --test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

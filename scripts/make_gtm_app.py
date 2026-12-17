@@ -610,7 +610,7 @@ def held_table(date):
              + "".join(f'<button type="button" class="chip" data-who="{k}" aria-pressed="false">{e(v)}<span class="n" data-wn="{k}"></span></button>' for k, v in W.items()))
     head = ('<th style="width:30%">Group</th><th class="num" style="width:8%">Projects</th>'
             '<th style="width:40%">What clears it</th><th style="width:22%">Next step</th>')
-    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project that did not reach the Allocation Pool, grouped by the gate that holds it and the shared reason; the last section passed every gate and waits at your approval. Fix a whole group, never one builder.">Held at a gate</h2>'
+    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project that did not reach the Allocation Pool, grouped by the gate that holds it and the shared reason; the last section passed every gate and waits at your approval. Projects allocated to a rep (now or before, on the ledger) are left out. Fix a whole group, never one builder.">Held at a gate</h2>'
             '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Next step">' + chips + '</div>'
             '<span class="hint">Click a group to see its projects.</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="hx-b"></tbody></table></div></section>'
@@ -630,7 +630,7 @@ def held_table(date):
             '<td class="clr">${E(g[2])}</td><td><span class="pill ${wc(g[3])}">${E(W[g[3]]||g[3])}</span></td></tr>`;'
             'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}</tr></thead><tbody>${'
             'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}</tr>`).join("")}</tbody></table></td></tr>`});'
-            'const hd=S.filter(x=>x.g[0]!==AP).reduce((a,x)=>a+x.r.length,0);n.textContent=hd+" held · "+(tot-hd)+" passed, waiting at your approval · "+S.length+" groups";'
+            'const hd=S.filter(x=>x.g[0]!==AP).reduce((a,x)=>a+x.r.length,0);n.textContent=hd+" held · "+(tot-hd)+" passed, waiting at your approval · "+S.length+" groups · never allocated to a rep";'
             'b.innerHTML=h||`<tr class="none"><td colspan="4">No held project matches these filters.</td></tr>`}'
             'b.addEventListener("click",ev=>{const r=ev.target.closest("tr.hx-g");if(!r)return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);draw()});'
             'b.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("tr.hx-g")){ev.preventDefault();ev.target.click()}});'
