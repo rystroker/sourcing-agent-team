@@ -2348,3 +2348,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Ryan: "yes, merge and refresh" (after "will a merge and refresh reset and clean up..." and the check that the 542 projects come out the same: 0 differences).
 - Became: main carries all 318 Projects & land rows through the gates (266 new pl: rows, all held at a gate), the Rep status column, the refresh re-apply fix for released picks, and the same-day remove-then-redeal ledger fix (Durham) that stopped the 12-17 morning publish.
 - Lesson: a comparison harness that redirects a run's folder must redirect only its writes; mine hid the day's HubSpot contacts and showed 96 false differences.
+
+## 2026-12-17 — Signal Explorer layout restored
+- Ryan: "you destroyed the formatting on the Signal Explorer when you merged the underlying data"; "the most recent tab was showing a projects tab as well as a builder tab"; picked "A" (Projects tab = the one 894-project list); "Yes" to merge.
+- Became: Keenan's Builder Stage Radar leads the Signal Explorer again with Builders | Projects; the Projects view is the D-053 combined list in the Radar's look, driven by its market chips, search and Reset (commit 363050f).
+- Lesson: a data merge must keep the tab's look; compare before/after screenshots before publishing.
