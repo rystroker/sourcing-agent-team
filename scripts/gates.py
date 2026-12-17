@@ -563,11 +563,41 @@ def pl_lead(r, c, today=None, plat_on=None):
             "prioritizer": (c or {}).get("status", "") + (f": {drop}" if drop else "")}
 
 
+def pl_loan_screens(date):
+    """{site_code|builder: decisions-loan.csv row} from runs/<date>/decisions-loan.csv (the loan screen's one record)."""
+    p = os.path.join(ROOT, "runs", date, "decisions-loan.csv")
+    return {(r.get("key") or "").strip(): r for r in csv.DictReader(open(p, encoding="utf-8"))} if os.path.exists(p) else {}
+
+
+def pl_loan_gate(r, ls):
+    """The loan gate for a Projects & land row from its loan screen (same four checks as the call list; drop only when open
+    construction loans cover 3/4 of the lots), or None when it was never screened. Wake has no mortgage records: pass."""
+    if (r.get("county") or "").strip() in (_P.get("loan_screen") or {}).get("counties_without_mortgage_data", []):
+        return {"result": "pass", "why": "no mortgage records (Wake County)"}
+    if not ls:
+        return None
+    st, dec = (ls.get("status_code") or "").strip().upper(), (ls.get("decision") or "").strip().lower()
+    if dec == "drop" and (ls.get("loan_kind") or "").strip() == "construction" and (ls.get("still_open") or "").strip() != "no":
+        return {"result": "fail", "why": "loan screen: open construction loans cover the lots"}
+    if dec == "keep" and st in ("", "CLEAR"):
+        return {"result": "pass", "why": "loan check CLEAR"}
+    return {"result": "unknown", "why": "loan check " + (st.lower() or dec or "unsure")}
+
+
 def pl_results(date, APR, src=None):
-    """Engine rows for the Projects & land rows the call list does not carry (same gates, same approval click)."""
+    """Engine rows for the Projects & land rows the call list does not carry (same gates, same approval click).
+    Their loan gate reads the day's loan screen (runs/<date>/decisions-loan.csv, key site_code|builder); before
+    2026-12-17 it was always "not run", so no Projects & land row could ever pass it."""
     import datetime as dt, facts as F
     today, plat_on = dt.date.fromisoformat(date), F.plat_dates()
-    return ranked_results(date, APR, src, xs=[pl_lead(r, c, today, plat_on) for r, c in pl_rows(date)])
+    LS, xs = pl_loan_screens(date), []
+    for r, c in pl_rows(date):
+        x = pl_lead(r, c, today, plat_on)
+        g = pl_loan_gate(r, LS.get(f"{(r.get('site_code') or '').strip()}|{r['builder'].strip()}"))
+        if g:
+            x["gates"]["not_financed"] = g
+        xs.append(x)
+    return ranked_results(date, APR, src, xs=xs)
 
 
 def run(date, write=True):
@@ -780,7 +810,12 @@ def self_test():
     assert old["gates"]["timely"]["result"] == "fail"
     bld = pl_lead({**row, "latest_loan_on": "2026-10-01"}, {"status": "dropped", "drop_reason": "homes_mostly_permitted", "drop_detail": "30 of 40", "lots_n": "40"}, dt.date(2026, 12, 16), {})
     assert bld["gates"]["timely"]["result"] == "fail"   # already building stays held
-    print("gates self-test: 44 passed")
+    assert pl_loan_gate({"county": "Harris"}, None) is None
+    assert pl_loan_gate({"county": "Harris"}, {"status_code": "CLEAR", "decision": "keep"})["result"] == "pass"
+    assert pl_loan_gate({"county": "Harris"}, {"decision": "drop", "loan_kind": "construction", "still_open": "yes"})["result"] == "fail"
+    assert pl_loan_gate({"county": "Harris"}, {"decision": "drop", "loan_kind": "lot_or_land"})["result"] == "unknown"
+    assert pl_loan_gate({"county": "Wake"}, None)["result"] == "pass"
+    print("gates self-test: 49 passed")
 
 
 def main():
