@@ -602,6 +602,16 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-game .g-v{font-size:16px}#s-game .g-lg{border-color:#2A3A66}
 #s-game .g-li b{font-size:12px;min-width:110px;background:#111A33;color:#FFFFFF;border:2px solid #2A3A66}#s-game .g-li b.g-winb{background:#FFE666;color:#111317;border-color:#FFE666}
 #s-game .g-tk{font-size:12px;line-height:1.6;text-align:center;margin-top:14px}#s-game .g-coin{flex:none;vertical-align:middle}
+/* Ryan, 2026-12-17: "the key focus is the weekly engagements and project submissions. Those need to be larger and you can make
+   the history boxes below smaller": the two counts lead each card in the pixel font; the level strip shrinks to a compact row */
+#s-game .g-p table{font-size:17px;margin-top:14px}#s-game .g-p td{padding:10px 0;vertical-align:middle;color:#FFFFFF;font-weight:600}
+#s-game .g-p td.n{font:400 34px/1 "Press Start 2P",monospace;color:#FFFFFF;text-shadow:0 0 8px #0073E6;width:2.6em}
+#s-game .g-p td.x{font-size:13px;color:#C9D6EA;font-weight:400}#s-game .g-p .g-win{font-size:13px}
+#s-game .g-sc{font-size:30px;margin:10px 0 6px}
+#s-game .g-strip{max-width:760px;gap:4px;margin-top:12px}#s-game .g-w{padding:4px 3px;border-width:1px}#s-game .g-w.live{border-width:2px}
+#s-game .g-vs{max-width:920px}#s-game .g-strip{max-width:920px}
+#s-game .g-wl,#s-game .g-ww{font-size:9px}#s-game .g-wd,#s-game .g-ws{font-size:10px;min-height:0;white-space:normal;line-height:1.3}#s-game .g-ww{margin-top:3px;gap:3px}#s-game .g-w .g-coin{width:12px;height:12px}
+@media(max-width:560px){#s-game .g-p td.n{font-size:26px}#s-game .g-p table{font-size:15px}}
 .dn{color:var(--k-text-2)}.at-tile.t-bad{border-left-color:var(--k-bad)}.at-tile.t-bad b{color:var(--k-bad)}.at-tile.t-warn{border-left-color:var(--k-border-2)}
 .tp-d i{background:#8A91A0!important}.at-bar i.c{background:#8A91A0}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
 @media(max-width:600px){table.k-stack,table.k-stack tbody,table.k-stack tr,table.k-stack td,table.k-stack th{display:block;width:auto;text-align:left}
