@@ -2348,3 +2348,9 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Ryan: "yes, merge and refresh" (after "will a merge and refresh reset and clean up..." and the check that the 542 projects come out the same: 0 differences).
 - Became: main carries all 318 Projects & land rows through the gates (266 new pl: rows, all held at a gate), the Rep status column, the refresh re-apply fix for released picks, and the same-day remove-then-redeal ledger fix (Durham) that stopped the 12-17 morning publish.
 - Lesson: a comparison harness that redirects a run's folder must redirect only its writes; mine hid the day's HubSpot contacts and showed 96 false differences.
+
+## 2026-12-17: One source of truth, the Builder Signal Master Data Table (process map thread)
+- Context: the v3 process map showed Radar leads, the Call List and Projects & land as three sources in Step 1.
+- Quote: "the future state is that Keenan drops one list of all projects, with all associated data, and it flows into the Signal Explorer, which becomes Step 1 and the one source of data for all builder permit market data... The Radar Leads, the Call List, etc were all short term uploads to identify the one master list of builder signals market data."
+- Quote: "I'm chosing A because I want the code and system prevent referencing \"call lists\" or radar leads or projects & land sources. Builder Signal Master Data Table\" is the source of truth. That Source of truth needs to align with the ledger."
+- Became: the System map v3 board shows Step 1 as the Builder Signal Master Data Table fed by Keenan's one list (interim uploads as one grey line). Not yet done, for the main trunk: retire the three source names in code and apps; put the 266 table rows that have no Project Ledger event on the ledger (628 of 894 are on it, 2026-12-17) and add a check that fails when the two differ.
