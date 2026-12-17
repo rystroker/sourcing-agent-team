@@ -1,6 +1,6 @@
 {
 "date": "2026-12-17",
-"built_at": "2026-12-17T22:55:21Z",
+"built_at": "2026-12-17T22:56:50Z",
 "rules_hash": "7c9c0534394d",
 "mode": "live",
 "leads": 803,
@@ -10,17 +10,16 @@
 "held: project": 64,
 "held: entity_named": 58,
 "held: address": 55,
-"held: not_financed": 19,
-"your approval": 18,
+"your approval": 19,
+"held: not_financed": 16,
 "held: allocated": 11,
+"waiting on homebuilder": 7,
 "waiting on homebuilder, not_financed": 7,
-"waiting on homebuilder": 6,
 "waiting on homebuilder, theirs": 5,
+"waiting on not_financed": 4,
 "Pool": 3,
 "Needs HubSpot": 2,
-"waiting on not_financed": 2,
-"waiting on theirs": 1,
-"paid lookup": 1
+"waiting on theirs": 1
 },
 "by_gate": {
 "entity_named": {
@@ -46,9 +45,9 @@
 "flag": 12
 },
 "not_financed": {
-"pass": 312,
-"flag": 89,
-"held": 402
+"pass": 313,
+"flag": 91,
+"held": 399
 },
 "theirs": {
 "flag": 257,
@@ -61,8 +60,7 @@
 },
 "paid_lookup": {
 "n/a": 798,
-"pass": 3,
-"wait": 1,
+"pass": 4,
 "flag": 1
 },
 "approval": {
@@ -28284,8 +28282,8 @@
 "id": "pl:S-37101-10148|CATES BUILDING INC",
 "builder": "CATES BUILDING INC",
 "project": "Maggie Way Ph 3C",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10148",
 "metro": "Raleigh",
@@ -28297,7 +28295,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"not_financed": "loan check loan intel",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -28322,8 +28320,8 @@
 "why": "6 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "flag",
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "pass",
@@ -28335,11 +28333,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -29427,8 +29425,8 @@
 "id": "pl:S-37183-10063|Upright Builders",
 "builder": "Upright Builders",
 "project": "Montvale",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37183-10063",
 "metro": "Raleigh",
@@ -29476,8 +29474,8 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
 "result": "wait",
@@ -33130,8 +33128,8 @@
 "id": "pl:S-37101-10210|HOMES BY DICKERSON INC",
 "builder": "HOMES BY DICKERSON INC",
 "project": "The Peninsula At Cattail Ph 2",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10210",
 "metro": "Raleigh",
@@ -33143,7 +33141,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"not_financed": "loan check loan intel",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -33168,8 +33166,8 @@
 "why": "10 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "flag",
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "pass",
@@ -33181,11 +33179,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -33658,8 +33656,8 @@
 "id": "pl:S-13117-00026|WD Thomas Homes",
 "builder": "WD Thomas Homes",
 "project": "Wild Rose",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-13117-00026",
 "metro": "Atlanta",
@@ -33672,7 +33670,6 @@
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -33697,8 +33694,8 @@
 "why": "12 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -33710,11 +33707,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
