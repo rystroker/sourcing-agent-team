@@ -2373,3 +2373,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-17 — Release counts only approvals that still pass
 - Ryan: "yes, merge the Release-count fix" (after "why does it say release 5 approvals" with 4 selected)
 - Became: the Signal Radar's Release button counts only approvals on rows the gates still pass; Silver Hill's Dec 16 approval (held at the lot-count gate) retracted under the same rule as SR Homes, Envision and Habitech.
+
+## 2026-12-17 — D-056: an undone approval is "Retracted" on the ledger
+- Ryan: "yes to 1" (option: record an undone approval as "Retracted")
+- Became: D-056; rules/lifecycle.json triage_decision allows "Retracted"; funnel.py writes it for any cleared decision. The 4 blank rows of 2026-12-17 stay as written.

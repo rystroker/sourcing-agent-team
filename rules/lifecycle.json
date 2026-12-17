@@ -57,7 +57,8 @@
    "outcomes": [
     "Approve",
     "Hold",
-    "Not a fit"
+    "Not a fit",
+    "Retracted"
    ]
   },
   "loan_check": {

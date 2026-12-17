@@ -85,7 +85,7 @@ def collect(date=None):
             out.append(_ev(_day(p), r.get("builder"), r.get("hubspot_id"), r.get("id"), "attached", r.get("where"), r.get("why"), src=rel(p)))
     for p in _runs("radar-triage.json", date):
         for x in json.load(open(p, encoding="utf-8")).get("docs", []):
-            out.append(_ev((x.get("at") or _day(p))[:10], x.get("builder"), None, x.get("id"), "triage_decision", x.get("decision"),
+            out.append(_ev((x.get("at") or _day(p))[:10], x.get("builder"), None, x.get("id"), "triage_decision", x.get("decision") or "Retracted",
                            actor="Ryan", src=rel(p)))
     names = {}
     for p in _runs("lead-triage.json", date):
