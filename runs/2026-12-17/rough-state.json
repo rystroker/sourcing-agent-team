@@ -36,6 +36,7 @@
   "no ranked candidates (call-list.csv missing or empty): nothing to fill"
  ],
  "inputs_sha256": {
+  "builder-history.csv": "071bf4c27b56d7c49b1d272a12914014e30885d1371557c58327e5838962bec6",
   "launch/engage-checks.json": "28d2e6ed3b4d765c7854b464047e34aad0a4ad8c56596357163ae8439c728f8f",
   "rough-activity-hubspot.csv": "e455786ab46d9e2a9f565c5f60e2172d9ea90b0cfdfb2bf3aa9cf6d71090f109"
  },

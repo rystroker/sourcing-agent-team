@@ -92,3 +92,5 @@ time_utc,app,version,artifact_version,sha256,commit,thread
 2026-12-16T22:47:10Z,gtm,auto,,0662bc4aa4af3ddc2d2f6608dd4315891acc581f221bbdb260c7717fdd9d3ac9,62fa0c7,recorded by the publish hook (scripts/ledger_hook.py)
 2026-12-16T22:47:15Z,reps,v216,1797461227-7a7a,d1220679f474752d8cbd8215beee718877e66149b7cff09b94cf6da66f12d1f3,62fa0c7,Data refresh
 2026-12-16T22:47:15Z,gtm,v166,1797461229-f502,0662bc4aa4af3ddc2d2f6608dd4315891acc581f221bbdb260c7717fdd9d3ac9,62fa0c7,Data refresh
+2026-12-17T12:46:09Z,reps,auto,,473065039614c37540c649d0b6b36d15c30bec511e4abfafcda7ce5062134588,3487bd1,recorded by the publish hook (scripts/ledger_hook.py)
+2026-12-17T12:46:23Z,reps,v217,1797511568-cb4b,473065039614c37540c649d0b6b36d15c30bec511e4abfafcda7ce5062134588,3487bd1,Data refresh

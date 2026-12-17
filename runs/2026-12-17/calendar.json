@@ -16,7 +16,7 @@
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
 "wins": "",
-"wins_pulled_at": "2026-12-17T10:38:46Z"
+"wins_pulled_at": "2026-12-17T12:43:00Z"
 },
 "reps": {
 "ben": {
@@ -28,7 +28,7 @@
 "wins": [
 {
 "kind": "engaged",
-"name": "Precision Custom Homes",
+"name": "PRECISION CUSTOM HOMES & RENOVATIONS",
 "hubspot_name": "Precision Custom Homes",
 "tracked": true
 }
@@ -42,9 +42,9 @@
 "wins": [
 {
 "kind": "engaged",
-"name": "Axhoj Enterprises",
+"name": "DESIGNER CONSTRUCTION",
 "hubspot_name": "Axhoj Enterprises",
-"tracked": false
+"tracked": true
 }
 ]
 },
@@ -104,13 +104,13 @@
 },
 {
 "kind": "engaged",
-"name": "Concept Eight",
+"name": "Concept 8 Llc",
 "hubspot_name": "Concept Eight",
 "tracked": true
 },
 {
 "kind": "engaged",
-"name": "Sangster Investments, LLC",
+"name": "Sangster Investments",
 "hubspot_name": "Sangster Investments, LLC",
 "tracked": true
 },
@@ -118,7 +118,7 @@
 "kind": "engaged",
 "name": "Level Up Contracting",
 "hubspot_name": "Level Up Contracting",
-"tracked": false
+"tracked": true
 }
 ]
 },
@@ -144,7 +144,7 @@
 "wins": [
 {
 "kind": "engaged",
-"name": "KINGER DEVELOPMENT & INVESTMENTS LLC",
+"name": "Kinger Homes",
 "hubspot_name": "KINGER DEVELOPMENT & INVESTMENTS LLC",
 "tracked": true
 }
@@ -158,7 +158,7 @@
 "wins": [
 {
 "kind": "engaged",
-"name": "Skyline Homes",
+"name": "Skyline Home Builders",
 "hubspot_name": "Skyline Homes",
 "tracked": true
 }
@@ -263,15 +263,9 @@
 "wins": [
 {
 "kind": "engaged",
-"name": "River North Real Estate Partners",
-"hubspot_name": "River North Real Estate Partners",
-"tracked": false
-},
-{
-"kind": "engaged",
 "name": "Exeter Building Company",
 "hubspot_name": "Exeter Building Company",
-"tracked": false
+"tracked": true
 }
 ]
 },
@@ -281,6 +275,12 @@
 "replies": 1,
 "meetings": 0,
 "wins": [
+{
+"kind": "engaged",
+"name": "River North Real Estate Partners",
+"hubspot_name": "River North Real Estate Partners",
+"tracked": false
+},
 {
 "kind": "engaged",
 "name": "Celestial Fund",
@@ -305,7 +305,7 @@
 "kind": "engaged",
 "name": "Giddens Homes",
 "hubspot_name": "Giddens Homes",
-"tracked": false
+"tracked": true
 },
 {
 "kind": "submitted",

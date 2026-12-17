@@ -17,16 +17,7 @@
   "engage": [],
   "engaged_effort": [],
   "facts": [],
-  "funnel": [
-   "Rough log: Giddens Homes (mike, 2026-12-14, exited) is in rough-state.json but not in the funnel log",
-   "Rough log: Massengill Design-Build (mike, 2026-12-01, exited) is in rough-state.json but not in the funnel log",
-   "Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, slot) is in rough-state.json but not in the funnel log",
-   "Rough log: PRECISION CUSTOM HOMES & RENOVATIONS (ben, 2026-12-01, exited) is in rough-state.json but not in the funnel log",
-   "Rough log: PRECISION CUSTOM HOMES & RENOVATIONS (ben, 2026-12-01, slot) is in the funnel log but not in rough-state.json",
-   "Rough log: Massengill Design-Build (mike, 2026-12-01, slot) is in the funnel log but not in rough-state.json",
-   "Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, removed) is in the funnel log but not in rough-state.json",
-   "Rough log: Giddens Homes (mike, 2026-12-14, slot) is in the funnel log but not in rough-state.json"
-  ],
+  "funnel": [],
   "gtm": [],
   "health": [],
   "health_time": [],
