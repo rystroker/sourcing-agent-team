@@ -592,6 +592,7 @@ if (!p.loan_check) { const n = document.createElement('p'); n.className = 'muted
 box.append(grid);
 td.append(box);
 }
+window.BXLive = {model: liveModel, detail: liveDetail};   // the one list's expanded rows reuse this record (make_gtm_app.explorer_table)
 function toggleLive(p) { BX.liveOpen = BX.liveOpen === p.row_id ? null : p.row_id; refresh('pagrid'); }
 dash.draw('pagrid', (el) => {
 if (BX.view !== 'p') return;
