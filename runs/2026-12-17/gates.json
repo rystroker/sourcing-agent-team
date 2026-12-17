@@ -5,13 +5,10 @@
 "leads": 542,
 "steps": {
 "held: timely": 278,
-"held: homebuilder": 142,
+"held: homebuilder": 145,
 "held: entity_named": 63,
 "your approval": 29,
-"held: project": 27,
-"waiting on homebuilder, theirs": 1,
-"waiting on homebuilder, project, theirs": 1,
-"waiting on homebuilder": 1
+"held: project": 27
 },
 "by_gate": {
 "entity_named": {
@@ -23,9 +20,9 @@
 "held": 278
 },
 "homebuilder": {
-"held": 256,
+"held": 259,
 "pass": 188,
-"flag": 98
+"flag": 95
 },
 "project": {
 "pass": 415,
@@ -1409,10 +1406,10 @@
 "id": "pi:10013949",
 "builder": "KOA Group Inc",
 "project": "Mason Garden Place",
-"step": "waiting on homebuilder, theirs",
-"sig": "entity_named+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "web: web lookup: no website found",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -1426,8 +1423,8 @@
 "why": "in the window, 1 days to typical first permit"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "pass",
@@ -1447,11 +1444,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: homebuilder, theirs"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -3514,10 +3511,10 @@
 "id": "pi_raleigh:13796712",
 "builder": "Matthew Winslow / Michael Moss group (Youngsville NC)",
 "project": "River Landing Subdivision Phase 1",
-"step": "waiting on homebuilder, project, theirs",
-"sig": "entity_named+ timely+ homebuilder? project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ timely+ homebuilderx project? not_financed+ theirs? contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "web: web lookup: no website found",
 "project": "product or stage to confirm",
 "theirs": "no exact parcel: near 2467 WEST RIVER RD, FRANKLINTON, Franklin County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -3532,8 +3529,8 @@
 "why": "plan approved 2026-11-04 (43 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "flag",
@@ -3553,11 +3550,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: homebuilder, project, theirs"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -7664,10 +7661,10 @@
 "id": "pi:1650324",
 "builder": "Rea Farms Construction",
 "project": "Rea Farms Major Infrastructure",
-"step": "waiting on homebuilder",
-"sig": "entity_named+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? approval- paid_lookup- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "web: web lookup: no website found",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7680,8 +7677,8 @@
 "why": "in the window, 70 days to typical approval"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "pass",
@@ -7701,11 +7698,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: homebuilder"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
