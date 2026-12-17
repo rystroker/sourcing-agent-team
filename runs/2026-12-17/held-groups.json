@@ -21,6 +21,13 @@
   "research": "Research a thread can do",
   "none": "Stays held"
  },
+ "source_labels": {
+  "keenan": "Keenan's sheet",
+  "county": "County record",
+  "elementix": "Elementix",
+  "web": "Web search"
+ },
+ "no_data": 14,
  "sections": [
   {
    "gate": "entity_named",
@@ -31,6 +38,11 @@
      "label": "No company named on the filing",
      "clears": "A lot deed records the buyer (D-054)",
      "who": "none",
+     "missing": "Who bought the lots or is building them",
+     "sources": [
+      "elementix",
+      "county"
+     ],
      "rows": [
       {
        "id": "pi:10111785",
@@ -802,6 +814,11 @@
      "label": "Outside the call window (Call List)",
      "clears": "A new filing or status change puts it back in the window",
      "who": "none",
+     "missing": "A newer filing or status change",
+     "sources": [
+      "county",
+      "keenan"
+     ],
      "rows": [
       {
        "id": "cl:S-37069-00077|AWB HOMES",
@@ -2202,6 +2219,11 @@
      "label": "Infill: no filing in its window",
      "clears": "A new filing for the builder, or a rep picks the infill builder",
      "who": "none",
+     "missing": "A new filing for this builder inside its window",
+     "sources": [
+      "county",
+      "keenan"
+     ],
      "rows": [
       {
        "id": "cl:S-37069-00084|Colebrooke Custom Homes",
@@ -3206,6 +3228,11 @@
      "label": "Stalled on the county record",
      "clears": "A rule that calls stalled projects (they may need capital to restart)",
      "who": "ryan",
+     "missing": "Why it stalled and who owns the lots now",
+     "sources": [
+      "elementix",
+      "county"
+     ],
      "rows": [
       {
        "id": "pl:S-13117-00008|Southwyck Homes",
@@ -3958,6 +3985,11 @@
      "label": "Already building: lots permitted or sold (Keenan's tab)",
      "clears": "Nothing: projects already building are not prioritized",
      "who": "none",
+     "missing": "Lots not yet permitted or sold (permit counts run low)",
+     "sources": [
+      "keenan",
+      "elementix"
+     ],
      "rows": [
       {
        "id": "pi:1449937",
@@ -4530,6 +4562,11 @@
      "label": "Already building: lots permitted",
      "clears": "Nothing: projects already building are not prioritized",
      "who": "none",
+     "missing": "Lots not yet permitted or sold (permit counts run low)",
+     "sources": [
+      "county",
+      "elementix"
+     ],
      "rows": [
       {
        "id": "pl:S-37119-00140|Copper Builders",
@@ -4994,6 +5031,11 @@
      "label": "Already building (stage on record)",
      "clears": "Nothing: projects already building are not prioritized",
      "who": "none",
+     "missing": "Lots still unbuilt",
+     "sources": [
+      "keenan",
+      "county"
+     ],
      "rows": [
       {
        "id": "pl:S-48491-00047|EHT OF TEXAS",
@@ -5338,6 +5380,11 @@
      "label": "Plat over 12 months old, nothing started",
      "clears": "A rule that widens the window for old plats, or a new filing",
      "who": "ryan",
+     "missing": "A lot takedown deed or first permit since the plat",
+     "sources": [
+      "elementix",
+      "county"
+     ],
      "rows": [
       {
        "id": "pl:S-13117-00104|David Patterson Homes",
@@ -5634,6 +5681,11 @@
      "label": "No date on record",
      "clears": "A filing or stage date on Keenan's sheet",
      "who": "keenan",
+     "missing": "A filing date (or the first lot deed date, est.)",
+     "sources": [
+      "county",
+      "elementix"
+     ],
      "rows": [
       {
        "id": "pl:S-13117-00112|Rockhaven Homes",
@@ -5834,6 +5886,11 @@
      "label": "Plat recorded, past the window",
      "clears": "A rule that widens the window, or a new filing",
      "who": "ryan",
+     "missing": "A lot takedown deed or first permit since the plat",
+     "sources": [
+      "elementix",
+      "county"
+     ],
      "rows": [
       {
        "id": "pi:12717170; pi:10113830",
@@ -6022,6 +6079,10 @@
      "label": "Land only: no plan or plat",
      "clears": "Ryan approves a land opener",
      "who": "ryan",
+     "missing": "A plan or plat filing on the land",
+     "sources": [
+      "county"
+     ],
      "rows": [
       {
        "id": "pl:land:cimarron-hills|Sitterle Homes",
@@ -6186,6 +6247,10 @@
      "label": "Plan approved over 12 months ago, no plat",
      "clears": "The plat on Keenan's sheet, if it recorded",
      "who": "keenan",
+     "missing": "The plat recording, or whether the plan expired",
+     "sources": [
+      "county"
+     ],
      "rows": [
       {
        "id": "x030027452b",
@@ -6237,6 +6302,11 @@
      "label": "Builder not confirmed (research done)",
      "clears": "The filing changes (D-049)",
      "who": "none",
+     "missing": "Evidence they build homes to sell",
+     "sources": [
+      "web",
+      "elementix"
+     ],
      "rows": [
       {
        "id": "pi:1449466",
@@ -7217,6 +7287,11 @@
      "label": "No website found (web check)",
      "clears": "A website found for the company, or a rule change on the web check",
      "who": "research",
+     "missing": "Evidence they build homes to sell",
+     "sources": [
+      "web",
+      "elementix"
+     ],
      "rows": [
       {
        "id": "pi:11529161",
@@ -7765,6 +7840,11 @@
      "label": "Web says not a homebuilder; Keenan says builder",
      "clears": "Keenan confirms the builder on his sheet",
      "who": "keenan",
+     "missing": "Which source is right",
+     "sources": [
+      "keenan",
+      "web"
+     ],
      "rows": [
       {
        "id": "pi:2709675",
@@ -7881,6 +7961,10 @@
      "label": "May not be a home builder",
      "clears": "Research confirms homes built to sell",
      "who": "research",
+     "missing": "Evidence they build homes to sell",
+     "sources": [
+      "web"
+     ],
      "rows": [
       {
        "id": "pi:1651123",
@@ -7925,6 +8009,11 @@
      "label": "Builder not on record",
      "clears": "The builder named on Keenan's sheet",
      "who": "keenan",
+     "missing": "The builder's name",
+     "sources": [
+      "keenan",
+      "county"
+     ],
      "rows": [
       {
        "id": "pi:1650722",
@@ -7945,6 +8034,8 @@
      "label": "Held name (rules)",
      "clears": "Nothing: a held name stays held",
      "who": "none",
+     "missing": "",
+     "sources": [],
      "rows": [
       {
        "id": "pi:10315729",
@@ -7972,6 +8063,11 @@
      "label": "Lot count not on record",
      "clears": "A lot count on Keenan's sheet (D-050)",
      "who": "keenan",
+     "missing": "The lot count",
+     "sources": [
+      "county",
+      "keenan"
+     ],
      "rows": [
       {
        "id": "pi:1452587",
@@ -8148,6 +8244,8 @@
      "label": "Not a home-building project",
      "clears": "Nothing: not single-family homes",
      "who": "none",
+     "missing": "",
+     "sources": [],
      "rows": [
       {
        "id": "pi:1666569",
@@ -8216,6 +8314,8 @@
      "label": "Not a development filing (Forsyth case type)",
      "clears": "Nothing: not a development filing (D-044)",
      "who": "none",
+     "missing": "",
+     "sources": [],
      "rows": [
       {
        "id": "pi:1451101",
@@ -8272,6 +8372,8 @@
      "label": "Under 5 lots",
      "clears": "Nothing: under the 5-lot buy box",
      "who": "none",
+     "missing": "",
+     "sources": [],
      "rows": [
       {
        "id": "pi:1451351",
@@ -8328,6 +8430,11 @@
      "label": "Project not named",
      "clears": "The project named on Keenan's sheet",
      "who": "keenan",
+     "missing": "The project name",
+     "sources": [
+      "keenan",
+      "county"
+     ],
      "rows": [
       {
        "id": "pi:1456659",

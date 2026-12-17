@@ -591,50 +591,53 @@ HX_CSS = ("#sx-held .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-held tab
           "#sx-held tr.hx-in>td{padding:0 0 8px 26px;background:var(--surface)}#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
           "#sx-held table.hx-p th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line);position:static}"
           "#sx-held table.hx-p td{padding:4px 8px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px}")
+          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
 
 
 def held_table(date):
-    """The Signal Explorer's Held view: every project the gates held, grouped by the holding gate and the shared reason,
-    with what clears each group and who can clear it (scripts/held_groups.py; D-047: fix groups, never one builder)."""
+    """The Signal Explorer's Held view: every project pushed back at a gate, grouped by the gate and the shared reason, with
+    the missing fact that could qualify it and where to find it (scripts/held_groups.py; Ryan, 2026-12-17: "a").
+    Groups no data would qualify fold into one closed row at the bottom (D-047: fix groups, never one builder)."""
     import held_groups as HG
     res = HG.load(date)
     if not res:
         return ""
     e = html.escape
-    G = [[s["label"], x["label"], x["clears"], x["who"],
+    G = [[s["label"], x["label"], x.get("missing", ""), x.get("sources", []),
           [[y["builder"], y["project"], y["market"], y["lots"], y["filed"], y["rep"], y["why"]] for y in x["rows"]]]
          for s in res["sections"] for x in s["groups"]]
-    W = res["who_labels"]
-    chips = ('<button type="button" class="chip" data-who="" aria-pressed="true">All<span class="n" data-wn=""></span></button>'
-             + "".join(f'<button type="button" class="chip" data-who="{k}" aria-pressed="false">{e(v)}<span class="n" data-wn="{k}"></span></button>' for k, v in W.items()))
+    SL = res.get("source_labels") or HG.SOURCES
+    chips = ('<button type="button" class="chip" data-src="" aria-pressed="true">All<span class="n" data-sn=""></span></button>'
+             + "".join(f'<button type="button" class="chip" data-src="{k}" aria-pressed="false">{e(v)}<span class="n" data-sn="{k}"></span></button>' for k, v in SL.items()))
     head = ('<th style="width:30%">Group</th><th class="num" style="width:8%">Projects</th>'
-            '<th style="width:40%">What clears it</th><th style="width:22%">Next step</th>')
-    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project that did not reach the Allocation Pool, grouped by the gate that holds it and the shared reason; Projects that passed every gate, and projects allocated to a rep (now or before, on the ledger) are left out. Fix a whole group, never one builder.">Held at a gate</h2>'
-            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Next step">' + chips + '</div>'
+            '<th style="width:38%">Missing fact that could qualify it</th><th style="width:24%">Where to find it</th>')
+    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project pushed back at a gate, grouped by the gate and the shared reason, with the missing fact that could qualify it. Projects that passed every gate, and projects allocated to a rep (now or before, on the ledger), are left out. Fix a whole group, never one builder.">Held at a gate</h2>'
+            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Where to find it">' + chips + '</div>'
             '<span class="hint">Click a group to see its projects.</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="hx-b"></tbody></table></div></section>'
             '<script>(()=>{const G=' + json.dumps(G, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
-            + ';const W=' + json.dumps(W) + ';const AP="Passed every gate: waiting at your approval";'
+            + ';const SL=' + json.dumps(SL) + ';'
             'const b=document.getElementById("hx-b"),n=document.getElementById("hx-n"),q=document.getElementById("f-q");'
-            'let mk="",who="";const open=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
-            'const wc=k=>k==="ryan"?"age-3":k==="keenan"?"hs-new":k==="research"?"hs-unc":"";'
+            'let mk="",src="",fin=false;const open=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
             'function rows(g){const t=(q&&q.value||"").trim().toLowerCase();return g[4].filter(r=>(!mk||r[2]===mk)&&(!t||(r[0]+" "+r[1]).toLowerCase().includes(t)))}'
-            'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g),u:new Set(g[4].map(y=>y[6])).size===1})).filter(x=>x.r.length);'
-            'const wn={"":0};V.forEach(x=>{wn[x.g[3]]=(wn[x.g[3]]||0)+x.r.length;wn[""]+=x.r.length});'
-            'document.querySelectorAll("#sx-held [data-wn]").forEach(s=>s.textContent=wn[s.dataset.wn]||0);'
-            'const S=V.filter(x=>!who||x.g[3]===who);let h="",gate="",tot=0;'
-            'const gt={};S.forEach(x=>gt[x.g[0]]=(gt[x.g[0]]||0)+x.r.length);'
-            'S.forEach(x=>{const g=x.g;tot+=x.r.length;if(g[0]!==gate){gate=g[0];h+=`<tr class="hx-gate"><td colspan="4">${E(gate)} · ${gt[gate]}${gate===AP?"":" held"}</td></tr>`}'
-            'const o=open.has(x.i);h+=`<tr class="hx-g" data-i="${x.i}" tabindex="0" aria-expanded="${o}"><td><span class="hx-c">▸</span> ${E(g[1])}</td><td class="num n">${x.r.length}</td>'
-            '<td class="clr">${E(g[2])}</td><td><span class="pill ${wc(g[3])}">${E(W[g[3]]||g[3])}</span></td></tr>`;'
+            'function grp(x){const g=x.g,o=open.has(x.i);let h=`<tr class="hx-g" data-i="${x.i}" tabindex="0" aria-expanded="${o}"><td><span class="hx-c">▸</span> ${E(g[1])}</td><td class="num n">${x.r.length}</td>'
+            '<td class="clr">${E(g[2]||"Nothing: outside the buy box")}</td><td>${g[3].map(k=>`<span class="pill hs-new">${E(SL[k]||k)}</span>`).join(" ")}</td></tr>`;'
             'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}</tr></thead><tbody>${'
-            'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}</tr>`).join("")}</tbody></table></td></tr>`});'
-            'const hd=S.filter(x=>x.g[0]!==AP).reduce((a,x)=>a+x.r.length,0);n.textContent=hd+" held · "+S.length+" groups · never allocated to a rep";'
+            'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}</tr>`).join("")}</tbody></table></td></tr>`;return h}'
+            'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g),u:new Set(g[4].map(y=>y[6])).size===1})).filter(x=>x.r.length);'
+            'const D=V.filter(x=>x.g[3].length),F=V.filter(x=>!x.g[3].length);'
+            'const sn={"":0};D.forEach(x=>{sn[""]+=x.r.length;x.g[3].forEach(k=>sn[k]=(sn[k]||0)+x.r.length)});'
+            'document.querySelectorAll("#sx-held [data-sn]").forEach(s=>s.textContent=sn[s.dataset.sn]||0);'
+            'const S=D.filter(x=>!src||x.g[3].includes(src));let h="",gate="",tot=0;'
+            'const gt={};S.forEach(x=>gt[x.g[0]]=(gt[x.g[0]]||0)+x.r.length);'
+            'S.forEach(x=>{tot+=x.r.length;if(x.g[0]!==gate){gate=x.g[0];h+=`<tr class="hx-gate"><td colspan="4">${E(gate)} · ${gt[gate]} held</td></tr>`}h+=grp(x)});'
+            'const fn=F.reduce((a,x)=>a+x.r.length,0);'
+            'if(fn&&!src){h+=`<tr class="hx-gate hx-fin" tabindex="0" aria-expanded="${fin}" style="cursor:pointer"><td colspan="4"><span class="hx-c">▸</span> No data would qualify these · ${fn} (outside the buy box)</td></tr>`;if(fin)F.forEach(x=>{h+=grp(x)})}'
+            'n.textContent=tot+" projects more data could qualify · "+S.length+" groups"+(fn&&!src?" · "+fn+" outside the buy box":"");'
             'b.innerHTML=h||`<tr class="none"><td colspan="4">No held project matches these filters.</td></tr>`}'
-            'b.addEventListener("click",ev=>{const r=ev.target.closest("tr.hx-g");if(!r)return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);draw()});'
-            'b.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("tr.hx-g")){ev.preventDefault();ev.target.click()}});'
-            'document.querySelectorAll("#sx-held [data-who]").forEach(c=>c.onclick=()=>{who=c.dataset.who;document.querySelectorAll("#sx-held [data-who]").forEach(o=>o.setAttribute("aria-pressed",String(o===c)));draw()});'
+            'b.addEventListener("click",ev=>{if(ev.target.closest("tr.hx-fin")){fin=!fin;draw();return}const r=ev.target.closest("tr.hx-g");if(!r)return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);draw()});'
+            'b.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("tr.hx-g,tr.hx-fin")){ev.preventDefault();ev.target.click()}});'
+            'document.querySelectorAll("#sx-held [data-src]").forEach(c=>c.onclick=()=>{src=c.dataset.src;document.querySelectorAll("#sx-held [data-src]").forEach(o=>o.setAttribute("aria-pressed",String(o===c)));draw()});'
             'const M=document.getElementById("metros");if(M)M.addEventListener("click",ev=>{const x=ev.target.closest(".chip");if(x){mk=x.dataset.metro||"";draw()}});'
             'if(q)q.addEventListener("input",draw);const r=document.getElementById("f-reset");if(r)r.addEventListener("click",()=>{mk="";setTimeout(draw)});'
             'draw()})();</script>')

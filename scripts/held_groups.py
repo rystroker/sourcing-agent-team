@@ -75,6 +75,34 @@ PATTERNS = [
     ("project", r"project not named", "Project not named",
      "The project named on Keenan's sheet", "keenan"),
 ]
+# Ryan, 2026-12-17 ("a"): the view answers "what data could qualify it". Per group: the missing fact and where it could come
+# from. Sources: keenan (Keenan's sheet), county (a county record), elementix (deeds, loans), web (a web search).
+# An empty source list = no data would qualify it (folded into one closed row).
+SOURCES = {"keenan": "Keenan's sheet", "county": "County record", "elementix": "Elementix", "web": "Web search"}
+DATA = {
+    "No company named on the filing": ("Who bought the lots or is building them", ["elementix", "county"]),
+    "Already building: lots permitted": ("Lots not yet permitted or sold (permit counts run low)", ["county", "elementix"]),
+    "Already building: lots permitted or sold (Keenan's tab)": ("Lots not yet permitted or sold (permit counts run low)", ["keenan", "elementix"]),
+    "Already building (stage on record)": ("Lots still unbuilt", ["keenan", "county"]),
+    "Infill: no filing in its window": ("A new filing for this builder inside its window", ["county", "keenan"]),
+    "Outside the call window (Call List)": ("A newer filing or status change", ["county", "keenan"]),
+    "Stalled on the county record": ("Why it stalled and who owns the lots now", ["elementix", "county"]),
+    "Plat over 12 months old, nothing started": ("A lot takedown deed or first permit since the plat", ["elementix", "county"]),
+    "Plat recorded, past the window": ("A lot takedown deed or first permit since the plat", ["elementix", "county"]),
+    "Plan approved over 12 months ago, no plat": ("The plat recording, or whether the plan expired", ["county"]),
+    "No date on record": ("A filing date (or the first lot deed date, est.)", ["county", "elementix"]),
+    "Land only: no plan or plat": ("A plan or plat filing on the land", ["county"]),
+    "No website found (web check)": ("Evidence they build homes to sell", ["web", "elementix"]),
+    "Builder not confirmed (research done)": ("Evidence they build homes to sell", ["web", "elementix"]),
+    "Web says not a homebuilder; Keenan says builder": ("Which source is right", ["keenan", "web"]),
+    "May not be a home builder": ("Evidence they build homes to sell", ["web"]),
+    "Builder unverified (name-only attach)": ("A tie between the builder and the site", ["elementix"]),
+    "Builder not on record": ("The builder's name", ["keenan", "county"]),
+    "Lot count not on record": ("The lot count", ["county", "keenan"]),
+    "Project not named": ("The project name", ["keenan", "county"]),
+    "Held name (rules)": ("", []), "Not a home-building project": ("", []),
+    "Not a development filing (Forsyth case type)": ("", []), "Under 5 lots": ("", []),
+}
 OTHER = ("Other", "Read the reasons in the group", "research")
 
 
@@ -120,7 +148,8 @@ def build(date, gates, table, pool):
             g = step[6:]
             why = (r.get("gates", {}).get(g) or {}).get("why") or (r.get("evidence") or {}).get(g) or ""
             lab, clears, who = classify(g, why)
-            grp = out.setdefault(g, collections.OrderedDict()).setdefault(lab, {"label": lab, "clears": clears, "who": who, "rows": []})
+            miss, src = DATA.get(lab, ("Read the reasons in the group", ["web"]))
+            grp = out.setdefault(g, collections.OrderedDict()).setdefault(lab, {"label": lab, "clears": clears, "who": who, "missing": miss, "sources": src, "rows": []})
             grp["rows"].append(dict(row, why=why))
         elif step == "your approval":   # passed every gate: not pushed back, so not in this view (Ryan, 2026-12-17)
             skipped["passed"] += 1
@@ -142,7 +171,7 @@ def build(date, gates, table, pool):
             "gates_rows": len(gates.get("rows", [])), "not_in_pool": sum(s["held"] for s in res) + skipped["passed"], "held": sum(s["held"] for s in res if s["gate"] != "approval"),
             "passed": skipped["passed"],
             "allocated_left_out": {"with a rep now": skipped["current"], "with a rep before": skipped["past"]},
-            "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "sections": res}
+            "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "source_labels": SOURCES, "no_data": sum(x["count"] for s in res for x in s["groups"] if not x["sources"]), "sections": res}
 
 
 def write(date):
@@ -203,6 +232,7 @@ def test():
     r = build("2026-01-01", g, t, {"rows": [{"lead_id": "b", "metro": "Raleigh", "lots": ""}]})
     S = {s["gate"]: s for s in r["sections"]}
     ok = r["not_in_pool"] == 4 and r["held"] == 3 and r["passed"] == 1 and r["allocated_left_out"]["with a rep now"] == 1 and [s["gate"] for s in r["sections"]] == ["timely", "project"]
+    ok &= S["timely"]["groups"][0]["sources"] == ["county", "elementix"] and all(k in DATA for k, *_ in [(p[2],) for p in PATTERNS])
     ok &= S["timely"]["groups"][0]["who"] == "none" and S["timely"]["groups"][0]["rows"][0]["market"] == "Houston"
     ok &= S["timely"]["groups"][0]["rows"][0]["rep"] == "Touched"
     ok &= {x["label"] for x in S["project"]["groups"]} == {"Lot count not on record", "Other"}
