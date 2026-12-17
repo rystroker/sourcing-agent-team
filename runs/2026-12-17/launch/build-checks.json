@@ -46,7 +46,12 @@
   "run_status": [],
   "schema": [],
   "scoreboard": [],
-  "standards": [],
+  "standards": [
+   "event Silver Hill Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)",
+   "event SR Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)",
+   "event Habitech Builders: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)",
+   "event ENVISION HOMES, LLC: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)"
+  ],
   "touches": [],
   "triage": [],
   "web": [],

@@ -31,7 +31,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
-| Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
+| Standards: events use the lifecycle's stages; field ownership current | FAIL | 4 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
@@ -56,6 +56,13 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
+
+## Standards: events use the lifecycle's stages; field ownership current
+
+- event Silver Hill Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+- event SR Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+- event Habitech Builders: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+- event ENVISION HOMES, LLC: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
 
 ## Publish gate
 
