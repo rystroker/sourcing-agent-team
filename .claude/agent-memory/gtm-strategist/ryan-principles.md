@@ -2352,3 +2352,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-17 — D-047 covers how a question is framed
 - Ryan: "I set a rule earlier that I don't want to make decisions on one single project" (after I asked him yes/no on fixing one Ready row, Durham Building Co).
 - Became: a defect found on one row is fixed as the pattern it breaks, and the question to Ryan names the pattern, never the row. Here: the engine now holds any row whose loan screen never ran (his rule, CLAUDE.md lever 2), on branch `claude/loan-screen-holds`.
+
+## 2026-12-17 — The ledger is the source of truth; allocated projects skip Ready (D-056)
+- Ryan (relayed by the Lead Verify Triage thread): "the ledger is the source of truth - it should be the source of truth". Asked directly whether projects the ledger shows as allocated skip Ready: "A: Skip Ready".
+- Became: the gate engine holds a project allocated to a rep (current or past, per the ledger) at "allocated"; stale Radar placements are dropped unless the lead is still approved. Engine, Lead gates page and Radar all read Ready 9 on 2026-12-17. On branch `claude/loan-screen-holds`, held for the next batch merge.
