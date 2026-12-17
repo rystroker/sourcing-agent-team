@@ -78,6 +78,10 @@ def evaluate(lead, ctx):
         out["address"] = ("pass", txt) if kind == "street" else ("pass", "coordinates only: " + txt) if kind == "coords" else \
             ("pass", "no house number: confirm the site with the builder (" + txt + ")") if kind == "nohouse" else \
             ("held", "no location on record (no street address or lat/long; returns when Keenan adds one)")
+        if out["address"][0] == "held" and ctx.get("rep_site_known"):
+            # Ryan, 2026-12-17 ("pass rep-confirmed projects"): the rep's Quick check confirmed the project and its stage
+            # and financing is not lined up: the rep knows the site
+            out["address"] = ("pass", "site known to the rep (" + ctx["rep_site_known"] + "); no location on record")
         if out["address"][0] == "pass" and ctx.get("address_flags"):
             out["address"] = ("pass", out["address"][1] + " · FLAG " + "; ".join(ctx["address_flags"]))
     # D-063 (Ryan, 2026-12-17, "stop the deed search, use lat/long for loan and parcel checks"; "A"): a row located only by
@@ -362,6 +366,39 @@ def best_location(*vals):
         next((k for k in ks if k[0] == "coords"), None) or (ks[0] if ks else ("none", "no address or lat/long"))
 
 
+_RC = {}
+
+
+def rep_confirmed(date):
+    """The rep's Quick checks (runs/<d>/launch/engage-checks.json) that confirm a project's site for the Address gate
+    (rules intake.gate_engine.rep_confirmed_site): project Right, stage Right or fixed to a stage before building, and
+    financing not one of financing_not."""
+    if date in _RC:
+        return _RC[date]
+    pj = os.path.join(ROOT, "runs", date, "launch", "engage-checks.json")
+    docs = [d.get("data", d) for d in (json.load(open(pj, encoding="utf-8")).get("docs", []) if os.path.exists(pj) else [])]
+    _RC[date] = [x for x in docs if confirms(x)]
+    return _RC[date]
+
+
+def confirms(x):
+    """A Quick check that confirms the site: rules intake.gate_engine.rep_confirmed_site."""
+    import gate_feedback as GF
+    RC = GE.get("rep_confirmed_site") or {}
+    return bool(RC) and (x.get("kind") or "check") == "check" and x.get("project_ok") in RC.get("project_ok", []) \
+        and x.get("stage_ok") in RC.get("stage_ok", []) and GF.label(x)[0] == "timely" and (x.get("financing") or "") not in RC.get("financing_not", [])
+
+
+def rep_site_known(date, builder, project, company_id=""):
+    """'<rep>, Quick check <date>' when a confirming Quick check matches this builder and project, else ''."""
+    import gate_feedback as GF
+    probe = {"builder": builder, "project": project, "company_id": company_id or ""}
+    for x in rep_confirmed(date):
+        if GF.match(x, [probe]):
+            return f"{str(x.get('rep', '')).title()}, Quick check {str(x.get('at', ''))[:10]}"
+    return ""
+
+
 def ranked_rows(date):
     """Every call-list row that is not a Radar lead (NL- codes are leads already; SE): ranked, next up, stale filing,
     unverified stage. The engine's timely gate decides; nothing reaches a rep around it."""
@@ -411,6 +448,7 @@ def ranked_results(date, APR, src=None, xs=None):
                "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False}
         SL = site_locations(date)
         ctx["location"] = best_location(SL.get("sc:" + x["site_code"] + "|" + x["builder"]), SL.get("sc:" + x["site_code"]) if x["site_code"] else None)
+        ctx["rep_site_known"] = rep_site_known(date, x["builder"], x["project"], cid)
         o, step = evaluate(x, ctx)
         out.append({"id": x["id"], "builder": x["builder"], "project": x["project"], "step": step, "sig": sig(o), "origin": x.get("origin", "ranked"),
                     "site_code": x["site_code"], "metro": x["metro"], "lots": x["lots"], "rank": x["rank"], "company_id": cid,
@@ -557,6 +595,7 @@ def run(date, write=True):
         cx = CONS.get(x["id"].split(";")[0]) or {}
         ctx["entity_names"] = [cx.get("builder_entity", ""), cx.get("land_deed_buyer", ""), cx.get("plat_pdf_owner", "") or r.get("plat_owner", "")]
         ctx["location"] = best_location((x.get("address") or r.get("address", ""), "", ""), (cx.get("address", ""), cx.get("lat", ""), cx.get("lon", "")))
+        ctx["rep_site_known"] = rep_site_known(date, x.get("builder", ""), x.get("project", ""), r.get("hubspot_id") or "")
         f_ = FS.get(x["id"]) or {}
         ctx["address_flags"] = address_flags(cx.get("lat", ""), cx.get("lon", ""), cx.get("county") or x.get("county", ""), f_)
         if (f_.get("area_checked_on") or "").strip():   # D-063: the map-area facts
@@ -677,6 +716,11 @@ def self_test():
     assert s_ == "your approval" and o_["not_financed"][1].startswith("map area") and o_["theirs"][1].startswith("map area")
     assert evaluate(P(), dict(C(contact="phone", location=("street", "1 Main St")), area={"loan": "LOAN IN PLACE"}))[1] == "your approval", "street rows keep their own checks"
     assert evaluate(P(), C(contact="phone", location=("none", "")))[1] == "held: address", "D-057: no location on record = held"
+    o_, s_ = evaluate(P(), C(contact="phone", location=("none", ""), rep_site_known="Ben, Quick check 2026-12-11"))
+    assert s_ == "your approval" and o_["address"][1].startswith("site known to the rep"), "rep-confirmed site passes, flagged"
+    qc = {"kind": "check", "project_ok": "Right", "stage_ok": "Right", "stage_ours": "Plan approved", "financing": "Not yet, still looking"}
+    assert confirms(qc) and not confirms(dict(qc, financing="Yes, lined up")) and not confirms(dict(qc, stage_ok="Not asked"))
+    assert not confirms(dict(qc, stage_ok="Fix", stage_fix="Building")) and not confirms(dict(qc, project_ok="Not theirs"))
     o_, s_ = evaluate(P(), C(contact="phone", location=("coords", "35.10000, -80.20000")))
     assert s_ == "your approval" and o_["address"][1].startswith("coordinates only"), "lat/long only passes, labeled"
     assert evaluate(P(builder=""), C(contact="phone", entity_names=["", "Acme Land LLC", ""]))[1] == "your approval", "a lot-deed buyer counts"
@@ -732,7 +776,7 @@ def self_test():
     assert old["gates"]["timely"]["result"] == "fail"
     bld = pl_lead({**row, "latest_loan_on": "2026-10-01"}, {"status": "dropped", "drop_reason": "homes_mostly_permitted", "drop_detail": "30 of 40", "lots_n": "40"}, dt.date(2026, 12, 16), {})
     assert bld["gates"]["timely"]["result"] == "fail"   # already building stays held
-    print("gates self-test: 41 passed")
+    print("gates self-test: 44 passed")
 
 
 def main():
