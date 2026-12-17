@@ -32,6 +32,68 @@
    "your approval": 19
   }
  },
+ "Lead gates page": {
+  "after": 5,
+  "as_of": "2026-12-17T23:03:05Z",
+  "by_gate": {
+   "address": {
+    "held": 68,
+    "pass": 735
+   },
+   "allocated": {
+    "held": 11
+   },
+   "approval": {
+    "pass": 6
+   },
+   "contact_on_file": {
+    "flag": 450,
+    "pass": 353
+   },
+   "enrolled": {},
+   "entity_named": {
+    "held": 58,
+    "pass": 745
+   },
+   "homebuilder": {
+    "flag": 170,
+    "held": 264,
+    "pass": 369
+   },
+   "hubspot": {
+    "flag": 3,
+    "pass": 3
+   },
+   "not_financed": {
+    "flag": 91,
+    "held": 399,
+    "pass": 313
+   },
+   "owner_set": {},
+   "paid_lookup": {
+    "flag": 1,
+    "pass": 4
+   },
+   "project": {
+    "flag": 12,
+    "held": 211,
+    "pass": 580
+   },
+   "theirs": {
+    "flag": 257,
+    "held": 3,
+    "pass": 543
+   },
+   "timely": {
+    "held": 443,
+    "pass": 360
+   }
+  },
+  "passed": 17,
+  "projects": 803,
+  "ready": 19,
+  "rules_hash": "7c9c0534394d"
+ },
  "Signal Radar": {
   "as_of": "2026-12-17T23:03:05Z",
   "ready": 19,
