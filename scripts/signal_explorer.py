@@ -191,8 +191,9 @@ def inputs(date, gates_path=None):
     calls = list(csv.DictReader(open(cp, encoding="utf-8"))) if os.path.exists(cp) else []
     gp = gates_path or os.path.join(rd, "gates.json")
     G = json.load(open(gp, encoding="utf-8"))["rows"] if os.path.exists(gp) else []
-    rp = os.path.join(rd, "rough-state.json")
-    rough = json.load(open(rp, encoding="utf-8")) if os.path.exists(rp) else {}
+    import glob as _g   # the morning run builds the Pool before rough.py writes today's view: read the newest on or before today
+    _rp = sorted(p for p in _g.glob(os.path.join(ROOT, "runs", "*", "rough-state.json")) if p.split(os.sep)[-2] <= date)
+    rough = json.load(open(_rp[-1], encoding="utf-8")) if _rp else {}
     fun = [e for e in csv.DictReader(open(FUNNEL, encoding="utf-8")) if e.get("ts", "") <= date] if os.path.exists(FUNNEL) else []
     company = lambda b, h="": REG.best_company(name=b, hubspot_id=h or None) or h or ""
     return leads, calls, G, rough, fun, PL.bid, company, nl_code, rep_signals(date, PL.bid)
