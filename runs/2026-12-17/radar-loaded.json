@@ -24,6 +24,24 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
+"id": "pi:10022365",
+"builder": "Adeo Homes LLC",
+"project": "Braeswood Park Estate",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-B8F7951C",
+"builder_on_board": "Adeo Homes",
+"hubspot": {
+"company_id": "62907190587",
+"lead_id": "615910592844",
+"missing": []
+}
+},
+{
 "id": "pi:10022686",
 "builder": "SFA Caywood No 2 LLC",
 "project": "Caywood Park replat no 1",
@@ -33,6 +51,24 @@
 "web": "hold",
 "where": "Radar",
 "why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi:10024355",
+"builder": "Marbella Homes LLC (Nidal Abuata)",
+"project": "Winzer Heights",
+"loan": "UNCLEAR",
+"lender": "Prosperity Bank",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-C6C9795D",
+"builder_on_board": "Marbella Homes",
+"hubspot": {
+"company_id": "35140590456",
+"lead_id": "615623467302",
+"missing": []
+}
 },
 {
 "id": "pi:10025658",
@@ -171,6 +207,17 @@
 ]
 },
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:1674735",
+"builder": "Keystone Custom Homes (Evans Coghill Homes)",
+"project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
+"loan": "ENTITY MATCH",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Needs contact",
+"why": "approved, loan check ENTITY MATCH; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup"
 },
 {
 "id": "pi:1675468",
@@ -342,6 +389,24 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
+"id": "pi_raleigh:1454113",
+"builder": "Marquis Homes / Snyder Hankins Custom Homes",
+"project": "Averette Reserve Subdivision",
+"loan": "NO DATA",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check NO DATA",
+"site_code": "NL-22B19152",
+"builder_on_board": "Marquis Homes / Snyder Hankins Custom Homes",
+"hubspot": {
+"company_id": "62906387557",
+"lead_id": "615910592845",
+"missing": []
+}
+},
+{
 "id": "pi_raleigh:14880695",
 "builder": "Robuck Homes",
 "project": "Summerdale II",
@@ -466,6 +531,34 @@
 ]
 },
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:477677",
+"builder": "JS Development / Envision Homes group (Raleigh)",
+"project": "Randall Farms Subdivision",
+"loan": "CLEAR",
+"lender": "land loans only: Providence Bank $4,507,100 and Metrolina Funding 1 $1,000,000 (JS Development Co LLC), both purchase loans on farm land",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: possible duplicate: Envision Homes 30377209750 (owner Ben; shares principals per Verify facts); Ryan to decide link vs new company",
+"site_code": "NL-E199417D",
+"builder_on_board": "JS Development / Envision Homes group",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Ryan: link or new",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
 },
 {
 "id": "pi_raleigh:484236",
