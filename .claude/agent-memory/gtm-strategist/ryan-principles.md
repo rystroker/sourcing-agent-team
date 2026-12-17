@@ -2395,3 +2395,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: MVP/MSP definition on Ryan's 6-stage framework (Define capability → Prototype → Minimum viable → Minimum scalable → Minimum lovable → Best in market). Asked: what must the MVP prove, A the list works (pull-through) or B the volume works (output).
 - Quote: "the goal is output - and we need to determine a number to what that number needs to be given our 2027 plan"
 - Became: the MVP goal is output. The number is read from Justin's 2027 budget model (Sourcing and Funnel tabs, read 2026-12-17): deals sourced 20 a month in Q1-27, 45 Q2, 55 Q3, 60 Q4 (540 in FY2027); capacity 10 deals a month per effective sourcer. Proposed (not yet decided): MVP bar = 20 a month from 2 reps (10 each) by Q1-27; MSP = 60 a month from 6 effective sourcers by Q4-27. Open: whether a model "deal sourced" = a HubSpot Project submission (New Submission).
+
+## 2026-12-17: A deal sourced = a Project submission = the AOS Project Summary filled (D-057; MVP/MSP thread)
+- Quote: "yes, deal sourced means a Project submission - meaning the rep is able to: fill in the "Project Summary/Overview" fields/page in AOS. This is the minimum set of info Gavin needs to share the opportunity out to Capital. (high level info: market, product request type, etc.)"
+- Context: screenshot of AOS ECH_OldfieldTHPhases2&3_COLA (New Submission): Project summary with four cards, Project, Product, Sponsor, Financing request; "When every row is filled, it's ready to send."
+- Became: D-057. The 2027 plan's 540 deals sourced are Project submissions; MVP output bar 20 a month (2 reps) by Q1-27, MSP 60 a month by Q4-27 (proposed). Open: which Project Summary fields are required (all rows, or a minimum set).
