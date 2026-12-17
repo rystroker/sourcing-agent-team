@@ -793,9 +793,17 @@ def radar_page(date=None):
             idx = idx.replace('<section class="gsec" id="plive-keenan"', hsec + '<section class="gsec" id="plive-keenan"', 1)
             import held_groups as HG
             tot = HG.load(date)["held"]
+            # Ryan, 2026-12-17: "Move the Held at Gate tab to the first, far left, then show 'all Leads' then 'all Builders'",
+            # Held opens first, and the "How stages, stalled" explainer is removed
+            bb = '<button class="tab" role="tab" type="button" data-view="b" aria-selected="true">Builders</button>'
             btn = '<button class="tab" role="tab" type="button" data-view="p" aria-selected="false">Projects</button>'
-            assert idx.count(btn) == 1, "Signal Explorer: the Projects tab button moved; the Held tab cannot be added"
-            idx = idx.replace(btn, btn + f'\n<button class="tab" role="tab" type="button" data-view="h" aria-selected="false">Held at a gate ({tot})</button>', 1)
+            assert idx.count(btn) == 1 and idx.count(bb) == 1, "Signal Explorer: the view buttons moved; the Held tab cannot be added"
+            idx = idx.replace(bb + "\n" + btn, f'<button class="tab" role="tab" type="button" data-view="h" aria-selected="true">Held at a gate ({tot})</button>\n'
+                              + btn.replace(">Projects<", ">All Leads<") + "\n" + bb.replace('"true"', '"false"').replace(">Builders<", ">All Builders<"), 1)
+            assert 'data-view="h"' in idx, "Signal Explorer: Builders and Projects buttons are no longer adjacent"
+            idx, nd = re.subn(r'<details class="legend" id="definitions">.*?</details>', "", idx, count=1, flags=re.S)
+            assert nd == 1, "Signal Explorer: the How stages explainer moved"
+            tail += "\n<script>try{const h=document.querySelector('#vsw .tab[data-view=h]');if(h)h.click()}catch(_){}</script>"
             for a, b in HX_PATCH:
                 assert code.count(a) == 1, "Signal Explorer: setView changed; Held patch missing: " + a
                 code = code.replace(a, b)
@@ -1240,7 +1248,7 @@ def build(date, out_dir=None):
     hidden = {"gtm", "flow"}
     labels = {m: l for m, l, _ in mods_def}
     nav = "".join(A.nav_link(m, labels[m]) for m in order if m in labels) + "".join(A.nav_link(m, l) for m, l, _ in mods_def if m not in order and m not in hidden)
-    boot = ('{show(location.hash.slice(1)||"gtm");scrollTo(0,0)}\n'
+    boot = ('{show(location.hash.slice(1)||"explorer");scrollTo(0,0)}\n'   # Ryan, 2026-12-17: open on the Signal Explorer
             'addEventListener("hashchange",()=>requestAnimationFrame(()=>scrollTo(0,0)));')  # a tab id can match an element id (the Radar's #radar)
     page = ("<meta charset=\"utf-8\">\n<title>GTM Strategist</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
             "\n<style>" + "\n".join(css).replace("</", "<\\/") + "</style>\n"

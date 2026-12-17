@@ -1,19 +1,32 @@
 {
  "date": "2026-12-17",
- "source": "runs/2026-12-17/gates.json (gate engine, the ledger's qualified event); data/signal-explorer/projects.csv",
- "gates_rows": 803,
- "not_in_pool": 669,
- "held": 669,
+ "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
+ "as_of": "2026-12-17",
+ "rules_hash": "f0947b14dfc7",
+ "steps": {
+  "held: homebuilder": 141,
+  "held: entity_named": 63,
+  "Pool": 3,
+  "held: project": 54,
+  "held: address": 55,
+  "held: timely": 428,
+  "Needs HubSpot": 2,
+  "held: not_financed": 51,
+  "held: allocated": 9
+ },
+ "gates_rows": 806,
+ "not_in_pool": 670,
+ "held": 670,
  "passed": 0,
  "allocated_left_out": {
-  "with a rep now": 79,
+  "with a rep now": 81,
   "with a rep before": 50
  },
  "by_who": {
   "Keenan's sheet data": 30,
   "A rule change (Ryan)": 44,
   "Research a thread can do": 78,
-  "Stays held": 517
+  "Stays held": 518
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -22,7 +35,6 @@
   "none": "Stays held"
  },
  "source_labels": {
-  "keenan": "Keenan adds it to his sheet",
   "county": "Look up the county filing",
   "elementix": "Elementix deed or loan search",
   "web": "Web search on the builder",
@@ -1201,7 +1213,7 @@
   {
    "gate": "timely",
    "label": "Timely",
-   "held": 358,
+   "held": 359,
    "groups": [
     {
      "label": "Outside the call window (Call List)",
@@ -1209,8 +1221,7 @@
      "who": "none",
      "missing": "A newer filing or status change",
      "sources": [
-      "county",
-      "keenan"
+      "county"
      ],
      "rows": [
       {
@@ -2614,8 +2625,7 @@
      "who": "none",
      "missing": "A new filing for this builder inside its window",
      "sources": [
-      "county",
-      "keenan"
+      "county"
      ],
      "rows": [
       {
@@ -2658,6 +2668,18 @@
        "id": "cl:S-37183-05082|Poythress Construction Co., Inc.",
        "builder": "Poythress Construction Co., Inc.",
        "project": "Summerlin Estates",
+       "market": "",
+       "lots": "",
+       "filed": "",
+       "stage": "",
+       "rep": "",
+       "origin": "ranked",
+       "why": "call window: infill (infill: no filing in its window)"
+      },
+      {
+       "id": "cl:S-48491-00258|Risewell Homes",
+       "builder": "Risewell Homes",
+       "project": "Bluffview",
        "market": "",
        "lots": "",
        "filed": "",
@@ -3615,7 +3637,7 @@
        "why": "call window: infill (infill: no filing in its window)"
       }
      ],
-     "count": 83
+     "count": 84
     },
     {
      "label": "Already building: lots permitted or sold (Keenan's tab)",
@@ -3623,7 +3645,6 @@
      "who": "none",
      "missing": "Lots not yet permitted or sold (permit counts run low)",
      "sources": [
-      "keenan",
       "elementix"
      ],
      "rows": [
@@ -4597,7 +4618,6 @@
      "who": "none",
      "missing": "Lots still unbuilt",
      "sources": [
-      "keenan",
       "county"
      ],
      "rows": [
@@ -7155,7 +7175,6 @@
      "who": "keenan",
      "missing": "Which source is right",
      "sources": [
-      "keenan",
       "web"
      ],
      "rows": [
@@ -7310,7 +7329,6 @@
      "who": "keenan",
      "missing": "The builder's name",
      "sources": [
-      "keenan",
       "county"
      ],
      "rows": [
@@ -7664,8 +7682,7 @@
      "who": "keenan",
      "missing": "The lot count",
      "sources": [
-      "county",
-      "keenan"
+      "county"
      ],
      "rows": [
       {
@@ -7949,7 +7966,6 @@
      "who": "keenan",
      "missing": "The project name",
      "sources": [
-      "keenan",
       "county"
      ],
      "rows": [
