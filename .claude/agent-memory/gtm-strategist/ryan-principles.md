@@ -2348,3 +2348,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Ryan: "yes, merge and refresh" (after "will a merge and refresh reset and clean up..." and the check that the 542 projects come out the same: 0 differences).
 - Became: main carries all 318 Projects & land rows through the gates (266 new pl: rows, all held at a gate), the Rep status column, the refresh re-apply fix for released picks, and the same-day remove-then-redeal ledger fix (Durham) that stopped the 12-17 morning publish.
 - Lesson: a comparison harness that redirects a run's folder must redirect only its writes; mine hid the day's HubSpot contacts and showed 96 false differences.
+
+## 2026-12-17 — D-047 covers how a question is framed
+- Ryan: "I set a rule earlier that I don't want to make decisions on one single project" (after I asked him yes/no on fixing one Ready row, Durham Building Co).
+- Became: a defect found on one row is fixed as the pattern it breaks, and the question to Ryan names the pattern, never the row. Here: the engine now holds any row whose loan screen never ran (his rule, CLAUDE.md lever 2), on branch `claude/loan-screen-holds`.
