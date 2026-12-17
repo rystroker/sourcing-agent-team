@@ -1,0 +1,4 @@
+Record ID [hs_object_id]	Activity date [hs_timestamp]	Call Title [hs_call_title]	Activity assigned to [hubspot_owner_id]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]	Company [hs_object_id]
+84463046542	2025-07-28	Call with Ben Russell	Ben Conte (404745642)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	39090660132
+83615751599	2025-07-17	Call with Ben Russell	Ben Conte (404745642)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	39090660132
+63587701251	2024-10-31	Call with Ben Russell	Ben Conte (404745642)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	39090660132

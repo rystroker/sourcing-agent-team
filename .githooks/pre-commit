@@ -5,4 +5,8 @@
 cd "$(git rev-parse --show-toplevel)" || exit 0
 out=$(python3 -I lib/pii.py --clean-staged 2>&1) || true
 [ -n "$out" ] && echo "$out" >&2
+# Ryan, 2026-12-16 ("yes, execute all five changes"): a staged run-status.md without its APPS line gets it from the
+# publish ledger (scripts/run_status.py); never blocks a commit.
+out=$(python3 -I scripts/run_status.py --fix-staged 2>&1) || true
+[ -n "$out" ] && echo "$out" >&2
 exit 0

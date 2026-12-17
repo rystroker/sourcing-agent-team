@@ -27,8 +27,14 @@ One protocol, for every thread:
 7 publish both apps in one response, from runs/<d>/launch/ (tool_guard refuses an app publish with a pull over 2 h old,
          a hand-edited build, or an override without Ryan's words: D-036)
 7a record python3 -I scripts/publish_ledger.py --record --app gtm|reps --file <published html> --version vN --thread <name>
+         (the PostToolUse hook scripts/ledger_hook.py also records it the moment the publish succeeds; Ryan, 2026-12-16)
 8 push   commit runs/<d>/launch/* and data/publish-ledger.csv to main at once, message "republished (vN / vM)"
 ```
+
+## No hand edits to the Rough or the picks (Ryan, 2026-12-16: "way too much iteration"; one-door plan)
+- No thread edits `runs/<d>/rough-state.json`, the funnel log's Rough records or the GTM `picks` db by hand. Slots change
+  only through `rough.py`, `load_picks.py` and `rough_remove.py`; a builder that fails a gate does not progress (D-047).
+- A Pool or Rough problem is fixed in the code that caused it, never on the one builder (plan: one door, `pool.json`).
 
 ## One writer per app (Ryan, 2026-12-14)
 The Radar edits at 19:42Z and 19:52Z on Dec 14 came from the Claude chat on the GTM app page itself: it edited and

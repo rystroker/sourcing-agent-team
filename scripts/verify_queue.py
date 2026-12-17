@@ -22,7 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 STORE = os.path.join(ROOT, "data", "verify", "facts.csv")
 FACT_COLS = ["id", "builder", "loan_result", "hs_lifecycle", "hs_owner", "hs_engaged", "hs_lost_deal", "hs_owner_left",
-             "builder_role", "product", "stage_is_plan_or_plat", "lots_found", "has_contact", "source"]
+             "builder_role", "product", "stage_is_plan_or_plat", "lots_found", "has_contact", "source",
+             "lots_checked_on"]   # lots_checked_on: the day the plat / agenda / portal search for a lot count ran (D-049)
 PARCEL_COLS = ["parcel_id", "parcel_match", "owner_name", "owner_type", "owner_entity_id", "owner_people", "owner_since", "deed_url",
                "parcel_address", "checked_on"]   # gate 3: written by the parcel pull, never with the facts above
 COLS = FACT_COLS + ["fingerprint", "gathered_on"] + PARCEL_COLS
@@ -32,6 +33,8 @@ TODO_COLS = ["id", "builder", "project", "county", "metro", "stage", "date", "lo
 
 
 def fingerprint(r):
+    # the filing as Keenan's sheet has it: a lot count our research filled in (lots_source, D-045) is not a filing change
+    r = dict(r, lots="") if str(r.get("lots_source") or "").startswith("our") else r
     s = "|".join(str(r.get(k) or "").strip().lower() for k in ("builder", "stage", "date", "lots", "address"))
     return hashlib.md5(s.encode()).hexdigest()[:12]
 

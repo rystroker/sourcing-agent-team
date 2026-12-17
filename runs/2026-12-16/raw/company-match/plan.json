@@ -2,14 +2,36 @@
  "date": "2026-12-16",
  "since": "2026-11-24",
  "builders": {
+  "Accent Homes": [
+   "42473555539"
+  ],
+  "Almont Homes": [
+   "31416043383"
+  ],
   "America Intownhomes": [
    "59044887659"
+  ],
+  "Arcada Homes LLC": [
+   "31377376517"
   ],
   "Arthur Rutenberg Homes franchise": [
    "56005535671"
   ],
+  "Arthur Rutenberg Homes franchise (Monterey Bay Construction)": [
+   "56005535671"
+  ],
   "Ascot Homes": [
    "33759721627"
+  ],
+  "Avencia Homes": [
+   "31441194403"
+  ],
+  "BRANDYWINE HOMES INC": [
+   "20360460341",
+   "55322153390"
+  ],
+  "BRICKLAND HOMES": [
+   "35137607292"
   ],
   "BUILD RALEIGH, LLC": [
    "61846616676"
@@ -17,27 +39,76 @@
   "Baker Residential": [
    "60502219407"
   ],
+  "Bayway Homes": [
+   "31360553086"
+  ],
+  "Beechwood Organization (Beechwood Homes)": [
+   "56009523585"
+  ],
   "Ben Stout Construction": [
    "29284564405"
   ],
   "Better Path Homes": [
    "39089794081"
   ],
+  "Beverly Homes": [
+   "35369720471"
+  ],
+  "Blackburn Group Llc": [
+   "20360486456"
+  ],
+  "Broadstreet Homes": [
+   "22164230312"
+  ],
+  "Brookline Homes": [
+   "22273101139"
+  ],
+  "CARROLL CONSTRUCTION HOMES": [
+   "56017910869"
+  ],
+  "CATES BUILDING INC": [
+   "30623722333"
+  ],
   "CLEAR CONSTRUCTION GROUP": [
+   "62356544839"
+  ],
+  "CLEAR CONSTRUCTION GROUP LLC": [
    "62356544839"
   ],
   "CMC Enterprises": [
    "20622672555"
   ],
+  "Caledonia Builders": [
+   "35623744038"
+  ],
   "Caruso Homes": [
    "21136298077"
+  ],
+  "Chesapeake Homes": [
+   "39090536746",
+   "42404684624"
   ],
   "City Choice Homes": [
    "36267256757"
   ],
+  "Clarity Homes": [
+   "30644139795"
+  ],
+  "Clark Wilson Builder": [
+   "31348039971"
+  ],
+  "Classica Homes": [
+   "56025948970"
+  ],
   "Concept 8 Llc": [
    "29863267955",
    "39089794103"
+  ],
+  "Contempo Builder": [
+   "35461790834"
+  ],
+  "Copper Builders": [
+   "22288524114"
   ],
   "Cross Custom Homes": [
    "31664329076"
@@ -46,8 +117,14 @@
    "61846618006"
   ],
   "DIO Custom Homes": [],
+  "DSLD Homes": [
+   "18925512234"
+  ],
   "DURHAM BUILDING CO LLC": [
    "61846616928"
+  ],
+  "Dunhill Builders (DH Homes)": [
+   "35140277872"
   ],
   "Evans Coghill Homes": [],
   "Exeter Building Company": [
@@ -56,17 +133,70 @@
   "Family Building Company": [
    "55592634253"
   ],
+  "First America Homes": [
+   "31375308352"
+  ],
+  "Fitch Creations": [
+   "29955689475"
+  ],
+  "Fleming Homes": [
+   "17254275469"
+  ],
   "Four Corners of Charlotte": [
    "17254256248"
+  ],
+  "GARMAN HOMES LLC": [
+   "19100250774"
+  ],
+  "GFO Home": [
+   "42424830531"
+  ],
+  "GLENWOOD HOMES LLC": [
+   "20160864516",
+   "42505302695"
+  ],
+  "GRAND TRADITION LLC": [
+   "20622621325"
   ],
   "Giddens Homes": [
    "62640898333"
   ],
+  "Gracepoint Homes": [
+   "35147584072"
+  ],
+  "Grand Tradition": [
+   "20622621325"
+  ],
+  "Grand living Homes": [
+   "22290319017"
+  ],
+  "Greybrook Homes": [
+   "22415274608"
+  ],
+  "H & H Homes": [
+   "30625519133"
+  ],
+  "HHHunt": [
+   "21134891134"
+  ],
+  "HOMES BY DICKERSON INC": [
+   "56009678410"
+  ],
   "Heaven Dream Homes": [
    "62356546982"
   ],
+  "Heritage Homes (Lake Jackson)": [
+   "29996392760",
+   "42418791082"
+  ],
+  "Homes by Christopher": [
+   "29213116252"
+  ],
   "Hopper Communities": [
    "20360293642"
+  ],
+  "ICG Homes, LLC": [
+   "31195592889"
   ],
   "Impression Homes": [
    "17254236760",
@@ -74,18 +204,72 @@
    "62356610688",
    "62362748263"
   ],
+  "Impression Homes (Charlotte NC)": [
+   "17254236760",
+   "44952823968",
+   "62356610688",
+   "62362748263"
+  ],
+  "J Fuller Homes": [
+   "42494312223"
+  ],
+  "J. Patrick Homes": [
+   "39314243106"
+  ],
   "JR Homes": [
+   "31650454351",
+   "62356597011"
+  ],
+  "JR Homes of North Carolina": [
    "31650454351",
    "62356597011"
   ],
   "JSJ Builders": [
    "29214346911"
   ],
+  "JW Collection": [
+   "56468437158"
+  ],
+  "Jamestown Estate Homes": [
+   "31410458186"
+  ],
+  "Jones Homes Usa": [
+   "29145542545"
+  ],
+  "KM Homes": [
+   "29263974914",
+   "42427500560"
+  ],
+  "Ken Harvey Homes, L.L.C.": [
+   "29668424192"
+  ],
+  "Kendall Homes": [
+   "31360553079"
+  ],
+  "Key Builders Inc": [
+   "29963107253"
+  ],
+  "Kinger Development Group (Kinger Homes)": [
+   "20360324871"
+  ],
   "Kinger Homes": [
    "20360324871"
   ],
+  "Knotts Builders": [
+   "35664426868"
+  ],
   "LAMCO CUSTOM BUILDERS": [
    "62356545638"
+  ],
+  "LAMCO CUSTOM BUILDERS LLC": [
+   "62356545638"
+  ],
+  "LAWRENCE HOMES": [
+   "17254339714"
+  ],
+  "LEGACY CUSTOM HOMES INC": [
+   "56006155853",
+   "60776787811"
   ],
   "LEMA Properties": [
    "62509833093"
@@ -93,19 +277,56 @@
   "Level Up Contracting": [
    "62247088476"
   ],
+  "Linnane Homes": [
+   "43834258358"
+  ],
+  "MTY Builders": [
+   "19797255012"
+  ],
+  "MX4 Real Estate & Investments Group": [
+   "62356546316"
+  ],
   "MX4 Real Estate & Investments Group / MX4 Construction": [
    "62356546316"
   ],
   "Mangum Design-Build": [
-   "62640651127"
+   "62640651127",
+   "62792797277"
+  ],
+  "Marbella Homes LLC": [
+   "35140590456"
   ],
   "Massengill Design-Build": [
    "30631757861"
+  ],
+  "McKee Homes": [
+   "19100356782"
+  ],
+  "McKinley Homes": [
+   "60369826655"
+  ],
+  "Mcgee Huntley": [
+   "29948915298"
+  ],
+  "Meeting Street Homes & Communities": [
+   "56024413615"
+  ],
+  "Megatel Homes": [
+   "30472702601"
+  ],
+  "MileStone Community Builders": [
+   "31378098813"
   ],
   "NEW HOME INC": [
    "19238114686"
   ],
   "NEW HOME INC LLC": [
+   "19238114686"
+  ],
+  "Nest Homes": [
+   "18645337987"
+  ],
+  "New Home Inc": [
    "19238114686"
   ],
   "Newmark Homes": [
@@ -114,27 +335,94 @@
   "Niblock Homes": [
    "55605177865"
   ],
+  "North State Development (with Madison Simmons Homes & Communities)": [
+   "56463451251"
+  ],
   "Northway Homes": [
    "29285186464"
+  ],
+  "Nova Triad Homes": [
+   "55895723671"
   ],
   "Olympia & Wright Homes": [
    "20564796596"
   ],
+  "P & C Homes LLC": [
+   "28880985392"
+  ],
+  "PINNACLE HOMES USA": [
+   "39090660132"
+  ],
+  "PINNACLE HOMES USA LLC (owner is the builder)": [
+   "39090660132"
+  ],
   "PRECISION CUSTOM HOMES & RENOVATIONS": [
    "31197305698"
+  ],
+  "Pacesetter Homes": [
+   "39337849150"
   ],
   "Partners in Building": [
    "35134229784"
   ],
+  "Patrick Malloy Communities": [
+   "31646004056"
+  ],
+  "Peachtree Residential": [
+   "36239636764"
+  ],
+  "Peltier Builders": [
+   "36529752458"
+  ],
   "Phil Stone Homes": [
    "62356578854"
+  ],
+  "Pinnacle Homes USA": [
+   "39090660132"
+  ],
+  "PoP Homes": [
+   "22290534973"
   ],
   "PresPro Homes & Neighborhoods": [
    "21134433689",
    "56006000259"
   ],
+  "Prespro Homes": [
+   "21134433689",
+   "56006000259"
+  ],
+  "Prewitt-Douglas Custom Homes": [
+   "25178589446"
+  ],
+  "Profile Homes": [
+   "25182674963"
+  ],
+  "R & A Custom Builders": [
+   "62640651126"
+  ],
+  "R & A Custom Builders LLC": [
+   "62640651126"
+  ],
+  "RES NC RESTORATION LLC": [
+   "19100000128"
+  ],
+  "RIVER ROCK CONSTRUCTION LLC": [
+   "21136558148"
+  ],
+  "ROC Homes": [
+   "35137912187"
+  ],
   "Raleigh Custom Homes": [
    "17254262139"
+  ],
+  "Raleigh Custom Homes Inc.": [
+   "17254262139"
+  ],
+  "Ravenna Homes": [
+   "35137607299"
+  ],
+  "Risewell Homes": [
+   "31357608234"
   ],
   "RiverWILD": [
    "31952098156",
@@ -148,36 +436,84 @@
    "28686608824"
   ],
   "Rock Service Station, LLC": [],
+  "Rockhaven Homes": [
+   "31367822616"
+  ],
   "SHAIL CONSTRUCTION": [
+   "62356544840"
+  ],
+  "SHAIL CONSTRUCTION LLC": [
    "62356544840"
   ],
   "SKYLINE HOME BUILDERS": [
    "39089917359"
   ],
+  "SKYLINE HOME BUILDERS LLC": [
+   "39089917359"
+  ],
   "SSC": [
    "62247277493"
+  ],
+  "STONEMANOR HOMES": [
+   "43372527259"
   ],
   "Sangster Investments": [
    "39089855536"
   ],
+  "Schenck Builders": [
+   "31440616760"
+  ],
+  "Scott Felder Homes": [
+   "38285809731"
+  ],
   "Scott Lee Homes": [
    "56015122979"
   ],
+  "Signorelli Company": [
+   "60369826890"
+  ],
+  "Silver Hill Homes": [],
+  "Sitterle Homes": [
+   "31375001207"
+  ],
   "South Creek Construction": [
+   "56020387354",
+   "62247134311"
+  ],
+  "South Creek Construction (Bluestream Partners)": [
    "56020387354",
    "62247134311"
   ],
   "Speight Built": [
    "62356545637"
   ],
+  "Speight Built, Llc": [
+   "62356545637"
+  ],
+  "Spencer Lane Construction": [
+   "22290318925"
+  ],
   "Stoneworks": [
    "21468796524"
+  ],
+  "Stylecraft": [
+   "31378098068",
+   "42417058860"
+  ],
+  "Sullivan Brothers Family of Companies": [
+   "17252979227"
   ],
   "TL Hardin Group": [
    "62247136864"
   ],
+  "TLE Homes": [
+   "29942562820"
+  ],
   "TRIPLE A HOMES INC": [
    "25182864790"
+  ],
+  "Thomas Construction & Restoration": [
+   "29958317668"
   ],
   "Tiara Homes": [
    "62356547695"
@@ -192,12 +528,28 @@
    "56012774916",
    "57101861239",
    "61859839855"
+  ],
+  "Waterford Homes": [
+   "42470000000"
+  ],
+  "West Homes": [
+   "22273676353"
+  ],
+  "ZOOM HOMES LLC": [
+   "35902387518"
+  ],
+  "highland homes": [
+   "20621674291"
+  ],
+  "savalex homes": [
+   "57131677822"
   ]
  },
  "queries": {
   "recent": "SELECT hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids FROM COMPANY WHERE createdate >= '2026-11-24' ORDER BY createdate DESC LIMIT 500",
-  "names": "SELECT hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids FROM COMPANY WHERE name IN ('America Intownhomes','America Intownhomes Inc','America Intownhomes LLC','America Intownhomes, LLC','Arthur Rutenberg Homes franchise','Arthur Rutenberg Homes franchise Inc','Arthur Rutenberg Homes franchise LLC','Arthur Rutenberg Homes franchise, LLC','Ascot Homes','Ascot Homes Inc','Ascot Homes LLC','Ascot Homes, LLC','BUILD RALEIGH','BUILD RALEIGH Inc','BUILD RALEIGH LLC','BUILD RALEIGH, LLC','Baker Residential','Baker Residential Inc','Baker Residential LLC','Baker Residential, LLC','Ben Stout Construction','Ben Stout Construction Inc','Ben Stout Construction LLC','Ben Stout Construction, LLC','Better Path Homes','Better Path Homes Inc','Better Path Homes LLC','Better Path Homes, LLC','CLEAR CONSTRUCTION GROUP','CLEAR CONSTRUCTION GROUP Inc','CLEAR CONSTRUCTION GROUP LLC','CLEAR CONSTRUCTION GROUP, LLC','CMC Enterprises','CMC Enterprises Inc','CMC Enterprises LLC','CMC Enterprises, LLC','Caruso Homes','Caruso Homes Inc','Caruso Homes LLC','Caruso Homes, LLC','City Choice Homes','City Choice Homes Inc','City Choice Homes LLC','City Choice Homes, LLC','Concept 8','Concept 8 Inc','Concept 8 LLC','Concept 8 Llc','Concept 8, LLC','Cross Custom Homes','Cross Custom Homes Inc','Cross Custom Homes LLC','Cross Custom Homes, LLC','DESIGNER CONSTRUCTION','DESIGNER CONSTRUCTION Inc','DESIGNER CONSTRUCTION LLC','DESIGNER CONSTRUCTION, LLC','DIO Custom Homes','DIO Custom Homes Inc','DIO Custom Homes LLC','DIO Custom Homes, LLC','DURHAM BUILDING CO','DURHAM BUILDING CO Inc','DURHAM BUILDING CO LLC','DURHAM BUILDING CO, LLC','Evans Coghill Homes','Evans Coghill Homes Inc','Evans Coghill Homes LLC','Evans Coghill Homes, LLC','Exeter Building Company','Exeter Building Company Inc','Exeter Building Company LLC','Exeter Building Company, LLC','Family Building Company','Family Building Company Inc','Family Building Company LLC','Family Building Company, LLC','Four Corners of Charlotte','Four Corners of Charlotte Inc','Four Corners of Charlotte LLC','Four Corners of Charlotte, LLC','Giddens Homes','Giddens Homes Inc','Giddens Homes LLC','Giddens Homes, LLC','Heaven Dream Homes','Heaven Dream Homes Inc','Heaven Dream Homes LLC','Heaven Dream Homes, LLC','Hopper Communities','Hopper Communities Inc','Hopper Communities LLC','Hopper Communities, LLC','Impression Homes','Impression Homes Inc','Impression Homes LLC','Impression Homes, LLC','JR Homes','JR Homes Inc','JR Homes LLC','JR Homes, LLC','JSJ Builders','JSJ Builders Inc','JSJ Builders LLC','JSJ Builders, LLC','Kinger Homes','Kinger Homes Inc','Kinger Homes LLC','Kinger Homes, LLC','LAMCO CUSTOM BUILDERS','LAMCO CUSTOM BUILDERS Inc','LAMCO CUSTOM BUILDERS LLC','LAMCO CUSTOM BUILDERS, LLC','LEMA Properties','LEMA Properties Inc','LEMA Properties LLC','LEMA Properties, LLC','Level Up Contracting','Level Up Contracting Inc','Level Up Contracting LLC','Level Up Contracting, LLC','MX4 Real Estate & Investments Group / MX4 Construction','MX4 Real Estate & Investments Group / MX4 Construction Inc','MX4 Real Estate & Investments Group / MX4 Construction LLC','MX4 Real Estate & Investments Group / MX4 Construction, LLC','Mangum Design-Build','Mangum Design-Build Inc','Mangum Design-Build LLC','Mangum Design-Build, LLC','Massengill Design-Build','Massengill Design-Build Inc','Massengill Design-Build LLC','Massengill Design-Build, LLC','NEW HOME','NEW HOME INC','NEW HOME INC Inc','NEW HOME INC LLC','NEW HOME INC, LLC','NEW HOME Inc','NEW HOME LLC','NEW HOME, LLC','Newmark Homes','Newmark Homes Inc','Newmark Homes LLC','Newmark Homes, LLC','Niblock Homes','Niblock Homes Inc','Niblock Homes LLC','Niblock Homes, LLC','Northway Homes','Northway Homes Inc','Northway Homes LLC','Northway Homes, LLC','Olympia & Wright Homes','Olympia & Wright Homes Inc','Olympia & Wright Homes LLC','Olympia & Wright Homes, LLC','PRECISION CUSTOM HOMES & RENOVATIONS','PRECISION CUSTOM HOMES & RENOVATIONS Inc','PRECISION CUSTOM HOMES & RENOVATIONS LLC','PRECISION CUSTOM HOMES & RENOVATIONS, LLC','Partners in Building','Partners in Building Inc','Partners in Building LLC','Partners in Building, LLC','Phil Stone Homes','Phil Stone Homes Inc','Phil Stone Homes LLC','Phil Stone Homes, LLC','PresPro Homes & Neighborhoods','PresPro Homes & Neighborhoods Inc','PresPro Homes & Neighborhoods LLC','PresPro Homes & Neighborhoods, LLC','Raleigh Custom Homes','Raleigh Custom Homes Inc','Raleigh Custom Homes LLC','Raleigh Custom Homes, LLC','RiverWILD','RiverWILD Inc','RiverWILD LLC','RiverWILD, LLC','Riverway Homes','Riverway Homes Inc','Riverway Homes LLC','Riverway Homes, LLC','Robuck Homes','Robuck Homes Inc','Robuck Homes LLC','Robuck Homes, LLC','Rock Service Station','Rock Service Station Inc','Rock Service Station LLC','Rock Service Station, LLC','SHAIL CONSTRUCTION','SHAIL CONSTRUCTION Inc','SHAIL CONSTRUCTION LLC','SHAIL CONSTRUCTION, LLC','SKYLINE HOME BUILDERS','SKYLINE HOME BUILDERS Inc','SKYLINE HOME BUILDERS LLC','SKYLINE HOME BUILDERS, LLC','SSC','SSC Inc','SSC LLC','SSC, LLC','Sangster Investments','Sangster Investments Inc','Sangster Investments LLC','Sangster Investments, LLC','Scott Lee Homes','Scott Lee Homes Inc','Scott Lee Homes LLC','Scott Lee Homes, LLC','South Creek Construction','South Creek Construction Inc','South Creek Construction LLC','South Creek Construction, LLC','Speight Built','Speight Built Inc','Speight Built LLC','Speight Built, LLC','Stoneworks','Stoneworks Inc','Stoneworks LLC','Stoneworks, LLC','TL Hardin Group','TL Hardin Group Inc','TL Hardin Group LLC','TL Hardin Group, LLC','TRIPLE A HOMES','TRIPLE A HOMES INC','TRIPLE A HOMES Inc','TRIPLE A HOMES LLC','TRIPLE A HOMES, LLC','Tiara Homes','Tiara Homes Inc','Tiara Homes LLC','Tiara Homes, LLC','TruForge Homes','TruForge Homes Inc','TruForge Homes LLC','TruForge Homes, LLC','Veer Homes','Veer Homes Inc','Veer Homes LLC','Veer Homes, LLC','WEAVER HOMES','WEAVER HOMES Inc','WEAVER HOMES LLC','WEAVER HOMES, LLC') LIMIT 500",
-  "known-0": "SELECT hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids FROM COMPANY WHERE hs_object_id IN ('17254236760','17254256248','17254262139','19238114686','20360293642','20360324871','20564796596','20622672555','21134433689','21136298077','21468796524','25182864790','28686608824','29214346911','29284564405','29285186464','29863267955','30631757861','31197305698','31380946806','31650454351','31664329076','31952098156','33759721627','35134229784','36267256757','36311530405','39089794081','39089794103','39089855536','39089917359','44952823968','46177026860','55592634253','55605177865','56005535671','56006000259','56012774916','56015122979','56020387354','57101861239','59044887659','60502219407','61770317589','61846616676','61846616928','61846618006','61859839855','62139887013','62247088476','62247134311','62247136864','62247277493','62356544839','62356544840','62356545637','62356545638','62356546316','62356546982','62356547695') LIMIT 500",
-  "known-1": "SELECT hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids FROM COMPANY WHERE hs_object_id IN ('62356547696','62356578854','62356597011','62356610688','62362748263','62362749024','62509833093','62640651127','62640898333') LIMIT 500"
+  "names": "SELECT hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids FROM COMPANY WHERE name IN ('Accent Homes','Accent Homes Inc','Accent Homes LLC','Accent Homes, LLC','Almont Homes','Almont Homes Inc','Almont Homes LLC','Almont Homes, LLC','America Intownhomes','America Intownhomes Inc','America Intownhomes LLC','America Intownhomes, LLC','Arcada Homes','Arcada Homes Inc','Arcada Homes LLC','Arcada Homes, LLC','Arthur Rutenberg Homes franchise','Arthur Rutenberg Homes franchise (Monterey Bay Construction)','Arthur Rutenberg Homes franchise (Monterey Bay Construction) Inc','Arthur Rutenberg Homes franchise (Monterey Bay Construction) LLC','Arthur Rutenberg Homes franchise (Monterey Bay Construction), LLC','Arthur Rutenberg Homes franchise Inc','Arthur Rutenberg Homes franchise LLC','Arthur Rutenberg Homes franchise, LLC','Ascot Homes','Ascot Homes Inc','Ascot Homes LLC','Ascot Homes, LLC','Avencia Homes','Avencia Homes Inc','Avencia Homes LLC','Avencia Homes, LLC','BRANDYWINE HOMES','BRANDYWINE HOMES INC','BRANDYWINE HOMES Inc','BRANDYWINE HOMES LLC','BRANDYWINE HOMES, LLC','BRICKLAND HOMES','BRICKLAND HOMES Inc','BRICKLAND HOMES LLC','BRICKLAND HOMES, LLC','BUILD RALEIGH','BUILD RALEIGH Inc','BUILD RALEIGH LLC','BUILD RALEIGH, LLC','Baker Residential','Baker Residential Inc','Baker Residential LLC','Baker Residential, LLC','Bayway Homes','Bayway Homes Inc','Bayway Homes LLC','Bayway Homes, LLC','Beechwood Homes','Beechwood Homes Inc','Beechwood Homes LLC','Beechwood Homes, LLC','Beechwood Organization','Beechwood Organization (Beechwood Homes)','Beechwood Organization (Beechwood Homes) Inc','Beechwood Organization (Beechwood Homes) LLC','Beechwood Organization (Beechwood Homes), LLC','Beechwood Organization Inc','Beechwood Organization LLC','Beechwood Organization, LLC','Ben Stout Construction','Ben Stout Construction Inc','Ben Stout Construction LLC','Ben Stout Construction, LLC','Better Path Homes','Better Path Homes Inc','Better Path Homes LLC','Better Path Homes, LLC','Beverly Homes','Beverly Homes Inc','Beverly Homes LLC','Beverly Homes, LLC','Blackburn Group','Blackburn Group Inc','Blackburn Group LLC','Blackburn Group Llc','Blackburn Group, LLC','Bluestream Partners','Bluestream Partners Inc','Bluestream Partners LLC','Bluestream Partners, LLC','Broadstreet Homes','Broadstreet Homes Inc','Broadstreet Homes LLC','Broadstreet Homes, LLC','Brookline Homes','Brookline Homes Inc','Brookline Homes LLC','Brookline Homes, LLC','CARROLL CONSTRUCTION HOMES','CARROLL CONSTRUCTION HOMES Inc','CARROLL CONSTRUCTION HOMES LLC','CARROLL CONSTRUCTION HOMES, LLC','CATES BUILDING','CATES BUILDING INC','CATES BUILDING Inc','CATES BUILDING LLC','CATES BUILDING, LLC','CLEAR CONSTRUCTION GROUP','CLEAR CONSTRUCTION GROUP Inc','CLEAR CONSTRUCTION GROUP LLC','CLEAR CONSTRUCTION GROUP, LLC','CMC Enterprises','CMC Enterprises Inc','CMC Enterprises LLC','CMC Enterprises, LLC','Caledonia Builders','Caledonia Builders Inc','Caledonia Builders LLC','Caledonia Builders, LLC','Caruso Homes','Caruso Homes Inc','Caruso Homes LLC','Caruso Homes, LLC','Charlotte NC','Charlotte NC Inc','Charlotte NC LLC','Charlotte NC, LLC','Chesapeake Homes','Chesapeake Homes Inc','Chesapeake Homes LLC','Chesapeake Homes, LLC','City Choice Homes','City Choice Homes Inc','City Choice Homes LLC','City Choice Homes, LLC','Clarity Homes','Clarity Homes Inc','Clarity Homes LLC','Clarity Homes, LLC','Clark Wilson Builder','Clark Wilson Builder Inc','Clark Wilson Builder LLC','Clark Wilson Builder, LLC','Classica Homes','Classica Homes Inc','Classica Homes LLC','Classica Homes, LLC','Concept 8','Concept 8 Inc','Concept 8 LLC','Concept 8 Llc','Concept 8, LLC','Contempo Builder','Contempo Builder Inc','Contempo Builder LLC','Contempo Builder, LLC','Copper Builders','Copper Builders Inc','Copper Builders LLC','Copper Builders, LLC','Cross Custom Homes','Cross Custom Homes Inc','Cross Custom Homes LLC','Cross Custom Homes, LLC','DESIGNER CONSTRUCTION','DESIGNER CONSTRUCTION Inc','DESIGNER CONSTRUCTION LLC','DESIGNER CONSTRUCTION, LLC','DH Homes','DH Homes Inc','DH Homes LLC','DH Homes, LLC','DIO Custom Homes','DIO Custom Homes Inc','DIO Custom Homes LLC','DIO Custom Homes, LLC','DSLD Homes','DSLD Homes Inc','DSLD Homes LLC','DSLD Homes, LLC','DURHAM BUILDING CO','DURHAM BUILDING CO Inc','DURHAM BUILDING CO LLC','DURHAM BUILDING CO, LLC','Dunhill Builders','Dunhill Builders (DH Homes)','Dunhill Builders (DH Homes) Inc','Dunhill Builders (DH Homes) LLC','Dunhill Builders (DH Homes), LLC','Dunhill Builders Inc','Dunhill Builders LLC','Dunhill Builders, LLC','Evans Coghill Homes','Evans Coghill Homes Inc','Evans Coghill Homes LLC','Evans Coghill Homes, LLC','Exeter Building Company','Exeter Building Company Inc','Exeter Building Company LLC','Exeter Building Company, LLC','Family Building Company','Family Building Company Inc','Family Building Company LLC','Family Building Company, LLC','First America Homes','First America Homes Inc','First America Homes LLC','First America Homes, LLC','Fitch Creations','Fitch Creations Inc','Fitch Creations LLC','Fitch Creations, LLC','Fleming Homes','Fleming Homes Inc','Fleming Homes LLC','Fleming Homes, LLC','Four Corners of Charlotte','Four Corners of Charlotte Inc','Four Corners of Charlotte LLC','Four Corners of Charlotte, LLC','GARMAN HOMES','GARMAN HOMES Inc','GARMAN HOMES LLC','GARMAN HOMES, LLC','GFO Home','GFO Home Inc','GFO Home LLC','GFO Home, LLC','GLENWOOD HOMES','GLENWOOD HOMES Inc','GLENWOOD HOMES LLC','GLENWOOD HOMES, LLC','GRAND TRADITION','GRAND TRADITION Inc','GRAND TRADITION LLC','GRAND TRADITION, LLC','Giddens Homes','Giddens Homes Inc','Giddens Homes LLC','Giddens Homes, LLC','Gracepoint Homes','Gracepoint Homes Inc','Gracepoint Homes LLC','Gracepoint Homes, LLC','Grand Tradition','Grand Tradition Inc','Grand Tradition LLC','Grand Tradition, LLC','Grand living Homes','Grand living Homes Inc','Grand living Homes LLC','Grand living Homes, LLC','Greybrook Homes','Greybrook Homes Inc','Greybrook Homes LLC','Greybrook Homes, LLC','H & H Homes','H & H Homes Inc','H & H Homes LLC','H & H Homes, LLC','HHHunt','HHHunt Inc','HHHunt LLC','HHHunt, LLC','HOMES BY DICKERSON','HOMES BY DICKERSON INC','HOMES BY DICKERSON Inc','HOMES BY DICKERSON LLC','HOMES BY DICKERSON, LLC','Heaven Dream Homes','Heaven Dream Homes Inc','Heaven Dream Homes LLC','Heaven Dream Homes, LLC','Heritage Homes','Heritage Homes (Lake Jackson)','Heritage Homes (Lake Jackson) Inc','Heritage Homes (Lake Jackson) LLC','Heritage Homes (Lake Jackson), LLC','Heritage Homes Inc','Heritage Homes LLC','Heritage Homes, LLC','Homes by Christopher','Homes by Christopher Inc','Homes by Christopher LLC','Homes by Christopher, LLC','Hopper Communities','Hopper Communities Inc','Hopper Communities LLC','Hopper Communities, LLC','ICG Homes','ICG Homes Inc','ICG Homes LLC','ICG Homes, LLC','Impression Homes','Impression Homes (Charlotte NC)','Impression Homes (Charlotte NC) Inc','Impression Homes (Charlotte NC) LLC','Impression Homes (Charlotte NC), LLC','Impression Homes Inc','Impression Homes LLC','Impression Homes, LLC','J Fuller Homes','J Fuller Homes Inc','J Fuller Homes LLC','J Fuller Homes, LLC','J. Patrick Homes','J. Patrick Homes Inc','J. Patrick Homes LLC','J. Patrick Homes, LLC','JR Homes','JR Homes Inc','JR Homes LLC','JR Homes of North Carolina','JR Homes of North Carolina Inc','JR Homes of North Carolina LLC','JR Homes of North Carolina, LLC','JR Homes, LLC','JSJ Builders','JSJ Builders Inc','JSJ Builders LLC','JSJ Builders, LLC','JW Collection','JW Collection Inc','JW Collection LLC','JW Collection, LLC','Jamestown Estate Homes','Jamestown Estate Homes Inc','Jamestown Estate Homes LLC','Jamestown Estate Homes, LLC','Jones Homes Usa','Jones Homes Usa Inc','Jones Homes Usa LLC','Jones Homes Usa, LLC','KM Homes','KM Homes Inc','KM Homes LLC','KM Homes, LLC','Ken Harvey Homes','Ken Harvey Homes Inc','Ken Harvey Homes LLC','Ken Harvey Homes, L.L.C.','Ken Harvey Homes, LLC','Kendall Homes','Kendall Homes Inc','Kendall Homes LLC','Kendall Homes, LLC','Key Builders','Key Builders Inc','Key Builders LLC','Key Builders, LLC','Kinger Development Group','Kinger Development Group (Kinger Homes)','Kinger Development Group (Kinger Homes) Inc','Kinger Development Group (Kinger Homes) LLC','Kinger Development Group (Kinger Homes), LLC','Kinger Development Group Inc','Kinger Development Group LLC','Kinger Development Group, LLC','Kinger Homes','Kinger Homes Inc','Kinger Homes LLC','Kinger Homes, LLC','Knotts Builders','Knotts Builders Inc','Knotts Builders LLC','Knotts Builders, LLC','LAMCO CUSTOM BUILDERS','LAMCO CUSTOM BUILDERS Inc','LAMCO CUSTOM BUILDERS LLC','LAMCO CUSTOM BUILDERS, LLC','LAWRENCE HOMES','LAWRENCE HOMES Inc','LAWRENCE HOMES LLC','LAWRENCE HOMES, LLC','LEGACY CUSTOM HOMES','LEGACY CUSTOM HOMES INC','LEGACY CUSTOM HOMES Inc','LEGACY CUSTOM HOMES LLC','LEGACY CUSTOM HOMES, LLC','LEMA Properties','LEMA Properties Inc','LEMA Properties LLC','LEMA Properties, LLC','Lake Jackson','Lake Jackson Inc','Lake Jackson LLC','Lake Jackson, LLC','Level Up Contracting','Level Up Contracting Inc','Level Up Contracting LLC','Level Up Contracting, LLC','Linnane Homes','Linnane Homes Inc','Linnane Homes LLC','Linnane Homes, LLC','MTY Builders','MTY Builders Inc','MTY Builders LLC','MTY Builders, LLC','MX4 Real Estate & Investments Group','MX4 Real Estate & Investments Group / MX4 Construction','MX4 Real Estate & Investments Group / MX4 Construction Inc','MX4 Real Estate & Investments Group / MX4 Construction LLC','MX4 Real Estate & Investments Group / MX4 Construction, LLC','MX4 Real Estate & Investments Group Inc','MX4 Real Estate & Investments Group LLC','MX4 Real Estate & Investments Group, LLC','Mangum Design-Build','Mangum Design-Build Inc','Mangum Design-Build LLC','Mangum Design-Build, LLC','Marbella Homes','Marbella Homes Inc','Marbella Homes LLC','Marbella Homes, LLC','Massengill Design-Build','Massengill Design-Build Inc','Massengill Design-Build LLC','Massengill Design-Build, LLC','McKee Homes','McKee Homes Inc','McKee Homes LLC','McKee Homes, LLC','McKinley Homes','McKinley Homes Inc','McKinley Homes LLC','McKinley Homes, LLC','Mcgee Huntley','Mcgee Huntley Inc','Mcgee Huntley LLC','Mcgee Huntley, LLC','Meeting Street Homes & Communities','Meeting Street Homes & Communities Inc','Meeting Street Homes & Communities LLC','Meeting Street Homes & Communities, LLC','Megatel Homes','Megatel Homes Inc','Megatel Homes LLC','Megatel Homes, LLC','MileStone Community Builders','MileStone Community Builders Inc','MileStone Community Builders LLC','MileStone Community Builders, LLC','Monterey Bay Construction','Monterey Bay Construction Inc','Monterey Bay Construction LLC','Monterey Bay Construction, LLC','NEW HOME','NEW HOME INC','NEW HOME INC Inc','NEW HOME INC LLC','NEW HOME INC, LLC','NEW HOME Inc','NEW HOME LLC','NEW HOME, LLC','Nest Homes','Nest Homes Inc','Nest Homes LLC','Nest Homes, LLC','New Home','New Home Inc','New Home LLC','New Home, LLC','Newmark Homes','Newmark Homes Inc','Newmark Homes LLC','Newmark Homes, LLC','Niblock Homes','Niblock Homes Inc','Niblock Homes LLC','Niblock Homes, LLC','North State Development','North State Development (with Madison Simmons Homes & Communities)','North State Development (with Madison Simmons Homes & Communities) Inc','North State Development (with Madison Simmons Homes & Communities) LLC','North State Development (with Madison Simmons Homes & Communities), LLC','North State Development Inc','North State Development LLC','North State Development, LLC','Northway Homes','Northway Homes Inc','Northway Homes LLC','Northway Homes, LLC','Nova Triad Homes','Nova Triad Homes Inc','Nova Triad Homes LLC','Nova Triad Homes, LLC','Olympia & Wright Homes','Olympia & Wright Homes Inc','Olympia & Wright Homes LLC','Olympia & Wright Homes, LLC','P & C Homes','P & C Homes Inc','P & C Homes LLC','P & C Homes, LLC','PINNACLE HOMES USA','PINNACLE HOMES USA Inc','PINNACLE HOMES USA LLC','PINNACLE HOMES USA LLC (owner is the builder)','PINNACLE HOMES USA LLC (owner is the builder) Inc','PINNACLE HOMES USA LLC (owner is the builder) LLC','PINNACLE HOMES USA LLC (owner is the builder), LLC','PINNACLE HOMES USA, LLC','PRECISION CUSTOM HOMES & RENOVATIONS','PRECISION CUSTOM HOMES & RENOVATIONS Inc','PRECISION CUSTOM HOMES & RENOVATIONS LLC','PRECISION CUSTOM HOMES & RENOVATIONS, LLC','Pacesetter Homes','Pacesetter Homes Inc','Pacesetter Homes LLC','Pacesetter Homes, LLC','Partners in Building','Partners in Building Inc','Partners in Building LLC','Partners in Building, LLC','Patrick Malloy Communities','Patrick Malloy Communities Inc','Patrick Malloy Communities LLC','Patrick Malloy Communities, LLC','Peachtree Residential','Peachtree Residential Inc','Peachtree Residential LLC','Peachtree Residential, LLC','Peltier Builders','Peltier Builders Inc','Peltier Builders LLC','Peltier Builders, LLC','Phil Stone Homes','Phil Stone Homes Inc','Phil Stone Homes LLC','Phil Stone Homes, LLC','Pinnacle Homes USA','Pinnacle Homes USA Inc','Pinnacle Homes USA LLC','Pinnacle Homes USA, LLC','PoP Homes','PoP Homes Inc','PoP Homes LLC','PoP Homes, LLC','PresPro Homes & Neighborhoods','PresPro Homes & Neighborhoods Inc','PresPro Homes & Neighborhoods LLC','PresPro Homes & Neighborhoods, LLC','Prespro Homes','Prespro Homes Inc','Prespro Homes LLC','Prespro Homes, LLC','Prewitt-Douglas Custom Homes','Prewitt-Douglas Custom Homes Inc','Prewitt-Douglas Custom Homes LLC','Prewitt-Douglas Custom Homes, LLC','Profile Homes','Profile Homes Inc','Profile Homes LLC','Profile Homes, LLC','R & A Custom Builders','R & A Custom Builders Inc','R & A Custom Builders LLC','R & A Custom Builders, LLC','RES NC RESTORATION','RES NC RESTORATION Inc','RES NC RESTORATION LLC','RES NC RESTORATION, LLC','RIVER ROCK CONSTRUCTION','RIVER ROCK CONSTRUCTION Inc','RIVER ROCK CONSTRUCTION LLC','RIVER ROCK CONSTRUCTION, LLC','ROC Homes','ROC Homes Inc','ROC Homes LLC','ROC Homes, LLC','Raleigh Custom Homes','Raleigh Custom Homes Inc','Raleigh Custom Homes Inc.','Raleigh Custom Homes LLC','Raleigh Custom Homes, LLC','Ravenna Homes','Ravenna Homes Inc','Ravenna Homes LLC','Ravenna Homes, LLC','Risewell Homes','Risewell Homes Inc','Risewell Homes LLC','Risewell Homes, LLC','RiverWILD','RiverWILD Inc','RiverWILD LLC','RiverWILD, LLC','Riverway Homes','Riverway Homes Inc','Riverway Homes LLC','Riverway Homes, LLC','Robuck Homes','Robuck Homes Inc','Robuck Homes LLC','Robuck Homes, LLC','Rock Service Station','Rock Service Station Inc','Rock Service Station LLC','Rock Service Station, LLC','Rockhaven Homes','Rockhaven Homes Inc','Rockhaven Homes LLC','Rockhaven Homes, LLC','SHAIL CONSTRUCTION','SHAIL CONSTRUCTION Inc','SHAIL CONSTRUCTION LLC','SHAIL CONSTRUCTION, LLC','SKYLINE HOME BUILDERS','SKYLINE HOME BUILDERS Inc','SKYLINE HOME BUILDERS LLC','SKYLINE HOME BUILDERS, LLC','SSC','SSC Inc','SSC LLC','SSC, LLC','STONEMANOR HOMES','STONEMANOR HOMES Inc','STONEMANOR HOMES LLC','STONEMANOR HOMES, LLC','Sangster Investments','Sangster Investments Inc','Sangster Investments LLC','Sangster Investments, LLC','Schenck Builders','Schenck Builders Inc','Schenck Builders LLC','Schenck Builders, LLC','Scott Felder Homes','Scott Felder Homes Inc','Scott Felder Homes LLC','Scott Felder Homes, LLC','Scott Lee Homes','Scott Lee Homes Inc','Scott Lee Homes LLC','Scott Lee Homes, LLC','Signorelli Company','Signorelli Company Inc','Signorelli Company LLC','Signorelli Company, LLC','Silver Hill Homes','Silver Hill Homes Inc','Silver Hill Homes LLC','Silver Hill Homes, LLC','Sitterle Homes','Sitterle Homes Inc','Sitterle Homes LLC','Sitterle Homes, LLC','South Creek Construction','South Creek Construction (Bluestream Partners)','South Creek Construction (Bluestream Partners) Inc','South Creek Construction (Bluestream Partners) LLC','South Creek Construction (Bluestream Partners), LLC','South Creek Construction Inc','South Creek Construction LLC','South Creek Construction, LLC','Speight Built','Speight Built Inc','Speight Built LLC','Speight Built, LLC','Speight Built, Llc','Spencer Lane Construction','Spencer Lane Construction Inc','Spencer Lane Construction LLC','Spencer Lane Construction, LLC','Stoneworks','Stoneworks Inc','Stoneworks LLC','Stoneworks, LLC','Stylecraft','Stylecraft Inc','Stylecraft LLC','Stylecraft, LLC','Sullivan Brothers Family of Companies','Sullivan Brothers Family of Companies Inc','Sullivan Brothers Family of Companies LLC','Sullivan Brothers Family of Companies, LLC','TL Hardin Group','TL Hardin Group Inc','TL Hardin Group LLC','TL Hardin Group, LLC','TLE Homes','TLE Homes Inc','TLE Homes LLC','TLE Homes, LLC','TRIPLE A HOMES','TRIPLE A HOMES INC','TRIPLE A HOMES Inc','TRIPLE A HOMES LLC','TRIPLE A HOMES, LLC','Thomas Construction & Restoration','Thomas Construction & Restoration Inc','Thomas Construction & Restoration LLC','Thomas Construction & Restoration, LLC','Tiara Homes','Tiara Homes Inc','Tiara Homes LLC','Tiara Homes, LLC','TruForge Homes','TruForge Homes Inc','TruForge Homes LLC','TruForge Homes, LLC','Veer Homes','Veer Homes Inc','Veer Homes LLC','Veer Homes, LLC','WEAVER HOMES','WEAVER HOMES Inc','WEAVER HOMES LLC','WEAVER HOMES, LLC','Waterford Homes','Waterford Homes Inc','Waterford Homes LLC','Waterford Homes, LLC','West Homes','West Homes Inc','West Homes LLC','West Homes, LLC','ZOOM HOMES','ZOOM HOMES Inc','ZOOM HOMES LLC','ZOOM HOMES, LLC','highland homes','highland homes Inc','highland homes LLC','highland homes, LLC','owner is the builder','owner is the builder Inc','owner is the builder LLC','owner is the builder, LLC','savalex homes','savalex homes Inc','savalex homes LLC','savalex homes, LLC','with Madison Simmons Homes & Communities','with Madison Simmons Homes & Communities Inc','with Madison Simmons Homes & Communities LLC','with Madison Simmons Homes & Communities, LLC') LIMIT 500",
+  "known-0": "SELECT hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids FROM COMPANY WHERE hs_object_id IN ('17252979227','17254236760','17254256248','17254262139','17254275469','17254339714','18645337987','18925512234','19100000128','19100250774','19100356782','19238114686','19797255012','20160864516','20360293642','20360324871','20360460341','20360486456','20564796596','20621674291','20622621325','20622672555','21134433689','21134891134','21136298077','21136558148','21468796524','22164230312','22273101139','22273676353','22288524114','22290318925','22290319017','22290534973','22415274608','25178589446','25182674963','25182864790','28686608824','28880985392','29145542545','29213116252','29214346911','29263974914','29284564405','29285186464','29668424192','29863267955','29942562820','29948915298','29955689475','29958317668','29963107253','29996392760','30472702601','30623722333','30625519133','30631757861','30644139795','31195592889') LIMIT 500",
+  "known-1": "SELECT hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids FROM COMPANY WHERE hs_object_id IN ('31197305698','31348039971','31357608234','31360553079','31360553086','31367822616','31375001207','31375308352','31377376517','31378098068','31378098813','31380946806','31410458186','31416043383','31440616760','31441194403','31646004056','31650454351','31664329076','31952098156','33759721627','35134229784','35137607292','35137607299','35137912187','35140277872','35140590456','35147584072','35369720471','35461790834','35623744038','35664426868','35902387518','36239636764','36267256757','36311530405','36529752458','38285809731','39089794081','39089794103','39089855536','39089917359','39090536746','39090660132','39314243106','39337849150','42404684624','42417058860','42418791082','42424830531','42427500560','42470000000','42473555539','42494312223','42505302695','43372527259','43834258358','44952823968','46177026860','55322153390') LIMIT 500",
+  "known-2": "SELECT hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids FROM COMPANY WHERE hs_object_id IN ('55592634253','55605177865','55895723671','56005535671','56006000259','56006155853','56009523585','56009678410','56012774916','56015122979','56017910869','56020387354','56024413615','56025948970','56463451251','56468437158','57101861239','57131677822','59044887659','60369826655','60369826890','60502219407','60776787811','61770317589','61846616676','61846616928','61846618006','61859839855','62139887013','62247088476','62247134311','62247136864','62247277493','62356544839','62356544840','62356545637','62356545638','62356546316','62356546982','62356547695','62356547696','62356578854','62356597011','62356610688','62362748263','62362749024','62509833093','62640651126','62640651127','62640898333','62792797277') LIMIT 500"
  }
 }

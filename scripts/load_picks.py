@@ -155,10 +155,21 @@ def main():
                     '... Remove them and put them in a new bucket called "My Projects"')
     where = {s["builder"]: (t, s) for t, rep in st["reps"].items() for s in rep["slots"] if s.get("status") == "filled"}
     cands = {R.norm(c["builder"]): c for c in R.load_candidates(os.path.join(run, "call-list.csv"), None, today)}
-    # A pick is Ryan's judgment: a builder the refill's gates would skip (loan screen, contact on record) still loads
-    # from its Call List row, with the lead project; held names are still refused below.
-    for r in csv.DictReader(open(os.path.join(run, "call-list.csv"), encoding="utf-8")):
-        cands.setdefault(R.norm(r["builder"]), R.candidate_from_call_list(r))
+    # One door: a pick loads only what the gate engine offers (pool.json); nothing passes around the gates.
+    # One door (2026-12-16 plan, agreed by the System Engineer and the GTM Strategist): a pick loads only a project the gate
+    # engine offers (runs/<d>/pool.json offer=yes), with that row's project and company. No pool.json = nothing loads.
+    import pool as _POOL
+    _PR = _POOL.load(a.date)
+    _PB = _POOL.by_builder(_PR)
+    _AT = {}
+    for d in (_raw if isinstance(_raw, list) else []):
+        d = d.get("data", d) if isinstance(d, dict) else {}
+        if d.get("builder"):
+            _AT[d["builder"]] = str(d.get("at") or "")
+    exact = {}   # Ryan, 2026-12-16 (D-040 pilot): the pick names the board row's builder spelling; two rows of one builder
+    for r in csv.DictReader(open(os.path.join(run, "call-list.csv"), encoding="utf-8")):   # (Pinnacle: Bluffton Park,
+        cands.setdefault(R.norm(r["builder"]), R.candidate_from_call_list(r))                # Providence Road) load the row
+        exact.setdefault(r["builder"], R.candidate_from_call_list(r))                       # Ryan picked, not the first one
     plan, problems = [], []
     # CLAUDE.md: "Engaged or later never enters the Rough" (Ryan, 2026-12-07: the 20 released picks). A builder in either
     # rep's My Engaged Builders, or at HubSpot lifecycle Engaged / Pipeline / Customer (launch/picks-lifecycle.json, a
@@ -221,12 +232,36 @@ def main():
             tag = TAG[p]
             if cur and cur[0] == tag:
                 continue
-            c = cands.get(R.norm(b))
+            c = exact.get(b) or cands.get(R.norm(b))
             if not c:
                 problems.append(f"{b}: picked for {p} but not on today's Call List, so it has no project to attach; not added")
                 continue
             if R.F.is_held(b):
                 problems.append(f"{b}: a held name (not a builder, or not yet mapped); not added")
+                continue
+            # Ryan, 2026-12-16: "stop asking me to make a call on individual builders ... Otherwise assume you should not
+            # allow it to progress". A pick that fails a gate is refused here, never brought to him one builder at a time.
+            # one door: the engine's offer for this builder (pool.json), checked at read time for a slot already holding
+            # its company (a mid-day Pick release does not rebuild pool.json; SE)
+            if _PR is None:
+                problems.append(f"{b}: no pool.json for {a.date} (gates.py and pool.py run first); not added")
+                continue
+            _rows = _PB.get(_POOL.bid(b), [])
+            _off = next((r for r in _rows if r.get("offer_builder")), None) or next((r for r in _rows if r.get("offer") == "yes"), None)
+            if not _off:
+                _h = next((r.get("hold") for r in _rows if r.get("hold")), "no engine row (not on the Radar or the call list)")
+                problems.append(f"{b}: not offered by the gate engine ({_h}); not added")
+                continue
+            if _AT.get(b, "") and _off.get("approved_at") and _AT[b] < _off["approved_at"]:
+                problems.append(f"{b}: the pick predates the builder's newest Radar approval ({_off['approved_at'][:16]}); pick again; not added")
+                continue
+            _cl = next((x for x in exact.values() if x.get("site_code") == _off.get("site_code") and R.F.bkey(x["builder"]) == R.F.bkey(_off["builder"])), None)
+            c = dict(_cl or c)
+            c["company_id"] = _off.get("company_id") or c.get("company_id") or ""
+            _dup = next((t_ for t_, rp in st["reps"].items() for x in rp["slots"] if x.get("status") == "filled"
+                         and c["company_id"] and str(x.get("company_id")) == str(c["company_id"]) and x.get("builder") != b), None)
+            if _dup:
+                problems.append(f"{b}: its HubSpot company {c['company_id']} is already in {_dup}'s Rough under another name; not added")
                 continue
             if cur:
                 plan.append(f"move    {b} from {cur[0]}'s Rough to {tag}'s")

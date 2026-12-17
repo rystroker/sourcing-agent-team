@@ -1,0 +1,19 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-09-28' AND hs_timestamp < '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name
+# footer: Showing 16 of 16 total results.
+Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
+anchor loans	2026-10-02T03:34:30Z	17682212985
+leoterra development	2026-09-29T13:16:17.648Z	17703985219
+onyx+east	2026-10-01T21:23:46.341Z	19206407948
+caruso homes	2026-10-01T16:28:37.311Z	21136298077
+sutton capital llc	2026-09-28T19:23:20.848Z	29955999753
+flintrock builders	2026-09-29T17:02:27.587Z	31379989834
+edgehill real estate capital	2026-09-29T13:16:17.648Z	34478689710
+roots	2026-09-28T14:02:25.323Z	39089917510
+executive construction homes	2026-09-30T19:09:56.944Z	53509263397
+option one	2026-10-01T21:20:16.340Z	53941782843
+gem venture partners	2026-09-28T18:37:22.842Z	57026417563
+sylvan road	2026-09-28T18:37:22.842Z	57101812655
+spyre homes	2026-09-29T13:16:17.648Z	58504815397
+zappettini	2026-09-30T18:35:58.907Z	58578378322
+tsg residential	2026-10-02T18:48:30.551Z	58963950500
+avenue one	2026-09-28T14:02:25.323Z	60370376830

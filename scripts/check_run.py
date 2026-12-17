@@ -161,7 +161,8 @@ def check_rough(run, root):
         if (_ap.get("refill_paused") or {}).get("value") is True or _sug:
             # pool_door (Ryan, 2026-12-10, "A: Pool suggests"): a builder enters a Rough only through a released board pick
             for s in filled:
-                if s.get("entered") == st.get("date") and not s.get("project_set_by"):
+                # SE fix (one door): the refill sets project_set_by too; only a released board pick counts as the door
+                if s.get("entered") == st.get("date") and not str(s.get("project_set_by") or "").startswith("Ryan's pick on the allocation board"):
                     bad.append(f"{tag}: {s['builder']} entered the Rough today without a released pick on the Allocation Pool"
                                + (" (Ryan, 2026-12-10: the Pool is the only door)" if _sug else " while the refill is paused (Ryan, 2026-12-03)"))
         if seed:
@@ -1253,6 +1254,14 @@ def check_ingest_counts(run, root):
 BLOCK_HOME = {"registry": None, "script": None}   # None = the repo files (the self-test points them at plants)
 
 
+def refresh_blocks(root=None):
+    """check_run keys that can stop a Data refresh (reference/publish-blockers.json refresh_blocks)."""
+    try:
+        return set(json.load(open(os.path.join(root or ROOT, "reference", "publish-blockers.json"), encoding="utf-8")).get("refresh_blocks") or {})
+    except (OSError, ValueError):
+        return set()
+
+
 def check_publish_blockers(run, root):
     """Ryan, 2026-12-15 ("we must stop this from happening", "a"; the mentor's miss 1): any thread can add a check that stops
     the publish. Every id refresh_today.py raises must be in reference/publish-blockers.json, and an "app" check must name
@@ -1274,12 +1283,69 @@ def check_publish_blockers(run, root):
             bad.append(f"publish-blockers {k}: blocks the publish but the Data refresh runbook has no step {v.get('clears_by')!r} that clears it")
         elif lv == "stop" and not v.get("owner"):
             bad.append(f"publish-blockers {k}: needs a person but names no owner")
+    known = set(k for k, _, _ in CHECKS)
+    for k in sorted(set(reg.get("refresh_blocks") or {}) - known):
+        bad.append(f"publish-blockers refresh_blocks names {k!r}, which is not a check_run key")
     src = open(scr_p, encoding="utf-8").read()
     for k in sorted(set(re.findall(r'_todo\.(?:append|insert)\((?:0, )?\("([^"]+)"', src))):
         if k not in checks:
             bad.append(f"refresh_today.py raises {k!r}, which is not in reference/publish-blockers.json (it would block with no step to clear it)")
     if re.search(r'_todo\.(?:append|insert)\((?:0, )?f?"', src):
         bad.append("refresh_today.py adds an untyped item to _todo: give it an id from reference/publish-blockers.json")
+    return bad
+
+
+ONE_HOME = {"from": "2026-12-17", "runs": None, "funnel": None}   # the one-door cutover; the self-test points these at plants
+SLOT_WRITERS = ("rough.py", "load_picks.py", "rough_remove.py")
+
+
+def _pool_for(day):
+    p = os.path.join(ONE_HOME["runs"] or os.path.join(ROOT, "runs"), day, "pool.json")
+    return json.load(open(p, encoding="utf-8")).get("rows", []) if os.path.exists(p) else None
+
+
+def check_one_door(run, root):
+    """One door (2026-12-16 plan, agreed by the System Engineer and the GTM Strategist): from the cutover, a builder reaches
+    a Rough only through the gate engine. Every slot entered on or after it has an offered pool.json row on its entry day;
+    every callable Pool board row carries its pool.json key; every slot event in the funnel log comes from a slot writer."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import pool as PO
+    bad, frm = [], ONE_HOME["from"]
+    st = rough_state(run) or {}
+    for tag, rep in (st.get("reps") or {}).items():
+        for s in rep.get("slots") or []:
+            if s.get("status") != "filled" or str(s.get("entered") or "") < frm:
+                continue
+            rows = _pool_for(s["entered"])
+            if rows is None:
+                bad.append(f"{tag}: {s['builder']} entered {s['entered']} with no pool.json that day")
+            elif not any(r.get("offer") == "yes" and r.get("builder_id") == PO.bid(s["builder"]) for r in rows):
+                bad.append(f"{tag}: {s['builder']} entered {s['entered']} but the gate engine did not offer it")
+    bc = os.path.join(run, "launch", "board-callable.json")
+    if os.path.exists(bc):
+        bad += [f"Pool board: {r.get('builder')} is callable without a pool.json row" for r in json.load(open(bc, encoding="utf-8")) if not r.get("pool_key")]
+    fp = ONE_HOME["funnel"] or os.path.join(ROOT, "data", "events", "funnel.csv")
+    if os.path.exists(fp):
+        for e in csv.DictReader(open(fp, encoding="utf-8")):
+            if e.get("ts", "") >= frm and e.get("stage") == "rough_record" and '"kind": "slot"' in (e.get("detail") or "") \
+                    and not any(w in (e.get("src") or "") for w in SLOT_WRITERS):
+                bad.append(f"funnel log: a Rough slot for {e.get('builder')} on {e.get('ts')} written by {e.get('src') or 'unknown'}, not a slot writer")
+    return bad
+
+
+def check_one_resolver(run, root):
+    """One resolver (SE): each slot entered on or after the cutover holds the HubSpot company pool.json gave its builder."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import pool as PO
+    bad, frm = [], ONE_HOME["from"]
+    st = rough_state(run) or {}
+    for tag, rep in (st.get("reps") or {}).items():
+        for s in rep.get("slots") or []:
+            if s.get("status") != "filled" or str(s.get("entered") or "") < frm:
+                continue
+            off = next((r for r in (_pool_for(s["entered"]) or []) if r.get("offer") == "yes" and r.get("builder_id") == PO.bid(s["builder"])), None)
+            if off and off.get("company_id") and str(off["company_id"]) != str(s.get("company_id") or ""):
+                bad.append(f"{tag}: {s['builder']} holds HubSpot {s.get('company_id') or 'none'}; pool.json gives {off['company_id']}")
     return bad
 
 
@@ -1328,7 +1394,9 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("run_status", "Morning run: run-status says whether the apps were published", check_run_status_publish),
           ("ack_ryan", "Overrides: a build past due fixes carries Ryan's words", check_ack_ryan_yes),
           ("ingest_counts", "Filing registry: one verdict per filing (received = the sum); same filing, same id in both sources", check_ingest_counts),
-          ("blockers", "Publish blockers: each typed, and each blocking one cleared by a Data refresh step", check_publish_blockers)]
+          ("blockers", "Publish blockers: each typed, and each blocking one cleared by a Data refresh step", check_publish_blockers),
+          ("one_door", "One door: every Rough slot and callable Pool row comes through the gate engine (pool.json)", check_one_door),
+          ("one_resolver", "One resolver: each slot holds the HubSpot company pool.json gives its builder", check_one_resolver)]
 
 
 def run_checks(run, root, only=None):
@@ -1519,6 +1587,22 @@ def self_test():
     open(os.path.join(_lp, "refresh_plant.py"), "w").write(open(os.path.join(ROOT, "scripts", "refresh_today.py"), encoding="utf-8").read()
                                                           + '\n_todo.append(("unregistered_gate", "x"))\n')
     BLOCK_HOME["registry"], BLOCK_HOME["script"] = os.path.join(_lp, "blockers.json"), os.path.join(_lp, "refresh_plant.py")
+    sys.path.insert(0, os.path.join(ROOT, "scripts")); import pool as _POT; PO_BID = _POT.bid
+    _od = os.path.join(os.path.dirname(tmp), "one-door"); os.makedirs(os.path.join(_od, "2099-01-02"), exist_ok=True)   # plants: one door
+    json.dump({"rows": [{"builder": "Planted Resolver Builder", "builder_id": PO_BID("Planted Resolver Builder"), "offer": "yes", "company_id": "1"}]},
+              open(os.path.join(_od, "2099-01-02", "pool.json"), "w"))
+    ONE_HOME["runs"] = _od
+    _st = json.load(open(_ps)); _r0 = _st["reps"][sorted(_st["reps"])[0]]
+    _r0["slots"].append({"slot": 95, "status": "filled", "builder": "Planted Door Builder", "entered": "2099-01-01", "arm": "loop"})
+    _r0["slots"].append({"slot": 94, "status": "filled", "builder": "Planted Resolver Builder", "entered": "2099-01-02", "arm": "loop", "company_id": "2"})
+    json.dump(_st, open(_ps, "w"))
+    os.makedirs(os.path.join(tmp, "launch"), exist_ok=True)
+    json.dump([{"builder": "Planted Callable Builder", "pool_key": ""}], open(os.path.join(tmp, "launch", "board-callable.json"), "w"))
+    _ff = os.path.join(_od, "funnel.csv")
+    with open(_ff, "w", newline="", encoding="utf-8") as _f:
+        _w = csv.DictWriter(_f, fieldnames=["ts", "stage", "builder", "src", "detail"]); _w.writeheader()
+        _w.writerow({"ts": "2099-01-03", "stage": "rough_record", "builder": "Planted Hand Builder", "src": "hand edit", "detail": '{"kind": "slot", "i": 1}'})
+    ONE_HOME["funnel"] = _ff
     _cl = os.path.join(tmp, "call-list.csv")   # plant: an Allocation builder not in HubSpot
     _rows = list(csv.DictReader(open(_cl, encoding="utf-8"))) if os.path.exists(_cl) else []
     _cols = list(_rows[0].keys()) if _rows else ["builder", "call_window", "hubspot_company_id"]
@@ -1628,6 +1712,7 @@ def self_test():
     tracked = _tr
     LOOP_HOME["scripts"] = None
     BLOCK_HOME["registry"] = BLOCK_HOME["script"] = None
+    ONE_HOME["runs"] = ONE_HOME["funnel"] = None
     NT_HOME["path"] = None
     DEC_HOME["path"] = DEC_HOME["view"] = None
     ok = True
@@ -1652,6 +1737,8 @@ def main():
     ap.add_argument("--date"); ap.add_argument("--run-dir", default=None); ap.add_argument("--only", default="")
     ap.add_argument("--no-write", action="store_true"); ap.add_argument("--test", action="store_true")
     ap.add_argument("--baseline", default=None, help="the live build's findings (launch/build-checks.json as published)")
+    ap.add_argument("--refresh", action="store_true", help="Data refresh mode (Ryan, 2026-12-16): only the keys in "
+                    "reference/publish-blockers.json refresh_blocks can block; every other finding is a flag")
     a = ap.parse_args()
     if a.test:
         sys.exit(self_test())
@@ -1661,6 +1748,8 @@ def main():
     results = run_checks(run, ROOT, set(x for x in a.only.split(",") if x) or None)
     text = render(a.date, results)
     flags, days, rule = severity()
+    if a.refresh:   # the refresh's own short list: only the 3 dangers stop it (bad data, contact leak, overwrite)
+        flags = flags | (set(k for k, _, _ in CHECKS) - refresh_blocks())
     base = None
     if a.baseline and os.path.exists(a.baseline):
         try:

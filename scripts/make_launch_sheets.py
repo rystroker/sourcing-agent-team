@@ -867,7 +867,9 @@ await m.callTool("Claude Code Remote","fire_trigger",{trigger_id:PRT,text:"Pick 
 if(c==="approval_required")pmsg("Allow the Pick release run on this page, then press Release again. Otherwise it loads at 6:02 am.");return c==="server_unavailable"||c==="upstream_error"?"unsure":"morning"}}
 /* Ryan, 2026-12-14 ("why are there only 4 builders in the Allocation Pool?"): a released pick that was already loaded or
    skipped, for a builder in no Rough now (taken off, or refused at load), no longer holds the builder: it is back in the Pool. */
-const STALE=x=>!!(x&&x.released_at&&x.loaded_at&&!D.some(r=>key(r)===x.builder&&r.kept));
+const STALE=x=>!!(x&&((x.released_at&&x.loaded_at&&!D.some(r=>key(r)===x.builder&&r.kept))
+ /* Ryan, 2026-12-16 ("a"): a pick made before the builder's newest Radar approval no longer holds it */
+ ||D.some(r=>key(r)===x.builder&&r.since&&String(x.at||"")<r.since)));
 const RUN="__RUN__",COL="picks",OK={Ben:1,Mike:1,Pass:1,"":1};let DB=null,UID="",SYNC={},REL={};
 const did=k=>k.replace(/[^A-Za-z0-9_-]/g,"_").slice(0,140);
 function pmsg(t){const m=document.getElementById("share");if(m)m.textContent=t}
@@ -1492,6 +1494,32 @@ def main():
         _miss = sorted(set(INROUGH) - {c["sheet_builder"] for c in board})
         if _miss:
             print("IN A ROUGH BUT NOT ON THE BOARD: " + ", ".join(_miss))
+    # Ryan, 2026-12-16 ("a"): Pinnacle Homes USA, released from the Radar for the D-040 pilot, was hidden on the Pool by
+    # his Dec 3 "Pass". A builder back with a newly approved Radar lead starts fresh: "since" = the newest approval time,
+    # and the board ignores any pick made before it (STALE in the page).
+    try:
+        import load_approved as _LAS
+        _calls, _lt, _ = _LAS.approved_calls(RUN)
+        _rows = {r["id"]: r for r in _lt.get("rows", [])}
+        _nb = lambda s: re.sub(r"[^A-Z0-9 ]", "", re.sub(r"\s*\(.*?\)", "", str(s or "")).upper().replace(",", " ")).replace(" LLC", "").replace(" INC", "").strip()
+        _since, _proj = {}, {}
+        for _i, _cl in _calls.items():
+            if _cl.get("decision") == "Approve" and _rows.get(_i):
+                _k = _nb(_rows[_i].get("builder"))
+                _since[_k] = max(_since.get(_k, ""), str(_cl.get("at") or ""))
+                _proj[(_k, _nb(_rows[_i].get("project")))] = _rows[_i]
+        for c in board:
+            if _since.get(_nb(c.get("sheet_builder"))):
+                c["since"] = _since[_nb(c.get("sheet_builder"))]
+            # the approved lead passed every gate, its call window included: it is a Priority project on the Pool even
+            # when the sheet has no stage date (Pinnacle's Providence Road sat under "No date on record", unseen)
+            _ld = _proj.get((_nb(c.get("sheet_builder")), _nb(c.get("project"))))
+            if _ld and c.get("band") not in (1, 1.3, 1.4, 1.5, 1.6):
+                c["band"], c["group_label"] = 1, BANDS[1]
+                if not c.get("loan_check") or c.get("loan_check") == "NOT RUN":
+                    c["loan_check"] = str(_ld.get("loan") or "NOT RUN")
+    except (SystemExit, Exception) as _e:   # no Radar files for this run: no "since", picks apply as before
+        print(f"note: no Radar approval times for the board ({type(_e).__name__})")
     if RUN != "2026-11-30":
         # Ryan, 2026-12-03: "use any info that Keenan has to include". A card with no contact takes the named contacts
         # from Keenan's new-leads tab (the newest runs/<d>/new-leads-contacts.csv on or before this run), as the call
@@ -1589,6 +1617,32 @@ def main():
                     c["band"], c["group_label"] = 1.5, BANDS[1.5]
             else:
                 c["group_label"] = BANDS[1]
+    # One door (2026-12-16 plan, agreed by the System Engineer and the GTM Strategist; D-047): a builder is offered for a
+    # pick only when the gate engine offers one of its projects (runs/<d>/pool.json offer=yes). Every other Priority row
+    # waits under "Not offered by the gates" with the gate that holds it, not callable. No pool.json = nothing offered.
+    if RUN != "2026-11-30":
+        import pool as _POOLB
+        _pr = _POOLB.load(RUN)
+        _pbb = _POOLB.by_builder(_pr)
+        BANDS[1.9] = "Not offered by the gates"
+        for c in board:
+            if c.get("band") in (1, 1.3, 1.4, 1.5, 1.6) and not c.get("kept"):
+                _rows = _pbb.get(_POOLB.bid(c.get("sheet_builder") or c.get("builder")), [])
+                _off = next((r for r in _rows if r.get("offer_builder")), None)
+                if _off:
+                    c["pool_key"], c["company_pool"] = _off["key"], _off.get("company_id", "")
+                    c["since"] = max(str(c.get("since") or ""), str(_off.get("approved_at") or ""))
+                else:
+                    _h = "no pool.json for this run" if _pr is None else \
+                        next((r.get("hold") for r in _rows if r.get("hold")), "no engine row")
+                    c["band"], c["group_label"], c["gate_fail"] = 1.9, BANDS[1.9], _h
+        try:   # check_run "one_door" reads this: every callable row must carry its pool.json key
+            os.makedirs(BOARD_OUT, exist_ok=True)
+            json.dump([{"builder": c.get("sheet_builder"), "pool_key": c.get("pool_key", ""), "kept": c.get("kept", "")}
+                       for c in board if c.get("band") in (1, 1.3, 1.4, 1.5, 1.6) and not c.get("kept")],
+                      open(os.path.join(BOARD_OUT, "board-callable.json"), "w", encoding="utf-8"), indent=0)
+        except OSError:
+            pass
     if RUN != "2026-11-30":
         # Ryan, 2026-12-03: "create a third panel in the bottom right corner that address infomation around the loan check.
         # If Unsure, give all the necessary fields that you'd normally check to see if it is "clear" and give a summary of

@@ -1,0 +1,25 @@
+builder,company_id,company_name,domain,owner_id,created,last_activity,verdict,checked_on,source,state,proposed,basis
+LEGACY CUSTOM HOMES INC,56006155853,Legacy Custom Homes,legacyhomesoc.com,,2026-06-24,,match,2026-12-16,hubspot lookup,,chosen,market state unknown; newest activity none
+LEGACY CUSTOM HOMES INC,60776787811,Legacy Custom Homes,legacycustomhomes.com,,2026-11-05,,match,2026-12-16,hubspot lookup,NC,match,market state unknown; newest activity none
+Chesapeake Homes,39090536746,Chesapeake Homes,cheshomes.com,,2025-01-17,2025-09-18,match,2026-12-16,hubspot lookup,NC,match,market state unknown; newest activity 2026-05-08
+Chesapeake Homes,42404684624,Chesapeake Homes,encehomes.com,81820750,2025-10-24,2026-05-08,match,2026-12-16,hubspot lookup,UT,chosen,market state unknown; newest activity 2026-05-08
+Weaver Homes,56012774916,"Weaver Homes (Mars, PA)",weaverhomes.com,81820750,2026-06-24,2026-07-28,match,2026-12-16,hubspot lookup,PA,wrong,market state NC; newest activity 2026-12-09
+Weaver Homes,61859839855,Weaver Homes,weaver-homes.com,81820750,2025-02-14,2026-12-09,match,2026-12-16,hubspot lookup,NC,chosen,market state NC; newest activity 2026-12-09
+WEAVER HOMES,56012774916,"Weaver Homes (Mars, PA)",weaverhomes.com,81820750,2026-06-24,2026-07-28,match,2026-12-16,hubspot lookup,PA,wrong,market state NC; newest activity 2026-12-09
+WEAVER HOMES,61859839855,Weaver Homes,weaver-homes.com,81820750,2025-02-14,2026-12-09,match,2026-12-16,hubspot lookup,NC,chosen,market state NC; newest activity 2026-12-09
+Concept 8 Llc,29863267955,Concept Builders Inc,conceptbuilders.net,404745642,2025-02-11,2026-06-23,match,2026-12-16,hubspot lookup,NC,match,market state NC; newest activity 2026-12-10
+Concept 8 Llc,39089794103,Concept Eight,concepteight.com,404745642,2025-01-17,2026-12-10,match,2026-12-16,hubspot lookup,NC,chosen,market state NC; newest activity 2026-12-10
+JR Homes,31650454351,JR Homes of Alabama LLC,jrhomes.net,404745642,2025-04-02,2026-12-02,match,2026-12-16,hubspot lookup,GA,wrong,market state NC; newest activity none
+JR Homes,62356597011,JR HOMES OF NORTH CAROLINA LLC,,404745642,2026-12-10,,match,2026-12-16,hubspot lookup,NC,chosen,market state NC; newest activity none
+JR Homes of North Carolina,31650454351,JR Homes of Alabama LLC,jrhomes.net,404745642,2025-04-02,2026-12-02,match,2026-12-16,hubspot lookup,GA,wrong,market state NC; newest activity none
+JR Homes of North Carolina,62356597011,JR HOMES OF NORTH CAROLINA LLC,,404745642,2026-12-10,,match,2026-12-16,hubspot lookup,NC,chosen,market state NC; newest activity none
+BRANDYWINE HOMES INC,20360460341,BRANDYWINE HOMES,brandywinehomesusa.com,,2024-04-19,2025-07-31,match,2026-12-16,hubspot lookup,,match,market state NC; newest activity 2026-06-08
+BRANDYWINE HOMES INC,55322153390,Brandywine Homes,brandywine-homes.com,,2026-05-27,2026-06-08,match,2026-12-16,hubspot lookup,CA,chosen,market state NC; newest activity 2026-06-08
+KM Homes,29263974914,KM Homes,kmhomes.com,488628763,2023-09-07,2026-09-10,match,2026-12-16,hubspot lookup,GA,chosen,market state GA; newest activity 2026-09-10
+KM Homes,42427500560,KM Homes LLC,thehomes4u.com,,2025-10-24,,match,2026-12-16,hubspot lookup,WA,wrong,market state GA; newest activity 2026-09-10
+Heritage Homes (Lake Jackson),29996392760,Heritage Homes,heritagehomestn.com,,2025-02-14,,match,2026-12-16,hubspot lookup,TN,wrong,market state TX; newest activity 2026-07-16
+Heritage Homes (Lake Jackson),42418791082,Heritage Homes,heritagehomesfamily.com,81820750,2025-10-24,2026-07-16,match,2026-12-16,hubspot lookup,AL,chosen,market state TX; newest activity 2026-07-16
+Glenwood Homes,20160864516,Glenwood Homes,glenwoodhomes.com,404745642,2024-04-08,2026-06-04,match,2026-12-16,hubspot lookup,NC,chosen,market state NC; newest activity 2026-06-04
+Glenwood Homes,42505302695,Glenwood Homes,glenwoodnyc.com,,2025-10-24,,match,2026-12-16,hubspot lookup,NY,wrong,market state NC; newest activity 2026-06-04
+GLENWOOD HOMES LLC,20160864516,Glenwood Homes,glenwoodhomes.com,404745642,2024-04-08,2026-06-04,match,2026-12-16,hubspot lookup,NC,chosen,market state NC; newest activity 2026-06-04
+GLENWOOD HOMES LLC,42505302695,Glenwood Homes,glenwoodnyc.com,,2025-10-24,,match,2026-12-16,hubspot lookup,NY,wrong,market state NC; newest activity 2026-06-04

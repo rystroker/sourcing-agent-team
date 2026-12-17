@@ -380,6 +380,17 @@ def load_candidates(call_list_path, warm_list_path, today=None):
         except ValueError:
             return 10**6
     rows.sort(key=lambda r: (sec[r["section"]], rk(r)))
+    # One door (2026-12-16 plan): when the run has pool.json, the refill suggests only builders the gate engine offers
+    # (offer=yes, approved on the Radar), never a call-list row around the gates
+    try:
+        import pool as _POOLR
+        _pr = _POOLR.load(os.path.basename(os.path.dirname(call_list_path)))
+    except Exception:
+        _pr = None
+    if _pr is not None:
+        _ok = {r["builder_id"] for r in _pr if r.get("offer") == "yes"}
+        rows = [r for r in rows if _POOLR.bid(r["builder"]) in _ok]
+        cands = [c for c in cands if _POOLR.bid(c.get("builder", "")) in _ok]
     cl = [candidate_from_call_list(r) for r in rows]
     if not (warm_list_path and os.path.exists(warm_list_path)):
         cl = [c for c in cl if c["known_builder"]] + [c for c in cl if not c["known_builder"]]   # stable

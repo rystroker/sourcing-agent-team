@@ -2250,3 +2250,94 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Quotes: "Anything Pointed to 'Keenan's sheet' needs to be re-pointed at the GTM Strategist Signal Explorer Projects Tab"; "this is a planning effort first and foremost. how would the systems engineer improve on your approach?"; "what are the 38 stage conflicts you referenced?"; "does the plan have an identifier for each project and each builder?"; "also how is the plan integrating with the ledger?"; then approved the plan.
 - Found: the Projects tab is a curated view of the same sheet (634 rows) and covers 23% of ranking candidates; the "38 conflicts" were newer filings on sites already listed, not conflicts.
 - Became: the repoint is Lead Ledger chunk 3 (filing registry + ingest_filings.py writing the `ingested` event); readers stay unchanged because the ingest re-emits today's files. Plan: `research/source-repoint/plan-2026-12-15.md`. Chunk 1: `data/source-map.json` + schema + `scripts/source_map.py`; the cloud pull of the tab works (`scripts/pull_sheet.md`, `import_consolidated.py --raw`).
+## 2026-12-16: The Data refresh checks only its own dangers (D-041, main trunk)
+- Context: the 7:37 am refresh stopped because the morning run's run-status.md lacked its APPS line, a morning-run check the refresh could not clear; D-039 typed only refresh_today's own items, not check_run's.
+- Quotes: "did everything run and refresh this morning ok?"; "fix the status line and tag every morning check - however is that enough to prevent this from happening in the future? cc from the lens of the systems enginner"; "yes, execute all five changes".
+- Became (D-041, trial to 2026-12-22): (1) refresh_today --mode refresh, its own short list; (2) only bad data, a contact leak or an overwrite stops a refresh, everything else warns; (3) scripts/run_status.py writes the APPS line from the publish ledger, and the pre-commit hook adds a missing one; (4) the data badge shows "Refresh stopped <time>" and the reason, live; (5) the badge shows today's refreshes published vs started.
+
+## 2026-12-16: Gate engine pilot with 5 leads (D-040; asked in the Lead Verify Triage thread)
+- Quotes: "possible to publish the engine, and then use these leads as tests to work them through the app?"; "b" (a pilot, not a full cutover or a dry run).
+- Became (D-040, trial to 2026-12-19): no rule change. The Radar already lists the engine's "Ready for your approval" leads; Ryan approves 5 (SR Homes, Silver Hill Homes, Habitech, Envision, Pinnacle Homes USA) and presses Release, and each is followed through HubSpot (company, contact, Lead), the Pool and a rep's Rough. The other ready leads wait.
+
+## 2026-12-16: An outside publish holds one app, never both; repo publishes record themselves (D-042, main trunk)
+- Context: refreshes stopped on unrecorded GTM publishes on 2026-12-15 4:57 PM (page chat) and 2026-12-16 10:24 AM; each stop also kept the reps' app stale although the Reps check passed.
+- Quote: "go fix the outside-publish problem - are you certain your plan will fix It?"
+- Became (D-042, trial to 2026-12-22): HOLD only the edited app, publish the other; ledger_hook.py records every repo publish automatically. Not fixed by code: an edit made by the chat on the app page itself, which no repo hook sees; it still holds that app (GTM) until ported or Ryan says overwrite.
+
+## 2026-12-16: App changes come to the main trunk, not the page chat (main trunk)
+- Context: the 2026-12-15 4:57 PM GTM edit came from the chat on the app page; no repo hook sees such edits (D-042 contains them by holding only that app).
+- Quote: "c" (stop using the page chat for changes; comments come to this thread), then "Set it up".
+- Became: Ryan leaves comments on the apps; the scheduled task "App comments → main trunk (hourly)" (trig_014efELFN9qZNW4MsPqA54Uu, weekdays 8:07 am to 6:07 pm ET) wakes this thread to read new comments, make each change in code and reply on the thread; the Data refresh publishes. A live comment watch needs an approval a cloud session cannot request.
+
+## 2026-12-16: Lesson: check what an outside publish changed before recording it (main trunk)
+- I recorded the 10:24 ET GTM outside publish as the "Approved ✓" change (already on main) without checking its content. It was the page chat answering Ryan's gold-star legend comment; the 11:43 refresh overwrote it. Found by the first hourly comment sweep; ported to callsheet_shared.py (main b2b13923) and corrected on the comment.
+- Rule for me: before recording an outside publish so a refresh may replace it, read the app comments answered near its time and confirm each change is in code.
+
+## 2026-12-16: Pilot result and lots required for Ready (D-040, D-043; Signal Radar optimization thread)
+- Pilot (D-040): Ryan approved and released 5 leads. Pinnacle Homes USA reached the Allocation Pool (HubSpot Lead 615236986120 created and read back). SR Homes, Silver Hill, Habitech and Envision passed web and loan but stopped at the release's buy box: no lot count on record.
+- Quote: "Lots required for Ready".
+- Became (D-043): rules intake.gate_engine.ready_requires = [lot_count]. A lead with no lot count waits in "Waiting on data" (Ready 24 → 7; 33 wait on a lot count); the Verify Triage thread reads the counts, starting with the 4 pilot leads.
+
+## 2026-12-16: Drop Forsyth permit types that are not development filings (D-044; Signal Radar optimization thread)
+- Context: the Lead Verify Triage thread read the county cases behind the pilot leads. SR Homes and Silver Hill were business location verifications for home offices; 4 more Forsyth leads were the same kind (a deck variance, a model elevation). Rockhaven / Etowah Landing Ph 3 is real (97 lots).
+- Quote: "yes, drop those Forsyth permit types and merge".
+- Became (D-044): rules intake.triage.excluded_case_types = {ga_forsyth_plans: [BLV, VA, ARC]}; such a lead is "not a development filing", Not a fit, and fails the project gate. 22 leads dropped, 6 live. Keenan's Forsyth "other plan" bucket is the source.
+
+## 2026-12-16: Builder confirmed required for Ready; our lot counts fill Keenan's blanks (D-045; Signal Radar optimization thread)
+- Context: the Ready tab held 6 leads whose builder was not confirmed (land companies, a flipper pattern, 2-3 deeds), and Risewell (82 lots) and Gracepoint (54) showed "?" and were stopped at release for "no lots" because the Radar and the loader read only Keenan's lot column.
+- Quotes: "require builder confirmed to reach Ready"; "yes, require builder confirmed and merge"; on Habitech and Envision: "then they should be filtered out and not passed through to the allocation pool".
+- Became (D-045): ready_requires = [lot_count, builder_confirmed]; a lot count from our research (facts lots_found) fills a blank lots cell; approved leads show under Needs HubSpot, not Ready; an approved lead with no lot count is held at project. Ready 8 -> 0; the Verify Triage thread researches the 6 waiting on builder.
+
+## 2026-12-16: One coordinated gating process; the Verify rule is retired (D-046; Signal Radar optimization thread)
+- Context: SFA Caywood No 2 would have gone to HubSpot without Ryan's click: its research flipped the Verify verdict to Approve, and the 2026-12-09 rule ("A. Rule decides") counted that as his approval. 15 leads were rule-approved, 9 of them heading to HubSpot.
+- Quotes: "there should be no more verify rule, there should only be one coordinated gating process"; "yes, retire the verify rule and merge".
+- Became (D-046): intake.verify.auto_decide and promote_approve off. The gate engine is the only gate; only Ryan's click approves. Facts stay the evidence. 8 leads returned to Ready for his click.
+
+## 2026-12-16: D-040 pilot closed; run the pipeline through the Radar (main trunk relay; Signal Radar optimization thread)
+- Quotes (relayed by the main trunk): "a" (close the test with Pinnacle alone, no replacement leads); "I want to close out the test and run the rest of the pipeline through the Radar".
+- Became: close-out at runs/2026-12-16/d040-closeout.md. Pinnacle reached the Pool and was allocated to Ben; the other 4 led to D-043, D-044, D-045 and D-046. Full engine cutover (waiving the 3 clean days per gate) goes to Ryan as an A/B first.
+
+## 2026-12-16: No single-builder calls; a builder that fails a gate does not progress (D-047, main trunk)
+- Quote: "stop asking me to make a call on individual builders. Anything you ask needs to be a decision on something that is repeatable and affects more than just one builder. Otherwise assume you should not allow it to progress".
+- Became (D-047): CLAUDE.md "Decisions" row; load_picks refuses a pick whose HubSpot company already holds a Rough slot, that has no HubSpot company, or whose project is not loan-screened. Applied today: Silver Hill Homes (Yellowstone Farm, not loan-screened, no company) and the duplicate NEW HOME INC slot (company already in slot 10) left Ben's Rough.
+
+## 2026-12-16: The gate engine is the one path; paid lookup is the last step before release (D-047; Signal Radar optimization thread)
+- Quotes: "I want to close out the test and run the rest of the pipeline through the Radar"; "run the paid lookup only all other tests have passed, but we are missing contact Info. This happens In the Signal Radar, and Is the last step before It can be released to the Allocation Pool"; "yes, make the gate engine the only path and merge".
+- Became (D-048): intake.gate_engine.mode live (3-clean-day cutover waived). paid_lookup moved after approval; the release loads nothing the engine holds; unlock_queue buys only engine "paid lookup" leads. Today: Ready 8, Waiting 92, Held 215, Pool 1. Already-pooled rule approvals (Giddens, Veer, Mangum) stay in the Roughs.
+
+## 2026-12-16: Research done with no answer holds the lead until the filing changes (D-049; Signal Radar optimization thread)
+- Context: the Lead Verify Triage thread's first daily queue: 22 lot counts unreadable (portals block automated reads), 69 builders already researched (36 unknown, 32 land holders). Re-running the same research changes nothing.
+- Quote: "yes, hold both until the filing changes".
+- Became (D-049): gate_engine.hold_when_researched [builder, lot_count]; new fact lots_checked_on; Waiting on data 92 -> 12.
+
+## 2026-12-16: The Signal Explorer is the only data source for lot counts (Lead Verify Triage thread; recorded by the main trunk)
+- Quote: "the Signal Explorer is where all the data lives - if lot count is not in there, assume we don't have access to that data".
+- Became: no lot-count research outside the Signal Explorer (no county portals, no plan PDFs); a lead without a count there stays held (D-043, D-047). The Signal Radar thread logs it as a rule.
+
+## 2026-12-16: The Signal Explorer is the only lot-count source (D-050; Signal Radar optimization thread)
+- Context: county portals block automated reads (Harris, Mecklenburg, TCEQ down); 0 of 22 lot counts found.
+- Quotes: "the Signal Explorer is where all the data lives - if lot count is not in there, assume we don't have access to that data" (relayed by the Lead Verify Triage thread); "yes, hold them and merge both branches".
+- Became (D-050): gate_engine.lots_source_only; no portal search; a lead with no Signal Explorer lot count is held until its filing changes. With the Triage thread's lots_checked_on data, Waiting on data 12 -> 1 (Keystone: no address).
+
+## 2026-12-16: No address passes the loan gate, flagged; parcel owner n/a (D-051; Signal Radar optimization thread)
+- Context: Keystone (and any lead with no address) could never get a loan or parcel check, so it waited forever.
+- Quote: "a" (like the Allocation board: loan passes with a NO ADDRESS flag, parcel owner n/a, the rep confirms the site).
+- Became (D-051): gate_engine.no_address = pass_flagged. Waiting on data 1 -> 0; Ready 9.
+
+## 2026-12-16: One combined project file in the Signal Explorer (main trunk; one-door plan)
+- Context: the Radar (314 leads from the lead tabs) and the Call List (228 projects from Projects & land) overlap little: 33 builders, 3 identical projects.
+- Quote: "then create a single file that combines all together into 1 - and that lives in the Signal Explorer. Do not treat those separtely unless they've already been allocated to a rep either currently or in the past."
+- Became: one file data/signal-explorer/projects.csv (both sources, deduped by builder id and project), shown as the one table on the GTM app's Signal Explorer tab. Every never-allocated project takes one path: gate engine → Radar approval → Pool. Projects allocated to a rep now or in the past keep their rep history and are not re-queued. Built on branch claude/one-door with the cutover.
+
+## 2026-12-16: One-door cleanup merged for the 12-17 morning run (D-052, D-053; main trunk)
+- Quotes: "will the clean up and merge affect the projects in the Call Sheets or Allocation Pool tab?" → told: Call Sheets unchanged (every Rough builder stays; removals wait on the supply floor), Allocation Pool shows only gate-passed, Radar-approved projects (0 until he approves the 9 Ready); then "yes".
+- Became: claude/one-door merged to main (06267244): the Signal Explorer's one project file (628, all on the ledger), pool.json the one source for the board, refill and load_picks, check_run one_door + one_resolver. The 2026-12-17 6:02 AM run is the first to run on it.
+
+## 2026-12-16: Builders and developers both pass gate 2 (Lead Verify Triage thread; recorded by the main trunk)
+- Quotes: "I want to see both builders and developers, is that clear?", then "a".
+- Became: land developers who are not builders pass the homebuilder gate, labeled "Developer"; Ryan chooses at approval. CLAUDE.md "What we fund" updated (it read "Land developers who are not builders are not the focus"). The gate change is the Signal Radar thread's.
+
+## 2026-12-16: Entity named is the first gate; developers pass as Developer (D-054, D-055; Signal Radar optimization thread)
+- Context: expert panel (7 of 7) via the Lead Verify Triage thread; 31 of 103 Mecklenburg plats are developer-recorded and the builder takes title a median 31.7 weeks later.
+- Quotes: "I want to see both builders and developers, is that clear?" (relayed); "a" (both changes, given here).
+- Became: D-054 gate_engine first step entity_named (63 of 542 held: nobody named); D-055 builder_evidence.developers_pass, Entity type column (Builder 233 / Developer 5 / Unknown 304). CLAUDE.md's "land developers ... not the focus" line goes to the main trunk to update.

@@ -33,6 +33,9 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
   take the lock.
 - `set` a new doc: `{status: "running", run: <this session id>, started_at: <date -u +%Y-%m-%dT%H:%M:%SZ>, fired_by: <task text>}`.
   If the db refuses the collection, go on without a lock and say so in the final line.
+- **Every write to a `data_refreshes` doc goes to both apps** (GTM and Sourcing, same doc id and data; Ryan, 2026-12-16):
+  each app's data badge reads its own copy live and shows "Refresh stopped <time>" with the reason, and today's count of
+  refreshes published vs started. A failed Sourcing write is noted in the final line, never a stop.
 
 ## 1. Set up
 - `git fetch origin main && git checkout -f -B main origin/main`. Today = `TZ=America/New_York date +%F`.
@@ -61,24 +64,32 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
 ## 4. The Rough block (safe mid-day since 2026-12-14: same-day removals and loads carry)
 1. `ArtifactData` `list` GTM `picks` → `runs/<today>/launch/picks.json`; Sourcing `engage_checks` →
    `runs/<today>/launch/engage-checks.json` (both `{"docs":[{id,...}]}`). Note this time (UTC) as the **app db read time**.
-2. `python3 -I scripts/rough.py --date <today>`.
+2. `python3 -I scripts/gates.py --date <today>` and `python3 -I scripts/pool.py --date <today>` (one door: the Signal Explorer's one project file, then pool.json, after the HubSpot pull, before the Rough; D-053), then `python3 -I scripts/rough.py --date <today>`.
 3. `python3 -I scripts/load_picks.py --date <today> --picks runs/<today>/launch/picks.json --released-only --apply --quote "Released on the Allocation board by Ryan (<released_at>)"`
    (re-applies picks loaded earlier today). Set `loaded_at` in GTM `picks` for any newly loaded pick, pinned to the version read.
 4. `python3 -I scripts/funnel.py --sync --date <today>`.
 
 ## 5. Build and check
-1. `python3 -I scripts/refresh_today.py --date <today>` must end **READY TO PUBLISH**, with no `--ack`. NOT READY: run each
+1. `python3 -I scripts/refresh_today.py --date <today> --mode refresh` must end **READY TO PUBLISH**, with no `--ack`.
+   Refresh mode is this run's own short list (Ryan, 2026-12-16): only bad data, a contact leak or overwriting someone's
+   work stops it (`reference/publish-blockers.json` refresh: true and refresh_blocks); lines under **WARNINGS FOR THE
+   MORNING RUN** never stop it. NOT READY: run each
    line it prints under BEFORE YOU PUBLISH that this runbook covers, rebuild once; still NOT READY = stop. Lines under
    **HELD, NOT BLOCKING** are leads waiting at their gate (`reference/publish-blockers.json` level "lead"): never a reason
    to stop; list their count in the final line.
 2. `Artifact` `read` both apps; `python3 -I scripts/publish_ledger.py --check --app gtm --live <saved file> --date <today>`
-   and the same for `--app reps`. BLOCK (an outside publish is live) = stop: never publish over it.
+   and the same for `--app reps`, then `refresh_today.py --mode refresh` once more so it sees the check. BLOCK on **one**
+   app (an outside publish is live) holds that app only (Ryan, 2026-12-16): refresh_today prints **HOLD** and writes it to
+   `launch/build.json`; publish the other app, never the held one (tool_guard refuses it), and put
+   "<app> held: outside edit, <version>" in the lock doc's `result` and the final line, with an alert as for a stop.
+   BLOCK on both apps = stop.
 3. Confirm `runs/<today>/data-health.json` → `sources.hubspot.status == "ok"` and its headline reads "Last refresh <time> ET"
    with a time from this run. Otherwise stop.
 
 ## 6. Publish, record, push
 1. Publish `runs/<today>/launch/app.html` to the Sourcing app URL and `gtm-app.html` to the GTM app URL, in one response
-   (omit `capabilities`).
+   (omit `capabilities`); skip an app under HOLD (step 5.2). The publish hook (`scripts/ledger_hook.py`) records each
+   publish in the ledger at once; step 2 adds the version number.
 2. `python3 -I scripts/publish_ledger.py --record --app reps|gtm --file … --version vN --artifact-version … --thread "Data refresh"`.
 3. `git add -A data runs/<today>`, then `python3 -I lib/pii.py --clean-staged` (any phone or email becomes a token; never a blocked commit); `git ls-files -ci --exclude-standard` must print nothing. Commit
    "Data refresh: full HubSpot refresh (GTM vN / Reps vM)"; push to main (retry 4 times; on a non-fast-forward,

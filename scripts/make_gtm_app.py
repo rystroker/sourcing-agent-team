@@ -17,7 +17,7 @@ Writes runs/<date>/launch/gtm-app.html. make_app.py calls build() every time it 
 always come from the same run (Ryan, 2026-12-04: "both dashboards should always be in lock step"). Published only to Ryan's private artifact; never to the shared app's link.
 make_app.py is imported, not changed. Stdlib only.
 """
-import argparse, html, json, os, re, sys
+import argparse, collections, html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_app as A  # noqa: E402
@@ -185,6 +185,7 @@ return ckNo("Not checked yet; the contact lookup runs at Release")}
 const SHORT={"lot count not on record":"No lot count","builder not on record":"No builder","not a home-building project":"Not homebuilding","already building":"Already building"};
 const shortCk=c=>{const k=String(c).replace(/\s*\(.*$/,"").replace(/:.*$/,"").trim();return SHORT[k.toLowerCase()]||(k.length>20?k.slice(0,18)+"…":k)};
 function otherCk(r){const P=[],l=loanOf(r),w=r.wg||["wait","",""],t=(x,y,tt)=>P.push(`<span title="${e(tt||"")}" style="cursor:help">${Kit.chip(x,y)}</span>`);
+/* Ryan, 2026-12-16: "make the Approve button read "Approved ✓" when pressed" (press again to undo) */
 /* Ryan, 2026-12-15 ("align"): what the gate engine says this lead is held at or waiting on, first in the row */
 const GN={timely:"Timely",homebuilder:"Homebuilder",project:"Project",not_financed:"Not financed",theirs:"Owns the land"},gn=s=>String(s).split(/,\s*/).map(k=>GN[k]||k).join(", ");
 if(r.gate_why&&r.suggest==="Hold")t("Held: "+gn(String(r.gate_step||"").replace(/^held: /,"")),"bad",r.gate_why);
@@ -217,9 +218,9 @@ return `<span class="tg-tlv tg-tl${b}" tabindex="0" role="img" aria-label="${e((
 const typeHtml=r=>{const t=(r.tl||[])[1]||"";return t?`<span class="tg-ty tg-ty-${t==="Construction"?"c":"d"}">${e(t)}</span>`:"—"};
 const osHtml=r=>{const[t,tone]=osOf(r);return Kit.chip(t,tone)};
 function rowHtml(r){const d=D[r.id]||"",hs=r.hubspot_url&&/^https:\/\//.test(r.hubspot_url);return `<tr class="tg-row tg-1row${d?" tg-done":""}"><td class="tg-os">${osHtml(r)}</td><td title="${e(r.builder)}${r.builder_basis?" · "+e(r.builder_basis):""}"><span class="tg-b"><span class="tg-bn">${e(r.builder)}</span>${hs?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener" title="Open in HubSpot">↗</a>`:""}</span></td><td class="tg-1" title="${e(r.project)}${r.address&&r.address!==r.project?" · "+e(r.address):""}${r.source?" · Source: "+e(r.source):""}">${e(r.project||r.address||"—")}</td>
-<td>${e(r.metro)}</td><td class="tg-tl">${tlHtml(r)}</td><td>${typeHtml(r)}</td><td class="n">${r.lots===""?`<span title="Lot count not on record" style="cursor:help">?</span>`:e(r.lots)}</td>
+<td>${e(r.metro)}</td><td class="tg-tl">${tlHtml(r)}</td><td>${typeHtml(r)}</td><td class="n">${r.lots===""?`<span title="Lot count not on record" style="cursor:help">?</span>`:String(r.lots_source||"").indexOf("our")===0?`<span title="From our research, not Keenan's sheet" style="cursor:help">${e(r.lots)}</span>`:e(r.lots)}</td>
 <td class="tg-g"><span ${HV} title="${e(String(r.grade||"not graded")+(r.grade_reason?" · "+r.grade_reason:""))}">${e(gw(r.grade))}</span></td><td class="tg-cc">${webCk(r)}</td><td class="tg-cc">${loanCk(r)}</td><td class="tg-cc" title="${e(conTip(r))}">${conCk(r)}</td><td class="tg-cc tg-co" title="${e(otherTip(r))}">${otherCk(r)}</td>
-<td>${r.placed==="Needs HubSpot"?hsWait(r):r.placed==="Needs contact"||r.placed==="Needs email"?`<small class="tg-wt">${r.placed==="Needs email"?"Phone only: Elementix found no email":"Elementix found no phone or email"}</small>`:`<div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div>`}</td></tr>
+<td>${r.placed==="Needs HubSpot"?hsWait(r):r.placed==="Needs contact"||r.placed==="Needs email"?`<small class="tg-wt">${r.placed==="Needs email"?"Phone only: Elementix found no email":"Elementix found no phone or email"}</small>`:`<div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}"${d===v&&v==="Approve"?' title="Approved: press to undo"':""}>${d===v&&v==="Approve"?"Approved ✓":V[v]}</button>`).join("")}</div>`}</td></tr>
 ${false?`<tr class="tg-more"><td colspan="13"><b>Market:</b> ${e(r.metro)} / ${e(r.county)} · <b>Why now:</b> ${e(r.window)}${r.date_label?" ("+e(r.date_label)+")":""} · <b>Grade:</b> ${e(r.grade||"not graded")}${r.grade_reason?" ("+e(r.grade_reason)+")":""}${(r.checks||[]).length?` · <b>Our checks:</b> ${e(r.checks.join("; "))}`:""}${r.verify?` · <b>Verify:</b> ${e(r.verify)}${r.verify_fixes?" ("+e(r.verify_fixes)+")":""}`:""} · <b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
 /* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
 function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
@@ -342,6 +343,36 @@ def timeline(r, date):
     return [days, loan, f"Estimate, not a recorded date: {how} = {need.isoformat()}. Medians from Keenan's sheet"]
 
 
+def explorer_radar_rows(t, date):
+    """One door (Ryan, 2026-12-16, "combines all together into 1"): every never-allocated call-list project the engine has
+    not held joins the Radar's rows, shaped as a lead, so "Ready for your approval" carries its Approve button (the click is
+    keyed on cl:<site_code>|<builder>, the engine's id). Returns {lead id or cl id: Signal Explorer row} for the caller."""
+    import signal_explorer as SE
+    rows = SE.load(date)
+    by = {}
+    for x in rows:
+        for i in (x.get("lead_ids") or "").split() + [x.get("approve_id") or ""]:
+            if i:
+                by[i] = x
+    have = {r["id"] for r in t["rows"]}
+    for x in rows:
+        i, st = x.get("approve_id") or "", x.get("step") or ""
+        if (not i.startswith("cl:") or i in have or x.get("lead_ids") or x.get("allocated") != "none"
+                or not st or st.startswith("held")):
+            continue
+        plat = "plat" in (x.get("stage") or "").lower()
+        hs = x.get("company_id") or ""
+        t["rows"].append({"id": i, "tab": "call list", "builder": x["builder"], "project": x.get("project", ""), "county": x.get("county", ""),
+                          "metro": x.get("metro", ""), "kind": "Finished lots" if plat else "Land development", "order": x.get("rank", ""),
+                          "window": f"{x.get('stage', '')}, in the window", "stage": x.get("stage", ""), "date": x.get("filed", ""),
+                          "date_label": "Plat recorded" if plat else "Plan filed", "lots": x.get("lots", ""), "builder_id": x.get("builder_id", ""),
+                          "hubspot_id": hs, "hubspot_url": f"https://app.hubspot.com/contacts/20687613/record/0-2/{hs}" if hs else "",
+                          "source": "Call List (Projects & land), ranked " + (x.get("rank") or "-"), "checks": [], "suggest": "Verify",
+                          "loan": "CLEAR" if "not_financed+" in (x.get("gate_sig") or "") else "", "placed": "", "hs_missing": [],
+                          "new_to_list": "", "site_known": True, "contact": {}})
+    return by
+
+
 def triage_section(date):
     """Ryan, 2026-12-06: Keenan's new leads are triaged on the Radar before any reaches Allocation."""
     import glob
@@ -350,6 +381,7 @@ def triage_section(date):
         return "", ""
     t = json.load(open(found[-1], encoding="utf-8"))
     c = t["counts"]
+    SEX = explorer_radar_rows(t, date)
     import facts as F   # Ryan, 2026-12-10: no website (freemail only) sorts last inside each group, flagged NO WEBSITE; never a gate
     _wl = F.web_lookups()
     for r in t["rows"]:
@@ -374,6 +406,13 @@ def triage_section(date):
             r["suggest_triage"], r["gate_step"] = r.get("suggest"), st
             if st == "your approval":
                 r["suggest"] = "Approve"
+            elif st == "Needs HubSpot" and r.get("placed") not in ("Allocation", "Needs contact", "Needs email"):
+                # Ryan, 2026-12-16: an approved lead no longer sits in Ready with an Approve button; it waits for HubSpot
+                r["placed"] = "Needs HubSpot"
+                if not r.get("hs_missing"):
+                    w_ = str(((g.get("gates") or {}).get("hubspot") or {}).get("why", ""))
+                    m_ = [x.strip() for x in w_.split(":", 1)[-1].split(",") if x.strip()] if ":" in w_ else []
+                    r["hs_missing"] = [x for x in m_ if x != "not read back yet"] or ["company, contact and Lead (made at the next Release)"]
             elif st.startswith("held"):
                 r["suggest"] = "Hold"
                 k = st.split(": ", 1)[-1]
@@ -381,6 +420,12 @@ def triage_section(date):
             elif st.startswith("waiting"):
                 r["suggest"] = "Verify"
                 r["gate_why"] = st
+    for r in t["rows"]:
+        # Ryan, 2026-12-16: "Do not treat those separtely unless they've already been allocated to a rep either currently or
+        # in the past": a project allocated to a rep is never queued for approval again; it shows where it is
+        x = SEX.get(r["id"])
+        if x and x.get("allocated") not in (None, "", "none"):
+            r["suggest"], r["gate_why"], r["allocated"] = "Hold", f"{x['status']}: already allocated (rep history kept, not re-queued)", x["allocated"]
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2>'
             '<details class="k-cn"><summary>ⓘ How it works</summary>Each lead is web-checked before you decide. Approve leads, then press Release: loan check, contact lookup, HubSpot, then Allocation. A failed web check or a loan in place keeps the lead here. Hover any chip for its detail.</details></div>'
             '<div class="tg-body"></div><p class="tg-msg"></p></div></section>')
@@ -470,6 +515,58 @@ LIVE_UNPACK = ("((n,E)=>{const R=Array.from({length:n},()=>({}));for(const[k,t,U
                "if(t==='d')b.forEach((v,i)=>{if(v!==null)R[i][k]=f(v)});else{let i=0;b[0].forEach((g,j)=>{i+=g;R[i][k]=f(b[1][j])})}}return R})")
 
 
+SX_CSS = ("#sx-one{border:1px solid var(--k-border,#D5D9E0);border-radius:10px;padding:16px 18px;margin:0 0 14px}"
+          "#sx-one h2{margin:0 0 2px;font-size:17px}#sx-one .note{color:var(--k-text-2,#555);font-size:13px;margin:0 0 10px}"
+          "#sx-one .tw{overflow-x:auto}#sx-one table{width:100%;border-collapse:collapse;font-size:13.5px}"
+          "#sx-one th{text-align:left;font-size:12px;color:var(--k-text-2,#555);padding:6px 10px 6px 0;border-bottom:1px solid var(--k-border,#D5D9E0)}"
+          "#sx-one td{padding:6px 10px 6px 0;border-bottom:1px solid var(--k-border,#D5D9E0);vertical-align:top}#sx-one td.k{font-weight:600}"
+          "#sx-one td.d{white-space:nowrap}details.card>summary{cursor:pointer;padding:8px 0;font-weight:600}"
+          "@media(max-width:700px){#sx-one thead{display:none}#sx-one tr,#sx-one td{display:block}#sx-one td{border:0;padding:1px 0}#sx-one tr{border-bottom:1px solid var(--k-border,#D5D9E0);padding:6px 0}}")
+
+
+def status_group(x):
+    """The Explorer's status filter: where a project is on the one path (or with which rep)."""
+    st, a = x.get("step") or "", x.get("allocated") or "none"
+    return ("With a rep now" if a == "current" else "With a rep before" if a == "past" else "Ready for your approval" if st == "your approval"
+            else "In the Pool" if st == "Pool" else "Approved: HubSpot next" if st == "Needs HubSpot"
+            else "Held at a gate" if st.startswith("held") else "Not scored" if not st else "Waiting on data")
+
+
+def explorer_table(date):
+    """Ryan, 2026-12-16: "then create a single file that combines all together into 1 - and that lives in the Signal
+    Explorer". The one table: data/signal-explorer/projects.csv (scripts/signal_explorer.py), filtered by market and status."""
+    import signal_explorer as SE
+    rows = SE.load(date)
+    if not rows:
+        return '<p class="note">No Signal Explorer project file for this run yet (scripts/signal_explorer.py).</p>'
+    e = html.escape
+    data = [[x["builder"], x.get("project", ""), (x.get("metro") or "").split(" / ")[0], x.get("lots", ""), x.get("stage", ""),
+             x.get("filed", ""), x.get("sources", ""), status_group(x),
+             x.get("status", "") + (f" · {x['hold']}" if x.get("hold") and x.get("allocated") == "none" and x.get("hold") != x.get("status") else ""),
+             x.get("rep", "").title()] for x in rows]
+    mk = sorted({d[2] for d in data if d[2]})
+    sg = ["Ready for your approval", "Waiting on data", "Held at a gate", "Approved: HubSpot next", "In the Pool", "With a rep now", "With a rep before", "Not scored"]
+    cnt = collections.Counter(d[7] for d in data)
+    opt = lambda vals, lab: f'<option value="">{lab}</option>' + "".join(f'<option>{e(v)}</option>' for v in vals)
+    return (f'<section class="card" id="sx-one" aria-label="Every project, one list"><h2>Every project · {len(rows)}</h2>'
+            f'<p class="note">One list: Keenan\'s lead tabs (the Radar) and the Call List (Projects &amp; land), each project once. '
+            f'A project never given to a rep goes one way: the gates, then your approval on the Signal Radar, then the Pool. '
+            f'One already with a rep, now or before, stays with that rep and shows here only. '
+            + " · ".join(f"{e(k)} {cnt[k]}" for k in sg if cnt[k]) + '</p>'
+            f'<div class="sx-f"><label>Market <select id="sx-m">{opt(mk, "All markets")}</select></label> '
+            f'<label>Status <select id="sx-s">{opt([k for k in sg if cnt[k]], "All statuses")}</select></label> <span id="sx-n"></span></div>'
+            '<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Stage</th><th>Filed</th>'
+            '<th>Source</th><th>Status</th></tr></thead><tbody id="sx-b"></tbody></table></div></section>'
+            '<style>.sx-f{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 8px}.sx-f select{font:inherit;padding:2px 6px}</style>'
+            '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ';'
+            'const m=document.getElementById("sx-m"),s=document.getElementById("sx-s"),b=document.getElementById("sx-b"),n=document.getElementById("sx-n");'
+            'const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
+            'function draw(){const R=D.filter(d=>(!m.value||d[2]===m.value)&&(!s.value||d[7]===s.value));n.textContent=R.length+" shown";'
+            'b.innerHTML=R.map(d=>`<tr><td class="k">${E(d[0])}</td><td>${E(d[1])}</td><td>${E(d[2])}</td><td>${E(d[3])}</td><td>${E(d[4])}</td>'
+            '<td class="d">${E(d[5])}</td><td>${E(d[6])}</td><td>${E(d[8])}</td></tr>`).join("")}'
+            'm.onchange=draw;s.onchange=draw;draw()})();</script>')
+
+
 def radar_page(date=None):
     idx = open(os.path.join(RADAR, "index.html"), encoding="utf-8").read()
     idx = re.sub(r'<meta[^>]*>|<link[^>]*href="bx\.css"[^>]*>|<script src="[^"]*"></script>', "", idx)
@@ -485,7 +582,11 @@ def radar_page(date=None):
     shim = SHIM.replace("__RADAR_DATA__", json.dumps(data, separators=(",", ":")).replace('"__LIVE__"', unpack, 1).replace("</", "<\\/"))
     code = "\n".join(open(os.path.join(RADAR, f), encoding="utf-8").read() for f in ("calc.js", "grid.js", "app.js"))
     # Ryan, 2026-12-07: "move the Builder Stage Radar section to a new tab called Signal Explorer, Next to the Signal Radar"
-    return f"<style>{css}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n</script>"
+    # Ryan, 2026-12-16 ("combines all together into 1"): the one project table leads the tab; Keenan's source views
+    # (his consolidated tab, builders, HubSpot matches) stay below, folded, for reference only
+    one = explorer_table(date) if date else ""
+    return (f"<style>{SX_CSS}</style>\n{one}\n<details class=\"card\"><summary>Keenan's source views (his consolidated tab, builders, "
+            f"HubSpot matches)</summary>\n<style>{css}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n</script></details>")
 
 
 def signal_radar_page(date):

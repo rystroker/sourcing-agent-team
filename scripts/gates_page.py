@@ -79,8 +79,28 @@ def moved(prev, cur):
     return out
 
 
-CHECKS = [("builder", "Builder research"), ("web", "Web lookup"), ("parcel", "Parcel owner"), ("loan", "Loan check"),
-          ("contact", "HubSpot contact"), ("lots", "Lot count")]
+# in gate order (gates.py): 2 homebuilder (builder research, web inside) · 3 project (lot count) · 4 not financed (loan)
+# · 5 theirs (parcel owner) · contact on file (HubSpot). Ryan, 2026-12-16: "re-order" left to right in gate order.
+CHECKS = [("entity", "Entity named", "Signal Explorer"), ("timely", "Timely", "Filing date"), ("builder", "Builder research", "Elementix"), ("web", "Web lookup", "Web"), ("lots", "Lot count", "Plat / agenda"),
+          ("loan", "Loan check", "Elementix"), ("parcel", "Parcel owner", "Elementix"), ("contact", "HubSpot contact", "HubSpot")]
+GATE_OF = ["timely", "homebuilder", "homebuilder", "project", "not_financed", "theirs", "contact_on_file"]   # the gate each column feeds
+
+
+def _code(k, v):
+    """A gate result reduced to its reason code, from the engine's own evidence (for the page's live filters)."""
+    import re as _re
+    res, why = v.get("result", ""), (v.get("why") or "").lower()
+    if res in ("pass", "flag"):
+        return res
+    if k == "timely":
+        return "building" if "already building" in why else "past"
+    if k == "homebuilder":
+        if why.startswith("not:") or "land developer" in why or "name matches" in why:
+            return "not"
+        return "nosite" if "no website" in why else "norecord" if "not on record" in why else "unconf"
+    if k == "project":
+        return "nolots" if "lot count not on record" in why else "few" if _re.search(r"\b\d+ lots", why) else "nothome"
+    return "held"
 
 
 def checks(G, L, facts=None, web=None):
@@ -117,11 +137,69 @@ def checks(G, L, facts=None, web=None):
         cc = ["run", "HubSpot checked" + (": none" if cw.startswith("none") else ": on file")] if cw else ["not", "not run"]
         lots = next((str(v) for v in (x.get("lots"), f.get("lots_found")) if str(v or "").strip() not in ("", "0", "None")), "")
         lo = ["run", lots + " lots"] if lots else ["not", "not on record"]
-        rows.append([r["builder"], r["project"], x.get("metro", ""), r["step"], [b, wc, pc, lc, cc, lo]])
+        tw = (g.get("timely") or {})
+        tc = ["run", tw.get("why", "in the window")] if tw.get("result") == "pass" else ["not", tw.get("why", "not checked")]
+        ew = g.get("entity_named") or {"result": "pass", "why": "named: " + (r.get("builder") or "")}
+        ec = ["run", ew.get("why", "")] if ew.get("result") == "pass" else ["not", ew.get("why", "")]
+        cells = [ec, tc, b, wc, lo, lc, pc, cc]
+        if not (r.get("builder") or "").strip() and cells[3][0] == "not":
+            cells[3] = ["na", "no builder named"]
+        hc = _code("homebuilder", g.get("homebuilder") or {})
+        pcode = _code("project", g.get("project") or {})
+        m = __import__("re").search(r"(\d+) lots", (g.get("project") or {}).get("why", "") or "")
+        nlots = int(m.group(1)) if m else (int(lots) if lots.isdigit() else None)
+        codes = ["pass" if ew.get("result") == "pass" else "held", _code("timely", g.get("timely") or {}),
+                 hc if hc in ("not", "unconf", "norecord") else "pass",
+                 hc if hc in ("nosite", "flag") else "pass",
+                 pcode, _code("not_financed", g.get("not_financed") or {}), _code("theirs", g.get("theirs") or {}),
+                 (g.get("contact_on_file") or {}).get("result", "flag")]
+        hw = ((x.get("gates") or {}).get("homebuilder") or g.get("homebuilder") or {})   # gate 2 before the web check
+        etype = "Developer" if str(hw.get("why", "")).startswith("Developer") else "Builder" if hw.get("result") == "pass" else "Unknown"
+        rows.append([r["builder"], r["project"], x.get("metro", ""), r["step"], cells, codes, nlots, etype])
     rows.sort(key=lambda z: (z[3] != "your approval", z[3].startswith("held"), z[0].lower()))
     summary = [{"name": n, "run": sum(z[4][i][0] == "run" for z in rows), "not": sum(z[4][i][0] == "not" for z in rows),
-                "na": sum(z[4][i][0] == "na" for z in rows)} for i, (_k, n) in enumerate(CHECKS)]
+                "na": sum(z[4][i][0] == "na" for z in rows),
+                "held": sum(z[4][i][0] == "held" for z in rows), "after": sum(z[4][i][0] == "after" for z in rows),
+                "src": CHECKS[i][2]} for i, (_k, n, _s) in enumerate(CHECKS)]
     return {"rows": rows, "summary": summary}
+
+
+def whatif(G, L):
+    """Per lead, each free gate's result reduced to a reason code, so the page can re-run the gates with Ryan's own settings
+    (Ryan, 2026-12-16: "improve the lead gates artifact so I can tweak the filter to see what gets pass through").
+    Codes only, read from the engine's own evidence; the page decides nothing anyone else sees."""
+    import re as _re
+    def code(k, v):
+        res, why = v.get("result", ""), (v.get("why") or "").lower()
+        if res == "pass":
+            return "pass"
+        if res == "flag":
+            return "flag"
+        if k == "timely":
+            return "building" if "already building" in why else "past"
+        if k == "homebuilder":
+            if why.startswith("not:") or "land developer" in why or "name matches" in why:
+                return "not"
+            if "no website" in why:
+                return "nosite"
+            if "not on record" in why:
+                return "norecord"
+            return "unconf"
+        if k == "project":
+            if "lot count not on record" in why:
+                return "nolots"
+            if "lots" in why and _re.search(r"\b\d+ lots", why):
+                return "few"
+            return "nothome"
+        return "held"
+    out = []
+    for r in G["rows"]:
+        g, x = r["gates"], L.get(r["id"], {})
+        m = _re.search(r"(\d+) lots", (g.get("project") or {}).get("why", "") or "")
+        lots = int(m.group(1)) if m else None
+        out.append([r["builder"], r["project"], x.get("metro", ""), r["step"],
+                    [code(k, g.get(k) or {}) for k in ("timely", "homebuilder", "project", "not_financed", "theirs")], lots])
+    return out
 
 
 def model(G, L, prev):
@@ -143,13 +221,14 @@ def model(G, L, prev):
     ready = sorted([r["builder"], r["project"], L.get(r["id"], {}).get("metro", "")] for r in G["rows"] if r["step"] == "your approval")
     after = sorted([r["builder"], r["project"], r["step"]] for r in G["rows"] if r["step"] in ("Pool", "Needs HubSpot"))
     pre = [s["id"] for s in ge["steps"] if s["when"] == "before_approval" and s["cost"] == "free" and s["id"] != "contact_on_file"]
-    clean = sum(all(r["gates"][k]["result"] == "pass" for k in pre) for r in G["rows"])
-    return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean,
+    clean = sum(all((r["gates"].get(k) or {"result": "pass"})["result"] == "pass" for k in pre) for r in G["rows"])
+    return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean, "npre": len(pre),
             "ready": ready, "after": after, "steps": steps, "moved": moved(prev, cur),
             "prev": (prev or {}).get("built_at", ""), "checks": checks(G, L)}, cur
 
 
-CSS = """:root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#111317);--card:light-dark(#FFFFFF,#1B1E25);--ink:light-dark(#111317,#F3F4F6);--ink2:light-dark(#4A5163,#B3B8C6);--line:light-dark(#DADDE3,#343946);--brand:#0073E6;--held:light-dark(#C62828,#FF8A80);--pass:light-dark(#1E7B4F,#5FD39A);--gate:light-dark(#EEF0F3,#23262F)}
+CSS = """.tabs{background:var(--card);border-bottom:1px solid var(--line)}.tabs .wrap{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:0;background:none;padding:10px 12px;font:600 14px Inter;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent}.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand)}details.gd{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:4px 14px}details.gd>summary{cursor:pointer;font:600 15px Inter;padding:8px 0}details.gd dl{margin:0 0 8px}details.gd dt{font:700 12.5px Inter;color:var(--ink);margin-top:8px}.gq{display:block;font:400 13px Inter;color:var(--ink2);margin-top:2px}details.gd dd{margin:2px 0 0;font-size:14px;line-height:1.45}
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#111317);--card:light-dark(#FFFFFF,#1B1E25);--ink:light-dark(#111317,#F3F4F6);--ink2:light-dark(#4A5163,#B3B8C6);--line:light-dark(#DADDE3,#343946);--brand:#0073E6;--held:light-dark(#C62828,#FF8A80);--pass:light-dark(#1E7B4F,#5FD39A);--gate:light-dark(#EEF0F3,#23262F)}
 :root:not([data-theme=light]){}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}.band{padding:22px 0}h1,h2{font-family:Montserrat,Inter,sans-serif;margin:0 0 6px}h1{font-size:28px}h2{font-size:20px}
@@ -166,8 +245,15 @@ details.st{background:var(--card);border:1px solid var(--line);border-radius:10p
 .ck-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 12px}.ck-sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2)}.ck-sum b{display:block;color:var(--ink);font:600 14px Inter}
 .ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}.ck-bar input[type=search]{flex:1 1 220px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:14px Inter}.ck-bar label{font-size:13px;color:var(--ink2)}
 .ck-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}.ck{border-collapse:collapse;width:100%;font-size:13px}.ck th,.ck td{padding:6px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.ck th{font:600 12px Inter;color:var(--ink2);border-top:0}
-.ck{table-layout:fixed}.ck th,.ck td{padding:5px 8px;vertical-align:middle}.ck th.c{width:12%;text-align:center}.ck td.lead{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck td.lead b{font-weight:600}.ck td.lead .s{color:var(--ink2)}.ck td.c{text-align:center;font-weight:700;font-size:15px}.c.run{color:var(--pass)}.c.not{color:var(--held)}.c.na{color:var(--ink2)}
+.ck{table-layout:fixed}.ck th,.ck td{padding:5px 8px;vertical-align:middle}.ck{min-width:980px}.ck th.c{width:8.5%;text-align:center}.ck th.lead{width:11.5%}.ck td.lead{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck td.lead b{font-weight:600}.ck td.lead .s{color:var(--ink2)}.ck td.c{text-align:center;font-weight:700;font-size:15px}.c.run{color:var(--pass)}.c.not{color:var(--held)}.c.held{color:var(--held)}.c.na,.c.after{color:var(--ink2)}.c.after small{display:inline;font-size:10.5px}.ck td.c small{display:block;font:400 10.5px/1.2 Inter}.c.na small{display:inline;font-size:10.5px}.ck th .src{display:block;font-weight:400;font-size:10.5px}
 @media (max-width:640px){.ck{min-width:600px}}
+.wi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.wi-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px}.wi-g fieldset{border:0;margin:0;padding:0}.wi-g legend{font:600 13px Inter;margin-bottom:4px}.wi-g label{display:block;font-size:13px;margin:3px 0;color:var(--ink)}.wi-g label.lock{color:var(--ink2)}.wi-g input[type=range]{width:120px;vertical-align:middle}
+.wi-out{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin:12px 0 6px}.wi-out b{font:700 26px Montserrat,Inter,sans-serif}.wi-out .d{font-size:13px;color:var(--ink2)}.wi-out button{margin-left:auto;font:600 13px Inter;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.wi-list li .tag{font:600 11px Inter;padding:1px 6px;border-radius:6px;margin-left:6px}.tag.new{background:var(--pass);color:#fff}.tag.gone{background:var(--held);color:#fff}
+.ck-out{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin:6px 0 10px}.ck-out b{font:700 26px Montserrat,Inter,sans-serif}.ck-out .d{font-size:13px;color:var(--ink2)}.ck-out button{margin-left:auto;font:600 13px Inter;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.ck tr.ctl th{border-top:0;padding:2px 4px;font-weight:400;vertical-align:top}.ck tr.ctl select,.ck tr.ctl input{width:100%;font:12px Inter;padding:3px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);margin:1px 0}.ck tr.ctl label{font-size:11px;color:var(--ink2)}.ck tr.ctl input[type=number]{width:56px}.ck th.heldn{font:600 11px Inter;color:var(--held);text-align:center}
+.ck tr.ok td{background:color-mix(in srgb,var(--pass) 8%,transparent)}.ck td.res{font-weight:600;font-size:12px}.ck td.res.held{color:var(--held)}.tag{font:600 10px Inter;padding:1px 5px;border-radius:6px;margin-left:4px}.tag.new{background:var(--pass);color:#fff}.tag.gone{background:var(--held);color:#fff}
+.ck-bar select{padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:13px Inter}
 .list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 14px}.list li{list-style:none;padding:6px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}.list ul{margin:0;padding:0}"""
 
 JS = r"""const D=__DATA__;
@@ -184,17 +270,151 @@ document.getElementById("ready").innerHTML=L(D.ready,x=>`<li><b>${e(x[0])}</b> �
 document.getElementById("after").innerHTML=L(D.after,x=>`<li><b>${e(x[0])}</b> · ${e(x[1]||"no project name")} · ${e(x[2])}</li>`);
 document.getElementById("moved").innerHTML=D.moved.length?`<ul style="margin:0;padding-left:18px">${D.moved.map(m=>`<li><b>${e((D.steps.find(s=>s.id===m.gate)||{}).name||m.gate)}:</b> ${e(m.text)}</li>`).join("")}</ul>`:
 `<span class="note">${D.prev?"No change since the last build.":"First build: changes show here after the next one."}</span>`;
-const C=D.checks||{rows:[],summary:[]};
-document.getElementById("cksum").innerHTML=C.summary.map(s=>`<div><b>${e(s.name)}</b>${s.run} run · ${s.not} not run${s.na?` · ${s.na} can't run`:""}</div>`).join("");
-const ckDraw=()=>{const q=document.getElementById("ckq").value.toLowerCase(),o=document.getElementById("ckopen").checked;
-const rs=C.rows.filter(r=>(!q||(r[0]+" "+r[1]+" "+r[2]+" "+r[3]).toLowerCase().includes(q))&&(!o||r[4].some(c=>c[0]==="not")));
+const C=D.checks||{rows:[],summary:[]};const NC=8;
+const DEF={entity:"on",timely:"both",builder:"confirmed",web:"site",minlots:5,lotsreq:"yes",loan:"inplace",parcel:"off",contact:"off"};
+const ckS=()=>{const S={};document.querySelectorAll("#ck [data-k]").forEach(i=>S[i.dataset.k]=i.type==="number"?(+i.value||0):i.value);return S;};
+const fails=(r,i,S)=>{const c=r[5][i],n=r[6];if(i===0)return c==="held"&&S.entity!=="off";switch(i-1){
+case 0:return (c==="past"&&(S.timely==="both"||S.timely==="past"))||(c==="building"&&(S.timely==="both"||S.timely==="building"));
+case 1:return c==="not"||(c==="norecord"&&S.builder!=="off")||(c==="unconf"&&S.builder==="confirmed");
+case 2:return (c==="nosite"&&S.web!=="off")||(c==="flag"&&S.web==="checked");
+case 3:return c==="nothome"||(n==null&&S.lotsreq==="yes")||(n!=null&&n<S.minlots);
+case 4:return c==="held"||(c==="flag"&&S.loan==="intel");
+case 5:return c==="held"||(c==="flag"&&S.parcel==="confirmed");
+case 6:return c!=="pass"&&S.contact==="required";}return false;};
+const firstFail=(r,S)=>{for(let i=0;i<NC;i++)if(fails(r,i,S))return i;return -1;};
+const ckDraw=()=>{const S=ckS(),q=document.getElementById("ckq").value.toLowerCase(),o=document.getElementById("ckopen").value;
+const res=C.rows.map(r=>({r,f:firstFail(r,S),f0:firstFail(r,DEF)}));
+const pass=res.filter(x=>x.f<0),base=res.filter(x=>x.f0<0);
+const add=res.filter(x=>x.f<0&&x.f0>=0).length,drop=res.filter(x=>x.f>=0&&x.f0<0).length;
+document.getElementById("ckpass").textContent=pass.length;
+document.getElementById("ckdelta").textContent=`vs today's rules (${base.length}): +${add} pass, −${drop} drop`;
+const per=Array(NC).fill(0);res.forEach(x=>{if(x.f>=0)per[x.f]++;});
+document.querySelectorAll("#ck .heldn").forEach((el,i)=>el.textContent=per[i]?`${per[i]} held here`:"none held here");
+const rs=res.filter(x=>(!q||(x.r[0]+" "+x.r[1]+" "+x.r[2]+" "+x.r[3]).toLowerCase().includes(q))&&(o==="all"||(o==="pass"?x.f<0:x.f>=0)));
 document.getElementById("ckn").textContent=`${rs.length} of ${C.rows.length} leads`;
-document.getElementById("ckrows").innerHTML=rs.map(r=>`<tr><td class="lead" title="${e(r[0]+" · "+(r[1]||"")+" · "+r[2]+" · "+r[3])}"><b>${e(r[0])}</b> · ${e(r[1]||"no project name")} <span class="s">· ${e(r[3])}</span></td>${r[4].map(c=>`<td class="c ${c[0]}" title="${e(c[1])}">${c[0]==="run"?"✓":c[0]==="not"?"○":"–"}</td>`).join("")}</tr>`).join("");};
-document.getElementById("ckq").addEventListener("input",ckDraw);document.getElementById("ckopen").addEventListener("change",ckDraw);ckDraw();"""
+document.getElementById("ckrows").innerHTML=rs.map(({r,f,f0})=>`<tr class="${f<0?"ok":""}"><td class="lead" title="${e(r[0])}"><b>${e(r[0])}</b></td><td class="lead" title="${e((r[1]||"")+" · "+r[2])}">${e(r[1]||"no project name")}</td><td class="lead">${e(r[7]||"")}</td>${r[4].map((c,i)=>
+f>=0&&i===f?`<td class="c held" title="${e("held here: "+c[1])}">✕</td>`:f>=0&&i>f?`<td class="c after" title="${e("not needed: held at "+CHECKS_N[f]+(c[0]==="run"?" (an earlier result: "+c[1]+")":""))}"><small>not needed</small></td>`:
+`<td class="c ${c[0]==="run"?"run":c[0]==="na"?"na":"not"}" title="${e(c[1])}">${c[0]==="run"?"✓":c[0]==="na"?"<small>n/a</small>":"○<small>"+e(SRC[i])+"</small>"}</td>`).join("")}<td class="c res ${f<0?"run":"held"}">${f<0?"passes":"held"}${(f<0)!==(f0<0)?`<span class="tag ${f<0?"new":"gone"}">${f<0?"new":"drops"}</span>`:""}</td></tr>`).join("");};
+const CHECKS_N=__CHECKS_N__,SRC=__SRC__;
+const ckReset=()=>{document.querySelectorAll("#ck [data-k]").forEach(i=>i.value=DEF[i.dataset.k]);ckDraw();};
+document.querySelectorAll("#ck [data-k]").forEach(i=>i.addEventListener("input",ckDraw));
+document.getElementById("ckq").addEventListener("input",ckDraw);document.getElementById("ckopen").addEventListener("change",ckDraw);document.getElementById("ckreset").addEventListener("click",ckReset);ckReset();"""
+
+
+DOC_FIELDS = [("q", "The question"), ("pass", "Passes when"), ("held", "Held when"), ("wait", "Waits when"),
+              ("checks", "Checks run"), ("sources", "Sources and references"), ("who", "Who runs it"),
+              ("settings", "Page settings (the filter tab)"), ("gaps", "Known gaps")]
+
+
+def gate_docs():
+    """Ryan, 2026-12-16: "For each gate, answer all of these questions to be specific about what's happening on each gate.
+    add a tab to articulate those details". One card per gate, every field filled, numbers read live from the rules."""
+    R = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
+    I, BE, WEB = R["intake"], R["intake"]["builder_evidence"], R["intake"]["web_presence"]
+    GE, CW, LS = I["gate_engine"], R["call_window"], R["loan_screen"]
+    cap = I["verify"]["one_funnel"]["timing_cap_months"]
+    minlots = R["lot_band"]["min"]
+    cov = int(LS["per_lot_loans"]["drop_at_coverage"] * 100)
+    try:
+        lk = json.load(open(os.path.join(ROOT, ".claude", "guardrails.json"), encoding="utf-8"))["capped"]["Elementix"]["per_day"]
+    except Exception:
+        lk = "the daily"
+    ex = "; ".join(f"{src}: {', '.join(t)}" for src, t in (I["triage"].get("excluded_case_types") or {}).items())
+    dirs = ", ".join(WEB["not_a_website"][:6])
+    return [
+        {"id": "timely", "name": "Timely",
+         "q": "Is the filing in or near its call window, and not already building?",
+         "pass": f"The stage and date put it in call-window group 1, 2 or 4: a plat recorded inside {CW['plat_lead_days']} days, "
+                 f"a plan approved inside 12 months (AD&C loan closes at approval), or a hearing / council vote inside "
+                 f"{CW['scheduled_decision']['before_days']} days. An extrapolated date passes, labeled \"est.\".",
+         "held": f"Filed over {cap} months ago; already building (over half the lots permitted or sold); past its window; "
+                 "a plan approved over 12 months ago with no plat.",
+         "wait": "No stage date on record and none can be extrapolated.",
+         "checks": "Code only: the stage and date on Keenan's row, his permit and sale counts, and the county medians for each step.",
+         "sources": "Keenan's sheet (Signal Explorer): stage, filing date, permits, sales. County medians for each step.",
+         "who": "Automatic: every lead, every run. No person, no model.",
+         "settings": "Hold past window + building (today's rule) · Hold past window only · Hold already building only · Off.",
+         "gaps": "Undated plats get an estimated date; the rep confirms the stage on the call."},
+        {"id": "builder", "name": "Builder research",
+         "q": "Is the entity on the filing a real homebuilder (builds homes for sale), not a land holder, developer or nonprofit?",
+         "pass": f"\"Builder confirmed\" = our builder research says homebuilder, OR at least {BE['min_signals']} independent "
+                 f"signals agree: (1) our builder research = homebuilder; (2) the web check says yes (see Web lookup); (3) Keenan's "
+                 f"Builders tab lists it as {', '.join(BE['builders_tab_types'])} with {BE['builders_tab_min_homes']}+ homes "
+                 f"on record; (4) Keenan's own status \"{', '.join(BE['keenan_signal'])}\", which counts only next to another signal.",
+         "held": "A hard \"not\": the name matches a not-a-builder pattern (nonprofit, land bank, land partners, master-plan "
+                 "developer), research says developer, or the web lookup says not a homebuilder. Also held (D-049) when the "
+                 "research ran on this filing and still could not confirm it (unknown or land holder); it returns when the filing changes.",
+         "wait": "No role research yet on this filing and fewer signals than needed.",
+         "checks": "Builder research in Elementix: does the entity (or a sister LLC sharing its principals) sell new homes to "
+                   "individuals, take construction loans, hold lots on this site? Plus the web check and Keenan's tabs.",
+         "sources": "Elementix entity deeds, mortgages and principals (links in each lead's facts); Keenan's Builders tab; "
+                    "the web check. Each lead keeps the result, its source and the date.",
+         "who": "The daily research run (new or changed filings only); the rule then decides automatically.",
+         "settings": "Builder confirmed (today's rule) · Builder named (only a missing builder name or a hard \"not\" holds) · Off (only a hard \"not\" holds).",
+         "gaps": "The research method (how many home sales count, what makes a land holder) is not written in an agent file yet; "
+                 "proposed fix: write it down as a checklist so every run applies the same test."},
+        {"id": "web", "name": "Web lookup",
+         "q": "Does the builder have its own website that shows a real, operating homebuilder?",
+         "pass": "Either (a) domain evidence: HubSpot holds the company's own web domain, or a contact's email domain names the "
+                 f"builder (freemail and {len(WEB['isp_domains'])} ISP domains don't count) — no one opened the site; or (b) a "
+                 "recorded lookup where all three answers are yes: site_found (its own site, not a directory such as "
+                 f"{dirs}), is_builder (builds homes for sale) and legit (a real, operating company), with the URL read.",
+         "held": "A finished lookup answered \"no\" (no site of its own, not a homebuilder, or not legitimate) and there is no "
+                 "company email. A site that is only a directory listing counts as no website.",
+         "wait": f"No lookup yet and no domain evidence. Lookups re-run after {WEB['relook_days']} days.",
+         "checks": "A web search \"<builder> <metro> home builder\", open the result, answer the three questions, record the URL.",
+         "sources": "HubSpot company domain; contact emails on Keenan's new-leads tab; the web search and its log (URL, date).",
+         "who": f"The daily research run and the release run (up to {WEB['daily_cap']} lookups a day); the rule then decides automatically.",
+         "settings": "Own website (today's rule: a lookup that found no site holds) · Lookup run (also holds a lead whose lookup "
+                     "has not run yet) · Off.",
+         "gaps": "Most passes today are domain evidence, not a visited site; proposed fix: require a recorded lookup (site, "
+                 "builder, legit all yes) before Ready, using domain evidence only to queue it."},
+        {"id": "lots", "name": "Lot count",
+         "q": f"Is it a real home project: {minlots}+ single-family lots, named, on a plan or plat?",
+         "pass": f"{minlots}+ lots on record (Keenan's sheet, or a count our research recorded with its source) and the filing is a home project.",
+         "held": f"Under {minlots} lots; not a home filing (pool, sewer, apartments, one lot, or county case types {ex}); "
+                 "no lot count in the Signal Explorer (D-050): held until the filing changes.",
+         "wait": "Never: a missing count holds (D-043, D-050).",
+         "checks": "Code only: the lots column, the project name patterns, the county case type.",
+         "sources": "Keenan's sheet / Signal Explorer; a count our research recorded, with its source.",
+         "who": "Automatic: every lead, every run.",
+         "settings": f"Minimum lots (today {minlots}) · Count required (today) or optional.",
+         "gaps": "County portals block automated reads, so a count not in the Signal Explorer is not searched for."},
+        {"id": "loan", "name": "Loan check",
+         "q": "Is the project not already financed?",
+         "pass": f"CLEAR: no open construction loans covering {cov}%+ of its lots. NO DATA (Wake County, no mortgage records) "
+                 "passes, flagged. NO ADDRESS passes, flagged; the rep confirms the site (D-051).",
+         "held": f"LOAN IN PLACE: open construction loans on its own lots cover {cov}%+ of them (the lender is shown).",
+         "wait": "The check has not run, or the loan found is UNCLEAR (type unreadable).",
+         "checks": "Four checks per loan: " + " · ".join(f"{k[2:].replace('_', ' ')}: {v}" for k, v in LS["four_checks"].items()) + ".",
+         "sources": "Elementix recorded mortgages for the entity and the site (link per loan).",
+         "who": "The release run, after your approval.",
+         "settings": "Loan in place holds (today) · Also hold loan intel (lot, land or bank-line loans).",
+         "gaps": "Elementix has no open/closed field: \"still open\" means no satisfaction on record."},
+        {"id": "parcel", "name": "Parcel owner",
+         "q": "Is the project truly the builder's? (Keenan's filing plus the recorded parcel owner: two sources)",
+         "pass": "The Elementix parcel owner is the builder by registry, by name, or shares a principal with it; or Keenan's plat says the owner matches.",
+         "held": "The owner is another builder, or bought the land after the filing with no tie to the builder.",
+         "wait": "The parcel has not been read, or the owner is not tied either way. No address: n/a (D-051).",
+         "checks": "Match the site to one parcel (exact, or street + county), read the owner and its principals, compare to the builder.",
+         "sources": "Elementix address match, deed and owner (deed link kept per lead); Keenan's plat owner note.",
+         "who": "The daily research run reads the parcel; the rule then decides automatically.",
+         "settings": "Owner optional (today: a flag, not a hold) · Owner confirmed (hold unless tied).",
+         "gaps": "Most leads are not parcel-checked yet, so this gate is a flag today."},
+        {"id": "contact", "name": "HubSpot contact",
+         "q": "Can a rep reach a decision maker?",
+         "pass": "A phone, a deliverable email, or a HubSpot contact on the builder's company. HubSpot is checked first.",
+         "held": "Never held here. With no contact, the paid lookup runs after your click, only when every gate passes (D-048).",
+         "wait": "No contact on file: shown, and the lead can still reach Ready.",
+         "checks": f"HubSpot company and contacts, Keenan's tab; then, after approval, an Elementix officer contact lookup (up to {lk} a day).",
+         "sources": "HubSpot (the record); Keenan's tab; Elementix contact lookup (each lookup logged, never bought twice).",
+         "who": "Automatic check every run; the release run buys lookups after your approval.",
+         "settings": "Contact optional (today) · Contact required.",
+         "gaps": "Phones and emails live in HubSpot, never in git; a lead with only a phone goes to Needs email."}]
 
 
 def render(M, built_at):
-    held = sum(len(s["held"]) for s in M["steps"][:5])
+    held = sum(len(s["held"]) for s in M["steps"][:M.get("npre", 5)])
     data = json.dumps(M, ensure_ascii=False).replace("</", "<\\/").replace("�", "\\ufffd")
     e = html.escape
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -202,18 +422,35 @@ def render(M, built_at):
 <style>{CSS}</style></head><body>
 <section class="hero"><div class="wrap"><h1>Lead gates</h1>
 <p>Every step a raw lead goes through on its way to a rep, and what is passing or held up at each one. Gates filter only; the GTM Strategist prioritizes once a lead is qualified.</p>
-<div class="sum"><div><b>{M['leads']}</b>leads checked</div><div><b>{M['clean']}</b>pass all 5 free gates</div><div><b>{len(M['ready'])}</b>ready for your approval</div><div><b>{len(M['after'])}</b>approved: HubSpot or Pool</div></div>
-<p class="note" style="color:#fff;opacity:.85;margin-top:10px">Built {e(built_at)} from the run of {e(M['date'])} · rules {e(M['rules_hash'])} · {e(M['mode'])}: what the engine decides; reps see no change until a gate is switched on.</p></div></section>
+<div class="sum"><div><b>{M['leads']}</b>leads checked</div><div><b>{M['clean']}</b>pass all {M.get('npre', 5)} free gates</div><div><b>{len(M['ready'])}</b>ready for your approval</div><div><b>{len(M['after'])}</b>approved: HubSpot or Pool</div></div>
+<p class="note" style="color:#fff;opacity:.85;margin-top:10px">Built {e(built_at)} from the run of {e(M['date'])} · rules {e(M['rules_hash'])} · {e(M['mode'])}: {'the gate engine is the one path; what it decides is what reps get (D-048)' if M['mode'] == 'live' else 'what the engine decides; reps see no change until a gate is switched on'}.</p></div></section>
+<nav class="tabs" role="tablist"><div class="wrap"><button role="tab" aria-selected="true" data-tab="gates">Gates &amp; filter</button><button role="tab" aria-selected="false" data-tab="docs">How each gate works</button></div></nav>
+<div id="tab-gates">
 <section class="band"><div class="wrap"><h2>What moved since the last build</h2><div class="moved" id="moved"></div></div></section>
 <section class="band"><div class="wrap"><h2>The workflow</h2><p class="note"><b style="color:var(--held)">Held</b> = the data is there and the lead misses the rule. <b>Flag</b> = not measured yet (missing data); the lead still moves. Tap a step for its rule and its leads.</p><div id="steps"></div></div></section>
 <section class="band"><div class="wrap"><h2>Working: ready for your approval ({len(M['ready'])})</h2><div class="list" id="ready"></div>
 <h2 style="margin-top:18px">Approved: at HubSpot or in the Pool ({len(M['after'])})</h2><div class="list" id="after"></div>
 <p class="note">Held at gates 1–5 today: {held} gate results.</p></div></section>
-<section class="band"><div class="wrap"><h2>Checks run per lead</h2><p class="note"><b style="color:var(--pass)">✓</b> run (hover for the result) · <b style="color:var(--held)">○</b> not run yet · – can't run (no address, or a county with no mortgage records). Lot count is what is on record, not a check.</p>
-<div class="ck-sum" id="cksum"></div>
-<div class="ck-bar"><input type="search" id="ckq" placeholder="Filter by builder, project, metro or step" aria-label="Filter leads"><label><input type="checkbox" id="ckopen"> Only leads with a check not run</label><span class="note" id="ckn" style="margin:0"></span></div>
-<div class="ck-wrap"><table class="ck"><thead><tr><th>Lead · where it sits</th>{''.join(f'<th class="c">{e(n)}</th>' for _k, n in CHECKS)}</tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
-<script>{JS.replace('__DATA__', data)}</script></body></html>"""
+<section class="band"><div class="wrap"><h2>Gates, left to right: what gets through</h2><p class="note">Each column is a gate, in order. A lead must pass every gate left to right to get through; the first gate it fails shows <b style="color:var(--held)">✕</b> and every column after it is <small>not needed</small>. Change the setting under a column heading to see what passes: a sandbox, nothing here changes the live rules. <b style="color:var(--pass)">✓</b> checked and passes (hover for the result) · <b style="color:var(--held)">○</b> not checked yet (source shown) · <small>n/a</small> can't be checked (no address, no builder named, or a county with no mortgage records).</p>
+<div class="ck-out"><b id="ckpass">0</b><span>leads get through</span><span class="d" id="ckdelta"></span><button id="ckreset" type="button">Reset to today's rules</button></div>
+<div class="ck-bar"><input type="search" id="ckq" placeholder="Filter by entity, project or metro" aria-label="Filter leads"><select id="ckopen" aria-label="Show"><option value="all">All leads</option><option value="pass">Get through</option><option value="held">Held</option></select><span class="note" id="ckn" style="margin:0"></span></div>
+<div class="ck-wrap" id="ck"><table class="ck"><thead><tr><th class="lead">Entity name</th><th class="lead">Project name</th><th class="lead">Entity type</th>{''.join(f'<th class="c">{e(n)}<span class="src">{e(src)}</span></th>' for _k, n, src in CHECKS)}<th class="c">Result</th></tr>
+<tr class="ctl"><th></th><th></th><th></th>
+<th><select data-k="entity" aria-label="Entity named"><option value="on">Name required</option><option value="off">Off</option></select></th>
+<th><select data-k="timely" aria-label="Timely"><option value="both">Hold past window + building</option><option value="past">Hold past window</option><option value="building">Hold already building</option><option value="off">Off</option></select></th>
+<th><select data-k="builder" aria-label="Builder research"><option value="confirmed">Builder confirmed</option><option value="named">Builder named</option><option value="off">Off</option></select></th>
+<th><select data-k="web" aria-label="Web lookup"><option value="site" title="Holds a lead whose lookup found no site of its own">Own website</option><option value="checked">Lookup run</option><option value="off">Off</option></select></th>
+<th><label>Min <input type="number" min="1" max="500" step="1" data-k="minlots" aria-label="Minimum lots"></label><select data-k="lotsreq" aria-label="Lot count required"><option value="yes">Count required</option><option value="no">Count optional</option></select></th>
+<th><select data-k="loan" aria-label="Loan check"><option value="inplace">Loan in place holds</option><option value="intel">+ loan intel holds</option></select></th>
+<th><select data-k="parcel" aria-label="Parcel owner"><option value="off">Owner optional</option><option value="confirmed">Owner confirmed</option></select></th>
+<th><select data-k="contact" aria-label="HubSpot contact"><option value="off">Contact optional</option><option value="required">Contact required</option></select></th><th></th></tr>
+<tr class="ctl"><th></th><th></th><th></th>{''.join('<th class="heldn"></th>' for _ in CHECKS)}<th></th></tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
+</div>
+<div id="tab-docs" hidden><section class="band"><div class="wrap"><h2>How each gate works</h2><p class="note">Gates run left to right; a lead must pass each one. Numbers below are read from the live rules each build.</p>
+{''.join(f'<details class="gd"{" open" if n == 0 else ""}><summary>{n+1}. {e(g["name"])} <span class="gq">{e(g["q"])}</span></summary><dl>' + ''.join(f'<dt>{e(lab)}</dt><dd>{e(g[k])}</dd>' for k, lab in DOC_FIELDS) + '</dl></details>' for n, g in enumerate(gate_docs()))}
+</div></section></div>
+<script>document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{{document.querySelectorAll('.tabs [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));document.getElementById('tab-gates').hidden=b.dataset.tab!=='gates';document.getElementById('tab-docs').hidden=b.dataset.tab!=='docs';}}));</script>
+<script>{JS.replace('__DATA__', data).replace('__CHECKS_N__', json.dumps([n.lower() for _k, n, _s in CHECKS])).replace('__SRC__', json.dumps([src for _k, _n, src in CHECKS]))}</script></body></html>"""
 
 
 def build(date, rebuild=False):
@@ -239,13 +476,14 @@ def build(date, rebuild=False):
 
 
 def self_test():
+    ORDER_FIRST = rules()[0]["steps"][0]["id"]
     G = {"date": "2026-12-15", "rules_hash": "x", "rows": [
         {"id": "a", "builder": "A Homes", "project": "P", "step": "your approval",
          "gates": {k: {"result": "pass", "why": ""} for k in NAME}},
         {"id": "b", "builder": "B LLC", "project": "Q", "step": "held: homebuilder",
          "gates": {**{k: {"result": "pass", "why": ""} for k in NAME}, "homebuilder": {"result": "held", "why": "web: no site"}}}]}
     M, cur = model(G, {}, None)
-    assert M["clean"] == 1 and [s["id"] for s in M["steps"]][0] == "timely" and len(M["ready"]) == 1
+    assert M["clean"] == 1 and [s["id"] for s in M["steps"]][0] == ORDER_FIRST and len(M["ready"]) == 1
     hb = next(s for s in M["steps"] if s["id"] == "homebuilder")
     assert hb["held"][0][0] == "B LLC" and hb["rule"], hb
     G["rows"][1]["gates"]["homebuilder"] = {"result": "pass", "why": ""}
@@ -258,9 +496,19 @@ def self_test():
     C = checks(G, {"a": {"lots": 12}}, facts={"a": {"builder_role": "homebuilder", "gathered_on": "2026-12-15",
                                                      "checked_on": "2026-12-15", "parcel_match": "exact"}}, web={})
     a = next(z for z in C["rows"] if z[0] == "A Homes")[4]
-    assert [c[0] for c in a] == ["run", "not", "run", "not", "run", "run"], a
-    assert C["summary"][0]["run"] == 1 and C["summary"][0]["not"] == 1, C["summary"]
-    assert 'id="ckrows"' in h and "Checks run per lead" in h
+    assert [c[0] for c in a] == ["run", "run", "run", "not", "run", "not", "run", "run"], a
+    # the page re-runs the gates left to right from per-column reason codes (Ryan, 2026-12-16: "every gate must be passed")
+    assert len(next(z for z in C["rows"] if z[0] == "B LLC")[5]) == len(CHECKS)
+    assert _code("homebuilder", {"result": "held", "why": "builder not confirmed (research done)"}) == "unconf"
+    assert _code("homebuilder", {"result": "held", "why": "web: web lookup: no website found"}) == "nosite"
+    assert _code("project", {"result": "held", "why": "lot count not on record (Signal Explorer)"}) == "nolots"
+    assert next(z for z in C["rows"] if z[0] == "A Homes")[6] == 12
+    assert 'id="ckrows"' in h and "Entity name" in h and 'data-k="minlots"' in h
+    D = gate_docs()
+    assert [d["id"] for d in D] == ["timely", "builder", "web", "lots", "loan", "parcel", "contact"]
+    assert all(d.get(k) for d in D for k, _ in DOC_FIELDS), "every gate answers every question"
+    assert str(json.load(open(os.path.join(ROOT, "rules", "prioritization.json")))["intake"]["builder_evidence"]["min_signals"]) in D[1]["pass"]
+    assert "How each gate works" in render(M2, "now")
     print("gates_page self-test: 9 passed")
 
 
@@ -273,7 +521,7 @@ def main():
     if a.test:
         return self_test()
     out, M = build(a.date, a.rebuild)
-    print(f"{os.path.relpath(out, ROOT)}: {M['leads']} leads, {M['clean']} pass all 5 free gates, {len(M['ready'])} ready for approval; "
+    print(f"{os.path.relpath(out, ROOT)}: {M['leads']} leads, {M['clean']} pass all {M.get('npre', 5)} free gates, {len(M['ready'])} ready for approval; "
           f"{len(M['moved'])} gate(s) moved. Publish to {URL}")
 
 

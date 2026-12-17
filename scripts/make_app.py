@@ -269,6 +269,15 @@ const HEALTH=(()=>{const H=__HEALTH__;const chip=document.getElementById("dhchip
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICON={ok:"✓",warn:"!",fail:"×"},RANK={ok:0,warn:1,fail:2},ORDER=["hubspot","elementix","sheet"];   /* County filings left the meter for the GTM tab (Ryan, 2026-12-06: "behind the scenes") */
 let tab="allocation";
+/* Ryan, 2026-12-16 ("yes, execute all five changes"; cc as the systems engineer): the badge itself says when a Data refresh
+   stopped and why, and how many of today's refreshes published. It reads this app's own data_refreshes copy live (the
+   Data refresh runbook writes each lock doc to both apps), so a stop shows even though nothing new was published. */
+let RF=[];(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;
+db.collection("data_refreshes").onSnapshot(sn=>{RF=(sn.docs||[]).map(d=>(d.data&&d.data())||{}).filter(x=>x&&x.started_at);render()},()=>{})}catch(_){}})();
+const etDay=t=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(new Date(t))}catch(_){return""}};
+function rfToday(){const t=RF.filter(x=>x.status!=="queued"&&etDay(x.started_at)===TODAY_ET).sort((a,b)=>String(a.started_at).localeCompare(String(b.started_at)));
+return {n:t.filter(x=>x.status==="done").length,m:t.length,last:t[t.length-1]}}
+function rfStopped(){const l=rfToday().last;return l&&l.status==="blocked"&&H&&new Date(l.started_at)>new Date(H.built_at||0)?l:null}
 /* Ryan, 2026-12-15 ("within 2 hours Is fine ... The last HubSpot refresh time should always be as of the last HubSpot
    refresh"; replaces D-031): HubSpot reads its last refresh time; live, a build from an earlier ET day fails and a
    refresh older than max_age_hours (2) warns, against the viewer's clock */
@@ -281,14 +290,16 @@ function render(t){if(t)tab=t;if(!chip)return;
 if(!H){chip.dataset.s="warn";chip.querySelector(".dhi").textContent="!";chip.querySelector(".dht").textContent="Data health not on record";panel.innerHTML="<p>The data health check did not run for this build.</p>";return}
 const S=H.sources,inTab=ORDER.filter(k=>(S[k].affects||[]).includes(tab));
 const st=k=>live(k,S[k]);const bad=inTab.filter(k=>st(k)!=="ok");const worst=inTab.reduce((a,k)=>RANK[st(k)]>RANK[a]?st(k):a,"ok");
-chip.dataset.s=worst;chip.querySelector(".dhi").textContent=ICON[worst];
-chip.querySelector(".dht").textContent=worst==="ok"?"Data OK":worst==="fail"?"Refresh failed":`${bad.length} need${bad.length===1?"s":""} attention`;
+const stop=rfStopped(),shown=stop&&RANK[worst]<1?"warn":worst;
+chip.dataset.s=shown;chip.querySelector(".dhi").textContent=ICON[shown];
+chip.querySelector(".dht").textContent=stop?"Refresh stopped "+age(stop.blocked_at||stop.started_at).replace(/^[A-Za-z]{3} \d+, /,""):worst==="ok"?"Data OK":worst==="fail"?"Refresh failed":`${bad.length} need${bad.length===1?"s":""} attention`;
 chip.title=inTab.map(k=>`${S[k].label}: ${k==="hubspot"?hhead(S[k],st(k)):S[k].headline}`).join("\n");   /* the headline is written at build time; the age is live (Ryan, 2026-12-09) */
 const row=k=>{const v=S[k],s=st(k),here=inTab.includes(k);return `<div class="dhr${here?"":" dim"}" data-s="${s}"><div class="dhh"><span class="dhi" aria-hidden="true">${ICON[s]}</span><b>${e(v.label)}</b><span class="dhs">${e(k==="hubspot"?hhead(v,s):v.headline)}</span></div>
 <div class="dhm">Affects ${e(v.affects_text)}${here?"":" (not this tab)"} · ${v.kind==="refresh"?"updated by the morning run":"data from Keenan"} · owner: ${e(v.owner)}</div>
 <ul>${(v.detail||[]).map(d=>`<li>${e(d)}</li>`).join("")}</ul>${v.fix?`<p class="dhfix"><b>Fix:</b> ${e(v.fix)}</p>`:""}</div>`};
 const strip=`<div class="dhstrip"><div class="dhsh">Last ${H.history.length} day${H.history.length===1?"":"s"}</div><table><tbody>${ORDER.map(k=>`<tr><td>${e(S[k].label)}</td>${H.history.map(h=>`<td><span class="dot" data-s="${h.status[k]||"none"}" title="${e(h.date)}: ${e(h.status[k]||"not on record")}"></span></td>`).join("")}</tr>`).join("")}<tr><td></td>${H.history.map(h=>`<td class="dd">${e(h.date.slice(5).replace("-","/"))}</td>`).join("")}</tr></tbody></table></div>`;
-panel.innerHTML=`<div class="dhtop"><b>Data health</b><button type="button" class="dhx" aria-label="Close">×</button></div>${[...inTab,...ORDER.filter(k=>!inTab.includes(k))].map(row).join("")}${strip}<p class="dhnote">Checked ${e(new Date(H.built_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}))} ET. × means a morning refresh failed and nothing new is published. ! means data from Keenan is behind; the row names who fixes it.</p>`;
+const rf=rfToday(),stopRow=stop?`<div class="dhr" data-s="warn"><div class="dhh"><span class="dhi" aria-hidden="true">!</span><b>Latest refresh</b><span class="dhs">stopped ${e(age(stop.blocked_at||stop.started_at))}</span></div><div class="dhm">${e(String(stop.error||"no reason recorded").slice(0,240))}</div><div class="dhm">You are seeing the last good refresh. The next scheduled refresh tries again.</div></div>`:"";
+panel.innerHTML=`<div class="dhtop"><b>Data health</b><button type="button" class="dhx" aria-label="Close">×</button></div>${stopRow}${[...inTab,...ORDER.filter(k=>!inTab.includes(k))].map(row).join("")}${strip}<p class="dhnote">${rf.m?`Refreshes today: <b>${rf.n} of ${rf.m}</b> published. `:""}Checked ${e(new Date(H.built_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}))} ET. × means a morning refresh failed and nothing new is published. ! means data from Keenan is behind; the row names who fixes it.</p>`;
 panel.querySelector(".dhx").onclick=close}
 function open_(){panel.hidden=false;chip.setAttribute("aria-expanded","true");render();(panel.querySelector(".dhx")||panel).focus()}
 function close(){panel.hidden=true;chip.setAttribute("aria-expanded","false");chip.focus()}

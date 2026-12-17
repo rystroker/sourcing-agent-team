@@ -1,5 +1,5 @@
 # query: X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]
-# footer: none (row-level; 13 + 18 = 31 of 31 total objects; blank = property empty) [2026-12-15 13:4x ET refresh: re-read live, 14 + 19 = 33 of 33 rows] [2026-12-15 15:5x ET: Celestial Fund added (Mike now 15)] [2026-12-15 17:4x ET refresh: re-read live, unchanged except as merged] [2026-12-16 morning run: re-pulled live, unchanged]
+# footer: none (row-level; 15 + 19 = 34 of 34 total objects; blank = property empty) [2026-12-16 13:3x ET refresh: re-read live] [2026-12-16 14:1x ET refresh: re-read live, unchanged] [2026-12-16 15:0x ET mid-day refresh: re-pulled live, unchanged]
 name	owner	engaged_date	notes_last_contacted
 Roofstock	Michael Lipman	2025-07-21	2026-07-15
 Google	Michael Lipman		2026-11-17
@@ -8,6 +8,7 @@ Zenodro Homes	Michael Lipman		2026-12-08
 Roots Real Estate	Michael Lipman		2026-11-30
 Option One	Michael Lipman		2026-12-08
 River North Real Estate Partners	Michael Lipman		2026-12-14
+Celestial Fund	Michael Lipman		2026-06-18
 Viera Builders	Michael Lipman		2026-12-10
 Flint Development	Michael Lipman		2026-10-16
 GEM Venture Partners	Michael Lipman		2026-12-08
@@ -34,4 +35,3 @@ ARK Homes	Ben Conte		2026-12-03
 cmllcs.com	Ben Conte		2026-11-19
 Axhoj Enterprises	Ben Conte		2026-12-10
 Level Up Contracting	Ben Conte		2026-12-10
-Celestial Fund	Michael Lipman		2026-06-18

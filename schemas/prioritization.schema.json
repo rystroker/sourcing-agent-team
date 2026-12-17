@@ -1786,6 +1786,17 @@
         "minLength": 1
        },
        "uniqueItems": true
+      },
+      "excluded_case_types": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[A-Z]+$"
+        },
+        "uniqueItems": true
+       }
       }
      }
     },
@@ -2328,6 +2339,7 @@
          "id": {
           "type": "string",
           "enum": [
+           "entity_named",
            "timely",
            "homebuilder",
            "project",
@@ -2396,6 +2408,37 @@
         "engine",
         "triage"
        ]
+      },
+      "ready_requires": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "lot_count",
+         "builder_confirmed"
+        ]
+       }
+      },
+      "hold_when_researched": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "builder",
+         "lot_count"
+        ]
+       },
+       "uniqueItems": true
+      },
+      "lots_source_only": {
+       "type": "boolean"
+      },
+      "no_address": {
+       "type": "string",
+       "enum": [
+        "pass_flagged",
+        "hold"
+       ]
       }
      }
     },
@@ -2434,6 +2477,9 @@
       "builders_tab_min_homes": {
        "type": "integer",
        "minimum": 0
+      },
+      "developers_pass": {
+       "type": "boolean"
       }
      }
     }

@@ -23,17 +23,17 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
-| Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
+| Funnel log: the one record; the Rough view and Rough log match it | FAIL | 2 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
-| Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
+| Leads: one file; views agree; no failed gate in the Pool | FAIL | 1 |
 | Leads: every lead has its website fact | pass | 0 |
 | Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
-| Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
+| Standards: events use the lifecycle's stages; field ownership current | FAIL | 3 |
 | The Loop: one definition, one function | pass | 0 |
-| Every logged touch reaches its Rough card | pass | 0 |
+| Every logged touch reaches its Rough card | FAIL | 1 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
@@ -54,8 +54,27 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
+## Funnel log: the one record; the Rough view and Rough log match it
+
+- Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, slot) is in rough-state.json but not in the funnel log
+- Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, removed) is in the funnel log but not in rough-state.json
+
+## Leads: one file; views agree; no failed gate in the Pool
+
+- unlock-queue.csv (0) differs from leads.json (1)
+
+## Standards: events use the lifecycle's stages; field ownership current
+
+- event order: rough for TRIPLE A HOMES INC on 2026-12-16 with none of ['released', 'placed', 'qualified', 'attached', 'triage'] before it
+- event order: rough for Baker Residential on 2026-12-16 with none of ['released', 'placed', 'qualified', 'attached', 'triage'] before it
+- event order: rough for WEAVER HOMES on 2026-12-16 with none of ['released', 'placed', 'qualified', 'attached', 'triage'] before it
+
+## Every logged touch reaches its Rough card
+
+- ben: TRIPLE A HOMES INC shows 0 touches but 4 are logged since 2026-12-16 (HubSpot record 25182864790; the slot tracks 25182864790)
+
 ## Publish gate
 
-Rule: no_regression; flags never block (county, dates, hubspot_link, touches).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, loop, meter, not_theirs, note, old_run_write, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, web, web_hold).
 
 - Nothing blocks the publish.

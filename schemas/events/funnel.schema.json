@@ -22,10 +22,10 @@
    "required_from_version": 2
   },
   "builder_id": {
-   "pattern": "^(B[0-9a-f]{8}|rep:[a-z]+)$"
+   "pattern": "^(B[0-9a-f]{8}|rep:[a-z]+|nb:[A-Za-z0-9_.:-]+)$"
   },
   "project_id": {
-   "pattern": "^(B[0-9a-f]{8}|rep:[a-z]+)(\\|.+)?$"
+   "pattern": "^(B[0-9a-f]{8}|rep:[a-z]+|nb:[A-Za-z0-9_.:-]+)(\\|.+)?$"
   },
   "stage": {
    "enum_from": "lifecycle.stages"

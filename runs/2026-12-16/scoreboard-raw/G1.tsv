@@ -1,8 +1,8 @@
 # query: G1 [pulled 2026-12-14]
-# footer: none [2026-12-15 morning run 05:5x ET: re-pulled live] [2026-12-15 mid-day refresh 11:3x ET: re-pulled live] [2026-12-15 13:1x ET refresh: re-pulled live] [2026-12-15 13:4x ET refresh: re-pulled live] [2026-12-15 15:5x ET refresh: re-pulled live] [2026-12-15 17:4x ET refresh: re-read live, unchanged except as merged] [2026-12-16 morning run: re-pulled live]
+# footer: none [2026-12-15 morning run 05:5x ET: re-pulled live] [2026-12-15 mid-day refresh 11:3x ET: re-pulled live] [2026-12-15 13:1x ET refresh: re-pulled live] [2026-12-15 13:4x ET refresh: re-pulled live] [2026-12-15 15:5x ET refresh: re-pulled live] [2026-12-15 17:4x ET refresh: re-read live, unchanged except as merged] [2026-12-16 morning run: re-pulled live] [2026-12-16 midday refresh ~11:55 ET: re-pulled live] [2026-12-16 13:3x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 mid-day second pass: re-pulled live, unchanged] [2026-12-16 14:1x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 15:0x ET mid-day refresh: re-pulled live, unchanged] [2026-12-16 15:4x ET refresh: re-pulled live] [2026-12-16 ~21:0x UTC (16:0x ET) refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 ~22:5x UTC refresh: re-pulled live, Unassigned 25 to 26]
 Company owner [hubspot_owner_id]	(Count) Companies [count]
 Ben Conte (404745642)	31
-Unassigned	25
+Unassigned	26
 Ryan Stroker (522778524)	24
 Michael Lipman (81820750)	17
 Gavin OHara (80449183)	8

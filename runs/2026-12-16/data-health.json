@@ -1,20 +1,20 @@
 {
  "date": "2026-12-16",
- "built_at": "2026-12-16T10:57:02Z",
+ "built_at": "2026-12-16T22:45:07Z",
  "built_on_et": "2026-12-16",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-16T10:46:53Z",
+   "at": "2026-12-16T22:41:28Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 5:46 AM ET",
+   "headline": "Last refresh 5:41 PM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 5:47 AM ET",
-    "Scoreboard: pulled 5:56 AM ET",
-    "My Projects: pulled 5:46 AM ET",
+    "Allocation and Call Sheets: pulled 5:41 PM ET",
+    "Scoreboard: pulled 5:44 PM ET",
+    "My Projects: pulled 5:41 PM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
-    "Engagement rate: not pulled today (the Scoreboard shows the last good day)",
+    "Engagement rate: pulled today",
     "Call Sheets also check a few fields live every 2 minutes while open; engagements, slots and the Loop come from the pulls above.",
     "Fix: one full HubSpot refresh (every pull, owners and activity): scripts/pull_queue.py --plan --refresh, then the Scoreboard."
    ],
@@ -31,10 +31,10 @@
   },
   "sheet": {
    "status": "ok",
-   "headline": "Since yesterday: 0 new projects, 0 projects newly dated, 0 new leads",
+   "headline": "Since yesterday: 1 new projects, 0 projects newly dated, 0 new leads",
    "detail": [
     "Pulled today (2026-12-16).",
-    "Since the last pull (2026-12-15): 0 new projects, 0 projects newly dated, 0 new leads.",
+    "Since the last pull (2026-12-15): 1 new projects, 0 projects newly dated, 0 new leads.",
     "Keenan last edited the sheet Dec 14, 3:54 PM ET."
    ],
    "last_edit": "2026-12-14T20:54:13.874Z",
@@ -102,8 +102,8 @@
     "7 are in Wake County, which has no mortgage data on record.",
     "Checks dated Dec 7 to Dec 14.",
     "Due: Giddens Homes \u00b7 last checked 2026-12-09: re-check after 7 days",
-    "Due: Four Corners of Charlotte \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-14",
     "Due: WEAVER HOMES \u00b7 last checked 2026-12-09: re-check after 7 days",
+    "Due: Four Corners of Charlotte \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-14",
     "Due: Family Building Company \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-14",
     "Due: Newmark Homes \u00b7 last checked 2026-12-09: re-check after 7 days",
     "Due: TRIPLE A HOMES INC \u00b7 last checked 2026-12-09: re-check after 7 days"

@@ -290,9 +290,12 @@ def main():
     # a contact already in HubSpot (newest board pull, by company id then builder name): one home, facts.in_hubspot
     in_hubspot = lambda t, c: bool(t) and (LT.F.in_hubspot(t, a.date) or LT.F.in_hubspot({"builder": c.get("builder")}, a.date))
     report, load = [], []
+    gp_ = os.path.join(ROOT, "runs", a.date, "gates.json")
+    ENGINE = {g["id"]: g for g in json.load(open(gp_, encoding="utf-8")).get("rows", [])} \
+        if LT.P["intake"].get("gate_engine", {}).get("mode") == "live" and os.path.exists(gp_) else {}
     for i, c in sorted(calls.items()):
-        if c.get("decision") != "Approve":
-            continue
+        if c.get("decision") != "Approve" or i.startswith("cl:"):
+            continue   # cl: a call-list project approved on the Radar: already on the board; its Lead comes from hubspot_sync
         t, lead, res = rows.get(i), raw.get(i), loans.get(i, {})
         result = (res.get("result") or "").strip().upper()
         line = {"id": i, "builder": c.get("builder") or (t or {}).get("builder", ""), "project": c.get("project") or (t or {}).get("project", ""),
@@ -321,8 +324,14 @@ def main():
             result = status_code(result, res, t)
             line.update(loan=result)
         if line.get("where"):
-            pass
-        if line.get("where"):
+            report.append(line)
+            continue
+        eg = ENGINE.get(i) or {}
+        if eg.get("step", "").startswith("held"):
+            # Ryan, 2026-12-16 ("run the rest of the pipeline through the Radar"): the gate engine is the one gating process
+            # (rules gate_engine.mode live); a lead it holds is never loaded, whatever its approval
+            k_ = eg["step"].split(": ", 1)[-1]
+            line.update(where="Radar", why=f"held at {k_} (gate engine): " + str(((eg.get("gates") or {}).get(k_) or {}).get("why", "")) + ": not loaded")
             report.append(line)
             continue
         if t["lots"] == "" or (isinstance(t["lots"], int) and t["lots"] < LT.MIN_LOTS):
@@ -408,7 +417,7 @@ def main():
                     and (x["id"] in attached or x["id"] not in rows) and x["id"] not in now_where):
                 # its builder is now worked (attached at intake: no triage, so no verdict) or its filing left Keenan's lead
                 # tab (2026-12-15: Giddens, Veer, Mangum). No verdict today is not a withdrawal: it stays in the Pool as it was
-                report.append({**x, "why": str(x.get("why", "")) + " (no verdict today: builder now worked or filing moved; kept)"})
+                report.append({**x, "why": str(x.get("why", "")).split(" (no verdict today")[0] + " (no verdict today: builder now worked or filing moved; kept)"})   # the note once, not once per run
                 continue
             if (x.get("where") == "Allocation" and str(x.get("why", "")).startswith("approved by the Verify rule")
                     and x["id"] not in {i for i, c in calls.items() if c.get("decision") == "Approve"} and x.get("site_code")):

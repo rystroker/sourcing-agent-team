@@ -16,7 +16,7 @@
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
 "wins": "",
-"wins_pulled_at": "2026-12-16T11:15:00Z"
+"wins_pulled_at": "2026-12-16T22:40:53Z"
 },
 "reps": {
 "ben": {
@@ -185,12 +185,12 @@
 "2026-12-15": {
 "calls": 11,
 "emails": 12,
-"replies": 4,
+"replies": 6,
 "meetings": 3,
 "wins": [
 {
 "kind": "engaged",
-"name": "Skyline Home Builders",
+"name": "SKYLINE HOME BUILDERS",
 "hubspot_name": "Skyline Homes",
 "tracked": true
 }
@@ -274,12 +274,6 @@
 "tracked": true
 },
 {
-"kind": "submitted",
-"name": "HDI_VCI_KNX",
-"hubspot_name": "HDI_VCI_KNX",
-"tracked": true
-},
-{
 "kind": "capital_review",
 "name": "WickendenPartners_Facility_CLT",
 "hubspot_name": "WickendenPartners_Facility_CLT",
@@ -301,12 +295,6 @@
 "wins": [
 {
 "kind": "engaged",
-"name": "River North Real Estate Partners",
-"hubspot_name": "River North Real Estate Partners",
-"tracked": false
-},
-{
-"kind": "engaged",
 "name": "Exeter Building Company",
 "hubspot_name": "Exeter Building Company",
 "tracked": true
@@ -319,6 +307,12 @@
 "replies": 1,
 "meetings": 0,
 "wins": [
+{
+"kind": "engaged",
+"name": "River North Real Estate Partners",
+"hubspot_name": "River North Real Estate Partners",
+"tracked": false
+},
 {
 "kind": "engaged",
 "name": "Celestial Fund",

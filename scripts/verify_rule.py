@@ -174,7 +174,12 @@ def builder_verdict(row, facts, tab=None, builders_row=None, web=None):
     ev, yes = [], 0
     role = (facts.get("builder_role") or "").strip().lower()
     hs = hard_stop(row)
-    if hs.startswith("name matches") or role == "developer":
+    if role == "developer" and BE.get("developers_pass"):
+        # Ryan, 2026-12-16 ("I want to see both builders and developers, is that clear?", then "a"): a land developer
+        # passes gate 2, labeled Developer; Ryan chooses at approval. Hard not-a-builder names still hold
+        ev.append("Developer (Verify facts: land developer)")
+        verdict = "developer"
+    elif hs.startswith("name matches") or role == "developer":
         ev.append("not: " + (hs or "a land developer (Verify facts)"))
         verdict = "not"
     else:
@@ -338,19 +343,21 @@ def gates(row, facts, today=None, contact=None, tie=None):
     out = {}
     # 1 a real homebuilder
     f1 = has("builder not on record", "may not be a home builder", "held name")
-    if f1 or role == "developer" or hard_stop(row).startswith("name matches"):
+    if f1 or (role == "developer" and not BE.get("developers_pass")) or hard_stop(row).startswith("name matches"):
         out["homebuilder"] = ("fail", (f1 or ["a land developer" if role == "developer" else hard_stop(row)])[0])
     else:
         bv = verdict_for(row, facts, today.isoformat() if today else None)
         kn = {True: " · agrees with Keenan", False: " · disagrees with Keenan"}.get(bv[2], "")
-        if bv[0] == "homebuilder" or role == "homebuilder":
+        if bv[0] == "developer":
+            out["homebuilder"] = ("pass", "Developer: land developer (Verify facts)" + kn)
+        elif bv[0] == "homebuilder" or role == "homebuilder":
             out["homebuilder"] = ("pass", "; ".join(bv[1]) + kn)
         elif bv[0] == "not":
             out["homebuilder"] = ("fail", "; ".join(bv[1]) + kn)
         else:
             out["homebuilder"] = ("unknown", "builder not confirmed: " + "; ".join(bv[1]) + kn)
     # 2 a real project: 5+ single-family lots, named, a plan or plat
-    f2 = has("under ", "project not named", "not a home-building project")
+    f2 = has("under ", "project not named", "not a home-building project", "not a development filing")   # last: Ryan, 2026-12-16 (Forsyth case types)
     if f2 or (lots is not None and lots < RULES["min_lots"]):
         out["project"] = ("fail", (f2 or [f"{lots} lots, under {RULES['min_lots']}"])[0])
     elif lots is None:
@@ -417,7 +424,7 @@ def _test_one_funnel():
     v = builder_verdict({"builder": "Acme Homes"}, {}, {"builder_confidence": "unclear"}, {"builder_type": "regional", "homes_building": "12"}, ("yes", "web lookup"))
     assert v[0] == "homebuilder" and v[2] is False, "we confirm what Keenan left unclear"
     v = builder_verdict({"builder": "Acme Homes"}, {"builder_role": "developer"}, {"builder_confidence": "confirmed"}, {}, ("yes", "web lookup"))
-    assert v[0] == "not" and v[2] is False, "a land developer, whatever Keenan says"
+    assert v[0] == ("developer" if BE.get("developers_pass") else "not"), "a land developer: labeled Developer (Ryan 2026-12-16) or held"
     v = builder_verdict({"builder": "Acme Homes"}, {}, {"builder_confidence": "confirmed"}, {}, ("yes", "web lookup"))
     assert v[0] == "homebuilder", "Keenan counts as a signal once one of ours agrees"
     assert builder_verdict({"builder": "Acme Homes"}, {}, {"builder_confidence": "confirmed"}, {}, ("", ""))[0] == "unknown"
@@ -485,6 +492,7 @@ def self_test():
     assert usable_address("2012 BLODGETT ST, HOUSTON, TX 77004") and not usable_address("")
     g = gates({"lots": "", "loan": "NO ADDRESS"}, {"builder_role": "homebuilder"})
     assert g["project"][0] == "unknown" and g["not_financed"][0] == "unknown" and g["theirs"][0] == "unknown"
+    assert gates({"checks": ["not a development filing (Forsyth case type BLV)"]}, {})["project"][0] == "fail"   # Ryan, 2026-12-16
     assert gates({"lots": "20"}, {"loan_result": "LOAN IN PLACE"})["not_financed"][0] == "fail"
     assert gates({"lots": "20"}, {"loan_result": "NO DATA"})["not_financed"][0] == "pass"
     import re as _re   # rules as data (chunk 3): every code the engine emits has one entry, and each gate names real codes

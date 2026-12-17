@@ -596,7 +596,14 @@
     "land partners",
     "land bank",
     "master.plan(ned)? developer"
-   ]
+   ],
+   "excluded_case_types": {
+    "ga_forsyth_plans": [
+     "BLV",
+     "VA",
+     "ARC"
+    ]
+   }
   },
   "gates": [
    {
@@ -811,10 +818,10 @@
    "pass_threshold_test": 8,
    "version": "2026-12-08.2-draft",
    "min_lots_from": "lot_band.min",
-   "promote_approve": true,
+   "promote_approve": false,
    "auto_decide": {
-    "approve": true,
-    "reconsider_to_hold": true
+    "approve": false,
+    "reconsider_to_hold": false
    },
    "timing_gate": {
     "pass_groups": [
@@ -997,8 +1004,14 @@
    "flag": "LLC NAME: CHECK PARENT"
   },
   "gate_engine": {
-   "mode": "shadow",
+   "mode": "live",
    "steps": [
+    {
+     "id": "entity_named",
+     "when": "before_approval",
+     "cost": "free",
+     "path": "Signal Explorer: builder, builder_entity, land_deed_buyer, plat_pdf_owner"
+    },
     {
      "id": "timely",
      "when": "before_approval",
@@ -1031,16 +1044,16 @@
      "path": "HubSpot MCP first, then Keenan's tab"
     },
     {
-     "id": "paid_lookup",
-     "when": "before_approval",
-     "cost": "paid",
-     "path": "Elementix",
-     "needs": "gates 1-5 all pass and no contact on file"
-    },
-    {
      "id": "approval",
      "when": "approval",
      "cost": "free"
+    },
+    {
+     "id": "paid_lookup",
+     "when": "after_approval",
+     "cost": "paid",
+     "path": "Elementix",
+     "needs": "Ryan's click, every gate passes, no contact on file; the last step before release to the Pool"
     },
     {
      "id": "hubspot",
@@ -1070,10 +1083,21 @@
    "expected_diffs": [
     "suggest: today no -> engine yes",
     "web:",
-    "waits until gates 1-5 pass",
-    "Needs HubSpot"
+    "waits until every gate passes",
+    "Needs HubSpot",
+    "after your approval"
    ],
-   "radar": "engine"
+   "radar": "engine",
+   "ready_requires": [
+    "lot_count",
+    "builder_confirmed"
+   ],
+   "hold_when_researched": [
+    "builder",
+    "lot_count"
+   ],
+   "lots_source_only": true,
+   "no_address": "pass_flagged"
   },
   "builder_evidence": {
    "min_signals": 2,
@@ -1086,7 +1110,8 @@
     "local",
     "independent"
    ],
-   "builders_tab_min_homes": 1
+   "builders_tab_min_homes": 1,
+   "developers_pass": true
   }
  },
  "geography": {

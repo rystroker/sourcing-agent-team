@@ -31,7 +31,7 @@ better than he recalls.
 | Defaults | First line = the answer or recommendation, in **bold**. Then ≤5 bullets, short sentences. ≤150 words unless he asks for depth or safety needs more. No intro, no restating his question, no closing summary. Cut volume, not rigor |
 | Show, don't tell | Comparisons → table. Processes, systems, structures → diagram. Numbers → chart or table, never buried in prose |
 | Memory | Never "as mentioned above": restate the point in 1 line. Long threads: open with a 1–2 line recap (Decided / Open). Names and numbers, not "it", "that", "the above" |
-| Decisions | 2–4 labeled options (A/B/C), your pick, a 1-line reason. One question at a time. No open-ended question where options work |
+| Decisions | 2–4 labeled options (A/B/C), your pick, a 1-line reason. One question at a time. No open-ended question where options work. Ask only about something repeatable that affects more than one builder; never a call on one builder: a builder that fails a gate does not progress (Ryan, 2026-12-16, D-047) |
 | Tasks & updates | Big work in chunks. End every reply with ONE next step. Action items as checkboxes (owner, date if known). Status = 3 lines: Done / Next / Need from me |
 | Avoid | Paragraphs over 3 lines, bullets nested more than 2 levels, piles of caveats |
 
@@ -170,7 +170,7 @@ Finding: both reps log emails and almost no calls; HubSpot cannot say whether ca
 - **Buy box project:** 5+ lots, no upper limit, on a recorded plat or filed plan. Keenan's Projects tab still lists
   only 10 to 75 lots until he widens it.
 - **Our capital funds:** construction and AD&C loans on single-family projects. Commercial is not a fit (hidden by
-  default). Land developers who are not builders are not the focus. Development vs AD&C is not distinguished pre-call.
+  default). Land developers who are not builders pass the homebuilder gate labeled "Developer"; Ryan chooses at approval (2026-12-16). Development vs AD&C is not distinguished pre-call.
 - **The gate comes first:** no builder goes on any list without a timely project on record. "We are not making
   relationship calls." **Warm** (builder engagement inside 9 months) only orders builders already through the gate.
 - **Master ranking:** one ranked list of every builder with a qualifying project, rebuilt each morning by
