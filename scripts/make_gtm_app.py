@@ -526,7 +526,22 @@ SX_CSS = ("#sx-one .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-one table
           "#sx-one .bxg td .pill{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}"
           "#sx-one .bxg th[data-k]:after{content:attr(data-o);color:var(--accent);margin-left:4px}"
           "#radar.v-p #f-age,#radar.v-p #f-stage,#radar.v-p .tog:has(#f-sold),#radar.v-p .chip[data-metro=Dallas],#radar.v-p #metros .chip .n{display:none!important}"
-          "@media(max-width:700px){#sx-one table.bxg{min-width:900px}}")
+          "@media(max-width:700px){#sx-one table.bxg{min-width:900px}}"
+          "#sx-one .bxg tbody tr[data-i]{cursor:pointer}#sx-one .sx-r{font-weight:600;margin-right:4px}"
+          "#sx-one .sx-pass{color:var(--accent)}#sx-one .sx-held{color:var(--debt)}#sx-one .sx-flag,#sx-one .sx-unknown{color:var(--warn)}")
+# The one list's expanded row (Keenan, 2026-12-17): the old Projects grid's full record (app.js liveDetail, via window.BXLive)
+# under the one file's own facts and the gate path; D-053's status replaces the record's older Status section
+SX_DETAIL_JS = ("const RES={pass:'Pass',held:'Held',flag:'Check this',unknown:'Not on record'};"
+                "function sxDetail(td,i){const [rid,path,facts,src]=X[i]||[0,[],[],[]],L=window.BXLive;let p=null;"
+                "if(rid&&L){const m=L.model();if(m.status==='ok')p=m.projects.find(r=>r.row_id===rid)||null}"
+                "if(p){L.detail(p,td);td.querySelectorAll('.pd-sec h4').forEach(h=>{if(h.textContent==='Status')h.parentNode.remove()})}"
+                "else td.innerHTML='<div class=\"pd\"><div class=\"pd-grid\"></div></div>';"
+                "const sec=(t,it)=>it.length?`<div class=\"pd-sec\"><h4>${E(t)}</h4><dl>${it.map(([a,v])=>`<dt>${E(a)}</dt><dd>${v}</dd>`).join('')}</dl></div>`:'';"
+                "let h=sec('Where it stands',facts.map(([a,v])=>[a,E(v)]))+sec('Path to the Pool',path.map(([l,r,w])=>[l,`<span class=\"sx-r sx-${E(r)}\">${E(RES[r]||r)}</span>${E(w)}`]));"
+                "if(src.length)h+=sec('From '+src[0],src[1].map(([a,v])=>[a,E(v)]));"
+                "const lc=path.some(r=>r[0]==='4 Not financed'&&!/not run|not checked|NO ADDRESS/.test(r[2]));"   # 53 of these carry the gates' own loan check
+                "if(!p)h=`<p class=\"muted pd-nol\">${lc?'No full date history':'No loan check or full date history'}: this project is not on Keenan's consolidated projects tab${src.length?'. Its record from '+E(src[0])+' is below':''}${lc?'. Its loan check is under Path to the Pool':''}.</p>`+h;"
+                "td.querySelector('.pd-grid').insertAdjacentHTML('afterbegin',h)}")
 
 
 def status_group(x):
@@ -537,32 +552,110 @@ def status_group(x):
             else "Held at a gate" if st.startswith("held") else "Not scored" if not st else "Waiting on data")
 
 
-def explorer_table(date):
+GATE_NAMES = [("entity_named", "Company named"), ("timely", "1 Timely"), ("homebuilder", "2 Homebuilder"), ("project", "3 Project"),
+              ("not_financed", "4 Not financed"), ("theirs", "5 Owns the land"), ("contact_on_file", "Contact on file"),
+              ("paid_lookup", "Paid contact lookup"), ("approval", "Sales manager approves"), ("hubspot", "HubSpot records"),
+              ("owner_set", "Owner set (allocation)"), ("enrolled", "Enrolled in the Loop")]   # gates_page.NAME, plus gate 0
+LEAD_FIELDS = [("window", "Call window"), ("date", "Filed"), ("lots", "Lots"), ("pattern", "Pattern"), ("next", "Next step"),
+               ("county", "County"), ("metro", "Market")]   # a Radar lead's own facts; never its contact block
+
+
+def explorer_details(date, rows, live):
+    """Keenan, 2026-12-17: keep D-053's one list and still "expand a project row and see a lot of the additional
+    information about that project, the dates and all of the other stuff". One entry per one-list row:
+    [rid, path, facts, src]. rid = the consolidated record's row_id (the old Projects grid's full record: every date,
+    the loan check, signals), 0 if Keenan's consolidated tab has no row for it; path = the gate engine's verdict per gate
+    (runs/<d>/gates.json); facts = the one file's own columns; src = the row it came from when rid is 0
+    (Projects & land on Keenan's sheet, or the Radar lead). Joined by site code + builder, a lead id, project + builder,
+    then site code alone, each only when it names one record."""
+    import csv, glob, pool as PL
+    norm = lambda s: re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+    # ids are space- or ";"-separated, but a Call List id (cl:<site>|<builder>) carries the builder's spaces
+    split = lambda s: [i for part in (s or "").split(";") for i in ([part.strip()] if "|" in part else part.split()) if i]
+    K = collections.defaultdict(set)
+    for p in live:
+        b, s = PL.bid(p.get("builder", "")), p.get("site_code", "")
+        if s:
+            K[("sb", s, b)].add(p["row_id"])
+            K[("s", s)].add(p["row_id"])
+        for i in split(p.get("lead_id")):
+            K[("l", i)].add(p["row_id"])
+        K[("pb", norm(p.get("project")), b)].add(p["row_id"])
+    rd = os.path.join(ROOT, "runs", date)
+    gp = os.path.join(rd, "gates.json")
+    G = {g["id"]: g for g in json.load(open(gp, encoding="utf-8")).get("rows", [])} if os.path.exists(gp) else {}
+    lp = os.path.join(rd, "leads.json")
+    L = {l["id"]: l for l in json.load(open(lp, encoding="utf-8")).get("leads", [])} if os.path.exists(lp) else {}
+    snaps = sorted(d for d in glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??")) if os.path.basename(d)[6:] <= date)
+    pl = next((os.path.join(d, "projects.csv") for d in reversed(snaps) if os.path.exists(os.path.join(d, "projects.csv"))), "")
+    P = collections.defaultdict(list)
+    for r in (csv.DictReader(open(pl, encoding="utf-8")) if pl else []):
+        P[(r.get("site_code", ""), PL.bid(r.get("builder", "")))].append(r)
+        P[(r.get("site_code", ""), "")].append(r)
+    ALLOC = {"current": "Now", "past": "Before", "none": "Not with a rep"}
+    out = []
+    for x in rows:
+        b, s, ids = x.get("builder_id") or PL.bid(x["builder"]), x.get("site_code", ""), list(dict.fromkeys(split(x.get("lead_ids")) + split(x.get("approve_id"))))
+        rid = 0
+        for k in [("sb", s, b)] + [("l", i) for i in ids] + [("pb", norm(x.get("project")), b), ("s", s)]:
+            v = K.get(k) if all(k[1:]) else None
+            if v and len(v) == 1:
+                rid = next(iter(v))
+                break
+        g = next((G[i] for i in ids if i in G), None)
+        path = [[lab, g["gates"][k].get("result", ""), g["gates"][k].get("why", "")] for k, lab in GATE_NAMES
+                if g and k in g.get("gates", {}) and g["gates"][k].get("result") != "n/a"]
+        rep = (x.get("rep_status") or "") + (f" · {x['rep_status_basis']}" if x.get("rep_status_basis") else "")
+        facts = [[a, v] for a, v in [("Status", x.get("status")), ("Why held", x.get("hold") if x.get("hold") != x.get("status") else ""),
+                 ("Approved", x.get("approved_at")), ("With a rep", ALLOC.get(x.get("allocated") or "none", x.get("allocated"))),
+                 ("Rep", (x.get("rep") or "").title()), ("Allocated on", x.get("allocated_on")), ("Rep status", rep.strip(" ·")),
+                 ("Sources", x.get("sources")), ("Call List rank", x.get("rank")), ("Prioritizer", x.get("prioritizer")),
+                 ("Market", x.get("metro")), ("County", x.get("county")), ("Site code", s), ("Lead ids", " ".join(ids)),
+                 ("HubSpot company", x.get("company_id"))] if v and v != "—"]
+        src = []
+        if not rid:
+            pr = P.get((s, b)) or (P.get((s, "")) if len(P.get((s, ""), [])) == 1 else None)
+            if s and pr:
+                src = ["Keenan's Projects & land tab", [[k.replace("_", " ").capitalize(), v] for k, v in pr[0].items() if v not in ("", None)]]
+            else:
+                ld = next((L[i] for i in ids if i in L), None)
+                if ld:
+                    src = ["the Radar lead " + ld["id"], [[lab, str(ld[k])] for k, lab in LEAD_FIELDS if ld.get(k) not in ("", None)]
+                           + ([["Loan check", ld["was"]["loan"]]] if (ld.get("was") or {}).get("loan") else [])]
+        out.append([rid, path, facts, src])
+    return out
+
+
+def explorer_table(date, live=None):
     """Ryan, 2026-12-16: "then create a single file that combines all together into 1 - and that lives in the Signal
-    Explorer". The one table: data/signal-explorer/projects.csv (scripts/signal_explorer.py), filtered by market and status."""
+    Explorer". The one table: data/signal-explorer/projects.csv (scripts/signal_explorer.py), filtered by market and status.
+    Each row expands in place to the project's full record (explorer_details; Keenan, 2026-12-17)."""
     import signal_explorer as SE
     rows = SE.load(date)
     if not rows:
         return '<p class="note">No Signal Explorer project file for this run yet (scripts/signal_explorer.py).</p>'
+    X = explorer_details(date, rows, live or [])
     e = html.escape
     data = [[x["builder"], x.get("project", ""), (x.get("metro") or "").split(" / ")[0], x.get("lots", ""), x.get("stage", ""),
              x.get("filed", ""), x.get("sources", ""), status_group(x),
              x.get("status", "") + (f" · {x['hold']}" if x.get("hold") and x.get("allocated") == "none" and x.get("hold") != x.get("status") else ""),
-             x.get("rep", "").title()] for x in rows]
+             x.get("rep", "").title(), i] for i, x in enumerate(rows)]
     mk = sorted({d[2] for d in data if d[2]})
     sg = ["Ready for your approval", "Waiting on data", "Held at a gate", "Approved: HubSpot next", "In the Pool", "With a rep now", "With a rep before", "Not scored"]
     cnt = collections.Counter(d[7] for d in data)
     th = lambda k, lab, w, num=False: f'<th data-k="{k}" style="width:{w}"{" class=num" if num else ""}>{lab}</th>'
-    head = (th(0, "Builder", "18%") + th(1, "Project", "15%") + th(2, "Market", "8%") + th(3, "Lots", "5%", True)
+    head = ('<th class="ctl" style="width:30px" aria-label="Full record"></th>' + th(0, "Builder", "18%") + th(1, "Project", "15%") + th(2, "Market", "8%") + th(3, "Lots", "5%", True)
             + th(4, "Stage", "21%") + th(5, "Filed", "8%") + th(6, "Source", "9%") + th(8, "Status", "16%"))
     opt = "".join(f'<option value="{e(k)}">{e(k)} ({cnt[k]})</option>' for k in sg if cnt[k])
     return ('<section class="gsec" id="sx-one" aria-label="Every project, one list" hidden><div class="gtool"><h2>Projects</h2>'
             '<span class="cnt" id="sx-n"></span>'
             f'<select class="bx-sel" id="sx-s" aria-label="Status"><option value="">Status: any</option>{opt}</select>'
             '<span class="hint">One list: Keenan\'s lead tabs (the Radar) and the Call List, each project once. Never with a rep: '
-            'the gates, then your approval on the Signal Radar, then the Pool. With a rep, now or before: shown here only · click a header to sort</span></div>'
+            'the gates, then your approval on the Signal Radar, then the Pool · Click a row for its full record · click a header to sort · With a rep, now or before: shown only here</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="sx-b"></tbody></table></div></section>'
             '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'   # Keenan's lost characters, escaped as on the Radar
+            'const X=' + json.dumps(X, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';const O=new Set();'
+            + SX_DETAIL_JS +
             'const s=document.getElementById("sx-s"),b=document.getElementById("sx-b"),n=document.getElementById("sx-n"),q=document.getElementById("f-q");'
             'let mk="",sk=-1,sd=1;const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
             'const stc=t=>{t=t.toLowerCase();return t.includes("stall")?"st-stalled":t.includes("build")?"st-building":t.includes("plat")||t.includes("lots")||t.includes("subdivided")?"st-lots-ready":t?"st-land":""};'
@@ -570,9 +663,14 @@ def explorer_table(date):
             'function draw(){const t=(q&&q.value||"").trim().toLowerCase();let R=D.filter(d=>(!mk||d[2]===mk)&&(!s.value||d[7]===s.value)&&(!t||(d[0]+" "+d[1]).toLowerCase().includes(t)));'
             'if(sk>=0)R=R.slice().sort((x,y)=>{const a=x[sk],c=y[sk];if(sk===3)return((+a||-1)-(+c||-1))*sd;return String(a).localeCompare(String(c))*sd});'
             'n.textContent=R.length+" / "+D.length;'
-            'b.innerHTML=R.length?R.map(d=>`<tr><td class="nm" title="${E(d[0])}">${E(d[0])}</td><td title="${E(d[1])}">${E(d[1])}</td><td>${E(d[2])}</td><td class="num">${E(d[3])}</td>'
+            'const gb=b.closest(".gbox");if(gb)gb.style.setProperty("--gw",gb.clientWidth+"px");'
+            'b.innerHTML=R.length?R.map(d=>{const o=O.has(d[10]);return `<tr data-i="${d[10]}"${o?\' class="open"\':""}><td class="ctl"><button type="button" class="cx" aria-expanded="${o}" aria-label="${o?"Hide":"Show"} the full record for ${E(d[1]||d[0])}">▸</button></td><td class="nm" title="${E(d[0])}">${E(d[0])}</td><td title="${E(d[1])}">${E(d[1])}</td><td>${E(d[2])}</td><td class="num">${E(d[3])}</td>'
             '<td title="${E(d[4])}">${d[4]?`<span class="pill ${stc(d[4])}">${E(d[4])}</span>`:""}</td><td class="num" style="text-align:left">${E(d[5])}</td><td class="src">${E(d[6])}</td>'
-            '<td title="${E(d[8])}"><span class="pill ${sgc(d[7])}">${E(d[8])}</span></td></tr>`).join(""):`<tr class="none"><td colspan="8">No project matches these filters.</td></tr>`}'
+            '<td title="${E(d[8])}"><span class="pill ${sgc(d[7])}">${E(d[8])}</span></td></tr>`+(o?`<tr class="sub"><td colspan="9" data-x="${d[10]}"></td></tr>`:"")}).join(""):`<tr class="none"><td colspan="9">No project matches these filters.</td></tr>`;'
+            'b.querySelectorAll("td[data-x]").forEach(td=>sxDetail(td,+td.dataset.x))}'
+            # a click on a row (or its arrow, or Enter on the arrow) opens its full record in place; a link inside the record still opens
+            'b.addEventListener("click",ev=>{if(ev.target.closest("a,tr.sub")||String(getSelection()).trim())return;const tr=ev.target.closest("tr[data-i]");if(!tr)return;'
+            'const i=+tr.dataset.i;O.has(i)?O.delete(i):O.add(i);draw();const c=b.querySelector(`tr[data-i="${i}"] .cx`);if(c&&ev.target.closest(".cx"))c.focus()});'
             # the Radar's own market chips, search and Reset drive this list too
             'const M=document.getElementById("metros");if(M)M.addEventListener("click",ev=>{const x=ev.target.closest(".chip");if(x){mk=x.dataset.metro||"";draw()}});'
             'if(q)q.addEventListener("input",draw);const r=document.getElementById("f-reset");if(r)r.addEventListener("click",()=>{mk="";s.value="";setTimeout(draw)});'
@@ -668,7 +766,7 @@ def radar_page(date=None):
     # Ryan, 2026-12-07: "move the Builder Stage Radar section to a new tab called Signal Explorer, Next to the Signal Radar"
     # Ryan, 2026-12-16 ("combines all together into 1"): the one project table leads the tab; Keenan's source views
     # (his consolidated tab, builders, HubSpot matches) stay below, folded, for reference only
-    one = explorer_table(date) if date else ""
+    one = explorer_table(date, live) if date else ""
     if one:   # the Projects view shows the one list; Keenan's own projects grid stays in the page, never shown (its draws still run)
         sec, scr = one.split("<script>", 1)
         idx = idx.replace('<section class="gsec" id="plive" aria-label="Projects" hidden>', sec + '<section class="gsec" id="plive-keenan" aria-label="Projects" hidden>', 1)
