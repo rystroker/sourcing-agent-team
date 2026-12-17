@@ -116,7 +116,11 @@ def main():
                     "batch file for the board's picks collection; --picks is the live collection (list with out_dir, or a JSON list)")
     ap.add_argument("--test", action="store_true")
     if "--test" in sys.argv:
-        _test_suggest(); return 0
+        _test_suggest()
+        # the arm is set once per entry (rough.entry_arm); no writer recounts it from entry_seq parity
+        src = open(os.path.abspath(__file__), encoding="utf-8").read()
+        assert "entry_seq\"] % 2" not in src, "load_picks.py sets an arm from entry_seq parity: use rough.entry_arm"
+        return R.test_arm_kept()
     a = ap.parse_args()
     if a.suggest:
         st = R.F.rough_state(a.date)
@@ -222,6 +226,7 @@ def main():
                                               "by": "Ryan Stroker", "quote": a.quote, "why": why})
         n = s["slot"]; s.clear(); s.update({"slot": n, "status": "open", "vacated_on": a.date})
 
+    KEPT = {}
     for b, p in sorted(picks.items()):
         cur = where.get(b)
         if p in ("Pass", "") and cur:
@@ -282,11 +287,15 @@ def main():
             plan.append(f"add     {b} to {tag}'s Rough: {c.get('project') or 'project not named'}")
             if a.apply:
                 slot = opens[0]; n = slot["slot"]
-                rep["entry_seq"] = rep.get("entry_seq", 0) + 1
+                # an arm on the funnel log never changes: a pick loaded earlier today keeps its arm and seq; only a new
+                # entry takes the next arm (2026-12-17: a re-load flipped Gracepoint Homes from Loop to Control)
+                if tag not in KEPT:
+                    KEPT[tag] = R.logged_entries(tag, a.date)
+                arm_, seq_ = R.entry_arm(rep, c["builder"], KEPT[tag])
                 slot.clear()
                 slot.update({"slot": n, "status": "filled", "builder": c["builder"], "key": c["key"], "company_id": c["company_id"],
                              "owner": c["owner"], "entered": a.date, "loop_start": R.next_workday(today).isoformat(),
-                             "arm": "loop" if rep["entry_seq"] % 2 == 1 else "control", "seq": rep["entry_seq"],
+                             "arm": arm_, "seq": seq_,
                              "project": c["project"], "site_code": c["site_code"], "metro": c["metro"], "type": c["type"],
                              "filed": c["filed"], "lots": c["lots"], "flag": c["flag"], "noLoan": c["noLoan"],
                              "p_financed": c["p_financed"], "why": "Ryan's pick on the allocation board", "refill": False,
