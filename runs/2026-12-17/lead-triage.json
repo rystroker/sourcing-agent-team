@@ -276,7 +276,7 @@
 "loaded_on": "2026-11-16",
 "checks": [],
 "suggest": "Verify",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "loan_note": "Prosperity Bank; checked 2026-12-14",
 "loan_detail": "Entity MARBELLA HOMES LLC (TX) matched; 1 loan since 2024-12 (Prosperity Bank $1.6M refi 2025-02-28 at 6104 Gehring St, other site, open); site 1903 Dolly Wright St has no mortgages; A builder/Bank, B not this project, C open, D unsure; https://app.elementix.com/entity/02a598f9-9a48-5d37-9dff-0787336d81e7",
 "lots_source": "Keenan's sheet",
@@ -290,13 +290,10 @@
 "Keenan"
 ]
 },
-"placed": "Needs HubSpot",
-"placed_why": "approved, loan check UNCLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
-"hs_missing": [
-"contact",
-"lead"
-],
-"placed_fix": "Strategist",
+"placed": "",
+"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -640,8 +637,8 @@
 "Keenan"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -985,14 +982,10 @@
 "Keenan"
 ]
 },
-"placed": "Needs HubSpot",
-"placed_why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
-"hs_missing": [
-"company",
-"contact",
-"lead"
-],
-"placed_fix": "Strategist",
+"placed": "",
+"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1577,8 +1570,8 @@
 "HubSpot"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -1923,8 +1916,8 @@
 "HubSpot"
 ]
 },
-"placed": "Radar",
-"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -1979,8 +1972,8 @@
 "HubSpot"
 ]
 },
-"placed": "Radar",
-"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -2209,14 +2202,10 @@
 "Keenan"
 ]
 },
-"placed": "Needs HubSpot",
-"placed_why": "approved, loan check NO DATA; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
-"hs_missing": [
-"company",
-"contact",
-"lead"
-],
-"placed_fix": "Strategist",
+"placed": "",
+"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2322,9 +2311,11 @@
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -3836,8 +3827,10 @@
 "verify_codes": "LOTS_UNKNOWN",
 "contact": {
 "phone": false,
-"email": false,
-"src": []
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -4060,7 +4053,7 @@
 "loaded_on": "2026-11-17",
 "checks": [],
 "suggest": "Verify",
-"loan": "ENTITY MATCH",
+"loan": "NO ADDRESS",
 "loan_note": "checked 2026-12-14",
 "loan_detail": "builder-level check: entity not found in Elementix",
 "lots_source": "Keenan's sheet",
@@ -4072,8 +4065,8 @@
 "email": false,
 "src": []
 },
-"placed": "Needs contact",
-"placed_why": "approved, loan check ENTITY MATCH; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -4183,9 +4176,11 @@
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
 "contact": {
-"phone": false,
+"phone": true,
 "email": false,
-"src": []
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -4646,7 +4641,7 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Verify",
-"loan": "CLEAR",
+"loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
 "lots_source": "Keenan's sheet",
@@ -4660,8 +4655,8 @@
 "Keenan"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -4718,8 +4713,8 @@
 "Keenan"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -4899,14 +4894,10 @@
 "Elementix"
 ]
 },
-"placed": "Needs HubSpot",
-"placed_why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: possible duplicate: Envision Homes 30377209750 (owner Ben; shares principals per Verify facts); Ryan to decide link vs new company",
-"hs_missing": [
-"company",
-"contact",
-"lead"
-],
-"placed_fix": "Ryan: link or new",
+"placed": "",
+"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5080,8 +5071,8 @@
 "Keenan"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -5839,8 +5830,8 @@
 "Elementix"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -6580,9 +6571,11 @@
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "Radar",
 "placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
@@ -9200,8 +9193,8 @@
 "Elementix"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -10808,8 +10801,10 @@
 "verify_codes": "NOT_A_BUILDER",
 "contact": {
 "phone": false,
-"email": false,
-"src": []
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -10867,8 +10862,10 @@
 "verify_codes": "NOT_A_BUILDER",
 "contact": {
 "phone": false,
-"email": false,
-"src": []
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -13161,9 +13158,11 @@
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -13278,9 +13277,11 @@
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -14843,9 +14844,11 @@
 "verify_fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "Radar",
 "placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
@@ -15143,9 +15146,11 @@
 "verify_fixes": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
