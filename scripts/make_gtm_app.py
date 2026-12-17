@@ -531,7 +531,7 @@ SX_CSS = ("#sx-one .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-one table
           "#sx-one .sx-pass{color:var(--accent)}#sx-one .sx-held{color:var(--debt)}#sx-one .sx-flag,#sx-one .sx-unknown{color:var(--warn)}")
 # The one list's expanded row (Keenan, 2026-12-17): the old Projects grid's full record (app.js liveDetail, via window.BXLive)
 # under the one file's own facts and the gate path; D-053's status replaces the record's older Status section
-SX_DETAIL_JS = ("const RES={pass:'Pass',held:'Held',flag:'Check',unknown:'Not known yet'};"
+SX_DETAIL_JS = ("const RES={pass:'Pass',held:'Held',flag:'Check this',unknown:'Not on record'};"
                 "function sxDetail(td,i){const [rid,path,facts,src]=X[i]||[0,[],[],[]],L=window.BXLive;let p=null;"
                 "if(rid&&L){const m=L.model();if(m.status==='ok')p=m.projects.find(r=>r.row_id===rid)||null}"
                 "if(p){L.detail(p,td);td.querySelectorAll('.pd-sec h4').forEach(h=>{if(h.textContent==='Status')h.parentNode.remove()})}"
@@ -539,7 +539,7 @@ SX_DETAIL_JS = ("const RES={pass:'Pass',held:'Held',flag:'Check',unknown:'Not kn
                 "const sec=(t,it)=>it.length?`<div class=\"pd-sec\"><h4>${E(t)}</h4><dl>${it.map(([a,v])=>`<dt>${E(a)}</dt><dd>${v}</dd>`).join('')}</dl></div>`:'';"
                 "let h=sec('Where it stands',facts.map(([a,v])=>[a,E(v)]))+sec('Path to the Pool',path.map(([l,r,w])=>[l,`<span class=\"sx-r sx-${E(r)}\">${E(RES[r]||r)}</span>${E(w)}`]));"
                 "if(src.length)h+=sec('From '+src[0],src[1].map(([a,v])=>[a,E(v)]));"
-                "if(!p)h=`<p class=\"muted pd-nol\">Not on Keenan's consolidated projects tab, so no loan check or full date history here${src.length?': its row from '+E(src[0])+' is below':''}.</p>`+h;"
+                "if(!p)h=`<p class=\"muted pd-nol\">No loan check or full date history: this project is not on Keenan's consolidated projects tab${src.length?'. Its record from '+E(src[0])+' is below':''}.</p>`+h;"
                 "td.querySelector('.pd-grid').insertAdjacentHTML('afterbegin',h)}")
 
 
@@ -591,7 +591,7 @@ def explorer_details(date, rows, live):
     for r in (csv.DictReader(open(pl, encoding="utf-8")) if pl else []):
         P[(r.get("site_code", ""), PL.bid(r.get("builder", "")))].append(r)
         P[(r.get("site_code", ""), "")].append(r)
-    ALLOC = {"current": "Now", "past": "Before", "none": "Never"}
+    ALLOC = {"current": "Now", "past": "Before", "none": "Not with a rep"}
     out = []
     for x in rows:
         b, s, ids = x.get("builder_id") or PL.bid(x["builder"]), x.get("site_code", ""), list(dict.fromkeys(split(x.get("lead_ids")) + split(x.get("approve_id"))))
@@ -650,7 +650,7 @@ def explorer_table(date, live=None):
             '<span class="cnt" id="sx-n"></span>'
             f'<select class="bx-sel" id="sx-s" aria-label="Status"><option value="">Status: any</option>{opt}</select>'
             '<span class="hint">One list: Keenan\'s lead tabs (the Radar) and the Call List, each project once. Never with a rep: '
-            'the gates, then your approval on the Signal Radar, then the Pool. With a rep, now or before: shown here only · click a row for its full record · click a header to sort</span></div>'
+            'the gates, then your approval on the Signal Radar, then the Pool · Click a row for its full record · click a header to sort · With a rep, now or before: shown only here</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="sx-b"></tbody></table></div></section>'
             '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'   # Keenan's lost characters, escaped as on the Radar
             'const X=' + json.dumps(X, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';const O=new Set();'
