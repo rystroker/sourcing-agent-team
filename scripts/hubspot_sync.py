@@ -296,7 +296,7 @@ def loaded_projects(date):
     import signal_explorer as SE
     seen = {p["signal_id"] for p in out}
     for r in SE.load(date):
-        if not (r.get("approve_id", "").startswith("cl:") and r.get("approved_at") and r.get("allocated") == "none"
+        if not (r.get("approve_id", "").startswith(("cl:", "pl:")) and r.get("approved_at") and r.get("allocated") == "none"
                 and r.get("step") in ("Pool", "Needs HubSpot") and r.get("builder_id") and r.get("site_code")):
             continue
         k = f"AO-{r['builder_id']}-{r['site_code']}"

@@ -43,13 +43,13 @@ def build(gates_rows, resolve=None, builder_id=None):
         contact = (G.get("contact_on_file") or {}).get("result") == "pass"
         alloc = g.get("allocated") or "none"   # Ryan, 2026-12-16: a project allocated to a rep, now or before, is never re-offered
         offer = g.get("step") == "Pool" and alloc == "none"
-        site = g.get("site_code") or (g["id"].split(":", 1)[1].split("|", 1)[0] if str(g["id"]).startswith("cl:") else "")
+        site = g.get("site_code") or (g["id"].split(":", 1)[1].split("|", 1)[0] if str(g["id"]).startswith(("cl:", "pl:")) and not str(g["id"]).startswith("pl:land:") else "")
         out.append({"key": f"{site}|{g.get('builder', '')}" if site else g["id"], "lead_id": g["id"], "origin": g.get("origin", "lead"),
                     "builder": g.get("builder", ""), "builder_id": builder_id(g.get("builder", "")),
                     "company_id": g.get("company_id") or resolve(g.get("builder", ""), ""),
                     "project": g.get("project", ""), "site_code": site, "metro": g.get("metro", ""), "lots": g.get("lots"),
                     "rank": g.get("rank", ""), "order": i, "step": g.get("step", ""),
-                    "allocated": alloc, "rep": g.get("rep", ""),
+                    "allocated": alloc, "rep": g.get("rep", ""), "allocated_builder": g.get("allocated_builder", ""), "allocated_site": g.get("allocated_site", ""),
                     "offer": "yes" if offer else "no",
                     "hold": "" if offer else (f"allocated: {alloc} ({g.get('rep', '')})" if alloc != "none" else g.get("step") or "not scored"),
                     "passes_free": bool(not held_free and contact), "free_hold": (held_free[0] if held_free else ("" if contact else "contact_on_file")),
@@ -92,7 +92,10 @@ def bid(name):
 def run(date, out_dir=None, gates_path=None):
     """pool.json from the Signal Explorer's one project file (signal_explorer.py: both sources, deduped, with allocation)."""
     import registry as REG, signal_explorer as SE
-    G = [{**r, "id": r["approve_id"]} for r in SE.run(date, gates_path, out_dir)]
+    se_rows = SE.run(date, gates_path, out_dir)
+    if not out_dir:   # every project in the table is on the Project Ledger the moment it appears (Ryan, 2026-12-17)
+        SE.memorialize(se_rows, date)
+    G = [{**r, "id": r["approve_id"]} for r in se_rows]
     rows = build(G, resolve=lambda b, h="": REG.best_company(name=b, hubspot_id=h or None) or h or "", builder_id=bid)
     d = out_dir or os.path.join(ROOT, "runs", date)
     os.makedirs(d, exist_ok=True)

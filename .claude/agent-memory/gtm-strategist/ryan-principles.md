@@ -2341,3 +2341,73 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: expert panel (7 of 7) via the Lead Verify Triage thread; 31 of 103 Mecklenburg plats are developer-recorded and the builder takes title a median 31.7 weeks later.
 - Quotes: "I want to see both builders and developers, is that clear?" (relayed); "a" (both changes, given here).
 - Became: D-054 gate_engine first step entity_named (63 of 542 held: nobody named); D-055 builder_evidence.developers_pass, Entity type column (Builder 233 / Developer 5 / Unknown 304). CLAUDE.md's "land developers ... not the focus" line goes to the main trunk to update.
+
+## 2026-12-17: Developers face the same web check as builders (Signal Radar optimization thread)
+- Context: after D-055 (developers pass gate 2 as Developer), 3 of 5 developers (KOA Group, Rea Farms, Winslow/Moss) were held for having no website of their own.
+- Asked: should developers need a website (A: no, pass on confirmed land at the site; B: yes, same web check for everyone).
+- Quote: "b".
+- Became: no rule change; the web check (no own website = held, Ryan's earlier "b") applies to builders and developers alike.
+
+## 2026-12-17 — Merge one-door-318 and refresh
+- Ryan: "yes, merge and refresh" (after "will a merge and refresh reset and clean up..." and the check that the 542 projects come out the same: 0 differences).
+- Became: main carries all 318 Projects & land rows through the gates (266 new pl: rows, all held at a gate), the Rep status column, the refresh re-apply fix for released picks, and the same-day remove-then-redeal ledger fix (Durham) that stopped the 12-17 morning publish.
+- Lesson: a comparison harness that redirects a run's folder must redirect only its writes; mine hid the day's HubSpot contacts and showed 96 false differences.
+
+## 2026-12-17 — D-047 covers how a question is framed
+- Ryan: "I set a rule earlier that I don't want to make decisions on one single project" (after I asked him yes/no on fixing one Ready row, Durham Building Co).
+- Became: a defect found on one row is fixed as the pattern it breaks, and the question to Ryan names the pattern, never the row. Here: the engine now holds any row whose loan screen never ran (his rule, CLAUDE.md lever 2), on branch `claude/loan-screen-holds`.
+
+## 2026-12-17 — The ledger is the source of truth; allocated projects skip Ready (D-057)
+- Ryan (relayed by the Lead Verify Triage thread): "the ledger is the source of truth - it should be the source of truth". Asked directly whether projects the ledger shows as allocated skip Ready: "A: Skip Ready".
+- Became: the gate engine holds a project allocated to a rep (current or past, per the ledger) at "allocated"; stale Radar placements are dropped unless the lead is still approved. Engine, Lead gates page and Radar all read Ready 9 on 2026-12-17. On branch `claude/loan-screen-holds`, held for the next batch merge.
+## 2026-12-17 — The ledger is the source of truth (relayed by the Lead Verify Triage thread)
+- Ryan: "the ledger is the source of truth - it should be the source of truth"
+- Context: the Signal Radar showed 4 Ready while the gate engine (on the project ledger) had 29: 5 rows kept stale "Needs HubSpot/contact" placements from the retired auto-approve, and 20 ranked call-list projects never showed.
+- Became: every app surface (Signal Radar tabs, counts, Pool) reads each project's step from the ledger. The Signal Radar thread implements it.
+## 2026-12-17 — Signal Explorer layout restored
+- Ryan: "you destroyed the formatting on the Signal Explorer when you merged the underlying data"; "the most recent tab was showing a projects tab as well as a builder tab"; picked "A" (Projects tab = the one 894-project list); "Yes" to merge.
+- Became: Keenan's Builder Stage Radar leads the Signal Explorer again with Builders | Projects; the Projects view is the D-053 combined list in the Radar's look, driven by its market chips, search and Reset (commit 363050f).
+- Lesson: a data merge must keep the tab's look; compare before/after screenshots before publishing.
+
+## 2026-12-17 — Table-to-ledger fix merged
+- Ryan: "yes, merge the table-to-ledger fix"
+- Became: pool.py puts every new table project on the Project Ledger as it appears; check_run "ledger_table" fails a table row with no ledger event. The 266 Projects & land projects were recorded the same hour (894 of 894 on the ledger).
+
+## 2026-12-17 — Ledger gate-result fix merged
+- Ryan: "yes, merge the ledger fix" (after "why are only 9 qualified leads on the ledger when i'm being told 29 are qualified?")
+- Became: funnel.qualified writes every project's gate result (ranked and Projects & land too; no-builder filings under nb: ids); check_run "ledger_table" fails any gate result that is not the newest on the ledger.
+
+## 2026-12-17 — Approvals retracted on held projects
+- Ryan: "then retract the approvals on them" (after learning SR Homes, Envision Homes and Habitech Builders were approved Dec 16 and are now held at the lot-count gate)
+- Became: their GTM triage decisions set to blank (the app's own undo), 12:20 PM ET. If a filing later shows a lot count they come back to "Ready for your approval" like any lead.
+
+## 2026-12-17 — Release counts only approvals that still pass
+- Ryan: "yes, merge the Release-count fix" (after "why does it say release 5 approvals" with 4 selected)
+- Became: the Signal Radar's Release button counts only approvals on rows the gates still pass; Silver Hill's Dec 16 approval (held at the lot-count gate) retracted under the same rule as SR Homes, Envision and Habitech.
+
+## 2026-12-17 — D-056: an undone approval is "Retracted" on the ledger
+- Ryan: "yes to 1" (option: record an undone approval as "Retracted")
+- Became: D-056; rules/lifecycle.json triage_decision allows "Retracted"; funnel.py writes it for any cleared decision. The 4 blank rows of 2026-12-17 stay as written.
+
+## 2026-12-17: One source of truth, the Builder Signal Master Data Table (process map thread)
+- Context: the v3 process map showed Radar leads, the Call List and Projects & land as three sources in Step 1.
+- Quote: "the future state is that Keenan drops one list of all projects, with all associated data, and it flows into the Signal Explorer, which becomes Step 1 and the one source of data for all builder permit market data... The Radar Leads, the Call List, etc were all short term uploads to identify the one master list of builder signals market data."
+- Quote: "I'm chosing A because I want the code and system prevent referencing \"call lists\" or radar leads or projects & land sources. Builder Signal Master Data Table\" is the source of truth. That Source of truth needs to align with the ledger."
+- Became: the System map v3 board shows Step 1 as the Builder Signal Master Data Table fed by Keenan's one list (interim uploads as one grey line). Not yet done, for the main trunk: retire the three source names in code and apps; put the 266 table rows that have no Project Ledger event on the ledger (628 of 894 are on it, 2026-12-17) and add a check that fails when the two differ.
+
+## 2026-12-17: Approval is a staging tool, not a gate; the ledger measures the gates (process map thread)
+- Quote: "The ledger needs to align with the gates. As we refine and tune the gates, the ledger must be along side measuring. Any time this says \"Ryan\" change to \"Sales Manager\"... Adjust the name of each gate to be more intuitive. for example, instead of Timely, change to Call Window".
+- Quote: "The Sales Manager Approval is currently a sense check - but should not be a gate, rather a staging tool to time when qualified leads flow through to be addressed with the reps".
+- Became (System map v3 board only, so far): seven gates named Builder Named, Call Window, Homebuilder, 5+ Lots, No Loan Yet, Own Project, Contact on File; through all seven = a qualified lead; the Sales Manager stages the release in the Allocation Pool; the Project Ledger is its own section, one row per gate. Not yet done, for the main trunk: the code still treats approval as a gate (intake.gate_engine step "approval", and the paid lookup runs only after it), still uses the old gate names, and the ledger measures 5 of the 7 gates. The board assumes the paid lookup, HubSpot record, owner and Loop enrollment happen on release; Ryan has not confirmed that.
+- Asked (same thread): with approval no longer a gate, when do the paid contact lookup and the HubSpot record happen (A: on release; B: as soon as a lead qualifies, up to the 25-a-day cap). Quote: "B".
+- Became (board only, so far): Contact Lookup and HubSpot Record sit under "On qualifying, automatic"; Rep Assigned and Loop Enrolled stay "On release". For the main trunk: this changes the rule that a lookup runs only for an approved lead (D-035, unlock_queue.py) and needs a decisions.csv row and a rules-log entry before any code change.
+
+## 2026-12-17 — Held Leads tab merged
+- Ryan: "yes, merge the Held Leads tab"
+- Became: Signal Explorer "Held at a gate" view (scripts/held_groups.py), groups by gate and shared reason with who can clear each; the groups rebuild from the newest gate results at every app build (morning run and each refresh).
+
+## 2026-12-17 — Address gate: hold leads with no location on record (D-058)
+- Ryan (relayed by the Lead Verify Triage thread): "we need to add an address gate to the gate engine", then "hold leads with no location on record". Asked directly: "A: Yes, build as specced".
+- Became: gate 2 Address (after Entity named). 2026-12-17: 598 street, 127 coordinates only, 82 neither of 807 rows; 65 newly held at Address; no Ready lead held (the 10 otherwise-passing rows held there are already with a rep). On branch `claude/loan-screen-holds`, held for the batch merge.
+- Then (relayed): "no house number would not stop a lead from moving through, it should be flagged to the rep however"; asked directly: "A: Yes, pass it flagged". Became: 598 street, 56 no house number (pass, flagged), 85 coordinates only, 68 neither (held; 55 newly) of 807; Ready unchanged.
+- And address validation (relayed "A"; asked directly: "A: Yes, flag both"): D-059, flags only ("address not at site" over ~300 m or outside the outline; "wrong county"). To build once the parcel pull saves the parcel's lat/long and county.

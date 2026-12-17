@@ -275,6 +275,12 @@ def main():
     lp_ = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "radar-loaded.json"))) if p_.split(os.sep)[-2] <= a.date]
     if lp_:
         placed = {x["id"]: x for x in json.load(open(lp_[-1], encoding="utf-8"))["rows"]}
+    # D-046/D-048: only Ryan's click approves. A placement from an earlier run (or one the retired Verify auto-approve made)
+    # counts only while the lead is still approved; otherwise it shows where the engine puts it (Ready waits for his click).
+    # Released leads (Allocation) keep their placement.
+    import unlock_queue as _UQ
+    _apr = _UQ.approvals(a.date)
+    placed = {k: v for k, v in placed.items() if k in _apr or v.get("where") == "Allocation"}
     # the Verify rule's verdict per lead (scripts/verify_rule.py --out runs/<d>/verify/verdicts.csv; Ryan, 2026-12-09: "yes"
     # to running it on every Verify lead): Approve / Clear path (fix, owner) / Reconsider (codes), newest file on or before the date
     vp_ = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= a.date]

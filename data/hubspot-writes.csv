@@ -125,3 +125,12 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-16T16:51:12Z,AO-B18ca9524-NL-B32E8157,PINNACLE HOMES USA,intent,39090660132,,,"create_lead: live duplicate search to run, then write; plan 2026-12-16",create_lead,,
 2026-12-16T16:51:47Z,AO-B18ca9524-NL-B32E8157,PINNACLE HOMES USA,created,39090660132,,,,create_lead,,615236986120
 2026-12-16T16:51:53Z,AO-B18ca9524-NL-B32E8157,PINNACLE HOMES USA,verified,39090660132,,,"read back: properties match, owner blank, company association in create result",create_lead,,615236986120
+2026-12-17T17:11:08Z,AO-Bd87d8f9f-NL-424A26FF,Risewell Homes,intent,31357608234,,,"create_lead: live duplicate search to run, then write; plan 2026-12-17",create_lead,,
+2026-12-17T17:11:08Z,AO-Bb44bb7ca-NL-7090AEA5,Gracepoint Homes,intent,35147584072,,,"create_lead: live duplicate search to run, then write; plan 2026-12-17",create_lead,,
+2026-12-17T17:11:08Z,AO-Ba0d239e9-NL-F6B39195,Rockhaven Homes,intent,31367822616,,,"create_lead: live duplicate search to run, then write; plan 2026-12-17",create_lead,,
+2026-12-17T17:11:39Z,AO-Bd87d8f9f-NL-424A26FF,Risewell Homes,created,31357608234,,,,create_lead,,615622886457
+2026-12-17T17:11:39Z,AO-Bb44bb7ca-NL-7090AEA5,Gracepoint Homes,created,35147584072,,,,create_lead,,615623458081
+2026-12-17T17:11:39Z,AO-Ba0d239e9-NL-F6B39195,Rockhaven Homes,created,31367822616,,,,create_lead,,615623440032
+2026-12-17T17:11:46Z,AO-Bd87d8f9f-NL-424A26FF,Risewell Homes,verified,31357608234,,,"read back: properties match, owner blank, primary company 31357608234 on the Lead",create_lead,,615622886457
+2026-12-17T17:11:47Z,AO-Bb44bb7ca-NL-7090AEA5,Gracepoint Homes,verified,35147584072,,,"read back: properties match, owner blank, primary company 35147584072 on the Lead",create_lead,,615623458081
+2026-12-17T17:11:47Z,AO-Ba0d239e9-NL-F6B39195,Rockhaven Homes,verified,31367822616,,,"read back: properties match, owner blank, primary company 31367822616 on the Lead",create_lead,,615623440032

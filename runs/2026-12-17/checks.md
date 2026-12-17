@@ -23,7 +23,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
-| Funnel log: the one record; the Rough view and Rough log match it | FAIL | 8 |
+| Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
@@ -31,7 +31,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
-| Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
+| Standards: events use the lifecycle's stages; field ownership current | FAIL | 4 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
@@ -51,24 +51,21 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
+| Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
 
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
-## Funnel log: the one record; the Rough view and Rough log match it
+## Standards: events use the lifecycle's stages; field ownership current
 
-- Rough log: Giddens Homes (mike, 2026-12-14, exited) is in rough-state.json but not in the funnel log
-- Rough log: Massengill Design-Build (mike, 2026-12-01, exited) is in rough-state.json but not in the funnel log
-- Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, slot) is in rough-state.json but not in the funnel log
-- Rough log: PRECISION CUSTOM HOMES & RENOVATIONS (ben, 2026-12-01, exited) is in rough-state.json but not in the funnel log
-- Rough log: PRECISION CUSTOM HOMES & RENOVATIONS (ben, 2026-12-01, slot) is in the funnel log but not in rough-state.json
-- Rough log: Massengill Design-Build (mike, 2026-12-01, slot) is in the funnel log but not in rough-state.json
-- Rough log: DURHAM BUILDING CO LLC (mike, 2026-12-16, removed) is in the funnel log but not in rough-state.json
-- Rough log: Giddens Homes (mike, 2026-12-14, slot) is in the funnel log but not in rough-state.json
+- event Silver Hill Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+- event SR Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+- event Habitech Builders: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+- event ENVISION HOMES, LLC: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
 
 ## Publish gate
 
-Rule: no_regression; flags never block (county, dates, hubspot_link, touches).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, web, web_hold).
 
-- BLOCKS: funnel: 8 new finding(s), e.g. Rough log: Giddens Homes (mike, 2026-12-14, exited) is in rough-state.json but not in the funnel log
+- Nothing blocks the publish.

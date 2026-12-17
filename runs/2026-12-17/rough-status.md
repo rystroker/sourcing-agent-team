@@ -18,7 +18,7 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - mike: Caruso Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)
 - mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)
 - ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)
-- no ranked candidates (call-list.csv missing or empty): nothing to fill
+- refill suggests, the Pool decides: ben 3 suggested on the Allocation Pool, waiting for Ryan's release
 
 ### Michael Lipman: refills today
 

@@ -1,7 +1,7 @@
 {
  "date": "2026-12-17",
  "since": "2026-12-01",
- "rough_state": "runs/2026-12-16/rough-state.json",
+ "rough_state": "runs/2026-12-17/rough-state.json",
  "builders": {
   "Impression Homes": [
    "62356610688",
@@ -36,9 +36,6 @@
   ],
   "TruForge Homes": [
    "62139887013"
-  ],
-  "PRECISION CUSTOM HOMES & RENOVATIONS": [
-   "31197305698"
   ],
   "TRIPLE A HOMES INC": [
    "25182864790"
@@ -78,6 +75,9 @@
   ],
   "Robuck Homes": [
    "28686608824"
+  ],
+  "PRECISION CUSTOM HOMES & RENOVATIONS": [
+   "31197305698"
   ],
   "Better Path Homes": [
    "39089794081"
@@ -136,9 +136,6 @@
   "BUILD RALEIGH, LLC": [
    "61846616676"
   ],
-  "Massengill Design-Build": [
-   "30631757861"
-  ],
   "Caruso Homes": [
    "21136298077"
   ],
@@ -178,6 +175,9 @@
   ],
   "Exeter Building Company": [
    "62356547696"
+  ],
+  "Massengill Design-Build": [
+   "30631757861"
   ],
   "DIO Custom Homes": [],
   "Northway Homes": [

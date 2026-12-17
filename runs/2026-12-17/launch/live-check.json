@@ -1,0 +1,14 @@
+{
+ "gtm": {
+  "status": "pass",
+  "message": "gtm: live page is v169 as published by Data refresh (2026-12-17T16:45:15Z)",
+  "live_sha256": "9094e95cdf19625263142023fb87cd23aa9a1f9c6aedb30d39b79216daf05095",
+  "checked_utc": "2026-12-17T18:43:12Z"
+ },
+ "reps": {
+  "status": "pass",
+  "message": "reps: live page is v220 as published by Data refresh (2026-12-17T16:45:15Z)",
+  "live_sha256": "a71a8e7e94c24d486b1acdd9df66ecee7dabf75a4e4443e467ea05361bccccdb",
+  "checked_utc": "2026-12-17T18:43:13Z"
+ }
+}

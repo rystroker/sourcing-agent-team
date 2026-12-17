@@ -167,6 +167,17 @@ def state_from_funnel(events, until=None):
     for e in ev:
         if e["stage"] == "rough" and e.get("event_id"):
             first.setdefault(e["event_id"], src_day(e))
+    # the rough_record stream (rough_events.record, append order) says which came last on a same day: a slot record for the
+    # same rep, builder and entry day written after the removal record means the builder was dealt again (Durham, 2026-12-16)
+    rr_last = {}
+    for i, e in enumerate(events):
+        if e.get("stage") == "rough_record":
+            try:
+                d_ = json.loads(e.get("detail") or "{}")
+            except ValueError:
+                continue
+            if d_.get("kind") in ("slot", "removed"):
+                rr_last[(e.get("rep"), e.get("builder_id"), (d_.get("rec") or {}).get("entered"), d_["kind"])] = i
     drop = set()
     for eid, d in first.items():
         if eid.startswith("entry:removed:"):
@@ -177,8 +188,12 @@ def state_from_funnel(events, until=None):
                 # removed and dealt again the same day reuses its slot's event_id, so it would read as removed: re-deal it
                 # through a released pick the next day
                 # Dated: up to 2026-12-09 a same-day pair kept the slot (TruForge, 2026-12-03, removed and dealt again)
+                _r, _b, _day = (eid[len("entry:removed:"):].split(":") + ["", "", ""])[:3]
+                _sl, _rm = rr_last.get((_r, _b, _day, "slot"), -1), rr_last.get((_r, _b, _day, "removed"), -1)
                 if first[twin] != d:
                     drop.add(twin if first[twin] < d else eid)
+                elif _rm >= 0 and _sl > _rm:
+                    drop.add(eid)   # removed, then dealt again the same day (the later rough_record is a slot)
                 elif d >= "2026-12-10" and pos.get(eid, 0) > pos.get(twin, 0):
                     drop.add(twin)
                 else:
