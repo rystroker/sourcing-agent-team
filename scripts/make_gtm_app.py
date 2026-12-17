@@ -559,7 +559,7 @@ def explorer_table(date):
             '<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Stage</th><th>Filed</th>'
             '<th>Source</th><th>Status</th></tr></thead><tbody id="sx-b"></tbody></table></div></section>'
             '<style>.sx-f{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 8px}.sx-f select{font:inherit;padding:2px 6px}</style>'
-            '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ';'
+            '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'   # Keenan's lost characters, escaped as on the Radar
             'const m=document.getElementById("sx-m"),s=document.getElementById("sx-s"),b=document.getElementById("sx-b"),n=document.getElementById("sx-n");'
             'const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
             'function draw(){const R=D.filter(d=>(!m.value||d[2]===m.value)&&(!s.value||d[7]===s.value));n.textContent=R.length+" shown";'
