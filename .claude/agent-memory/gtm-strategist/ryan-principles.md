@@ -2492,3 +2492,7 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 ## 2026-12-17 — Self-funded stays a live lead (main trunk)
 - Asked how "Self-funded" is determined (answer: only the rep's Quick check answer; no data source). Ryan: "keep self-funded as a live lead in both places".
 - Became: D-071. My Engaged Builders no longer rules a project out on "Self-funded" (callsheet_shared.py ruledOut); D-069's Address pass already let it through. Only "Yes, lined up" rules financing out.
+## 2026-12-17 — Ready means every check shows (main trunk)
+- Ryan: "I don't see all checks complete when looking at the radar signal page". 15 of 19 Ready rows looked unfinished: 8 LOAN INTEL and 3 lookup-found contacts were display bugs, Empire Homes (lookup found no one) belonged in Needs contact (bug), 3 loan checks UNCLEAR.
+- Asked: UNCLEAR loan → A hold off Ready / B reach Ready flagged, rep asks about financing on the call. Ryan: "B".
+- Became: branch claude/ready-checks (D-NEW-unclear, numbered at merge); LOAN INTEL and UNCLEAR pass flagged.
