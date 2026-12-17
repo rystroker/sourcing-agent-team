@@ -50,6 +50,8 @@ def desk(branches, now):
         files = [f for f in git("diff", "--name-only", f"origin/main...{ref}").stdout.split() if f]
         rep = [f for f in files if f in sp["rep_facing"]]
         clean = git("merge-tree", "--write-tree", "origin/main", ref).returncode == 0
+        if "data/decisions.csv" in files and "D-NEW" in git("diff", f"origin/main...{ref}", "--", "data/decisions.csv").stdout:
+            files.append("(new decisions: run scripts/decisions.py --number after the merge)")
         ok, when = verdict(bool(rep), now, sp)
         if br.split("origin/")[-1].startswith("release/"):   # Release results are data: any time, the release step 0 way
             ok, when = True, "release: any time (release.md step 0 merge)"

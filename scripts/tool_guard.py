@@ -101,7 +101,7 @@ def publish_gate(ti, spec, now=None):
     return False, ""
 
 
-PUSH_MAIN = re.compile(r"(?:^|[\n;|&(])\s*(?:sudo\s+)?git(?:\s+-C\s+\S+)?\s+push\b([^;&|\n]*)")
+PUSH_MAIN = re.compile(r"(?:^|[\n;|&(])\s*(?:sudo\s+)?git(?:\s+-C\s+\S+)?\s+push\b([^;&|\n)\x22'`]*)")
 
 
 def main_push(cmd, cwd=None):
@@ -157,6 +157,16 @@ def decide(event, env, g):
             return True, (f"Blocked by the team's guardrails (one merger): {mw.get('rule', '')} Push your branch "
                           f"(git push -u origin <branch>) and send the main trunk thread "
                           f"(session_0126ACQhn3PHD5szN9Ce9TQH) one line with send_message.")
+        if mw and main_push(cmd, event.get("cwd")):
+            # Ryan, 2026-12-17 ("go with D-NEW numbered at merge"): main never carries an unnumbered decision
+            reg = os.path.join(event.get("cwd") or ROOT, "data", "decisions.csv")
+            try:
+                unnumbered = os.path.exists(reg) and re.search(r"^D-NEW", open(reg, encoding="utf-8").read(), re.M)
+            except Exception:
+                unnumbered = False
+            if unnumbered:
+                return True, ("Blocked by the team's guardrails (decision numbers): data/decisions.csv still has a D-NEW row. "
+                              "Run python3 -I scripts/decisions.py --number, commit, then push.")
     server, tool = split_mcp(name)
     if tool:
         for system, spec in g.get("blocked", {}).items():
@@ -315,14 +325,19 @@ def test():
         ("Bash", child, True, {"command": "git fetch && git push -u origin main"}),
         ("Bash", child, False, {"command": "git push -u origin claude/held-triage"}),
         ("Bash", child, False, {"command": "echo 'never git push origin main'"}),
+        ("Bash", child, False, {"command": "cat > x.md <<'E'\nPush your branch (git push -u origin <branch>) and tell the main trunk\nE"}),
         ("Bash", trunk, False, {"command": "git push origin HEAD:main"}),
         ("Bash", run, False, {"command": "git push origin HEAD:main"}),
         ("Bash", attended, False, {"command": "git push origin HEAD:main"}),   # Ryan's Mac
     ]
     fails = []
+    clean = tempfile.mkdtemp()   # a checkout with no D-NEW rows, so the cases do not depend on this repo's register
+    dirty = tempfile.mkdtemp(); os.makedirs(os.path.join(dirty, "data"))
+    open(os.path.join(dirty, "data", "decisions.csv"), "w").write("id,topic\nD-NEW-x,t\n")
+    fails += [] if decide({"tool_name": "Bash", "tool_input": {"command": "git push origin HEAD:main"}, "cwd": dirty}, trunk, g)[0] else ["trunk push with a D-NEW row was allowed"]
     for case in cases:
         name, env, want = case[:3]
-        got, _ = decide({"tool_name": name, "tool_input": case[3] if len(case) > 3 else {}}, env, g)
+        got, _ = decide({"tool_name": name, "tool_input": case[3] if len(case) > 3 else {}, "cwd": clean}, env, g)
         if got != want:
             fails.append(f"{name}: blocked={got}, expected {want}")
     # ceiling: a fake session over the limit, recognised by env or by the cloud prompt
