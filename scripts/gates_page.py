@@ -350,11 +350,14 @@ def gate_docs():
          "q": "Is the filing in or near its call window, and not already building?",
          "pass": f"The stage and date put it in call-window group 1, 2 or 4: a plat recorded inside {CW['plat_lead_days']} days, "
                  f"a plan approved inside 12 months (AD&C loan closes at approval), or a hearing / council vote inside "
-                 f"{CW['scheduled_decision']['before_days']} days. An extrapolated date passes, labeled \"est.\".",
+                 f"{CW['scheduled_decision']['before_days']} days. An extrapolated date passes, labeled \"est.\". "
+                 f"Also passes, as \"active on the county record\", a stalled, old or undated project with a lot purchase, home permit "
+                 f"or loan on the record in the last {(GE.get('timely_activity') or {}).get('days', 365)} days (D-065).",
          "held": f"Filed over {cap} months ago; already building (over half the lots permitted or sold); past its window; "
                  "a plan approved over 12 months ago with no plat.",
          "wait": "No stage date on record and none can be extrapolated.",
-         "checks": "Code only: the stage and date on Keenan's row, his permit and sale counts, and the county medians for each step.",
+         "checks": "Code only: the stage and date on Keenan's row, his permit and sale counts, the county medians for each step, "
+                   "and the latest lot purchase, home permit and loan dates (Keenan's row, plus site-level Elementix findings).",
          "sources": "Keenan's sheet (Signal Explorer): stage, filing date, permits, sales. County medians for each step.",
          "who": "Automatic: every lead, every run. No person, no model.",
          "settings": "Hold past window + building (today's rule) · Hold past window only · Hold already building only · Off.",
@@ -412,7 +415,8 @@ def gate_docs():
          "wait": "The check has not run, or the loan found is UNCLEAR (type unreadable).",
          "checks": "Four checks per loan: " + " · ".join(f"{k[2:].replace('_', ' ')}: {v}" for k, v in LS["four_checks"].items()) + ".",
          "sources": "Elementix recorded mortgages for the entity and the site (link per loan).",
-         "who": "The release run, after your approval.",
+         "who": "The morning screen for every project in its window, and the lead thread on demand; Projects & land rows read the "
+                "same screen (fixed 2026-12-17: before, they were always \"not run\").",
          "settings": "Loan in place holds (today) · Also hold loan intel (lot, land or bank-line loans).",
          "gaps": "Elementix has no open/closed field: \"still open\" means no satisfaction on record."},
         {"id": "parcel", "name": "Parcel owner",
@@ -428,11 +432,11 @@ def gate_docs():
         {"id": "contact", "name": "HubSpot contact",
          "q": "Can a rep reach a decision maker?",
          "pass": "A phone, a deliverable email, or a HubSpot contact on the builder's company. HubSpot is checked first.",
-         "held": "Never held here. With no contact, the paid lookup runs after your click, only when every gate passes (D-048).",
+         "held": "Never held here. With no contact, the paid lookup runs once every other gate passes, before your approval (D-070).",
          "wait": "No contact on file: shown, and the lead can still reach Ready.",
-         "checks": f"HubSpot company and contacts, Keenan's tab; then, after approval, an Elementix officer contact lookup (up to {lk} a day).",
+         "checks": f"HubSpot company and contacts, Keenan's tab; then, once every gate passes, an Elementix officer contact lookup (up to {lk} a day).",
          "sources": "HubSpot (the record); Keenan's tab; Elementix contact lookup (each lookup logged, never bought twice).",
-         "who": "Automatic check every run; the release run buys lookups after your approval.",
+         "who": "Automatic check every run; the lookup runs before approval, once every gate passes (D-070).",
          "settings": "Contact optional (today) · Contact required.",
          "gaps": "Phones and emails live in HubSpot, never in git; a lead with only a phone goes to Needs email."}]
 
