@@ -352,9 +352,11 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -635,7 +637,7 @@
 "hubspot_id": "",
 "hubspot_url": "",
 "on_call_sheet": "",
-"in_rough": "mike",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "1100 STORMY DR, GEORGETOWN, TX 78628",
@@ -1417,8 +1419,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "UNCLEAR",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "re-check: Cross Custom Homes LLC: 0 loans since 2026-06-01; entity link unconfirmed",
+"loan_note": "checked 2026-12-17",
+"loan_detail": "re-check: CROSS CUSTOM HOMES LLC (entity 9fbcde9b-2523-54c5-8d60-c6d3477aafeb, exact name match; entity link unconfirmed): 0 mortgages recorded since 2026-12-14 (Elementix count); unchanged",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -1587,7 +1589,7 @@
 "hubspot_id": "",
 "hubspot_url": "",
 "on_call_sheet": "",
-"in_rough": "mike",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626",
@@ -1615,7 +1617,7 @@
 ]
 },
 "placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
+"placed_why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept)",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -1837,8 +1839,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "re-check: Four Corners of Charlotte LLC: no new loans; site not testable (no address)",
+"loan_note": "checked 2026-12-17",
+"loan_detail": "re-check: FOUR CORNERS OF CHARLOTTE LLC (Elementix entity 70470250-f296-5b0d-a546-51b49c336a0f, exact match): 0 mortgages recorded since 2026-12-14 (Elementix count); site not testable (no address)",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -1895,8 +1897,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "UNCLEAR",
-"loan_note": "United Community Bank; checked 2026-12-14",
-"loan_detail": "re-check: Scott Lee Homes Inc: no new loans; UCB $2.7M (2025-05-20, matured, no satisfaction) near site unchanged",
+"loan_note": "United Community Bank; checked 2026-12-17",
+"loan_detail": "re-check: SCOTT LEE HOMES INC (entity 8c3f6d14-3126-5bf2-8dc3-f15b1cd11fb3, exact match): 0 mortgages recorded since 2026-12-14 (Elementix count); UCB $2.7M (2025-05-20, matured, no satisfaction) near site unchanged",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -2800,8 +2802,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "UNCLEAR",
-"loan_note": "Ascent Developer Solutions (private money, unaddressed); checked 2026-12-14",
-"loan_detail": "re-check: Monterey Bay Construction Charlotte LLC: no new loans; Ascent Developer Solutions loans unaddressed, still open, kind undeterminable",
+"loan_note": "Ascent Developer Solutions (private money, unaddressed); checked 2026-12-17",
+"loan_detail": "re-check: Monterey Bay Construction Charlotte LLC (entity bb9af58b-ac00-5d41-bc05-1d01c0ce6289, from the lead tab): 0 mortgages recorded since 2026-12-14 (Elementix count); Ascent Developer Solutions loans unaddressed, still open, kind undeterminable; unchanged",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -2975,8 +2977,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "re-check: Family Building Co II LLC: no new loans; entity unconfirmed; site not testable",
+"loan_note": "checked 2026-12-17",
+"loan_detail": "re-check: FAMILY BUILDING CO II LLC (entity 4d17b5ab-da6d-5845-89a5-9ad5d856dae4, exact name match; link to the builder still unconfirmed): 0 mortgages recorded since 2026-12-14 (Elementix count); site not testable",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -3527,7 +3529,8 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
 "placed": "",
@@ -3588,7 +3591,8 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
 "placed": "",
@@ -3949,9 +3953,11 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -4320,9 +4326,11 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -4669,7 +4677,7 @@
 "hubspot_id": "30631757861",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/30631757861",
 "on_call_sheet": "builder already on Mike's call sheet (other projects)",
-"in_rough": "mike",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "TEN TEN RD, Wake County, NC (no house number)",
@@ -4702,8 +4710,8 @@
 "placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true,
-"where": "rough",
-"why": "in Mike's Rough"
+"where": "call sheet",
+"why": "builder already on Mike's call sheet (other projects)"
 },
 {
 "id": "pi_raleigh:2538778",
@@ -4811,9 +4819,11 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -4873,9 +4883,11 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -5109,9 +5121,11 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -5240,7 +5254,7 @@
 ]
 },
 "placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
+"placed_why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept)",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -5332,7 +5346,7 @@
 "hubspot_id": "30631757861",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/30631757861",
 "on_call_sheet": "builder already on Mike's call sheet (other projects)",
-"in_rough": "mike",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "TEN TEN RD, Wake County, NC (no house number)",
@@ -5362,8 +5376,8 @@
 "placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true,
-"where": "rough",
-"why": "in Mike's Rough"
+"where": "call sheet",
+"why": "builder already on Mike's call sheet (other projects)"
 },
 {
 "id": "pi_raleigh:484341",
@@ -5898,7 +5912,7 @@
 ]
 },
 "placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept) (no verdict today: builder now worked or filing moved; kept)",
+"placed_why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept)",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -6073,9 +6087,11 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",

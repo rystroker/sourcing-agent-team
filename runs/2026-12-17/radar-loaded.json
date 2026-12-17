@@ -24,6 +24,17 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
+"id": "pi:10022686",
+"builder": "SFA Caywood No 2 LLC",
+"project": "Caywood Park replat no 1",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
 "id": "pi:10025658",
 "builder": "SKYLINE HOME BUILDERS LLC",
 "project": "Cullen Living",
@@ -45,26 +56,58 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
-"id": "pi:1451165",
-"builder": "Silver Hill Homes",
-"project": "Yellowstone Farm",
+"id": "pi:10314658",
+"builder": "Risewell Homes",
+"project": "The Canopies Sec 6",
 "loan": "CLEAR",
 "lender": "",
-"checked_on": "2026-12-10",
+"checked_on": "2026-12-09",
 "web": "pass",
-"where": "Radar",
-"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-424A26FF",
+"builder_on_board": "Risewell Homes",
+"hubspot": {
+"company_id": "31357608234",
+"lead_id": "615622886457",
+"missing": []
+}
 },
 {
-"id": "pi:1454240",
-"builder": "SR Homes",
-"project": "Mckinley Crossing At Lanier",
+"id": "pi:10314669",
+"builder": "Gracepoint Homes",
+"project": "Kresston Sec 14",
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-14",
 "web": "pass",
-"where": "Radar",
-"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-7090AEA5",
+"builder_on_board": "Gracepoint Homes",
+"hubspot": {
+"company_id": "35147584072",
+"lead_id": "615623458081",
+"missing": []
+}
+},
+{
+"id": "pi:1456664",
+"builder": "Rockhaven Homes",
+"project": "Etowah Landing Phase 3",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-F6B39195",
+"builder_on_board": "Rockhaven Homes",
+"hubspot": {
+"company_id": "31367822616",
+"lead_id": "615623440032",
+"missing": []
+}
 },
 {
 "id": "pi:1649959",
@@ -93,7 +136,7 @@
 "project": "Hirva Rose",
 "loan": "NO ADDRESS",
 "lender": "",
-"checked_on": "2026-12-14",
+"checked_on": "2026-12-17",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
@@ -178,7 +221,7 @@
 "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
 "loan": "UNCLEAR",
 "lender": "Ascent Developer Solutions (private money, unaddressed)",
-"checked_on": "2026-12-14",
+"checked_on": "2026-12-17",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -241,7 +284,7 @@
 "project": "FULSHEAR ROSE ESTATES",
 "loan": "UNCLEAR",
 "lender": "",
-"checked_on": "2026-12-14",
+"checked_on": "2026-12-17",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -325,7 +368,7 @@
 "project": "Subdivision - Regulated SUB26-0062",
 "loan": "NO ADDRESS",
 "lender": "",
-"checked_on": "2026-12-14",
+"checked_on": "2026-12-17",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
@@ -346,7 +389,7 @@
 "project": "Big Pine 2",
 "loan": "UNCLEAR",
 "lender": "United Community Bank",
-"checked_on": "2026-12-14",
+"checked_on": "2026-12-17",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -425,17 +468,6 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
-"id": "pi_raleigh:484100",
-"builder": "Habitech Builders",
-"project": "DSLC  - 3616 LOUISBURY ROAD",
-"loan": "CLEAR",
-"lender": "",
-"checked_on": "2026-12-09",
-"web": "pass",
-"where": "Radar",
-"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
-},
-{
 "id": "pi_raleigh:484236",
 "builder": "SHAIL CONSTRUCTION LLC",
 "project": "DSLC - Carolina Pines Multi-Family",
@@ -455,17 +487,6 @@
 ]
 },
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
-},
-{
-"id": "pi_raleigh:484340",
-"builder": "ENVISION HOMES, LLC",
-"project": "DSLC - ENCLAVE AT DREWRY HILLS",
-"loan": "CLEAR",
-"lender": "",
-"checked_on": "2026-12-09",
-"web": "pass",
-"where": "Radar",
-"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
 },
 {
 "id": "pi_raleigh:504993",
