@@ -194,7 +194,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-2026-12-17 ~14:2x ET data-refresh re-pull (build 14:24 ET): re-pulled live and compared with the earlier file: D1,D2,D5,D6,D7,G1,G2,G2d,X1-X6, X7 (both reps, 21+16 rows, same names), D3,D4,D8 (same rows), E1,E2,E3,C1,C2,C3,M1 (tails from 12-14 for both reps), K1,K2 tails from 12-14 (counts 29/48 and 16/7 match the saved tails), B1 and B4 in full for both reps (92/84 and 23/10 rows, same ids, so V2/V5 empties still cover candidates), ARM-E/C/R/M/D with the 57-id list (64/42/19/empty/1 rows, footers match), EM Dec (Ben 31, Michael 36). All unchanged from the 14:0x ET file. CB1 retried for Ben only: property callback_date still absent on COMPANY; CB1_mike not re-run (same property), so callbacks stay 'not on record'. Raw rows equal footer counts; only per-query raw files show which tail was re-pulled. Layout unchanged.
+2026-12-17 ~15:4x ET data-refresh re-pull (build 15:41 ET): re-pulled live and compared with the saved files: D1-D8, G1, G2, G2d, X1-X6, X7 (37 of 37, both pages), E1, E2, E3, C1, C2, C3, M1 (tails from 12-14, both reps), K1 and K2 tails from 12-14 (48/29 and 7/16 rows, match), B1 and B4 in full (84/92 and 10/23 rows, spot-checked ids, V2/V5 empties still cover candidates), ARM-E/C/R/M/D with the 60-id list (64/42/19/0/1 rows, footers match). One change: Ben incoming emails week of 12-14 (E3) 40 -> 41. Everything else unchanged. Pre-window sets B2, B3, B5, V2, V5 not re-pulled (history before 2026-10-05; WSTART unchanged). CB1: property callback_date still absent; callbacks stay 'not on record'. Raw rows equal footer counts. Layout unchanged.
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-19.
@@ -227,8 +227,8 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-12-07 | 18 | 11 | 29 | 5 | 16 | 6 | 6 | 1 | 1 |
 | 2026-12-14 (to date) | 22 | 16 | 38 | 3 | not logged (Ben) | 6 | 4 | 2 | 2 |
 | **8-week average** | 29.0 | 2.2 | 31.2 | 5.1 | 17.0 | 2.9 | 2.9 | 1.0 | 0.8 |
-(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 40 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 41 (E3); only those on sourcing-flagged companies count as replies.)
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 7 (D2).
 
-_Generated 2026-12-17T15:03:25-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-17T15:41:43-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
