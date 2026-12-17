@@ -221,7 +221,7 @@ const osHtml=r=>{const[t,tone]=osOf(r);return Kit.chip(t,tone)};
 function rowHtml(r){const d=D[r.id]||"",hs=r.hubspot_url&&/^https:\/\//.test(r.hubspot_url);return `<tr class="tg-row tg-1row${d?" tg-done":""}"><td class="tg-os">${osHtml(r)}</td><td title="${e(r.builder)}${r.builder_basis?" · "+e(r.builder_basis):""}"><span class="tg-b"><span class="tg-bn">${e(r.builder)}</span>${hs?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener" title="Open in HubSpot">↗</a>`:""}</span></td><td class="tg-1" title="${e(r.project)}${r.address&&r.address!==r.project?" · "+e(r.address):""}${r.source?" · Source: "+e(r.source):""}">${e(r.project||r.address||"—")}</td>
 <td>${e(r.metro)}</td><td class="tg-tl">${tlHtml(r)}</td><td>${typeHtml(r)}</td><td class="n">${r.lots===""?`<span title="Lot count not on record" style="cursor:help">?</span>`:String(r.lots_source||"").indexOf("our")===0?`<span title="From our research, not Keenan's sheet" style="cursor:help">${e(r.lots)}</span>`:e(r.lots)}</td>
 <td class="tg-g"><span ${HV} title="${e(String(r.grade||"not graded")+(r.grade_reason?" · "+r.grade_reason:""))}">${e(gw(r.grade))}</span></td><td class="tg-cc">${webCk(r)}</td><td class="tg-cc">${loanCk(r)}</td><td class="tg-cc" title="${e(conTip(r))}">${conCk(r)}</td><td class="tg-cc tg-co" title="${e(otherTip(r))}">${otherCk(r)}</td>
-<td>${r.placed==="Needs HubSpot"?hsWait(r):r.placed==="Needs contact"||r.placed==="Needs email"?`<small class="tg-wt">${r.placed==="Needs email"?"Phone only: Elementix found no email":"Elementix found no phone or email"}</small>`:`<div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}"${d===v&&v==="Approve"?' title="Approved: press to undo"':""}>${d===v&&v==="Approve"?"Approved ✓":V[v]}</button>`).join("")}</div>`}</td></tr>
+<td>${r.placed==="Needs HubSpot"?hsWait(r):r.placed==="Needs contact"||r.placed==="Needs email"?`<small class="tg-wt">${r.placed==="Needs email"?"Phone only: Elementix found no email":"Elementix found no phone or email"}</small>`:`<div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}"${d===v&&v==="Approve"?' title="Approved: press to undo"':""}>${d===v&&v==="Approve"?"Approved ✓":V[v]}</button>`).join("")}</div>`}</td></tr>${r.tl_line?`<tr class="tg-tlrow"><td></td><td colspan="12"><small class="tg-tll">${e(r.tl_line)}</small></td></tr>`:""}
 ${false?`<tr class="tg-more"><td colspan="13"><b>Market:</b> ${e(r.metro)} / ${e(r.county)} · <b>Why now:</b> ${e(r.window)}${r.date_label?" ("+e(r.date_label)+")":""} · <b>Grade:</b> ${e(r.grade||"not graded")}${r.grade_reason?" ("+e(r.grade_reason)+")":""}${(r.checks||[]).length?` · <b>Our checks:</b> ${e(r.checks.join("; "))}`:""}${r.verify?` · <b>Verify:</b> ${e(r.verify)}${r.verify_fixes?" ("+e(r.verify_fixes)+")":""}`:""} · <b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
 /* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
 function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
@@ -271,7 +271,7 @@ const sk=view+gb+k,closed=!!shut[sk];
 return (gb==="none"?"":`<tr class="tg-gh"><td colspan="13"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"}</span>
 ${req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`)+
 (closed&&gb!=="none"?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="13"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
-root.querySelector(".tg-body").innerHTML=`<style>.tg-bg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px}.tg-bgl{border:0;background:none;padding:2px 4px;border-radius:4px;font:inherit;color:var(--k-text-2);cursor:pointer}.tg-bgl:hover{color:var(--k-action);text-decoration:underline}.tg-bgl[aria-pressed=true]{color:var(--k-text);background:var(--k-action-soft)}.tg-bgl small{font-size:12px}.tg-1row>td{white-space:nowrap;vertical-align:middle}.tg-1row .tg-b{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}.tg-1row>td.tg-1{max-width:240px;overflow:hidden;text-overflow:ellipsis;cursor:help}.tg-1row small{display:inline;margin-left:6px}.tg-1row .tg-acts{display:inline-flex;flex-wrap:nowrap;gap:4px}.tg-1row td .tg-hs{display:block;margin:2px 0 0;white-space:normal}</style><div class="tg-bar"><div class="k-seg" role="group" aria-label="Your call">${["Approve","Verify"].map((k,i)=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${i+1} ${k==="Approve"?(ENG?"Ready for your approval":"Suggest approve"):(ENG?"Waiting on data":"Verify first")}<span>${R.filter(r=>inView(r,k)).length}</span></button>`).join("")}</div>
+root.querySelector(".tg-body").innerHTML=`<style>.tg-bg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px}.tg-bgl{border:0;background:none;padding:2px 4px;border-radius:4px;font:inherit;color:var(--k-text-2);cursor:pointer}.tg-bgl:hover{color:var(--k-action);text-decoration:underline}.tg-bgl[aria-pressed=true]{color:var(--k-text);background:var(--k-action-soft)}.tg-bgl small{font-size:12px}.tg-1row>td{white-space:nowrap;vertical-align:middle}.tg-1row .tg-b{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}.tg-1row>td.tg-1{max-width:240px;overflow:hidden;text-overflow:ellipsis;cursor:help}.tg-1row small{display:inline;margin-left:6px}.tg-1row .tg-acts{display:inline-flex;flex-wrap:nowrap;gap:4px}.tg-1row td .tg-hs{display:block;margin:2px 0 0;white-space:normal}.tg-tlrow>td{padding-top:0;border-top:0}.tg-tll{color:var(--k-text-2);white-space:normal}</style><div class="tg-bar"><div class="k-seg" role="group" aria-label="Your call">${["Approve","Verify"].map((k,i)=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${i+1} ${k==="Approve"?(ENG?"Ready for your approval":"Suggest approve"):(ENG?"Waiting on data":"Verify first")}<span>${R.filter(r=>inView(r,k)).length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
 <span class="tg-tally tg-bg">In the background: ${[["Contact","waiting on a contact","Elementix lookup"],["Needs HubSpot","waiting on HubSpot","Strategist"],["Hold",ENG?"held at a gate":"held by rule","review"]].map(([k,l,w])=>`<button type="button" class="tg-bgl" data-view="${k}" aria-pressed="${view===k}"><b>${R.filter(r=>inView(r,k)).length}</b> ${l} <small>(${w})</small></button>`).join(" · ")}${dec("Out")?` · <b>${dec("Out")}</b> not a fit`:""}</span>${relHtml()}</div>
@@ -348,6 +348,47 @@ def timeline(r, date):
     return [days, loan, f"Estimate, not a recorded date: {how} = {need.isoformat()}. Medians from Keenan's sheet"]
 
 
+def _ago(d, today):
+    """'40 days' under 3 months, else '61 mo'."""
+    n = (today - d).days
+    return f"{n} days" if n < 90 else f"{n // 30} mo"
+
+
+def timeline_line(r, timely_why, sheet, plat_on, date):
+    """Ryan, 2026-12-17 ("the timeline is unclear on the 19 that are currently shown in the ready for approval"): one plain
+    line per Radar row: the stage and its date (est. when extrapolated), then why the Timely gate decided as it did.
+    Presentation only: Keenan's sheet row the gates read (gates.sheet_rows) and the gate's own reason."""
+    import datetime as _dt
+    today = _dt.date.fromisoformat(date)
+    D = lambda v: _dt.date.fromisoformat(v[:10]) if re.match(r"\d{4}-\d{2}-\d{2}", v or "") else None
+    if sheet:
+        key = ((sheet.get("site_code") or "").strip(), (sheet.get("builder") or "").strip())
+        pr = D((plat_on or {}).get(key, "")) or D(sheet.get("plat_recorded_on"))
+        est = " est." if "estimat" in (sheet.get("plat_source") or "").lower() else ""
+        rv, es = D(sheet.get("plat_review_on")), D(sheet.get("entered_stage_on"))
+        stg = (sheet.get("stage") or "").split(",")[0].strip() or "Stage"
+        if pr:
+            head = f"Plat recorded {pr.isoformat()}{est} ({_ago(pr, today)})"
+        elif rv:
+            head = f"Plat in review {rv.isoformat()} ({_ago(rv, today)})"
+        elif es:
+            head = f"{stg} since {es.isoformat()} ({_ago(es, today)}); plat date not on record"
+        else:
+            head = f"{stg}; no stage date on record"
+    else:
+        d = D(r.get("date"))
+        lab = r.get("date_label") or r.get("stage") or "Filed"
+        est = " est." if r.get("date_estimated") or "est" in str(r.get("date") or "") else ""
+        head = f"{lab} {d.isoformat()}{est} ({_ago(d, today)})" if d else f"{lab}: no date on record"
+    w = str(timely_why or "")
+    m = re.match(r"active on the county record: (.+?) (\d{4}-\d{2}-\d{2})", w)
+    if m:
+        return f"{head} · latest activity: {m.group(1)} {m.group(2)} ({(today - D(m.group(2))).days} days ago) → Timely by activity (D-065)"
+    if w.startswith("in window"):
+        return f"{head} · {w}"
+    return f"{head} · Timely: {w}" if w else head
+
+
 def explorer_radar_rows(t, date):
     """One door (Ryan, 2026-12-16, "combines all together into 1"): every never-allocated call-list project the engine has
     not held joins the Radar's rows, shaped as a lead, so "Ready for your approval" carries its Approve button (the click is
@@ -405,10 +446,14 @@ def triage_section(date):
     if ge.get("radar") == "engine" and os.path.exists(gp):
         import ledger_view as LV   # D-067: the step is the Project Ledger's, never computed here
         G = {g["id"]: g for g in LV.rows(date, json.load(open(gp, encoding="utf-8")).get("rows", []))}
+        import gates as GT
+        SR = {GT.pl_id(x): x for x in GT.sheet_rows(date)}
+        _po = F.plat_dates()
         for r in t["rows"]:
             g = G.get(r["id"])
             if not g:
                 continue
+            r["tl_line"] = timeline_line(r, ((g.get("gates") or {}).get("timely") or {}).get("why", ""), SR.get(r["id"]), _po, date)
             st = g.get("step", "")
             r["suggest_triage"], r["gate_step"] = r.get("suggest"), st
             gg = g.get("gates") or {}
