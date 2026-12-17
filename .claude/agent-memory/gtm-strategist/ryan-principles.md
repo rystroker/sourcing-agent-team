@@ -2353,3 +2353,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Ryan: "you destroyed the formatting on the Signal Explorer when you merged the underlying data"; "the most recent tab was showing a projects tab as well as a builder tab"; picked "A" (Projects tab = the one 894-project list); "Yes" to merge.
 - Became: Keenan's Builder Stage Radar leads the Signal Explorer again with Builders | Projects; the Projects view is the D-053 combined list in the Radar's look, driven by its market chips, search and Reset (commit 363050f).
 - Lesson: a data merge must keep the tab's look; compare before/after screenshots before publishing.
+
+## 2026-12-17 — Gate logic handoff to a colleague (handoff thread)
+- Quotes: "I want to hand off this builder priortization and gates / filtering optimization project to a colleague"; "this is not a system / coding project, it's a logic and workflow gating project"; picked "A: Propose gate changes".
+- Became: the colleague studies hold reasons and brings Ryan A/B proposals with before → after counts; Ryan decides (ground rule 6, D-047 unchanged); a Claude thread applies and logs. No repo onboarding note (not a coding handoff). Handoff page: https://claude.ai/artifact/3hRHirxngFwA6QDVzDED9j (private; Ryan shares it). Colleague's name not yet given.
