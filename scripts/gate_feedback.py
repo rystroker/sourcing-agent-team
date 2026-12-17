@@ -70,7 +70,7 @@ def build(docs, rows, fb=FB):
         passes = {s["setting"]: (code not in s["holds"]) if code else None for s in fb["timely_settings"]}
         out.append({"at": str(x.get("at", ""))[:10], "rep": str(x.get("rep", "")).title(), "builder": x.get("builder", ""),
                     "project": x.get("project", ""), "label": lab, "basis": basis, "financing": x.get("financing") or "",
-                    "gate_why": ((g or {}).get("gates", {}).get("timely") or {}).get("why", "") if g else "project not found in today's gate run",
+                    "gate_why": ((g or {}).get("gates", {}).get("timely") or {}).get("why", "") if g else "project no longer in today's run",
                     "code": code, "passes": passes})
     out.sort(key=lambda r: r["at"], reverse=True)
     lab = [r for r in out if r["label"] in ("timely", "not timely") and r["code"]]

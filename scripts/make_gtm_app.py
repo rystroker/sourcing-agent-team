@@ -602,7 +602,7 @@ GTM_CSS = """
 .fb-note .ic{font-size:26px;line-height:1}.fb-note.sug{background:color-mix(in srgb,var(--warn) 16%,var(--panel));border-color:var(--warn)}.fb-note.sug .ic{color:var(--warn)}
 .fb-note.wat{background:color-mix(in srgb,var(--accent) 10%,var(--panel));border-color:var(--accent)}.fb-note.wat .ic{color:var(--accent)}
 .fb-note.ok{background:color-mix(in srgb,var(--ok) 12%,var(--panel));border-color:var(--ok)}.fb-note.ok .ic{color:var(--ok)}
-.fb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px}@media(max-width:900px){.fb-grid{grid-template-columns:minmax(0,1fr)}}
+.fb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px}@media(max-width:900px){.fb-grid{grid-template-columns:minmax(0,1fr)}.fb-r{order:-1}}
 .fb-set{display:flex;flex-direction:column;gap:8px}.fb-set button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;min-height:44px}
 .fb-set button[aria-checked=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}.fb-set button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fb-set small{color:var(--muted);font-size:12.5px}.fb-set .m{font-size:12.5px;color:var(--muted)}.fb-set .m b{color:var(--fg)}
@@ -922,20 +922,20 @@ def feedback_section(date):
             f'<div class="fb-note" id="fbn" role="status"></div><div class="fb-grid"><div class="fb-l"><h3>Quick check feedback <small id="fbc"></small></h3>'
             f'<div class="tw"><table><thead><tr><th>Date · rep</th><th>Builder · project</th><th>Rep says</th><th>Gate says (today\'s data)</th><th>Setting <span id="fbs"></span></th></tr></thead>'
             f'<tbody id="fbt"></tbody></table></div><p class="note">Rep says = from the rep\'s own project and stage answers: timely = right project, stage before building; '
-            f'not timely = not theirs, no project, or building. Gate says = today\'s engine verdict on that project (the verdict on the day it was allocated is not kept yet).</p></div>'
+            f'not timely = not theirs, no project, or building. Gate says = today\'s engine verdict on that project (the verdict on the day it was allocated is not kept yet). No verdict = the rep checked a project that is no longer in today\'s gate run; it is not a failure.</p></div>'
             f'<div class="fb-r"><h3>Timely gate setting</h3><div class="fb-set" role="radiogroup" aria-label="Timely setting" id="fbset"></div>'
             f'<p class="note">Pick a setting to see how it grades each rep answer. Choosing here changes nothing live; a change goes through the rules log with your yes.</p></div></div>'
             f'<script>{{const D={js};let sel=D.today;const e=s=>String(s??"").replace(/[&<>"\']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}})[c]);'
-            'const lab=D.rows.filter(r=>r.label!=="unclear"&&r.code);'
+            'const nm=s=>s.setting===D.today?"Current · live now":e(s.label);const lab=D.rows.filter(r=>r.label!=="unclear"&&r.code);'
             'function note(){const n=document.getElementById("fbn"),S=D.suggest;'
             'if(S){n.className="fb-note sug";n.innerHTML=`<span class="ic" aria-hidden="true">⚑</span><div><b>Suggested change: Timely → ${e(S.label)}</b><br>Rep feedback agrees with ${S.gain} more answers under ${e(S.label)} than today (${D.agree[S.to]} vs ${D.agree[D.today]} of ${D.labeled}). <a href="https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu">Open Gate Tuning</a></div>`;}'
-            'else if(D.watch.length){n.className="fb-note wat";n.innerHTML=`<span class="ic" aria-hidden="true">●</span><div><b>${D.watch.length} rep answer${D.watch.length>1?"s":""} disagree${D.watch.length>1?"":"s"} with today\'s Timely setting</b>: ${D.watch.map(w=>e(w.builder)+" ("+e(w.basis)+"; gate: "+e(w.gate_why)+")").join("; ")}.<br>Not enough to suggest a change yet: ${D.labeled} of ${D.min_labels} answers needed, and a setting must agree with ${D.min_net} more.</div>`;}'
+            'else if(D.watch.length){n.className="fb-note wat";n.innerHTML=`<span class="ic" aria-hidden="true">●</span><div><b>${D.watch.length} rep answer${D.watch.length>1?"s":""} disagree${D.watch.length>1?"":"s"} with today\'s Timely setting</b>: ${D.watch.map(w=>e(w.builder)+": rep "+e(String(w.basis).replace(/^rep: /,""))+" · gate: "+e(String(w.gate_why).split(" (")[0])).join("; ")}.<br>Not enough to suggest a change yet: ${D.labeled} of ${D.min_labels} answers needed, and a setting must agree with ${D.min_net} more.</div>`;}'
             'else{n.className="fb-note ok";n.innerHTML=`<span class="ic" aria-hidden="true">✓</span><div><b>Rep feedback agrees with today\'s Timely setting</b> (${D.labeled} graded answers).</div>`;}}'
-            'function draw(){const st=D.settings.find(s=>s.setting===sel);document.getElementById("fbc").textContent=`${D.rows.length} answers · ${D.labeled} graded`;document.getElementById("fbs").textContent=st.label;'
+            'function draw(){const st=D.settings.find(s=>s.setting===sel);document.getElementById("fbc").textContent=`${D.rows.length} answers · ${D.labeled} graded`;document.getElementById("fbs").textContent=nm(st);'
             'document.getElementById("fbt").innerHTML=D.rows.map(r=>{const p=r.passes[sel],ok=r.label==="unclear"||p==null?null:(p===(r.label==="timely"));'
             'return `<tr><td class="d">${e(r.at)} · ${e(r.rep)}</td><td>${e(r.builder)}<br><small>${e(r.project)}</small></td><td><span class="fl ${r.label==="timely"?"y":r.label==="not timely"?"n":"u"}">${e(r.label)}</span><br><small>${e(r.basis)}</small></td>`'
-            '+`<td><small>${e(r.gate_why)}</small></td><td>${p==null?"<small>not graded</small>":(p?"passes":"holds")+(ok===null?"":ok?\' <span class="ag y">✓ agrees</span>\':\' <span class="ag n">✕ disagrees</span>\')}</td></tr>`}).join("");'
-            'document.getElementById("fbset").innerHTML=D.settings.map(s=>`<button type="button" role="radio" aria-checked="${s.setting===sel}" data-fbs="${s.setting}"><b>${s.setting}. ${e(s.label)}${s.setting===D.today&&s.label!=="Today"?" · today":""}</b><small>${e(s.rule)}</small>'
+            '+`<td><small>${e(r.gate_why)}</small></td><td>${p==null?"<small>no verdict</small>":(p?"passes":"holds")+(ok===null?"":ok?\' <span class="ag y">✓ agrees</span>\':\' <span class="ag n">✕ disagrees</span>\')}</td></tr>`}).join("");'
+            'document.getElementById("fbset").innerHTML=D.settings.map(s=>`<button type="button" role="radio" aria-checked="${s.setting===sel}" data-fbs="${s.setting}"><b>${s.setting}. ${nm(s)}</b><small>${e(s.rule)}</small>'
             '<span class="m"><b>${D.agree[s.setting]}</b> of ${D.labeled} rep answers agree · <b>${s.pass_n}</b> of ${D.total} pass Timely</span></button>`).join("");}'
             'document.addEventListener("click",ev=>{const b=ev.target.closest("[data-fbs]");if(b){sel=+b.dataset.fbs;draw();}});note();draw();}</script></section>\n')
 
