@@ -2410,3 +2410,9 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-17 — Gate logic handoff to a colleague (handoff thread)
 - Quotes: "I want to hand off this builder priortization and gates / filtering optimization project to a colleague"; "this is not a system / coding project, it's a logic and workflow gating project"; picked "A: Propose gate changes".
 - Became: the colleague studies hold reasons and brings Ryan A/B proposals with before → after counts; Ryan decides (ground rule 6, D-047 unchanged); a Claude thread applies and logs. No repo onboarding note (not a coding handoff). Handoff page: https://claude.ai/artifact/3hRHirxngFwA6QDVzDED9j (private; Ryan shares it). Colleague's name not yet given.
+
+## 2026-12-17 — Pick release rebuilds the triage list; the rep feedback panel is not a "not theirs" card
+- Ryan, on release `pr_20261217185501` blocked by check_run "triage" (4 filings of 3 just-loaded builders still on the triage list): "I need to push this through, and then fix the problem".
+- Became: `.claude/skills/daily/pick-release.md` step 2.6 runs `lead_triage.py` and `leads.py` after the load, before the funnel sync.
+- Asked: the next block was check_run "not_theirs" on the new rep feedback panel (Riverway Homes · Estates at Knoll Street replat no 1, Ben's own "not theirs" answer); A: the check skips the panel's rows, B: the panel leaves those rows out, C: wait. Quote: "a".
+- Became: `scripts/check_run.py` `_projects_shown` skips a row whose basis is "rep: not their project" (the record of the answer, not a card).
