@@ -2,8 +2,8 @@
 """Held-leads triage (Ryan, 2026-12-17: "create a tab in Signal Explorer that triages the leads that did not make it
 through to the Allocation pool, by grouping similar issues").
 
-Reads the gate engine's result for every project (runs/<d>/gates.json, scripts/gates.py: the ledger's "qualified" event)
-and groups the projects that did not reach the Pool by the gate that holds them, then by the pattern of its reason.
+Reads the gate engine's result for every project from the Project Ledger (D-067: scripts/ledger_view.py rows, the newest
+"qualified" event per project; runs/<d>/gates.json only fills the text) and groups the projects that did not reach the Pool by the gate that holds them, then by the pattern of its reason.
 Each group says what would clear it and who can clear it, so a whole group is fixed at once (D-047: no single-builder
 calls). Project details (market, lots, filed, rep status) come from the one project table (data/signal-explorer/
 projects.csv, D-053), keyed on approve_id; pool.json fills market and lots for a gate row the table lacks.
@@ -16,6 +16,7 @@ Presentation and grouping only: no rule is read or changed here; the gate result
 import argparse, collections, csv, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 # Gate labels as the app shows them today (plain names await Ryan's A/B in the main trunk thread)
 GATE = [("entity_named", "Entity named"), ("address", "Address"), ("timely", "Timely"), ("homebuilder", "Homebuilder"), ("project", "Project"),
@@ -174,7 +175,9 @@ def build(date, gates, table, pool):
     for s in res:
         for x in s["groups"]:
             by_who[x["who"]] += x["count"]
-    return {"date": date, "source": "runs/%s/gates.json (gate engine, the ledger's qualified event); data/signal-explorer/projects.csv" % date,
+    return {"date": date, "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
+            "as_of": gates.get("as_of", ""), "rules_hash": gates.get("rules_hash", ""),
+            "steps": dict(collections.Counter(r.get("step") or "" for r in gates.get("rows", []))),
             "gates_rows": len(gates.get("rows", [])), "not_in_pool": sum(s["held"] for s in res) + skipped["passed"], "held": sum(s["held"] for s in res if s["gate"] != "approval"),
             "passed": skipped["passed"],
             "allocated_left_out": {"with a rep now": skipped["current"], "with a rep before": skipped["past"]},
@@ -187,7 +190,10 @@ def write(date):
     gp = os.path.join(d, "gates.json")
     if not os.path.exists(gp):
         return None
-    gates = json.load(open(gp, encoding="utf-8"))
+    import ledger_view as LV   # D-067: the verdict is the ledger's
+    rows = LV.rows(date, json.load(open(gp, encoding="utf-8")).get("rows", []))
+    as_of, rh = LV.stamp(date)
+    gates = {"rows": rows, "as_of": as_of, "rules_hash": rh}
     tp = os.path.join(d, "signal-explorer.csv")
     tp = tp if os.path.exists(tp) else os.path.join(ROOT, "data", "signal-explorer", "projects.csv")
     table = list(csv.DictReader(open(tp, encoding="utf-8"))) if os.path.exists(tp) else []
@@ -195,6 +201,7 @@ def write(date):
     pool = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) else {}
     res = build(date, gates, table, pool)
     json.dump(res, open(os.path.join(d, "held-groups.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    LV.record(date, "Held view", {"projects": res["gates_rows"], "steps": res["steps"], "rules_hash": rh, "as_of": as_of})
     return res
 
 
@@ -204,6 +211,8 @@ def load(date):
     d = os.path.join(ROOT, "runs", date)
     p = os.path.join(d, "held-groups.json")
     ins = [os.path.join(d, f) for f in ("gates.json", "signal-explorer.csv", "pool.json") if os.path.exists(os.path.join(d, f))]
+    led = os.path.join(ROOT, "data", "events", "funnel.csv")   # the ledger the verdicts come from (D-067)
+    ins += [led] if ins and os.path.exists(led) else []
     if ins and (not os.path.exists(p) or max(os.path.getmtime(x) for x in ins) > os.path.getmtime(p)):
         return write(date)
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None

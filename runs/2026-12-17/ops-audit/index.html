@@ -57,8 +57,8 @@ th{font-size:13px;color:var(--mut);font-weight:700}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <section class="band"><div class="in">
-<p class="mut">Operations audit · Thursday 2026-12-17 · read-only · times US Eastern · state at 2:15 PM ET</p>
-<h1>Pick Option A: only the main trunk merges, in 2 windows just before the Data refresh.</h1>
+<p class="mut">Operations audit · Thursday 2026-12-17 · times US Eastern · audit at 2:15 PM, fixes live by 3:44 PM, Release and numbering fixes merging next window</p>
+<h1>Fixed the same day: one merger, one run queue, one health check.</h1>
 <p class="mut">main = the live branch the apps build from. Main trunk = the thread that merges into it.</p>
 <div class="figs">
 <div class="fig k"><b>15</b><span>sessions wrote to main today (8 work threads + 7 run sessions)</span></div>
@@ -71,13 +71,43 @@ th{font-size:13px;color:var(--mut);font-weight:700}
 <li>Cause: too many threads merge to main at any minute; the Data refresh runs every 2 hours. The scheduled tasks themselves work.</li>
 <li>Every Data refresh did its job. Misses come from <b>merges landing just after a refresh starts</b>, and <b>releases landing on a branch</b>.</li>
 <li>13 threads opened in 3 days. Each asks you its own questions, and every answer becomes a change that same hour (15 decisions recorded today).</li>
-<li><a href="#q">Jump to the question</a></li>
+<li><a href="#built">Jump to what we built</a></li>
 </ul>
-<div class="now"><b>Now (2:15 PM):</b> Release 4 for the same 5 leads started at 2:11 (Release pressed again). The main trunk's "merge release, then refresh" reminder fired at 2:12.<br><b>Risk:</b> none to HubSpot. It refuses duplicate writes.<br><b>Do:</b> the main trunk merges only after Release 4 ends.</div>
+<p class="mut">The figures above are the audit at 2:15 PM. The 2:11 PM duplicate Release was merged by the main trunk as ledger rows only (07293eb4).</p>
+</div></section>
+
+<section class="band" id="built" style="border-top:1px solid var(--line);background:light-dark(#fffbe6,#1c1a10)"><div class="in">
+<h2>What we built (live by 3:44 PM)</h2>
+<div class="diagram"><span>Threads</span><em>push a branch + message →</em><span class="y">Main trunk: the only merger</span><em>→</em><span>main</span></div>
+<div class="diagram"><span>Daily run · Release · Pick release · Data refresh · merges</span><em>→</em><span class="y">one lock, one queue</span><em>→ one at a time; the finisher starts the next →</em><span>apps + HubSpot</span></div>
+<div class="diagram"><span class="y">Health check 7:06 · 11:06 · 3:06 · 6:06</span><em>→ reads every run, the lock and app comments → speaks only when something is wrong</em></div>
+<div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Fixes</th><th>Live proof</th></tr></thead><tbody>
+<tr><td style="font-weight:700">One merger (D-060)</td><td>15 sessions writing main</td><td>A push to main from any other cloud thread is refused in code (tool_guard self-test 64 of 64)</td></tr>
+<tr><td style="font-weight:700">One decision desk (D-061)</td><td>4 threads asking you at once</td><td>Threads send questions to the main trunk; it brings them to you one at a time</td></tr>
+<tr><td style="font-weight:700">Rep screens once a day (D-062)</td><td>Call sheets changing all day</td><td>Rep-facing code merges after 5:37 PM, live with the morning run</td></tr>
+<tr><td style="font-weight:700">Merge desk</td><td>Merges landing just after a refresh starts</td><td>Merges in the 15 min before the 11:37 and 3:37 refresh, or after 5:37; releases and urgent fixes any time</td></tr>
+<tr><td style="font-weight:700">Run queue + lock</td><td>Release and Pick release colliding (1:55 PM); morning run late</td><td>2:52 PM and 3:38 PM refreshes each took the lock, published (GTM v173, v174) and released it</td></tr>
+<tr><td style="font-weight:700">Release button repeat block</td><td>2 duplicate Releases today</td><td>Live in GTM v173 and v174</td></tr>
+<tr><td style="font-weight:700">Health check</td><td>Hourly sweep, 6:17 AM check, "verify" reminders</td><td>Sweep task replaced (4 a day); 6:17 AM check turned off</td></tr>
+<tr><td style="font-weight:700">Release saves to main (D-066)</td><td>Released leads stuck on a branch (Adeo, Marbella, Marquis at 2:10 PM)</td><td>Built; the main trunk merges it in the next window. Saves while holding the lock; a branch only if saving fails twice</td></tr>
+<tr><td style="font-weight:700">Decision numbers at merge</td><td>D-057 used by two threads</td><td>Built; merges in the next window. Threads write D-NEW-&lt;tag&gt;; the main trunk numbers them at merge; a push with D-NEW left is refused (self-test passes)</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px"><b>Scheduled tasks: 7 recurring + about 5 reminders a day → 4 recurring, no routine reminders.</b> Daily run 5:30 AM · Data refresh every 2 h · Health check 4 a day · Source Repoint shadow (ends Dec 22). Release and Pick release stay on their buttons and join the queue.</p>
+<h3 style="margin:18px 0 8px;font-size:18px">The 7 problems now</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Problem</th><th>Status</th></tr></thead><tbody>
+<tr><td>1</td><td>Morning run published nothing</td><td><span class="st d">Fixed</span> (main trunk code fix 6:50 AM; health check catches a repeat)</td></tr>
+<tr><td>2</td><td>GTM held on 2 bad characters</td><td><span class="st d">Fixed</span> (main trunk code fix 8:12 AM)</td></tr>
+<tr><td>3</td><td>Release pressed twice</td><td><span class="st d">Fixed</span> (button and queue refuse repeats)</td></tr>
+<tr><td>4</td><td>Held tab missed the refresh</td><td><span class="st d">Fixed</span> (merge windows + lock)</td></tr>
+<tr><td>5</td><td>Pick release blocked</td><td><span class="st d">Fixed</span> (runs queue instead of colliding)</td></tr>
+<tr><td>6</td><td>Released leads stuck on a branch</td><td><span class="st d">Fixed</span> (D-066, merging next window)</td></tr>
+<tr><td>7</td><td>Same decision number twice</td><td><span class="st d">Fixed</span> (numbers given at merge, merging next window)</td></tr>
+</tbody></table></div>
+<p class="mut">Sources: <code>data/publish-ledger.csv</code> on main, GTM db <code>run_queue</code>, <code>list_triggers</code>. Code: <code>scripts/tool_guard.py</code>, <code>scripts/merge_desk.py</code>, <code>scripts/run_queue.py</code>, <code>.claude/skills/daily/health.md</code>; design <code>reference/run-queue.md</code>.</p>
 </div></section>
 
 <section class="band" style="border-top:1px solid var(--line)"><div class="in">
-<h2>Today, lane by lane</h2>
+<h2>The audit: today, lane by lane (to 2:15 PM)</h2>
 <p class="mut">Each mark is from a source: commits from <code>git log origin/main</code> (session trailer), runs from <code>list_triggers</code> and GTM db <code>data_refreshes</code>, releases from GTM db <code>loan_requests</code>, versions from <code>data/publish-ledger.csv</code>. Yellow numbers = problems, listed below. Problem 7 is all-day and not on the timeline.</p>
 <p class="mut ph">Swipe sideways to see the whole day.</p><div class="scroll"><div class="tl" id="tl"></div></div>
 <div class="legend" id="lg"></div>
@@ -106,18 +136,15 @@ th{font-size:13px;color:var(--mut);font-weight:700}
 </div></section>
 
 <section class="band" style="border-top:1px solid var(--line)"><div class="in">
-<h2>How to run it from here</h2>
-<div class="diagram"><span>Child threads</span><em>push a branch + "ready" →</em><span class="y">Main trunk (merges)</span><em>merges at 11:30 / 3:30 →</em><span>main</span><em>→</em><span>Data refresh 11:37 / 3:37</span><em>→</em><span>apps</span></div>
-<p class="mut">This flow is Option A. Release runs also push straight to main, so they need no merge step.</p>
-<div class="scroll"><table class="stack opts"><thead><tr><th>Option</th><th>Who merges</th><th>When apps update</th><th>Releases go to</th><th>Fixes</th><th>Cost</th></tr></thead><tbody id="opt"></tbody></table></div>
-<p class="mut" style="margin-top:8px">Runner for A: two new reminders on the main trunk (11:30, 3:30), not set up yet. The Data refresh at 11:37 and 3:37 already exists.</p>
-</div></section>
-
-<section class="band" style="border-top:1px solid var(--line)"><div class="in">
-<h2 id="q">One question</h2>
-<p><b>Which option? Reply A, B or C. My pick: A.</b> On A, I write the rule into <code>reference/app-threads.md</code> on a branch for your yes. The release-to-main change gets recorded in <code>ryan-principles.md</code> in your words.</p>
-<p>The 4 threads waiting on you keep their own questions. They are separate from this one.</p>
-<p class="mut">Nothing was changed by this audit: no trigger edits, no pushes to main, no publishes, no db writes.</p>
+<h2 id="q">What you decided</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>You said</th><th>Became</th></tr></thead><tbody>
+<tr><td>"2 and 3 and implement the one-merger"</td><td>D-060 one merger, D-061 one decision desk, D-062 rep screens once a day</td></tr>
+<tr><td>"b" (build the queue directly)</td><td>One run queue and lock, no interim step</td></tr>
+<tr><td>"go" × 3</td><td>Queue wired into every run, health check, morning run first in line</td></tr>
+<tr><td>"yes, let Release push to main"</td><td>D-066: Release saves straight to main under the lock</td></tr>
+<tr><td>"go with D-NEW numbered at merge"</td><td>Branches write D-NEW-&lt;tag&gt;; the main trunk numbers them at merge (this rule becomes D-067)</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:8px">Still open from the root causes: the 3-thread cap isn't enforced, and 178 old unmerged branches remain. Your words are recorded in <code>ryan-principles.md</code>, 2026-12-17.</p>
 </div></section>
 
 <script>{
@@ -187,5 +214,5 @@ const opt=[
 ['B. Main trunk merges any time, Data refresh after each merge','Main trunk','Minutes after each merge (up to ~10 publishes a day)','main','Causes 2–3','Keeps the churn; you still answer every thread',false],
 ['C. Weekly change window','Main trunk','Data fixes daily; look and layout changes Fridays','main','Causes 1, 2, 4. Plus a 3-thread cap','Your feedback waits up to a week to show',false]
 ];
-document.getElementById('opt').innerHTML=opt.map(r=>`<tr class="${r[6]?'pick':''}">${r.slice(0,6).map((c,i)=>`<td${i==0?' style="font-weight:700"':''}>${c}</td>`).join('')}</tr>`).join('');
+const oe=document.getElementById('opt');if(oe)oe.innerHTML=opt.map(r=>`<tr class="${r[6]?'pick':''}">${r.slice(0,6).map((c,i)=>`<td${i==0?' style="font-weight:700"':''}>${c}</td>`).join('')}</tr>`).join('');
 }</script>

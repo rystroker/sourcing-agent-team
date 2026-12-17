@@ -35,13 +35,15 @@ One protocol, for every thread (since 2026-12-17 steps 3 to 8 belong to the main
 Operations audit (`runs/2026-12-17/ops-audit/`): 15 sessions pushed to main on 2026-12-17, so changes missed the 2-hourly
 Data refresh or landed on branches. Three rules, D-060 to D-062:
 - **One merger (D-060).** Only the main trunk thread merges and pushes to main. The Daily run, the Data refresh and the
-  Pick release push their own run files. Every other thread pushes a branch and sends the main trunk one line with
+  Pick release and the Radar release (D-066) push their own run files. Every other thread pushes a branch and sends the main trunk one line with
   send_message: branch, what changed, Ryan's words. `scripts/tool_guard.py` refuses a push to main from any other cloud
   session (`.claude/guardrails.json` "main_writers"). The main trunk runs `python3 -I scripts/merge_desk.py <branches>`
   and merges what it says MERGE NOW: in the 15 minutes before the 11:37 AM and 3:37 PM Data refresh, or after the
   5:37 PM one. Release branches and urgent data fixes (a stopped publish, a wrong number live) merge any time.
   Before merging, the main trunk takes the run queue lock (`scripts/run_queue.py --start --kind merge --job merge:<HHMM>`,
-  `reference/run-queue.md`) and releases it after the push, so no Data refresh or release builds from a main that moves under it.
+  `reference/run-queue.md`) and releases it after the push. A branch's new decisions carry `D-NEW-<tag>`, never a number;
+  after the merge the main trunk runs `python3 -I scripts/decisions.py --number` (D-068), and tool_guard refuses
+  a push to main while `data/decisions.csv` still has a D-NEW row, so no Data refresh or release builds from a main that moves under it.
 - **One decision desk (D-061).** Threads do not ask Ryan questions. They send them to the main trunk, which puts them on
   one slate ("Decisions waiting", in the dashboard and its reply to Ryan), each in his format, one at a time.
 - **No "verify it published" reminders** (Ryan, 2026-12-17, "go"): the Health check (`.claude/skills/daily/health.md`, 7:06,

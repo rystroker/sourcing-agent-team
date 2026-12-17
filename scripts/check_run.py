@@ -1331,24 +1331,32 @@ def check_ledger_table(run, root):
     miss = [r for r in csv.DictReader(open(p, encoding="utf-8")) if not any(i in have for i in SE.ledger_ids(r))]
     bad = [f"Ledger: {len(miss)} project(s) in the table have no Project Ledger event, e.g. "
            + "; ".join(f"{r.get('builder')} · {r.get('project')}" for r in miss[:3])] if miss else []
-    # each project's gate result today is its newest engine step on the ledger (funnel.qualified, every origin)
+    # each project's gate result today is its newest engine step on the ledger (funnel.qualified, every origin; D-067)
     gp = os.path.join(run, "gates.json")
     if os.path.exists(gp):
-        last = {}
-        for e in csv.DictReader(open(fp, encoding="utf-8")):
-            if e.get("stage") != "qualified" or not str(e.get("event_id", "")).startswith("qualified:") or e.get("ts", "") > os.path.basename(run.rstrip("/")):
-                continue
-            try:
-                st = (json.loads(e.get("detail") or "{}").get("engine") or {}).get("step")
-            except ValueError:
-                continue
-            if st:
-                last[":".join(e["event_id"].split(":")[1:-2])] = st
-        off = [g for g in json.load(open(gp, encoding="utf-8")).get("rows", []) if last.get(g["id"]) != g.get("step")]
+        import ledger_view as LV
+        cur = LV.current(os.path.basename(run.rstrip("/")), path=fp)
+        G = json.load(open(gp, encoding="utf-8")).get("rows", [])
+        off = [g for g in G if (cur.get(g["id"]) or {}).get("step") != g.get("step")]
+        extra = sorted(set(cur) - {g["id"] for g in G})
         if off:
-            bad.append(f"Ledger: {len(off)} gate result(s) today are not the newest on the Project Ledger, e.g. "
+            bad.append(f"Ledger: {len(off)} gate result(s) today are not the newest on the Project Ledger (run funnel.py --sync after gates.py), e.g. "
                        + "; ".join(f"{g['id']} ({g.get('step')})" for g in off[:3]))
+        if extra:
+            bad.append(f"Ledger: {len(extra)} project(s) current on the Project Ledger are not in today's gate run, e.g. " + "; ".join(extra[:3]))
     return bad
+
+
+VIEWS_HOME = {"log": None}
+
+
+def check_views_agree(run, root):
+    """D-067 (Ryan, 2026-12-17: "yes, the ledger MUST be the source of truth"): every view's totals (projects, per-gate
+    held / flag / pass, passed, ready, approved, steps) equal the Project Ledger's for the day (scripts/ledger_view.py):
+    the Lead gates page, the Signal Explorer, the Signal Radar, the Held view and Gate Tuning."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import ledger_view as LV
+    return LV.check(os.path.basename(run.rstrip("/")), run, path=VIEWS_HOME["log"] or ONE_HOME["funnel"] or None)
 
 
 def check_one_resolver(run, root):
@@ -1414,7 +1422,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("blockers", "Publish blockers: each typed, and each blocking one cleared by a Data refresh step", check_publish_blockers),
           ("one_door", "One door: every Rough slot and callable Pool row comes through the gate engine (pool.json)", check_one_door),
           ("one_resolver", "One resolver: each slot holds the HubSpot company pool.json gives its builder", check_one_resolver),
-          ("ledger_table", "Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger", check_ledger_table)]
+          ("ledger_table", "Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger", check_ledger_table),
+          ("views_agree", "Ledger views: every view's totals equal the Project Ledger's (D-067)", check_views_agree)]
 
 
 def run_checks(run, root, only=None):
@@ -1438,6 +1447,16 @@ def severity(root=None):
     except (OSError, ValueError):
         c = {}
     return set(c.get("flag") or []), int(c.get("flag_escalate_days") or 3), c.get("publish_rule") or "no_regression"
+
+
+def lead_checks(root=None):
+    """check_run keys reference/publish-blockers.json types level "lead": listed as warnings, never a stop."""
+    try:
+        c = json.load(open(os.path.join(root or ROOT, "reference", "publish-blockers.json"), encoding="utf-8")).get("checks") or {}
+    except (OSError, ValueError):
+        return set()
+    keys = {k for k, _, _ in CHECKS}
+    return {k for k, v in c.items() if k in keys and v.get("level") == "lead"}
 
 
 def gate(results, flags, baseline, rule="no_regression"):
@@ -1714,7 +1733,12 @@ def self_test():
     json.dump(_rl, open(POOL_HOME["loaded"], "w", encoding="utf-8"))
     PII_HOME["extra"] = os.path.join(tmp, "planted-pii.md")   # plant: a tracked file with a (non-fiction-range) phone
     open(PII_HOME["extra"], "w").write("call 713-482-" + "0198\n")   # split so this file holds no value
+    VIEWS_HOME["log"] = os.path.join(ROOT, "data", "events", "funnel.csv")   # plant: a view whose totals are not the ledger's (D-067)
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import ledger_view as _LV
+    _LV.record(os.path.basename(tmp), "Planted view", {"projects": -1}, tmp)
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    VIEWS_HOME["log"] = None
     PII_HOME["extra"] = None
     STD_HOME["log"] = None
     if os.path.basename(tmp) >= "2026-12-15" and not any("missing the v2 columns" in x for x in after.get("standards", [])):
@@ -1746,6 +1770,7 @@ def self_test():
     g2 = gate(R, {"touches"}, None)
     gok = g1 == ([("build", ["x"]), ("rules", ["new"])], [("touches", ["w"])]) and g2[0] == [("build", ["x"]), ("rules", ["old", "new"])] \
         and gate(R, {"touches"}, {"rules": ["old", "new"], "build": ["x"]})[0] == []
+    gok &= "views_agree" in lead_checks() and "views_agree" not in refresh_blocks()   # D-067: a warning, never a stop
     print(f"  Publish gate: {'flags never block; only new findings block' if gok else 'WRONG'}")
     ok &= gok
     print("self-test:", "PASS" if ok else "FAIL")
@@ -1768,6 +1793,7 @@ def main():
     results = run_checks(run, ROOT, set(x for x in a.only.split(",") if x) or None)
     text = render(a.date, results)
     flags, days, rule = severity()
+    flags |= lead_checks()   # check_run keys typed "lead" in reference/publish-blockers.json warn, never block (views_agree, D-067)
     if a.refresh:   # the refresh's own short list: only the 3 dangers stop it (bad data, contact leak, overwrite)
         flags = flags | (set(k for k, _, _ in CHECKS) - refresh_blocks())
     base = None

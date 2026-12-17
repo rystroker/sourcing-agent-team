@@ -98,8 +98,9 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
   `python3 -I scripts/leads.py --date <today>` and `python3 -I scripts/funnel.py --sync --date <today>`.
 - Commit `runs/<today>/` (not the git-ignored files), `data/sheet-<today>/projects.csv`, `data/events/funnel.csv`,
   `data/registry/`, `data/hubspot-writes.csv`, `data/elementix-unlocks.csv` to main: "Release <time> ET: N to Allocation".
-  Push (rejected → fetch, rebase, push once). OPEN: pushing these paths to main from this task needs Ryan's own yes,
-  recorded in ryan-principles.md in his words; until it is there, push to branch `release/<today>` and say so in the result.
+  Push (rejected → fetch, rebase, push once). Push to main (Ryan, 2026-12-17: "yes, let Release push to main"; D-066). You
+  hold the run-queue lock, so no Data refresh or merge moves main under you. Still rejected after one rebase: push to
+  branch `release/<today>`, say so in the result, and send the main trunk one line (it merges it any time).
 - `ArtifactData` `update` the doc (pinned): `status: "done"`, `done_at` (clock), `result` like
   "6 to Allocation · 2 need HubSpot (1 waiting on Ron 17, 1 for Ryan: duplicate) · 2 need review (web) · 1 needs a contact · 1 stays (loan in place)",
   and `results`: {lead id: one short line} from `runs/<today>/radar-loaded.json`. Any step that stopped the run:

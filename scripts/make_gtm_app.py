@@ -402,7 +402,8 @@ def triage_section(date):
     ge = F.RULES["intake"].get("gate_engine") or {}
     gp = os.path.join(ROOT, "runs", date, "gates.json")
     if ge.get("radar") == "engine" and os.path.exists(gp):
-        G = {g["id"]: g for g in json.load(open(gp, encoding="utf-8")).get("rows", [])}
+        import ledger_view as LV   # D-067: the step is the Project Ledger's, never computed here
+        G = {g["id"]: g for g in LV.rows(date, json.load(open(gp, encoding="utf-8")).get("rows", []))}
         for r in t["rows"]:
             g = G.get(r["id"])
             if not g:
@@ -431,6 +432,16 @@ def triage_section(date):
         x = SEX.get(r["id"])
         if x and x.get("allocated") not in (None, "", "none"):
             r["suggest"], r["gate_why"], r["allocated"] = "Hold", f"{x['status']}: already allocated (rep history kept, not re-queued)", x["allocated"]
+    if ge.get("radar") == "engine" and os.path.exists(gp):   # what the Radar shows, for check_run views_agree (D-067)
+        # per project, not per row: a Ready row stands for every engine id the Signal Explorer folded into it
+        rdy = set()
+        for r in t["rows"]:
+            if r.get("suggest") == "Approve":
+                rdy |= {r["id"]} | {i for i in ((SEX.get(r["id"]) or {}).get("engine_ids") or "").split(";") if i}
+        shown = [r for r in t["rows"] if r["id"] in G]
+        LV.record(date, "Signal Radar", {"ready": len({i for i in rdy if (G.get(i) or {}).get("step") == "your approval"}),
+                                         "step_mismatch": sum(1 for r in shown if r.get("gate_step") and r["gate_step"] != G[r["id"]]["step"]),
+                                         "rules_hash": LV.stamp(date)[1], "as_of": LV.stamp(date)[0]})
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2>'
             '<details class="k-cn"><summary>ⓘ How it works</summary>Each lead is web-checked before you decide. Approve leads, then press Release: loan check, contact lookup, HubSpot, then Allocation. A failed web check or a loan in place keeps the lead here. Hover any chip for its detail.</details></div>'
             '<div class="tg-body"></div><p class="tg-msg"></p></div></section>')
@@ -585,7 +596,8 @@ def explorer_details(date, rows, live):
         K[("pb", norm(p.get("project")), b)].add(p["row_id"])
     rd = os.path.join(ROOT, "runs", date)
     gp = os.path.join(rd, "gates.json")
-    G = {g["id"]: g for g in json.load(open(gp, encoding="utf-8")).get("rows", [])} if os.path.exists(gp) else {}
+    import ledger_view as LV   # D-067: each gate's result is the Project Ledger's
+    G = {g["id"]: g for g in LV.rows(date, json.load(open(gp, encoding="utf-8")).get("rows", []))} if os.path.exists(gp) else {}
     lp = os.path.join(rd, "leads.json")
     L = {l["id"]: l for l in json.load(open(lp, encoding="utf-8")).get("leads", [])} if os.path.exists(lp) else {}
     snaps = sorted(d for d in glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??")) if os.path.basename(d)[6:] <= date)
@@ -1111,33 +1123,38 @@ def feedback_section(date):
     """Ryan, 2026-12-17: "Keep a running quick check feedback table at the top of the GTM Strategist Tab, next to a dynamic
     timely gate settings, along with a notification panel that shows a very visual notification when theres been feedback
     that suggest a settings change". Data: scripts/gate_feedback.py (rules intake.gate_engine.feedback)."""
-    import gate_feedback as GF, gates_page as GP
+    import gate_feedback as GF, gates_page as GP, ledger_view as LV
     m = GF.load(date)
-    gp = os.path.join(ROOT, "runs", date, "gates.json")
-    G = json.load(open(gp, encoding="utf-8"))["rows"] if os.path.exists(gp) else []
+    G = m.get("gate_rows") or []   # the Project Ledger's verdicts (D-067), the rows the feedback was graded against
     codes = [GP._code("timely", (g.get("gates") or {}).get("timely") or {}) for g in G]
+    if G:   # what Gate Tuning shows, for check_run views_agree; its settings stay a sandbox (a change goes live only on Ryan's yes, rules_log.py)
+        tc = collections.Counter(((g.get("gates") or {}).get("timely") or {}).get("result", "") for g in G)
+        as_of, rh = LV.stamp(date)
+        LV.record(date, "Gate Tuning", {"projects": len(G), "by_gate": {"timely": {k: tc[k] for k in ("held", "flag", "pass") if tc[k]}},
+                                        "rules_hash": rh, "as_of": as_of})
     for s_ in m["settings"]:
         s_["pass_n"] = sum(1 for c in codes if c not in s_["holds"])
-    D = {k: m[k] for k in ("rows", "labeled", "agree", "today", "suggest", "settings", "min_labels", "min_net")}
+    D = {k: m[k] for k in ("rows", "labeled", "agree", "today", "suggest", "settings", "min_labels", "min_net", "full_graded", "full_agree", "by_gate")}
     D["total"], D["watch"] = len(G), [{"builder": r["builder"], "project": r["project"], "label": r["label"], "basis": r["basis"], "gate_why": r["gate_why"]} for r in m["watch"]]
     js = json.dumps(D, ensure_ascii=False).replace("</", "<\\/")
-    return (f'<section class="card fb" id="gate-feedback" aria-label="Rep feedback on the Timely gate"><h2>Rep feedback → Timely gate</h2>'
+    return (f'<section class="card fb" id="gate-feedback" aria-label="Rep feedback on the gates"><h2>Rep feedback → gates</h2>'
             f'<div class="fb-note" id="fbn" role="status"></div><div class="fb-grid"><div class="fb-l"><h3>Quick check feedback <small id="fbc"></small></h3>'
-            f'<div class="tw"><table><thead><tr><th>Date · rep</th><th>Builder · project</th><th>Rep says</th><th>Gate says (today\'s data)</th><th>Setting <span id="fbs"></span></th></tr></thead>'
+            f'<div class="tw"><table><thead><tr><th>Date · rep</th><th>Builder · project</th><th>Rep says</th><th>Timely says</th><th>Setting <span id="fbs"></span></th><th>All gates now</th></tr></thead>'
             f'<tbody id="fbt"></tbody></table></div><p class="note">Rep says = from the rep\'s own project and stage answers: timely = right project, stage before building; '
-            f'not timely = not theirs, no project, or building. Gate says = today\'s engine verdict on that project (the verdict on the day it was allocated is not kept yet). No verdict = the rep checked a project that is no longer in today\'s gate run; it is not a failure.</p></div>'
+            f'not timely = not theirs, no project, or building. Timely says = today\'s Timely verdict on that project (the verdict on the day it was allocated is not kept yet). No verdict = the rep checked a project that is no longer in today\'s gate run; it is not a failure. All gates now = the first gate that holds the project today, not only Timely; ✓ = matches the rep, ✕ = the rep and the gate disagree. "already with a rep" means it passed every gate and a rep already has it, so it is not a disagreement.</p></div>'
             f'<div class="fb-r"><h3>Timely gate setting</h3><div class="fb-set" role="radiogroup" aria-label="Timely setting" id="fbset"></div>'
             f'<p class="note">Pick a setting to see how it grades each rep answer. Choosing here changes nothing live; a change goes through the rules log with your yes.</p></div></div>'
             f'<script>{{const D={js};let sel=D.today;const e=s=>String(s??"").replace(/[&<>"\']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}})[c]);'
             'const nm=s=>s.setting===D.today?"Current · live now":e(s.label);const lab=D.rows.filter(r=>r.label!=="unclear"&&r.code);'
+            'const gd=Object.entries(D.by_gate||{}).filter(([g])=>g!=="Timely"),gl=gd.length?`<b>Rep feedback disagrees with ${gd.map(([g,b])=>e(g)+" ("+b.map(e).join(", ")+")").join("; ")}</b>: the rep confirmed a live project the gate holds.<br>`:"";'
             'function note(){const n=document.getElementById("fbn"),S=D.suggest;'
-            'if(S){n.className="fb-note sug";n.innerHTML=`<span class="ic" aria-hidden="true">⚑</span><div><b>Suggested change: Timely → ${e(S.label)}</b><br>Rep feedback agrees with ${S.gain} more answers under ${e(S.label)} than today (${D.agree[S.to]} vs ${D.agree[D.today]} of ${D.labeled}). <a href="https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu">Open Gate Tuning</a></div>`;}'
-            'else if(D.watch.length){n.className="fb-note wat";n.innerHTML=`<span class="ic" aria-hidden="true">●</span><div><b>${D.watch.length} rep answer${D.watch.length>1?"s":""} disagree${D.watch.length>1?"":"s"} with today\'s Timely setting</b>: ${D.watch.map(w=>e(w.builder)+": rep "+e(String(w.basis).replace(/^rep: /,""))+" · gate: "+e(String(w.gate_why).split(" (")[0])).join("; ")}.<br>Not enough to suggest a change yet: ${D.labeled} of ${D.min_labels} answers needed, and a setting must agree with ${D.min_net} more.</div>`;}'
-            'else{n.className="fb-note ok";n.innerHTML=`<span class="ic" aria-hidden="true">✓</span><div><b>Rep feedback agrees with today\'s Timely setting</b> (${D.labeled} graded answers).</div>`;}}'
+            'if(S){n.className="fb-note sug";n.innerHTML=`<span class="ic" aria-hidden="true">⚑</span><div>${gl}<b>Suggested change: Timely → ${e(S.label)}</b><br>Rep feedback agrees with ${S.gain} more answers under ${e(S.label)} than today (${D.agree[S.to]} vs ${D.agree[D.today]} of ${D.labeled}). <a href="https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu">Open Gate Tuning</a></div>`;}'
+            'else if(D.watch.length||gd.length){n.className="fb-note wat";n.innerHTML=`<span class="ic" aria-hidden="true">●</span><div>${gl}${D.watch.length?`<b>${D.watch.length} rep answer${D.watch.length>1?"s":""} disagree${D.watch.length>1?"":"s"} with today\'s Timely setting</b>: ${D.watch.map(w=>e(w.builder)+": rep "+e(String(w.basis).replace(/^rep: /,""))+" · gate: "+e(String(w.gate_why).split(" (")[0])).join("; ")}.<br>Not enough to suggest a change yet: ${D.labeled} of ${D.min_labels} answers needed, and a setting must agree with ${D.min_net} more.`:`Timely: ${D.agree[D.today]} of ${D.labeled} graded answers agree.`}</div>`;}'
+            'else{n.className="fb-note ok";n.innerHTML=`<span class="ic" aria-hidden="true">✓</span><div><b>Rep feedback agrees with today\'s gates</b> (${D.full_agree} of ${D.full_graded} graded answers).</div>`;}}'
             'function draw(){const st=D.settings.find(s=>s.setting===sel);document.getElementById("fbc").textContent=`${D.rows.length} answers · ${D.labeled} graded`;document.getElementById("fbs").textContent=nm(st);'
             'document.getElementById("fbt").innerHTML=D.rows.map(r=>{const p=r.passes[sel],ok=r.label==="unclear"||p==null?null:(p===(r.label==="timely"));'
             'return `<tr><td class="d">${e(r.at)} · ${e(r.rep)}</td><td>${e(r.builder)}<br><small>${e(r.project)}</small></td><td><span class="fl ${r.label==="timely"?"y":r.label==="not timely"?"n":"u"}">${e(r.label)}</span><br><small>${e(r.basis)}</small></td>`'
-            '+`<td><small>${e(r.gate_why)}</small></td><td>${p==null?"<small>no verdict</small>":(p?"passes":"holds")+(ok===null?"":ok?\' <span class="ag y">✓ agrees</span>\':\' <span class="ag n">✕ disagrees</span>\')}</td></tr>`}).join("");'
+            '+`<td><small>${e(r.gate_why)}</small></td><td>${p==null?"<small>no verdict</small>":(p?"passes":"holds")+(ok===null?"":ok?\' <span class="ag y">✓ agrees</span>\':\' <span class="ag n">✕ disagrees</span>\')}</td><td>${r.full_agree==null?"<small>no verdict</small>":(r.held_at==="Already with a rep"?"already with a rep":r.held_at?"held: "+e(r.held_at):"passes")+(r.full_agree?\' <span class="ag y">✓</span>\':\' <span class="ag n">✕</span>\')}</td></tr>`}).join("");'
             'document.getElementById("fbset").innerHTML=D.settings.map(s=>`<button type="button" role="radio" aria-checked="${s.setting===sel}" data-fbs="${s.setting}"><b>${s.setting}. ${nm(s)}</b><small>${e(s.rule)}</small>'
             '<span class="m"><b>${D.agree[s.setting]}</b> of ${D.labeled} rep answers agree · <b>${s.pass_n}</b> of ${D.total} pass Timely</span></button>`).join("");}'
             'document.addEventListener("click",ev=>{const b=ev.target.closest("[data-fbs]");if(b){sel=+b.dataset.fbs;draw();}});note();draw();}</script></section>\n')

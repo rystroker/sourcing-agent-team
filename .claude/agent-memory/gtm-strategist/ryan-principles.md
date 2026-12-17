@@ -2462,3 +2462,23 @@ Ryan: "go" (chunk 4: chain the morning instead of fixed times). Became: the Dail
 - Became: D-064. The 2027 plan's 540 deals sourced are Project submissions; MVP output bar 20 a month (2 reps) by Q1-27, MSP 60 a month by Q4-27 (proposed). Open: which Project Summary fields are required (all rows, or a minimum set).
 - 2026-12-17, same thread. Asked: what counts as a Project submission (A the high-level set: market, home type, units, loan purpose, loan amount, close date; B every row filled; C Gavin names the set). Quote: "A - but \"close date\" is really \"requested close date\"". Became: D-064 names the six AOS fields: market (MSA / submarket), product (home type), number of units, loan purpose, requested loan amount, requested close date.
 - 2026-12-17, same thread. Asked: when does MSP work start (A after 3 months of MVP proof at 20 a month; B in parallel from January, MSP running by April for the Q2 ramp of 45 a month and 5 effective reps). Quote: "B". Became: MSP build starts January 2027 alongside the MVP's Q1 proof; first MSP parts: Keenan's one feed, the Master Data Table matched to the ledger, the Loop as a HubSpot Sequence. Bars: MVP 20 Project submissions a month from 2 reps (Q1-27); MSP 60 a month from 6 reps by Q4-27, running by April 2027.
+
+## 2026-12-17 — Release pushes to main (operations audit thread)
+Ryan: "yes, let Release push to main". This is the yes release.md step 5 waited for. Became D-066: the Radar release run
+pushes to main while it holds the run-queue lock (tool_guard main_writers allows it); release/<date> only as a fallback
+when a push still fails after one rebase. Closes audit problem 6 (Adeo, Marbella, Marquis sat on a branch at 2:10 PM).
+
+## 2026-12-17 — Decision numbers are given at merge (operations audit thread)
+Ryan: "go with D-NEW numbered at merge" (asked: how to stop two threads taking the same D-number, as D-057 was taken twice).
+Became D-068 (numbered by the main trunk at merge): branches write D-NEW-<tag>; scripts/decisions.py --number
+gives the next D-### and replaces the token in the merged files; tool_guard refuses a push to main with a D-NEW row left.
+## 2026-12-17: Ledger fix sent to the main trunk (MVP/MSP thread)
+- Context: the Lead gates page (803 leads, 7 pass, 5 approved, 9 checks), the Project Ledger (913 projects, 17 'Pool' of which 14 stale, only the old 6 gates on 332 rows) and the Signal Explorer (894 projects, 5 passed) disagree. Also corrected in the thread: 106 projects had no gate verdict (not "passed"); 5 of 894 pass all gates.
+- Quote: "send the ledger fix to the main trunk".
+- Became: message to the main trunk: the ledger records all 7 gates (map names) plus Address for every project; the Lead gates page and the Signal Radar read counts from the ledger; check_run fails when the three totals differ.
+- 2026-12-17, same thread. Asked: should the Gate Tuning, Signal Radar, Signal Explorer, Lead gates page and the ledger all stay updated alike (A add an "all views alike" rule to the ledger fix; B ledger fix only). Quote: "yes, the ledger MUST be the source of truth". Became: sent to the main trunk for a decisions.csv row: every view reads the Project Ledger, all rebuild in one refresh with one as-of time and rules hash, check_run fails on any differing total; Gate Tuning stays a sandbox until the Sales Manager's yes.
+
+## 2026-12-17 — Research branch, rep-confirmed site, merge now
+- Ryan: "merge the research branch, pass rep-confirmed projects"
+- Became: claude/latlong-research merged as the record behind the lat/long decision. Address gate: a project passes flagged "site known to the rep" when the rep's Quick check marks project and stage right AND financing is not lined up (built by the Signal Radar thread as D-NEW-rep-confirmed-site; JR Homes / McKee Road and Exeter / Rosewood stay held: both "Yes, lined up").
+- Ryan: "merge everything now instead of waiting" (5:20 PM ET): ops-audit (D-066, D-068 numbering), ledger-views (D-067), mvp-msp, feedback-all-gates, held-triage, latlong-research merged under the run-queue lock; the 5:37 PM Data refresh publishes them.

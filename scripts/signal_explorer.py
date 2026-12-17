@@ -9,7 +9,9 @@ the Call List) or the same registry builder id and the same project name. Each r
   sources       "Radar" and/or "Call List"
   builder_id    registry id (the one resolver of identity); company_id registry.best_company (the one company resolver)
   approve_id    the id Ryan's Approve click is keyed on: the lead id when the Radar has it, else cl:<site_code>|<builder>
-  step, hold    the gate engine's verdict (runs/<d>/gates.json), gate_sig the gate-by-gate signature
+  step, hold    the gate engine's verdict as the Project Ledger holds it (D-067: scripts/ledger_view.py rows, never a
+                verdict of its own), gate_sig the gate-by-gate signature; engine_ids every gate-run id folded into the row;
+                as_of, rules_hash the ledger's stamp
   allocated     current (a slot in a rep's Rough, runs/<d>/rough-state.json) / past (any slot, exited or removed event in
                 data/events/funnel.csv) / none; rep and allocated_on with it. Matched by builder: a rep owns the builder.
   status        what the Explorer shows: "In Ben's Rough", "Was with Mike", or the engine's step
@@ -29,7 +31,7 @@ HOME = os.path.join(ROOT, "data", "signal-explorer", "projects.csv")
 FUNNEL = os.path.join(ROOT, "data", "events", "funnel.csv")
 COLS = ["key", "sources", "builder", "builder_id", "company_id", "project", "site_code", "metro", "county", "lots", "stage",
         "filed", "rank", "approve_id", "lead_ids", "step", "hold", "gate_sig", "approved_at", "allocated", "rep", "allocated_on",
-        "status", "rep_status", "rep_status_basis", "prioritizer"]
+        "status", "rep_status", "rep_status_basis", "prioritizer", "engine_ids", "as_of", "rules_hash"]
 SLOT_KINDS = ("slot", "exited", "removed")
 
 
@@ -167,7 +169,9 @@ def build(leads, call_rows, gates_rows, rough, funnel_rows, bid, company, code_o
         status = (f"In {rep.title()}'s Rough" if kind == "current" else f"Was with {rep.title()}" if kind == "past"
                   else step or ("worked (attached to a builder already with a rep)" if radar else "not scored"))
         rs, rsb = rep_status(kind, rep, signals.get(bidv) or signals.get("co:" + str(cid or "")))
-        out.append({"key": f"{site}|{first['builder']}" if site else first["id"],
+        eids = [x["id"] for x in grp if x["id"] in G]
+        out.append({"key": f"{site}|{first['builder']}" if site else first["id"], "engine_ids": ";".join(eids),
+                    "as_of": g.get("as_of", ""), "rules_hash": g.get("rules_hash", ""),
                     "sources": " + ".join(s for s in ("Radar", "Call List", "Projects & land") if any(x["src"] == s for x in grp)),
                     "builder": first["builder"], "builder_id": bidv, "company_id": cid or "", "project": first["project"],
                     "site_code": site, "metro": (cl or first)["metro"] or first["metro"], "county": first["county"] or (cl or {}).get("county", ""),
@@ -191,6 +195,9 @@ def inputs(date, gates_path=None):
     calls = list(csv.DictReader(open(cp, encoding="utf-8"))) if os.path.exists(cp) else []
     gp = gates_path or os.path.join(rd, "gates.json")
     G = json.load(open(gp, encoding="utf-8"))["rows"] if os.path.exists(gp) else []
+    if not gates_path:   # D-067: the verdict is the Project Ledger's (funnel.py --sync runs after gates.py, before this)
+        import ledger_view as LV
+        G = LV.rows(date, G)
     import glob as _g   # the morning run builds the Pool before rough.py writes today's view: read the newest on or before today
     _rp = sorted(p for p in _g.glob(os.path.join(ROOT, "runs", "*", "rough-state.json")) if p.split(os.sep)[-2] <= date)
     rough = json.load(open(_rp[-1], encoding="utf-8")) if _rp else {}
