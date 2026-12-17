@@ -1685,8 +1685,8 @@
 "Keenan"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Radar",
+"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -1916,8 +1916,8 @@
 "HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -1972,8 +1972,8 @@
 "HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -4833,8 +4833,8 @@
 "Keenan"
 ]
 },
-"placed": "Radar",
-"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -6577,8 +6577,8 @@
 "HubSpot"
 ]
 },
-"placed": "Radar",
-"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -7914,8 +7914,8 @@
 "HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -14850,8 +14850,8 @@
 "HubSpot"
 ]
 },
-"placed": "Radar",
-"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -15920,8 +15920,8 @@
 "Keenan"
 ]
 },
-"placed": "Radar",
-"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
+"placed": "",
+"placed_why": "",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",

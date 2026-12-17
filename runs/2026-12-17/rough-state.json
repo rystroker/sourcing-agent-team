@@ -33,12 +33,12 @@
   "mike: Caruso Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)",
   "mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)",
-  "no ranked candidates (call-list.csv missing or empty): nothing to fill"
+  "refill suggests, the Pool decides: ben 3 suggested on the Allocation Pool, waiting for Ryan's release"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "818faaf3e52dd035cec7908eea2ba2d91c35a94ed1feb1b1cb86766adc3461bd",
+  "builder-history.csv": "70d3f4bf65ac752ede02a76e66a004a3d1fb66d6fe31405056d4d85f8fa9b9a2",
   "launch/engage-checks.json": "28d2e6ed3b4d765c7854b464047e34aad0a4ad8c56596357163ae8439c728f8f",
-  "rough-activity-hubspot.csv": "e455786ab46d9e2a9f565c5f60e2172d9ea90b0cfdfb2bf3aa9cf6d71090f109"
+  "rough-activity-hubspot.csv": "fc6288a6a2460f0ea7b8203650d567451fd0d613d01ef3e60c95970c2edc2009"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-17)",
  "reps": {
@@ -4428,7 +4428,38 @@
      "why": "rules size 25 (was 15)"
     }
    ],
-   "suggested": []
+   "suggested": [
+    {
+     "builder": "Rockhaven Homes",
+     "company_id": "31367822616",
+     "key": "NL-F6B39195|Rockhaven Homes",
+     "lots": "97",
+     "pick": "Ben",
+     "project": "Etowah Landing Phase 3",
+     "rank": 1,
+     "why": "plan filed 2026-08-25 (114 days ago), 97 lots, no construction loan on record"
+    },
+    {
+     "builder": "Risewell Homes",
+     "company_id": "31357608234",
+     "key": "NL-424A26FF|Risewell Homes",
+     "lots": "82",
+     "pick": "Ben",
+     "project": "The Canopies Sec 6",
+     "rank": 2,
+     "why": "plan filed 2026-11-19 (28 days ago), 82 lots, no construction loan on record"
+    },
+    {
+     "builder": "Gracepoint Homes",
+     "company_id": "35147584072",
+     "key": "NL-7090AEA5|Gracepoint Homes",
+     "lots": "54",
+     "pick": "Ben",
+     "project": "Kresston Sec 14",
+     "rank": 3,
+     "why": "plan filed 2026-11-19 (28 days ago), 54 lots, no construction loan on record"
+    }
+   ]
   },
   "mike": {
    "allowed": 25,
@@ -5560,13 +5591,13 @@
        "touch"
       ],
       [
-       "o",
-       "Attempt 3: your own cadence",
+       "g",
+       "Attempt 3 logged",
        "touch"
       ],
       [
-       "o",
-       "Attempt 4: your own cadence",
+       "g",
+       "Attempt 4 logged",
        "touch"
       ],
       [
@@ -5582,14 +5613,14 @@
      ],
      "company_id": "62640898333",
      "day": 3,
-     "emails": 1,
+     "emails": 3,
      "entered": "2026-12-14",
      "event_date": "2026-12-16",
      "filed": "2026-10-13",
      "flag": "new; call now; new name (create in HubSpot)",
      "from_warm_list": false,
      "key": "NL-4DF1C0C8|Giddens Homes",
-     "last_touch": "2026-12-15",
+     "last_touch": "2026-12-17",
      "left_on": "2026-12-17",
      "loop_start": "2026-12-14",
      "loop_started": "2026-12-15",
@@ -5601,7 +5632,7 @@
       "next_due": "",
       "next_label": "Your own cadence",
       "overdue": 0,
-      "steps_done": 2,
+      "steps_done": 4,
       "window_closed": false
      },
      "lots": "35",
@@ -5702,9 +5733,9 @@
      "seq": 30,
      "site_code": "NL-4DF1C0C8",
      "slot": 16,
-     "steps_done": 2,
+     "steps_done": 4,
      "texts": 0,
-     "touches": 2,
+     "touches": 4,
      "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
     }

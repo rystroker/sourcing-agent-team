@@ -31,7 +31,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
-| Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
+| Standards: events use the lifecycle's stages; field ownership current | FAIL | 4 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
@@ -51,13 +51,21 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
+| Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
 
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
+## Standards: events use the lifecycle's stages; field ownership current
+
+- event Silver Hill Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+- event SR Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+- event Habitech Builders: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+- event ENVISION HOMES, LLC: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+
 ## Publish gate
 
-Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, web, web_hold).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, web, web_hold).
 
 - Nothing blocks the publish.

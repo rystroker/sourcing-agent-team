@@ -1,5 +1,5 @@
 # query: X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]
-# footer: none (row-level; 16 + 19 = 35 of 35 total objects; blank = property empty) [2026-12-16 13:3x ET refresh: re-read live] [2026-12-16 14:1x ET refresh: re-read live, unchanged] [2026-12-16 15:0x ET mid-day refresh: re-pulled live, unchanged] [2026-12-17 morning run: re-pulled live]
+# footer: none (row-level; 16 + 21 = 37 of 37 total objects; blank = property empty) [2026-12-17 ~13:4x ET refresh: full re-pulled live, unchanged]
 name	owner	engaged_date	notes_last_contacted
 Roofstock	Michael Lipman	2025-07-21	2026-07-15
 Google	Michael Lipman		2026-11-17
@@ -16,7 +16,7 @@ Merino & Associates	Michael Lipman		2026-12-16
 BUILDI	Michael Lipman		2026-12-14
 BBE Law	Michael Lipman		2026-12-16
 Exeter Building Company	Michael Lipman		2026-12-14
-Giddens Homes	Michael Lipman		2026-12-15
+Giddens Homes	Michael Lipman		2026-12-17
 Mandrake Capital Partners, LLC	Ben Conte	2025-09-12	2026-12-09
 RCM	Ben Conte		2024-08-26
 Precision Custom Homes	Ben Conte		2026-12-03
@@ -27,12 +27,14 @@ Sangster Investments, LLC	Ben Conte		2026-12-11
 Skyline Homes	Ben Conte		2026-12-15
 Widewaters	Ben Conte	2025-09-03	2026-02-24
 Your Business	Ben Conte		2026-11-30
+Oakwood Strategic Capital LLC	Ben Conte		2026-11-16
 Broadtail Homes	Ben Conte		
 The Beach Company	Ben Conte		2026-08-14
 Centennial Homes	Ben Conte		2026-12-01
-Equilibrium Advisory Partners, LLC	Ben Conte		2026-12-14
+Equilibrium Advisory Partners, LLC	Ben Conte		2026-12-17
 ARK Homes	Ben Conte		2026-12-03
 (no name)	Ben Conte		2026-11-05
+Brookridge Capital	Ben Conte		2026-11-16
 cmllcs.com	Ben Conte		2026-11-19
 Axhoj Enterprises	Ben Conte		2026-12-10
 Level Up Contracting	Ben Conte		2026-12-10
