@@ -689,50 +689,53 @@ HX_CSS = ("#sx-held .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-held tab
           "#sx-held tr.hx-in>td{padding:0 0 8px 26px;background:var(--surface)}#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
           "#sx-held table.hx-p th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line);position:static}"
           "#sx-held table.hx-p td{padding:4px 8px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px}")
+          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
 
 
 def held_table(date):
-    """The Signal Explorer's Held view: every project the gates held, grouped by the holding gate and the shared reason,
-    with what clears each group and who can clear it (scripts/held_groups.py; D-047: fix groups, never one builder)."""
+    """The Signal Explorer's Held view: every project pushed back at a gate, grouped by the gate and the shared reason, with
+    the missing fact that could qualify it and where to find it (scripts/held_groups.py; Ryan, 2026-12-17: "a").
+    Groups no data would qualify fold into one closed row at the bottom (D-047: fix groups, never one builder)."""
     import held_groups as HG
     res = HG.load(date)
     if not res:
         return ""
     e = html.escape
-    G = [[s["label"], x["label"], x["clears"], x["who"],
+    G = [[s["label"], x["label"], x.get("missing", ""), x.get("sources", []),
           [[y["builder"], y["project"], y["market"], y["lots"], y["filed"], y["rep"], y["why"]] for y in x["rows"]]]
          for s in res["sections"] for x in s["groups"]]
-    W = res["who_labels"]
-    chips = ('<button type="button" class="chip" data-who="" aria-pressed="true">All<span class="n" data-wn=""></span></button>'
-             + "".join(f'<button type="button" class="chip" data-who="{k}" aria-pressed="false">{e(v)}<span class="n" data-wn="{k}"></span></button>' for k, v in W.items()))
+    SL = res.get("source_labels") or HG.SOURCES
+    chips = ('<button type="button" class="chip" data-src="" aria-pressed="true">All<span class="n" data-sn=""></span></button>'
+             + "".join(f'<button type="button" class="chip" data-src="{k}" aria-pressed="false">{e(v)}<span class="n" data-sn="{k}"></span></button>' for k, v in SL.items()))
     head = ('<th style="width:30%">Group</th><th class="num" style="width:8%">Projects</th>'
-            '<th style="width:40%">What clears it</th><th style="width:22%">Next step</th>')
-    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project that did not reach the Allocation Pool, grouped by the gate that holds it and the shared reason; the last section passed every gate and waits at your approval. Projects allocated to a rep (now or before, on the ledger) are left out. Fix a whole group, never one builder.">Held at a gate</h2>'
-            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Next step">' + chips + '</div>'
+            '<th style="width:38%">Missing fact that could qualify it</th><th style="width:24%">Where to find it</th>')
+    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project pushed back at a gate, grouped by the gate and the shared reason, with the missing fact that could qualify it. Projects that passed every gate, and projects allocated to a rep (now or before, on the ledger), are left out. Fix a whole group, never one builder.">Held at a gate</h2>'
+            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Where to find it">' + chips + '</div>'
             '<span class="hint">Click a group to see its projects.</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="hx-b"></tbody></table></div></section>'
             '<script>(()=>{const G=' + json.dumps(G, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
-            + ';const W=' + json.dumps(W) + ';const AP="Passed every gate: waiting at your approval";'
+            + ';const SL=' + json.dumps(SL) + ';'
             'const b=document.getElementById("hx-b"),n=document.getElementById("hx-n"),q=document.getElementById("f-q");'
-            'let mk="",who="";const open=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
-            'const wc=k=>k==="ryan"?"age-3":k==="keenan"?"hs-new":k==="research"?"hs-unc":"";'
+            'let mk="",src="",fin=false;const open=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
             'function rows(g){const t=(q&&q.value||"").trim().toLowerCase();return g[4].filter(r=>(!mk||r[2]===mk)&&(!t||(r[0]+" "+r[1]).toLowerCase().includes(t)))}'
-            'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g),u:new Set(g[4].map(y=>y[6])).size===1})).filter(x=>x.r.length);'
-            'const wn={"":0};V.forEach(x=>{wn[x.g[3]]=(wn[x.g[3]]||0)+x.r.length;wn[""]+=x.r.length});'
-            'document.querySelectorAll("#sx-held [data-wn]").forEach(s=>s.textContent=wn[s.dataset.wn]||0);'
-            'const S=V.filter(x=>!who||x.g[3]===who);let h="",gate="",tot=0;'
-            'const gt={};S.forEach(x=>gt[x.g[0]]=(gt[x.g[0]]||0)+x.r.length);'
-            'S.forEach(x=>{const g=x.g;tot+=x.r.length;if(g[0]!==gate){gate=g[0];h+=`<tr class="hx-gate"><td colspan="4">${E(gate)} · ${gt[gate]}${gate===AP?"":" held"}</td></tr>`}'
-            'const o=open.has(x.i);h+=`<tr class="hx-g" data-i="${x.i}" tabindex="0" aria-expanded="${o}"><td><span class="hx-c">▸</span> ${E(g[1])}</td><td class="num n">${x.r.length}</td>'
-            '<td class="clr">${E(g[2])}</td><td><span class="pill ${wc(g[3])}">${E(W[g[3]]||g[3])}</span></td></tr>`;'
+            'function grp(x){const g=x.g,o=open.has(x.i);let h=`<tr class="hx-g" data-i="${x.i}" tabindex="0" aria-expanded="${o}"><td><span class="hx-c">▸</span> ${E(g[1])}</td><td class="num n">${x.r.length}</td>'
+            '<td class="clr">${E(g[2]||"Nothing: outside the buy box")}</td><td>${g[3].map(k=>`<span class="pill hs-new">${E(SL[k]||k)}</span>`).join(" ")}</td></tr>`;'
             'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}</tr></thead><tbody>${'
-            'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}</tr>`).join("")}</tbody></table></td></tr>`});'
-            'const hd=S.filter(x=>x.g[0]!==AP).reduce((a,x)=>a+x.r.length,0);n.textContent=hd+" held · "+(tot-hd)+" passed, waiting at your approval · "+S.length+" groups · never allocated to a rep";'
+            'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}</tr>`).join("")}</tbody></table></td></tr>`;return h}'
+            'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g),u:new Set(g[4].map(y=>y[6])).size===1})).filter(x=>x.r.length);'
+            'const D=V.filter(x=>x.g[3].length),F=V.filter(x=>!x.g[3].length);'
+            'const sn={"":0};D.forEach(x=>{sn[""]+=x.r.length;x.g[3].forEach(k=>sn[k]=(sn[k]||0)+x.r.length)});'
+            'document.querySelectorAll("#sx-held [data-sn]").forEach(s=>s.textContent=sn[s.dataset.sn]||0);'
+            'const S=D.filter(x=>!src||x.g[3].includes(src));let h="",gate="",tot=0;'
+            'const gt={};S.forEach(x=>gt[x.g[0]]=(gt[x.g[0]]||0)+x.r.length);'
+            'S.forEach(x=>{tot+=x.r.length;if(x.g[0]!==gate){gate=x.g[0];h+=`<tr class="hx-gate"><td colspan="4">${E(gate)} · ${gt[gate]} held</td></tr>`}h+=grp(x)});'
+            'const fn=F.reduce((a,x)=>a+x.r.length,0);'
+            'if(fn&&!src){h+=`<tr class="hx-gate hx-fin" tabindex="0" aria-expanded="${fin}" style="cursor:pointer"><td colspan="4"><span class="hx-c">▸</span> No data would qualify these · ${fn} (outside the buy box)</td></tr>`;if(fin)F.forEach(x=>{h+=grp(x)})}'
+            'n.textContent=tot+" projects more data could qualify · "+S.length+" groups"+(fn&&!src?" · "+fn+" outside the buy box":"");'
             'b.innerHTML=h||`<tr class="none"><td colspan="4">No held project matches these filters.</td></tr>`}'
-            'b.addEventListener("click",ev=>{const r=ev.target.closest("tr.hx-g");if(!r)return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);draw()});'
-            'b.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("tr.hx-g")){ev.preventDefault();ev.target.click()}});'
-            'document.querySelectorAll("#sx-held [data-who]").forEach(c=>c.onclick=()=>{who=c.dataset.who;document.querySelectorAll("#sx-held [data-who]").forEach(o=>o.setAttribute("aria-pressed",String(o===c)));draw()});'
+            'b.addEventListener("click",ev=>{if(ev.target.closest("tr.hx-fin")){fin=!fin;draw();return}const r=ev.target.closest("tr.hx-g");if(!r)return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);draw()});'
+            'b.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("tr.hx-g,tr.hx-fin")){ev.preventDefault();ev.target.click()}});'
+            'document.querySelectorAll("#sx-held [data-src]").forEach(c=>c.onclick=()=>{src=c.dataset.src;document.querySelectorAll("#sx-held [data-src]").forEach(o=>o.setAttribute("aria-pressed",String(o===c)));draw()});'
             'const M=document.getElementById("metros");if(M)M.addEventListener("click",ev=>{const x=ev.target.closest(".chip");if(x){mk=x.dataset.metro||"";draw()}});'
             'if(q)q.addEventListener("input",draw);const r=document.getElementById("f-reset");if(r)r.addEventListener("click",()=>{mk="";setTimeout(draw)});'
             'draw()})();</script>')
@@ -795,6 +798,17 @@ def signal_radar_page(date):
 
 
 GTM_CSS = """
+.fb h3{font:600 15px var(--f-head);margin:0 0 8px}.fb h3 small{font:400 13px var(--f-body);color:var(--muted)}
+.fb-note{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:15px;border:2px solid}
+.fb-note .ic{font-size:26px;line-height:1}.fb-note.sug{background:color-mix(in srgb,var(--warn) 16%,var(--panel));border-color:var(--warn)}.fb-note.sug .ic{color:var(--warn)}
+.fb-note.wat{background:color-mix(in srgb,var(--accent) 10%,var(--panel));border-color:var(--accent)}.fb-note.wat .ic{color:var(--accent)}
+.fb-note.ok{background:color-mix(in srgb,var(--ok) 12%,var(--panel));border-color:var(--ok)}.fb-note.ok .ic{color:var(--ok)}
+.fb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px}@media(max-width:900px){.fb-grid{grid-template-columns:minmax(0,1fr)}.fb-r{order:-1}}
+.fb-set{display:flex;flex-direction:column;gap:8px}.fb-set button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;min-height:44px}
+.fb-set button[aria-checked=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}.fb-set button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb-set small{color:var(--muted);font-size:12.5px}.fb-set .m{font-size:12.5px;color:var(--muted)}.fb-set .m b{color:var(--fg)}
+.fb .fl{display:inline-block;border-radius:6px;padding:0 6px;font-weight:600;font-size:12.5px}.fb .fl.y{background:color-mix(in srgb,var(--ok) 18%,transparent)}.fb .fl.n{background:color-mix(in srgb,var(--bad) 16%,transparent)}.fb .fl.u{background:var(--line)}
+.fb .ag{font-weight:600;font-size:12.5px}.fb .ag.y{color:var(--ok)}.fb .ag.n{color:var(--bad)}
 body{--bg:var(--k-bg);--panel:var(--k-surface);--fg:var(--k-text);--muted:var(--k-text-2);--line:var(--k-border);--accent:var(--k-action);--ok:var(--k-ok);--warn:var(--k-warn);--bad:var(--k-bad);
 --f-body:Inter,system-ui,-apple-system,Segoe UI,sans-serif;--f-head:"Space Grotesk",Inter,system-ui,sans-serif;
 background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body);padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
@@ -1091,6 +1105,42 @@ def filings_section(date):
             f'<ul>{li}</ul>' + (f'<p class="note"><b>Fix:</b> {e(v.get("fix"))}</p>' if v.get("fix") else "") + '</section>')
 
 
+def feedback_section(date):
+    """Ryan, 2026-12-17: "Keep a running quick check feedback table at the top of the GTM Strategist Tab, next to a dynamic
+    timely gate settings, along with a notification panel that shows a very visual notification when theres been feedback
+    that suggest a settings change". Data: scripts/gate_feedback.py (rules intake.gate_engine.feedback)."""
+    import gate_feedback as GF, gates_page as GP
+    m = GF.load(date)
+    gp = os.path.join(ROOT, "runs", date, "gates.json")
+    G = json.load(open(gp, encoding="utf-8"))["rows"] if os.path.exists(gp) else []
+    codes = [GP._code("timely", (g.get("gates") or {}).get("timely") or {}) for g in G]
+    for s_ in m["settings"]:
+        s_["pass_n"] = sum(1 for c in codes if c not in s_["holds"])
+    D = {k: m[k] for k in ("rows", "labeled", "agree", "today", "suggest", "settings", "min_labels", "min_net")}
+    D["total"], D["watch"] = len(G), [{"builder": r["builder"], "project": r["project"], "label": r["label"], "basis": r["basis"], "gate_why": r["gate_why"]} for r in m["watch"]]
+    js = json.dumps(D, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<section class="card fb" id="gate-feedback" aria-label="Rep feedback on the Timely gate"><h2>Rep feedback → Timely gate</h2>'
+            f'<div class="fb-note" id="fbn" role="status"></div><div class="fb-grid"><div class="fb-l"><h3>Quick check feedback <small id="fbc"></small></h3>'
+            f'<div class="tw"><table><thead><tr><th>Date · rep</th><th>Builder · project</th><th>Rep says</th><th>Gate says (today\'s data)</th><th>Setting <span id="fbs"></span></th></tr></thead>'
+            f'<tbody id="fbt"></tbody></table></div><p class="note">Rep says = from the rep\'s own project and stage answers: timely = right project, stage before building; '
+            f'not timely = not theirs, no project, or building. Gate says = today\'s engine verdict on that project (the verdict on the day it was allocated is not kept yet). No verdict = the rep checked a project that is no longer in today\'s gate run; it is not a failure.</p></div>'
+            f'<div class="fb-r"><h3>Timely gate setting</h3><div class="fb-set" role="radiogroup" aria-label="Timely setting" id="fbset"></div>'
+            f'<p class="note">Pick a setting to see how it grades each rep answer. Choosing here changes nothing live; a change goes through the rules log with your yes.</p></div></div>'
+            f'<script>{{const D={js};let sel=D.today;const e=s=>String(s??"").replace(/[&<>"\']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}})[c]);'
+            'const nm=s=>s.setting===D.today?"Current · live now":e(s.label);const lab=D.rows.filter(r=>r.label!=="unclear"&&r.code);'
+            'function note(){const n=document.getElementById("fbn"),S=D.suggest;'
+            'if(S){n.className="fb-note sug";n.innerHTML=`<span class="ic" aria-hidden="true">⚑</span><div><b>Suggested change: Timely → ${e(S.label)}</b><br>Rep feedback agrees with ${S.gain} more answers under ${e(S.label)} than today (${D.agree[S.to]} vs ${D.agree[D.today]} of ${D.labeled}). <a href="https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu">Open Gate Tuning</a></div>`;}'
+            'else if(D.watch.length){n.className="fb-note wat";n.innerHTML=`<span class="ic" aria-hidden="true">●</span><div><b>${D.watch.length} rep answer${D.watch.length>1?"s":""} disagree${D.watch.length>1?"":"s"} with today\'s Timely setting</b>: ${D.watch.map(w=>e(w.builder)+": rep "+e(String(w.basis).replace(/^rep: /,""))+" · gate: "+e(String(w.gate_why).split(" (")[0])).join("; ")}.<br>Not enough to suggest a change yet: ${D.labeled} of ${D.min_labels} answers needed, and a setting must agree with ${D.min_net} more.</div>`;}'
+            'else{n.className="fb-note ok";n.innerHTML=`<span class="ic" aria-hidden="true">✓</span><div><b>Rep feedback agrees with today\'s Timely setting</b> (${D.labeled} graded answers).</div>`;}}'
+            'function draw(){const st=D.settings.find(s=>s.setting===sel);document.getElementById("fbc").textContent=`${D.rows.length} answers · ${D.labeled} graded`;document.getElementById("fbs").textContent=nm(st);'
+            'document.getElementById("fbt").innerHTML=D.rows.map(r=>{const p=r.passes[sel],ok=r.label==="unclear"||p==null?null:(p===(r.label==="timely"));'
+            'return `<tr><td class="d">${e(r.at)} · ${e(r.rep)}</td><td>${e(r.builder)}<br><small>${e(r.project)}</small></td><td><span class="fl ${r.label==="timely"?"y":r.label==="not timely"?"n":"u"}">${e(r.label)}</span><br><small>${e(r.basis)}</small></td>`'
+            '+`<td><small>${e(r.gate_why)}</small></td><td>${p==null?"<small>no verdict</small>":(p?"passes":"holds")+(ok===null?"":ok?\' <span class="ag y">✓ agrees</span>\':\' <span class="ag n">✕ disagrees</span>\')}</td></tr>`}).join("");'
+            'document.getElementById("fbset").innerHTML=D.settings.map(s=>`<button type="button" role="radio" aria-checked="${s.setting===sel}" data-fbs="${s.setting}"><b>${s.setting}. ${nm(s)}</b><small>${e(s.rule)}</small>'
+            '<span class="m"><b>${D.agree[s.setting]}</b> of ${D.labeled} rep answers agree · <b>${s.pass_n}</b> of ${D.total} pass Timely</span></button>`).join("");}'
+            'document.addEventListener("click",ev=>{const b=ev.target.closest("[data-fbs]");if(b){sel=+b.dataset.fbs;draw();}});note();draw();}</script></section>\n')
+
+
 def gtm_page(date):
     import glob
     found = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "gtm-decisions.json")) if x.split(os.sep)[-2] <= date)
@@ -1119,7 +1169,7 @@ def gtm_page(date):
     rel = os.path.relpath(src, ROOT)
     return (f"<style>{GTM_CSS}</style>\n"
             f'<header class="mhead"><div class="mh-l"><h1>GTM Strategist</h1><p>Ryan’s page, shared with Ron for the HubSpot Implementation list. Lists as of {e(as_of)}{"" if as_of == date else " (not refreshed today)"} ({e(rel)}).</p></div></header>\n'
-            + rough_size_section(date) +
+            + feedback_section(date) + rough_size_section(date) +
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'

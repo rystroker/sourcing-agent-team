@@ -204,6 +204,16 @@
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Gracepoint_Homes",
+   "at": "2026-12-17T18:55:01.191Z",
+   "builder": "Gracepoint Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-17T18:55:01.191Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-17T19:07:40Z"
+  },
+  {
    "id": "Heaven_Dream_Homes",
    "builder": "Heaven Dream Homes",
    "by": "claude-suggested",
@@ -332,11 +342,13 @@
   },
   {
    "id": "Massengill_Design-Build",
-   "at": "2026-12-03T18:30:00Z",
+   "at": "2026-12-17T18:55:01.191Z",
    "builder": "Massengill Design-Build",
-   "by": "claude-on-ryan",
-   "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Mike",
+   "released_at": "2026-12-17T18:55:01.191Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "skip_reason": "not offered by the gate engine (allocated: past (mike)); not added"
   },
   {
    "id": "NEW_HOME_INC",
@@ -478,6 +490,16 @@
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Risewell_Homes",
+   "at": "2026-12-17T18:55:01.191Z",
+   "builder": "Risewell Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-17T18:55:01.191Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-17T19:07:40Z"
+  },
+  {
    "id": "RiverWILD",
    "at": "2026-12-03T18:30:00Z",
    "builder": "RiverWILD",
@@ -507,6 +529,16 @@
    "released_at": "2026-12-07T20:54:26.816Z",
    "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
    "requeued": "2026-12-14: Ryan's rule, engaged with no rep owner goes to the Rough (was skipped 2026-12-07: HubSpot Engaged, owner departed)"
+  },
+  {
+   "id": "Rockhaven_Homes",
+   "at": "2026-12-17T18:55:01.191Z",
+   "builder": "Rockhaven Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-17T18:55:01.191Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-17T19:07:40Z"
   },
   {
    "id": "SHAIL_CONSTRUCTION",
