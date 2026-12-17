@@ -1,41 +1,43 @@
 {
 "date": "2026-12-17",
-"built_at": "2026-12-17T22:43:42Z",
+"built_at": "2026-12-17T22:56:50Z",
 "rules_hash": "7c9c0534394d",
 "mode": "live",
 "leads": 803,
 "steps": {
-"held: timely": 425,
-"held: homebuilder": 142,
-"held: entity_named": 63,
+"held: timely": 412,
+"held: homebuilder": 139,
+"held: project": 64,
+"held: entity_named": 58,
 "held: address": 55,
-"held: project": 54,
-"your approval": 18,
+"your approval": 19,
 "held: not_financed": 16,
 "held: allocated": 11,
+"waiting on homebuilder": 7,
 "waiting on homebuilder, not_financed": 7,
-"waiting on homebuilder": 5,
+"waiting on homebuilder, theirs": 5,
+"waiting on not_financed": 4,
 "Pool": 3,
 "Needs HubSpot": 2,
-"waiting on not_financed": 2
+"waiting on theirs": 1
 },
 "by_gate": {
 "entity_named": {
-"pass": 740,
-"held": 63
+"pass": 745,
+"held": 58
 },
 "address": {
 "pass": 735,
 "held": 68
 },
 "timely": {
-"pass": 347,
-"held": 456
+"pass": 360,
+"held": 443
 },
 "homebuilder": {
-"held": 272,
-"pass": 367,
-"flag": 164
+"held": 264,
+"pass": 369,
+"flag": 170
 },
 "project": {
 "pass": 580,
@@ -43,28 +45,28 @@
 "flag": 12
 },
 "not_financed": {
-"pass": 312,
-"flag": 89,
-"held": 402
+"pass": 313,
+"flag": 91,
+"held": 399
 },
 "theirs": {
-"flag": 251,
-"pass": 548,
-"held": 4
+"flag": 257,
+"pass": 543,
+"held": 3
 },
 "contact_on_file": {
 "flag": 450,
 "pass": 353
 },
 "paid_lookup": {
-"n/a": 799,
-"pass": 3,
+"n/a": 798,
+"pass": 4,
 "flag": 1
 },
 "approval": {
-"n/a": 768,
+"n/a": 767,
 "pass": 6,
-"wait": 29
+"wait": 30
 },
 "hubspot": {
 "n/a": 797,
@@ -631,10 +633,10 @@
 "id": "pi_raleigh:11438128",
 "builder": "TLM Properties of NC LLC",
 "project": "LAKEN RIDGE (PRELIM/A)",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, theirs",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "theirs": "no exact parcel: 17 TATER LN LILLINGTON, NC 27546",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -652,8 +654,8 @@
 "why": "in the window, 42 days to typical first permit"
 },
 "homebuilder": {
-"result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"result": "flag",
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -673,11 +675,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "waits until every gate passes: homebuilder, theirs"
 },
 "approval": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -904,7 +906,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "not_financed": "loan check loan intel"
 },
 "gates": {
@@ -922,7 +924,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -972,7 +974,7 @@
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"theirs": "parcel owner not on record not tied to the builder",
+"theirs": "no exact parcel: 5405 WILEY RD, HOUSTON, TX 77016",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1002,7 +1004,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "parcel owner not on record not tied to the builder"
+"why": "no exact parcel: 5405 WILEY RD, HOUSTON, TX 77016"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1037,10 +1039,11 @@
 "builder": "Mesa Vieyra Enterprise LLC",
 "project": "Toliver Street Townhomes",
 "step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "product or stage to confirm",
+"theirs": "no exact parcel: 3529 TOLIVER ST, HOUSTON, TX 77093",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1069,8 +1072,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "pass",
-"why": "parcel owner MESA VIEYRA ENTERPRISE LLC is the builder (registry)"
+"result": "flag",
+"why": "no exact parcel: 3529 TOLIVER ST, HOUSTON, TX 77093"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1511,7 +1514,7 @@
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 850 SHILLINGTON DR, KATY, TX 77450",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1541,7 +1544,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 850 SHILLINGTON DR, KATY, TX 77450"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1779,10 +1782,11 @@
 "id": "pi:10025647",
 "builder": "AZ Homes LLC (Mohammad Albitar)",
 "project": "MDA Development",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, theirs",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"theirs": "no exact parcel: 1448 W 25TH ST, HOUSTON, TX 77008",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1799,8 +1803,8 @@
 "why": "13 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"result": "flag",
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -1811,8 +1815,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "pass",
-"why": "Keenan's plat: owner matches the builder"
+"result": "flag",
+"why": "no exact parcel: 1448 W 25TH ST, HOUSTON, TX 77008"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1820,11 +1824,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "waits until every gate passes: homebuilder, theirs"
 },
 "approval": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -1915,7 +1919,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: near 14409 MAELINE ST, HOUSTON, TX 77039",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -1935,7 +1939,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -2189,7 +2193,7 @@
 "timely": "plat 17 months old, nothing started",
 "homebuilder": "web: web lookup: no website found",
 "project": "product or stage to confirm",
-"theirs": "address check not run yet"
+"theirs": "no exact parcel: 832 & 836 Kathryn Dr SE, Concord, NC"
 },
 "gates": {
 "entity_named": {
@@ -2218,7 +2222,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 832 & 836 Kathryn Dr SE, Concord, NC"
 },
 "contact_on_file": {
 "result": "pass",
@@ -2529,7 +2533,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "2 lots, under 5",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 9703 GREENRIDGE VIEW DR, WILLIS, TX 77318",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2559,7 +2563,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 9703 GREENRIDGE VIEW DR, WILLIS, TX 77318"
 },
 "contact_on_file": {
 "result": "flag",
@@ -2663,7 +2667,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "not_financed": "loan check loan intel",
 "theirs": "no exact parcel: COUNTY ROAD 330, GRANGER, TX 76530 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -2683,7 +2687,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -2797,11 +2801,10 @@
 "id": "pi:10313421",
 "builder": "Imagination Homes LLC",
 "project": "Magnolia Springs Sec 11",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on theirs",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"theirs": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder",
+"theirs": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2818,8 +2821,8 @@
 "why": "plat in review 2026-09-03 (review date equals the filing date: confirm with Keenan), recording est. 2026-09-27: in the window, 39 days to typical first permit"
 },
 "homebuilder": {
-"result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -2831,7 +2834,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder"
+"why": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316"
 },
 "contact_on_file": {
 "result": "flag",
@@ -2839,11 +2842,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "waits until every gate passes: theirs"
 },
 "approval": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -3005,7 +3008,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "theirs": "parcel owner PATRICK DREWS & AMY DREWS not tied to the builder"
 },
 "gates": {
@@ -3023,7 +3026,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -3410,29 +3413,28 @@
 "id": "pi_raleigh:24075137",
 "builder": "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC",
 "project": "Shaw Ridge III",
-"step": "held: entity_named",
-"sig": "entity_namedx address+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"entity_named": "no company named (returns when a lot deed records the buyer)",
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "builder not confirmed: no evidence yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
-"result": "held",
-"why": "no company named (returns when a lot deed records the buyer)"
+"result": "pass",
+"why": "named: TPG AG EHC III MULTI STATE 6 LLC"
 },
 "address": {
 "result": "pass",
-"why": "1402 DOC NICHOLS RD, Durham County, NC · FLAG address not at site: the parcel is 0.5 km from the site's lat/long (loan and parcel use the map area)"
+"why": "1402 DOC NICHOLS RD, Durham County, NC"
 },
 "timely": {
 "result": "pass",
 "why": "plan approved 2026-11-17 (30 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"result": "flag",
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3444,7 +3446,7 @@
 },
 "theirs": {
 "result": "pass",
-"why": "parcel owner CAPITAL PROPERTIES OF RALEIGH IV LLC is the builder (registry)"
+"why": "parcel owner TPG AG EHC III MULTI STATE 6 LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3452,11 +3454,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -3479,10 +3481,11 @@
 "builder": "Modern Real Estate Holdings (Fowler family)",
 "project": "1212 University Drive",
 "step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record (search done; returns when the filing changes)",
+"theirs": "no exact parcel: 1204 UNIVERSITY DR, Durham County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3500,7 +3503,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -3511,8 +3514,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "pass",
-"why": "parcel owner MODERN REAL ESTATE HOLDINGS LLC is the builder (registry)"
+"result": "flag",
+"why": "no exact parcel: 1204 UNIVERSITY DR, Durham County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4433,7 +4436,7 @@
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"theirs": "parcel owner MECLAND LLC not tied to the builder",
+"theirs": "no exact parcel: 443 INFINITY RD, Durham County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4463,7 +4466,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "parcel owner MECLAND LLC not tied to the builder"
+"why": "no exact parcel: 443 INFINITY RD, Durham County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5182,10 +5185,9 @@
 "id": "pi:11510688",
 "builder": "Wan Bridge",
 "project": "BELLAIRE TOWNHOMES",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: Mason RD, Richmond, TX 77407 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -5204,8 +5206,8 @@
 "why": "plan approved 2026-08-07 (132 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"result": "pass",
+"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -5225,11 +5227,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -5728,7 +5730,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
 "theirs": "no exact parcel: near 221 BISHOP BLVD, HUTTO, TX 78634",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5747,7 +5749,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -6134,10 +6136,10 @@
 "id": "pi_raleigh:24075060",
 "builder": "Hillandale Partners LLC (James Anthony)",
 "project": "Hillandale Partners Assemblage",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, theirs",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "theirs": "no exact parcel: 2000 CRADOCK WAY, Durham County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6155,8 +6157,8 @@
 "why": "plan approved 2026-06-11 (189 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"result": "flag",
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -6176,11 +6178,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "waits until every gate passes: homebuilder, theirs"
 },
 "approval": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -6679,7 +6681,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "not_financed": "loan check loan intel",
-"theirs": "parcel owner ESTATE OF BARBARA BOBO ARNOLD DECEASED not tied to the builder",
+"theirs": "no exact parcel: 4141 ALMEDA GENOA RD, HOUSTON, TX 77048",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6709,7 +6711,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "parcel owner ESTATE OF BARBARA BOBO ARNOLD DECEASED not tied to the builder"
+"why": "no exact parcel: 4141 ALMEDA GENOA RD, HOUSTON, TX 77048"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6814,7 +6816,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6832,7 +6834,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -6949,7 +6951,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6968,7 +6970,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -7017,7 +7019,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -7036,7 +7038,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -7358,7 +7360,7 @@
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
 "not_financed": "loan check loan intel",
-"theirs": "parcel owner BONITA GRAND HOLDINGS QUALIFIED OPPORTUNITY FUND INC not tied to the builder",
+"theirs": "no exact parcel: 15 LIVE OAK ALY, HOUSTON, TX 77003",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7388,7 +7390,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "parcel owner BONITA GRAND HOLDINGS QUALIFIED OPPORTUNITY FUND INC not tied to the builder"
+"why": "no exact parcel: 15 LIVE OAK ALY, HOUSTON, TX 77003"
 },
 "contact_on_file": {
 "result": "flag",
@@ -7693,10 +7695,10 @@
 "id": "pi:10026586",
 "builder": "JG Hollins Investment Inc (plat owner)",
 "project": "Esther Residences Square",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, theirs",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "theirs": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -7714,8 +7716,8 @@
 "why": "opens 2027-01-04"
 },
 "homebuilder": {
-"result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"result": "flag",
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -7735,11 +7737,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "waits until every gate passes: homebuilder, theirs"
 },
 "approval": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -7762,11 +7764,12 @@
 "builder": "Carolinas Properties (Mukesh Guntaka)",
 "project": "Rayna Springs - RTAP",
 "step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed? theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan check unclear"
+"not_financed": "loan check unclear",
+"theirs": "no exact parcel: 10227 MOORES CHAPEL RD CHARLOTTE, NC"
 },
 "gates": {
 "entity_named": {
@@ -7794,8 +7797,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "pass",
-"why": "parcel owner RAYNA PROPERTIES LLC is the builder (registry)"
+"result": "flag",
+"why": "no exact parcel: 10227 MOORES CHAPEL RD CHARLOTTE, NC"
 },
 "contact_on_file": {
 "result": "pass",
@@ -7829,11 +7832,11 @@
 "id": "pi:10019126",
 "builder": "ZC Estates LLC (Daniel Zairick)",
 "project": "Escatta",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, theirs",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"theirs": "parcel owner not on record not tied to the builder",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"theirs": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7850,8 +7853,8 @@
 "why": "in the window, 80 days to typical approval"
 },
 "homebuilder": {
-"result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"result": "flag",
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -7863,7 +7866,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "parcel owner not on record not tied to the builder"
+"why": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076"
 },
 "contact_on_file": {
 "result": "flag",
@@ -7871,11 +7874,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "waits until every gate passes: homebuilder, theirs"
 },
 "approval": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -7900,7 +7903,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: near 6310 PARK SOUTH DR CHARLOTTE, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -7920,7 +7923,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -8036,7 +8039,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record (search done; returns when the filing changes)",
 "not_financed": "loan check loan intel",
 "theirs": "no exact parcel: SIERRA RD, York County, SC (no house number)",
@@ -8057,7 +8060,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -8241,7 +8244,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8259,7 +8262,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -8782,10 +8785,11 @@
 "builder": "Norman Merritt Investments LLC",
 "project": "2500000013 Norman Merritt Investments - Sutton Springs Rd",
 "step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
+"theirs": "no exact parcel: 581 SUTTON SPRING RD, York County, SC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8814,8 +8818,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "pass",
-"why": "parcel owner NORMAN MERRITT INVESTMENTS LLC is the builder (registry)"
+"result": "flag",
+"why": "no exact parcel: 581 SUTTON SPRING RD, York County, SC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -9602,7 +9606,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -9621,7 +9625,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -9875,7 +9879,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -9893,7 +9897,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -10214,7 +10218,7 @@
 "step": "held: homebuilder",
 "sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed? theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check not checked"
 },
@@ -10233,7 +10237,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "builder not confirmed (research done; returns when the filing changes)"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -10280,11 +10284,12 @@
 "builder": "Ujenzi Partners",
 "project": "6213 Freedom Drive",
 "step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed? theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan check unclear"
+"not_financed": "loan check unclear",
+"theirs": "no exact parcel: 6205 FREEDOM DR CHARLOTTE, NC"
 },
 "gates": {
 "entity_named": {
@@ -10312,8 +10317,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "pass",
-"why": "parcel owner UJENZI PARTNERS LLC is the builder (registry)"
+"result": "flag",
+"why": "no exact parcel: 6205 FREEDOM DR CHARLOTTE, NC"
 },
 "contact_on_file": {
 "result": "pass",
@@ -10758,7 +10763,7 @@
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 5735 Van Steinberg RD, East Bernard, TX 77435",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -10788,7 +10793,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 5735 Van Steinberg RD, East Bernard, TX 77435"
 },
 "contact_on_file": {
 "result": "flag",
@@ -10965,7 +10970,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "4 lots, under 5",
-"theirs": "address check not run yet"
+"theirs": "no exact parcel: 1026 Tennessee St, Kannapolis, NC"
 },
 "gates": {
 "entity_named": {
@@ -10994,7 +10999,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 1026 Tennessee St, Kannapolis, NC"
 },
 "contact_on_file": {
 "result": "pass",
@@ -12681,11 +12686,11 @@
 "builder": "Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)",
 "project": "120 Broadway Townhomes-Correction",
 "step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirsx contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"theirs": "parcel owner NORTH & BROADWAY TOWNHOMES OWNERS ASSN INC bought on 2026-08-24, after the filing (2026-08-18), not tied to the builder"
+"theirs": "no exact parcel: 710 NORTH ST, Durham County, NC"
 },
 "gates": {
 "entity_named": {
@@ -12713,8 +12718,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "held",
-"why": "parcel owner NORTH & BROADWAY TOWNHOMES OWNERS ASSN INC bought on 2026-08-24, after the filing (2026-08-18), not tied to the builder"
+"result": "flag",
+"why": "no exact parcel: 710 NORTH ST, Durham County, NC"
 },
 "contact_on_file": {
 "result": "pass",
@@ -14068,7 +14073,7 @@
 "homebuilder": "web: web lookup: no website found",
 "project": "not a home-building project (project name)",
 "not_financed": "loan check unclear",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 3419 TRAILMOBILE DR, HOUSTON, TX 77013",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -14098,7 +14103,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 3419 TRAILMOBILE DR, HOUSTON, TX 77013"
 },
 "contact_on_file": {
 "result": "flag",
@@ -14272,7 +14277,7 @@
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 6740 DEL RIO ST, HOUSTON, TX 77021",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -14302,7 +14307,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 6740 DEL RIO ST, HOUSTON, TX 77021"
 },
 "contact_on_file": {
 "result": "flag",
@@ -15858,7 +15863,7 @@
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 10401 BUR OAK DR, Mecklenburg County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -15888,7 +15893,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 10401 BUR OAK DR, Mecklenburg County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -15927,7 +15932,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "project not named",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 604 AVERETTE RD, Wake County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -15957,7 +15962,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 604 AVERETTE RD, Wake County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -16616,18 +16621,17 @@
 "id": "pi:1650754",
 "builder": "",
 "project": "Newell Townhome RTAP",
-"step": "held: entity_named",
-"sig": "entity_namedx address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner Newell Presbyterian Church not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
-"result": "held",
-"why": "no company named (returns when a lot deed records the buyer)"
+"result": "pass",
+"why": "named: Newell Presbyterian Church"
 },
 "address": {
 "result": "pass",
@@ -16651,7 +16655,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner Newell Presbyterian Church not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -16659,11 +16663,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -16893,18 +16897,17 @@
 "id": "pi:1651440",
 "builder": "",
 "project": "William's Reserve Subdivision",
-"step": "held: entity_named",
-"sig": "entity_namedx address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner family revocable trust (adjacent parcels) not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
-"result": "held",
-"why": "no company named (returns when a lot deed records the buyer)"
+"result": "pass",
+"why": "named: family revocable trust (adjacent parcels)"
 },
 "address": {
 "result": "pass",
@@ -16928,7 +16931,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner family revocable trust (adjacent parcels) not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -16936,11 +16939,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -17036,7 +17039,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "not a home-building project (project name)",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 5628 ANDERSON RD CHARLOTTE, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -17066,7 +17069,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 5628 ANDERSON RD CHARLOTTE, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -17303,19 +17306,18 @@
 "id": "pi:1980333",
 "builder": "",
 "project": "Melvin Graham Matthews Landing",
-"step": "held: entity_named",
-"sig": "entity_namedx address+ timely+ homebuilderx project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
 "not_financed": "loan check not checked",
-"theirs": "address check not run yet",
+"theirs": "parcel owner family irrevocable trust (name withheld) not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
-"result": "held",
-"why": "no company named (returns when a lot deed records the buyer)"
+"result": "pass",
+"why": "named: family irrevocable trust (name withheld)"
 },
 "address": {
 "result": "pass",
@@ -17339,7 +17341,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner family irrevocable trust (name withheld) not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -17347,11 +17349,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -17723,7 +17725,7 @@
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 3812 MOORELAND FARMS RD CHARLOTTE, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -17753,7 +17755,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 3812 MOORELAND FARMS RD CHARLOTTE, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -18550,7 +18552,7 @@
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 7201 MT HOLLY-HUNTERSVILLE RD, Mecklenburg County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -18580,7 +18582,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 7201 MT HOLLY-HUNTERSVILLE RD, Mecklenburg County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -18690,7 +18692,7 @@
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 4316 SHOPTON RD, Mecklenburg County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -18720,7 +18722,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 4316 SHOPTON RD, Mecklenburg County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -19584,18 +19586,17 @@
 "id": "pi:1649934",
 "builder": "",
 "project": "Stonyford Duplexes",
-"step": "held: entity_named",
-"sig": "entity_namedx address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner SHRI GROUP LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
-"result": "held",
-"why": "no company named (returns when a lot deed records the buyer)"
+"result": "pass",
+"why": "named: SHRI GROUP LLC"
 },
 "address": {
 "result": "pass",
@@ -19619,7 +19620,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner SHRI GROUP LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -19627,11 +19628,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -20412,12 +20413,11 @@
 "builder": "Houston Business Development Inc",
 "project": "Serenity Palm",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilderx projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilderx projectx not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
-"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"theirs": "address check not run yet"
+"homebuilder": "web: web lookup: not a homebuilder",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
 "gates": {
 "entity_named": {
@@ -20434,7 +20434,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+"why": "web: web lookup: not a homebuilder"
 },
 "project": {
 "result": "held",
@@ -20445,8 +20445,8 @@
 "why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -20761,7 +20761,7 @@
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: Moody RD, Needville, TX 77461 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -20791,7 +20791,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: Moody RD, Needville, TX 77461 (no house number)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -23058,8 +23058,8 @@
 "id": "pl:S-37119-00634|Classica Homes",
 "builder": "Classica Homes",
 "project": "ENCLAVE AT MCKEE",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37119-00634",
 "metro": "Charlotte",
@@ -23071,7 +23071,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "stalled on the county record",
 "project": "4 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
@@ -23085,8 +23084,8 @@
 "why": "coordinates only: 35.07234, -80.75058"
 },
 "timely": {
-"result": "held",
-"why": "stalled on the county record"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-08-26 (was: stalled on the county record)"
 },
 "homebuilder": {
 "result": "pass",
@@ -23110,11 +23109,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -25106,8 +25105,8 @@
 "id": "pl:S-48201-00982|LEGION CUSTOM HOME BUILDERS LLC",
 "builder": "LEGION CUSTOM HOME BUILDERS LLC",
 "project": "Highland Gardens",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48201-00982",
 "metro": "Houston",
@@ -25119,7 +25118,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "stalled on the county record",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "4 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -25135,8 +25133,8 @@
 "why": "6507 OLD OLIVE TREE DR, HOUSTON, TX 77091"
 },
 "timely": {
-"result": "held",
-"why": "stalled on the county record"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-08-27 (was: stalled on the county record)"
 },
 "homebuilder": {
 "result": "flag",
@@ -25160,11 +25158,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -28056,8 +28054,8 @@
 "id": "pl:S-37101-10063|ICG Homes, LLC",
 "builder": "ICG Homes, LLC",
 "project": "Earp Farm South Ph 1",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10063",
 "metro": "Raleigh",
@@ -28069,7 +28067,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "project": "4 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
@@ -28083,8 +28080,8 @@
 "why": "coordinates only: 35.64888, -78.31261"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-12-01 (was: no date on record)"
 },
 "homebuilder": {
 "result": "pass",
@@ -28108,11 +28105,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -28132,8 +28129,8 @@
 "id": "pl:S-37101-10063|Ken Harvey Homes, L.L.C.",
 "builder": "Ken Harvey Homes, L.L.C.",
 "project": "Earp Farm South Ph 1",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10063",
 "metro": "Raleigh",
@@ -28145,7 +28142,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "project": "4 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
@@ -28159,8 +28155,8 @@
 "why": "coordinates only: 35.64888, -78.31261"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-11-30 (was: no date on record)"
 },
 "homebuilder": {
 "result": "pass",
@@ -28184,11 +28180,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -28286,8 +28282,8 @@
 "id": "pl:S-37101-10148|CATES BUILDING INC",
 "builder": "CATES BUILDING INC",
 "project": "Maggie Way Ph 3C",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10148",
 "metro": "Raleigh",
@@ -28299,8 +28295,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"timely": "no date on record",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"not_financed": "loan check loan intel",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -28313,8 +28308,8 @@
 "why": "coordinates only: 35.73887, -78.36607"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-10-27 (was: no date on record)"
 },
 "homebuilder": {
 "result": "pass",
@@ -28325,8 +28320,8 @@
 "why": "6 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "flag",
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "pass",
@@ -28338,11 +28333,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "waits until every gate passes: not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -28820,8 +28815,8 @@
 "id": "pl:S-37101-10209|Crosswind Custom Homes, Inc",
 "builder": "Crosswind Custom Homes, Inc",
 "project": "The Peninsula At Cattail Ph 1",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10209",
 "metro": "Raleigh",
@@ -28833,7 +28828,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "stalled on the county record",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "2 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -28849,8 +28843,8 @@
 "why": "coordinates only: 35.68079, -78.27709"
 },
 "timely": {
-"result": "held",
-"why": "stalled on the county record"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-12-09 (was: stalled on the county record)"
 },
 "homebuilder": {
 "result": "flag",
@@ -28874,11 +28868,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -29431,8 +29425,8 @@
 "id": "pl:S-37183-10063|Upright Builders",
 "builder": "Upright Builders",
 "project": "Montvale",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37183-10063",
 "metro": "Raleigh",
@@ -29444,7 +29438,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"timely": "stalled on the county record (Project (subdivided) / Stalled)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -29457,8 +29450,8 @@
 "why": "1028 MONTVALE RIDGE DR"
 },
 "timely": {
-"result": "held",
-"why": "stalled on the county record (Project (subdivided) / Stalled)"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-08-11 (was: stalled on the county record (Project (subdivided) / Stalled))"
 },
 "homebuilder": {
 "result": "pass",
@@ -29481,12 +29474,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "held at timely"
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
-"result": "n/a",
-"why": "held at timely"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -29580,8 +29573,8 @@
 "id": "pl:S-13117-00104|David Patterson Homes",
 "builder": "David Patterson Homes",
 "project": "Aspen Grove",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-13117-00104",
 "metro": "Atlanta",
@@ -29593,7 +29586,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "plat 14 months old, nothing started",
 "project": "4 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -29608,8 +29600,8 @@
 "why": "5705 GOLDLEAF TRL"
 },
 "timely": {
-"result": "held",
-"why": "plat 14 months old, nothing started"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-08-13 (was: plat 14 months old, nothing started)"
 },
 "homebuilder": {
 "result": "pass",
@@ -29633,11 +29625,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -29961,8 +29953,8 @@
 "id": "pl:S-37119-01256|Classica Homes",
 "builder": "Classica Homes",
 "project": "Matthews",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37119-01256",
 "metro": "Charlotte",
@@ -29974,7 +29966,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "stalled on the county record",
 "project": "4 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
@@ -29988,8 +29979,8 @@
 "why": "335 BUBBLING WELL RD MATTHEWS NC"
 },
 "timely": {
-"result": "held",
-"why": "stalled on the county record"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-08-26 (was: stalled on the county record)"
 },
 "homebuilder": {
 "result": "pass",
@@ -30013,11 +30004,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -31122,7 +31113,7 @@
 },
 "timely": {
 "result": "pass",
-"why": "active on the county record: loan 2026-10-02 (was: stalled on the county record (Project (subdivided) / Stalled))"
+"why": "active on the county record: lot purchase 2026-10-23 (was: stalled on the county record (Project (subdivided) / Stalled))"
 },
 "homebuilder": {
 "result": "held",
@@ -33137,8 +33128,8 @@
 "id": "pl:S-37101-10210|HOMES BY DICKERSON INC",
 "builder": "HOMES BY DICKERSON INC",
 "project": "The Peninsula At Cattail Ph 2",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10210",
 "metro": "Raleigh",
@@ -33150,8 +33141,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"timely": "no date on record",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"not_financed": "loan check loan intel",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -33164,8 +33154,8 @@
 "why": "coordinates only: 35.68483, -78.27931"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-12-01 (was: no date on record)"
 },
 "homebuilder": {
 "result": "pass",
@@ -33176,8 +33166,8 @@
 "why": "10 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "flag",
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "pass",
@@ -33189,11 +33179,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "waits until every gate passes: not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -33213,8 +33203,8 @@
 "id": "pl:S-37101-10210|ROYALTY HOMES INC",
 "builder": "ROYALTY HOMES INC",
 "project": "The Peninsula At Cattail Ph 2",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10210",
 "metro": "Raleigh",
@@ -33226,7 +33216,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "project": "2 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -33241,8 +33230,8 @@
 "why": "coordinates only: 35.68483, -78.27931"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-10-19 (was: no date on record)"
 },
 "homebuilder": {
 "result": "pass",
@@ -33266,11 +33255,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -33290,8 +33279,8 @@
 "id": "pl:S-37183-35105|RAYNOR BUILDERS, INC",
 "builder": "RAYNOR BUILDERS, INC",
 "project": "Aunset Hills Extension Lts 1-3",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37183-35105",
 "metro": "Raleigh",
@@ -33303,7 +33292,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "stalled on the county record",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "3 lots (buy box 5+)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -33318,8 +33306,8 @@
 "why": "2907 CHURCHILL RD"
 },
 "timely": {
-"result": "held",
-"why": "stalled on the county record"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-06-01 (was: stalled on the county record)"
 },
 "homebuilder": {
 "result": "flag",
@@ -33343,11 +33331,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -33668,8 +33656,8 @@
 "id": "pl:S-13117-00026|WD Thomas Homes",
 "builder": "WD Thomas Homes",
 "project": "Wild Rose",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-13117-00026",
 "metro": "Atlanta",
@@ -33681,9 +33669,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"timely": "stalled on the county record (Project (subdivided) / Stalled)",
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -33696,8 +33682,8 @@
 "why": "5990 CRESCENT MOON RDG"
 },
 "timely": {
-"result": "held",
-"why": "stalled on the county record (Project (subdivided) / Stalled)"
+"result": "pass",
+"why": "active on the county record: lot purchase 2026-03-06 (was: stalled on the county record (Project (subdivided) / Stalled))"
 },
 "homebuilder": {
 "result": "flag",
@@ -33708,8 +33694,8 @@
 "why": "12 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -33721,11 +33707,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",

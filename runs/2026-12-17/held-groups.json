@@ -39,7 +39,6 @@
   "none": "Stays held"
  },
  "source_labels": {
-  "keenan": "Keenan adds it to his sheet",
   "county": "Look up the county filing",
   "elementix": "Elementix deed or loan search",
   "web": "Web search on the builder",
@@ -1226,8 +1225,7 @@
      "who": "none",
      "missing": "A newer filing or status change",
      "sources": [
-      "county",
-      "keenan"
+      "county"
      ],
      "rows": [
       {
@@ -2631,8 +2629,7 @@
      "who": "none",
      "missing": "A new filing for this builder inside its window",
      "sources": [
-      "county",
-      "keenan"
+      "county"
      ],
      "rows": [
       {
@@ -3640,7 +3637,6 @@
      "who": "none",
      "missing": "Lots not yet permitted or sold (permit counts run low)",
      "sources": [
-      "keenan",
       "elementix"
      ],
      "rows": [
@@ -4614,7 +4610,6 @@
      "who": "none",
      "missing": "Lots still unbuilt",
      "sources": [
-      "keenan",
       "county"
      ],
      "rows": [
@@ -7172,7 +7167,6 @@
      "who": "keenan",
      "missing": "Which source is right",
      "sources": [
-      "keenan",
       "web"
      ],
      "rows": [
@@ -7327,7 +7321,6 @@
      "who": "keenan",
      "missing": "The builder's name",
      "sources": [
-      "keenan",
       "county"
      ],
      "rows": [
@@ -7705,8 +7698,7 @@
      "who": "keenan",
      "missing": "The lot count",
      "sources": [
-      "county",
-      "keenan"
+      "county"
      ],
      "rows": [
       {
@@ -7990,7 +7982,6 @@
      "who": "keenan",
      "missing": "The project name",
      "sources": [
-      "keenan",
       "county"
      ],
      "rows": [

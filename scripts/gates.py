@@ -566,6 +566,28 @@ def pl_lead(r, c, today=None, plat_on=None):
             "prioritizer": (c or {}).get("status", "") + (f": {drop}" if drop else "")}
 
 
+FINDINGS = os.path.join(ROOT, "data", "verify", "held-findings.csv")
+
+
+def held_findings():
+    """{project id: row} from data/verify/held-findings.csv: Elementix findings on held projects (Ryan, 2026-12-17: "run all
+    350 Elementix ... searches now"). Company names, counts and dates only; never a person's name, phone or email."""
+    return {r["id"]: r for r in csv.DictReader(open(FINDINGS, encoding="utf-8"))} if os.path.exists(FINDINGS) else {}
+
+
+def overlay_findings(r, f):
+    """Keenan's row with a newer dated lot purchase or first lot deed from Elementix filled in (the gate reads the newest
+    dated activity; D-065). A finding never removes or backdates what Keenan's sheet holds."""
+    if not f:
+        return r
+    out = dict(r)
+    for k in ("latest_lot_purchase_on", "first_lot_deed_on"):
+        v = (f.get(k) or "").strip()[:10]
+        if re.match(r"\d{4}-\d{2}-\d{2}$", v) and v > ((out.get(k) or "").strip()[:10] if re.match(r"\d{4}", out.get(k) or "") else ""):
+            out[k] = v
+    return out
+
+
 def pl_loan_screens(date):
     """{site_code|builder: decisions-loan.csv row} from runs/<date>/decisions-loan.csv (the loan screen's one record)."""
     p = os.path.join(ROOT, "runs", date, "decisions-loan.csv")
@@ -593,8 +615,9 @@ def pl_results(date, APR, src=None):
     2026-12-17 it was always "not run", so no Projects & land row could ever pass it."""
     import datetime as dt, facts as F
     today, plat_on = dt.date.fromisoformat(date), F.plat_dates()
-    LS, xs = pl_loan_screens(date), []
+    LS, xs, HF = pl_loan_screens(date), [], held_findings()
     for r, c in pl_rows(date):
+        r = overlay_findings(r, HF.get(pl_id(r)))
         x = pl_lead(r, c, today, plat_on)
         g = pl_loan_gate(r, LS.get(f"{(r.get('site_code') or '').strip()}|{r['builder'].strip()}"))
         if g:
@@ -628,8 +651,13 @@ def run(date, write=True):
                "hubspot_missing": (HSM.get(x["id"], ["not read back yet"]) if x["id"] in APR else None),
                "owner_set": False, "theirs_holds": VR.AC["fail_holds"]}
         cx = CONS.get(x["id"].split(";")[0]) or {}
-        ctx["entity_names"] = [cx.get("builder_entity", ""), cx.get("land_deed_buyer", ""), cx.get("plat_pdf_owner", "") or r.get("plat_owner", "")]
-        ctx["location"] = best_location((x.get("address") or r.get("address", ""), "", ""), (cx.get("address", ""), cx.get("lat", ""), cx.get("lon", "")))
+        fx = FS.get(x["id"]) or {}
+        # Ryan, 2026-12-17 ("run all 350 Elementix ... searches now"): a company that owns the site on the county record
+        # (Elementix parcel owner, verify facts) names the filing; an individual owner does not
+        ctx["entity_names"] = [cx.get("builder_entity", ""), cx.get("land_deed_buyer", ""), cx.get("plat_pdf_owner", "") or r.get("plat_owner", ""),
+                               fx.get("owner_name", "") if (fx.get("owner_type") or "").strip().lower() not in ("", "individual", "person") else ""]
+        ctx["location"] = best_location((x.get("address") or r.get("address", ""), "", ""), (cx.get("address", ""), cx.get("lat", ""), cx.get("lon", "")),
+                                        (fx.get("parcel_address", ""), fx.get("parcel_lat", ""), fx.get("parcel_lon", "")))
         ctx["rep_site_known"] = rep_site_known(date, x.get("builder", ""), x.get("project", ""), r.get("hubspot_id") or "")
         f_ = FS.get(x["id"]) or {}
         ctx["address_flags"] = address_flags(cx.get("lat", ""), cx.get("lon", ""), cx.get("county") or x.get("county", ""), f_)
@@ -820,6 +848,8 @@ def self_test():
     assert pl_loan_gate({"county": "Harris"}, {"decision": "drop", "loan_kind": "construction", "still_open": "yes"})["result"] == "fail"
     assert pl_loan_gate({"county": "Harris"}, {"decision": "drop", "loan_kind": "lot_or_land"})["result"] == "unknown"
     assert pl_loan_gate({"county": "Wake"}, None)["result"] == "pass"
+    ov = overlay_findings({"latest_lot_purchase_on": "not yet"}, {"latest_lot_purchase_on": "2026-11-02"})
+    assert ov["latest_lot_purchase_on"] == "2026-11-02" and overlay_findings({"first_lot_deed_on": "2026-05-01"}, {"first_lot_deed_on": "2025-01-01"})["first_lot_deed_on"] == "2026-05-01"
     print("gates self-test: 49 passed")
 
 
