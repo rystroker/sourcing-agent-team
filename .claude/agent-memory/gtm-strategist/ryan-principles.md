@@ -2361,3 +2361,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-17 — Table-to-ledger fix merged
 - Ryan: "yes, merge the table-to-ledger fix"
 - Became: pool.py puts every new table project on the Project Ledger as it appears; check_run "ledger_table" fails a table row with no ledger event. The 266 Projects & land projects were recorded the same hour (894 of 894 on the ledger).
+
+## 2026-12-17 — Ledger gate-result fix merged
+- Ryan: "yes, merge the ledger fix" (after "why are only 9 qualified leads on the ledger when i'm being told 29 are qualified?")
+- Became: funnel.qualified writes every project's gate result (ranked and Projects & land too; no-builder filings under nb: ids); check_run "ledger_table" fails any gate result that is not the newest on the ledger.
