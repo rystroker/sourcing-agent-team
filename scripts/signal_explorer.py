@@ -66,7 +66,7 @@ def allocations(rough, funnel_rows, bid):
         for s in st.get("slots") or []:
             if s.get("status") not in (None, "filled", "locked") or not (s.get("builder") or "").strip():
                 continue   # an open slot has no builder: never match it (blank-builder rows read "In Mike's Rough", 2026-12-16)
-            v = ("current", rep, s.get("entered", ""))
+            v = ("current", rep, s.get("entered", ""), s.get("builder", ""), s.get("site_code") or "")
             for k in (bid(s.get("builder", "")), "sc:" + (s.get("site_code") or ""), "co:" + str(s.get("company_id") or "")):
                 if k and k not in ("sc:", "co:", "n:"):
                     cur[k] = v
@@ -80,7 +80,7 @@ def allocations(rough, funnel_rows, bid):
         if d.get("kind") not in SLOT_KINDS:
             continue
         rec = d.get("rec") or {}
-        v = ("past", e.get("rep", ""), e.get("ts", ""))
+        v = ("past", e.get("rep", ""), e.get("ts", ""), rec.get("builder", ""), rec.get("site_code") or "")
         for k in (e.get("builder_id") or bid(rec.get("builder", "")), "sc:" + (rec.get("site_code") or ""),
                   "co:" + str(rec.get("company_id") or "")):
             if k and k not in ("sc:", "co:", "n:"):
@@ -162,7 +162,7 @@ def build(leads, call_rows, gates_rows, rough, funnel_rows, bid, company, code_o
                 if k in past:
                     a = past[k]
                     break
-        kind, rep, on = a or ("none", "", "")
+        kind, rep, on, slot_b, slot_s = a or ("none", "", "", "", "")
         step = g.get("step", "")
         status = (f"In {rep.title()}'s Rough" if kind == "current" else f"Was with {rep.title()}" if kind == "past"
                   else step or ("worked (attached to a builder already with a rep)" if radar else "not scored"))
@@ -175,7 +175,7 @@ def build(leads, call_rows, gates_rows, rough, funnel_rows, bid, company, code_o
                     "rank": (cl or {}).get("rank", ""), "approve_id": g.get("id") or first["id"],
                     "lead_ids": " ".join(x["id"] for x in radar), "step": step,
                     "hold": "" if step == "Pool" else step, "gate_sig": g.get("sig", ""), "approved_at": g.get("approved_at", ""),
-                    "allocated": kind, "rep": rep, "allocated_on": on, "status": status, "gates": g.get("gates") or {},
+                    "allocated": kind, "rep": rep, "allocated_on": on, "allocated_builder": slot_b, "allocated_site": slot_s, "status": status, "gates": g.get("gates") or {},
                     "rep_status": rs, "rep_status_basis": rsb,
                     "prioritizer": next((x.get("prioritizer", "") for x in grp if x.get("prioritizer")), ""),
                     "origin": g.get("origin") or ("lead" if radar else "ranked")})

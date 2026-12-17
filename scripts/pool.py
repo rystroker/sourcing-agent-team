@@ -49,7 +49,7 @@ def build(gates_rows, resolve=None, builder_id=None):
                     "company_id": g.get("company_id") or resolve(g.get("builder", ""), ""),
                     "project": g.get("project", ""), "site_code": site, "metro": g.get("metro", ""), "lots": g.get("lots"),
                     "rank": g.get("rank", ""), "order": i, "step": g.get("step", ""),
-                    "allocated": alloc, "rep": g.get("rep", ""),
+                    "allocated": alloc, "rep": g.get("rep", ""), "allocated_builder": g.get("allocated_builder", ""), "allocated_site": g.get("allocated_site", ""),
                     "offer": "yes" if offer else "no",
                     "hold": "" if offer else (f"allocated: {alloc} ({g.get('rep', '')})" if alloc != "none" else g.get("step") or "not scored"),
                     "passes_free": bool(not held_free and contact), "free_hold": (held_free[0] if held_free else ("" if contact else "contact_on_file")),

@@ -248,6 +248,13 @@ def main():
                 continue
             _rows = _PB.get(_POOL.bid(b), [])
             _off = next((r for r in _rows if r.get("offer_builder")), None) or next((r for r in _rows if r.get("offer") == "yes"), None)
+            if not _off and str(LOADED.get(b) or "") and _et_day(LOADED.get(b)) == a.date:
+                # a re-apply (the refresh rebuilds today's Rough from yesterday's record, then re-applies today's loads): pool.json
+                # was built from the Rough before the rebuild, so this pick's own slot reads "allocated: current". Accept only
+                # that exact slot: same builder name, same rep (2026-12-16 6:42 PM refresh refused 5 released picks)
+                _own = [r for r in _rows if r.get("allocated") == "current" and r.get("rep") == tag and r.get("allocated_builder") == b]
+                _off = next((r for r in _own if r.get("allocated_site") and r.get("site_code") == r["allocated_site"]), None) \
+                    or next(iter(_own), None)   # the slot's own project (Pinnacle: Providence Road, not Bluffton Park)
             if not _off:
                 _h = next((r.get("hold") for r in _rows if r.get("hold")), "no engine row (not on the Radar or the call list)")
                 problems.append(f"{b}: not offered by the gate engine ({_h}); not added")
