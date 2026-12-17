@@ -1,8 +1,8 @@
 {
  "date": "2026-12-17",
  "ranking": {
-  "rows_old": 7900,
-  "rows_new": 7900,
+  "rows_old": 7903,
+  "rows_new": 7903,
   "only_old": 0,
   "only_new": 0,
   "status_moves": {},
@@ -17,8 +17,8 @@
    "stale or no date -> past window": 3,
    "stale or no date -> in window": 5
   },
-  "builders_in_window_old": 18,
-  "builders_in_window_new": 23,
+  "builders_in_window_old": 21,
+  "builders_in_window_new": 26,
   "builders_entering_window": [
    "Clarity Homes",
    "Patrick Malloy Communities",
@@ -93,8 +93,8 @@
  "ingest": {
   "date": "2026-12-17",
   "mode": "registry",
-  "received": "8356",
-  "new": "0",
+  "received": "8359",
+  "new": "3",
   "repeat": "8356",
   "updated": "0",
   "probable_duplicate": "0",

@@ -18,7 +18,7 @@ Source Repoint chunk 2 / Lead Ledger chunk 3. Shadow only: nothing live was writ
 | 2026-12-14 | 8322 | 4 | 8318 | 0 | 0 | 0 |  |
 | 2026-12-15 | 8318 | 0 | 8318 | 0 | 0 | 0 |  |
 | 2026-12-16 | 8319 | 0 | 8319 | 0 | 0 | 0 |  |
-| 2026-12-17 | 8319 | 0 | 8319 | 0 | 0 | 0 |  |
+| 2026-12-17 | 8322 | 3 | 8319 | 0 | 0 | 0 |  |
 
 Counts add up on every snapshot: yes
 
@@ -26,12 +26,12 @@ Counts add up on every snapshot: yes
 |---|---|
 | land | 811 |
 | lead | 419 |
-| project | 7120 |
+| project | 7123 |
 | without a builder_id: no builder named | 61 |
 | on the Projects tab | 0 |
 | values the Projects tab filled | 0 filings |
 
-`ingested` events the live run would append: 9580 (contract errors: 0)
+`ingested` events the live run would append: 9583 (contract errors: 0)
 Probable-duplicate pairs waiting for a decision: 0
 Lead filings linked to a Projects & land site (crosswalk, no re-key): 0
 

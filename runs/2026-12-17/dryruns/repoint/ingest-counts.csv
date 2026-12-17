@@ -13,4 +13,4 @@ date,mode,received,new,repeat,updated,probable_duplicate,rejected,changed
 2026-12-14,registry,8359,41,8045,273,0,0,"plan_approved_on 230, plan_filed_on 175, plat_review_on 68, plat_recorded_on 51"
 2026-12-15,registry,8355,0,8355,0,0,0,
 2026-12-16,registry,8356,0,8356,0,0,0,
-2026-12-17,registry,8356,0,8356,0,0,0,
+2026-12-17,registry,8359,3,8356,0,0,0,

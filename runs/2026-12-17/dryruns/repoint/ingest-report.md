@@ -18,7 +18,7 @@ Source Repoint chunk 2 / Lead Ledger chunk 3. Shadow only: nothing live was writ
 | 2026-12-14 | 8359 | 41 | 8045 | 273 | 0 | 0 | plan_approved_on 230, plan_filed_on 175, plat_review_on 68, plat_recorded_on 51 |
 | 2026-12-15 | 8355 | 0 | 8355 | 0 | 0 | 0 |  |
 | 2026-12-16 | 8356 | 0 | 8356 | 0 | 0 | 0 |  |
-| 2026-12-17 | 8356 | 0 | 8356 | 0 | 0 | 0 |  |
+| 2026-12-17 | 8359 | 3 | 8356 | 0 | 0 | 0 |  |
 
 Counts add up on every snapshot: yes
 
@@ -26,7 +26,7 @@ Counts add up on every snapshot: yes
 |---|---|
 | land | 811 |
 | lead | 456 |
-| project | 7120 |
+| project | 7123 |
 | without a builder_id: name not in the registry | 25 |
 | without a builder_id: no builder named | 61 |
 | on the Projects tab | 634 |
@@ -36,7 +36,7 @@ Conflicts kept at the old tab's value, listed for Keenan in conflicts.csv (filin
 
 Fields the Projects tab filled or updated (filings): metro 279, size_band 279, lat 255, lon 255, plan_approved_on 230, plan_approved_source 230, in_10_75_band 200, plan_filed_on 175, acres 87, plat_review_on 68
 
-`ingested` events the live run would append: 9865 (contract errors: 0)
+`ingested` events the live run would append: 9868 (contract errors: 0)
 Probable-duplicate pairs waiting for a decision: 0
 Lead filings linked to a Projects & land site (crosswalk, no re-key): 78
 

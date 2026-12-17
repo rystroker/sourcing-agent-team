@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Ranking candidates (builders) | 260 | 260 | 0 in, 0 out |
 | Candidate rows that change status | | | 0 |
-| Builders in a call window | 18 | 23 | +5 / -0 |
+| Builders in a call window | 21 | 26 | +5 / -0 |
 | Projects that change board group | | | 8 |
 | Signal Radar input cells changed | | | 0 |
 | Filing ids that would change | | | 0 |
@@ -25,4 +25,4 @@ Builders entering a call window (each needs a loan screen before a Rough slot): 
 
 Leads only on the Projects tab (no old tab, not routed to the Radar yet): Dallas (new) 37
 
-Ingest 2026-12-17: received 8356 = new 0 + repeat 8356 + updated 0 + probable duplicate 0 + rejected 0.
+Ingest 2026-12-17: received 8359 = new 3 + repeat 8356 + updated 0 + probable duplicate 0 + rejected 0.
