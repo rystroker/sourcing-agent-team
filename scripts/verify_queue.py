@@ -25,8 +25,61 @@ FACT_COLS = ["id", "builder", "loan_result", "hs_lifecycle", "hs_owner", "hs_eng
              "builder_role", "product", "stage_is_plan_or_plat", "lots_found", "has_contact", "source",
              "lots_checked_on"]   # lots_checked_on: the day the plat / agenda / portal search for a lot count ran (D-049)
 PARCEL_COLS = ["parcel_id", "parcel_match", "owner_name", "owner_type", "owner_entity_id", "owner_people", "owner_since", "deed_url",
-               "parcel_address", "checked_on"]   # gate 3: written by the parcel pull, never with the facts above
-COLS = FACT_COLS + ["fingerprint", "gathered_on"] + PARCEL_COLS
+               "parcel_address", "checked_on", "parcel_lat", "parcel_lon", "parcel_county"]   # gate 3; lat/lon/county for D-059: written by the parcel pull, never with the facts above
+AREA_COLS = ["area_bounds", "area_owner", "area_owner_type", "area_loan_result", "area_loan_note", "area_doc_url",
+             "area_checked_on"]   # gates 4-5 on a map area for coordinates-only sites (Ryan, 2026-12-17: "use lat/long for loan and parcel checks")
+COLS = FACT_COLS + ["fingerprint", "gathered_on"] + PARCEL_COLS + AREA_COLS
+AREA_TODO_COLS = ["id", "builder", "project", "county", "state", "lat", "lon", "outline_acres", "bounds", "why"]
+
+
+def area_bounds(lat, lon, acres=None, min_half_m=150, scale=0.6):
+    """A box around the site for Elementix list_transactions `bounds`: half-side = max(150 m, 0.6 x the side of a square
+    of the site's outline acres). JSON with north/south/east/west, 6 decimals."""
+    import math
+    lat, lon = float(lat), float(lon)
+    try:
+        a = float(acres or 0)
+    except ValueError:
+        a = 0
+    half = max(math.sqrt(a * 4046.86) * scale, min_half_m) if a > 0 else min_half_m
+    dlat, dlon = half / 111000.0, half / (111000.0 * math.cos(math.radians(lat)))
+    return json.dumps({"north": round(lat + dlat, 6), "south": round(lat - dlat, 6),
+                       "east": round(lon + dlon, 6), "west": round(lon - dlon, 6)})
+
+
+def area_todo(date, S, recheck_days=90):
+    """(row, why) for leads whose Address gate reads coordinates only or address not at site and that reach the loan gate
+    (not held before it), with no map-area read yet, an older one, or a different box."""
+    import datetime as dt
+    G = json.load(open(os.path.join(ROOT, "runs", date, "gates.json"), encoding="utf-8"))["rows"]
+    cons = os.path.join(ROOT, "data", "sheet-" + date, "consolidated.csv")
+    if not os.path.exists(cons):
+        cons = sorted(p for p in __import__("glob").glob(os.path.join(ROOT, "data", "sheet-*", "consolidated.csv")) if p.split(os.sep)[-2] <= "sheet-" + date)[-1]
+    C = list(csv.DictReader(open(cons, encoding="utf-8")))
+    byid = {r["lead_id"]: r for r in C if r.get("lead_id")}
+    bysite = {(r.get("site_code", ""), (r.get("builder") or "").lower()): r for r in C}
+    before = ("held: entity_named", "held: address", "held: timely", "held: homebuilder", "held: project", "held: allocated")
+    out = []
+    for g in G:
+        aw = ((g.get("gates") or {}).get("address") or {}).get("why", "").lower()
+        if not ("coordinates only" in aw or "address not at site" in aw) or g["step"].startswith(before):
+            continue
+        c = byid.get(g["id"]) or next((byid[p.strip()] for p in g["id"].split(";") if p.strip() in byid), None)
+        if c is None and g["id"].startswith(("cl:", "pl:")):
+            s_, _, b_ = g["id"][3:].partition("|")
+            c = bysite.get((s_, b_.lower()))
+        if not c or not (c.get("lat") or "").strip():
+            continue
+        box = area_bounds(c["lat"], c["lon"], c.get("outline_acres"))
+        s = S.get(g["id"]) or {}
+        if s.get("area_checked_on") and s.get("area_bounds") == box and \
+                (dt.date.fromisoformat(date) - dt.date.fromisoformat(s["area_checked_on"])).days <= recheck_days:
+            continue
+        why = "not read yet" if not s.get("area_checked_on") else ("site moved" if s.get("area_bounds") != box else "recheck")
+        out.append(({"id": g["id"], "builder": g.get("builder", ""), "project": g.get("project", ""), "county": c.get("county", ""),
+                     "state": "", "lat": c["lat"], "lon": c["lon"], "outline_acres": c.get("outline_acres", ""), "bounds": box,
+                     "metro": c.get("metro", "")}, why))
+    return out
 PARCEL_TODO_COLS = ["id", "builder", "project", "county", "state", "address", "why"]
 TODO_COLS = ["id", "builder", "project", "county", "metro", "stage", "date", "lots", "address", "builder_confidence",
              "builder_basis", "target_fit", "phone", "email", "hubspot_id", "suggest", "why"]
@@ -111,6 +164,8 @@ def merge(S, rows, by, date):
             cur.update({"fingerprint": fingerprint(r), "gathered_on": date})
         if any(c in PARCEL_COLS for c in given) and not cur.get("checked_on"):
             cur["checked_on"] = date
+        if any(c in AREA_COLS for c in given) and not cur.get("area_checked_on"):
+            cur["area_checked_on"] = date
         S[f["id"]] = cur
         n += 1
     return n
@@ -127,6 +182,7 @@ def main():
     ap.add_argument("--merge")
     ap.add_argument("--verdicts", action="store_true")
     ap.add_argument("--parcel-todo", action="store_true")
+    ap.add_argument("--area-todo", action="store_true", help="runs/D/verify/area-todo.csv: coordinates-only sites for the map-area loan and parcel read")
     ap.add_argument("--test", action="store_true")
     a = ap.parse_args()
     if a.test:
@@ -175,6 +231,16 @@ def main():
         for r, why in T:
             w.writerow({**{k: flat(r.get(k)) for k in PARCEL_TODO_COLS}, "state": F.state_of(r.get("metro", ""), r.get("county", "")), "why": why})
         print(f"{len(T)} leads to read the parcel owner for -> {os.path.relpath(p, ROOT)}; {len(no_addr)} with no usable address recorded (NO_SITE)")
+    if a.area_todo:
+        import facts as F
+        T = area_todo(a.date, S)
+        p = os.path.join(ROOT, "runs", a.date, "verify", "area-todo.csv")
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        w = csv.DictWriter(open(p, "w", newline="", encoding="utf-8"), fieldnames=AREA_TODO_COLS, extrasaction="ignore")
+        w.writeheader()
+        for r, why in T:
+            w.writerow({**r, "state": F.state_of(r.get("metro", ""), r.get("county", "")), "why": why})
+        print(f"{len(T)} coordinates-only sites for the map-area read -> {os.path.relpath(p, ROOT)}")
     if a.verdicts:
         d = os.path.join(ROOT, "runs", a.date, "verify")
         os.makedirs(d, exist_ok=True)
@@ -206,7 +272,14 @@ def self_test():
                      dict(o, id="d", address="4 Main St", placed="Allocation")],
                     {"a": {"checked_on": "2026-08-01", "parcel_address": "1 Main St"}}, "2026-12-10", 90)
     assert [(x["id"], w) for x, w in T] == [("d", "not read yet"), ("a", "read on 2026-08-01, over 90 days ago"), ("b", "no usable address")]
-    print("verify_queue self-test: 7 passed")
+    b = json.loads(area_bounds(35.0, -80.0))
+    assert abs((b["north"] - b["south"]) * 111000 - 300) < 2, b   # no outline: a 300 m box
+    b2 = json.loads(area_bounds(35.0, -80.0, 100))
+    assert (b2["north"] - b2["south"]) > (b["north"] - b["south"]), "a larger outline makes a larger box"
+    S3 = {}
+    merge(S3, [{"id": "x", "area_owner": "KEY COG HOLDINGS NC II LLC", "area_loan_result": "CLEAR"}], {"x": r}, "2026-12-17")
+    assert S3["x"]["area_checked_on"] == "2026-12-17" and not S3["x"].get("gathered_on"), "an area merge keeps its own date"
+    print("verify_queue self-test: 10 passed")
 
 
 if __name__ == "__main__":

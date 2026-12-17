@@ -25,9 +25,7 @@
   "hubspot": [],
   "hubspot_link": [],
   "lead_door": [],
-  "leads": [
-   "unlock-queue.csv (1) differs from leads.json (0)"
-  ],
+  "leads": [],
   "ledger_table": [],
   "loop": [],
   "meter": [],

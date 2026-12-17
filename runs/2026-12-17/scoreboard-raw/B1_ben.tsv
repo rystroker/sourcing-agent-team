@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]
-# footer: Showing 92 of 92 total results. [2026-12-16 15:4x ET refresh: total re-read live; 1 new id(s) added] [2026-12-16 ~22:5x UTC (17:5x ET) refresh: tail from 2026-12-14 re-pulled live] [2026-12-17 morning run: tail from 2026-12-14 re-pulled, all ids already in set; LIMIT 1 footer total unchanged (84/92/10/23)] [2026-12-17 ~07:4x ET refresh: tail from 2026-12-16 / live total re-read, unchanged] [2026-12-17 data-refresh run: tail from 2026-12-14 re-pulled live] [2026-12-17 ~14:2x ET data-refresh re-pull: full set re-pulled live, same ids]
+# footer: Showing 92 of 92 total results. [2026-12-17 ~15:0x ET data-refresh re-pull: full re-pulled live, identical ids] [2026-12-17 ~15:4x ET data-refresh re-pull: re-read live, unchanged]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2026-10-26T17:40:16Z	Unassigned
 center creek capital group	2026-10-08T19:14:48Z	9127786061
@@ -61,6 +61,7 @@ park street homes	2026-11-24T21:07:09.227Z	53700863348
 lnd homes	2026-10-14T17:09:47Z	54150679342
 landmark 24 homes	2026-10-07T19:34:39Z	54596537861
 urrly	2026-11-04T13:22:06.306Z	55519988613
+family building company	2026-12-16T19:34:24.430Z	55592634253
 center street lending	2026-10-05T13:59:49Z	56468489890
 Unassigned	2026-10-20T21:22:42Z	56608405396
 centennial homes	2026-12-01T14:27:44.323Z	56848781414
@@ -92,4 +93,3 @@ truforge homes	2026-12-07T23:17:44.391Z	62139887013
 level up contracting	2026-12-10T17:56:30.326Z	62247088476
 impression homes (charlotte nc)	2026-12-15T18:36:39.880Z	62356610688
 mangum design-build	2026-12-16T18:32:57.237Z	62640651127
-family building company	2026-12-16T19:34:24.430Z	55592634253

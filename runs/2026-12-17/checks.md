@@ -26,7 +26,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
-| Leads: one file; views agree; no failed gate in the Pool | FAIL | 1 |
+| Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
 | Leads: every lead has its website fact | pass | 0 |
 | Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
@@ -56,10 +56,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
-
-## Leads: one file; views agree; no failed gate in the Pool
-
-- unlock-queue.csv (1) differs from leads.json (0)
 
 ## Standards: events use the lifecycle's stages; field ownership current
 
