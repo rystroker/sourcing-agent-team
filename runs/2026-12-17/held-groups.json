@@ -3,6 +3,8 @@
  "source": "runs/2026-12-17/gates.json (gate engine, the ledger's qualified event); data/signal-explorer/projects.csv",
  "gates_rows": 808,
  "not_in_pool": 808,
+ "held": 779,
+ "passed": 29,
  "by_who": {
   "Keenan's sheet data": 55,
   "A rule change (Ryan)": 161,
@@ -9586,7 +9588,7 @@
   },
   {
    "gate": "approval",
-   "label": "Your approval",
+   "label": "Passed every gate: waiting at your approval",
    "held": 29,
    "groups": [
     {

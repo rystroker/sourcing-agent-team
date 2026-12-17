@@ -136,13 +136,14 @@ def build(date, gates, table, pool):
     for x in ag:
         x["count"] = len(x["rows"])
     if ag:
-        res.append({"gate": "approval", "label": "Your approval", "held": sum(x["count"] for x in ag), "groups": ag})
+        res.append({"gate": "approval", "label": "Passed every gate: waiting at your approval", "held": sum(x["count"] for x in ag), "groups": ag})
     by_who = collections.Counter()
     for s in res:
         for x in s["groups"]:
             by_who[x["who"]] += x["count"]
     return {"date": date, "source": "runs/%s/gates.json (gate engine, the ledger's qualified event); data/signal-explorer/projects.csv" % date,
-            "gates_rows": len(gates.get("rows", [])), "not_in_pool": sum(s["held"] for s in res),
+            "gates_rows": len(gates.get("rows", [])), "not_in_pool": sum(s["held"] for s in res), "held": sum(s["held"] for s in res if s["gate"] != "approval"),
+            "passed": sum(s["held"] for s in res if s["gate"] == "approval"),
             "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "sections": res}
 
 
@@ -168,8 +169,8 @@ def main():
     pool = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) else {}
     res = build(a.date, gates, table, pool)
     json.dump(res, open(os.path.join(d, "held-groups.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    print("held-groups: %d of %d projects not in the Pool, %d groups -> runs/%s/held-groups.json"
-          % (res["not_in_pool"], res["gates_rows"], sum(len(s["groups"]) for s in res["sections"]), a.date))
+    print("held-groups: %d held at a gate + %d passed, waiting at approval = %d of %d not in the Pool, %d groups -> runs/%s/held-groups.json"
+          % (res["held"], res["passed"], res["not_in_pool"], res["gates_rows"], sum(len(s["groups"]) for s in res["sections"]), a.date))
     for s in res["sections"]:
         print("  %-13s %4d  %s" % (s["label"], s["held"], "; ".join("%s %d" % (x["label"], x["count"]) for x in s["groups"][:4])))
     other = sum(x["count"] for s in res["sections"] for x in s["groups"] if x["label"] == "Other")
@@ -189,7 +190,7 @@ def test():
          {"approve_id": "e", "allocated": "current"}]
     r = build("2026-01-01", g, t, {"rows": [{"lead_id": "b", "metro": "Raleigh", "lots": ""}]})
     S = {s["gate"]: s for s in r["sections"]}
-    ok = r["not_in_pool"] == 5 and [s["gate"] for s in r["sections"]] == ["timely", "project", "approval"]
+    ok = r["not_in_pool"] == 5 and r["held"] == 3 and r["passed"] == 2 and [s["gate"] for s in r["sections"]] == ["timely", "project", "approval"]
     ok &= S["timely"]["groups"][0]["who"] == "none" and S["timely"]["groups"][0]["rows"][0]["market"] == "Houston"
     ok &= S["timely"]["groups"][0]["rows"][0]["rep"] == "Touched"
     ok &= {x["label"] for x in S["project"]["groups"]} == {"Lot count not on record", "Other"}

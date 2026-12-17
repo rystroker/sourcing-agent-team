@@ -610,12 +610,12 @@ def held_table(date):
              + "".join(f'<button type="button" class="chip" data-who="{k}" aria-pressed="false">{e(v)}<span class="n" data-wn="{k}"></span></button>' for k, v in W.items()))
     head = ('<th style="width:30%">Group</th><th class="num" style="width:8%">Projects</th>'
             '<th style="width:40%">What clears it</th><th style="width:22%">Next step</th>')
-    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project that did not reach the Allocation Pool, grouped by the gate that holds it and the shared reason. Fix a whole group, never one builder.">Held at a gate</h2>'
+    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project that did not reach the Allocation Pool, grouped by the gate that holds it and the shared reason; the last section passed every gate and waits at your approval. Fix a whole group, never one builder.">Held at a gate</h2>'
             '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Next step">' + chips + '</div>'
             '<span class="hint">Click a group to see its projects.</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="hx-b"></tbody></table></div></section>'
             '<script>(()=>{const G=' + json.dumps(G, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
-            + ';const W=' + json.dumps(W) + ';'
+            + ';const W=' + json.dumps(W) + ';const AP="Passed every gate: waiting at your approval";'
             'const b=document.getElementById("hx-b"),n=document.getElementById("hx-n"),q=document.getElementById("f-q");'
             'let mk="",who="";const open=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
             'const wc=k=>k==="ryan"?"age-3":k==="keenan"?"hs-new":k==="research"?"hs-unc":"";'
@@ -625,12 +625,12 @@ def held_table(date):
             'document.querySelectorAll("#sx-held [data-wn]").forEach(s=>s.textContent=wn[s.dataset.wn]||0);'
             'const S=V.filter(x=>!who||x.g[3]===who);let h="",gate="",tot=0;'
             'const gt={};S.forEach(x=>gt[x.g[0]]=(gt[x.g[0]]||0)+x.r.length);'
-            'S.forEach(x=>{const g=x.g;tot+=x.r.length;if(g[0]!==gate){gate=g[0];h+=`<tr class="hx-gate"><td colspan="4">${E(gate)} · ${gt[gate]} held</td></tr>`}'
+            'S.forEach(x=>{const g=x.g;tot+=x.r.length;if(g[0]!==gate){gate=g[0];h+=`<tr class="hx-gate"><td colspan="4">${E(gate)} · ${gt[gate]}${gate===AP?"":" held"}</td></tr>`}'
             'const o=open.has(x.i);h+=`<tr class="hx-g" data-i="${x.i}" tabindex="0" aria-expanded="${o}"><td><span class="hx-c">▸</span> ${E(g[1])}</td><td class="num n">${x.r.length}</td>'
             '<td class="clr">${E(g[2])}</td><td><span class="pill ${wc(g[3])}">${E(W[g[3]]||g[3])}</span></td></tr>`;'
             'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}</tr></thead><tbody>${'
             'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}</tr>`).join("")}</tbody></table></td></tr>`});'
-            'n.textContent=tot+" projects · "+S.length+" groups";'
+            'const hd=S.filter(x=>x.g[0]!==AP).reduce((a,x)=>a+x.r.length,0);n.textContent=hd+" held · "+(tot-hd)+" passed, waiting at your approval · "+S.length+" groups";'
             'b.innerHTML=h||`<tr class="none"><td colspan="4">No held project matches these filters.</td></tr>`}'
             'b.addEventListener("click",ev=>{const r=ev.target.closest("tr.hx-g");if(!r)return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);draw()});'
             'b.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("tr.hx-g")){ev.preventDefault();ev.target.click()}});'
@@ -677,7 +677,7 @@ def radar_page(date=None):
             hsec, hscr = held.split("<script>", 1)
             idx = idx.replace('<section class="gsec" id="plive-keenan"', hsec + '<section class="gsec" id="plive-keenan"', 1)
             import held_groups as HG
-            tot = HG.load(date)["not_in_pool"]
+            tot = HG.load(date)["held"]
             btn = '<button class="tab" role="tab" type="button" data-view="p" aria-selected="false">Projects</button>'
             assert idx.count(btn) == 1, "Signal Explorer: the Projects tab button moved; the Held tab cannot be added"
             idx = idx.replace(btn, btn + f'\n<button class="tab" role="tab" type="button" data-view="h" aria-selected="false">Held at a gate ({tot})</button>', 1)
