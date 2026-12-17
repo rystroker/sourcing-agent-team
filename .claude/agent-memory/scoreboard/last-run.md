@@ -32,3 +32,5 @@ Update: 2026-12-15 mid-day refresh (11:30 ET build; requested full refresh befor
 Update: last run **2026-12-16** (Tuesday, unattended cloud run; previous 2026-12-15; not committed). WSTART 2026-10-19, CSTART 2026-11-30. cp -r 12-15 raw, tails from 2026-12-11, ARM list 56 ids reused (all covered by cadence-arms/rough-state).
 
 Update: 2026-12-16 afternoon refresh (15:07 ET build; requested mid-day re-run, not committed). Tails from 12-13/14 re-pulled, Ben B4 gained Family Building Company (already emailed in June, not new). EM Dec Michael 36, Ben 31.
+
+Update: 2026-12-17 data-refresh re-pull (14:24 ET build; requested, not committed). Aggregates and tails from 12-14 re-pulled; B1/B4/ARM in full; all unchanged. Only stamp footers on files actually re-pulled.

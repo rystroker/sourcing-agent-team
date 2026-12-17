@@ -20,13 +20,13 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
-| Triage: no lead from a builder already worked | FAIL | 4 |
+| Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
-| Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
+| Leads: one file; views agree; no failed gate in the Pool | FAIL | 1 |
 | Leads: every lead has its website fact | pass | 0 |
 | Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
@@ -35,7 +35,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
-| Not theirs: no excluded project on any card or board | FAIL | 1 |
+| Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
 | Decisions register: valid, and its view is generated | pass | 0 |
 | Rough meters: the Pool board holds exactly each rep's Rough | pass | 0 |
@@ -49,7 +49,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Morning run: run-status says whether the apps were published | pass | 0 |
 | Overrides: a build past due fixes carries Ryan's words | pass | 0 |
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
-| One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
+| One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | FAIL | 3 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
 
@@ -57,12 +57,9 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
-## Triage: no lead from a builder already worked
+## Leads: one file; views agree; no failed gate in the Pool
 
-- Risewell Homes (pi:10314658): already worked (company in a Rough) but on the triage list
-- Gracepoint Homes (pi:10314669): already worked (company in a Rough) but on the triage list
-- Risewell Homes (pi:11528834): already worked (company in a Rough) but on the triage list
-- Rockhaven Homes (pi:1456664): already worked (company in a Rough) but on the triage list
+- unlock-queue.csv (1) differs from leads.json (0)
 
 ## Standards: events use the lifecycle's stages; field ownership current
 
@@ -71,9 +68,11 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - event Habitech Builders: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
 - event ENVISION HOMES, LLC: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
 
-## Not theirs: no excluded project on any card or board
+## One door: every Rough slot and callable Pool row comes through the gate engine (pool.json)
 
-- launch/gtm-app.html: Riverway Homes shows Estates at Knoll Street replat no 1, which a rep said is not theirs
+- ben: Gracepoint Homes entered 2026-12-17 but the gate engine did not offer it
+- ben: Risewell Homes entered 2026-12-17 but the gate engine did not offer it
+- ben: Rockhaven Homes entered 2026-12-17 but the gate engine did not offer it
 
 ## Publish gate
 

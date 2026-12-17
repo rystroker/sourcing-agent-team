@@ -37,7 +37,7 @@
   "board picks loaded on Ryan's word (2026-12-17): 3 change(s)"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "8f215c422b48c9bd27cdccfc56068901dba127ee78fe8827f0a5677352cebd40",
+  "builder-history.csv": "20140933dedac30ec4f29a04e3a38d451c8a4a135a52a8928f623564b0a2e880",
   "launch/engage-checks.json": "28d2e6ed3b4d765c7854b464047e34aad0a4ad8c56596357163ae8439c728f8f",
   "rough-activity-hubspot.csv": "fc6288a6a2460f0ea7b8203650d567451fd0d613d01ef3e60c95970c2edc2009"
  },
@@ -4903,34 +4903,34 @@
    ],
    "suggested": [
     {
-     "builder": "Rockhaven Homes",
-     "company_id": "31367822616",
-     "key": "NL-F6B39195|Rockhaven Homes",
-     "lots": "97",
+     "builder": "Adeo Homes",
+     "company_id": "",
+     "key": "NL-B8F7951C|Adeo Homes",
+     "lots": "5",
      "pick": "Ben",
-     "project": "Etowah Landing Phase 3",
+     "project": "Braeswood Park Estate",
      "rank": 1,
-     "why": "plan filed 2026-08-25 (114 days ago), 97 lots, no construction loan on record"
+     "why": "plat recorded 2026-09-03 (105 days ago), 5 lots, no construction loan on record"
     },
     {
-     "builder": "Risewell Homes",
-     "company_id": "31357608234",
-     "key": "NL-424A26FF|Risewell Homes",
-     "lots": "82",
+     "builder": "Marbella Homes",
+     "company_id": "",
+     "key": "NL-C6C9795D|Marbella Homes",
+     "lots": "39",
      "pick": "Ben",
-     "project": "The Canopies Sec 6",
+     "project": "Winzer Heights",
      "rank": 2,
-     "why": "plan filed 2026-11-19 (28 days ago), 82 lots, no construction loan on record"
+     "why": "plat recorded 2026-10-01 (77 days ago), 39 lots"
     },
     {
-     "builder": "Gracepoint Homes",
-     "company_id": "35147584072",
-     "key": "NL-7090AEA5|Gracepoint Homes",
-     "lots": "54",
+     "builder": "Marquis Homes / Snyder Hankins Custom Homes",
+     "company_id": "",
+     "key": "NL-22B19152|Marquis Homes / Snyder Hankins Custom Homes",
+     "lots": "31",
      "pick": "Ben",
-     "project": "Kresston Sec 14",
+     "project": "Averette Reserve Subdivision",
      "rank": 3,
-     "why": "plan filed 2026-11-19 (28 days ago), 54 lots, no construction loan on record"
+     "why": "plan filed 2026-10-14 (64 days ago), 31 lots"
     }
    ]
   },

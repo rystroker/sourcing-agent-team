@@ -25,16 +25,20 @@
   "hubspot": [],
   "hubspot_link": [],
   "lead_door": [],
-  "leads": [],
+  "leads": [
+   "unlock-queue.csv (1) differs from leads.json (0)"
+  ],
   "ledger_table": [],
   "loop": [],
   "meter": [],
-  "not_theirs": [
-   "launch/gtm-app.html: Riverway Homes shows Estates at Knoll Street replat no 1, which a rep said is not theirs"
-  ],
+  "not_theirs": [],
   "note": [],
   "old_run_write": [],
-  "one_door": [],
+  "one_door": [
+   "ben: Gracepoint Homes entered 2026-12-17 but the gate engine did not offer it",
+   "ben: Risewell Homes entered 2026-12-17 but the gate engine did not offer it",
+   "ben: Rockhaven Homes entered 2026-12-17 but the gate engine did not offer it"
+  ],
   "one_resolver": [],
   "one_row": [],
   "pii_tracked": [],
@@ -55,12 +59,7 @@
    "event ENVISION HOMES, LLC: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)"
   ],
   "touches": [],
-  "triage": [
-   "Risewell Homes (pi:10314658): already worked (company in a Rough) but on the triage list",
-   "Gracepoint Homes (pi:10314669): already worked (company in a Rough) but on the triage list",
-   "Risewell Homes (pi:11528834): already worked (company in a Rough) but on the triage list",
-   "Rockhaven Homes (pi:1456664): already worked (company in a Rough) but on the triage list"
-  ],
+  "triage": [],
   "web": [],
   "web_hold": []
  }

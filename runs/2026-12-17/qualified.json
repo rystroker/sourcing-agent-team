@@ -1387,16 +1387,6 @@
     },
     {
      "result": "unknown",
-     "why": "parcel owner MARCIO FERREIRA not tied to the builder",
-     "n": 1
-    },
-    {
-     "result": "unknown",
-     "why": "parcel owner SUSANA SALAZAR not tied to the builder",
-     "n": 1
-    },
-    {
-     "result": "unknown",
      "why": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)",
      "n": 1
     },
@@ -1422,7 +1412,12 @@
     },
     {
      "result": "unknown",
-     "why": "parcel owner ETOWAH LANDING INC not tied to the builder",
+     "why": "parcel owner MARCIO FERREIRA not tied to the builder",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "parcel owner SUSANA SALAZAR not tied to the builder",
      "n": 1
     },
     {
@@ -1433,6 +1428,11 @@
     {
      "result": "fail",
      "why": "parcel owner MANGRUM BUILDING LLC is another builder",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "parcel owner ETOWAH LANDING INC not tied to the builder",
      "n": 1
     },
     {
@@ -2865,84 +2865,6 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "pi:10314658",
-   "builder": "Risewell Homes",
-   "builder_id": "Bd87d8f9f",
-   "project": "The Canopies Sec 6",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": 82,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "parcel owner MARCIO FERREIRA not tied to the builder",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 116 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-    },
-    "project": {
-     "result": "pass",
-     "why": "82 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner MARCIO FERREIRA not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
-   "id": "pi:10314669",
-   "builder": "Gracepoint Homes",
-   "builder_id": "Bb44bb7ca",
-   "project": "Kresston Sec 14",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": 54,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "parcel owner SUSANA SALAZAR not tied to the builder",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 116 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-    },
-    "project": {
-     "result": "pass",
-     "why": "54 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner SUSANA SALAZAR not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
     }
    }
   },
@@ -5092,45 +5014,6 @@
    }
   },
   {
-   "id": "pi:11528834",
-   "builder": "Risewell Homes",
-   "builder_id": "Bd87d8f9f",
-   "project": "BRIGGS TRACT",
-   "county": "Williamson",
-   "metro": "Austin",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-06-22 (178 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
    "id": "pi:1649912",
    "builder": "FOX CREEK ESTATES LLC",
    "builder_id": "B57013a15",
@@ -6882,45 +6765,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:1456664",
-   "builder": "Rockhaven Homes",
-   "builder_id": "Ba0d239e9",
-   "project": "Etowah Landing Phase 3",
-   "county": "Forsyth",
-   "metro": "Atlanta",
-   "lots": 97,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "parcel owner ETOWAH LANDING INC not tied to the builder",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 29 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
-    },
-    "project": {
-     "result": "pass",
-     "why": "97 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner ETOWAH LANDING INC not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
     }
    }
   },
@@ -13945,6 +13789,84 @@
    }
   },
   {
+   "id": "pi:10314658",
+   "builder": "Risewell Homes",
+   "builder_id": "Bd87d8f9f",
+   "project": "The Canopies Sec 6",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": 82,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "parcel owner MARCIO FERREIRA not tied to the builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 116 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+    },
+    "project": {
+     "result": "pass",
+     "why": "82 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner MARCIO FERREIRA not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi:10314669",
+   "builder": "Gracepoint Homes",
+   "builder_id": "Bb44bb7ca",
+   "project": "Kresston Sec 14",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": 54,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "parcel owner SUSANA SALAZAR not tied to the builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 116 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+    },
+    "project": {
+     "result": "pass",
+     "why": "54 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner SUSANA SALAZAR not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
    "id": "pi_raleigh:24075229",
    "builder": "Caruso Homes (carusohomes.com)",
    "builder_id": "B880edc0d",
@@ -14366,6 +14288,45 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi:11528834",
+   "builder": "Risewell Homes",
+   "builder_id": "Bd87d8f9f",
+   "project": "BRIGGS TRACT",
+   "county": "Williamson",
+   "metro": "Austin",
+   "lots": "",
+   "source": "lead tab (worked)",
+   "stop": "Real project",
+   "stop_result": "unknown",
+   "stop_why": "lot count not on record",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-06-22 (178 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+    },
+    "project": {
+     "result": "unknown",
+     "why": "lot count not on record"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check no address"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
     },
     "reachable": {
      "result": "pass",
@@ -17096,6 +17057,45 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi:1456664",
+   "builder": "Rockhaven Homes",
+   "builder_id": "Ba0d239e9",
+   "project": "Etowah Landing Phase 3",
+   "county": "Forsyth",
+   "metro": "Atlanta",
+   "lots": 97,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "parcel owner ETOWAH LANDING INC not tied to the builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 29 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
+    },
+    "project": {
+     "result": "pass",
+     "why": "97 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner ETOWAH LANDING INC not tied to the builder"
     },
     "reachable": {
      "result": "pass",
