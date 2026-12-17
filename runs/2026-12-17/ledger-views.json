@@ -1,0 +1,35 @@
+{
+ "Gate Tuning": {
+  "as_of": "2026-12-17",
+  "by_gate": {
+   "timely": {
+    "held": 459,
+    "pass": 347
+   }
+  },
+  "projects": 806,
+  "rules_hash": "f0947b14dfc7"
+ },
+ "Held view": {
+  "as_of": "2026-12-17",
+  "projects": 806,
+  "rules_hash": "f0947b14dfc7",
+  "steps": {
+   "Needs HubSpot": 2,
+   "Pool": 3,
+   "held: address": 55,
+   "held: allocated": 9,
+   "held: entity_named": 63,
+   "held: homebuilder": 141,
+   "held: not_financed": 51,
+   "held: project": 54,
+   "held: timely": 428
+  }
+ },
+ "Signal Radar": {
+  "as_of": "2026-12-17",
+  "ready": 0,
+  "rules_hash": "f0947b14dfc7",
+  "step_mismatch": 0
+ }
+}
