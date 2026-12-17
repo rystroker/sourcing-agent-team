@@ -1,0 +1,26 @@
+id,builder_role,loan_result,matches_named_builder,verdict
+pi:10022365,unknown,CLEAR,n.a. (named Adeo Homes; none seen),no help
+pi:1456664,unknown,UNCLEAR,n.a.,no help
+pi:10016774,homebuilder,LOAN INTEL,n.a. (builder blank),no help
+pi:1649934,land_entity,CLEAR,n.a. (builder blank),would qualify more
+pi:1649972,unknown,CLEAR,n.a. (builder blank),no help
+pi:1650743,unknown,CLEAR,n.a. (builder blank),would qualify more
+pi:1651421,developer,LOAN INTEL,n.a. (builder blank),would qualify more
+pi:1651442,unknown,CLEAR,n.a. (builder blank),no help
+pi:1651446,homebuilder,CLEAR,n.a. (builder blank),no help
+pi:10314658,homebuilder,CLEAR,no,no help
+pi:1674735,homebuilder,CLEAR,yes,would qualify more
+pi:10083176,unknown,UNCLEAR,n.a.,would qualify more (partly)
+pi:1649939,unknown,CLEAR,n.a.,no help
+pi:1650684,unknown,CLEAR,n.a.,no help
+pi:1650754,developer,UNCLEAR,n.a.,would qualify more
+pi:1651437,unknown,CLEAR,n.a.,no help
+pi:1651444,land_entity,CLEAR,n.a.,no help
+pi:10314669,unknown,CLEAR,no,no help
+pi_raleigh:1454113,land_entity,LOAN INTEL,yes,would qualify more
+pi:10111785,land_entity,LOAN INTEL,n.a.,no help
+pi:1649970,homebuilder,CLEAR,n.a.,would qualify more
+pi:1650708,unknown,CLEAR,n.a.,no help
+pi:1650777,unknown,CLEAR,n.a.,no help
+pi:1651440,unknown,UNCLEAR,n.a.,would qualify more (moderate)
+pi:1651445,land_entity,LOAN INTEL,n.a.,no help
