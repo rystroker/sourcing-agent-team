@@ -689,7 +689,7 @@ HX_CSS = ("#sx-held .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-held tab
           "#sx-held tr.hx-in>td{padding:0 0 8px 26px;background:var(--surface)}#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
           "#sx-held table.hx-p th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line);position:static}"
           "#sx-held table.hx-p td{padding:4px 8px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
+          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held tr.hx-g>td:last-child{white-space:normal;overflow:visible;text-overflow:clip}#sx-held tr.hx-g>td:last-child .pill{max-width:none;margin:2px 4px 2px 0}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
 
 
 def held_table(date):
