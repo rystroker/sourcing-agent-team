@@ -1193,7 +1193,7 @@
 },
 "not_financed": {
 "result": "pass",
-"why": "loan check CLEAR"
+"why": "map area: loan check NO DATA"
 },
 "theirs": {
 "result": "flag",
