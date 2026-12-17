@@ -440,6 +440,7 @@ def run(date, write=True):
     src_ = contact_sources(date)
     res += pl_results(date, APR, src_)   # all 318 Projects & land rows (Ryan, 2026-12-16, "A")
     res += ranked_results(date, APR, src_)   # one door: ranked projects through the same gates (no diffs: no "today" path for them)
+    apply_allocation(res, date)
     summary = {"date": date, "rules_hash": rh, "mode": GE["mode"], "leads": len(res), "steps": dict(collections.Counter(r["step"] for r in res).most_common()),
                "by_gate": {k: dict(collections.Counter(r["gates"][k]["result"] for r in res)) for k in ORDER},
                "diffs": dict(collections.Counter(d["what"] + ": today " + d["today"] + " -> engine " + d["engine"] for d in diffs)),
@@ -452,6 +453,34 @@ def run(date, write=True):
                 w = csv.DictWriter(f, fieldnames=cols)
                 w.writeheader(); w.writerows(rows)
     return summary, diffs
+
+
+def apply_allocation(res, date):
+    """Ryan, 2026-12-16: "Do not treat those separtely unless they've already been allocated to a rep either currently or in
+    the past": a project allocated to a rep is never queued for approval again. The Signal Explorer groups each project
+    (Radar lead + call-list + Projects & land rows) and reads its allocation; an unapproved row of an allocated group that
+    the engine has not held is held at "allocated", so every Ready count (engine, Lead gates page, Radar) agrees."""
+    import signal_explorer as SE
+    try:
+        inp = list(SE.inputs(date))
+    except (OSError, KeyError, ValueError):
+        return 0
+    inp[2] = res
+    rows = SE.build(*inp[:7], code_of=inp[7], signals=inp[8])
+    alloc = {}
+    for x in rows:
+        if x.get("allocated") in ("current", "past"):
+            for i in [x.get("approve_id") or ""] + (x.get("lead_ids") or "").split():
+                if i:
+                    alloc[i] = x.get("status") or x["allocated"]
+    n = 0
+    for r in res:
+        a = alloc.get(r["id"])
+        if a and not r.get("approved_at") and not str(r["step"]).startswith("held") and r["step"] not in ("Pool", "Needs HubSpot", "paid lookup"):
+            r["gates"]["allocated"] = {"result": "held", "why": f"{a}: already allocated (rep history kept, not re-queued)"}
+            r["step"], n = "held: allocated", n + 1
+            r.setdefault("evidence", {})["allocated"] = r["gates"]["allocated"]["why"]
+    return n
 
 
 def self_test():

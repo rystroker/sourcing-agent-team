@@ -1618,7 +1618,33 @@
 "flag": 0,
 "pass": 0,
 "held_ids": []
+},
+"allocated": {
+"held": 19,
+"flag": 0,
+"pass": 0,
+"held_ids": [
+"cl:P-37119-00420|Hopper Communities",
+"cl:S-48339-00082|Newmark Homes",
+"cl:P-37085-10040|Ben Stout Construction",
+"cl:P-37085-00071|WEAVER HOMES",
+"cl:P-48201-00141|City Choice Homes",
+"cl:S-37085-00039|NEW HOME INC LLC",
+"cl:S-37085-05091|Ascot Homes",
+"cl:P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS",
+"cl:P-48201-00206|Stoneworks",
+"cl:P-37183-30015|Concept 8 Llc",
+"cl:P-48201-00145|America Intownhomes",
+"cl:S-37119-00746|Four Corners of Charlotte",
+"cl:S-37183-05033|Massengill Design-Build",
+"cl:S-37037-00068|TRIPLE A HOMES INC",
+"cl:P-37119-00120|JR Homes",
+"cl:S-37183-15049|Baker Residential",
+"cl:S-37025-00078|Niblock Homes",
+"cl:S-37119-00549|DESIGNER CONSTRUCTION",
+"cl:P-37183-30017|BUILD RALEIGH, LLC"
+]
 }
 },
-"built_at": "2026-12-17 08:49 ET"
+"built_at": "2026-12-17 09:01 ET"
 }

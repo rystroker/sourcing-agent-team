@@ -8,7 +8,8 @@
 "held: homebuilder": 148,
 "held: entity_named": 63,
 "held: project": 31,
-"your approval": 28,
+"held: allocated": 19,
+"your approval": 9,
 "held: not_financed": 1
 },
 "by_gate": {
@@ -39431,7 +39432,7 @@
 "id": "cl:P-37119-00420|Hopper Communities",
 "builder": "Hopper Communities",
 "project": "Sam Newell PCO Concept Plan",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-37119-00420",
@@ -39440,7 +39441,9 @@
 "rank": "1",
 "company_id": "20360293642",
 "approved_at": "",
-"evidence": {},
+"evidence": {
+"allocated": "In Ben's Rough: already allocated (rep history kept, not re-queued)"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -39489,6 +39492,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Ben's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -39496,7 +39503,7 @@
 "id": "cl:S-48339-00082|Newmark Homes",
 "builder": "Newmark Homes",
 "project": "Kresston",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48339-00082",
@@ -39505,7 +39512,9 @@
 "rank": "10",
 "company_id": "31380946806",
 "approved_at": "",
-"evidence": {},
+"evidence": {
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -39554,6 +39563,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -39561,7 +39574,7 @@
 "id": "cl:P-37085-10040|Ben Stout Construction",
 "builder": "Ben Stout Construction",
 "project": "Sandhills Real Estate Development",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-37085-10040",
@@ -39570,7 +39583,9 @@
 "rank": "12",
 "company_id": "29284564405",
 "approved_at": "",
-"evidence": {},
+"evidence": {
+"allocated": "Was with Ben: already allocated (rep history kept, not re-queued)"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -39619,6 +39634,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "Was with Ben: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -39626,7 +39645,7 @@
 "id": "cl:P-37085-00071|WEAVER HOMES",
 "builder": "WEAVER HOMES",
 "project": "Sandhills Real Estate Development, LLC",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-37085-00071",
@@ -39635,7 +39654,9 @@
 "rank": "13",
 "company_id": "61859839855",
 "approved_at": "",
-"evidence": {},
+"evidence": {
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -39684,6 +39705,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -39691,7 +39716,7 @@
 "id": "cl:P-48201-00141|City Choice Homes",
 "builder": "City Choice Homes",
 "project": "Tanglewood Manor",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-48201-00141",
@@ -39701,7 +39726,8 @@
 "company_id": "36267256757",
 "approved_at": "",
 "evidence": {
-"not_financed": "loan screen: no entity"
+"not_financed": "loan screen: no entity",
+"allocated": "Was with Ben: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -39751,6 +39777,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "Was with Ben: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -39758,7 +39788,7 @@
 "id": "cl:S-37085-00039|NEW HOME INC LLC",
 "builder": "NEW HOME INC LLC",
 "project": "Milton West",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-37085-00039",
@@ -39768,7 +39798,8 @@
 "company_id": "19238114686",
 "approved_at": "",
 "evidence": {
-"not_financed": "loan screen: unsure"
+"not_financed": "loan screen: unsure",
+"allocated": "In Ben's Rough: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -39818,6 +39849,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Ben's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -39825,7 +39860,7 @@
 "id": "cl:S-37085-05091|Ascot Homes",
 "builder": "Ascot Homes",
 "project": "The Haven",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-37085-05091",
@@ -39834,7 +39869,9 @@
 "rank": "19",
 "company_id": "33759721627",
 "approved_at": "",
-"evidence": {},
+"evidence": {
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -39883,6 +39920,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -39890,7 +39931,7 @@
 "id": "cl:P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS",
 "builder": "PRECISION CUSTOM HOMES & RENOVATIONS",
 "project": "Summit Springs",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-37085-10015",
@@ -39899,7 +39940,9 @@
 "rank": "21",
 "company_id": "31197305698",
 "approved_at": "",
-"evidence": {},
+"evidence": {
+"allocated": "Was with Ben: already allocated (rep history kept, not re-queued)"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -39948,6 +39991,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "Was with Ben: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -39955,7 +40002,7 @@
 "id": "cl:P-48201-00206|Stoneworks",
 "builder": "Stoneworks",
 "project": "Walthall Manors",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-48201-00206",
@@ -39965,7 +40012,8 @@
 "company_id": "21468796524",
 "approved_at": "",
 "evidence": {
-"not_financed": "loan screen: no entity"
+"not_financed": "loan screen: no entity",
+"allocated": "Was with Ben: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -40015,6 +40063,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "Was with Ben: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -40022,7 +40074,7 @@
 "id": "cl:P-37183-30015|Concept 8 Llc",
 "builder": "Concept 8 Llc",
 "project": "DSLC - 1017 TRAILWOOD SUBDIVISION",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-37183-30015",
@@ -40032,7 +40084,8 @@
 "company_id": "39089794103",
 "approved_at": "",
 "evidence": {
-"not_financed": "loan screen: no data"
+"not_financed": "loan screen: no data",
+"allocated": "Was with Ben: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -40082,6 +40135,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "Was with Ben: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -40158,7 +40215,7 @@
 "id": "cl:P-48201-00145|America Intownhomes",
 "builder": "America Intownhomes",
 "project": "Mid Lane Reserve",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-48201-00145",
@@ -40168,7 +40225,8 @@
 "company_id": "59044887659",
 "approved_at": "",
 "evidence": {
-"not_financed": "loan screen: unsure"
+"not_financed": "loan screen: unsure",
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -40218,6 +40276,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -40225,7 +40287,7 @@
 "id": "cl:S-37119-00746|Four Corners of Charlotte",
 "builder": "Four Corners of Charlotte",
 "project": "LONG CREEK",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-37119-00746",
@@ -40234,7 +40296,9 @@
 "rank": "31",
 "company_id": "17254256248",
 "approved_at": "",
-"evidence": {},
+"evidence": {
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -40283,6 +40347,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -40290,7 +40358,7 @@
 "id": "cl:S-37183-05033|Massengill Design-Build",
 "builder": "Massengill Design-Build",
 "project": "Holland Bluffs",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-37183-05033",
@@ -40300,7 +40368,8 @@
 "company_id": "30631757861",
 "approved_at": "",
 "evidence": {
-"not_financed": "loan screen: no data"
+"not_financed": "loan screen: no data",
+"allocated": "Was with Mike: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -40350,6 +40419,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "Was with Mike: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -40493,7 +40566,7 @@
 "id": "cl:S-37037-00068|TRIPLE A HOMES INC",
 "builder": "TRIPLE A HOMES INC",
 "project": "Summit Terrace",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-37037-00068",
@@ -40502,7 +40575,9 @@
 "rank": "37",
 "company_id": "25182864790",
 "approved_at": "",
-"evidence": {},
+"evidence": {
+"allocated": "In Ben's Rough: already allocated (rep history kept, not re-queued)"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -40551,6 +40626,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Ben's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -40898,7 +40977,7 @@
 "id": "cl:P-37119-00120|JR Homes",
 "builder": "JR Homes",
 "project": "McKee Road Subdivision",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-37119-00120",
@@ -40908,7 +40987,8 @@
 "company_id": "62356597011",
 "approved_at": "",
 "evidence": {
-"not_financed": "loan screen: unsure"
+"not_financed": "loan screen: unsure",
+"allocated": "Was with Ben: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -40958,6 +41038,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "Was with Ben: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -40965,7 +41049,7 @@
 "id": "cl:S-37183-15049|Baker Residential",
 "builder": "Baker Residential",
 "project": "Parc At Bradley Farm",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-37183-15049",
@@ -40975,7 +41059,8 @@
 "company_id": "60502219407",
 "approved_at": "",
 "evidence": {
-"not_financed": "loan screen: no data"
+"not_financed": "loan screen: no data",
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -41025,6 +41110,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -41100,7 +41189,7 @@
 "id": "cl:S-37025-00078|Niblock Homes",
 "builder": "Niblock Homes",
 "project": "Cordera",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-37025-00078",
@@ -41109,7 +41198,9 @@
 "rank": "49",
 "company_id": "55605177865",
 "approved_at": "",
-"evidence": {},
+"evidence": {
+"allocated": "In Ben's Rough: already allocated (rep history kept, not re-queued)"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -41158,6 +41249,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Ben's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -41165,7 +41260,7 @@
 "id": "cl:S-37119-00549|DESIGNER CONSTRUCTION",
 "builder": "DESIGNER CONSTRUCTION",
 "project": "GLENWOOD DRIVE SITE",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-37119-00549",
@@ -41174,7 +41269,9 @@
 "rank": "50",
 "company_id": "61846618006",
 "approved_at": "",
-"evidence": {},
+"evidence": {
+"allocated": "Was with Ben: already allocated (rep history kept, not re-queued)"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -41223,6 +41320,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "Was with Ben: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -41299,7 +41400,7 @@
 "id": "cl:P-37183-30017|BUILD RALEIGH, LLC",
 "builder": "BUILD RALEIGH, LLC",
 "project": "DSLC- POWELL COTTAGE COURT",
-"step": "your approval",
+"step": "held: allocated",
 "sig": "entity_named+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval. paid_lookup- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-37183-30017",
@@ -41309,7 +41410,8 @@
 "company_id": "61846616676",
 "approved_at": "",
 "evidence": {
-"not_financed": "loan screen: no data"
+"not_financed": "loan screen: no data",
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -41359,6 +41461,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
