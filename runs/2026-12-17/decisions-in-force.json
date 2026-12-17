@@ -329,6 +329,10 @@
   {
    "id": "D-055",
    "line": "Land developers pass gate 2, labeled Developer; the Lead gates table shows Entity type (Builder / Developer / Unknown) and Ryan chooses at approval. Hard not-a-builder holds (banks, HOAs, nonprofits; web says not a homebuilder) stay. Changes CLAUDE.md 'land developers who are not builders are not the focus' (capital record A&D 0 of 14, AD&C 1 of 16): the main trunk updates that line. (D-055)"
+  },
+  {
+   "id": "D-056",
+   "line": "The project ledger (data/events/funnel.csv) is the source of truth for every project's step. A project the ledger shows as allocated to a rep (in a Rough now, or before) is held 'allocated' in the gate engine and never re-queued for approval, so the engine, the Lead gates page and the Signal Radar read one Ready count (9 on 2026-12-17). Radar placements count only while the lead is still approved by Ryan's click. (D-056)"
   }
  ]
 }
