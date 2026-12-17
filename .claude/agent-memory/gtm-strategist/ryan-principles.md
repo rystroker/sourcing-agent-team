@@ -2357,3 +2357,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Ryan: "you destroyed the formatting on the Signal Explorer when you merged the underlying data"; "the most recent tab was showing a projects tab as well as a builder tab"; picked "A" (Projects tab = the one 894-project list); "Yes" to merge.
 - Became: Keenan's Builder Stage Radar leads the Signal Explorer again with Builders | Projects; the Projects view is the D-053 combined list in the Radar's look, driven by its market chips, search and Reset (commit 363050f).
 - Lesson: a data merge must keep the tab's look; compare before/after screenshots before publishing.
+
+## 2026-12-17 — Table-to-ledger fix merged
+- Ryan: "yes, merge the table-to-ledger fix"
+- Became: pool.py puts every new table project on the Project Ledger as it appears; check_run "ledger_table" fails a table row with no ledger event. The 266 Projects & land projects were recorded the same hour (894 of 894 on the ledger).

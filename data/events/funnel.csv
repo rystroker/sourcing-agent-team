@@ -7860,3 +7860,269 @@ ts,builder_id,project_id,stage,outcome,reason,rep,actor,rule_version,source_ref,
 2026-12-17,B374fd9ad,B374fd9ad|P-37085-10015,left_rough,window_closed,Control window closed (10 business days from the first attempt),ben,script,,runs/2026-12-17/rough-state.json,,PRECISION CUSTOM HOMES & RENOVATIONS,Summit Springs,,2026-12-17,2026-12-17T12:43:47Z,2
 2026-12-17,B08e3951e,B08e3951e|S-37183-05033,left_rough,window_closed,Control window closed (10 business days from the first attempt),mike,script,,runs/2026-12-17/rough-state.json,,Massengill Design-Build,Holland Bluffs,,2026-12-17,2026-12-17T12:43:47Z,2
 2026-12-17,Be2dd994e,Be2dd994e|NL-4DF1C0C8,left_rough,engaged,engaged: moves to My Projects,mike,script,,runs/2026-12-17/rough-state.json,,Giddens Homes,Scofield Farms Phase 2,,2026-12-17,2026-12-17T12:43:47Z,2
+2026-12-17,Bd67771af,Bd67771af|S-13117-00104,ingested,new,,,script,,signal-explorer,ing:S-13117-00104|David Patterson Homes,David Patterson Homes,Aspen Grove,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bb6e78a0c,Bb6e78a0c|S-13117-00008,ingested,new,,,script,,signal-explorer,ing:S-13117-00008|Southwyck Homes,Southwyck Homes,Vickery,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B18ea1fa7,B18ea1fa7|S-13117-00026,ingested,new,,,script,,signal-explorer,ing:S-13117-00026|WD Thomas Homes,WD Thomas Homes,Wild Rose,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf9ffd0f3,Bf9ffd0f3|S-48491-00047,ingested,new,,,script,,signal-explorer,ing:S-48491-00047|EHT OF TEXAS,EHT OF TEXAS,Parmer Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf9ffd0f3,Bf9ffd0f3|S-48491-00001,ingested,new,,,script,,signal-explorer,ing:S-48491-00001|EHT OF TEXAS,EHT OF TEXAS,Santa Rita Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bccf5a504,Bccf5a504|S-48491-00032,ingested,new,,,script,,signal-explorer,ing:S-48491-00032|GFO Home,GFO Home,Lariat,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bccf5a504,Bccf5a504|S-48491-00134,ingested,new,,,script,,signal-explorer,ing:S-48491-00134|GFO Home,GFO Home,Lariat Secs,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bccf5a504,Bccf5a504|S-48491-00076,ingested,new,,,script,,signal-explorer,ing:S-48491-00076|GFO Home,GFO Home,Saddleback At Santa Rita Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B96fad3e1,B96fad3e1|S-48491-00188,ingested,new,,,script,,signal-explorer,ing:S-48491-00188|PHAU ELDORADO 333 LLC,PHAU ELDORADO 333 LLC,Eldorado Liberty Hill,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd87d8f9f,Bd87d8f9f|S-48491-00255,ingested,new,,,script,,signal-explorer,ing:S-48491-00255|Risewell Homes,Risewell Homes,Lariat Secs 3 &,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B5af0dbb9,B5af0dbb9|S-48491-00001,ingested,new,,,script,,signal-explorer,"ing:S-48491-00001|Santa Rita KC, LLC","Santa Rita KC, LLC",Santa Rita Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bcef7e92e,Bcef7e92e|S-48491-00131,ingested,new,,,script,,signal-explorer,ing:S-48491-00131|Scott Felder Homes,Scott Felder Homes,Riverstone,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bcef7e92e,Bcef7e92e|S-48491-00001,ingested,new,,,script,,signal-explorer,ing:S-48491-00001|Scott Felder Homes,Scott Felder Homes,Santa Rita Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B080ff4fc,B080ff4fc|pl:land:cimarron-hills|Sitterle Homes,ingested,new,,,script,,signal-explorer,ing:pl:land:cimarron-hills|Sitterle Homes,Sitterle Homes,CIMARRON HILLS,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B080ff4fc,B080ff4fc|S-48491-00047,ingested,new,,,script,,signal-explorer,ing:S-48491-00047|Sitterle Homes,Sitterle Homes,Parmer Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B080ff4fc,B080ff4fc|S-48491-00001,ingested,new,,,script,,signal-explorer,ing:S-48491-00001|Sitterle Homes,Sitterle Homes,Santa Rita Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B7978af92,B7978af92|pl:land:matthews|Ashland Custom Homes,ingested,new,,,script,,signal-explorer,ing:pl:land:matthews|Ashland Custom Homes,Ashland Custom Homes,MATTHEWS,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B07560c29,B07560c29|S-37119-05241,ingested,new,,,script,,signal-explorer,ing:S-37119-05241|BirdCo inc,BirdCo inc,Smallwood Seversville And Biddleville infill,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B21a9293f,B21a9293f|pl:land:laboratory-rd|Carolina Elite Builders,ingested,new,,,script,,signal-explorer,ing:pl:land:laboratory-rd|Carolina Elite Builders,Carolina Elite Builders,LABORATORY RD,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B21a9293f,B21a9293f|S-37071-00036,ingested,new,,,script,,signal-explorer,ing:S-37071-00036|Carolina Elite Builders,Carolina Elite Builders,N. York Street,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B21a9293f,B21a9293f|pl:land:southwest-dallas-2d|Carolina Elite Builders,ingested,new,,,script,,signal-explorer,ing:pl:land:southwest-dallas-2d|Carolina Elite Builders,Carolina Elite Builders,Southwest Dallas 2D,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B42da3163,B42da3163|S-37119-00634,ingested,new,,,script,,signal-explorer,ing:S-37119-00634|Classica Homes,Classica Homes,ENCLAVE AT MCKEE,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B42da3163,B42da3163|S-37119-01256,ingested,new,,,script,,signal-explorer,ing:S-37119-01256|Classica Homes,Classica Homes,Matthews,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B42da3163,B42da3163|S-45091-00056,ingested,new,,,script,,signal-explorer,ing:S-45091-00056|Classica Homes,Classica Homes,Mclean-South Shore,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd434c158,Bd434c158|S-37119-00140,ingested,new,,,script,,signal-explorer,ing:S-37119-00140|Copper Builders,Copper Builders,DAVIDSON WOODS,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B3cae03eb,B3cae03eb|S-45091-00024,ingested,new,,,script,,signal-explorer,ing:S-45091-00024|Four South Group,Four South Group,Shepherds Trace,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bfb20c1a3,Bfb20c1a3|pl:land:plat-16-178|Grand living Homes,ingested,new,,,script,,signal-explorer,ing:pl:land:plat-16-178|Grand living Homes,Grand living Homes,PLAT 16-178,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B7b319c53,B7b319c53|S-45091-00024,ingested,new,,,script,,signal-explorer,ing:S-45091-00024|Greybrook Homes,Greybrook Homes,Shepherds Trace,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B9e48c195,B9e48c195|S-37071-00051,ingested,new,,,script,,signal-explorer,ing:S-37071-00051|Knotts Builders,Knotts Builders,Bailey'S Farm,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B78f30779,B78f30779|S-37119-00076,ingested,new,,,script,,signal-explorer,ing:S-37119-00076|Linnane Homes,Linnane Homes,THE VINEYARDS AT CHEVAL/SIENA,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bfa08d729,Bfa08d729|S-37119-00135,ingested,new,,,script,,signal-explorer,ing:S-37119-00135|Nest Homes,Nest Homes,CLARK VILLAGE TOWNHOMES,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bb4cc846f,Bb4cc846f|pl:land:harbortowne|NW Lake Wylie,ingested,new,,,script,,signal-explorer,ing:pl:land:harbortowne|NW Lake Wylie,NW Lake Wylie,Harbortowne,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bb4cc846f,Bb4cc846f|pl:land:south-shore|NW Lake Wylie,ingested,new,,,script,,signal-explorer,ing:pl:land:south-shore|NW Lake Wylie,NW Lake Wylie,SOUTH SHORE,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bb4cc846f,Bb4cc846f|S-37071-00002,ingested,new,,,script,,signal-explorer,ing:S-37071-00002|NW Lake Wylie,NW Lake Wylie,South Shores,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B34476518,B34476518|P-37119-00055,ingested,new,,,script,,signal-explorer,ing:P-37119-00055|Orleans Homes,Orleans Homes,Boyce Road Subdivision,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B34476518,B34476518|pl:land:fox-run-burtonwood|Orleans Homes,ingested,new,,,script,,signal-explorer,ing:pl:land:fox-run-burtonwood|Orleans Homes,Orleans Homes,FOX RUN/BURTONWOOD,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B34476518,B34476518|pl:land:york-rd-youngblood-rd|Orleans Homes,ingested,new,,,script,,signal-explorer,ing:pl:land:york-rd-youngblood-rd|Orleans Homes,Orleans Homes,YORK RD / YOUNGBLOOD RD,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B34476518,B34476518|P-37119-00387,ingested,new,,,script,,signal-explorer,ing:P-37119-00387|Orleans Homes,Orleans Homes,Youngblood South Phase 1,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B307c9b82,B307c9b82|S-37119-00140,ingested,new,,,script,,signal-explorer,ing:S-37119-00140|Peachtree Residential,Peachtree Residential,DAVIDSON WOODS,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B0fbf9f58,B0fbf9f58|S-37119-00362,ingested,new,,,script,,signal-explorer,ing:S-37119-00362|Streetman Homes,Streetman Homes,MARSH/POINDEXTER,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B544bd9e7,B544bd9e7|S-37119-00076,ingested,new,,,script,,signal-explorer,ing:S-37119-00076|Westwood LLC,Westwood LLC,THE VINEYARDS AT CHEVAL/SIENA,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B7bac7317,B7bac7317|S-48201-00526,ingested,new,,,script,,signal-explorer,ing:S-48201-00526|A CARING SAFE PLACE INC,A CARING SAFE PLACE INC,Holleman,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B7bac7317,B7bac7317|S-48201-00138,ingested,new,,,script,,signal-explorer,ing:S-48201-00138|A CARING SAFE PLACE INC,A CARING SAFE PLACE INC,Liberty Road Manor,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B714b6c10,B714b6c10|S-48157-00263,ingested,new,,,script,,signal-explorer,"ing:S-48157-00263|AGD Retirement Homes, LP","AGD Retirement Homes, LP",Taj Residences,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bec74299c,Bec74299c|S-48167-00090,ingested,new,,,script,,signal-explorer,ing:S-48167-00090|Black Trout Enterprises,Black Trout Enterprises,Cobblestone,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bec74299c,Bec74299c|S-48201-00408,ingested,new,,,script,,signal-explorer,ing:S-48201-00408|Black Trout Enterprises,Black Trout Enterprises,Rosslyn Heights,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bec74299c,Bec74299c|S-48201-00224,ingested,new,,,script,,signal-explorer,ing:S-48201-00224|Black Trout Enterprises,Black Trout Enterprises,Woodland Lakes,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B25090422,B25090422|S-48201-00012,ingested,new,,,script,,signal-explorer,ing:S-48201-00012|BROWNSTONE LIVING LLC,BROWNSTONE LIVING LLC,Houston Heights,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B4aea0682,B4aea0682|S-48339-00079,ingested,new,,,script,,signal-explorer,ing:S-48339-00079|Caldwell Homes (Caldwell Companies),Caldwell Homes (Caldwell Companies),Chambers Creek,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B4aea0682,B4aea0682|S-48339-00047,ingested,new,,,script,,signal-explorer,ing:S-48339-00047|Caldwell Homes (Caldwell Companies),Caldwell Homes (Caldwell Companies),The Highlands,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bc8138a4e,Bc8138a4e|S-48339-00079,ingested,new,,,script,,signal-explorer,ing:S-48339-00079|CHAMBERS TELGE LLC,CHAMBERS TELGE LLC,Chambers Creek,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B0ce91043,B0ce91043|S-48201-00027,ingested,new,,,script,,signal-explorer,ing:S-48201-00027|Clarity Homes,Clarity Homes,Sunterra,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B82faf15c,B82faf15c|S-48201-00012,ingested,new,,,script,,signal-explorer,ing:S-48201-00012|CORE BUILDERS LLC,CORE BUILDERS LLC,Houston Heights,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B82faf15c,B82faf15c|S-48201-00381,ingested,new,,,script,,signal-explorer,ing:S-48201-00381|CORE BUILDERS LLC,CORE BUILDERS LLC,Houston Heights Annex,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf29720bc,Bf29720bc|S-48201-00226,ingested,new,,,script,,signal-explorer,ing:S-48201-00226|CUNNINGHAM CUSTOM BUILT HOMES,CUNNINGHAM CUSTOM BUILT HOMES,Spring Oaks,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bbc216779,Bbc216779|S-48157-00006,ingested,new,,,script,,signal-explorer,ing:S-48157-00006|Daybreak Custom Homes of Houston LLC,Daybreak Custom Homes of Houston LLC,Fulbrook,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Beac0b95a,Beac0b95a|S-48339-00001,ingested,new,,,script,,signal-explorer,ing:S-48339-00001|Design Tech Homes,Design Tech Homes,Republic Grand Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B20e837c1,B20e837c1|S-48201-01291,ingested,new,,,script,,signal-explorer,ing:S-48201-01291|DISAMA CONSTRUCTION & DEVELOPMENT LLC,DISAMA CONSTRUCTION & DEVELOPMENT LLC,Highland Heights Views,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf9ffd0f3,Bf9ffd0f3|S-48201-00459,ingested,new,,,script,,signal-explorer,ing:S-48201-00459|EHT OF TEXAS,EHT OF TEXAS,Bridgeland Creekland Village,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf9ffd0f3,Bf9ffd0f3|S-48201-00053,ingested,new,,,script,,signal-explorer,ing:S-48201-00053|EHT OF TEXAS,EHT OF TEXAS,Dellrose,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf9ffd0f3,Bf9ffd0f3|S-48157-00125,ingested,new,,,script,,signal-explorer,ing:S-48157-00125|EHT OF TEXAS,EHT OF TEXAS,Fulshear Lakes Lakeside Park,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Ba200d388,Ba200d388|S-48201-00053,ingested,new,,,script,,signal-explorer,ing:S-48201-00053|Empire  Homes,Empire  Homes,Dellrose,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Ba200d388,Ba200d388|S-48157-00125,ingested,new,,,script,,signal-explorer,ing:S-48157-00125|Empire  Homes,Empire  Homes,Fulshear Lakes Lakeside Park,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B98f66e69,B98f66e69|S-48201-00139,ingested,new,,,script,,signal-explorer,ing:S-48201-00139|EUROPA HOMES,EUROPA HOMES,Highland Heights,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bbbac8113,Bbbac8113|S-48157-00006,ingested,new,,,script,,signal-explorer,ing:S-48157-00006|Fairmont Homes,Fairmont Homes,Fulbrook,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B63ed8fb5,B63ed8fb5|S-48339-00162,ingested,new,,,script,,signal-explorer,ing:S-48339-00162|First America Homes,First America Homes,Lexington Heights,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B63ed8fb5,B63ed8fb5|S-48339-00106,ingested,new,,,script,,signal-explorer,ing:S-48339-00106|First America Homes,First America Homes,Magnolia Springs,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B63ed8fb5,B63ed8fb5|S-48339-00377,ingested,new,,,script,,signal-explorer,ing:S-48339-00377|First America Homes,First America Homes,Pine Rock Estates,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Be0f21405,Be0f21405|S-48201-00275,ingested,new,,,script,,signal-explorer,ing:S-48201-00275|Frontier Custom Builders,Frontier Custom Builders,Tealpointe Lake Estates,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bb44bb7ca,Bb44bb7ca|S-48339-00039,ingested,new,,,script,,signal-explorer,ing:S-48339-00039|Gracepoint Homes,Gracepoint Homes,High Meadow West,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bb44bb7ca,Bb44bb7ca|S-48339-00014,ingested,new,,,script,,signal-explorer,ing:S-48339-00014|Gracepoint Homes,Gracepoint Homes,Woodforest,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Ba72dc9da,Ba72dc9da|S-48339-00039,ingested,new,,,script,,signal-explorer,ing:S-48339-00039|Harrisburg Homes,Harrisburg Homes,High Meadow West,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Ba72dc9da,Ba72dc9da|S-48339-00044,ingested,new,,,script,,signal-explorer,ing:S-48339-00044|Harrisburg Homes,Harrisburg Homes,Mostyn Manor,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B42c8a6f0,B42c8a6f0|S-48339-00162,ingested,new,,,script,,signal-explorer,ing:S-48339-00162|HCH SANTA FE LLC,HCH SANTA FE LLC,Lexington Heights,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B2c8adcfa,B2c8adcfa|S-48339-00027,ingested,new,,,script,,signal-explorer,ing:S-48339-00027|highland homes,highland homes,Artavia,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B2c8adcfa,B2c8adcfa|S-48157-00010,ingested,new,,,script,,signal-explorer,ing:S-48157-00010|highland homes,highland homes,Jordan Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B2c8adcfa,B2c8adcfa|S-48201-00119,ingested,new,,,script,,signal-explorer,ing:S-48201-00119|highland homes,highland homes,Jubilee,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B2c8adcfa,B2c8adcfa|S-48157-00008,ingested,new,,,script,,signal-explorer,ing:S-48157-00008|highland homes,highland homes,Sienna,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B2c8adcfa,B2c8adcfa|S-48201-00027,ingested,new,,,script,,signal-explorer,ing:S-48201-00027|highland homes,highland homes,Sunterra,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Ba9a0e39b,Ba9a0e39b|S-48201-00158,ingested,new,,,script,,signal-explorer,ing:S-48201-00158|HMH Lifestyles LP,HMH Lifestyles LP,Katy Lakes,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Ba9a0e39b,Ba9a0e39b|S-48201-00129,ingested,new,,,script,,signal-explorer,ing:S-48201-00129|HMH Lifestyles LP,HMH Lifestyles LP,Sorella,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Ba9a0e39b,Ba9a0e39b|S-48201-00027,ingested,new,,,script,,signal-explorer,ing:S-48201-00027|HMH Lifestyles LP,HMH Lifestyles LP,Sunterra,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B27b70e5b,B27b70e5b|S-48201-00138,ingested,new,,,script,,signal-explorer,ing:S-48201-00138|Houston Habitat for Humanity,Houston Habitat for Humanity,Liberty Road Manor,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B27b70e5b,B27b70e5b|S-48201-00420,ingested,new,,,script,,signal-explorer,ing:S-48201-00420|Houston Habitat for Humanity,Houston Habitat for Humanity,Wilson Wm A,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B8e199c05,B8e199c05|S-48339-00027,ingested,new,,,script,,signal-explorer,ing:S-48339-00027|J. Patrick Homes,J. Patrick Homes,Artavia,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B8e199c05,B8e199c05|S-48339-00088,ingested,new,,,script,,signal-explorer,ing:S-48339-00088|J. Patrick Homes,J. Patrick Homes,Colton,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B8e199c05,B8e199c05|S-48157-00010,ingested,new,,,script,,signal-explorer,ing:S-48157-00010|J. Patrick Homes,J. Patrick Homes,Jordan Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B8e199c05,B8e199c05|S-48201-00119,ingested,new,,,script,,signal-explorer,ing:S-48201-00119|J. Patrick Homes,J. Patrick Homes,Jubilee,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B8e199c05,B8e199c05|S-48157-00008,ingested,new,,,script,,signal-explorer,ing:S-48157-00008|J. Patrick Homes,J. Patrick Homes,Sienna,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B8e199c05,B8e199c05|S-48339-00026,ingested,new,,,script,,signal-explorer,ing:S-48339-00026|J. Patrick Homes,J. Patrick Homes,The Woodlands Hills,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf5327716,Bf5327716|S-48339-00027,ingested,new,,,script,,signal-explorer,ing:S-48339-00027|Jamestown Estate Homes,Jamestown Estate Homes,Artavia,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf5327716,Bf5327716|S-48339-00079,ingested,new,,,script,,signal-explorer,ing:S-48339-00079|Jamestown Estate Homes,Jamestown Estate Homes,Chambers Creek,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf5327716,Bf5327716|S-48339-00039,ingested,new,,,script,,signal-explorer,ing:S-48339-00039|Jamestown Estate Homes,Jamestown Estate Homes,High Meadow West,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf5327716,Bf5327716|S-48339-00001,ingested,new,,,script,,signal-explorer,ing:S-48339-00001|Jamestown Estate Homes,Jamestown Estate Homes,Republic Grand Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf5327716,Bf5327716|S-48157-00008,ingested,new,,,script,,signal-explorer,ing:S-48157-00008|Jamestown Estate Homes,Jamestown Estate Homes,Sienna,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf5327716,Bf5327716|S-48339-00158,ingested,new,,,script,,signal-explorer,ing:S-48339-00158|Jamestown Estate Homes,Jamestown Estate Homes,Stallion Lakes,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bbd851a84,Bbd851a84|S-48339-00406,ingested,new,,,script,,signal-explorer,ing:S-48339-00406|JCM CUSTOM HOME & CONSTRUCTION LLC,JCM CUSTOM HOME & CONSTRUCTION LLC,Crockett Martin Estates,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B9ee4abd6,B9ee4abd6|S-48201-00163,ingested,new,,,script,,signal-explorer,ing:S-48201-00163|JOHN MICHAEL LLC,JOHN MICHAEL LLC,Sunset Heights,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B842b55a7,B842b55a7|pl:land:18500-fm-1484-rd-conroe-tx-77303|LAMAR HOMES INC,ingested,new,,,script,,signal-explorer,ing:pl:land:18500-fm-1484-rd-conroe-tx-77303|LAMAR HOMES INC,LAMAR HOMES INC,"18500 FM 1484 RD, CONROE TX 77303",,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bc96a7591,Bc96a7591|S-48201-00138,ingested,new,,,script,,signal-explorer,ing:S-48201-00138|LAWRENCE BUILDERS LLC,LAWRENCE BUILDERS LLC,Liberty Road Manor,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B8d1a4676,B8d1a4676|S-48201-00982,ingested,new,,,script,,signal-explorer,ing:S-48201-00982|LEGION CUSTOM HOME BUILDERS LLC,LEGION CUSTOM HOME BUILDERS LLC,Highland Gardens,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B6b9a7409,B6b9a7409|S-48339-00100,ingested,new,,,script,,signal-explorer,ing:S-48339-00100|Magnolia Escondido LLC,Magnolia Escondido LLC,Escondido,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bfd489e9c,Bfd489e9c|S-48201-00880,ingested,new,,,script,,signal-explorer,ing:S-48201-00880|MAYBERRY HOMES,MAYBERRY HOMES,Southern Palm,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bea4f3ac9,Bea4f3ac9|S-48339-00198,ingested,new,,,script,,signal-explorer,ing:S-48339-00198|Mendoza Home Builders,Mendoza Home Builders,Bluejack National,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B23f1cf20,B23f1cf20|S-48339-00039,ingested,new,,,script,,signal-explorer,ing:S-48339-00039|MJ AHH LLC,MJ AHH LLC,High Meadow West,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bb3db7a5f,Bb3db7a5f|S-48201-00017,ingested,new,,,script,,signal-explorer,ing:S-48201-00017|MTY Builders,MTY Builders,Highland Heights Annex,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B7d789c9d,B7d789c9d|S-48201-00495,ingested,new,,,script,,signal-explorer,ing:S-48201-00495|Newland Communities,Newland Communities,Elyson Cy Fair,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B562dea01,B562dea01|S-48201-00226,ingested,new,,,script,,signal-explorer,ing:S-48201-00226|NORTHSTONE BUILDERS LLC,NORTHSTONE BUILDERS LLC,Spring Oaks,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B68262c5b,B68262c5b|S-48201-00665,ingested,new,,,script,,signal-explorer,ing:S-48201-00665|Pelican Builders,Pelican Builders,Memorial Green,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bfd6e190b,Bfd6e190b|S-48201-00017,ingested,new,,,script,,signal-explorer,ing:S-48201-00017|Quintessa Homes,Quintessa Homes,Highland Heights Annex,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bfd6e190b,Bfd6e190b|S-48201-00183,ingested,new,,,script,,signal-explorer,ing:S-48201-00183|Quintessa Homes,Quintessa Homes,Westview Terrace,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf34f1b5e,Bf34f1b5e|S-48339-00027,ingested,new,,,script,,signal-explorer,ing:S-48339-00027|Ravenna Homes,Ravenna Homes,Artavia,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf34f1b5e,Bf34f1b5e|S-48201-00127,ingested,new,,,script,,signal-explorer,ing:S-48201-00127|Ravenna Homes,Ravenna Homes,Bridgeland Creekland Village,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf34f1b5e,Bf34f1b5e|S-48201-00007,ingested,new,,,script,,signal-explorer,ing:S-48201-00007|Ravenna Homes,Ravenna Homes,Bridgeland Parkland Village,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf34f1b5e,Bf34f1b5e|S-48201-00011,ingested,new,,,script,,signal-explorer,ing:S-48201-00011|Ravenna Homes,Ravenna Homes,Bridgeland Prairieland Village,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf34f1b5e,Bf34f1b5e|S-48339-00047,ingested,new,,,script,,signal-explorer,ing:S-48339-00047|Ravenna Homes,Ravenna Homes,The Highlands,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf34f1b5e,Bf34f1b5e|S-48339-00026,ingested,new,,,script,,signal-explorer,ing:S-48339-00026|Ravenna Homes,Ravenna Homes,The Woodlands Hills,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B244e0839,B244e0839|S-48201-00083,ingested,new,,,script,,signal-explorer,ing:S-48201-00083|REVOLUTION HOMES,REVOLUTION HOMES,Lindale Park,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd87d8f9f,Bd87d8f9f|S-48201-00021,ingested,new,,,script,,signal-explorer,ing:S-48201-00021|Risewell Homes,Risewell Homes,Marvida,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd87d8f9f,Bd87d8f9f|S-48201-00343,ingested,new,,,script,,signal-explorer,ing:S-48201-00343|Risewell Homes,Risewell Homes,Oakberry Trails,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd87d8f9f,Bd87d8f9f|S-48339-00152,ingested,new,,,script,,signal-explorer,ing:S-48339-00152|Risewell Homes,Risewell Homes,The Canopies,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B0ebd119f,B0ebd119f|S-48339-00171,ingested,new,,,script,,signal-explorer,ing:S-48339-00171|Royal Texan Homes LLC,Royal Texan Homes LLC,Lake Creek Ranch Estates,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B0ebd119f,B0ebd119f|S-48339-00001,ingested,new,,,script,,signal-explorer,ing:S-48339-00001|Royal Texan Homes LLC,Royal Texan Homes LLC,Republic Grand Ranch,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B21945158,B21945158|S-48201-01160,ingested,new,,,script,,signal-explorer,ing:S-48201-01160|SAM HOUSTON HOMES,SAM HOUSTON HOMES,Elysium At Paul Quinn,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B21945158,B21945158|S-48201-01353,ingested,new,,,script,,signal-explorer,ing:S-48201-01353|SAM HOUSTON HOMES,SAM HOUSTON HOMES,Elysium At West Montgomery,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bab7eb782,Bab7eb782|S-48201-00105,ingested,new,,,script,,signal-explorer,ing:S-48201-00105|SG HOMES LLC,SG HOMES LLC,Commons Waterway,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Be3d928ec,Be3d928ec|pl:land:395164|Signorelli Company,ingested,new,,,script,,signal-explorer,ing:pl:land:395164|Signorelli Company,Signorelli Company,395164,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Be3d928ec,Be3d928ec|pl:land:405115|Signorelli Company,ingested,new,,,script,,signal-explorer,ing:pl:land:405115|Signorelli Company,Signorelli Company,405115,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Be3d928ec,Be3d928ec|S-48339-00097,ingested,new,,,script,,signal-explorer,ing:S-48339-00097|Signorelli Company,Signorelli Company,Caney Mills,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Be3d928ec,Be3d928ec|S-48339-00106,ingested,new,,,script,,signal-explorer,ing:S-48339-00106|Signorelli Company,Signorelli Company,Magnolia Springs,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B080ff4fc,B080ff4fc|S-48157-00125,ingested,new,,,script,,signal-explorer,ing:S-48157-00125|Sitterle Homes,Sitterle Homes,Fulshear Lakes Lakeside Park,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B080ff4fc,B080ff4fc|S-48201-00131,ingested,new,,,script,,signal-explorer,ing:S-48201-00131|Sitterle Homes,Sitterle Homes,Grand Prairie,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B341b4a01,B341b4a01|S-48201-00139,ingested,new,,,script,,signal-explorer,ing:S-48201-00139|SREI LLC,SREI LLC,Highland Heights,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Be95c5541,Be95c5541|S-48339-00415,ingested,new,,,script,,signal-explorer,ing:S-48339-00415|STONEMANOR HOMES,STONEMANOR HOMES,Summer Place,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bbc8d3584,Bbc8d3584|S-48157-00082,ingested,new,,,script,,signal-explorer,ing:S-48157-00082|Terrenos Houston,Terrenos Houston,Ridgewood Estates,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B6525b5b0,B6525b5b0|S-48339-00039,ingested,new,,,script,,signal-explorer,ing:S-48339-00039|TRINITY SIGNATURE HOMES,TRINITY SIGNATURE HOMES,High Meadow West,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bc965336d,Bc965336d|S-48201-00324,ingested,new,,,script,,signal-explorer,"ing:S-48201-00324|Tshh, LLC","Tshh, LLC",Riviera Pines,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B1fb58ca7,B1fb58ca7|S-48201-00023,ingested,new,,,script,,signal-explorer,ing:S-48201-00023|Wbwt Balmoral Section 27 LLC,Wbwt Balmoral Section 27 LLC,Balmoral,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bcf5741a6,Bcf5741a6|S-48201-00138,ingested,new,,,script,,signal-explorer,ing:S-48201-00138|WESTWOOD HOMES,WESTWOOD HOMES,Liberty Road Manor,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B054f7a7f,B054f7a7f|S-48201-01215,ingested,new,,,script,,signal-explorer,ing:S-48201-01215|ZOOM HOMES LLC,ZOOM HOMES LLC,Wheatley Landing,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B69c54072,B69c54072|S-37063-10342,ingested,new,,,script,,signal-explorer,ing:S-37063-10342|ALLIED MANAGEMENT GROUP LLC,ALLIED MANAGEMENT GROUP LLC,Plat 213-162 (Kent),,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B30ef13db,B30ef13db|S-37101-10005,ingested,new,,,script,,signal-explorer,ing:S-37101-10005|ARCHER'S PARK LLC,ARCHER'S PARK LLC,Archer'S Park Ph 1A,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B30ef13db,B30ef13db|S-37101-10006,ingested,new,,,script,,signal-explorer,ing:S-37101-10006|ARCHER'S PARK LLC,ARCHER'S PARK LLC,Archer'S Park Ph 1B,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B30ef13db,B30ef13db|S-37101-10008,ingested,new,,,script,,signal-explorer,ing:S-37101-10008|ARCHER'S PARK LLC,ARCHER'S PARK LLC,Archers Park Ph 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf001fdd4,Bf001fdd4|S-37063-05209,ingested,new,,,script,,signal-explorer,ing:S-37063-05209|Better Construction Llc,Better Construction Llc,Plat 215-197 (C),,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B8862696a,B8862696a|S-37183-35059,ingested,new,,,script,,signal-explorer,ing:S-37183-35059|Blue Heel Homes,Blue Heel Homes,Sunset Hills Extended,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bfd09f1d3,Bfd09f1d3|S-37183-30047,ingested,new,,,script,,signal-explorer,"ing:S-37183-30047|Bost Construction Co., Inc.","Bost Construction Co., Inc.",Wellington Reserve,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd961b1ac,Bd961b1ac|S-37085-00002,ingested,new,,,script,,signal-explorer,ing:S-37085-00002|CATES BUILDING INC,CATES BUILDING INC,Anderson Creek,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd961b1ac,Bd961b1ac|S-37085-00003,ingested,new,,,script,,signal-explorer,ing:S-37085-00003|CATES BUILDING INC,CATES BUILDING INC,"Anderson Creek , Anderson Creek Club",,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd961b1ac,Bd961b1ac|S-37101-10147,ingested,new,,,script,,signal-explorer,ing:S-37101-10147|CATES BUILDING INC,CATES BUILDING INC,Maggie Way Ph 3B,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd961b1ac,Bd961b1ac|S-37101-10148,ingested,new,,,script,,signal-explorer,ing:S-37101-10148|CATES BUILDING INC,CATES BUILDING INC,Maggie Way Ph 3C,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B5256aaf7,B5256aaf7|S-37101-10209,ingested,new,,,script,,signal-explorer,"ing:S-37101-10209|Crosswind Custom Homes, Inc","Crosswind Custom Homes, Inc",The Peninsula At Cattail Ph 1,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B92040c75,B92040c75|S-37183-75015,ingested,new,,,script,,signal-explorer,ing:S-37183-75015|ExperienceOne Homes,ExperienceOne Homes,Elizabeth Springs Townhomes,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd7075c20,Bd7075c20|S-37037-00032,ingested,new,,,script,,signal-explorer,ing:S-37037-00032|GA 240 LLC,GA 240 LLC,Governors Club,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B2cbb9b9a,B2cbb9b9a|S-37085-05094,ingested,new,,,script,,signal-explorer,ing:S-37085-05094|Gammon Communities,Gammon Communities,Tobacco Road,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B2ba4b4ae,B2ba4b4ae|S-37135-00029,ingested,new,,,script,,signal-explorer,ing:S-37135-00029|GARMAN HOMES LLC,GARMAN HOMES LLC,Tupelo Junction South Ph3,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B20a95473,"B20a95473|pl:land:forest-creek-estates-subdivision|Hoeken Design Build, Llc",ingested,new,,,script,,signal-explorer,"ing:pl:land:forest-creek-estates-subdivision|Hoeken Design Build, Llc","Hoeken Design Build, Llc",FOREST CREEK ESTATES SUBDIVISION,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd00698cb,Bd00698cb|S-37063-10285,ingested,new,,,script,,signal-explorer,ing:S-37063-10285|HOMES BY DICKERSON INC,HOMES BY DICKERSON INC,Plat 208-397 (Bivins),,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd00698cb,Bd00698cb|S-37101-10209,ingested,new,,,script,,signal-explorer,ing:S-37101-10209|HOMES BY DICKERSON INC,HOMES BY DICKERSON INC,The Peninsula At Cattail Ph 1,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bd00698cb,Bd00698cb|S-37101-10210,ingested,new,,,script,,signal-explorer,ing:S-37101-10210|HOMES BY DICKERSON INC,HOMES BY DICKERSON INC,The Peninsula At Cattail Ph 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bff487e4e,Bff487e4e|S-37101-10063,ingested,new,,,script,,signal-explorer,"ing:S-37101-10063|ICG Homes, LLC","ICG Homes, LLC",Earp Farm South Ph 1,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B2ead53cb,B2ead53cb|S-37101-10063,ingested,new,,,script,,signal-explorer,"ing:S-37101-10063|Ken Harvey Homes, L.L.C.","Ken Harvey Homes, L.L.C.",Earp Farm South Ph 1,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bcf120d6f,Bcf120d6f|S-37101-10146,ingested,new,,,script,,signal-explorer,ing:S-37101-10146|MAGGIE WAY LLC,MAGGIE WAY LLC,Maggie Way Ph 3A,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bcf120d6f,Bcf120d6f|S-37101-10147,ingested,new,,,script,,signal-explorer,ing:S-37101-10147|MAGGIE WAY LLC,MAGGIE WAY LLC,Maggie Way Ph 3B,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bcf120d6f,Bcf120d6f|S-37101-10148,ingested,new,,,script,,signal-explorer,ing:S-37101-10148|MAGGIE WAY LLC,MAGGIE WAY LLC,Maggie Way Ph 3C,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B5c33c373,B5c33c373|S-37183-45029,ingested,new,,,script,,signal-explorer,ing:S-37183-45029|McKee Homes,McKee Homes,The Knoll At White Oak,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bafc57b15,Bafc57b15|S-37183-70011,ingested,new,,,script,,signal-explorer,"ing:S-37183-70011|Paragon Building Group, Inc","Paragon Building Group, Inc",Brixley,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bfc5d725b,Bfc5d725b|S-37037-00043,ingested,new,,,script,,signal-explorer,"ing:S-37037-00043|Poythress Construction Co., Inc.","Poythress Construction Co., Inc.",Laurel Ridge Estate,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B0ce3d1ec,B0ce3d1ec|S-37037-00053,ingested,new,,,script,,signal-explorer,ing:S-37037-00053|Prewitt-Douglas Custom Homes,Prewitt-Douglas Custom Homes,North Chapel Ridge,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B95163295,B95163295|S-37183-35105,ingested,new,,,script,,signal-explorer,"ing:S-37183-35105|RAYNOR BUILDERS, INC","RAYNOR BUILDERS, INC",Aunset Hills Extension Lts 1-3,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bab246b2c,Bab246b2c|S-37101-10210,ingested,new,,,script,,signal-explorer,ing:S-37101-10210|ROYALTY HOMES INC,ROYALTY HOMES INC,The Peninsula At Cattail Ph 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bde2d8938,Bde2d8938|S-37037-00043,ingested,new,,,script,,signal-explorer,ing:S-37037-00043|Sadler Construction Inc,Sadler Construction Inc,Laurel Ridge Estate,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B86b93eed,B86b93eed|S-37101-10205,ingested,new,,,script,,signal-explorer,ing:S-37101-10205|Southview Homes LLC,Southview Homes LLC,Talton Pointe,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B2a8977e0,B2a8977e0|S-37101-00286,ingested,new,,,script,,signal-explorer,ing:S-37101-00286|Stone Street Builders,Stone Street Builders,Winston Pointe Estates Ph 4A,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B2a8977e0,B2a8977e0|S-37101-00287,ingested,new,,,script,,signal-explorer,ing:S-37101-00287|Stone Street Builders,Stone Street Builders,Winston Pointe Estates Ph 4B,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B58442170,B58442170|S-37183-50233,ingested,new,,,script,,signal-explorer,ing:S-37183-50233|Tripp Loyd Builders,Tripp Loyd Builders,Shadow Creek Estates Impv,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B0a9a08a2,B0a9a08a2|S-37183-10063,ingested,new,,,script,,signal-explorer,ing:S-37183-10063|Upright Builders,Upright Builders,Montvale,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B0a9a08a2,B0a9a08a2|S-37037-00075,ingested,new,,,script,,signal-explorer,ing:S-37037-00075|Upright Builders,Upright Builders,The Vineyards,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Ba482a499,Ba482a499|S-37183-35058,ingested,new,,,script,,signal-explorer,"ing:S-37183-35058|UPTON & CO, INC","UPTON & CO, INC",Sunset Hills,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bddf63cad,Bddf63cad|S-37037-00075,ingested,new,,,script,,signal-explorer,ing:S-37037-00075|WAGONER HOMES INC,WAGONER HOMES INC,The Vineyards,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bf7548b1c,Bf7548b1c|S-37183-35267,ingested,new,,,script,,signal-explorer,ing:S-37183-35267|Williams Realty & Building Co,Williams Realty & Building Co,H J Bryson Property,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Be2dd994e,Be2dd994e|S-48491-00131,ingested,new,,,script,,signal-explorer,ing:S-48491-00131|Giddens Homes,Giddens Homes,Riverstone,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Be2dd994e,Be2dd994e|S-48491-00191,ingested,new,,,script,,signal-explorer,ing:S-48491-00191|Giddens Homes,Giddens Homes,Scofield Farms,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B547425d0,B547425d0|S-37119-00048,ingested,new,,,script,,signal-explorer,ing:S-37119-00048|Evans Coghill Homes,Evans Coghill Homes,VINEYARDS,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B9064c11c,B9064c11c|S-37119-02442,ingested,new,,,script,,signal-explorer,ing:S-37119-02442|Four Corners of Charlotte,Four Corners of Charlotte,Mcalpine,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Babe56c25,Babe56c25|S-37119-00009,ingested,new,,,script,,signal-explorer,ing:S-37119-00009|Hopper Communities,Hopper Communities,HOOD RD,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Babe56c25,Babe56c25|S-37119-00052,ingested,new,,,script,,signal-explorer,ing:S-37119-00052|Hopper Communities,Hopper Communities,NORMAN PARK,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Babe56c25,Babe56c25|S-37119-00227,ingested,new,,,script,,signal-explorer,ing:S-37119-00227|Hopper Communities,Hopper Communities,TILLEY MANOR,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B48c49282,B48c49282|S-37179-00063,ingested,new,,,script,,signal-explorer,ing:S-37179-00063|JR Homes,JR Homes,Rocky River Unplatted,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B4d40a271,B4d40a271|S-37119-00194,ingested,new,,,script,,signal-explorer,ing:S-37119-00194|Kinger Development Group (Kinger Homes),Kinger Development Group (Kinger Homes),WILLIAMSON WOODS,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bda73bb0e,Bda73bb0e|S-37025-00050,ingested,new,,,script,,signal-explorer,ing:S-37025-00050|Niblock Homes,Niblock Homes,Cumberland,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bda73bb0e,Bda73bb0e|S-37097-00082,ingested,new,,,script,,signal-explorer,ing:S-37097-00082|Niblock Homes,Niblock Homes,Saddlehorn,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B0936e829,B0936e829|S-37119-01224,ingested,new,,,script,,signal-explorer,ing:S-37119-01224|Northway Homes,Northway Homes,Mcclure Acres/Mcclure Circle,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B3402dfe7,B3402dfe7|S-45091-00118,ingested,new,,,script,,signal-explorer,ing:S-45091-00118|PresPro Homes & Neighborhoods,PresPro Homes & Neighborhoods,Castle Heights,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B1c22e2d3,B1c22e2d3|S-48201-00518,ingested,new,,,script,,signal-explorer,ing:S-48201-00518|America Intownhomes,America Intownhomes,Cottage Grove Lake,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B1c22e2d3,B1c22e2d3|pl:land:fluor-central-development-tract|America Intownhomes,ingested,new,,,script,,signal-explorer,ing:pl:land:fluor-central-development-tract|America Intownhomes,America Intownhomes,FLUOR CENTRAL DEVELOPMENT TRACT,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B880edc0d,B880edc0d|S-48339-00088,ingested,new,,,script,,signal-explorer,ing:S-48339-00088|Caruso Homes,Caruso Homes,Colton,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B880edc0d,B880edc0d|S-48339-00364,ingested,new,,,script,,signal-explorer,ing:S-48339-00364|Caruso Homes,Caruso Homes,Madeley Creek Preserve,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B880edc0d,B880edc0d|S-48339-00047,ingested,new,,,script,,signal-explorer,ing:S-48339-00047|Caruso Homes,Caruso Homes,The Highlands,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B69d36a9e,B69d36a9e|pl:land:0482160000022|City Choice Homes,ingested,new,,,script,,signal-explorer,ing:pl:land:0482160000022|City Choice Homes,City Choice Homes,0482160000022,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B69d36a9e,B69d36a9e|S-48201-00738,ingested,new,,,script,,signal-explorer,ing:S-48201-00738|City Choice Homes,City Choice Homes,Colonial Heights,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B8eea6d28,B8eea6d28|S-48167-00002,ingested,new,,,script,,signal-explorer,ing:S-48167-00002|Cross Custom Homes,Cross Custom Homes,Lago Mar,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B8eea6d28,B8eea6d28|S-48339-00415,ingested,new,,,script,,signal-explorer,ing:S-48339-00415|Cross Custom Homes,Cross Custom Homes,Summer Place,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B751aae87,B751aae87|S-48201-00007,ingested,new,,,script,,signal-explorer,ing:S-48201-00007|Newmark Homes,Newmark Homes,Bridgeland Parkland Village,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B751aae87,B751aae87|S-48201-00011,ingested,new,,,script,,signal-explorer,ing:S-48201-00011|Newmark Homes,Newmark Homes,Bridgeland Prairieland Village,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B751aae87,B751aae87|S-48339-00088,ingested,new,,,script,,signal-explorer,ing:S-48339-00088|Newmark Homes,Newmark Homes,Colton,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B751aae87,B751aae87|S-48201-00044,ingested,new,,,script,,signal-explorer,ing:S-48201-00044|Newmark Homes,Newmark Homes,Dunham Pointe,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B751aae87,B751aae87|S-48201-00005,ingested,new,,,script,,signal-explorer,ing:S-48201-00005|Newmark Homes,Newmark Homes,Elyson,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B751aae87,B751aae87|S-48157-00005,ingested,new,,,script,,signal-explorer,ing:S-48157-00005|Newmark Homes,Newmark Homes,Harvest Green,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B751aae87,B751aae87|S-48201-00119,ingested,new,,,script,,signal-explorer,ing:S-48201-00119|Newmark Homes,Newmark Homes,Jubilee,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B751aae87,B751aae87|S-48157-00008,ingested,new,,,script,,signal-explorer,ing:S-48157-00008|Newmark Homes,Newmark Homes,Sienna,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B751aae87,B751aae87|S-48339-00047,ingested,new,,,script,,signal-explorer,ing:S-48339-00047|Newmark Homes,Newmark Homes,The Highlands,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B29458e4b,B29458e4b|S-48201-00007,ingested,new,,,script,,signal-explorer,ing:S-48201-00007|Partners in Building,Partners in Building,Bridgeland Parkland Village,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B29458e4b,B29458e4b|S-48201-00011,ingested,new,,,script,,signal-explorer,ing:S-48201-00011|Partners in Building,Partners in Building,Bridgeland Prairieland Village,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B29458e4b,B29458e4b|S-48339-00079,ingested,new,,,script,,signal-explorer,ing:S-48339-00079|Partners in Building,Partners in Building,Chambers Creek,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B29458e4b,B29458e4b|S-48339-00088,ingested,new,,,script,,signal-explorer,ing:S-48339-00088|Partners in Building,Partners in Building,Colton,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B29458e4b,B29458e4b|S-48157-00221,ingested,new,,,script,,signal-explorer,ing:S-48157-00221|Partners in Building,Partners in Building,Deer Run Estates,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B29458e4b,B29458e4b|S-48157-00005,ingested,new,,,script,,signal-explorer,ing:S-48157-00005|Partners in Building,Partners in Building,Harvest Green,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B29458e4b,B29458e4b|S-48167-00029,ingested,new,,,script,,signal-explorer,ing:S-48167-00029|Partners in Building,Partners in Building,Legacy,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B29458e4b,B29458e4b|S-48157-00008,ingested,new,,,script,,signal-explorer,ing:S-48157-00008|Partners in Building,Partners in Building,Sienna,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B29458e4b,B29458e4b|S-48339-00047,ingested,new,,,script,,signal-explorer,ing:S-48339-00047|Partners in Building,Partners in Building,The Highlands,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B29458e4b,B29458e4b|S-48339-00092,ingested,new,,,script,,signal-explorer,ing:S-48339-00092|Partners in Building,Partners in Building,Two Step Farm,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B94a0886e,B94a0886e|S-48201-00229,ingested,new,,,script,,signal-explorer,ing:S-48201-00229|Riverway Homes,Riverway Homes,Cottage Grove,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B94a0886e,B94a0886e|S-48339-00039,ingested,new,,,script,,signal-explorer,ing:S-48339-00039|Riverway Homes,Riverway Homes,High Meadow West,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B94a0886e,B94a0886e|S-48201-00003,ingested,new,,,script,,signal-explorer,ing:S-48201-00003|Riverway Homes,Riverway Homes,Newport,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B712d0d52,B712d0d52|P-48201-00253,ingested,new,,,script,,signal-explorer,ing:P-48201-00253|Robuck Homes,Robuck Homes,Gardenlight City Place Sec 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B712d0d52,B712d0d52|P-48201-00203,ingested,new,,,script,,signal-explorer,ing:P-48201-00203|Robuck Homes,Robuck Homes,Midline Sec 10,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B712d0d52,B712d0d52|P-48201-00202,ingested,new,,,script,,signal-explorer,ing:P-48201-00202|Robuck Homes,Robuck Homes,Midline Sec 9,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B55ca2772,B55ca2772|S-48201-00229,ingested,new,,,script,,signal-explorer,ing:S-48201-00229|SKYLINE HOME BUILDERS LLC,SKYLINE HOME BUILDERS LLC,Cottage Grove,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Baad51a1b,Baad51a1b|S-37085-00003,ingested,new,,,script,,signal-explorer,ing:S-37085-00003|Ascot Homes,Ascot Homes,"Anderson Creek , Anderson Creek Club",,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B12fb95cb,B12fb95cb|S-37085-00001,ingested,new,,,script,,signal-explorer,ing:S-37085-00001|Ben Stout Construction,Ben Stout Construction,Ambrosia Farm,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B12fb95cb,B12fb95cb|S-37101-00056,ingested,new,,,script,,signal-explorer,ing:S-37101-00056|Ben Stout Construction,Ben Stout Construction,Chantilly Acres,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B12fb95cb,B12fb95cb|S-37101-10121,ingested,new,,,script,,signal-explorer,ing:S-37101-10121|Ben Stout Construction,Ben Stout Construction,Julia Atkinson S/D,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B12fb95cb,B12fb95cb|S-37101-10136,ingested,new,,,script,,signal-explorer,ing:S-37101-10136|Ben Stout Construction,Ben Stout Construction,Lucas Park Ph 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B12fb95cb,B12fb95cb|S-37101-00160,ingested,new,,,script,,signal-explorer,ing:S-37101-00160|Ben Stout Construction,Ben Stout Construction,Margot Manor Ph 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B12fb95cb,B12fb95cb|S-37101-00161,ingested,new,,,script,,signal-explorer,ing:S-37101-00161|Ben Stout Construction,Ben Stout Construction,Margot Manor Sec 1,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B12fb95cb,B12fb95cb|S-37085-00062,ingested,new,,,script,,signal-explorer,ing:S-37085-00062|Ben Stout Construction,Ben Stout Construction,Thorntons Creek,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B880edc0d,B880edc0d|S-37063-05046,ingested,new,,,script,,signal-explorer,ing:S-37063-05046|Caruso Homes,Caruso Homes,Stonewood Ii,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B5ddb291c,B5ddb291c|S-37183-35136,ingested,new,,,script,,signal-explorer,ing:S-37183-35136|Concept 8 Llc,Concept 8 Llc,Boulevard Park,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B0ecd7459,B0ecd7459|pl:land:golden-oak|Exeter Building Company,ingested,new,,,script,,signal-explorer,ing:pl:land:golden-oak|Exeter Building Company,Exeter Building Company,GOLDEN OAK,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Babe56c25,Babe56c25|pl:land:1410-sherron-rd|Hopper Communities,ingested,new,,,script,,signal-explorer,ing:pl:land:1410-sherron-rd|Hopper Communities,Hopper Communities,1410 SHERRON RD,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Babe56c25,Babe56c25|pl:land:1524-pasture-ln|Hopper Communities,ingested,new,,,script,,signal-explorer,ing:pl:land:1524-pasture-ln|Hopper Communities,Hopper Communities,1524 PASTURE LN,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Babe56c25,Babe56c25|pl:land:1564-pasture-ln|Hopper Communities,ingested,new,,,script,,signal-explorer,ing:pl:land:1564-pasture-ln|Hopper Communities,Hopper Communities,1564 PASTURE LN,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B45a411c2,B45a411c2|S-37085-00001,ingested,new,,,script,,signal-explorer,ing:S-37085-00001|JSJ Builders,JSJ Builders,Ambrosia Farm,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B45a411c2,B45a411c2|S-37085-00003,ingested,new,,,script,,signal-explorer,ing:S-37085-00003|JSJ Builders,JSJ Builders,"Anderson Creek , Anderson Creek Club",,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B45a411c2,B45a411c2|S-37101-10062,ingested,new,,,script,,signal-explorer,ing:S-37101-10062|JSJ Builders,JSJ Builders,Earp Farm East,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B45a411c2,B45a411c2|S-37101-10077,ingested,new,,,script,,signal-explorer,ing:S-37101-10077|JSJ Builders,JSJ Builders,Emily Gardens Ph 2B,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B45a411c2,B45a411c2|S-37101-10121,ingested,new,,,script,,signal-explorer,ing:S-37101-10121|JSJ Builders,JSJ Builders,Julia Atkinson S/D,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B45a411c2,B45a411c2|S-37101-10136,ingested,new,,,script,,signal-explorer,ing:S-37101-10136|JSJ Builders,JSJ Builders,Lucas Park Ph 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B08e3951e,B08e3951e|S-37183-35011,ingested,new,,,script,,signal-explorer,ing:S-37183-35011|Massengill Design-Build,Massengill Design-Build,Carriage Farm,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B74410a88,B74410a88|S-37085-05064,ingested,new,,,script,,signal-explorer,ing:S-37085-05064|New Home Inc,New Home Inc,Partridge Village,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B74410a88,B74410a88|S-37101-10210,ingested,new,,,script,,signal-explorer,ing:S-37101-10210|NEW HOME INC LLC,NEW HOME INC LLC,The Peninsula At Cattail Ph 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bceeccc27,Bceeccc27|pl:land:166900-76-7649|RiverWILD,ingested,new,,,script,,signal-explorer,ing:pl:land:166900-76-7649|RiverWILD,RiverWILD,166900-76-7649,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bceeccc27,Bceeccc27|pl:land:270300-57-2300|RiverWILD,ingested,new,,,script,,signal-explorer,ing:pl:land:270300-57-2300|RiverWILD,RiverWILD,270300-57-2300,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bceeccc27,Bceeccc27|S-37101-05002,ingested,new,,,script,,signal-explorer,ing:S-37101-05002|RiverWILD,RiverWILD,Academy Pointe Ph 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bceeccc27,Bceeccc27|S-37101-05005,ingested,new,,,script,,signal-explorer,ing:S-37101-05005|RiverWILD,RiverWILD,Ashcroft Ph 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bceeccc27,Bceeccc27|S-37101-05011,ingested,new,,,script,,signal-explorer,ing:S-37101-05011|RiverWILD,RiverWILD,Ashcroft Sec 2 Ph 1A,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bceeccc27,Bceeccc27|S-37101-10133,ingested,new,,,script,,signal-explorer,ing:S-37101-10133|RiverWILD,RiverWILD,Longleaf Village,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bceeccc27,Bceeccc27|S-37101-10146,ingested,new,,,script,,signal-explorer,ing:S-37101-10146|RiverWILD,RiverWILD,Maggie Way Ph 3A,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bceeccc27,Bceeccc27|S-37101-10148,ingested,new,,,script,,signal-explorer,ing:S-37101-10148|RiverWILD,RiverWILD,Maggie Way Ph 3C,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bceeccc27,Bceeccc27|S-37101-10191,ingested,new,,,script,,signal-explorer,ing:S-37101-10191|RiverWILD,RiverWILD,Riverside Ph 2,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Bceeccc27,Bceeccc27|S-37101-10192,ingested,new,,,script,,signal-explorer,ing:S-37101-10192|RiverWILD,RiverWILD,Riverwood Athletic Club Alpine Valley Ph 6A3,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,Ba81e7077,Ba81e7077|pl:land:6348-tryon-rd|SHAIL CONSTRUCTION LLC,ingested,new,,,script,,signal-explorer,ing:pl:land:6348-tryon-rd|SHAIL CONSTRUCTION LLC,SHAIL CONSTRUCTION LLC,6348 TRYON RD,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B37e0ba20,B37e0ba20|S-37037-00043,ingested,new,,,script,,signal-explorer,ing:S-37037-00043|TRIPLE A HOMES INC,TRIPLE A HOMES INC,Laurel Ridge Estate,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B37e0ba20,B37e0ba20|S-37037-00085,ingested,new,,,script,,signal-explorer,ing:S-37037-00085|TRIPLE A HOMES INC,TRIPLE A HOMES INC,Wolf Creek,,2026-12-17,2026-12-17T16:18:15Z,2
+2026-12-17,B7fe0eea9,B7fe0eea9|S-37101-10293,ingested,new,,,script,,signal-explorer,ing:S-37101-10293|WEAVER HOMES,WEAVER HOMES,Everette Landing,,2026-12-17,2026-12-17T16:18:15Z,2
