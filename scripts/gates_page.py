@@ -410,9 +410,11 @@ def gate_docs():
         {"id": "loan", "name": "Loan check",
          "q": "Is the project not already financed?",
          "pass": f"CLEAR: no open construction loans covering {cov}%+ of its lots. NO DATA (Wake County, no mortgage records) "
-                 "passes, flagged. NO ADDRESS passes, flagged; the rep confirms the site (D-051).",
+                 "passes, flagged. NO ADDRESS passes, flagged; the rep confirms the site (D-051). LOAN INTEL (lot, land, A&D, tract "
+                 "or bank-line loan, no construction loan on the site) passes, flagged. UNCLEAR (a loan on or near the site, type "
+                 "unreadable) passes, flagged; the rep asks about financing on the call (D-NEW-unclear). Neither buys a paid contact lookup.",
          "held": f"LOAN IN PLACE: open construction loans on its own lots cover {cov}%+ of them (the lender is shown).",
-         "wait": "The check has not run, or the loan found is UNCLEAR (type unreadable).",
+         "wait": "The check has not run.",
          "checks": "Four checks per loan: " + " · ".join(f"{k[2:].replace('_', ' ')}: {v}" for k, v in LS["four_checks"].items()) + ".",
          "sources": "Elementix recorded mortgages for the entity and the site (link per loan).",
          "who": "The morning screen for every project in its window, and the lead thread on demand; Projects & land rows read the "

@@ -113,6 +113,16 @@ def evaluate(lead, ctx):
             out["not_financed"] = ("pass", "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)")
         if out["theirs"][0] == "flag" and ("no address" in str(out["theirs"][1]).lower() or "no street address" in str(out["theirs"][1]).lower()):
             out["theirs"] = ("pass", "n/a: no address, no parcel to read (flagged; the rep confirms the site)")
+    # CLAUDE.md Loan screen: "Lot, land, A&D, tract loans and bank lines rank with a 'loan intel' flag", and LOAN INTEL is
+    # one of the Priority Projects passes (Ryan, 2026-12-07, "A: 3 groups"): a pass, flagged, like NO ADDRESS. UNCLEAR stays a flag
+    if out["not_financed"][0] == "flag" and re.search(r"loan check loan intel", str(out["not_financed"][1]), re.I):
+        out["not_financed"] = ("pass", ("map area: " if str(out["not_financed"][1]).startswith("map area") else "")
+                               + "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)")
+    # Ryan, 2026-12-17 ("B": "Let it reach Ready with an 'UNCLEAR' flag, and the rep asks about financing on the call";
+    # D-NEW-unclear): a loan on or near the site whose type is unreadable passes, flagged
+    if out["not_financed"][0] == "flag" and re.search(r"loan check (unclear|unsure)", str(out["not_financed"][1]), re.I):
+        out["not_financed"] = ("pass", ("map area: " if str(out["not_financed"][1]).startswith("map area") else "")
+                               + "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)")
     # CLAUDE.md cost lever 2 (Ryan's rule, ryan-principles): "only 'loan screen not run' holds a row". A flag never stops
     # "ready for your approval", so a loan screen or loan check that never ran is held here instead, for every origin; it
     # returns when the morning screen runs. NO ADDRESS (D-051) and Wake "no mortgage data" have other reasons and still pass.
@@ -130,20 +140,32 @@ def evaluate(lead, ctx):
         out["project"] = ("held", "lot count not on record (Signal Explorer; returns when the filing changes)")
     held = [k for k in PRE if out[k][0] == "held"]
     allpass = all(out[k][0] == "pass" for k in PRE if not (k == "theirs" and not ctx.get("theirs_holds")))
-    c = ctx.get("contact") or ""
+    c, tried = ctx.get("contact") or "", ctx.get("tried") or ""
+    # a contact the paid lookup found is a contact on file (CLAUDE.md: the lookup fills the missing contact)
+    by_lookup = c not in ("phone", "email", "hubspot") and tried == "found"
     out["contact_on_file"] = ("pass", {"phone": "a phone on file", "email": "a deliverable email on file", "hubspot": "a HubSpot contact"}[c]) \
-        if c in ("phone", "email", "hubspot") else ("flag", "every email flagged" if c == "bad" else "none on file (HubSpot checked first)")
+        if c in ("phone", "email", "hubspot") else ("pass", "found by the paid lookup (Elementix)") if by_lookup else \
+        ("flag", "every email flagged" if c == "bad" else "none on file (HubSpot checked first)")
+    # CLAUDE.md: "Still no contact -> the Signal Radar 'Needs contact' group, not Allocation": a lookup that ran and found
+    # nothing never makes the lead reachable
+    no_contact = out["contact_on_file"][0] != "pass" and bool(tried) and tried != "found"
     # Ryan, 2026-12-16: "run the paid lookup only all other tests have passed, but we are missing contact Info. This happens
     # In the Signal Radar, and Is the last step before It can be released to the Allocation Pool": the lookup comes after
     # your click, only when every gate passes and no contact is on file (rules gate_engine.steps: paid_lookup after approval)
-    lookup_ok = allpass and not held
+    # reachable through the lookup only while it has not run yet, and only for a loan result the lookup may buy for
+    # (rules intake.placement.unlock_loan_results; Ryan, 2026-12-09): LOAN INTEL and UNCLEAR pass, flagged, but buy no contact
+    lk = re.match(r"(?:map area: )?(LOAN INTEL|UNCLEAR):", str(out["not_financed"][1]))
+    lookup_ok = allpass and not held and not tried and \
+        (not lk or lk.group(1) in _P["intake"]["placement"].get("unlock_loan_results", []))
     flags = ", ".join(k for k in PRE if out[k][0] == "flag")
     if held:
         out["paid_lookup"] = ("n/a", "held at " + held[0])
+    elif by_lookup:
+        out["paid_lookup"] = ("pass", "lookup done: found")
     elif out["contact_on_file"][0] == "pass":
         out["paid_lookup"] = ("n/a", "contact already on file")
-    elif ctx.get("tried"):
-        out["paid_lookup"] = ("flag" if ctx["tried"] != "found" else "pass", "lookup done: " + ctx["tried"])
+    elif tried:
+        out["paid_lookup"] = ("flag", "lookup done: " + tried)
     elif not lookup_ok:
         out["paid_lookup"] = ("n/a", "waits until every gate passes: " + flags)
     elif not ctx.get("approved") and _P["intake"]["placement"].get("unlock_requires") == "approved":
@@ -152,7 +174,7 @@ def evaluate(lead, ctx):
         # D-070 (Ryan, 2026-12-17: "a contact lookup comes after all other checks have been implemented, no after Sale
         # Manager approval"): eligible once every gate passes and nothing is on file, before the approval click
         out["paid_lookup"] = ("wait", "eligible: every gate passes, none on file")
-    reach = out["contact_on_file"][0] == "pass" or out["paid_lookup"][0] == "pass" or lookup_ok
+    reach = out["contact_on_file"][0] == "pass" or lookup_ok
     # the main trunk, 2026-12-15: no approved lead waits for a web lookup. A lead is offered for approval only once its web
     # check has run (pass, or checked and inconclusive); one never looked up waits on the web check first
     web_unrun = w == "wait" and not str(wwhy).startswith("checked")
@@ -171,6 +193,8 @@ def evaluate(lead, ctx):
         out["approval"] = ("pass", "approved")
     elif held:
         out["approval"] = ("n/a", "held at " + held[0])
+    elif no_contact:
+        out["approval"] = ("n/a", "needs contact: the paid lookup found none (" + tried + ")")
     else:
         out["approval"] = ("n/a", "web check first") if web_unrun else ("n/a", "builder confirmed first") if builder_unconf else \
             ("n/a", "lot count first") if lots_unrun else \
@@ -182,6 +206,8 @@ def evaluate(lead, ctx):
         out["hubspot"] = ("n/a", "held at project")
     elif out["paid_lookup"][0] == "wait":
         out["hubspot"] = ("n/a", "after the contact lookup")
+    elif no_contact and not held:
+        out["hubspot"] = ("n/a", "needs contact first")
     elif hm:
         out["hubspot"] = ("flag", "Needs HubSpot: " + ", ".join(hm))
     else:
@@ -193,6 +219,8 @@ def evaluate(lead, ctx):
     nxt = next(((k, out[k]) for k in ORDER if out[k][0] in ("held",)), None) or \
         next(((k, out[k]) for k in ORDER if out[k][0] == "wait"), None) or \
         next(((k, out[k]) for k in ORDER[ORDER.index("hubspot"):] if out[k][0] == "flag"), None)
+    if no_contact and not (nxt and nxt[1][0] == "held"):
+        return out, "Needs contact"
     if not nxt and not ctx.get("approved") and out["approval"][1] == "web check first":
         return out, "waiting on web check"
     if not nxt and not ctx.get("approved") and out["approval"][1] == "builder confirmed first":
@@ -739,6 +767,21 @@ def self_test():
     assert o["paid_lookup"][0] == "n/a", "a gate not passed: never bought, even after the click"
     o, s = evaluate(P(), C(contact="hubspot"))
     assert o["paid_lookup"][0] == "n/a" and s == "your approval", "HubSpot checked first: no lookup bought"
+    # Ryan, 2026-12-17 ("I don't see all checks complete"): the three incomplete-looking Ready rows
+    o, s = evaluate(P(), C(tried="no_officer"))   # Empire Homes / Dellrose
+    assert s == "Needs contact" and o["approval"][0] == "n/a" and o["paid_lookup"][0] == "flag", "a lookup that found none is never Ready"
+    o, s = evaluate(P(), C(tried="no_officer", approved=True, hubspot_missing=["contact"]))
+    assert s == "Needs contact" and o["hubspot"][0] == "n/a", "approved, lookup found none: Needs contact, not Needs HubSpot"
+    o, s = evaluate(P(), C(tried="found"))   # Upright Builders, Mendoza Home Builders
+    assert o["contact_on_file"] == ("pass", "found by the paid lookup (Elementix)") and o["paid_lookup"][0] == "pass" and s == "your approval"
+    li = P(); li["gates"]["not_financed"] = {"result": "unknown", "why": "loan check loan intel"}   # Knotts, Ravenna, Signorelli ...
+    o, s = evaluate(li, C(contact="hubspot"))
+    assert o["not_financed"][0] == "pass" and o["not_financed"][1].startswith("LOAN INTEL") and s == "your approval", "loan intel: a pass, flagged"
+    assert evaluate(li, C())[0]["paid_lookup"][0] == "n/a", "loan intel buys no contact (unlock_loan_results)"
+    un = P(); un["gates"]["not_financed"] = {"result": "unknown", "why": "loan check unclear"}
+    o, s = evaluate(un, C(contact="hubspot"))
+    assert o["not_financed"][0] == "pass" and o["not_financed"][1].startswith("UNCLEAR:") and s == "your approval", "D-NEW-unclear: Ready, flagged"
+    assert evaluate(un, C())[0]["paid_lookup"][0] == "n/a", "UNCLEAR buys no contact (unlock_loan_results)"
     o, s = evaluate(P(), C(web=("hold", "no site")))
     assert o["homebuilder"][0] == "held" and s == "held: homebuilder" and o["paid_lookup"][0] == "n/a", "W & W: checked, no site"
     o, s = evaluate(P(), C(web=("wait", "no lookup yet")))

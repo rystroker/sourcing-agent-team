@@ -173,13 +173,14 @@ if(/UNCLEAR|UNSURE/i.test(l))return ckWarn(l+(d?" · "+d:""));
 if(/LOAN IN PLACE|DROP/i.test(l))return ckBad(l+(d?" · "+d:""));
 return ckNo(l==="Requested"?"Loan check requested":/NO DATA/i.test(l)?"No county mortgage data":/address/i.test(l)?"No address to check":"Not run yet; runs at Release")}
 /* Contact: passed = a phone or email on record (icons show which); failed = the lookup ran and found none */
-const conTip=r=>{const c=r.contact||{};return c.phone&&c.email?"Phone and email on record":c.phone?"Phone only, no good email":c.email?"Email only, no phone":r.placed==="Needs contact"?"No phone or email found":"Not checked yet"},
+const conTip=r=>{const c=r.contact||{},gc=r.gate_contact||[];return c.phone&&c.email?"Phone and email on record":c.phone?"Phone only, no good email":c.email?"Email only, no phone":gc[0]==="pass"?gc[1]:r.placed==="Needs contact"?"No phone or email found":"Not checked yet"},
 otherTip=r=>{const d=document.createElement("div");d.innerHTML=otherCk(r);return [...d.querySelectorAll(".k-chip,small")].map(x=>x.textContent.trim()).filter(Boolean).join(" · ")};
 function conCk(r){const c=r.contact||{};
 /* Ryan, 2026-12-14 ("a"): phone only or email only is a yellow yield sign, not a pass, so Needs email matches its group */
 if(c.phone&&c.email)return `<span class="tg-cis">${ckOk("Phone and email on record")}${conHtml(r).replace(/<b aria-hidden="true">✓<\/b>/g,"")}</span>`;
 if(c.phone||c.email)return `<span class="tg-cis">${ckWarn(c.phone?"Phone only, no good email":"Email only, no phone","Check")}${conHtml(r).replace(/<b aria-hidden="true">✓<\/b>/g,"")}</span>`;
-if(r.placed==="Needs contact")return ckBad("Approved, but no phone or email from Keenan's tab, HubSpot or the contact lookup");
+const gc=r.gate_contact||[];if(gc[0]==="pass")return ckOk(gc[1]==="a HubSpot contact"?"Contact on file in HubSpot":gc[1]==="found by the paid lookup (Elementix)"?"Found by the paid lookup (Elementix)":gc[1]);
+if(r.placed==="Needs contact")return ckBad("No phone or email from Keenan's tab, HubSpot or the paid contact lookup");
 return ckNo("Not checked yet; the contact lookup runs at Release")}
 /* UX Lead, 2026-12-14: Other's chips are short labels; the full reason is on hover */
 const SHORT={"lot count not on record":"No lot count","builder not on record":"No builder","not a home-building project":"Not homebuilding","already building":"Already building"};
@@ -410,8 +411,26 @@ def triage_section(date):
                 continue
             st = g.get("step", "")
             r["suggest_triage"], r["gate_step"] = r.get("suggest"), st
+            gg = g.get("gates") or {}
+            # Ryan, 2026-12-17 ("I don't see all checks complete"): the Loan and Contact columns read the engine's own checks
+            cg = gg.get("contact_on_file") or {}
+            if cg.get("result"):
+                r["gate_contact"] = [cg.get("result", ""), cg.get("why", "")]
+            nf = gg.get("not_financed") or {}
+            nw = str(nf.get("why", ""))
+            if r.get("tab") == "call list" and nf.get("result"):   # a Projects & land / Call List row: its loan is the engine's
+                r["loan"] = ("LOAN INTEL" if "LOAN INTEL" in nw else "NO ADDRESS" if "NO ADDRESS" in nw else
+                             "NO DATA" if "no mortgage records" in nw or "NO DATA" in nw else "CLEAR" if nf["result"] == "pass" else
+                             "LOAN IN PLACE" if nf["result"] == "held" and "not run" not in nw else
+                             "UNCLEAR" if re.search(r"unclear|unsure", nw, re.I) else "")
+                if r["loan"] == "CLEAR" and "UNCLEAR" in nw:
+                    r["loan"] = "UNCLEAR"
+                r["loan_detail"] = nw
             if st == "your approval":
                 r["suggest"] = "Approve"
+            elif st == "Needs contact" and r.get("placed") not in ("Allocation", "Needs email", "Needs HubSpot"):
+                # CLAUDE.md: "Still no contact -> the Signal Radar 'Needs contact' group, not Allocation"
+                r["placed"] = "Needs contact"
             elif st == "Needs HubSpot" and r.get("placed") not in ("Allocation", "Needs contact", "Needs email"):
                 # Ryan, 2026-12-16: an approved lead no longer sits in Ready with an Approve button; it waits for HubSpot
                 r["placed"] = "Needs HubSpot"
@@ -561,7 +580,7 @@ def status_group(x):
     """The Explorer's status filter: where a project is on the one path (or with which rep)."""
     st, a = x.get("step") or "", x.get("allocated") or "none"
     return ("With a rep now" if a == "current" else "With a rep before" if a == "past" else "Ready for your approval" if st == "your approval"
-            else "In the Pool" if st == "Pool" else "Approved: HubSpot next" if st == "Needs HubSpot"
+            else "In the Pool" if st == "Pool" else "Approved: HubSpot next" if st == "Needs HubSpot" else "Needs contact" if st == "Needs contact"
             else "Held at a gate" if st.startswith("held") else "Not scored" if not st else "Waiting on data")
 
 
@@ -655,7 +674,7 @@ def explorer_table(date, live=None):
              x.get("status", "") + (f" · {x['hold']}" if x.get("hold") and x.get("allocated") == "none" and x.get("hold") != x.get("status") else ""),
              x.get("rep", "").title(), i] for i, x in enumerate(rows)]
     mk = sorted({d[2] for d in data if d[2]})
-    sg = ["Ready for your approval", "Waiting on data", "Held at a gate", "Approved: HubSpot next", "In the Pool", "With a rep now", "With a rep before", "Not scored"]
+    sg = ["Ready for your approval", "Waiting on data", "Needs contact", "Held at a gate", "Approved: HubSpot next", "In the Pool", "With a rep now", "With a rep before", "Not scored"]
     cnt = collections.Counter(d[7] for d in data)
     th = lambda k, lab, w, num=False: f'<th data-k="{k}" style="width:{w}"{" class=num" if num else ""}>{lab}</th>'
     head = ('<th class="ctl" style="width:30px" aria-label="Full record"></th>' + th(0, "Builder", "18%") + th(1, "Project", "15%") + th(2, "Market", "8%") + th(3, "Lots", "5%", True)

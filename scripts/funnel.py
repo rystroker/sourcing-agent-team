@@ -175,7 +175,7 @@ def gate_sig(g):
 def step_outcome(step):
     """The lifecycle's word for an engine step (rules/lifecycle.json qualified); detail.engine keeps the exact step."""
     step = step or ""
-    return ("Pool" if step == "Pool" else "Ready" if step == "your approval" else
+    return ("Pool" if step == "Pool" else "Ready" if step == "your approval" else "Needs contact" if step == "Needs contact" else
             "Not a fit" if step.startswith("held") else "Checking")
 
 
