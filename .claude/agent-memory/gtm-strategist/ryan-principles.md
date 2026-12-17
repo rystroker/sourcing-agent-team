@@ -2343,3 +2343,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Asked: should developers need a website (A: no, pass on confirmed land at the site; B: yes, same web check for everyone).
 - Quote: "b".
 - Became: no rule change; the web check (no own website = held, Ryan's earlier "b") applies to builders and developers alike.
+
+## 2026-12-17 — Merge one-door-318 and refresh
+- Ryan: "yes, merge and refresh" (after "will a merge and refresh reset and clean up..." and the check that the 542 projects come out the same: 0 differences).
+- Became: main carries all 318 Projects & land rows through the gates (266 new pl: rows, all held at a gate), the Rep status column, the refresh re-apply fix for released picks, and the same-day remove-then-redeal ledger fix (Durham) that stopped the 12-17 morning publish.
+- Lesson: a comparison harness that redirects a run's folder must redirect only its writes; mine hid the day's HubSpot contacts and showed 96 false differences.
