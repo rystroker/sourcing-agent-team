@@ -979,7 +979,7 @@ const R=L?[...L.reps].sort((a,b)=>b.score-a.score):[],lead=R.length?R[0].score-R
 const pend=c=>(c.pending?` <small>· ${c.pending} pending</small>`:"")+(c.dropped?` <small>· ${c.dropped} dropped</small>`:"");
 const card=(r,i)=>`<div class="g-p${i===0&&lead>0?" lead":""}"><div class="g-nm">${[...L.reps].map(x=>x.name).sort().indexOf(r.name)===0?"1P":"2P"} ${e(r.name)}</div><div class="g-sc">${big(r.score)}</div><div class="g-pt">score</div>
 <table>${Gm.labels.map(([k,l])=>`<tr><td>${e(l)}${k==="submissions"?pend(r.counts):""}${k==="submissions"&&r.counts[k]>0?' <span class="g-win">★ win</span>':""}</td><td class="n">${r.counts[k]}</td><td class="x">× ${big(P[k])}</td></tr>`).join("")}</table>
-<div class="g-lr">Levels won this round: <b>${Gm.levels_won[r.name]||0}</b></div></div>`;
+<div class="g-lr">Coins: <b>${WKS.filter(w=>w.status!=="live"&&w.status!=="future"&&w.winner===r.name).length}</b></div></div>`;   /* Ryan, 2026-12-17: "use Week 3 and coins" */
 /* Ryan, 2026-12-17: "Change Stage 1 to Week [#] - we are currently on week 3": weeks count from the Rough's first week (Mon 2026-11-30 = Week 1) */
 const WK1=Date.parse("2026-11-30T12:00:00"),wkn=d=>Math.round((Date.parse(d+"T12:00:00")-WK1)/(7*864e5))+1;
 /* Ryan, 2026-12-17: "Remove the Nov 23-29 box, start with the Nov 30 to Dec 6 as the Week 1. each box should represent a week" */
@@ -992,7 +992,7 @@ const lg=[["+"+big(P.engaged),"New builder engaged","a builder from your Rough r
 ["+"+big(P.submissions),"Project submission","a project you bring enters New Submission; it drops if the deal is lost or put on HOLD before Capital Review"],
 ["0","Capital Review and Deals","no points: this game is the top of the funnel"],
 ["0","Calls and emails","they move builders along; they score nothing"],["COIN","Each winner of a week earns a coin","the most points that week wins it"]]   /* Ryan, 2026-12-17 */;
-el.innerHTML=`<div class="g-h">${L?`Level ${L.level} of 4 · ${wd(L.week[0])} to ${wd(L.week[1])} · ${Gm.level_days_left} day${Gm.level_days_left===1?"":"s"} left`:`Round ${Gm.round}`}</div>
+el.innerHTML=`<div class="g-h">${L?`Week ${wkn(L.week[0])} · ${wd(L.week[0])} to ${wd(L.week[1])} · ${Gm.level_days_left} day${Gm.level_days_left===1?"":"s"} left`:`Round ${Gm.round}`}</div>
 ${L?`<div class="g-vs">${card(R[0],0)}<div class="g-v">VS</div>${card(R[1],1)}</div>`:""}
 <div class="g-strip" style="--n:${WKS.length}">${WKS.map(tile).join("")}</div>
 <div class="g-lg" aria-label="How points work">${lg.map(([v,t,d])=>`<div class="g-li"><b${t==="Project submission"?' class="g-winb"':""}>${v==="COIN"?COIN:e(v)}</b><span><em>${e(t)}</em> ${e(d)}</span></div>`).join("")}</div>
