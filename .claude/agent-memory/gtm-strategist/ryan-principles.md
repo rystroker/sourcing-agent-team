@@ -2420,3 +2420,11 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-17 — Held at a gate view: focus on what data could qualify a held lead (Held Leads Triage thread)
 - Ryan: "given the ledger, I don't want to see leads that were already allocated to a rep"; "dont put the approvals at top, I only want to focus on leads that got pushed back to determine if there is more data I can find or extrapolate that would qualify them"; "a" (regroup by the missing fact and where to find it); "a" (merge).
 - Became: Signal Explorer's Held view shows only projects pushed back at a gate and never allocated on the ledger (677 on 2026-12-17), grouped by gate and reason, each with the missing fact that could qualify it and where to find it (Keenan's sheet, county record, Elementix, web search); groups no data would qualify (under 5 lots, not single-family, Forsyth case types, held name; 14) fold into one closed row. Expert panel (7 of 7 agree with changes): runs/2026-12-17/dryruns/held-triage-panel/panel.md.
+
+## 2026-12-17 — One merger, one decision desk, rep screens once a day (operations audit thread)
+Ryan: "2 and 3 and implement the one-merger" (after the ops audit, https://claude.ai/artifact/PNJAntCU8szNsvrB3eL59k,
+and the Strategist and mentor's 5 improvements: 2 = one decision desk, 3 = freeze rep screens during selling hours).
+Became D-060 (only the main trunk merges to main; tool_guard.py enforces it; scripts/merge_desk.py sets the windows),
+D-061 (threads send their questions to the main trunk), D-062 (rep-facing changes merge after 5:37 PM, live next morning).
+Releases still push to release/<date> (no yes recorded for release-to-main). Review 2027-01-07: misses (merged but not
+live), pushes refused, Ryan's open questions.
