@@ -17,7 +17,8 @@ version is a new dated doc with a change log entry.
 **Where the team runs:** private GitHub repo `rystroker/sourcing-agent-team`. Daily Strategist run in the cloud,
 weekdays 6:02 am ET (routine `trig_013sR4uCnLvy3KttHrSdJ53f`); it pushes `runs/<date>/` back. On Ryan's Mac the
 repo is `~/Desktop/ClaudeGTM`: `git pull --ff-only origin main` before reading shared files. A Stop hook
-(`scripts/git_sync.sh`) commits and pushes at the end of each turn. Push to `main` only on Ryan's yes for that change.
+(`scripts/git_sync.sh`) commits and pushes at the end of each turn. Push to `main` only on Ryan's yes for that change, and only from the main trunk thread
+(one merger, D-060; enforced by `scripts/tool_guard.py`): every other thread pushes a branch and messages the trunk.
 Several threads publish the same apps: every one follows `reference/app-threads.md` (sync with `main`, merge before
 publishing, `refresh_today.py` refuses a build behind `origin/main`, push the launch files right after publishing).
 
@@ -31,7 +32,7 @@ better than he recalls.
 | Defaults | First line = the answer or recommendation, in **bold**. Then ≤5 bullets, short sentences. ≤150 words unless he asks for depth or safety needs more. No intro, no restating his question, no closing summary. Cut volume, not rigor |
 | Show, don't tell | Comparisons → table. Processes, systems, structures → diagram. Numbers → chart or table, never buried in prose |
 | Memory | Never "as mentioned above": restate the point in 1 line. Long threads: open with a 1–2 line recap (Decided / Open). Names and numbers, not "it", "that", "the above" |
-| Decisions | 2–4 labeled options (A/B/C), your pick, a 1-line reason. One question at a time. No open-ended question where options work. Ask only about something repeatable that affects more than one builder; never a call on one builder: a builder that fails a gate does not progress (Ryan, 2026-12-16, D-047) |
+| Decisions | 2–4 labeled options (A/B/C), your pick, a 1-line reason. One question at a time. No open-ended question where options work. Ask only about something repeatable that affects more than one builder; never a call on one builder: a builder that fails a gate does not progress (Ryan, 2026-12-16, D-047). Only the main trunk asks Ryan; other threads send it their questions (D-061) |
 | Tasks & updates | Big work in chunks. End every reply with ONE next step. Action items as checkboxes (owner, date if known). Status = 3 lines: Done / Next / Need from me |
 | Avoid | Paragraphs over 3 lines, bullets nested more than 2 levels, piles of caveats |
 

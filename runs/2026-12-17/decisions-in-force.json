@@ -345,6 +345,18 @@
   {
    "id": "D-059",
    "line": "Address validation runs with the Address gate and only flags, never holds: 'address not at site' when the matched parcel is over about 300 m from the Signal Explorer lat/long or outside the site outline (the loan and parcel checks then use the map area); 'wrong county' when the parcel's county differs from the lead's; placeholder addresses are flagged as in D-058. To build: the parcel pull must save the parcel's own lat/long and county (schemas/pulls/parcel-owners.csv.json), and the map-area checks come from the lat/long research. (D-059)"
+  },
+  {
+   "id": "D-060",
+   "line": "Only the main trunk thread merges and pushes to main; the Daily run, Data refresh and Pick release push their own run files. Other threads push a branch and message the trunk. The trunk merges in the 15 minutes before the 11:37 AM and 3:37 PM Data refresh or after the 5:37 PM one (scripts/merge_desk.py); releases and urgent data fixes any time. tool_guard.py refuses other pushes to main (D-060)"
+  },
+  {
+   "id": "D-061",
+   "line": "Threads do not ask Ryan questions; they send them to the main trunk, which puts them on one slate (Decisions waiting) in Ryan's format, one at a time (D-061)"
+  },
+  {
+   "id": "D-062",
+   "line": "A change to a rep-facing file merges only after the 5:37 PM Data refresh and goes live with the next morning run; HubSpot data still refreshes all day (D-062)"
   }
  ]
 }

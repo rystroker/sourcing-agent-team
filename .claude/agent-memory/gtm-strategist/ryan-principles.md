@@ -2424,3 +2424,16 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-17 — Name the missing data, then go find it (Held Leads Triage thread)
 - Ryan: "One of the GTM Strategist critical goals is to be resourceful to find ways to improve the pull through of Qualified Leads from the Master Filings Data that Keenan uploads. Telling me that Keenans' sheet is the solution is stupid - WHAT in the data is missing - THAT is what is helpful."
 - Became: for held leads, the Strategist names the exact field that is missing or contradicts the hold (e.g. 40 of 60 "Stalled" have a lot purchase, permit or loan in the last 12 months), and proposes how we find it ourselves; "ask Keenan" is never the answer on its own. Finding: runs/2026-12-17/dryruns/held-triage-panel/missing-data.md.
+## 2026-12-17 — One merger, one decision desk, rep screens once a day (operations audit thread)
+Ryan: "2 and 3 and implement the one-merger" (after the ops audit, https://claude.ai/artifact/PNJAntCU8szNsvrB3eL59k,
+and the Strategist and mentor's 5 improvements: 2 = one decision desk, 3 = freeze rep screens during selling hours).
+Became D-060 (only the main trunk merges to main; tool_guard.py enforces it; scripts/merge_desk.py sets the windows),
+D-061 (threads send their questions to the main trunk), D-062 (rep-facing changes merge after 5:37 PM, live next morning).
+Releases still push to release/<date> (no yes recorded for release-to-main). Review 2027-01-07: misses (merged but not
+live), pushes refused, Ryan's open questions.
+
+## 2026-12-17 — One run queue and lock, built directly (operations audit thread)
+Ryan: "b" (asked: A = combine the scheduled tasks now, then build the queue; B = skip the interim step and build the
+run queue and lock directly). Became reference/run-queue.md and scripts/run_queue.py (chunk 1 of 4): every run that
+writes main, the apps or HubSpot takes one lock in GTM db `run_queue`, queues behind it, refuses duplicates; a health
+run replaces the publish check and verify reminders (chunk 3, trigger changes on his yes).

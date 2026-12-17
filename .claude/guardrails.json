@@ -174,5 +174,34 @@
       "pattern": "(?:^|[\\n;|&(])\\s*(?:sudo\\s+)?git(?:\\s+-C\\s+\\S+)?\\s+add\\b[^;&|\\n`'\"]*?(?:\\s--force\\b|\\s-[A-Za-z]*f[A-Za-z]*\\b)",
       "rule": "Ryan, 2026-12-15 (contact-info plan): never `git add -f`. Ignored files are ignored because they hold contact values or rebuildable pages (d6180e2 pushed 69 of them). Add the files git already tracks; contact values belong in HubSpot or under lib/pii.py private_path()."
     }
-  ]
+  ],
+  "main_writers": {
+    "rule": "Ryan, 2026-12-17 (D-060): one merger. Only the main trunk thread merges and pushes to main; the Daily run, Data refresh and Pick release push their own run files. Every other thread pushes a branch and sends the main trunk one line: branch, what, Ryan's words.",
+    "sessions": [
+      "session_0126ACQhn3PHD5szN9Ce9TQH"
+    ],
+    "run_prompts": [
+      "daily run in the cloud, unattended",
+      "You are the \"Data refresh\" run",
+      "You are the Pick release run"
+    ],
+    "allow_local": true,
+    "allow_unattended": true,
+    "rep_facing": [
+      "scripts/make_app.py",
+      "scripts/make_rep_dashboard.py",
+      "scripts/make_callsheets_from_picks.py",
+      "scripts/make_launch_sheets.py",
+      "scripts/brief_facts.py",
+      "scripts/ui_kit.py"
+    ],
+    "windows_et": {
+      "merge": [
+        "11:30",
+        "15:30"
+      ],
+      "rep_facing": "17:45-05:00"
+    },
+    "rep_facing_rule": "Ryan, 2026-12-17 (D-062): reps' screens change once a day. A change to a rep-facing file merges only after the 5:37 PM Data refresh and goes live with the next morning run; HubSpot data still refreshes all day."
+  }
 }
