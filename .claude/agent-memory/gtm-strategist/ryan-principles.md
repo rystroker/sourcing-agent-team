@@ -2489,3 +2489,6 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 ## 2026-12-17 — Contact lookup before approval (Held Leads Triage thread)
 - Ryan: "run those projects through the loan screen now- I want to see these put all the way through"; then "change my rule - a contact lookup comes after all other checks have been implemented, no after Sale Manager approval".
 - Became: D-070. The paid lookup runs once every gate passes, before the approval click (replaces 2026-12-14 "only once new leads are approved"). Also: Projects & land rows now read the loan screen (they were always "not run"), and 30 D-065 projects were screened in Elementix (0 drops).
+## 2026-12-17 — Self-funded stays a live lead (main trunk)
+- Asked how "Self-funded" is determined (answer: only the rep's Quick check answer; no data source). Ryan: "keep self-funded as a live lead in both places".
+- Became: D-071. My Engaged Builders no longer rules a project out on "Self-funded" (callsheet_shared.py ruledOut); D-069's Address pass already let it through. Only "Yes, lined up" rules financing out.

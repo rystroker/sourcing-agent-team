@@ -389,6 +389,10 @@
   {
    "id": "D-070",
    "line": "The paid Elementix contact lookup runs once every other gate passes and no contact is on file, before the sales manager's approval (rules intake.placement.unlock_requires gates_passed; gate_engine step paid_lookup moved before approval). Loan rule unchanged: only a CLEAR loan check, NO ADDRESS or Wake NO DATA (Ryan, 2026-12-09). Daily cap 25 unchanged. A project with no contact shows 'paid lookup' until the lookup ends, then 'Ready for your approval'. Applies to every origin (Radar leads, Projects & land, ranked). (D-070)"
+  },
+  {
+   "id": "D-071",
+   "line": "A rep's Quick check answer 'Self-funded' keeps the project a live lead everywhere: it stays in Active Projects on My Engaged Builders and still passes the rep-confirmed Address rule (D-069). Only 'Yes, lined up' rules financing out (D-071)"
   }
  ]
 }

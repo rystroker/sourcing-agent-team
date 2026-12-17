@@ -145,7 +145,7 @@ def last_connection(hist):
 def active_fields(m):
     """Ryan, 2026-12-11 ("group and prioritize the projects ... call that group 'Active Projects'"): from the master row,
     whether the lead project qualifies (in its call window, 5+ lots, not already building) and how many other qualifying
-    projects are on record. The app applies the rep's Quick check on top (Not theirs, Already built, Self-funded, Yes lined up)."""
+    projects are on record. The app applies the rep's Quick check on top (Not theirs, Already built, Yes lined up; Self-funded stays live)."""
     if not m:
         return {"active_lead": False, "active_other": 0}
     try:
