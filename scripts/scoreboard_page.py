@@ -609,7 +609,7 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-game .g-p td.x{font-size:13px;color:#C9D6EA;font-weight:400}#s-game .g-p .g-win{font-size:13px}
 #s-game .g-vs{margin-top:14px}#s-game .g-sc{font-size:25.5px;margin:10px 0 6px}   /* Ryan, 2026-12-17: total scores 15% smaller (30px -> 25.5px) */
 #s-game .g-strip{max-width:760px;gap:4px;margin-top:12px}#s-game .g-w{padding:4px 3px;border-width:1px}#s-game .g-w.live{border-width:2px}
-#s-game .g-vs{max-width:920px}#s-game .g-strip{max-width:920px}
+#s-game .g-vs{max-width:920px}#s-game .g-strip{max-width:920px}#s-game .g-strip{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}@media(max-width:760px){#s-game .g-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #s-game .g-wl,#s-game .g-ww{font-size:9px}#s-game .g-wd,#s-game .g-ws{font-size:10px;min-height:0;white-space:normal;line-height:1.3}#s-game .g-ww{margin-top:3px;gap:3px}#s-game .g-w .g-coin{width:12px;height:12px}
 @media(max-width:560px){#s-game .g-p td.n{font-size:26px}#s-game .g-p table{font-size:15px}}
 .dn{color:var(--k-text-2)}.at-tile.t-bad{border-left-color:var(--k-bad)}.at-tile.t-bad b{color:var(--k-bad)}.at-tile.t-warn{border-left-color:var(--k-border-2)}
@@ -982,19 +982,20 @@ const card=(r,i)=>`<div class="g-p${i===0&&lead>0?" lead":""}"><div class="g-nm"
 <div class="g-lr">Levels won this round: <b>${Gm.levels_won[r.name]||0}</b></div></div>`;
 /* Ryan, 2026-12-17: "Change Stage 1 to Week [#] - we are currently on week 3": weeks count from the Rough's first week (Mon 2026-11-30 = Week 1) */
 const WK1=Date.parse("2026-11-30T12:00:00"),wkn=d=>Math.round((Date.parse(d+"T12:00:00")-WK1)/(7*864e5))+1;
-const tile=w=>{const nm=w.kind==="level"?`Week ${wkn(w.week[0])}`:"Warm-up",win=w.winner,sc=w.reps.map(x=>`${e(x.name)} ${k(x.score)}`).join(" · ");
+/* Ryan, 2026-12-17: "Remove the Nov 23-29 box, start with the Nov 30 to Dec 6 as the Week 1. each box should represent a week" */
+const WKS=Gm.weeks.filter(w=>wkn(w.week[0])>=1);
+const tile=w=>{const nm=`Week ${wkn(w.week[0])}`,win=w.winner,sc=w.reps.map(x=>`${e(x.name)} ${k(x.score)}`).join(" · ");
 return `<div class="g-w ${w.status}${w.kind==="past"?" past":""}"><div class="g-wl">${nm}</div><div class="g-wd">${wd(w.week[0])} to ${wd(w.week[1])}</div>
 <div class="g-ww">${w.status==="future"?"Ready?":win==null?"no points":win==="tie"?"Tie":(w.status==="live"?"leading: "+e(win):COIN+e(win))}</div><div class="g-ws">${w.status==="future"?"":sc}</div></div>`};
 /* Ryan, 2026-12-15: "Remove Capital Review and LOI as a counted stage for points - this is a top of funnel focus" */
 const lg=[["+"+big(P.engaged),"New builder engaged","a builder from your Rough replies, has a connected call or meets you"],
 ["+"+big(P.submissions),"Project submission","a project you bring enters New Submission; it drops if the deal is lost or put on HOLD before Capital Review"],
 ["0","Capital Review and Deals","no points: this game is the top of the funnel"],
-["0","Calls and emails","they move builders along; they score nothing"],["COIN","Each week is a level","most points that week wins it, and a coin; 4 levels make a round"]];
+["0","Calls and emails","they move builders along; they score nothing"],["COIN","Each winner of a week earns a coin","the most points that week wins it"]]   /* Ryan, 2026-12-17 */;
 el.innerHTML=`<div class="g-h">${L?`Level ${L.level} of 4 · ${wd(L.week[0])} to ${wd(L.week[1])} · ${Gm.level_days_left} day${Gm.level_days_left===1?"":"s"} left`:`Round ${Gm.round}`}</div>
 ${L?`<div class="g-vs">${card(R[0],0)}<div class="g-v">VS</div>${card(R[1],1)}</div>`:""}
-<div class="g-strip">${Gm.weeks.map(tile).join("")}</div>
+<div class="g-strip" style="--n:${WKS.length}">${WKS.map(tile).join("")}</div>
 <div class="g-lg" aria-label="How points work">${lg.map(([v,t,d])=>`<div class="g-li"><b${t==="Project submission"?' class="g-winb"':""}>${v==="COIN"?COIN:e(v)}</b><span><em>${e(t)}</em> ${e(d)}</span></div>`).join("")}</div>
-<div class="g-tk">Project submission = ${big(P.submissions)} · Engage a builder = ${big(P.engaged)}</div>
 <div class="g-ft">Every count from HubSpot. Before Dec 1 the Rough did not exist, so those weeks have no engaged builders on record.</div>`}
 /* phone: the calendar keeps the last 5 working days (UX Lead gate, 2026-12-15) */
 function calPhone(){document.querySelectorAll(".cl tr").forEach(tr=>{[...tr.children].filter(c=>c.matches(".cl-c,.cl-e0,.cl-e1,.cl-dh")).slice(0,5).forEach(c=>c.classList.add("cl-old"))})}
