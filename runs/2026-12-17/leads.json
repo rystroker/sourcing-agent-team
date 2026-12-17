@@ -3,17 +3,17 @@
 "snap": "2026-12-17",
 "source": "runs/2026-12-17/lead-triage.json",
 "stages": {
-"Worked": 105,
+"Worked": 109,
 "Not a fit": 156,
-"Checking": 155,
+"Checking": 150,
 "Ready": 0,
 "Pool": 3,
-"Needs contact": 0
+"Needs contact": 1
 },
 "web_presence": {
-"yes": 141,
+"yes": 144,
 "no": 21,
-"unknown": 257
+"unknown": 254
 },
 "leads": [
 {
@@ -263,10 +263,10 @@
 "order": 1,
 "date": "2026-10-01",
 "lots": 39,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan UNCLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -304,8 +304,8 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
-"loan": "LOAN INTEL",
+"placed": "Allocation",
+"loan": "UNCLEAR",
 "checks": []
 }
 },
@@ -967,10 +967,10 @@
 "order": 1,
 "date": "2026-09-03",
 "lots": 5,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -998,8 +998,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "no data"
+"value": "yes",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -1008,7 +1008,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": []
 }
@@ -1890,120 +1890,6 @@
 }
 },
 {
-"id": "pi:10314658",
-"builder": "Risewell Homes",
-"builder_id": "Bd87d8f9f",
-"project": "The Canopies Sec 6",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-11-19",
-"lots": 82,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 116 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "82 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner MARCIO FERREIRA not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "CLEAR",
-"checks": []
-}
-},
-{
-"id": "pi:10314669",
-"builder": "Gracepoint Homes",
-"builder_id": "Bb44bb7ca",
-"project": "Kresston Sec 14",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-11-19",
-"lots": 54,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 116 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "54 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner SUSANA SALAZAR not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "CLEAR",
-"checks": []
-}
-},
-{
 "id": "pi:7080990",
 "builder": "Lakhany family (LK POP Holdings / Lakhany Holdings)",
 "builder_id": "B6036ed18",
@@ -2192,10 +2078,10 @@
 "order": 2,
 "date": "2026-10-14",
 "lots": 31,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan NO DATA",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2223,8 +2109,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "no data"
+"value": "yes",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -2233,7 +2119,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
+"placed": "Allocation",
 "loan": "NO DATA",
 "checks": []
 }
@@ -4081,10 +3967,10 @@
 "order": 3,
 "date": "2026-09-02",
 "lots": 22,
-"stage": "Checking",
-"pattern": "no facts yet",
+"stage": "Needs contact",
+"pattern": "no contact found",
 "owner": "Claude",
-"next": "gather facts (morning run)",
+"next": "contact lookup or analysis",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4122,8 +4008,8 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
-"loan": "NO ADDRESS",
+"placed": "Needs contact",
+"loan": "ENTITY MATCH",
 "checks": []
 }
 },
@@ -4948,7 +4834,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
+"placed": "Needs HubSpot",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -5245,65 +5131,6 @@
 "fixes": "Read the lot count from the plat or agenda (Claude)",
 "placed": "",
 "loan": "LOAN INTEL",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
-"id": "pi:11528834",
-"builder": "Risewell Homes",
-"builder_id": "Bd87d8f9f",
-"project": "BRIGGS TRACT",
-"county": "Williamson",
-"metro": "Austin",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-06-22",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-06-22 (178 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "NO ADDRESS",
 "checks": [
 "lot count not on record"
 ]
@@ -7958,63 +7785,6 @@
 "lot count not on record",
 "no contact on record"
 ]
-}
-},
-{
-"id": "pi:1456664",
-"builder": "Rockhaven Homes",
-"builder_id": "Ba0d239e9",
-"project": "Etowah Landing Phase 3",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-08-25",
-"lots": 97,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 29 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
-},
-"project": {
-"result": "pass",
-"why": "97 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner ETOWAH LANDING INC not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "CLEAR",
-"checks": []
 }
 },
 {
@@ -12541,8 +12311,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "no data"
+"value": "yes",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -18767,6 +18537,60 @@
 }
 },
 {
+"id": "pi:10314658",
+"builder": "Risewell Homes",
+"builder_id": "Bd87d8f9f",
+"project": "The Canopies Sec 6",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-11-19",
+"lots": 82,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
+}
+},
+{
+"id": "pi:10314669",
+"builder": "Gracepoint Homes",
+"builder_id": "Bb44bb7ca",
+"project": "Kresston Sec 14",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-11-19",
+"lots": 54,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
+}
+},
+{
 "id": "pi_raleigh:24075229",
 "builder": "Caruso Homes (carusohomes.com)",
 "builder_id": "B880edc0d",
@@ -19061,6 +18885,33 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
+}
+},
+{
+"id": "pi:11528834",
+"builder": "Risewell Homes",
+"builder_id": "Bd87d8f9f",
+"project": "BRIGGS TRACT",
+"county": "Williamson",
+"metro": "Austin",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-06-22",
+"lots": "",
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
 }
 },
 {
@@ -20951,6 +20802,33 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
+}
+},
+{
+"id": "pi:1456664",
+"builder": "Rockhaven Homes",
+"builder_id": "Ba0d239e9",
+"project": "Etowah Landing Phase 3",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-08-25",
+"lots": 97,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
 }
 },
 {

@@ -208,13 +208,13 @@
    "hold": null,
    "days_in_stage": 6,
    "stuck": false,
-   "stuck_over": 22
+   "stuck_over": 18
   },
   {
    "deal_id": "69990293558",
    "deal": "Banner_Ridgeville_CHS",
-   "stage_id": "1158225588",
-   "stage": "New Submission",
+   "stage_id": "1322133851",
+   "stage": "Capital Review",
    "owner_id": "404745642",
    "amount": null,
    "requested_loan_amount": 6500000.0,
@@ -224,17 +224,17 @@
    "close_date": "2027-03-17",
    "lost_reason": null,
    "lost_note": null,
-   "former_stage": "New Submission",
+   "former_stage": "Capital Review",
    "entered_stage": "2026-12-17",
    "created": "2026-12-17",
    "submitted": "2026-12-17",
-   "capital_review": null,
+   "capital_review": "2026-12-17",
    "loi": null,
    "lost": null,
    "hold": null,
    "days_in_stage": 0,
    "stuck": false,
-   "stuck_over": 22
+   "stuck_over": 28
   },
   {
    "deal_id": "64519460970",
@@ -286,7 +286,7 @@
    "hold": null,
    "days_in_stage": 35,
    "stuck": true,
-   "stuck_over": 22
+   "stuck_over": 18
   },
   {
    "deal_id": "61624390814",
@@ -338,7 +338,7 @@
    "hold": null,
    "days_in_stage": 6,
    "stuck": false,
-   "stuck_over": 22
+   "stuck_over": 18
   },
   {
    "deal_id": "69881774736",
@@ -364,7 +364,7 @@
    "hold": null,
    "days_in_stage": 2,
    "stuck": false,
-   "stuck_over": 22
+   "stuck_over": 18
   },
   {
    "deal_id": "69493541947",
@@ -390,7 +390,7 @@
    "hold": null,
    "days_in_stage": 1,
    "stuck": false,
-   "stuck_over": 22
+   "stuck_over": 18
   }
  ],
  "cohort": [
@@ -2725,8 +2725,8 @@
   {
    "deal_id": "69990293558",
    "deal": "Banner_Ridgeville_CHS",
-   "stage_id": "1158225588",
-   "stage": "New Submission",
+   "stage_id": "1322133851",
+   "stage": "Capital Review",
    "owner_id": "404745642",
    "amount": null,
    "requested_loan_amount": 6500000.0,
@@ -2736,11 +2736,11 @@
    "close_date": "2027-03-17",
    "lost_reason": null,
    "lost_note": null,
-   "former_stage": "New Submission",
+   "former_stage": "Capital Review",
    "entered_stage": "2026-12-17",
    "created": "2026-12-17",
    "submitted": "2026-12-17",
-   "capital_review": null,
+   "capital_review": "2026-12-17",
    "loi": null,
    "lost": null,
    "hold": null,
@@ -2751,13 +2751,13 @@
   "since": "2026-01-01",
   "all": {
    "submitted": 98,
-   "capital_review": 51,
+   "capital_review": 52,
    "loi": 29,
    "loi_without_capital_review_date": 6,
    "lost": 61,
    "hold": 12,
    "lost_with_reason": 60,
-   "still_new_submission": 6,
+   "still_new_submission": 5,
    "median_days_sub_to_cr": 0,
    "median_days_cr_to_loi": 2,
    "median_days_sub_to_loi": 6
@@ -2765,13 +2765,13 @@
   "by_owner": {
    "404745642": {
     "submitted": 42,
-    "capital_review": 24,
+    "capital_review": 25,
     "loi": 15,
     "loi_without_capital_review_date": 0,
     "lost": 19,
     "hold": 9,
     "lost_with_reason": 19,
-    "still_new_submission": 2,
+    "still_new_submission": 1,
     "median_days_sub_to_cr": 2,
     "median_days_cr_to_loi": 9,
     "median_days_sub_to_loi": 12
@@ -2844,7 +2844,7 @@
   }
  },
  "stage_median_days": {
-  "New Submission": 11,
+  "New Submission": 9,
   "Capital Review": 14
  },
  "late_stage_days": 45,
@@ -2853,5 +2853,5 @@
   "submitted_cohort": 98
  },
  "truncated": false,
- "pulled_at": "2026-12-17T16:41:07Z"
+ "pulled_at": "2026-12-17T19:20:40Z"
 }

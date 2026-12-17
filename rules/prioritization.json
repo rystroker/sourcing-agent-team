@@ -1013,6 +1013,12 @@
      "path": "Signal Explorer: builder, builder_entity, land_deed_buyer, plat_pdf_owner"
     },
     {
+     "id": "address",
+     "when": "before_approval",
+     "cost": "free",
+     "path": "Signal Explorer: address, lat, lon"
+    },
+    {
      "id": "timely",
      "when": "before_approval",
      "cost": "free"
@@ -1097,7 +1103,55 @@
     "lot_count"
    ],
    "lots_source_only": true,
-   "no_address": "pass_flagged"
+   "no_address": "pass_flagged",
+   "feedback": {
+    "today_timely_setting": 2,
+    "timely_settings": [
+     {
+      "setting": 1,
+      "label": "Strictest",
+      "rule": "Hold past window, already building, and any lead with no firm stage date",
+      "holds": [
+       "past",
+       "building",
+       "flag"
+      ]
+     },
+     {
+      "setting": 2,
+      "label": "Today",
+      "rule": "Hold past window and already building",
+      "holds": [
+       "past",
+       "building"
+      ]
+     },
+     {
+      "setting": 3,
+      "label": "Looser",
+      "rule": "Hold only already building",
+      "holds": [
+       "building"
+      ]
+     },
+     {
+      "setting": 4,
+      "label": "Off",
+      "rule": "No timing hold",
+      "holds": []
+     }
+    ],
+    "building_stages": [
+     "building",
+     "already built",
+     "built",
+     "under construction",
+     "homes built",
+     "sold out"
+    ],
+    "suggest_min_labels": 5,
+    "suggest_min_net": 2
+   }
   },
   "builder_evidence": {
    "min_signals": 2,

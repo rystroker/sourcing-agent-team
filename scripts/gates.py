@@ -71,6 +71,13 @@ def evaluate(lead, ctx):
     if "entity_named" in out:
         nm = next((v for v in [lead.get("builder", "")] + list(ctx.get("entity_names") or []) if named(v)), "")
         out["entity_named"] = ("pass", "named: " + nm) if nm else ("held", "no company named (returns when a lot deed records the buyer)")
+    # Ryan, 2026-12-17 ("we need to add an address gate to the gate engine", "hold leads with no location on record"; "A"):
+    # gate 2. A street address passes; lat/long only passes, labeled; neither is held until Keenan adds one (D-058)
+    if "address" in out:
+        kind, txt = ctx["location"] if ctx.get("location") else ("street", "location not checked")
+        out["address"] = ("pass", txt) if kind == "street" else ("pass", "coordinates only: " + txt) if kind == "coords" else \
+            ("pass", "no house number: confirm the site with the builder (" + txt + ")") if kind == "nohouse" else \
+            ("held", "no location on record (no street address or lat/long; returns when Keenan adds one)")
     w, wwhy = ctx.get("web") or ("wait", "web check not run")
     if out["homebuilder"][0] != "held":   # web presence is a check inside gate 2
         if w == "hold":
@@ -86,6 +93,11 @@ def evaluate(lead, ctx):
             out["not_financed"] = ("pass", "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)")
         if out["theirs"][0] == "flag" and ("no address" in str(out["theirs"][1]).lower() or "no street address" in str(out["theirs"][1]).lower()):
             out["theirs"] = ("pass", "n/a: no address, no parcel to read (flagged; the rep confirms the site)")
+    # CLAUDE.md cost lever 2 (Ryan's rule, ryan-principles): "only 'loan screen not run' holds a row". A flag never stops
+    # "ready for your approval", so a loan screen or loan check that never ran is held here instead, for every origin; it
+    # returns when the morning screen runs. NO ADDRESS (D-051) and Wake "no mortgage data" have other reasons and still pass.
+    if out["not_financed"][0] == "flag" and re.match(r"loan (screen|check) not run", str(out["not_financed"][1]), re.I):
+        out["not_financed"] = ("held", "loan screen not run (held until screened; returns when the morning screen runs)")
     HR = GE.get("hold_when_researched") or []
     if "builder" in HR and ctx.get("builder_researched") and out["homebuilder"][0] == "flag" \
             and str(out["homebuilder"][1]).startswith("builder not confirmed"):
@@ -259,6 +271,59 @@ def contact_any(builder, company_id, src):
     return "hubspot" if ok else ""
 
 
+def location(address, lat, lon):
+    """("street" | "coords" | "none", text): a street address the parcel lookup can match (verify_rule.usable_address),
+    else lat/long from the Signal Explorer, else none (D-058)."""
+    import verify_rule as VR
+    a = (address or "").strip()
+    if VR.usable_address(a):
+        return "street", a
+    # Ryan, 2026-12-17 ("no house number would not stop a lead from moving through, it should be flagged to the rep
+    # however"; "A"): a street with no house number ("Mason Rd (no house number)", "near 221 Bishop Blvd") passes, flagged
+    if a and re.search(r"[a-z]{3}", a, re.I) and not re.match(r"^\s*(no (street )?address|no house number\s*$|unknown|none|n/?a\b)", a, re.I):
+        return "nohouse", a
+    try:
+        la, lo = float(lat), float(lon)
+        if la and lo:
+            return "coords", f"{la:.5f}, {lo:.5f}"
+    except (TypeError, ValueError):
+        pass
+    return "none", a or "no address or lat/long"
+
+
+_LOC = {}
+
+
+def site_locations(date):
+    """{lead id or "sc:<site_code>" or "sc:<site_code>|<builder>": (address, lat, lon)} from the newest consolidated sheet
+    and the run's candidates.csv (the call list's addresses and coordinates)."""
+    if date in _LOC:
+        return _LOC[date]
+    out = {}
+    cp = sorted(p for p in glob.glob(os.path.join(ROOT, "data", "sheet-*", "consolidated.csv")) if p.split(os.sep)[-2][6:] <= date)
+    if cp:
+        for c in csv.DictReader(open(cp[-1], encoding="utf-8")):
+            v = (c.get("address", ""), c.get("lat", ""), c.get("lon", ""))
+            if c.get("lead_id"):
+                out[c["lead_id"]] = v
+            if c.get("site_code"):
+                out.setdefault("sc:" + c["site_code"], v)
+    cd = os.path.join(ROOT, "runs", date, "candidates.csv")
+    if os.path.exists(cd):
+        for c in csv.DictReader(open(cd, encoding="utf-8")):
+            if c.get("site_code"):
+                out["sc:" + c["site_code"] + "|" + c.get("builder", "")] = (c.get("address", ""), c.get("lat", ""), c.get("lon", ""))
+    _LOC[date] = out
+    return out
+
+
+def best_location(*vals):
+    """The best of several (address, lat, lon) sources: a street address first, then coordinates."""
+    ks = [location(*v) for v in vals if v]
+    return next((k for k in ks if k[0] == "street"), None) or next((k for k in ks if k[0] == "nohouse"), None) or \
+        next((k for k in ks if k[0] == "coords"), None) or (ks[0] if ks else ("none", "no address or lat/long"))
+
+
 def ranked_rows(date):
     """Every call-list row that is not a Radar lead (NL- codes are leads already; SE): ranked, next up, stale filing,
     unverified stage. The engine's timely gate decides; nothing reaches a rep around it."""
@@ -306,6 +371,8 @@ def ranked_results(date, APR, src=None, xs=None):
         miss = [m for m, ok in (("company", bool(cid)), ("contact", bool(c)), ("Lead", (LED.get(lk) or {}).get("status") in DONE)) if not ok]
         ctx = {"contact": c, "web": (wg[0], wg[1]), "tried": "", "approved": x["id"] in APR,
                "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False}
+        SL = site_locations(date)
+        ctx["location"] = best_location(SL.get("sc:" + x["site_code"] + "|" + x["builder"]), SL.get("sc:" + x["site_code"]) if x["site_code"] else None)
         o, step = evaluate(x, ctx)
         out.append({"id": x["id"], "builder": x["builder"], "project": x["project"], "step": step, "sig": sig(o), "origin": x.get("origin", "ranked"),
                     "site_code": x["site_code"], "metro": x["metro"], "lots": x["lots"], "rank": x["rank"], "company_id": cid,
@@ -420,6 +487,7 @@ def run(date, write=True):
                "owner_set": False, "theirs_holds": VR.AC["fail_holds"]}
         cx = CONS.get(x["id"].split(";")[0]) or {}
         ctx["entity_names"] = [cx.get("builder_entity", ""), cx.get("land_deed_buyer", ""), cx.get("plat_pdf_owner", "") or r.get("plat_owner", "")]
+        ctx["location"] = best_location((x.get("address") or r.get("address", ""), "", ""), (cx.get("address", ""), cx.get("lat", ""), cx.get("lon", "")))
         f_ = FS.get(x["id"]) or {}
         same = bool(r) and f_.get("fingerprint") == VQ.fingerprint(r)   # the research ran on this filing as it stands
         ctx["builder_researched"] = same and bool((f_.get("builder_role") or "").strip())
@@ -435,6 +503,7 @@ def run(date, write=True):
     src_ = contact_sources(date)
     res += pl_results(date, APR, src_)   # all 318 Projects & land rows (Ryan, 2026-12-16, "A")
     res += ranked_results(date, APR, src_)   # one door: ranked projects through the same gates (no diffs: no "today" path for them)
+    apply_allocation(res, date)
     summary = {"date": date, "rules_hash": rh, "mode": GE["mode"], "leads": len(res), "steps": dict(collections.Counter(r["step"] for r in res).most_common()),
                "by_gate": {k: dict(collections.Counter(r["gates"][k]["result"] for r in res)) for k in ORDER},
                "diffs": dict(collections.Counter(d["what"] + ": today " + d["today"] + " -> engine " + d["engine"] for d in diffs)),
@@ -447,6 +516,34 @@ def run(date, write=True):
                 w = csv.DictWriter(f, fieldnames=cols)
                 w.writeheader(); w.writerows(rows)
     return summary, diffs
+
+
+def apply_allocation(res, date):
+    """Ryan, 2026-12-16: "Do not treat those separtely unless they've already been allocated to a rep either currently or in
+    the past": a project allocated to a rep is never queued for approval again. The Signal Explorer groups each project
+    (Radar lead + call-list + Projects & land rows) and reads its allocation; an unapproved row of an allocated group that
+    the engine has not held is held at "allocated", so every Ready count (engine, Lead gates page, Radar) agrees."""
+    import signal_explorer as SE
+    try:
+        inp = list(SE.inputs(date))
+    except (OSError, KeyError, ValueError):
+        return 0
+    inp[2] = res
+    rows = SE.build(*inp[:7], code_of=inp[7], signals=inp[8])
+    alloc = {}
+    for x in rows:
+        if x.get("allocated") in ("current", "past"):
+            for i in [x.get("approve_id") or ""] + (x.get("lead_ids") or "").split():
+                if i:
+                    alloc[i] = x.get("status") or x["allocated"]
+    n = 0
+    for r in res:
+        a = alloc.get(r["id"])
+        if a and not r.get("approved_at") and not str(r["step"]).startswith("held") and r["step"] not in ("Pool", "Needs HubSpot", "paid lookup"):
+            r["gates"]["allocated"] = {"result": "held", "why": f"{a}: already allocated (rep history kept, not re-queued)"}
+            r["step"], n = "held: allocated", n + 1
+            r.setdefault("evidence", {})["allocated"] = r["gates"]["allocated"]["why"]
+    return n
 
 
 def self_test():
@@ -490,11 +587,23 @@ def self_test():
         o, s = evaluate(na, C(contact="phone"))
         assert o["not_financed"][0] == "pass" and o["theirs"][0] == "pass" and s == "your approval", "Keystone: no address passes, flagged"
     assert evaluate(P(builder=""), C(contact="phone"))[1] == "held: entity_named", "gate 0: nobody named = held"
+    assert location("12 Oak St", "", "") == ("street", "12 Oak St") and location("", "35.1", "-80.2")[0] == "coords"
+    assert location("no house number", "", "")[0] == "none" and location("no address on record", "", "")[0] == "none"
+    assert location("Mason RD, Richmond (no house number)", "", "")[0] == "nohouse" and location("near 221 Bishop Blvd", "", "")[0] == "nohouse"
+    assert evaluate(P(), C(contact="phone", location=("nohouse", "Mason Rd")))[0]["address"][1].startswith("no house number"), "passes, flagged"
+    assert evaluate(P(), C(contact="phone", location=("none", "")))[1] == "held: address", "D-057: no location on record = held"
+    o_, s_ = evaluate(P(), C(contact="phone", location=("coords", "35.10000, -80.20000")))
+    assert s_ == "your approval" and o_["address"][1].startswith("coordinates only"), "lat/long only passes, labeled"
     assert evaluate(P(builder=""), C(contact="phone", entity_names=["", "Acme Land LLC", ""]))[1] == "your approval", "a lot-deed buyer counts"
     th = P(); th["gates"]["theirs"] = {"result": "fail", "why": "another builder"}
     assert evaluate(th, C())[0]["theirs"][0] == "flag" and evaluate(th, C(theirs_holds=True))[0]["theirs"][0] == "held"
     lf = P(); lf["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}
-    assert evaluate(lf, C())[0]["not_financed"][0] == "flag", "an outage or a check not run is never a hold"
+    assert evaluate(lf, C(contact="phone"))[1] == "held: not_financed", "lever 2: only 'loan screen not run' holds a row"
+    for ls, step in (("no", "held: not_financed"), ("yes", "your approval")):
+        rx = ranked_lead({"builder": "Acme Homes", "site_code": "S-9", "lots": "20", "call_window": "in window", "loan_screened": ls})
+        assert evaluate(rx, C(contact="hubspot"))[1] == step, f"Signal Explorer project, loan_screened={ls}: {step}"
+    un = P(); un["gates"]["not_financed"] = {"result": "unknown", "why": "loan screen: unsure"}
+    assert evaluate(un, C(contact="phone"))[1] == "your approval", "an unsure screen stays a flag (Priority UNCLEAR), not a hold"
     o, s = evaluate(P(), C(contact="phone", approved=True, hubspot_missing=["contact"]))
     assert o["hubspot"][0] == "flag" and s == "Needs HubSpot"
     o, s = evaluate(P(), C(contact="phone", approved=True, hubspot_missing=[]))
@@ -531,7 +640,7 @@ def self_test():
     st = pl_lead({**row, "stage": "Stalled"}, {"status": "dropped", "drop_reason": "outside_lot_band", "drop_detail": "3 lots", "lots_n": "3"},
                  dt.date(2026, 12, 16), {})
     assert st["gates"]["timely"]["why"] == "stalled on the county record" and st["gates"]["project"]["result"] == "fail"
-    print("gates self-test: 22 passed")
+    print("gates self-test: 32 passed")
 
 
 def main():

@@ -2349,6 +2349,13 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Became: main carries all 318 Projects & land rows through the gates (266 new pl: rows, all held at a gate), the Rep status column, the refresh re-apply fix for released picks, and the same-day remove-then-redeal ledger fix (Durham) that stopped the 12-17 morning publish.
 - Lesson: a comparison harness that redirects a run's folder must redirect only its writes; mine hid the day's HubSpot contacts and showed 96 false differences.
 
+## 2026-12-17 — D-047 covers how a question is framed
+- Ryan: "I set a rule earlier that I don't want to make decisions on one single project" (after I asked him yes/no on fixing one Ready row, Durham Building Co).
+- Became: a defect found on one row is fixed as the pattern it breaks, and the question to Ryan names the pattern, never the row. Here: the engine now holds any row whose loan screen never ran (his rule, CLAUDE.md lever 2), on branch `claude/loan-screen-holds`.
+
+## 2026-12-17 — The ledger is the source of truth; allocated projects skip Ready (D-057)
+- Ryan (relayed by the Lead Verify Triage thread): "the ledger is the source of truth - it should be the source of truth". Asked directly whether projects the ledger shows as allocated skip Ready: "A: Skip Ready".
+- Became: the gate engine holds a project allocated to a rep (current or past, per the ledger) at "allocated"; stale Radar placements are dropped unless the lead is still approved. Engine, Lead gates page and Radar all read Ready 9 on 2026-12-17. On branch `claude/loan-screen-holds`, held for the next batch merge.
 ## 2026-12-17 — The ledger is the source of truth (relayed by the Lead Verify Triage thread)
 - Ryan: "the ledger is the source of truth - it should be the source of truth"
 - Context: the Signal Radar showed 4 Ready while the gate engine (on the project ledger) had 29: 5 rows kept stale "Needs HubSpot/contact" placements from the retired auto-approve, and 20 ranked call-list projects never showed.
@@ -2391,14 +2398,50 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Asked (same thread): with approval no longer a gate, when do the paid contact lookup and the HubSpot record happen (A: on release; B: as soon as a lead qualifies, up to the 25-a-day cap). Quote: "B".
 - Became (board only, so far): Contact Lookup and HubSpot Record sit under "On qualifying, automatic"; Rep Assigned and Loop Enrolled stay "On release". For the main trunk: this changes the rule that a lookup runs only for an approved lead (D-035, unlock_queue.py) and needs a decisions.csv row and a rules-log entry before any code change.
 
+## 2026-12-17 — Held Leads tab merged
+- Ryan: "yes, merge the Held Leads tab"
+- Became: Signal Explorer "Held at a gate" view (scripts/held_groups.py), groups by gate and shared reason with who can clear each; the groups rebuild from the newest gate results at every app build (morning run and each refresh).
+
+## 2026-12-17 — Address gate: hold leads with no location on record (D-058)
+- Ryan (relayed by the Lead Verify Triage thread): "we need to add an address gate to the gate engine", then "hold leads with no location on record". Asked directly: "A: Yes, build as specced".
+- Became: gate 2 Address (after Entity named). 2026-12-17: 598 street, 127 coordinates only, 82 neither of 807 rows; 65 newly held at Address; no Ready lead held (the 10 otherwise-passing rows held there are already with a rep). On branch `claude/loan-screen-holds`, held for the batch merge.
+- Then (relayed): "no house number would not stop a lead from moving through, it should be flagged to the rep however"; asked directly: "A: Yes, pass it flagged". Became: 598 street, 56 no house number (pass, flagged), 85 coordinates only, 68 neither (held; 55 newly) of 807; Ready unchanged.
+- And address validation (relayed "A"; asked directly: "A: Yes, flag both"): D-059, flags only ("address not at site" over ~300 m or outside the outline; "wrong county"). To build once the parcel pull saves the parcel's lat/long and county.
+## 2026-12-17 — Gate logic handoff to a colleague (handoff thread)
+- Quotes: "I want to hand off this builder priortization and gates / filtering optimization project to a colleague"; "this is not a system / coding project, it's a logic and workflow gating project"; picked "A: Propose gate changes".
+- Became: the colleague studies hold reasons and brings Ryan A/B proposals with before → after counts; Ryan decides (ground rule 6, D-047 unchanged); a Claude thread applies and logs. No repo onboarding note (not a coding handoff). Handoff page: https://claude.ai/artifact/3hRHirxngFwA6QDVzDED9j (private; Ryan shares it). Colleague's name not yet given.
+
+## 2026-12-17 — Pick release rebuilds the triage list; the rep feedback panel is not a "not theirs" card
+- Ryan, on release `pr_20261217185501` blocked by check_run "triage" (4 filings of 3 just-loaded builders still on the triage list): "I need to push this through, and then fix the problem".
+- Became: `.claude/skills/daily/pick-release.md` step 2.6 runs `lead_triage.py` and `leads.py` after the load, before the funnel sync.
+- Asked: the next block was check_run "not_theirs" on the new rep feedback panel (Riverway Homes · Estates at Knoll Street replat no 1, Ben's own "not theirs" answer); A: the check skips the panel's rows, B: the panel leaves those rows out, C: wait. Quote: "a".
+- Became: `scripts/check_run.py` `_projects_shown` skips a row whose basis is "rep: not their project" (the record of the answer, not a card).
+
+## 2026-12-17 — Held at a gate view: focus on what data could qualify a held lead (Held Leads Triage thread)
+- Ryan: "given the ledger, I don't want to see leads that were already allocated to a rep"; "dont put the approvals at top, I only want to focus on leads that got pushed back to determine if there is more data I can find or extrapolate that would qualify them"; "a" (regroup by the missing fact and where to find it); "a" (merge).
+- Became: Signal Explorer's Held view shows only projects pushed back at a gate and never allocated on the ledger (677 on 2026-12-17), grouped by gate and reason, each with the missing fact that could qualify it and where to find it (Keenan's sheet, county record, Elementix, web search); groups no data would qualify (under 5 lots, not single-family, Forsyth case types, held name; 14) fold into one closed row. Expert panel (7 of 7 agree with changes): runs/2026-12-17/dryruns/held-triage-panel/panel.md.
+
+## 2026-12-17 — One merger, one decision desk, rep screens once a day (operations audit thread)
+Ryan: "2 and 3 and implement the one-merger" (after the ops audit, https://claude.ai/artifact/PNJAntCU8szNsvrB3eL59k,
+and the Strategist and mentor's 5 improvements: 2 = one decision desk, 3 = freeze rep screens during selling hours).
+Became D-060 (only the main trunk merges to main; tool_guard.py enforces it; scripts/merge_desk.py sets the windows),
+D-061 (threads send their questions to the main trunk), D-062 (rep-facing changes merge after 5:37 PM, live next morning).
+Releases still push to release/<date> (no yes recorded for release-to-main). Review 2027-01-07: misses (merged but not
+live), pushes refused, Ryan's open questions.
+
+## 2026-12-17 — One run queue and lock, built directly (operations audit thread)
+Ryan: "b" (asked: A = combine the scheduled tasks now, then build the queue; B = skip the interim step and build the
+run queue and lock directly). Became reference/run-queue.md and scripts/run_queue.py (chunk 1 of 4): every run that
+writes main, the apps or HubSpot takes one lock in GTM db `run_queue`, queues behind it, refuses duplicates; a health
+run replaces the publish check and verify reminders (chunk 3, trigger changes on his yes).
 ## 2026-12-17: The MVP's goal is output, sized from the 2027 plan (MVP/MSP thread)
 - Context: MVP/MSP definition on Ryan's 6-stage framework (Define capability → Prototype → Minimum viable → Minimum scalable → Minimum lovable → Best in market). Asked: what must the MVP prove, A the list works (pull-through) or B the volume works (output).
 - Quote: "the goal is output - and we need to determine a number to what that number needs to be given our 2027 plan"
 - Became: the MVP goal is output. The number is read from Justin's 2027 budget model (Sourcing and Funnel tabs, read 2026-12-17): deals sourced 20 a month in Q1-27, 45 Q2, 55 Q3, 60 Q4 (540 in FY2027); capacity 10 deals a month per effective sourcer. Proposed (not yet decided): MVP bar = 20 a month from 2 reps (10 each) by Q1-27; MSP = 60 a month from 6 effective sourcers by Q4-27. Open: whether a model "deal sourced" = a HubSpot Project submission (New Submission).
 
-## 2026-12-17: A deal sourced = a Project submission = the AOS Project Summary filled (D-057; MVP/MSP thread)
+## 2026-12-17: A deal sourced = a Project submission = the AOS Project Summary filled (D-064; MVP/MSP thread)
 - Quote: "yes, deal sourced means a Project submission - meaning the rep is able to: fill in the "Project Summary/Overview" fields/page in AOS. This is the minimum set of info Gavin needs to share the opportunity out to Capital. (high level info: market, product request type, etc.)"
 - Context: screenshot of AOS ECH_OldfieldTHPhases2&3_COLA (New Submission): Project summary with four cards, Project, Product, Sponsor, Financing request; "When every row is filled, it's ready to send."
-- Became: D-057. The 2027 plan's 540 deals sourced are Project submissions; MVP output bar 20 a month (2 reps) by Q1-27, MSP 60 a month by Q4-27 (proposed). Open: which Project Summary fields are required (all rows, or a minimum set).
-- 2026-12-17, same thread. Asked: what counts as a Project submission (A the high-level set: market, home type, units, loan purpose, loan amount, close date; B every row filled; C Gavin names the set). Quote: "A - but \"close date\" is really \"requested close date\"". Became: D-057 names the six AOS fields: market (MSA / submarket), product (home type), number of units, loan purpose, requested loan amount, requested close date.
+- Became: D-064. The 2027 plan's 540 deals sourced are Project submissions; MVP output bar 20 a month (2 reps) by Q1-27, MSP 60 a month by Q4-27 (proposed). Open: which Project Summary fields are required (all rows, or a minimum set).
+- 2026-12-17, same thread. Asked: what counts as a Project submission (A the high-level set: market, home type, units, loan purpose, loan amount, close date; B every row filled; C Gavin names the set). Quote: "A - but \"close date\" is really \"requested close date\"". Became: D-064 names the six AOS fields: market (MSA / submarket), product (home type), number of units, loan purpose, requested loan amount, requested close date.
 - 2026-12-17, same thread. Asked: when does MSP work start (A after 3 months of MVP proof at 20 a month; B in parallel from January, MSP running by April for the Q2 ramp of 45 a month and 5 effective reps). Quote: "B". Became: MSP build starts January 2027 alongside the MVP's Q1 proof; first MSP parts: Keenan's one feed, the Master Data Table matched to the ledger, the Loop as a HubSpot Sequence. Bars: MVP 20 Project submissions a month from 2 reps (Q1-27); MSP 60 a month from 6 reps by Q4-27, running by April 2027.

@@ -336,7 +336,31 @@
   },
   {
    "id": "D-057",
-   "line": "A Project submission (= a 'deal sourced' in the 2027 budget model) is a project whose rep has filled six AveOS (AOS) Project Summary fields, the minimum Gavin needs to share it with capital: market (MSA / submarket), product (home type), number of units, loan purpose, requested loan amount, requested close date. The MVP goal is output sized from the 2027 plan: 540 in FY2027 (20 a month Q1-27, 45 Q2, 55 Q3, 60 Q4; about 10 per effective sourcer a month). Until the count reads AOS, HubSpot's New Submission stage stays the count (D-057)"
+   "line": "The project ledger (data/events/funnel.csv) is the source of truth for every project's step. A project the ledger shows as allocated to a rep (in a Rough now, or before) is held 'allocated' in the gate engine and never re-queued for approval, so the engine, the Lead gates page and the Signal Radar read one Ready count (9 on 2026-12-17). Radar placements count only while the lead is still approved by Ryan's click. (D-057)"
+  },
+  {
+   "id": "D-058",
+   "line": "A new gate 2, Address, runs after Entity named and before Timely. A street address passes. A street with no house number ('Mason Rd (no house number)', 'near 221 Bishop Blvd') passes, flagged 'no house number: confirm the site with the builder' for the rep. Lat/long only passes, labeled 'coordinates only'. No street and no lat/long is held 'no location on record' and returns when Keenan adds one. D-051's NO ADDRESS pass at Loan and Parcel stays for coordinates-only rows until the lat/long map-area checks land. (D-058)"
+  },
+  {
+   "id": "D-059",
+   "line": "Address validation runs with the Address gate and only flags, never holds: 'address not at site' when the matched parcel is over about 300 m from the Signal Explorer lat/long or outside the site outline (the loan and parcel checks then use the map area); 'wrong county' when the parcel's county differs from the lead's; placeholder addresses are flagged as in D-058. To build: the parcel pull must save the parcel's own lat/long and county (schemas/pulls/parcel-owners.csv.json), and the map-area checks come from the lat/long research. (D-059)"
+  },
+  {
+   "id": "D-060",
+   "line": "Only the main trunk thread merges and pushes to main; the Daily run, Data refresh and Pick release push their own run files. Other threads push a branch and message the trunk. The trunk merges in the 15 minutes before the 11:37 AM and 3:37 PM Data refresh or after the 5:37 PM one (scripts/merge_desk.py); releases and urgent data fixes any time. tool_guard.py refuses other pushes to main (D-060)"
+  },
+  {
+   "id": "D-061",
+   "line": "Threads do not ask Ryan questions; they send them to the main trunk, which puts them on one slate (Decisions waiting) in Ryan's format, one at a time (D-061)"
+  },
+  {
+   "id": "D-062",
+   "line": "A change to a rep-facing file merges only after the 5:37 PM Data refresh and goes live with the next morning run; HubSpot data still refreshes all day (D-062)"
+  },
+  {
+   "id": "D-064",
+   "line": "A Project submission (= a 'deal sourced' in the 2027 budget model) is a project whose rep has filled six AveOS (AOS) Project Summary fields, the minimum Gavin needs to share it with capital: market (MSA / submarket), product (home type), number of units, loan purpose, requested loan amount, requested close date. The MVP goal is output sized from the 2027 plan: 540 in FY2027 (20 a month Q1-27, 45 Q2, 55 Q3, 60 Q4; about 10 per effective sourcer a month). Until the count reads AOS, HubSpot's New Submission stage stays the count (D-064)"
   }
  ]
 }

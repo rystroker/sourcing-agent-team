@@ -1,5 +1,5 @@
 {
- "pulled_at": "2026-12-17T16:38:56Z",
+ "pulled_at": "2026-12-17T19:20:00Z",
  "window_start": "2026-12-03",
  "engaged": [
   {
@@ -161,6 +161,12 @@
    "name": "HDI_VCI_KNX",
    "owner": "81820750",
    "day": "2026-12-11"
+  },
+  {
+   "id": "69990293558",
+   "name": "Banner_Ridgeville_CHS",
+   "owner": "404745642",
+   "day": "2026-12-17"
   }
  ]
 }
