@@ -15,7 +15,7 @@ import argparse, datetime, glob, json, os, sys
 
 STALE_MIN = 60     # a lock held this long is dead (same as the three runbooks' 60 minutes)
 LATE_MIN = 30      # health: a running job or a queued job older than this is an alert
-ORDER = {"merge": 0, "release": 1, "pick": 2, "refresh": 3}   # what runs next when several wait: merges first, refresh last
+ORDER = {"daily": 0, "merge": 1, "release": 2, "pick": 3, "refresh": 4}   # next when several wait: the morning run first, refresh last
 
 
 def iso(t):
@@ -79,9 +79,21 @@ def finish(docs, job, status, result, now):
     waiting = sorted(((ORDER.get(v.get("kind"), 9), v.get("requested_at", ""), k) for k, (v, _) in docs.items()
                       if k not in ("lock", job) and v.get("status") == "queued"))
     nxt = waiting[0][2] if waiting else ""
-    return {"do": "RELEASE", "writes": writes, "next": nxt,
-            "next_kind": docs[nxt][0].get("kind") if nxt else "",
-            "say": f"Fire the task for {nxt} ({docs[nxt][0].get('kind')}) with text 'Queue job {nxt}'." if nxt else "Queue empty."}
+    out = {"do": "RELEASE", "writes": writes, "next": nxt, "say": "Queue empty."}
+    if nxt:
+        kind, text = docs[nxt][0].get("kind"), docs[nxt][0].get("fired_by") or f"Queue job {nxt}"
+        trig = (targets().get("triggers") or {}).get(kind, "")
+        out.update(next_kind=kind, trigger=trig, text=text,
+                   say=(f"fire_trigger {trig} with text: {text}" if trig else f"send_message the main trunk: merge window open ({text})"))
+    return out
+
+
+def targets():
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "reference", "run-queue.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
 
 
 def health(docs, now):
@@ -117,7 +129,11 @@ def test():
     q2 = dict(q, j5=({"kind": "merge", "status": "queued", "requested_at": t(0)}, 1))
     f = finish(q2, "j1", "done", "GTM v172", now)
     ok.append(f["next"] == "j5" and f["writes"][1]["data"]["holder"] == "")        # merges go before releases
+    f2 = finish(dict(held, j6=({"kind": "release", "status": "queued", "requested_at": t(2), "fired_by": "Release doc r1"}, 1)), "j1", "done", "", now)
+    ok.append(f2["text"] == "Release doc r1" and f2["trigger"].startswith("trig_"))   # the next run gets its own task text
     ok.append(health(dead, now)["do"] == "ALERT" and health({}, now)["do"] == "OK")
+    morning = {"lock": ({"holder": "daily:2026-12-17", "kind": "daily", "since": t(10)}, 4)}
+    ok.append(start(morning, "refresh", "", "refresh:r1", now)["do"] == "QUEUE")    # the 7:37 refresh waits for a late morning run
     print(f"run_queue self-test: {sum(ok)} of {len(ok)} passed")
     return 0 if all(ok) else 1
 

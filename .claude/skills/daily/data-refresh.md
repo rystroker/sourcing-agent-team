@@ -22,7 +22,7 @@ branch and push it plainly.
 "Data refresh stopped at <step>: <reason>. Who fixes it: <owner>. Rep answers and HubSpot data are as of <last publish time>."
 The owner is the thread or person the blocking item names (`reference/publish-blockers.json` "owner", or the thread that
 last changed the failing file on main per `git log -1 --format=%s -- <file>`). Also `send_message` the MAIN TRUNK THREAD.
-Mark every `queued` lock doc (step 0) `blocked` with the same reason.
+Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then release the run queue (section "Last") with `--status blocked`.
 
 ## 0. Lock
 - `ArtifactData` `list` on the GTM app, collection `data_refreshes`. A doc with `status == "running"` and `started_at`
@@ -31,6 +31,13 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
   "DATA REFRESH QUEUED behind <doc id>". The running refresh serves it (step 7).
 - A `running` doc 60 minutes old or more is dead: mark it `blocked` ("no result after 60 minutes"), alert as for a stop, and
   take the lock.
+- **Run queue first** (Ryan, 2026-12-17, "b"; `reference/run-queue.md`): `ArtifactData` `list` GTM `run_queue` with
+  `out_dir`, then `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --start --kind refresh --key ""
+  --job "refresh:<the new data_refreshes doc id>" --fired-by "<this task's text>"`. Make exactly the `writes` it prints (`batch`, pinned). **TAKE**: go on.
+  **QUEUE**: `set` this run's `data_refreshes` doc `{status: "queued", requested_at, fired_by, behind: <holder>}` and end with
+  "DATA REFRESH QUEUED behind <holder>" (the holder fires this task when it ends). **DUPLICATE**: (a refresh has no key, so never.) A refused pinned write = another run won: list again and repeat once;
+  refused again = treat as QUEUE. If the db refuses the collection itself (an error, not a version conflict), go on
+  without the queue and say so in the final line: a queue fault must never stop a run.
 - `set` a new doc: `{status: "running", run: <this session id>, started_at: <date -u +%Y-%m-%dT%H:%M:%SZ>, fired_by: <task text>}`.
   If the db refuses the collection, go on without a lock and say so in the final line.
 - **Every write to a `data_refreshes` doc goes to both apps** (GTM and Sourcing, same doc id and data; Ryan, 2026-12-16):
@@ -103,4 +110,11 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
 - Count today's lock docs: published (`done`) vs all; put "<n> of <m> refreshes published today" in the final line.
 - `send_message` the MAIN TRUNK THREAD, the Signal Radar optimization thread, "Scoreboard to 8.5" and the STYLE &
   FORMATTING THREAD (session ids in the latest `runs/<today>/run-status.md`, or `list_sessions`): one line, the versions.
+- Release the run queue (section "Last" below), then:
 - End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM, oldest pull <time> ET, <h> leads held, <n> of <m> published today`.
+
+## Last: release the run queue (every ending, a stop included)
+`ArtifactData` `list` GTM `run_queue` (`out_dir`); `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --finish
+--job "refresh:<data_refreshes doc id>" --status done|blocked --result "<the final DATA REFRESH line>"`; make its `writes` (pinned). If it names a next job, do what
+its `say` line prints (`fire_trigger` with that text, or `send_message` the main trunk for a merge). A run left holding
+the lock blocks every other run for 60 minutes.

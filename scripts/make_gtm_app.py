@@ -95,7 +95,7 @@ const V={Approve:"Approve",Hold:"Hold",Out:"Not a fit"};
 /* Ryan, 2026-12-06: "allow the ability to group by common stage or filiing"; the loan check is the next step, started by
    the Sales Manager per group ("Do not run a loan check yet"): a request is saved for Claude, nothing runs from the page */
 const GB={window:["Filing",r=>r.window,r=>r.order],stage:["Keenan's stage",r=>r.stage||"not on record",r=>0],metro:["Market",r=>r.metro,r=>0],none:["No grouping",r=>"All leads",r=>0]};
-let D={},Q={},OV={},RES={},REL=null,DB=null,UID="",view="Approve",metro="",gb="none",open={},lim={},shut={sent:true};
+let LIVE=[],D={},Q={},OV={},RES={},REL=null,DB=null,UID="",view="Approve",metro="",gb="none",open={},lim={},shut={sent:true};
 try{D=JSON.parse(localStorage.getItem("triage")||"{}")||{}}catch(_){D={}}
 function msg(t){const m=root.querySelector(".tg-msg");if(m)m.textContent=t}
 function tone(k){return k==="Finished lots"?"ok":k==="Land development"?"neutral":"warn"}
@@ -283,6 +283,8 @@ if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro
 if(b.dataset.lim){lim[b.dataset.lim]=1e9;draw();return}if(b.dataset.shut){shut[b.dataset.shut]=!shut[b.dataset.shut];draw();return}
 if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
 if(b.dataset.rel){const ids=pend();if(!ids.length)return;if(!DB){msg("Releasing needs the saved store, which is not available here; tell Claude in chat instead.");return}
+/* Ryan, 2026-12-17 ("b", run queue): Release pressed again for the same leads while a release runs does nothing (2 duplicates on Dec 17) */
+const same=LIVE.find(x=>x.ids.slice().sort().join()===ids.slice().sort().join());if(same){msg("These leads are already being released (started "+hm(same.started_at||same.at)+" ET"+"). Nothing new sent; results show here when it finishes.");return}
 const at=new Date().toISOString(),docId=did("release-"+at);REL={kind:"release",status:"requested",at,ids};FIRE="";draw();
 DB.collection("loan_requests").doc(docId).set({kind:"release",group_by:"Release",group:"Release",ids,at,by:UID,status:"requested"})
 .then(()=>{msg(`Release saved for ${ids.length} approved lead${ids.length===1?"":"s"}. Next: web presence check, loan check, contact, HubSpot, Allocation.`);return fireRun(docId)})
@@ -308,7 +310,7 @@ const t=setTimeout(()=>msg("Saved choices have not loaded yet."),10000);DB=db;
 db.collection("triage").onSnapshot(sn=>{clearTimeout(t);D={};OV={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.id==="string"&&x.decision in V)D[x.id]=x.decision;if(typeof x.id==="string"&&x.override==="web")OV[x.id]=1});
 draw();msg("")},
 er=>{clearTimeout(t);msg("Saved choices are unavailable ("+((er&&er.code)||"error")+"); choices stay in this browser.")});
-db.collection("loan_requests").onSnapshot(sn=>{Q={};REL=null;sn.docs.forEach(d=>{const x=d.data()||{};if(x.status==="requested"&&Array.isArray(x.ids))x.ids.forEach(i=>{if(typeof i==="string")Q[i]=x.at||"1"});
+db.collection("loan_requests").onSnapshot(sn=>{Q={};REL=null;LIVE=[];sn.docs.forEach(d=>{const x=d.data()||{};if(x.kind==="release"&&(x.status==="requested"||x.status==="running")&&Array.isArray(x.ids)&&Date.now()-Date.parse(x.started_at||x.at||0)<36e5)LIVE.push(x);if(x.status==="requested"&&Array.isArray(x.ids))x.ids.forEach(i=>{if(typeof i==="string")Q[i]=x.at||"1"});
 if(x.kind==="release"&&x.results&&typeof x.results==="object")Object.keys(x.results).forEach(k=>{if(typeof x.results[k]==="string")RES[k]=x.results[k].slice(0,120)});
 if(x.kind==="release"&&typeof x.at==="string"&&(!REL||x.at>REL.at))REL={status:String(x.status||""),at:x.at,started_at:typeof x.started_at==="string"?x.started_at:"",done_at:typeof x.done_at==="string"?x.done_at:"",result:typeof x.result==="string"?x.result.slice(0,200):""}});draw()},()=>{})}catch(_){msg("Choices are saved in this browser only.")}})();
 })();

@@ -19,6 +19,15 @@ specialists, run your scripts first (`scripts/strategist_status.py`,
 pass, the dashboard rows and Ryan's note. Every rule or target row on the dashboard carries a
 dry run and the eval score; nothing in `rules/` is edited by you.
 
+**Run queue (Ryan, 2026-12-17, "go", chunk 4; `reference/run-queue.md`).** In the cloud, before the first write to main,
+HubSpot or an app: `ArtifactData list` GTM `run_queue` (`out_dir`), then `python3 -I scripts/run_queue.py --dir
+<out_dir>/run_queue --start --kind daily --job daily:<today> --fired-by "Daily run <today>"` and make its writes (pinned).
+TAKE: go on. QUEUE (a release or merge holds it): wait 5 minutes and list again, at most 6 times, then go on and say so
+under Blocked / flagged (the morning run is never skipped). A db fault on `run_queue`: go on without it and say so. At
+the very end, after the push, a stop included: `--finish --job daily:<today> --status done|blocked --result "<the
+APPS line>"`, make its writes, and do what its `say` line prints. That starts a Data refresh or Release that queued
+behind this run, so the morning runs in order instead of by the clock.
+
 **Contact lookups (steps and order only; the rules live in `rules/prioritization.json`: `intake.placement` for who may get an unlock and in what order, `intake.contacts` for the sources, the officer and the confidence labels; the daily cap in `.claude/guardrails.json`).**
 1. `python3 -I scripts/leads.py --date <today>` (every lead once: 6 gates, stage, owner, unlock place).
 2. `python3 -I scripts/unlock_queue.py --date <today>` (a view of it). Only leads on `runs/<today>/unlock-queue.csv` get a lookup, in its order.
