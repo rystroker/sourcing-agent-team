@@ -25,7 +25,7 @@ FACT_COLS = ["id", "builder", "loan_result", "hs_lifecycle", "hs_owner", "hs_eng
              "builder_role", "product", "stage_is_plan_or_plat", "lots_found", "has_contact", "source",
              "lots_checked_on"]   # lots_checked_on: the day the plat / agenda / portal search for a lot count ran (D-049)
 PARCEL_COLS = ["parcel_id", "parcel_match", "owner_name", "owner_type", "owner_entity_id", "owner_people", "owner_since", "deed_url",
-               "parcel_address", "checked_on"]   # gate 3: written by the parcel pull, never with the facts above
+               "parcel_address", "checked_on", "parcel_lat", "parcel_lon", "parcel_county"]   # gate 3; lat/lon/county for D-059: written by the parcel pull, never with the facts above
 COLS = FACT_COLS + ["fingerprint", "gathered_on"] + PARCEL_COLS
 PARCEL_TODO_COLS = ["id", "builder", "project", "county", "state", "address", "why"]
 TODO_COLS = ["id", "builder", "project", "county", "metro", "stage", "date", "lots", "address", "builder_confidence",

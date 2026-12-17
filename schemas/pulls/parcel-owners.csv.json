@@ -2,12 +2,12 @@
  "file": "runs/<date>/parcel-owners.csv",
  "raw": "",
  "format": "csv",
- "producer": "the Builder Prioritization agent: for each row of runs/<date>/verify/parcel-todo.csv, Elementix match_address (address + state); if none, search (entityFilter address, state) for the street and keep the one candidate with the same street number and name whose get_address county is the lead's county (parcel_match street+county; zero or several -> none) -> get_address_ownership (perPage 2, the current owner: endDate null) -> get_entity_associated_people for a company owner. Read-only, never an unlock. Values copied from the tool results, never typed or judged.",
+ "producer": "the Builder Prioritization agent: for each row of runs/<date>/verify/parcel-todo.csv, Elementix match_address (address + state); if none, search (entityFilter address, state) for the street and keep the one candidate with the same street number and name whose get_address county is the lead's county (parcel_match street+county; zero or several -> none) -> get_address (latitude, longitude, county) -> get_address_ownership (perPage 2, the current owner: endDate null) -> get_entity_associated_people for a company owner. Read-only, never an unlock. Values copied from the tool results, never typed or judged.",
  "readers": [
   "scripts/verify_queue.py --merge (data/verify/facts.csv)",
   "scripts/verify_rule.py theirs() (gate 3)"
  ],
- "about": "One row per lead read today: the parcel at the lead's address and its current recorded owner. parcel_match none = no exact match (the gate reads it as NO_SITE). owner_people: names on the owner's ownership period and, for a company, its associated people, '|' between them.",
+ "about": "One row per lead read today: the parcel at the lead's address and its current recorded owner. parcel_match none = no exact match (the gate reads it as NO_SITE). owner_people: names on the owner's ownership period and, for a company, its associated people, '|' between them. parcel_lat / parcel_lon / parcel_county: the matched parcel's own location and county from get_address (blank when parcel_match is none), so the Address gate can flag an address that is not at the site (> ~300 m from the Signal Explorer lat/long or outside the outline) or in the wrong county (D-059).",
  "columns": [
   "id",
   "parcel_id",
@@ -19,7 +19,10 @@
   "owner_since",
   "deed_url",
   "parcel_address",
-  "checked_on"
+  "checked_on",
+  "parcel_lat",
+  "parcel_lon",
+  "parcel_county"
  ],
  "row": {
   "type": "object",
@@ -34,7 +37,10 @@
    "owner_since",
    "deed_url",
    "parcel_address",
-   "checked_on"
+   "checked_on",
+   "parcel_lat",
+   "parcel_lon",
+   "parcel_county"
   ],
   "additionalProperties": false,
   "properties": {
@@ -87,6 +93,17 @@
    "checked_on": {
     "type": "string",
     "pattern": "^20\\d{2}-\\d{2}-\\d{2}$"
+   },
+   "parcel_lat": {
+    "type": "string",
+    "pattern": "^$|^-?\\d{1,3}\\.\\d+$"
+   },
+   "parcel_lon": {
+    "type": "string",
+    "pattern": "^$|^-?\\d{1,3}\\.\\d+$"
+   },
+   "parcel_county": {
+    "type": "string"
    }
   }
  },
