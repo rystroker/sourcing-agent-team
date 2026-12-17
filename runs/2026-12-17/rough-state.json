@@ -33,11 +33,11 @@
   "mike: Caruso Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)",
   "mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)",
-  "refill suggests, the Pool decides: ben 3 suggested on the Allocation Pool, waiting for Ryan's release",
+  "no ranked candidates (call-list.csv missing or empty): nothing to fill",
   "board picks loaded on Ryan's word (2026-12-17): 6 change(s)"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "88d1c016e9f08a7b28fda95b2f9c421da2d6f2d357a807c422e8208cb2c205dc",
+  "builder-history.csv": "4343d05294e4498b06f8177b3b233ee3a3e2aedce1f083e44ce25bd589cfc5c7",
   "launch/engage-checks.json": "28d2e6ed3b4d765c7854b464047e34aad0a4ad8c56596357163ae8439c728f8f",
   "rough-activity-hubspot.csv": "b3923487be296b92c8110a7038b649b36422902622ac45a9a3909bfe51e4c8af"
  },
@@ -46,7 +46,7 @@
   "ben": {
    "allowed": 25,
    "callbacks": null,
-   "entry_seq": 39,
+   "entry_seq": 37,
    "exited": [
     {
      "arm": "loop",
@@ -4363,40 +4363,40 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
-     "arm": "control",
+     "arm": "loop",
      "builder": "Gracepoint Homes",
      "calls": 0,
      "calls_without_disposition": 0,
      "circles": [
       [
        "o",
-       "Attempt 1: your own cadence",
-       "touch"
+       "Day 1 call + Email 1: not started",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
       ],
       [
        "o",
-       "Attempt 2: your own cadence",
-       "touch"
+       "Day 5 follow-up call: not started",
+       "call"
       ],
       [
        "o",
-       "Attempt 3: your own cadence",
-       "touch"
+       "Day 6 Email 2: not started",
+       "email"
       ],
       [
        "o",
-       "Attempt 4: your own cadence",
-       "touch"
+       "Day 8 follow-up call: not started",
+       "call"
       ],
       [
        "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
+       "Day 10 Email 3: not started",
+       "email"
       ]
      ],
      "company_id": "35147584072",
@@ -4414,9 +4414,9 @@
       "days_late": 0,
       "finished": false,
       "group": "notstarted",
-      "live_steps": 7,
+      "live_steps": 6,
       "next_due": "",
-      "next_label": "Your own cadence",
+      "next_label": "Day 1 call · starts with your first attempt",
       "overdue": 0,
       "steps_done": 0,
       "window_closed": false
@@ -4436,7 +4436,7 @@
        "kind": "call",
        "label": "Day 1 call",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 1
       },
       {
@@ -4448,7 +4448,7 @@
        "kind": "email",
        "label": "Day 1 Email 1",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 2
       },
       {
@@ -4460,7 +4460,7 @@
        "kind": "email",
        "label": "Day 3 CEO reply",
        "live": false,
-       "status": "control",
+       "status": "off",
        "step": 3
       },
       {
@@ -4472,7 +4472,7 @@
        "kind": "call",
        "label": "Day 5 follow-up call",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 4
       },
       {
@@ -4484,7 +4484,7 @@
        "kind": "email",
        "label": "Day 6 Email 2",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 5
       },
       {
@@ -4496,7 +4496,7 @@
        "kind": "call",
        "label": "Day 8 follow-up call",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 6
       },
       {
@@ -4508,14 +4508,14 @@
        "kind": "email",
        "label": "Day 10 Email 3",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 7
       }
      ],
      "project": "Kresston Sec 14",
      "project_set_by": "Ryan's pick on the allocation board (2026-12-17)",
      "refill": false,
-     "seq": 36,
+     "seq": 35,
      "site_code": "NL-7090AEA5",
      "slot": 16,
      "status": "filled",
@@ -5004,7 +5004,7 @@
      "project": "The Canopies Sec 6",
      "project_set_by": "Ryan's pick on the allocation board (2026-12-17)",
      "refill": false,
-     "seq": 38,
+     "seq": 36,
      "site_code": "NL-424A26FF",
      "slot": 19,
      "status": "filled",
@@ -5167,7 +5167,7 @@
      "project": "Etowah Landing Phase 3",
      "project_set_by": "Ryan's pick on the allocation board (2026-12-17)",
      "refill": false,
-     "seq": 39,
+     "seq": 37,
      "site_code": "NL-F6B39195",
      "slot": 20,
      "status": "filled",
@@ -5213,38 +5213,7 @@
      "why": "rules size 25 (was 15)"
     }
    ],
-   "suggested": [
-    {
-     "builder": "Adeo Homes",
-     "company_id": "",
-     "key": "NL-B8F7951C|Adeo Homes",
-     "lots": "5",
-     "pick": "Ben",
-     "project": "Braeswood Park Estate",
-     "rank": 1,
-     "why": "plat recorded 2026-09-03 (105 days ago), 5 lots, no construction loan on record"
-    },
-    {
-     "builder": "Marbella Homes",
-     "company_id": "",
-     "key": "NL-C6C9795D|Marbella Homes",
-     "lots": "39",
-     "pick": "Ben",
-     "project": "Winzer Heights",
-     "rank": 2,
-     "why": "plat recorded 2026-10-01 (77 days ago), 39 lots"
-    },
-    {
-     "builder": "Marquis Homes / Snyder Hankins Custom Homes",
-     "company_id": "",
-     "key": "NL-22B19152|Marquis Homes / Snyder Hankins Custom Homes",
-     "lots": "31",
-     "pick": "Ben",
-     "project": "Averette Reserve Subdivision",
-     "rank": 3,
-     "why": "plan filed 2026-10-14 (64 days ago), 31 lots"
-    }
-   ]
+   "suggested": []
   },
   "mike": {
    "allowed": 25,

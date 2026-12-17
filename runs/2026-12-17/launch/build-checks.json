@@ -17,9 +17,7 @@
   "engage": [],
   "engaged_effort": [],
   "facts": [],
-  "funnel": [
-   "Rough log: Gracepoint Homes result: In Rough \u00b7 day 1 (rough-state) vs In Rough \u00b7 Loop day 1 (funnel log)"
-  ],
+  "funnel": [],
   "gtm": [],
   "health": [],
   "health_time": [],
@@ -28,7 +26,7 @@
   "hubspot_link": [],
   "lead_door": [],
   "leads": [
-   "unlock-queue.csv (3) differs from leads.json (0)"
+   "unlock-queue.csv (1) differs from leads.json (0)"
   ],
   "ledger_table": [],
   "loop": [],
@@ -37,9 +35,12 @@
   "note": [],
   "old_run_write": [],
   "one_door": [
+   "ben: Adeo Homes entered 2026-12-17 but the gate engine did not offer it",
    "ben: Gracepoint Homes entered 2026-12-17 but the gate engine did not offer it",
+   "ben: Marbella Homes entered 2026-12-17 but the gate engine did not offer it",
    "ben: Risewell Homes entered 2026-12-17 but the gate engine did not offer it",
-   "ben: Rockhaven Homes entered 2026-12-17 but the gate engine did not offer it"
+   "ben: Rockhaven Homes entered 2026-12-17 but the gate engine did not offer it",
+   "mike: Marquis Homes / Snyder Hankins Custom Homes entered 2026-12-17 but the gate engine did not offer it"
   ],
   "one_resolver": [],
   "one_row": [],

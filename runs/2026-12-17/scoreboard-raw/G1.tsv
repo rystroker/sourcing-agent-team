@@ -1,5 +1,5 @@
 # query: G1 [pulled 2026-12-14]
-# footer: none [2026-12-17 ~15:0x ET data-refresh re-pull: full re-pulled live] [2026-12-17 ~15:4x ET data-refresh re-pull: re-read live, unchanged] [2026-12-17 17:40 ET final data-refresh: full re-pulled, unchanged]
+# footer: none [2026-12-17 ~15:0x ET data-refresh re-pull: full re-pulled live] [2026-12-17 ~15:4x ET data-refresh re-pull: re-read live, unchanged] [2026-12-17 17:40 ET final data-refresh: full re-pulled, unchanged] [2026-12-17 18:0x ET data-refresh: re-read live, unchanged]
 Company owner [hubspot_owner_id]	(Count) Companies [count]
 Ben Conte (404745642)	33
 Unassigned	26

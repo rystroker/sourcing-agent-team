@@ -89,7 +89,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-17",
- "generated_at": "2026-12-17T17:43:09-05:00",
+ "generated_at": "2026-12-17T18:02:39-05:00",
  "previous_run": "2026-12-16",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -388,44 +388,44 @@
  "split_test": {
   "arms": {
    "loop": {
-    "builders": 27,
-    "touches": 60,
-    "emails_sent": 35,
-    "calls_logged": 25,
+    "builders": 28,
+    "touches": 57,
+    "emails_sent": 34,
+    "calls_logged": 23,
     "calls_spoken": 5,
     "replied": 4,
     "met": 0,
     "replied_or_met": 4,
     "submitted": 1,
     "loop_complete": 1,
-    "window_open": 27,
+    "window_open": 28,
     "in_reply_window": 0
    },
    "control": {
-    "builders": 28,
-    "touches": 46,
-    "emails_sent": 27,
-    "calls_logged": 19,
+    "builders": 30,
+    "touches": 49,
+    "emails_sent": 28,
+    "calls_logged": 21,
     "calls_spoken": 3,
     "replied": 3,
     "met": 0,
     "replied_or_met": 3,
     "submitted": 0,
     "loop_complete": 0,
-    "window_open": 28,
+    "window_open": 30,
     "in_reply_window": 0
    }
   },
-  "builders_matched": 55,
+  "builders_matched": 58,
   "unmatched_rows": 25,
   "cadence_arm_property_rows_used": 0,
   "min_per_arm": 120,
   "comparison": null,
-  "comparison_note": "too early to compare: loop 27, control 28 builders; needs 120 in each arm",
+  "comparison_note": "too early to compare: loop 28, control 30 builders; needs 120 in each arm",
   "call_exit": {
-   "connect_rate": 0.2,
+   "connect_rate": 0.21739130434782608,
    "below_exit": false,
-   "calls_logged": 25
+   "calls_logged": 23
   },
   "call_exit_rule": "logged calls connect below 1 in 20 (spoken = Connected or Verified Contact); flag needs at least 20 logged calls",
   "pulls_missing": [],

@@ -23,7 +23,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Triage: no lead from a builder already worked | FAIL | 1 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
-| Funnel log: the one record; the Rough view and Rough log match it | FAIL | 1 |
+| Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
 | Leads: one file; views agree; no failed gate in the Pool | FAIL | 1 |
@@ -49,7 +49,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Morning run: run-status says whether the apps were published | pass | 0 |
 | Overrides: a build past due fixes carries Ryan's words | pass | 0 |
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
-| One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | FAIL | 3 |
+| One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | FAIL | 6 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
 | Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
@@ -62,13 +62,9 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - Marbella Homes LLC (Nidal Abuata) (pi:10024355): already worked (company in a Rough) but on the triage list
 
-## Funnel log: the one record; the Rough view and Rough log match it
-
-- Rough log: Gracepoint Homes result: In Rough · day 1 (rough-state) vs In Rough · Loop day 1 (funnel log)
-
 ## Leads: one file; views agree; no failed gate in the Pool
 
-- unlock-queue.csv (3) differs from leads.json (0)
+- unlock-queue.csv (1) differs from leads.json (0)
 
 ## Standards: events use the lifecycle's stages; field ownership current
 
@@ -83,9 +79,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## One door: every Rough slot and callable Pool row comes through the gate engine (pool.json)
 
+- ben: Adeo Homes entered 2026-12-17 but the gate engine did not offer it
 - ben: Gracepoint Homes entered 2026-12-17 but the gate engine did not offer it
+- ben: Marbella Homes entered 2026-12-17 but the gate engine did not offer it
 - ben: Risewell Homes entered 2026-12-17 but the gate engine did not offer it
 - ben: Rockhaven Homes entered 2026-12-17 but the gate engine did not offer it
+- mike: Marquis Homes / Snyder Hankins Custom Homes entered 2026-12-17 but the gate engine did not offer it
 
 ## Publish gate
 

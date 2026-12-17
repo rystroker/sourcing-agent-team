@@ -1192,13 +1192,8 @@
   {
    "gate": "Real homebuilder",
    "in": 374,
-   "kept": 164,
+   "kept": 175,
    "stops": [
-    {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet",
-     "n": 75
-    },
     {
      "result": "fail",
      "why": "builder not on record",
@@ -1206,8 +1201,8 @@
     },
     {
      "result": "unknown",
-     "why": "builder not confirmed: lean: only land / A&D loans on record",
-     "n": 26
+     "why": "builder not confirmed: no evidence yet",
+     "n": 58
     },
     {
      "result": "unknown",
@@ -1217,7 +1212,17 @@
     {
      "result": "fail",
      "why": "not: web lookup says not a homebuilder · disagrees with Keenan",
-     "n": 7
+     "n": 20
+    },
+    {
+     "result": "unknown",
+     "why": "builder not confirmed: lean: only land / A&D loans on record",
+     "n": 19
+    },
+    {
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on",
+     "n": 4
     },
     {
      "result": "fail",
@@ -1232,16 +1237,6 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: web: web lookup; lean: only land / A&D loans on",
-     "n": 2
-    },
-    {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on",
-     "n": 2
-    },
-    {
-     "result": "unknown",
-     "why": "builder not confirmed: web: web lookup",
      "n": 1
     },
     {
@@ -1268,18 +1263,18 @@
   },
   {
    "gate": "Real project",
-   "in": 164,
-   "kept": 90,
+   "in": 175,
+   "kept": 97,
    "stops": [
     {
      "result": "unknown",
      "why": "lot count not on record",
-     "n": 51
+     "n": 54
     },
     {
      "result": "fail",
      "why": "not a home-building project (project name)",
-     "n": 8
+     "n": 7
     },
     {
      "result": "fail",
@@ -1289,7 +1284,12 @@
     {
      "result": "fail",
      "why": "project not named",
-     "n": 3
+     "n": 4
+    },
+    {
+     "result": "fail",
+     "why": "2 lots, under 5",
+     "n": 2
     },
     {
      "result": "fail",
@@ -1315,18 +1315,13 @@
      "result": "fail",
      "why": "not a development filing (Forsyth case type ARC)",
      "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "2 lots, under 5",
-     "n": 1
     }
    ]
   },
   {
    "gate": "Not financed",
-   "in": 90,
-   "kept": 51,
+   "in": 97,
+   "kept": 57,
    "stops": [
     {
      "result": "unknown",
@@ -1346,7 +1341,7 @@
     {
      "result": "unknown",
      "why": "loan check loan intel",
-     "n": 1
+     "n": 2
     },
     {
      "result": "unknown",
@@ -1357,13 +1352,13 @@
   },
   {
    "gate": "Truly theirs",
-   "in": 51,
+   "in": 57,
    "kept": 5,
    "stops": [
     {
      "result": "unknown",
      "why": "address check not run yet",
-     "n": 26
+     "n": 25
     },
     {
      "result": "unknown",
@@ -1382,12 +1377,32 @@
     },
     {
      "result": "unknown",
+     "why": "no exact parcel: 17 TATER LN LILLINGTON, NC 27546",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "no exact parcel: near 503 OUTRIDER CT, LIBERTY HILL, TX 78642",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "no exact parcel: 1448 W 25TH ST, HOUSTON, TX 77008",
+     "n": 1
+    },
+    {
+     "result": "unknown",
      "why": "no exact parcel: near 1421 CAYWOOD LN, HOUSTON, TX 77055",
      "n": 1
     },
     {
      "result": "unknown",
      "why": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316",
      "n": 1
     },
     {
@@ -1408,6 +1423,21 @@
     {
      "result": "unknown",
      "why": "no exact parcel: CREEDMOOR RD, Wake County, NC (no house number)",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "no exact parcel: 2000 CRADOCK WAY, Durham County, NC",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076",
      "n": 1
     },
     {
@@ -1941,17 +1971,17 @@
    "metro": "Raleigh",
    "lots": 25,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "no exact parcel: 17 TATER LN LILLINGTON, NC 27546",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 42 days to typical first permit"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "pass",
+     "why": "Verify facts: homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -2098,16 +2128,16 @@
    "lots": 16,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 29 days to typical first permit"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -2158,7 +2188,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "parcel owner not on record not tied to the builder"
+     "why": "no exact parcel: 5405 WILEY RD, HOUSTON, TX 77016"
     },
     "reachable": {
      "result": "unknown",
@@ -2196,8 +2226,8 @@
      "why": "loan check CLEAR"
     },
     "theirs": {
-     "result": "pass",
-     "why": "parcel owner MESA VIEYRA ENTERPRISE LLC is the builder (registry)"
+     "result": "unknown",
+     "why": "no exact parcel: 3529 TOLIVER ST, HOUSTON, TX 77093"
     },
     "reachable": {
      "result": "unknown",
@@ -2448,17 +2478,17 @@
    "metro": "Houston",
    "lots": 14,
    "source": "lead tab",
-   "stop": "Truly theirs",
+   "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "address check not run yet",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 1 days to typical first permit"
     },
     "homebuilder": {
-     "result": "pass",
-     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -2470,7 +2500,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 850 SHILLINGTON DR, KATY, TX 77450"
     },
     "reachable": {
      "result": "unknown",
@@ -2565,17 +2595,17 @@
    "metro": "Austin",
    "lots": 81,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "no exact parcel: near 503 OUTRIDER CT, LIBERTY HILL, TX 78642",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "8 days past typical first permit, no permit on record"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "pass",
+     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -2604,17 +2634,17 @@
    "metro": "Houston",
    "lots": 6,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: lean: only land / A&D loans on record",
+   "stop_why": "no exact parcel: 1448 W 25TH ST, HOUSTON, TX 77008",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "13 days past typical first permit, no permit on record"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: lean: only land / A&D loans on record"
+     "result": "pass",
+     "why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -2625,8 +2655,8 @@
      "why": "loan check CLEAR"
     },
     "theirs": {
-     "result": "pass",
-     "why": "Keenan's plat: owner matches the builder"
+     "result": "unknown",
+     "why": "no exact parcel: 1448 W 25TH ST, HOUSTON, TX 77008"
     },
     "reachable": {
      "result": "unknown",
@@ -2683,16 +2713,16 @@
    "lots": "",
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "13 days past typical first permit, no permit on record"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "unknown",
@@ -2860,7 +2890,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 832 & 836 Kathryn Dr SE, Concord, NC"
     },
     "reachable": {
      "result": "pass",
@@ -3033,17 +3063,17 @@
    "metro": "Houston",
    "lots": 2,
    "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: lean: only land / A&D loans on record",
+   "stop": "Real project",
+   "stop_result": "fail",
+   "stop_why": "2 lots, under 5",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plat in review 2026-10-08 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-01: in the window, 74 days to typical first permit"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: lean: only land / A&D loans on record"
+     "result": "pass",
+     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
     },
     "project": {
      "result": "fail",
@@ -3055,7 +3085,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 9703 GREENRIDGE VIEW DR, WILLIS, TX 77318"
     },
     "reachable": {
      "result": "unknown",
@@ -3112,16 +3142,16 @@
    "lots": 7,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plat in review 2026-09-15 (review date equals the filing date: confirm with Keenan), recording est. 2026-10-09: in the window, 51 days to typical first permit"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -3189,17 +3219,17 @@
    "metro": "Houston",
    "lots": 196,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: web: web lookup",
+   "stop_why": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plat in review 2026-09-03 (review date equals the filing date: confirm with Keenan), recording est. 2026-09-27: in the window, 39 days to typical first permit"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: web lookup"
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: web lookup · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -3211,7 +3241,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder"
+     "why": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316"
     },
     "reachable": {
      "result": "unknown",
@@ -3307,16 +3337,16 @@
    "lots": 27,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plat in review 2026-08-06 (review date equals the filing date: confirm with Keenan), recording est. 2026-08-30: in the window, 11 days to typical first permit"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -3562,7 +3592,7 @@
     },
     "theirs": {
      "result": "pass",
-     "why": "parcel owner CAPITAL PROPERTIES OF RALEIGH IV LLC is the builder (registry)"
+     "why": "parcel owner TPG AG EHC III MULTI STATE 6 LLC is the builder (registry)"
     },
     "reachable": {
      "result": "unknown",
@@ -3580,16 +3610,16 @@
    "lots": "",
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plan approved 2026-11-13 (34 days ago); AD&C typically closes at approval; plat not on record"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "unknown",
@@ -3600,8 +3630,8 @@
      "why": "loan check CLEAR"
     },
     "theirs": {
-     "result": "pass",
-     "why": "parcel owner MODERN REAL ESTATE HOLDINGS LLC is the builder (registry)"
+     "result": "unknown",
+     "why": "no exact parcel: 1204 UNIVERSITY DR, Durham County, NC"
     },
     "reachable": {
      "result": "unknown",
@@ -4147,7 +4177,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "parcel owner MECLAND LLC not tied to the builder"
+     "why": "no exact parcel: 443 INFINITY RD, Durham County, NC"
     },
     "reachable": {
      "result": "unknown",
@@ -4554,17 +4584,17 @@
    "metro": "Houston",
    "lots": "",
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Real project",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record",
+   "stop_why": "lot count not on record",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plan approved 2026-08-07 (132 days ago); AD&C typically closes at approval; plat not on record"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record"
+     "result": "pass",
+     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
     },
     "project": {
      "result": "unknown",
@@ -4867,16 +4897,16 @@
    "lots": 16,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: lean: only land / A&D loans on record",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plan approved 2026-07-01 (169 days ago); AD&C typically closes at approval; plat not on record"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: lean: only land / A&D loans on record"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -4915,7 +4945,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with Keenan"
+     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -5100,17 +5130,17 @@
    "metro": "Raleigh",
    "lots": 81,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "no exact parcel: 2000 CRADOCK WAY, Durham County, NC",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plan approved 2026-06-11 (189 days ago); AD&C typically closes at approval; plat not on record"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "pass",
+     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -5412,17 +5442,17 @@
    "metro": "Houston",
    "lots": 70,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Not financed",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: lean: only land / A&D loans on record",
+   "stop_why": "loan check loan intel",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-01-25"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: lean: only land / A&D loans on record"
+     "result": "pass",
+     "why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -5434,7 +5464,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "parcel owner ESTATE OF BARBARA BOBO ARNOLD DECEASED not tied to the builder"
+     "why": "no exact parcel: 4141 ALMEDA GENOA RD, HOUSTON, TX 77048"
     },
     "reachable": {
      "result": "unknown",
@@ -5491,16 +5521,16 @@
    "lots": 23,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-01-25"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -5569,16 +5599,16 @@
    "lots": 5,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-01-25"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -5608,16 +5638,16 @@
    "lots": 7,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-01-25"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -5824,7 +5854,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "parcel owner BONITA GRAND HOLDINGS QUALIFIED OPPORTUNITY FUND INC not tied to the builder"
+     "why": "no exact parcel: 15 LIVE OAK ALY, HOUSTON, TX 77003"
     },
     "reachable": {
      "result": "unknown",
@@ -5841,17 +5871,17 @@
    "metro": "Houston",
    "lots": "",
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Real project",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "lot count not on record",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-01-25"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "pass",
+     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
     },
     "project": {
      "result": "unknown",
@@ -5997,17 +6027,17 @@
    "metro": "Houston",
    "lots": 18,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-01-04"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "pass",
+     "why": "Verify facts: homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -6057,8 +6087,8 @@
      "why": "loan check unclear"
     },
     "theirs": {
-     "result": "pass",
-     "why": "parcel owner RAYNA PROPERTIES LLC is the builder (registry)"
+     "result": "unknown",
+     "why": "no exact parcel: 10227 MOORES CHAPEL RD CHARLOTTE, NC"
     },
     "reachable": {
      "result": "pass",
@@ -6075,17 +6105,17 @@
    "metro": "Houston",
    "lots": 54,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: lean: only land / A&D loans on record",
+   "stop_why": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 80 days to typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: lean: only land / A&D loans on record"
+     "result": "pass",
+     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -6097,7 +6127,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "parcel owner not on record not tied to the builder"
+     "why": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076"
     },
     "reachable": {
      "result": "unknown",
@@ -6115,16 +6145,16 @@
    "lots": "",
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 70 days to typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "unknown",
@@ -6193,16 +6223,16 @@
    "lots": "",
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 70 days to typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "unknown",
@@ -6310,16 +6340,16 @@
    "lots": 51,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 63 days to typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -6642,8 +6672,8 @@
      "why": "loan check CLEAR"
     },
     "theirs": {
-     "result": "pass",
-     "why": "parcel owner NORMAN MERRITT INVESTMENTS LLC is the builder (registry)"
+     "result": "unknown",
+     "why": "no exact parcel: 581 SUTTON SPRING RD, York County, SC"
     },
     "reachable": {
      "result": "unknown",
@@ -7090,16 +7120,16 @@
    "lots": 81,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: lean: only land / A&D loans on record",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "still in review, 4 days past typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: lean: only land / A&D loans on record"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -7246,16 +7276,16 @@
    "lots": 7,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "still in review, 18 days past typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -7401,17 +7431,17 @@
    "metro": "Charlotte",
    "lots": "",
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Real project",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: lean: only land / A&D loans on record",
+   "stop_why": "lot count not on record",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "still in review, 31 days past typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: lean: only land / A&D loans on record"
+     "result": "pass",
+     "why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
     },
     "project": {
      "result": "unknown",
@@ -7441,16 +7471,16 @@
    "lots": "",
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "still in review, 32 days past typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
     },
     "project": {
      "result": "unknown",
@@ -7500,8 +7530,8 @@
      "why": "loan check unclear"
     },
     "theirs": {
-     "result": "pass",
-     "why": "parcel owner UJENZI PARTNERS LLC is the builder (registry)"
+     "result": "unknown",
+     "why": "no exact parcel: 6205 FREEDOM DR CHARLOTTE, NC"
     },
     "reachable": {
      "result": "pass",
@@ -7774,7 +7804,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 5735 Van Steinberg RD, East Bernard, TX 77435"
     },
     "reachable": {
      "result": "unknown",
@@ -7891,7 +7921,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 1026 Tennessee St, Kannapolis, NC"
     },
     "reachable": {
      "result": "pass",
@@ -8865,8 +8895,8 @@
      "why": "loan check CLEAR"
     },
     "theirs": {
-     "result": "fail",
-     "why": "parcel owner NORTH & BROADWAY TOWNHOMES OWNERS ASSN INC bought on 2026-08-24, after the filing (2026-08-18), not tied to the builder"
+     "result": "unknown",
+     "why": "no exact parcel: 710 NORTH ST, Durham County, NC"
     },
     "reachable": {
      "result": "pass",
@@ -9624,17 +9654,17 @@
    "metro": "Houston",
    "lots": "",
    "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "fail",
-   "stop_why": "not a home-building project (project name)",
+   "stop": "Real homebuilder",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-02-08"
     },
     "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder · agrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "fail",
@@ -9646,7 +9676,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 3419 TRAILMOBILE DR, HOUSTON, TX 77013"
     },
     "reachable": {
      "result": "unknown",
@@ -9763,7 +9793,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 6740 DEL RIO ST, HOUSTON, TX 77021"
     },
     "reachable": {
      "result": "unknown",
@@ -10660,7 +10690,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 10401 BUR OAK DR, Mecklenburg County, NC"
     },
     "reachable": {
      "result": "unknown",
@@ -10677,17 +10707,17 @@
    "metro": "Raleigh",
    "lots": "",
    "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop": "Real project",
+   "stop_result": "fail",
+   "stop_why": "project not named",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 87 days to typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "pass",
+     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
     },
     "project": {
      "result": "fail",
@@ -10699,7 +10729,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 604 AVERETTE RD, Wake County, NC"
     },
     "reachable": {
      "result": "unknown",
@@ -11089,7 +11119,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "parcel owner Newell Presbyterian Church not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -11245,7 +11275,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "parcel owner family revocable trust (adjacent parcels) not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -11323,7 +11353,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 5628 ANDERSON RD CHARLOTTE, NC"
     },
     "reachable": {
      "result": "unknown",
@@ -11479,7 +11509,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "parcel owner family irrevocable trust (name withheld) not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -11713,7 +11743,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 3812 MOORELAND FARMS RD CHARLOTTE, NC"
     },
     "reachable": {
      "result": "unknown",
@@ -12181,7 +12211,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 7201 MT HOLLY-HUNTERSVILLE RD, Mecklenburg County, NC"
     },
     "reachable": {
      "result": "unknown",
@@ -12259,7 +12289,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: 4316 SHOPTON RD, Mecklenburg County, NC"
     },
     "reachable": {
      "result": "unknown",
@@ -12766,7 +12796,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "parcel owner SHRI GROUP LLC not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -13221,8 +13251,8 @@
      "why": "Plat recorded, past the window"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+     "result": "pass",
+     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
     },
     "project": {
      "result": "unknown",
@@ -13234,7 +13264,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: no address on record (see source link)"
     },
     "reachable": {
      "result": "pass",
@@ -13429,7 +13459,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "no exact parcel: Moody RD, Needville, TX 77461 (no house number)"
     },
     "reachable": {
      "result": "unknown",
@@ -22356,7 +22386,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -22668,7 +22698,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",

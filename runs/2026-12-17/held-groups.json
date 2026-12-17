@@ -1,36 +1,38 @@
 {
  "date": "2026-12-17",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-17T22:43:42Z",
+ "as_of": "2026-12-17T23:03:05Z",
  "rules_hash": "7c9c0534394d",
  "steps": {
-  "held: homebuilder": 142,
-  "held: entity_named": 63,
+  "held: homebuilder": 139,
+  "held: entity_named": 58,
   "Pool": 3,
-  "held: project": 54,
+  "waiting on homebuilder, theirs": 5,
+  "held: project": 64,
   "held: address": 55,
-  "held: timely": 425,
+  "held: timely": 412,
+  "waiting on theirs": 1,
+  "waiting on homebuilder": 7,
   "Needs HubSpot": 2,
-  "your approval": 18,
+  "your approval": 19,
   "held: not_financed": 16,
   "waiting on homebuilder, not_financed": 7,
-  "waiting on homebuilder": 5,
-  "waiting on not_financed": 2,
+  "waiting on not_financed": 4,
   "held: allocated": 11
  },
  "gates_rows": 803,
- "not_in_pool": 655,
- "held": 637,
- "passed": 18,
+ "not_in_pool": 643,
+ "held": 624,
+ "passed": 19,
  "allocated_left_out": {
-  "with a rep now": 79,
+  "with a rep now": 84,
   "with a rep before": 50
  },
  "by_who": {
-  "Keenan's sheet data": 30,
-  "A rule change (Ryan)": 44,
+  "Keenan's sheet data": 45,
+  "A rule change (Ryan)": 36,
   "Research a thread can do": 79,
-  "Stays held": 484
+  "Stays held": 464
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -44,12 +46,12 @@
   "web": "Web search on the builder",
   "auto": "Runs on its own each morning"
  },
- "no_data": 38,
+ "no_data": 47,
  "sections": [
   {
    "gate": "entity_named",
    "label": "Entity named",
-   "held": 63,
+   "held": 58,
    "groups": [
     {
      "label": "No company named on the filing",
@@ -230,18 +232,6 @@
        "why": "no company named (returns when a lot deed records the buyer)"
       },
       {
-       "id": "pi:1650754",
-       "builder": "",
-       "project": "Newell Townhome RTAP",
-       "market": "Charlotte",
-       "lots": "53",
-       "filed": "2026-10-02",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "no company named (returns when a lot deed records the buyer)"
-      },
-      {
        "id": "pi:1651442",
        "builder": "",
        "project": "Durham Baptist Subdivision",
@@ -266,36 +256,12 @@
        "why": "no company named (returns when a lot deed records the buyer)"
       },
       {
-       "id": "pi:1651440",
-       "builder": "",
-       "project": "William's Reserve Subdivision",
-       "market": "Charlotte",
-       "lots": "42",
-       "filed": "2026-09-23",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "no company named (returns when a lot deed records the buyer)"
-      },
-      {
        "id": "pi:1980335",
        "builder": "",
        "project": "Williams Preserve; Chandler Commons LLC",
        "market": "Charlotte",
        "lots": "84",
        "filed": "2026-09-22",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "no company named (returns when a lot deed records the buyer)"
-      },
-      {
-       "id": "pi:1980333",
-       "builder": "",
-       "project": "Melvin Graham Matthews Landing",
-       "market": "Charlotte",
-       "lots": "40",
-       "filed": "2026-09-14",
        "stage": "Plan filed: land development loan coming",
        "rep": "",
        "origin": "lead",
@@ -428,18 +394,6 @@
        "market": "Charlotte",
        "lots": "17",
        "filed": "2026-06-24",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "no company named (returns when a lot deed records the buyer)"
-      },
-      {
-       "id": "pi:1649934",
-       "builder": "",
-       "project": "Stonyford Duplexes",
-       "market": "Charlotte",
-       "lots": "32",
-       "filed": "2026-06-22",
        "stage": "Plan filed: land development loan coming",
        "rep": "",
        "origin": "lead",
@@ -804,21 +758,9 @@
        "rep": "",
        "origin": "lead",
        "why": "no company named (returns when a lot deed records the buyer)"
-      },
-      {
-       "id": "pi_raleigh:24075137",
-       "builder": "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC",
-       "project": "Shaw Ridge III",
-       "market": "Raleigh",
-       "lots": "60",
-       "filed": "2026-11-17",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "no company named (returns when a lot deed records the buyer)"
       }
      ],
-     "count": 63
+     "count": 58
     }
    ]
   },
@@ -1217,7 +1159,7 @@
   {
    "gate": "timely",
    "label": "Timely",
-   "held": 358,
+   "held": 343,
    "groups": [
     {
      "label": "Outside the call window (Call List)",
@@ -2249,18 +2191,6 @@
        "why": "call window: not in a window"
       },
       {
-       "id": "cl:S-48201-01313|Marbella Homes LLC",
-       "builder": "Marbella Homes LLC",
-       "project": "Marbella At Holman",
-       "market": "Houston",
-       "lots": "20",
-       "filed": "2021-03-18",
-       "stage": "plat recorded",
-       "rep": "Touched",
-       "origin": "ranked",
-       "why": "call window: not in a window"
-      },
-      {
        "id": "cl:S-48201-00630|McVaugh Custom Homes",
        "builder": "McVaugh Custom Homes",
        "project": "Royal Oaks Landing",
@@ -2621,7 +2551,7 @@
        "why": "call window: not in a window"
       }
      ],
-     "count": 116
+     "count": 115
     },
     {
      "label": "Infill: no filing in its window",
@@ -3917,18 +3847,6 @@
        "why": "already building: 4 of 4 lots permitted or sold (Keenan's tab)"
       },
       {
-       "id": "pi:10011668",
-       "builder": "Adeo Homes LLC",
-       "project": "Bennington Square Park",
-       "market": "Houston",
-       "lots": "5",
-       "filed": "2026-12-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "already building: 13 of 13 lots permitted or sold (Keenan's tab)"
-      },
-      {
        "id": "pi:10315810",
        "builder": "BALLATER LTD; DAVIS BUILDERS INC; David Weekley Homes",
        "project": "Ridgelake Shores Sec One",
@@ -4157,7 +4075,7 @@
        "why": "already building: 4 of 4 lots permitted or sold (Keenan's tab)"
       }
      ],
-     "count": 43
+     "count": 42
     },
     {
      "label": "Already building: lots permitted",
@@ -4929,259 +4847,6 @@
      "count": 26
     },
     {
-     "label": "Stalled on the county record",
-     "clears": "A rule that calls stalled projects (they may need capital to restart)",
-     "who": "ryan",
-     "missing": "Why it stalled and who owns the lots now",
-     "sources": [
-      "elementix",
-      "county"
-     ],
-     "rows": [
-      {
-       "id": "pl:S-13117-00026|WD Thomas Homes",
-       "builder": "WD Thomas Homes",
-       "project": "Wild Rose",
-       "market": "Atlanta",
-       "lots": "12",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record (Project (subdivided) / Stalled)"
-      },
-      {
-       "id": "pl:S-37119-05241|BirdCo inc",
-       "builder": "BirdCo inc",
-       "project": "Smallwood Seversville And Biddleville infill",
-       "market": "Charlotte",
-       "lots": "2",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      },
-      {
-       "id": "pl:S-37119-00634|Classica Homes",
-       "builder": "Classica Homes",
-       "project": "ENCLAVE AT MCKEE",
-       "market": "Charlotte",
-       "lots": "4",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      },
-      {
-       "id": "pl:S-37119-01256|Classica Homes",
-       "builder": "Classica Homes",
-       "project": "Matthews",
-       "market": "Charlotte",
-       "lots": "4",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      },
-      {
-       "id": "pl:S-37119-00362|Streetman Homes",
-       "builder": "Streetman Homes",
-       "project": "MARSH/POINDEXTER",
-       "market": "Charlotte",
-       "lots": "2",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      },
-      {
-       "id": "pl:S-48157-00263|AGD Retirement Homes, LP",
-       "builder": "AGD Retirement Homes, LP",
-       "project": "Taj Residences",
-       "market": "Houston",
-       "lots": "111",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record (Project (subdivided) / Stalled)"
-      },
-      {
-       "id": "pl:S-48167-00090|Black Trout Enterprises",
-       "builder": "Black Trout Enterprises",
-       "project": "Cobblestone",
-       "market": "Houston",
-       "lots": "47",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record (Project (subdivided) / Stalled)"
-      },
-      {
-       "id": "pl:S-48201-00982|LEGION CUSTOM HOME BUILDERS LLC",
-       "builder": "LEGION CUSTOM HOME BUILDERS LLC",
-       "project": "Highland Gardens",
-       "market": "Houston",
-       "lots": "4",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      },
-      {
-       "id": "pl:S-48201-00880|MAYBERRY HOMES",
-       "builder": "MAYBERRY HOMES",
-       "project": "Southern Palm",
-       "market": "Houston",
-       "lots": "35",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record (Project (subdivided) / Stalled)"
-      },
-      {
-       "id": "pl:S-48201-01215|ZOOM HOMES LLC",
-       "builder": "ZOOM HOMES LLC",
-       "project": "Wheatley Landing",
-       "market": "Houston",
-       "lots": "15",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "stalled on the county record (Project (subdivided) / Stalled)"
-      },
-      {
-       "id": "pl:S-37101-10005|ARCHER'S PARK LLC",
-       "builder": "ARCHER'S PARK LLC",
-       "project": "Archer'S Park Ph 1A",
-       "market": "Raleigh",
-       "lots": "13",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record (Project (subdivided) / Stalled)"
-      },
-      {
-       "id": "pl:S-37101-10006|ARCHER'S PARK LLC",
-       "builder": "ARCHER'S PARK LLC",
-       "project": "Archer'S Park Ph 1B",
-       "market": "Raleigh",
-       "lots": "26",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record (Project (subdivided) / Stalled)"
-      },
-      {
-       "id": "pl:S-37063-05209|Better Construction Llc",
-       "builder": "Better Construction Llc",
-       "project": "Plat 215-197 (C)",
-       "market": "Raleigh",
-       "lots": "3",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      },
-      {
-       "id": "pl:S-37101-10147|CATES BUILDING INC",
-       "builder": "CATES BUILDING INC",
-       "project": "Maggie Way Ph 3B",
-       "market": "Raleigh",
-       "lots": "2",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      },
-      {
-       "id": "pl:S-37101-10209|Crosswind Custom Homes, Inc",
-       "builder": "Crosswind Custom Homes, Inc",
-       "project": "The Peninsula At Cattail Ph 1",
-       "market": "Raleigh",
-       "lots": "2",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      },
-      {
-       "id": "pl:S-37183-75015|ExperienceOne Homes",
-       "builder": "ExperienceOne Homes",
-       "project": "Elizabeth Springs Townhomes",
-       "market": "Raleigh",
-       "lots": "38",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "stalled on the county record (Project (subdivided) / Stalled)"
-      },
-      {
-       "id": "pl:S-37183-35105|RAYNOR BUILDERS, INC",
-       "builder": "RAYNOR BUILDERS, INC",
-       "project": "Aunset Hills Extension Lts 1-3",
-       "market": "Raleigh",
-       "lots": "3",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      },
-      {
-       "id": "pl:S-37183-50233|Tripp Loyd Builders",
-       "builder": "Tripp Loyd Builders",
-       "project": "Shadow Creek Estates Impv",
-       "market": "Raleigh",
-       "lots": "2",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      },
-      {
-       "id": "pl:S-37183-10063|Upright Builders",
-       "builder": "Upright Builders",
-       "project": "Montvale",
-       "market": "Raleigh",
-       "lots": "5",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "stalled on the county record (Project (subdivided) / Stalled)"
-      },
-      {
-       "id": "pl:S-37183-35267|Williams Realty & Building Co",
-       "builder": "Williams Realty & Building Co",
-       "project": "H J Bryson Property",
-       "market": "Raleigh",
-       "lots": "2",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "stalled on the county record"
-      }
-     ],
-     "count": 20
-    },
-    {
      "label": "Plat recorded, past the window",
      "clears": "A rule that widens the window, or a new filing",
      "who": "ryan",
@@ -5375,102 +5040,126 @@
      "count": 15
     },
     {
-     "label": "No date on record",
-     "clears": "A filing or stage date on Keenan's sheet",
-     "who": "keenan",
-     "missing": "A filing date (or the first lot deed date, est.)",
+     "label": "Stalled on the county record",
+     "clears": "A rule that calls stalled projects (they may need capital to restart)",
+     "who": "ryan",
+     "missing": "Why it stalled and who owns the lots now",
      "sources": [
-      "county",
-      "elementix"
+      "elementix",
+      "county"
      ],
      "rows": [
       {
-       "id": "pl:S-37101-10008|ARCHER'S PARK LLC",
-       "builder": "ARCHER'S PARK LLC",
-       "project": "Archers Park Ph 2",
-       "market": "Raleigh",
-       "lots": "4",
+       "id": "pl:S-37119-05241|BirdCo inc",
+       "builder": "BirdCo inc",
+       "project": "Smallwood Seversville And Biddleville infill",
+       "market": "Charlotte",
+       "lots": "2",
        "filed": "",
        "stage": "Project (subdivided)",
        "rep": "",
        "origin": "projects & land",
-       "why": "no date on record"
+       "why": "stalled on the county record"
       },
       {
-       "id": "pl:S-37101-10148|CATES BUILDING INC",
-       "builder": "CATES BUILDING INC",
-       "project": "Maggie Way Ph 3C",
-       "market": "Raleigh",
-       "lots": "6",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no date on record"
-      },
-      {
-       "id": "pl:S-37101-10210|HOMES BY DICKERSON INC",
-       "builder": "HOMES BY DICKERSON INC",
-       "project": "The Peninsula At Cattail Ph 2",
-       "market": "Raleigh",
-       "lots": "10",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no date on record"
-      },
-      {
-       "id": "pl:S-37101-10063|ICG Homes, LLC",
-       "builder": "ICG Homes, LLC",
-       "project": "Earp Farm South Ph 1",
-       "market": "Raleigh",
-       "lots": "4",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "no date on record"
-      },
-      {
-       "id": "pl:S-37101-10063|Ken Harvey Homes, L.L.C.",
-       "builder": "Ken Harvey Homes, L.L.C.",
-       "project": "Earp Farm South Ph 1",
-       "market": "Raleigh",
-       "lots": "4",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "projects & land",
-       "why": "no date on record"
-      },
-      {
-       "id": "pl:S-37101-10148|MAGGIE WAY LLC",
-       "builder": "MAGGIE WAY LLC",
-       "project": "Maggie Way Ph 3C",
-       "market": "Raleigh",
-       "lots": "4",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "no date on record"
-      },
-      {
-       "id": "pl:S-37101-10146|MAGGIE WAY LLC",
-       "builder": "MAGGIE WAY LLC",
-       "project": "Maggie Way Ph 3A",
-       "market": "Raleigh",
+       "id": "pl:S-37119-00362|Streetman Homes",
+       "builder": "Streetman Homes",
+       "project": "MARSH/POINDEXTER",
+       "market": "Charlotte",
        "lots": "2",
        "filed": "",
        "stage": "Project (subdivided)",
        "rep": "Touched",
        "origin": "projects & land",
-       "why": "no date on record"
+       "why": "stalled on the county record"
       },
       {
-       "id": "pl:S-37101-10147|MAGGIE WAY LLC",
-       "builder": "MAGGIE WAY LLC",
+       "id": "pl:S-48157-00263|AGD Retirement Homes, LP",
+       "builder": "AGD Retirement Homes, LP",
+       "project": "Taj Residences",
+       "market": "Houston",
+       "lots": "111",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "stalled on the county record (Project (subdivided) / Stalled)"
+      },
+      {
+       "id": "pl:S-48167-00090|Black Trout Enterprises",
+       "builder": "Black Trout Enterprises",
+       "project": "Cobblestone",
+       "market": "Houston",
+       "lots": "47",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "stalled on the county record (Project (subdivided) / Stalled)"
+      },
+      {
+       "id": "pl:S-48201-00880|MAYBERRY HOMES",
+       "builder": "MAYBERRY HOMES",
+       "project": "Southern Palm",
+       "market": "Houston",
+       "lots": "35",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "stalled on the county record (Project (subdivided) / Stalled)"
+      },
+      {
+       "id": "pl:S-48201-01215|ZOOM HOMES LLC",
+       "builder": "ZOOM HOMES LLC",
+       "project": "Wheatley Landing",
+       "market": "Houston",
+       "lots": "15",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "stalled on the county record (Project (subdivided) / Stalled)"
+      },
+      {
+       "id": "pl:S-37101-10005|ARCHER'S PARK LLC",
+       "builder": "ARCHER'S PARK LLC",
+       "project": "Archer'S Park Ph 1A",
+       "market": "Raleigh",
+       "lots": "13",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "stalled on the county record (Project (subdivided) / Stalled)"
+      },
+      {
+       "id": "pl:S-37101-10006|ARCHER'S PARK LLC",
+       "builder": "ARCHER'S PARK LLC",
+       "project": "Archer'S Park Ph 1B",
+       "market": "Raleigh",
+       "lots": "26",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "stalled on the county record (Project (subdivided) / Stalled)"
+      },
+      {
+       "id": "pl:S-37063-05209|Better Construction Llc",
+       "builder": "Better Construction Llc",
+       "project": "Plat 215-197 (C)",
+       "market": "Raleigh",
+       "lots": "3",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "stalled on the county record"
+      },
+      {
+       "id": "pl:S-37101-10147|CATES BUILDING INC",
+       "builder": "CATES BUILDING INC",
        "project": "Maggie Way Ph 3B",
        "market": "Raleigh",
        "lots": "2",
@@ -5478,22 +5167,46 @@
        "stage": "Project (subdivided)",
        "rep": "Touched",
        "origin": "projects & land",
-       "why": "no date on record"
+       "why": "stalled on the county record"
       },
       {
-       "id": "pl:S-37101-10210|ROYALTY HOMES INC",
-       "builder": "ROYALTY HOMES INC",
-       "project": "The Peninsula At Cattail Ph 2",
+       "id": "pl:S-37183-75015|ExperienceOne Homes",
+       "builder": "ExperienceOne Homes",
+       "project": "Elizabeth Springs Townhomes",
+       "market": "Raleigh",
+       "lots": "38",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "stalled on the county record (Project (subdivided) / Stalled)"
+      },
+      {
+       "id": "pl:S-37183-50233|Tripp Loyd Builders",
+       "builder": "Tripp Loyd Builders",
+       "project": "Shadow Creek Estates Impv",
        "market": "Raleigh",
        "lots": "2",
        "filed": "",
        "stage": "Project (subdivided)",
        "rep": "",
        "origin": "projects & land",
-       "why": "no date on record"
+       "why": "stalled on the county record"
+      },
+      {
+       "id": "pl:S-37183-35267|Williams Realty & Building Co",
+       "builder": "Williams Realty & Building Co",
+       "project": "H J Bryson Property",
+       "market": "Raleigh",
+       "lots": "2",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "stalled on the county record"
       }
      ],
-     "count": 9
+     "count": 13
     },
     {
      "label": "Plat over 12 months old, nothing started",
@@ -5505,18 +5218,6 @@
       "county"
      ],
      "rows": [
-      {
-       "id": "pl:S-13117-00104|David Patterson Homes",
-       "builder": "David Patterson Homes",
-       "project": "Aspen Grove",
-       "market": "Atlanta",
-       "lots": "4",
-       "filed": "",
-       "stage": "Project (subdivided)",
-       "rep": "Touched",
-       "origin": "projects & land",
-       "why": "plat 14 months old, nothing started"
-      },
       {
        "id": "x52e901297b",
        "builder": "Red Dirt Properties of NC (owner-builder)",
@@ -5614,7 +5315,68 @@
        "why": "plat 68 months old, nothing started"
       }
      ],
-     "count": 9
+     "count": 8
+    },
+    {
+     "label": "No date on record",
+     "clears": "A filing or stage date on Keenan's sheet",
+     "who": "keenan",
+     "missing": "A filing date (or the first lot deed date, est.)",
+     "sources": [
+      "county",
+      "elementix"
+     ],
+     "rows": [
+      {
+       "id": "pl:S-37101-10008|ARCHER'S PARK LLC",
+       "builder": "ARCHER'S PARK LLC",
+       "project": "Archers Park Ph 2",
+       "market": "Raleigh",
+       "lots": "4",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "no date on record"
+      },
+      {
+       "id": "pl:S-37101-10148|MAGGIE WAY LLC",
+       "builder": "MAGGIE WAY LLC",
+       "project": "Maggie Way Ph 3C",
+       "market": "Raleigh",
+       "lots": "4",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no date on record"
+      },
+      {
+       "id": "pl:S-37101-10146|MAGGIE WAY LLC",
+       "builder": "MAGGIE WAY LLC",
+       "project": "Maggie Way Ph 3A",
+       "market": "Raleigh",
+       "lots": "2",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no date on record"
+      },
+      {
+       "id": "pl:S-37101-10147|MAGGIE WAY LLC",
+       "builder": "MAGGIE WAY LLC",
+       "project": "Maggie Way Ph 3B",
+       "market": "Raleigh",
+       "lots": "2",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "no date on record"
+      }
+     ],
+     "count": 4
     },
     {
      "label": "Plan approved over 12 months ago, no plat",
@@ -5645,7 +5407,7 @@
   {
    "gate": "homebuilder",
    "label": "Homebuilder",
-   "held": 136,
+   "held": 133,
    "groups": [
     {
      "label": "Builder not confirmed (research done)",
@@ -5694,30 +5456,6 @@
        "why": "builder not confirmed (research done; returns when the filing changes)"
       },
       {
-       "id": "pi:11530489",
-       "builder": "RCG (Lynn Yuan land-fund family)",
-       "project": "RCG 48",
-       "market": "Austin",
-       "lots": "16",
-       "filed": "2026-07-01",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:11731102",
-       "builder": "Reese & Katie Phillips (Phillips Realty)",
-       "project": "Dawsons Crossing",
-       "market": "Austin",
-       "lots": "7",
-       "filed": "2026-09-15",
-       "stage": "Plat in review: construction loan next",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
        "id": "pi:11528887",
        "builder": "WHITESTONE CIVIL CONSTRUCTION, LLC",
        "project": "BERRY CREEK CROSSING",
@@ -5738,18 +5476,6 @@
        "filed": "2026-08-25",
        "stage": "Plan approved: AD&C loan now",
        "rep": "Rep owns it in HubSpot",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:1650745",
-       "builder": "Carmel Crossings LLC",
-       "project": "Avalon Camel Commons II",
-       "market": "Charlotte",
-       "lots": "51",
-       "filed": "2026-09-28",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)"
       },
@@ -5778,18 +5504,6 @@
        "why": "builder not confirmed (research done; returns when the filing changes)"
       },
       {
-       "id": "pi:1651423",
-       "builder": "Durr Construction / Durr Capital Group",
-       "project": "3444 Marvin Road",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "2026-06-25",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
        "id": "pi:2713338",
        "builder": "Everwell Builders",
        "project": "3707 Dashiel Drive",
@@ -5809,30 +5523,6 @@
        "lots": "74",
        "filed": "2026-06-19",
        "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:4934505",
-       "builder": "Homegrown Outdoor Services LLC",
-       "project": "2470000054 Gillespie - Invitation Lane",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "2026-10-05",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:1650757",
-       "builder": "Lanier/Van Sickle Construction Services",
-       "project": "Park South Towns RTAP",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "2026-10-05",
-       "stage": "Plan filed: land development loan coming",
        "rep": "",
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)"
@@ -5910,35 +5600,11 @@
        "why": "builder not confirmed (research done; returns when the filing changes)"
       },
       {
-       "id": "pi:6724867",
-       "builder": "AB Square Ventures LLC",
-       "project": "Bluebonnet Meadows",
-       "market": "Houston",
-       "lots": "81",
-       "filed": "2026-07-23",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
        "id": "pi:10026858",
        "builder": "Aeric Oaks LLC (Dhanesh Kumar; plat owner)",
        "project": "Aeric Oaks",
        "market": "Houston",
        "lots": "20",
-       "filed": "2026-12-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:10023593",
-       "builder": "AFMC Holding Inc",
-       "project": "Loduc Creek",
-       "market": "Houston",
-       "lots": "23",
        "filed": "2026-12-03",
        "stage": "Plan filed: land development loan coming",
        "rep": "",
@@ -5982,18 +5648,6 @@
        "why": "builder not confirmed (research done; returns when the filing changes)"
       },
       {
-       "id": "pi:10025647",
-       "builder": "AZ Homes LLC (Mohammad Albitar)",
-       "project": "MDA Development",
-       "market": "Houston",
-       "lots": "6",
-       "filed": "2026-08-06",
-       "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
        "id": "pi:7080753",
        "builder": "Brad Sweitzer (developer)",
        "project": "East Aldine Estates",
@@ -6012,18 +5666,6 @@
        "market": "Houston",
        "lots": "5",
        "filed": "2026-10-29",
-       "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:10023629",
-       "builder": "Chapter Investments HTX V LLC (plat owner)",
-       "project": "Chapter at Bland replat no 1",
-       "market": "Houston",
-       "lots": "16",
-       "filed": "2026-09-17",
        "stage": "Plat recorded, in the window: construction loan now",
        "rep": "",
        "origin": "lead",
@@ -6054,18 +5696,6 @@
        "why": "builder not confirmed (research done; returns when the filing changes)"
       },
       {
-       "id": "pi:7078641",
-       "builder": "Cotton Oaks Estates LLC",
-       "project": "Cotton Oaks Reserve",
-       "market": "Houston",
-       "lots": "27",
-       "filed": "2026-08-06",
-       "stage": "Plat in review: construction loan next",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
        "id": "pi:11520097",
        "builder": "CRH WU Investments (Richard Buxbaum)",
        "project": "ROSE HILL VILLAGE",
@@ -6085,18 +5715,6 @@
        "lots": "",
        "filed": "2026-12-03",
        "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:10025688",
-       "builder": "D&KW Properties I LLC (plat owner)",
-       "project": "Bianco Park South",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-08-06",
-       "stage": "Plat recorded, in the window: construction loan now",
        "rep": "",
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)"
@@ -6126,42 +5744,6 @@
        "why": "builder not confirmed (research done; returns when the filing changes)"
       },
       {
-       "id": "pi:10018859",
-       "builder": "Grand Estates Mutual LLC",
-       "project": "Bellknap South Development",
-       "market": "Houston",
-       "lots": "5",
-       "filed": "2026-12-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:10019507",
-       "builder": "Grand Estates Mutual LLC",
-       "project": "Bellknap North Development",
-       "market": "Houston",
-       "lots": "7",
-       "filed": "2026-12-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:10025267",
-       "builder": "Hany Ahmed (landowner)",
-       "project": "White Wing Village",
-       "market": "Houston",
-       "lots": "7",
-       "filed": "2026-07-09",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
        "id": "pi:10010357",
        "builder": "Hearthstone Homes",
        "project": "Magnolia Oaks",
@@ -6174,18 +5756,6 @@
        "why": "builder not confirmed (research done; returns when the filing changes)"
       },
       {
-       "id": "pi:10313421",
-       "builder": "Imagination Homes LLC",
-       "project": "Magnolia Springs Sec 11",
-       "market": "Houston",
-       "lots": "196",
-       "filed": "2026-09-03",
-       "stage": "Plat in review: construction loan next",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
        "id": "pi:10021124",
        "builder": "J & S Ventures LLC",
        "project": "Orange Grove Sec 2",
@@ -6193,18 +5763,6 @@
        "lots": "13",
        "filed": "2026-08-20",
        "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:10026586",
-       "builder": "JG Hollins Investment Inc (plat owner)",
-       "project": "Esther Residences Square",
-       "market": "Houston",
-       "lots": "18",
-       "filed": "2026-11-12",
-       "stage": "Plan filed: land development loan coming",
        "rep": "",
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)"
@@ -6324,30 +5882,6 @@
        "market": "Houston",
        "lots": "5",
        "filed": "2026-12-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:11510688",
-       "builder": "Wan Bridge",
-       "project": "BELLAIRE TOWNHOMES",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-08-07",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi:10019126",
-       "builder": "ZC Estates LLC (Daniel Zairick)",
-       "project": "Escatta",
-       "market": "Houston",
-       "lots": "54",
-       "filed": "2026-10-15",
        "stage": "Plan filed: land development loan coming",
        "rep": "",
        "origin": "lead",
@@ -6474,18 +6008,6 @@
        "why": "builder not confirmed (research done; returns when the filing changes)"
       },
       {
-       "id": "pi_raleigh:24075060",
-       "builder": "Hillandale Partners LLC (James Anthony)",
-       "project": "Hillandale Partners Assemblage",
-       "market": "Raleigh",
-       "lots": "81",
-       "filed": "2026-06-11",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
        "id": "pi_raleigh:477597",
        "builder": "JAKS Development Group (Schuller family)",
        "project": "Bridgeberry South",
@@ -6493,18 +6015,6 @@
        "lots": "",
        "filed": "2026-07-23",
        "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
-       "id": "pi_raleigh:24137031",
-       "builder": "Modern Real Estate Holdings (Fowler family)",
-       "project": "1212 University Drive",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-11-13",
-       "stage": "Plan approved: AD&C loan now",
        "rep": "",
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)"
@@ -6558,18 +6068,6 @@
        "why": "builder not confirmed (research done; returns when the filing changes)"
       },
       {
-       "id": "pi_raleigh:11438128",
-       "builder": "TLM Properties of NC LLC",
-       "project": "LAKEN RIDGE (PRELIM/A)",
-       "market": "Raleigh",
-       "lots": "25",
-       "filed": "2026-09-30",
-       "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)"
-      },
-      {
        "id": "pi_raleigh:23996378; pi_raleigh:23996246",
        "builder": "Triangle Wholesale Buyer (Olurinmade)",
        "project": "3332A S Alston Detached Rowhouses 02",
@@ -6606,7 +6104,7 @@
        "why": "builder not confirmed (research done; returns when the filing changes)"
       }
      ],
-     "count": 79
+     "count": 57
     },
     {
      "label": "No website found (web check)",
@@ -7171,6 +6669,102 @@
      ],
      "rows": [
       {
+       "id": "pi:11530489",
+       "builder": "RCG (Lynn Yuan land-fund family)",
+       "project": "RCG 48",
+       "market": "Austin",
+       "lots": "16",
+       "filed": "2026-07-01",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+      },
+      {
+       "id": "pi:11731102",
+       "builder": "Reese & Katie Phillips (Phillips Realty)",
+       "project": "Dawsons Crossing",
+       "market": "Austin",
+       "lots": "7",
+       "filed": "2026-09-15",
+       "stage": "Plat in review: construction loan next",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi:1650745",
+       "builder": "Carmel Crossings LLC",
+       "project": "Avalon Camel Commons II",
+       "market": "Charlotte",
+       "lots": "51",
+       "filed": "2026-09-28",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi:1651423",
+       "builder": "Durr Construction / Durr Capital Group",
+       "project": "3444 Marvin Road",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "2026-06-25",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi:4934505",
+       "builder": "Homegrown Outdoor Services LLC",
+       "project": "2470000054 Gillespie - Invitation Lane",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "2026-10-05",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi:1650757",
+       "builder": "Lanier/Van Sickle Construction Services",
+       "project": "Park South Towns RTAP",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "2026-10-05",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi:6724867",
+       "builder": "AB Square Ventures LLC",
+       "project": "Bluebonnet Meadows",
+       "market": "Houston",
+       "lots": "81",
+       "filed": "2026-07-23",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+      },
+      {
+       "id": "pi:10023593",
+       "builder": "AFMC Holding Inc",
+       "project": "Loduc Creek",
+       "market": "Houston",
+       "lots": "23",
+       "filed": "2026-12-03",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
        "id": "pi:10026348",
        "builder": "Brittmoore Founders District LLC (plat owner)",
        "project": "Winged Oaks",
@@ -7195,6 +6789,18 @@
        "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
       },
       {
+       "id": "pi:10023629",
+       "builder": "Chapter Investments HTX V LLC (plat owner)",
+       "project": "Chapter at Bland replat no 1",
+       "market": "Houston",
+       "lots": "16",
+       "filed": "2026-09-17",
+       "stage": "Plat recorded, in the window: construction loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
        "id": "pi:11500804",
        "builder": "COOLEY CONSTRUCTION LLC",
        "project": "MAGNOLIA VILLAGE SOUTH PHASE 2",
@@ -7202,6 +6808,66 @@
        "lots": "",
        "filed": "2026-07-01",
        "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi:7078641",
+       "builder": "Cotton Oaks Estates LLC",
+       "project": "Cotton Oaks Reserve",
+       "market": "Houston",
+       "lots": "27",
+       "filed": "2026-08-06",
+       "stage": "Plat in review: construction loan next",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi:10025688",
+       "builder": "D&KW Properties I LLC (plat owner)",
+       "project": "Bianco Park South",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-08-06",
+       "stage": "Plat recorded, in the window: construction loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi:10018859",
+       "builder": "Grand Estates Mutual LLC",
+       "project": "Bellknap South Development",
+       "market": "Houston",
+       "lots": "5",
+       "filed": "2026-12-03",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi:10019507",
+       "builder": "Grand Estates Mutual LLC",
+       "project": "Bellknap North Development",
+       "market": "Houston",
+       "lots": "7",
+       "filed": "2026-12-03",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi:10025267",
+       "builder": "Hany Ahmed (landowner)",
+       "project": "White Wing Village",
+       "market": "Houston",
+       "lots": "7",
+       "filed": "2026-07-09",
+       "stage": "Plan filed: land development loan coming",
        "rep": "",
        "origin": "lead",
        "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
@@ -7229,6 +6895,90 @@
        "rep": "",
        "origin": "lead",
        "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      },
+      {
+       "id": "pi_raleigh:24137031",
+       "builder": "Modern Real Estate Holdings (Fowler family)",
+       "project": "1212 University Drive",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-11-13",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+      }
+     ],
+     "count": 20
+    },
+    {
+     "label": "Builder not on record",
+     "clears": "The builder named on Keenan's sheet",
+     "who": "keenan",
+     "missing": "The builder's name",
+     "sources": [
+      "county"
+     ],
+     "rows": [
+      {
+       "id": "pi:1650754",
+       "builder": "",
+       "project": "Newell Townhome RTAP",
+       "market": "Charlotte",
+       "lots": "53",
+       "filed": "2026-10-02",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "builder not on record"
+      },
+      {
+       "id": "pi:1651440",
+       "builder": "",
+       "project": "William's Reserve Subdivision",
+       "market": "Charlotte",
+       "lots": "42",
+       "filed": "2026-09-23",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "builder not on record"
+      },
+      {
+       "id": "pi:1980333",
+       "builder": "",
+       "project": "Melvin Graham Matthews Landing",
+       "market": "Charlotte",
+       "lots": "40",
+       "filed": "2026-09-14",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "builder not on record"
+      },
+      {
+       "id": "pi:1650722",
+       "builder": "",
+       "project": "Morningside",
+       "market": "Charlotte",
+       "lots": "8",
+       "filed": "2026-09-03",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "builder not on record"
+      },
+      {
+       "id": "pi:1649934",
+       "builder": "",
+       "project": "Stonyford Duplexes",
+       "market": "Charlotte",
+       "lots": "32",
+       "filed": "2026-06-22",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "builder not on record"
       }
      ],
      "count": 5
@@ -7316,30 +7066,6 @@
      "count": 2
     },
     {
-     "label": "Builder not on record",
-     "clears": "The builder named on Keenan's sheet",
-     "who": "keenan",
-     "missing": "The builder's name",
-     "sources": [
-      "county"
-     ],
-     "rows": [
-      {
-       "id": "pi:1650722",
-       "builder": "",
-       "project": "Morningside",
-       "market": "Charlotte",
-       "lots": "8",
-       "filed": "2026-09-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not on record"
-      }
-     ],
-     "count": 1
-    },
-    {
      "label": "Other",
      "clears": "Read the reasons in the group",
      "who": "research",
@@ -7368,7 +7094,7 @@
   {
    "gate": "project",
    "label": "Project",
-   "held": 49,
+   "held": 59,
    "groups": [
     {
      "label": "Under 5 lots",
@@ -7377,6 +7103,18 @@
      "missing": "",
      "sources": [],
      "rows": [
+      {
+       "id": "pl:S-13117-00104|David Patterson Homes",
+       "builder": "David Patterson Homes",
+       "project": "Aspen Grove",
+       "market": "Atlanta",
+       "lots": "4",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "4 lots (buy box 5+)"
+      },
       {
        "id": "pi:1451351",
        "builder": "Peachland Homes",
@@ -7412,6 +7150,30 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "2 lots (buy box 5+)"
+      },
+      {
+       "id": "pl:S-37119-00634|Classica Homes",
+       "builder": "Classica Homes",
+       "project": "ENCLAVE AT MCKEE",
+       "market": "Charlotte",
+       "lots": "4",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "4 lots (buy box 5+)"
+      },
+      {
+       "id": "pl:S-37119-01256|Classica Homes",
+       "builder": "Classica Homes",
+       "project": "Matthews",
+       "market": "Charlotte",
+       "lots": "4",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "4 lots (buy box 5+)"
       },
       {
        "id": "pl:S-45091-00024|Four South Group",
@@ -7534,6 +7296,18 @@
        "why": "4 lots (buy box 5+)"
       },
       {
+       "id": "pl:S-48201-00982|LEGION CUSTOM HOME BUILDERS LLC",
+       "builder": "LEGION CUSTOM HOME BUILDERS LLC",
+       "project": "Highland Gardens",
+       "market": "Houston",
+       "lots": "4",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Touched",
+       "origin": "projects & land",
+       "why": "4 lots (buy box 5+)"
+      },
+      {
        "id": "pl:S-48201-00017|MTY Builders",
        "builder": "MTY Builders",
        "project": "Highland Heights Annex",
@@ -7618,6 +7392,18 @@
        "why": "2 lots (buy box 5+)"
       },
       {
+       "id": "pl:S-37101-10209|Crosswind Custom Homes, Inc",
+       "builder": "Crosswind Custom Homes, Inc",
+       "project": "The Peninsula At Cattail Ph 1",
+       "market": "Raleigh",
+       "lots": "2",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "2 lots (buy box 5+)"
+      },
+      {
        "id": "pl:S-37037-00032|GA 240 LLC",
        "builder": "GA 240 LLC",
        "project": "Governors Club",
@@ -7640,6 +7426,30 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "3 lots (buy box 5+)"
+      },
+      {
+       "id": "pl:S-37101-10063|ICG Homes, LLC",
+       "builder": "ICG Homes, LLC",
+       "project": "Earp Farm South Ph 1",
+       "market": "Raleigh",
+       "lots": "4",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "4 lots (buy box 5+)"
+      },
+      {
+       "id": "pl:S-37101-10063|Ken Harvey Homes, L.L.C.",
+       "builder": "Ken Harvey Homes, L.L.C.",
+       "project": "Earp Farm South Ph 1",
+       "market": "Raleigh",
+       "lots": "4",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "4 lots (buy box 5+)"
       },
       {
        "id": "pl:S-37183-70011|Paragon Building Group, Inc",
@@ -7678,6 +7488,30 @@
        "why": "3 lots (buy box 5+)"
       },
       {
+       "id": "pl:S-37183-35105|RAYNOR BUILDERS, INC",
+       "builder": "RAYNOR BUILDERS, INC",
+       "project": "Aunset Hills Extension Lts 1-3",
+       "market": "Raleigh",
+       "lots": "3",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "3 lots (buy box 5+)"
+      },
+      {
+       "id": "pl:S-37101-10210|ROYALTY HOMES INC",
+       "builder": "ROYALTY HOMES INC",
+       "project": "The Peninsula At Cattail Ph 2",
+       "market": "Raleigh",
+       "lots": "2",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "2 lots (buy box 5+)"
+      },
+      {
        "id": "pl:S-37037-00043|Sadler Construction Inc",
        "builder": "Sadler Construction Inc",
        "project": "Laurel Ridge Estate",
@@ -7690,7 +7524,7 @@
        "why": "2 lots (buy box 5+)"
       }
      ],
-     "count": 26
+     "count": 35
     },
     {
      "label": "Lot count not on record",
@@ -7758,6 +7592,18 @@
        "filed": "2026-09-17",
        "stage": "Plat in review: construction loan next",
        "rep": "Touched",
+       "origin": "lead",
+       "why": "lot count not on record (search done; returns when the filing changes)"
+      },
+      {
+       "id": "pi:11510688",
+       "builder": "Wan Bridge",
+       "project": "BELLAIRE TOWNHOMES",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-08-07",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
        "origin": "lead",
        "why": "lot count not on record (search done; returns when the filing changes)"
       },
@@ -7846,7 +7692,7 @@
        "why": "lot count not on record (search done; returns when the filing changes)"
       }
      ],
-     "count": 12
+     "count": 13
     },
     {
      "label": "Not a home-building project",

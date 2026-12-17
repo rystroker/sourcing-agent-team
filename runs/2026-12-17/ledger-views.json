@@ -1,17 +1,17 @@
 {
  "Gate Tuning": {
-  "as_of": "2026-12-17T22:43:42Z",
+  "as_of": "2026-12-17T23:03:05Z",
   "by_gate": {
    "timely": {
-    "held": 456,
-    "pass": 347
+    "held": 443,
+    "pass": 360
    }
   },
   "projects": 803,
   "rules_hash": "7c9c0534394d"
  },
  "Held view": {
-  "as_of": "2026-12-17T22:43:42Z",
+  "as_of": "2026-12-17T23:03:05Z",
   "projects": 803,
   "rules_hash": "7c9c0534394d",
   "steps": {
@@ -19,20 +19,22 @@
    "Pool": 3,
    "held: address": 55,
    "held: allocated": 11,
-   "held: entity_named": 63,
-   "held: homebuilder": 142,
+   "held: entity_named": 58,
+   "held: homebuilder": 139,
    "held: not_financed": 16,
-   "held: project": 54,
-   "held: timely": 425,
-   "waiting on homebuilder": 5,
+   "held: project": 64,
+   "held: timely": 412,
+   "waiting on homebuilder": 7,
    "waiting on homebuilder, not_financed": 7,
-   "waiting on not_financed": 2,
-   "your approval": 18
+   "waiting on homebuilder, theirs": 5,
+   "waiting on not_financed": 4,
+   "waiting on theirs": 1,
+   "your approval": 19
   }
  },
  "Signal Radar": {
-  "as_of": "2026-12-17T22:43:42Z",
-  "ready": 18,
+  "as_of": "2026-12-17T23:03:05Z",
+  "ready": 19,
   "rules_hash": "7c9c0534394d",
   "step_mismatch": 0
  }

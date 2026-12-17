@@ -18,13 +18,13 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - mike: Caruso Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)
 - mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)
 - ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)
-- refill suggests, the Pool decides: ben 3 suggested on the Allocation Pool, waiting for Ryan's release
+- no ranked candidates (call-list.csv missing or empty): nothing to fill
 - board picks loaded on Ryan's word (2026-12-17): 6 change(s)
 
 ### Ben Conte: refills today
 
 - slot 12: Adeo Homes (loop; Braeswood Park Estate; Houston / Harris)
-- slot 16: Gracepoint Homes (control; Kresston Sec 14; Houston / Montgomery)
+- slot 16: Gracepoint Homes (loop; Kresston Sec 14; Houston / Montgomery)
 - slot 18: Marbella Homes (loop; Winzer Heights; Houston / Harris)
 - slot 19: Risewell Homes (control; The Canopies Sec 6; Houston / Montgomery)
 - slot 20: Rockhaven Homes (loop; Etowah Landing Phase 3; Atlanta / Forsyth)
