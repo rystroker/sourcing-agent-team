@@ -361,6 +361,10 @@
   {
    "id": "D-063",
    "line": "No deed sweep for Entity named (2 of 44 held leads named a company, both Lennar). Rows whose Address gate reads 'coordinates only' or 'address not at site' get the Loan check (gate 4) and Parcel owner (gate 5) run on a map area around the Signal Explorer lat/long, instead of passing flagged 'NO ADDRESS' (D-051). D-051's flagged pass ends for them once the area facts land (recorder: Lead Verify Triage thread; gates.py reads area_* facts). (D-063)"
+  },
+  {
+   "id": "D-065",
+   "line": "A held project with a lot purchase, home permit or loan on Keenan's county record in the last 12 months passes Timely as 'active on the county record' instead of stalled, plat too old, past the window or no date (rules intake.gate_engine.timely_activity: days 365, fields latest_lot_purchase_on, site_latest_home_permit_on, latest_loan_on); it then faces the loan screen and the other gates. Already building, land-only and infill holds are unchanged. A row with no date reads the sheet's own plat_recorded_on when the plat-date file has none. Adds activity as a Timely signal beside the plat date (the plat date still dates the window, Ryan 2026-11-29/30). Dry run 2026-12-17: 80 Projects & land projects newly pass Timely (51 to the loan screen, 25 then held at Project, 4 at Homebuilder); runs/2026-12-17/dryruns/held-triage-panel/missing-data.md (D-065)"
   }
  ]
 }

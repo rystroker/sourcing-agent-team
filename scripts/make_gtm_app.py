@@ -691,7 +691,7 @@ HX_CSS = ("#sx-held .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-held tab
           "#sx-held tr.hx-in>td{padding:0 0 8px 26px;background:var(--surface)}#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
           "#sx-held table.hx-p th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line);position:static}"
           "#sx-held table.hx-p td{padding:4px 8px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
+          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held tr.hx-g>td:last-child{white-space:normal;overflow:visible;text-overflow:clip}#sx-held tr.hx-g>td:last-child .pill{max-width:none;margin:2px 4px 2px 0}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
 
 
 def held_table(date):
@@ -710,10 +710,10 @@ def held_table(date):
     chips = ('<button type="button" class="chip" data-src="" aria-pressed="true">All<span class="n" data-sn=""></span></button>'
              + "".join(f'<button type="button" class="chip" data-src="{k}" aria-pressed="false">{e(v)}<span class="n" data-sn="{k}"></span></button>' for k, v in SL.items()))
     head = ('<th style="width:30%">Group</th><th class="num" style="width:8%">Projects</th>'
-            '<th style="width:38%">Missing fact that could qualify it</th><th style="width:24%">Where to find it</th>')
+            '<th style="width:38%">Missing fact that could qualify it</th><th style="width:24%">Could be found by</th>')
     return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project pushed back at a gate, grouped by the gate and the shared reason, with the missing fact that could qualify it. Projects that passed every gate, and projects allocated to a rep (now or before, on the ledger), are left out. Fix a whole group, never one builder.">Held at a gate</h2>'
-            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Where to find it">' + chips + '</div>'
-            '<span class="hint">Click a group to see its projects.</span></div>'
+            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Could be found by"><span class="hx-lbl">Could be found by:</span>' + chips + '</div>'
+            '<span class="hint">Each chip shows how many held projects that kind of search could qualify (a group can need more than one). Click a group to see its projects.</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="hx-b"></tbody></table></div></section>'
             '<script>(()=>{const G=' + json.dumps(G, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
             + ';const SL=' + json.dumps(SL) + ';'

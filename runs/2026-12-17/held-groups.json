@@ -22,10 +22,10 @@
   "none": "Stays held"
  },
  "source_labels": {
-  "keenan": "Keenan's sheet",
-  "county": "County record",
-  "elementix": "Elementix",
-  "web": "Web search"
+  "keenan": "Keenan adds it to his sheet",
+  "county": "Look up the county filing",
+  "elementix": "Elementix deed or loan search",
+  "web": "Web search on the builder"
  },
  "no_data": 13,
  "sections": [

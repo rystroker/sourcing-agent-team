@@ -2529,6 +2529,39 @@
          "const": true
         }
        }
+      },
+      "timely_activity": {
+       "type": "object",
+       "required": [
+        "days",
+        "fields",
+        "plat_date_from_sheet"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "days": {
+         "type": "integer",
+         "minimum": 30,
+         "maximum": 730
+        },
+        "fields": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "latest_lot_purchase_on",
+           "site_latest_home_permit_on",
+           "latest_loan_on",
+           "first_lot_deed_on",
+           "site_first_home_permit_on"
+          ]
+         },
+         "uniqueItems": true
+        },
+        "plat_date_from_sheet": {
+         "type": "boolean"
+        }
+       }
       }
      }
     },
