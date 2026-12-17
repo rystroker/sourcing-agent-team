@@ -3,12 +3,12 @@
   "status": "pass",
   "message": "gtm: live page is v166 as published by Data refresh (2026-12-16T22:47:15Z)",
   "live_sha256": "0662bc4aa4af3ddc2d2f6608dd4315891acc581f221bbdb260c7717fdd9d3ac9",
-  "checked_utc": "2026-12-17T12:44:57Z"
+  "checked_utc": "2026-12-17T13:21:48Z"
  },
  "reps": {
   "status": "pass",
-  "message": "reps: live page is v216 as published by Data refresh (2026-12-16T22:47:15Z)",
-  "live_sha256": "d1220679f474752d8cbd8215beee718877e66149b7cff09b94cf6da66f12d1f3",
-  "checked_utc": "2026-12-17T12:44:57Z"
+  "message": "reps: live page is v217 as published by Data refresh (2026-12-17T12:46:23Z)",
+  "live_sha256": "473065039614c37540c649d0b6b36d15c30bec511e4abfafcda7ce5062134588",
+  "checked_utc": "2026-12-17T13:21:48Z"
  }
 }
