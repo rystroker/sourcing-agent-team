@@ -559,6 +559,9 @@ def check_schema(run, root):
     return bad
 
 
+ARM_FROZEN_FROM = "2026-12-17"   # rough.entry_arm: an entry's arm is kept from the funnel log
+
+
 def check_rough_log_parity(run, root):
     """Systems plan step 2: the Rough log now reads the funnel log. Until rough-state.json retires, both must give the same
     rows (rep, builder, entry day, where, result, days, efforts); a difference means the funnel log is missing a fact."""
@@ -583,6 +586,22 @@ def check_rough_log_parity(run, root):
     bad += [f"Rough log: {A[x]['builder']} {c}: {A[x][c]} (rough-state) vs {B[x][c]} (funnel log)" for x in set(A) & set(B) for c in f if A[x][c] != B[x][c]]
     # Systems plan step 6: the funnel log is the one record of the Rough; the day's rough-state.json is only its view
     st = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
+    # CLAUDE.md split test: an entry's arm is set once and never changes. A slot's arm must be the one the funnel log first
+    # recorded for that entry (2026-12-17: a re-load flipped Gracepoint Homes from Loop to Control). Entries from
+    # ARM_FROZEN_FROM on; earlier flips (PINNACLE HOMES USA, 2026-12-16: control at entry, loop since) predate the fix
+    import rough as RO
+    _kept = {}
+    for t_, rp in st.get("reps", {}).items():
+        for s_ in rp.get("slots", []):
+            if s_.get("status") != "filled" or str(s_.get("entered") or "") < ARM_FROZEN_FROM or s_.get("arm") not in RO.ARMS:
+                continue
+            kk = (t_, s_["entered"])
+            if kk not in _kept:
+                _kept[kk] = RO.logged_entries(t_, s_["entered"], ev)
+            was = (_kept[kk].get(FACTS.bkey(s_["builder"])) or {}).get("arm")
+            if was and was != s_["arm"]:
+                bad.append(f"Rough arm: {s_['builder']} ({t_}, entered {s_['entered']}) is {s_['arm']} in rough-state.json, "
+                           f"but the funnel log set it {was} at entry; an arm never changes (rough.entry_arm)")
     if st.get("approved"):
         import rough_events as RE
         bad += [f"Rough view: {x}" for x in RE.view_matches(st, date)]
