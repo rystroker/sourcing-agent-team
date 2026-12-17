@@ -29,7 +29,9 @@
   "ledger_table": [],
   "loop": [],
   "meter": [],
-  "not_theirs": [],
+  "not_theirs": [
+   "launch/gtm-app.html: Riverway Homes shows Estates at Knoll Street replat no 1, which a rep said is not theirs"
+  ],
   "note": [],
   "old_run_write": [],
   "one_door": [],
@@ -53,7 +55,12 @@
    "event ENVISION HOMES, LLC: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)"
   ],
   "touches": [],
-  "triage": [],
+  "triage": [
+   "Risewell Homes (pi:10314658): already worked (company in a Rough) but on the triage list",
+   "Gracepoint Homes (pi:10314669): already worked (company in a Rough) but on the triage list",
+   "Risewell Homes (pi:11528834): already worked (company in a Rough) but on the triage list",
+   "Rockhaven Homes (pi:1456664): already worked (company in a Rough) but on the triage list"
+  ],
   "web": [],
   "web_hold": []
  }

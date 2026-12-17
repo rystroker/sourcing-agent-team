@@ -20,7 +20,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
-| Triage: no lead from a builder already worked | pass | 0 |
+| Triage: no lead from a builder already worked | FAIL | 4 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
@@ -35,7 +35,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
-| Not theirs: no excluded project on any card or board | pass | 0 |
+| Not theirs: no excluded project on any card or board | FAIL | 1 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
 | Decisions register: valid, and its view is generated | pass | 0 |
 | Rough meters: the Pool board holds exactly each rep's Rough | pass | 0 |
@@ -57,12 +57,23 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
+## Triage: no lead from a builder already worked
+
+- Risewell Homes (pi:10314658): already worked (company in a Rough) but on the triage list
+- Gracepoint Homes (pi:10314669): already worked (company in a Rough) but on the triage list
+- Risewell Homes (pi:11528834): already worked (company in a Rough) but on the triage list
+- Rockhaven Homes (pi:1456664): already worked (company in a Rough) but on the triage list
+
 ## Standards: events use the lifecycle's stages; field ownership current
 
 - event Silver Hill Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
 - event SR Homes: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
 - event Habitech Builders: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
 - event ENVISION HOMES, LLC: triage_decision: outcome='' (add it to rules/lifecycle.json or fix the writer)
+
+## Not theirs: no excluded project on any card or board
+
+- launch/gtm-app.html: Riverway Homes shows Estates at Knoll Street replat no 1, which a rep said is not theirs
 
 ## Publish gate
 
