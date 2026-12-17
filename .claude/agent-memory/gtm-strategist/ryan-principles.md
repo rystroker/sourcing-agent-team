@@ -2445,3 +2445,6 @@ no more one-off "verify" reminders.
 Ryan: "go" (chunk 4: chain the morning instead of fixed times). Became: the Daily run takes the run_queue lock
 (kind daily, first in line) and, when it ends, starts any Data refresh or Release that queued behind it
 (.claude/skills/daily/SKILL.md, scripts/run_queue.py). The Source Repoint shadow keeps its 6:25 slot until it ends Dec 22.
+## 2026-12-17 — Stop the deed search; lat/long for loan and parcel checks (D-063)
+- Ryan (relayed by the Lead Verify Triage thread): "stop the deed search, use lat/long for loan and parcel checks". Asked directly: "A: Yes, use lat/long". Also "A: Yes, re-read now" to backfilling the 107 matched parcels' lat/long and county for D-059's flags.
+- Became: D-063; coordinates-only and address-not-at-site rows get map-area loan and parcel checks once the area facts land. Branch `claude/address-validation`, handed to the main trunk to merge (D-060).

@@ -1,6 +1,6 @@
 {
 "date": "2026-12-17",
-"rules_hash": "64bc7621f55e",
+"rules_hash": "021aeecf37cc",
 "mode": "live",
 "leads": 803,
 "steps": {
@@ -11,8 +11,7 @@
 "held: project": 29,
 "held: allocated": 9,
 "Pool": 3,
-"paid lookup": 1,
-"Needs HubSpot": 1
+"Needs HubSpot": 2
 },
 "by_gate": {
 "entity_named": {
@@ -43,8 +42,8 @@
 "held": 455
 },
 "theirs": {
-"flag": 250,
-"pass": 549,
+"flag": 251,
+"pass": 548,
 "held": 4
 },
 "contact_on_file": {
@@ -57,14 +56,13 @@
 "wait": 9
 },
 "paid_lookup": {
-"n/a": 801,
-"wait": 1,
+"n/a": 802,
 "pass": 1
 },
 "hubspot": {
-"n/a": 798,
+"n/a": 797,
 "pass": 3,
-"flag": 2
+"flag": 3
 },
 "owner_set": {
 "n/a": 803
@@ -74,7 +72,8 @@
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 6
+"suggest: today no -> engine yes": 6,
+"lookup: today yes -> engine no": 1
 },
 "unexplained": 0,
 "rows": [
@@ -301,7 +300,7 @@
 },
 "address": {
 "result": "pass",
-"why": "2012 BLODGETT ST, HOUSTON, TX 77004"
+"why": "2012 BLODGETT ST, HOUSTON, TX 77004 · FLAG address not at site: the parcel is 3.1 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -909,7 +908,7 @@
 },
 "address": {
 "result": "pass",
-"why": "6602 CHAPTER LIVE OAK LN, HOUSTON, TX 77091"
+"why": "6602 CHAPTER LIVE OAK LN, HOUSTON, TX 77091 · FLAG address not at site: the parcel is 1.4 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -1178,7 +1177,7 @@
 },
 "address": {
 "result": "pass",
-"why": "8211 LORRIE DR, HOUSTON, TX 77025"
+"why": "8211 LORRIE DR, HOUSTON, TX 77025 · FLAG address not at site: the parcel is 0.8 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -1194,7 +1193,7 @@
 },
 "not_financed": {
 "result": "pass",
-"why": "loan check CLEAR"
+"why": "map area: loan check NO DATA"
 },
 "theirs": {
 "result": "flag",
@@ -2601,7 +2600,7 @@
 },
 "address": {
 "result": "pass",
-"why": "12319 SHILOH CHURCH RD, HOUSTON, TX 77066"
+"why": "12319 SHILOH CHURCH RD, HOUSTON, TX 77066 · FLAG address not at site: the parcel is 1.0 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -3078,7 +3077,7 @@
 },
 "address": {
 "result": "pass",
-"why": "212 N YORK ST, HOUSTON, TX 77003"
+"why": "212 N YORK ST, HOUSTON, TX 77003 · FLAG address not at site: the parcel is 0.5 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -3419,7 +3418,7 @@
 },
 "address": {
 "result": "pass",
-"why": "1402 DOC NICHOLS RD, Durham County, NC"
+"why": "1402 DOC NICHOLS RD, Durham County, NC · FLAG address not at site: the parcel is 0.5 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -3962,7 +3961,7 @@
 },
 "address": {
 "result": "pass",
-"why": "1100 CREECH RD, Wake County, NC"
+"why": "1100 CREECH RD, Wake County, NC · FLAG address not at site: the parcel is 0.3 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -4235,7 +4234,7 @@
 },
 "address": {
 "result": "pass",
-"why": "3604 GIDEON DR, Wake County, NC"
+"why": "3604 GIDEON DR, Wake County, NC · FLAG address not at site: the parcel is 0.5 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -4628,10 +4627,12 @@
 "id": "pi:1674735",
 "builder": "Keystone Custom Homes (Evans Coghill Homes)",
 "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? approval+ paid_lookup. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? approval+ paid_lookup- hubspot? owner_set- enrolled-",
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"theirs": "map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder",
+"contact_on_file": "none on file (HubSpot checked first)",
+"hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
 "entity_named": {
@@ -4656,27 +4657,27 @@
 },
 "not_financed": {
 "result": "pass",
-"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
+"why": "map area: loan check CLEAR"
 },
 "theirs": {
-"result": "pass",
-"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
+"result": "flag",
+"why": "map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: approved, every gate passes, none on file"
+"result": "n/a",
+"why": "waits until every gate passes: theirs"
 },
 "approval": {
 "result": "pass",
 "why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "after the contact lookup"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -5664,7 +5665,7 @@
 },
 "address": {
 "result": "pass",
-"why": "38380 SPUR 149, MAGNOLIA, TX 77354"
+"why": "38380 SPUR 149, MAGNOLIA, TX 77354 · FLAG address not at site: the parcel is 4.7 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -6073,7 +6074,7 @@
 },
 "address": {
 "result": "pass",
-"why": "7132 STONY HILL RD, Wake County, NC"
+"why": "7132 STONY HILL RD, Wake County, NC · FLAG address not at site: the parcel is 0.5 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -9060,7 +9061,7 @@
 },
 "address": {
 "result": "pass",
-"why": "5802 MAGNOLIA OAKS DR, HOUSTON, TX 77039"
+"why": "5802 MAGNOLIA OAKS DR, HOUSTON, TX 77039 · FLAG address not at site: the parcel is 3.2 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -10692,7 +10693,7 @@
 },
 "address": {
 "result": "pass",
-"why": "38 Brook Green Ln, Chatham County, NC"
+"why": "38 Brook Green Ln, Chatham County, NC · FLAG address not at site: the parcel is 0.9 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -15654,7 +15655,7 @@
 },
 "address": {
 "result": "pass",
-"why": "2825 IMPERIAL DR, Forsyth County, GA"
+"why": "2825 IMPERIAL DR, Forsyth County, GA · FLAG address not at site: the parcel is 1.3 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",
@@ -17793,7 +17794,7 @@
 },
 "address": {
 "result": "pass",
-"why": "4095 MAYHILL CIR, Forsyth County, GA"
+"why": "4095 MAYHILL CIR, Forsyth County, GA · FLAG address not at site: the parcel is 7.5 km from the site's lat/long (loan and parcel use the map area)"
 },
 "timely": {
 "result": "pass",

@@ -31,8 +31,6 @@ pi:10022686,SFA Caywood No 2 LLC,Approve,,,OK,,
 x725a84e15b,New Life Developers,Reconsider,,,TOO_LATE,,"plat 16 months old, nothing started"
 xc0a643171e,Brookwood Home Building & Remodeling,Reconsider,,,TOO_LATE,,"plat 17 months old, nothing started"
 x52e901297b,Red Dirt Properties of NC (owner-builder),Reconsider,,,TOO_LATE,,"plat 17 months old, nothing started"
-pi:10314658,Risewell Homes,Approve,,,OK,,owned by Ben Conte
-pi:10314669,Gracepoint Homes,Approve,,,OK,,NO_CONTACT
 pi:7080990,Lakhany family (LK POP Holdings / Lakhany Holdings),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:10312983,Magnolia Escondido LLC,Reconsider,,,NOT_A_BUILDER,,
 pi:2714205,Marius Covaci,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
@@ -87,7 +85,6 @@ pi:11530489,RCG (Lynn Yuan land-fund family),Clear path,,,BUILDER_UNCONFIRMED,Co
 pi_raleigh:508144,Marquis Homes & Co,Approve,,,OK,,NO_DATA
 pi_raleigh:24075171,Toledo Builders,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
 pi:11528909,Turnstyle Homes LLC,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
-pi:11528834,Risewell Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_ADDRESS;owned by Ben Conte
 pi:1649912,FOX CREEK ESTATES LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi_raleigh:19589512,St. Clair Construction Group,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN;PRODUCT_OR_STAGE,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude),NO_CONTACT
 pi_raleigh:24075060,Hillandale Partners LLC (James Anthony),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
@@ -133,7 +130,6 @@ pi:4934458,Norman Merritt Investments LLC,Clear path,,,BUILDER_UNCONFIRMED;LOTS_
 pi:1651436,Real Estate Properties Holding LLC,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:1650716,Doval Builders,Clear path,,,BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE,Confirm the builder builds homes (Claude); Confirm for-sale homes and a plan or plat stage (Claude),
 pi:4923321,D.R. Horton; DRB Homes; Lennar (site builders),Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:1456664,Rockhaven Homes,Approve,,,OK,,NO_CONTACT
 pi:10010357,Hearthstone Homes,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi_raleigh:484436,Tall Pines Custom Homes,Clear path,,,LOTS_UNKNOWN;PRODUCT_OR_STAGE,Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude),NO_CONTACT
 pi:1452587,JW Collection,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
@@ -297,3 +293,8 @@ pi:1650634,,Clear path,,,BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE,Confirm the builde
 pi_raleigh:11268601,Cumberland Homes Inc (Dunn NC); A&G Residential LLC (Fayetteville NC),Approve,,,OK,,NO_CONTACT
 pi:10009978,MTY Builders,Approve,,,OK,,NO_CONTACT;NO_ADDRESS
 pi_raleigh:10639127,FITCH CREATIONS INC,Approve,,,OK,,NO_CONTACT;NO_ADDRESS
+pi_raleigh:505808,UPRIGHT BUILDERS,Approve,,,OK,,NO_CONTACT
+pi:10025376,Houston Business Development Inc,Reconsider,,,NOT_A_BUILDER,,
+pi:6592135,Platinum Gymkhana LP,Reconsider,,,NOT_A_BUILDER,,not a home-building project (project name)
+pi_raleigh:505582,SATTERWHITE CONSTRUCTION INC,Approve,,,OK,,NO_CONTACT
+pi:12717170; pi:10113830,"Santa Rita KC, LLC",Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),NO_CONTACT;NO_ADDRESS

@@ -1,11 +1,11 @@
 {
 "date": "2026-12-17",
-"rules_hash": "64bc7621f55e",
+"rules_hash": "021aeecf37cc",
 "gates": {
 "entity_named": {
 "held": 63,
 "flag": 0,
-"pass": 744,
+"pass": 740,
 "held_ids": [
 "pi_raleigh:11269607",
 "pi_raleigh:24075137",
@@ -75,7 +75,7 @@
 "address": {
 "held": 68,
 "flag": 0,
-"pass": 739,
+"pass": 735,
 "held_ids": [
 "x725a84e15b",
 "xc0a643171e",
@@ -150,7 +150,7 @@
 "timely": {
 "held": 536,
 "flag": 0,
-"pass": 271,
+"pass": 267,
 "held_ids": [
 "x725a84e15b",
 "xc0a643171e",
@@ -693,7 +693,7 @@
 "homebuilder": {
 "held": 270,
 "flag": 168,
-"pass": 369,
+"pass": 365,
 "held_ids": [
 "pi:10017471",
 "pi:10026528",
@@ -968,9 +968,9 @@
 ]
 },
 "project": {
-"held": 212,
+"held": 211,
 "flag": 12,
-"pass": 583,
+"pass": 580,
 "held_ids": [
 "pi:10025708",
 "pi_raleigh:11269822",
@@ -1001,7 +1001,6 @@
 "pi:11500804",
 "pi_raleigh:24075171",
 "pi:11528909",
-"pi:11528834",
 "pi_raleigh:19589512",
 "pi:10083225",
 "pi:10026288",
@@ -1189,7 +1188,7 @@
 "not_financed": {
 "held": 455,
 "flag": 65,
-"pass": 287,
+"pass": 283,
 "held_ids": [
 "pi:10025650",
 "pi:10083176",
@@ -1650,8 +1649,8 @@
 },
 "theirs": {
 "held": 4,
-"flag": 254,
-"pass": 549,
+"flag": 251,
+"pass": 548,
 "held_ids": [
 "pi_raleigh:10639138",
 "pi_raleigh:24136992",
@@ -1662,7 +1661,7 @@
 "contact_on_file": {
 "held": 0,
 "flag": 450,
-"pass": 357,
+"pass": 353,
 "held_ids": []
 },
 "paid_lookup": {
@@ -1674,12 +1673,12 @@
 "approval": {
 "held": 0,
 "flag": 0,
-"pass": 4,
+"pass": 6,
 "held_ids": []
 },
 "hubspot": {
 "held": 0,
-"flag": 1,
+"flag": 3,
 "pass": 3,
 "held_ids": []
 },
@@ -1712,5 +1711,5 @@
 ]
 }
 },
-"built_at": "2026-12-17 13:57 ET"
+"built_at": "2026-12-17 14:42 ET"
 }

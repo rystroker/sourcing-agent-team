@@ -78,6 +78,20 @@ def evaluate(lead, ctx):
         out["address"] = ("pass", txt) if kind == "street" else ("pass", "coordinates only: " + txt) if kind == "coords" else \
             ("pass", "no house number: confirm the site with the builder (" + txt + ")") if kind == "nohouse" else \
             ("held", "no location on record (no street address or lat/long; returns when Keenan adds one)")
+        if out["address"][0] == "pass" and ctx.get("address_flags"):
+            out["address"] = ("pass", out["address"][1] + " · FLAG " + "; ".join(ctx["address_flags"]))
+    # D-063 (Ryan, 2026-12-17, "stop the deed search, use lat/long for loan and parcel checks"; "A"): a row located only by
+    # coordinates, or whose address is not at the site, takes the Loan and Parcel results read on a map area around its
+    # lat/long (verify_queue AREA_COLS) in place of D-051's flagged "no address" pass
+    ar = ctx.get("area")
+    if ar and "address" in out and out["address"][0] == "pass" and \
+            (out["address"][1].startswith("coordinates only") or "address not at site" in out["address"][1]):
+        lr = (ar.get("loan") or "").upper()
+        out["not_financed"] = ("held", "map area: open construction loans cover the lots") if lr == "LOAN IN PLACE" else \
+            ("pass", f"map area: loan check {lr}") if lr in ("CLEAR", "NO DATA") else ("flag", f"map area: loan check {lr.lower() or 'not run'}")
+        if ar.get("theirs"):
+            t_r, t_w = ar["theirs"]
+            out["theirs"] = (_map(t_r, shadow=not ctx.get("theirs_holds")), "map area: " + t_w)
     w, wwhy = ctx.get("web") or ("wait", "web check not run")
     if out["homebuilder"][0] != "held":   # web presence is a check inside gate 2
         if w == "hold":
@@ -317,6 +331,30 @@ def site_locations(date):
     return out
 
 
+def address_flags(site_lat, site_lon, county, f):
+    """D-059 (Ryan, 2026-12-17, "A: Yes, flag both"): flags only, never a hold. f = the lead's Verify facts row (parcel pull).
+    'address not at site' when the matched parcel sits over max_m from the Signal Explorer lat/long; 'wrong county' when the
+    parcel's county is not the lead's. Blank when the parcel was not read or carries no coordinates."""
+    import math
+    out = []
+    try:
+        pa, po, la, lo = float(f.get("parcel_lat")), float(f.get("parcel_lon")), float(site_lat), float(site_lon)
+        r = math.radians
+        d = 2 * 6371000 * math.asin(math.sqrt(math.sin(r(la - pa) / 2) ** 2 + math.cos(r(pa)) * math.cos(r(la)) * math.sin(r(lo - po) / 2) ** 2))
+        if d > GE.get("address_validation", {}).get("max_m", 300):
+            out.append(f"address not at site: the parcel is {d / 1000:.1f} km from the site's lat/long (loan and parcel use the map area)")
+    except (TypeError, ValueError):
+        pass
+    pc, lc = norm_county(f.get("parcel_county")), norm_county(county)
+    if pc and lc and pc != lc:
+        out.append(f"wrong county: parcel in {f.get('parcel_county')}, lead in {county}")
+    return out
+
+
+def norm_county(c):
+    return re.sub(r"\s+county$", "", str(c or "").strip().lower().split("|")[0]).strip()
+
+
 def best_location(*vals):
     """The best of several (address, lat, lon) sources: a street address first, then coordinates."""
     ks = [location(*v) for v in vals if v]
@@ -489,6 +527,12 @@ def run(date, write=True):
         ctx["entity_names"] = [cx.get("builder_entity", ""), cx.get("land_deed_buyer", ""), cx.get("plat_pdf_owner", "") or r.get("plat_owner", "")]
         ctx["location"] = best_location((x.get("address") or r.get("address", ""), "", ""), (cx.get("address", ""), cx.get("lat", ""), cx.get("lon", "")))
         f_ = FS.get(x["id"]) or {}
+        ctx["address_flags"] = address_flags(cx.get("lat", ""), cx.get("lon", ""), cx.get("county") or x.get("county", ""), f_)
+        if (f_.get("area_checked_on") or "").strip():   # D-063: the map-area facts
+            f2 = dict(f_, parcel_match="exact", owner_name=f_.get("area_owner", ""), owner_type=f_.get("area_owner_type", ""),
+                      owner_entity_id="", owner_people="", owner_since="", checked_on=f_["area_checked_on"])
+            th = VR.theirs(x, f2, VR.tie_inputs(x, f2, date))[:2] if (f_.get("area_owner") or "").strip() not in ("", "none") else None
+            ctx["area"] = {"loan": f_.get("area_loan_result", ""), "theirs": th}
         same = bool(r) and f_.get("fingerprint") == VQ.fingerprint(r)   # the research ran on this filing as it stands
         ctx["builder_researched"] = same and bool((f_.get("builder_role") or "").strip())
         ctx["lots_researched"] = same and bool((f_.get("lots_checked_on") or "").strip())
@@ -591,6 +635,16 @@ def self_test():
     assert location("no house number", "", "")[0] == "none" and location("no address on record", "", "")[0] == "none"
     assert location("Mason RD, Richmond (no house number)", "", "")[0] == "nohouse" and location("near 221 Bishop Blvd", "", "")[0] == "nohouse"
     assert evaluate(P(), C(contact="phone", location=("nohouse", "Mason Rd")))[0]["address"][1].startswith("no house number"), "passes, flagged"
+    fl = address_flags("35.0", "-80.0", "Mecklenburg", {"parcel_lat": "35.05", "parcel_lon": "-80.0", "parcel_county": "Union County"})
+    assert len(fl) == 2 and fl[0].startswith("address not at site") and fl[1].startswith("wrong county"), fl
+    assert address_flags("35.0", "-80.0", "Union", {"parcel_lat": "35.001", "parcel_lon": "-80.0", "parcel_county": "Union County"}) == []
+    o_, s_ = evaluate(P(), C(contact="phone", location=("street", "1 Main St"), address_flags=fl))
+    assert s_ == "your approval" and "FLAG address not at site" in o_["address"][1], "D-059: a flag, never a hold"
+    co = C(contact="phone", location=("coords", "35.1, -80.2"))
+    assert evaluate(P(), dict(co, area={"loan": "LOAN IN PLACE", "theirs": None}))[1] == "held: not_financed", "D-063: map-area loan in place holds"
+    o_, s_ = evaluate(P(), dict(co, area={"loan": "CLEAR", "theirs": ("pass", "parcel owner X is the builder (name)")}))
+    assert s_ == "your approval" and o_["not_financed"][1].startswith("map area") and o_["theirs"][1].startswith("map area")
+    assert evaluate(P(), dict(C(contact="phone", location=("street", "1 Main St")), area={"loan": "LOAN IN PLACE"}))[1] == "your approval", "street rows keep their own checks"
     assert evaluate(P(), C(contact="phone", location=("none", "")))[1] == "held: address", "D-057: no location on record = held"
     o_, s_ = evaluate(P(), C(contact="phone", location=("coords", "35.10000, -80.20000")))
     assert s_ == "your approval" and o_["address"][1].startswith("coordinates only"), "lat/long only passes, labeled"
@@ -640,7 +694,7 @@ def self_test():
     st = pl_lead({**row, "stage": "Stalled"}, {"status": "dropped", "drop_reason": "outside_lot_band", "drop_detail": "3 lots", "lots_n": "3"},
                  dt.date(2026, 12, 16), {})
     assert st["gates"]["timely"]["why"] == "stalled on the county record" and st["gates"]["project"]["result"] == "fail"
-    print("gates self-test: 32 passed")
+    print("gates self-test: 38 passed")
 
 
 def main():
