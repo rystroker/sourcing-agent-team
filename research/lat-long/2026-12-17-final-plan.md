@@ -190,5 +190,5 @@ Dropped from earlier rooms' lists: red flag (room 2 decision 4), lot bankers (ro
 ## Go/no-go G2 result (2026-12-17): NO-GO
 Deed sweep on the 44 untested "Entity named" holds (runs/2026-12-17/dryruns/entity-named-deeds/results.csv):
 2 name a company on a site deed (both Lennar Carolinas LLC, a national builder: Shaw Ridge III, Courtyards at Oak
-Grove II), 21 no company tied to the site, 21 no location at all (now held at the Address gate, D-058). Target was
+Grove II), 28 no company tied to the site, 14 no location at all (now held at the Address gate, D-058). Target was
 ≥ 11 of 44. Median 2 calls per searched lead. Chunks 5–7 (build the sweep for gate 0) are not started.
