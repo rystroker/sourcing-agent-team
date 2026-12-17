@@ -14,6 +14,11 @@ Hard rules: never contact anyone; HubSpot read-only here (no writes); never chan
 ## 0. Anything to do? Take the lock
 - `ArtifactData` `list` on the GTM app, collection `pick_releases`. Work the doc named in the task text, plus any doc with
   `status == "requested"` (or `running` with `started_at` over 60 minutes ago). None: end at once (no commit, no message).
+- **Run queue first** (Ryan, 2026-12-17, "b"; `reference/run-queue.md`): `ArtifactData` `list` GTM `run_queue` with
+  `out_dir`, then `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --start --kind pick --key "<the doc's builders, comma-joined>"
+  --job "pick:<doc id>" --fired-by "Pick release doc <doc id>"`. Make exactly the `writes` it prints (`batch`, pinned). **TAKE**: go on.
+  **QUEUE**: leave the doc `requested`; end with "PICK RELEASE QUEUED behind <holder>". **DUPLICATE**: set the doc `done`, `result: "same builders as <job>: nothing new"`; end. A refused pinned write = another run won: list again and repeat once;
+  refused again = treat as QUEUE.
 - **Lock:** `update` the newest such doc with `if_version` = the version read: `status: "running"`, `run`: this session's
   id, `started_at` (`date -u +%Y-%m-%dT%H:%M:%SZ`). A failed pinned write = another run has it: stop. Older waiting docs
   are covered by this run; mark them `done` with `result: "covered by <doc id>"` at the end.
@@ -53,3 +58,9 @@ Hard rules: never contact anyone; HubSpot read-only here (no writes); never chan
 - Doc: `status: "done"`, `done_at`, `result`: one line, e.g. "Loaded 4 to Rough (Ben 2, Mike 2), 1 to Mike's My Engaged
   Builders, 1 skipped (Disqualified)". The Allocation tab shows it under the Release button.
 - End with that line and the versions.
+
+## Last: release the run queue (every ending, a stop included)
+`ArtifactData` `list` GTM `run_queue` (`out_dir`); `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --finish
+--job "pick:<doc id>" --status done|blocked --result "<the doc's result line>"`; make its `writes` (pinned). If it names a next job, do what
+its `say` line prints (`fire_trigger` with that text, or `send_message` the main trunk for a merge). A run left holding
+the lock blocks every other run for 60 minutes.

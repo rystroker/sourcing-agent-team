@@ -1,0 +1,9 @@
+{
+  "triggers": {
+    "refresh": "trig_01AbJ6UQjejX8V39C2uUwanK",
+    "release": "trig_01PX8Ri9rQxuCCpvc3YueEqq",
+    "pick": "trig_01XAsJPmPXWWcewEzFmX1Ztg"
+  },
+  "merge": "send_message to the main trunk (session_0126ACQhn3PHD5szN9Ce9TQH)",
+  "why": "Ryan, 2026-12-17 (\"b\"): one run queue, one lock. The run that releases the lock starts the next queued job: fire_trigger with the job's own task text, or for a merge, send_message to the main trunk."
+}

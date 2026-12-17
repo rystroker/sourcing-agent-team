@@ -40,6 +40,8 @@ Data refresh or landed on branches. Three rules, D-060 to D-062:
   session (`.claude/guardrails.json` "main_writers"). The main trunk runs `python3 -I scripts/merge_desk.py <branches>`
   and merges what it says MERGE NOW: in the 15 minutes before the 11:37 AM and 3:37 PM Data refresh, or after the
   5:37 PM one. Release branches and urgent data fixes (a stopped publish, a wrong number live) merge any time.
+  Before merging, the main trunk takes the run queue lock (`scripts/run_queue.py --start --kind merge --job merge:<HHMM>`,
+  `reference/run-queue.md`) and releases it after the push, so no Data refresh or release builds from a main that moves under it.
 - **One decision desk (D-061).** Threads do not ask Ryan questions. They send them to the main trunk, which puts them on
   one slate ("Decisions waiting", in the dashboard and its reply to Ryan), each in his format, one at a time.
 - **Rep screens change once a day (D-062).** A change to a rep-facing file (list in "main_writers" "rep_facing") merges

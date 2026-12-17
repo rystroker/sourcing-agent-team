@@ -20,6 +20,11 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
 - `ArtifactData` `list` on the GTM app, collection `loan_requests`. Work docs with `kind == "release"` and `status ==
   "requested"` (or `running` with `started_at` over 60 minutes ago). The doc id in the task's text goes first. None: end at
   once: no other tool calls, no commit, no message.
+- **Run queue first** (Ryan, 2026-12-17, "b"; `reference/run-queue.md`): `ArtifactData` `list` GTM `run_queue` with
+  `out_dir`, then `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --start --kind release --key "<the doc's ids, comma-joined>"
+  --job "release:<doc id>" --fired-by "Release doc <doc id>"`. Make exactly the `writes` it prints (`batch`, pinned). **TAKE**: go on.
+  **QUEUE**: leave the doc `requested`; end with "RELEASE QUEUED behind <holder>" (the holder starts this run when it ends). **DUPLICATE**: set the doc `done`, `result: "same leads as <job>: nothing new"`; end. A refused pinned write = another run won: list again and repeat once;
+  refused again = treat as QUEUE.
 - **Lock:** `ArtifactData` `update` the doc with `if_version` = the version you read: `status: "running"`, `run`: this
   session's id, `started_at` (clock: `date -u +%Y-%m-%dT%H:%M:%SZ`). If the pinned write fails, another run has it: stop.
 
@@ -98,3 +103,9 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
   "6 to Allocation · 2 need HubSpot (1 waiting on Ron 17, 1 for Ryan: duplicate) · 2 need review (web) · 1 needs a contact · 1 stays (loan in place)",
   and `results`: {lead id: one short line} from `runs/<today>/radar-loaded.json`. Any step that stopped the run:
   `status: "blocked"`, `result` naming it.
+
+## Last: release the run queue (every ending, a stop included)
+`ArtifactData` `list` GTM `run_queue` (`out_dir`); `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --finish
+--job "release:<doc id>" --status done|blocked --result "<the doc's result line>"`; make its `writes` (pinned). If it names a next job, do what
+its `say` line prints (`fire_trigger` with that text, or `send_message` the main trunk for a merge). A run left holding
+the lock blocks every other run for 60 minutes.

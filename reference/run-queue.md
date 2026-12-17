@@ -30,6 +30,6 @@ health run (scheduled) ──► run_queue.py --health ──► OK, or one aler
 | # | What | Status |
 |---|---|---|
 | 1 | `scripts/run_queue.py` (start / finish / health, self-test) and this design | built, on branch `claude/ops-audit` |
-| 2 | Wire step 0 and the last step of data-refresh.md, release.md, pick-release.md; the Release and Pick buttons write a queue job | next |
+| 2 | Step 0 and a last step in data-refresh.md, release.md, pick-release.md; the merge desk takes the lock; the Release button refuses a repeat for the same leads while one runs; next-job triggers in `reference/run-queue.json` | built (the Pick button already skips released picks) |
 | 3 | Health run: one scheduled task replaces the 6:17 publish check and the "verify" reminders; comment sweep becomes event-driven if the comment wake works in cloud sessions (it was refused for the audit page: "mint_needs_approval"), else it moves into the health run | after 2, trigger changes on Ryan's yes |
 | 4 | Chain the morning: the Daily run fires the Source Repoint shadow and the first Data refresh when it finishes | after 3 |
