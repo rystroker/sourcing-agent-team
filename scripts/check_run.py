@@ -1325,8 +1325,26 @@ def check_ledger_table(run, root):
     fp = ONE_HOME["funnel"] or os.path.join(ROOT, "data", "events", "funnel.csv")
     have = {e.get("project_id") for e in csv.DictReader(open(fp, encoding="utf-8"))} if os.path.exists(fp) else set()
     miss = [r for r in csv.DictReader(open(p, encoding="utf-8")) if not any(i in have for i in SE.ledger_ids(r))]
-    return [f"Ledger: {len(miss)} project(s) in the table have no Project Ledger event, e.g. "
-            + "; ".join(f"{r.get('builder')} · {r.get('project')}" for r in miss[:3])] if miss else []
+    bad = [f"Ledger: {len(miss)} project(s) in the table have no Project Ledger event, e.g. "
+           + "; ".join(f"{r.get('builder')} · {r.get('project')}" for r in miss[:3])] if miss else []
+    # each project's gate result today is its newest engine step on the ledger (funnel.qualified, every origin)
+    gp = os.path.join(run, "gates.json")
+    if os.path.exists(gp):
+        last = {}
+        for e in csv.DictReader(open(fp, encoding="utf-8")):
+            if e.get("stage") != "qualified" or not str(e.get("event_id", "")).startswith("qualified:") or e.get("ts", "") > os.path.basename(run.rstrip("/")):
+                continue
+            try:
+                st = (json.loads(e.get("detail") or "{}").get("engine") or {}).get("step")
+            except ValueError:
+                continue
+            if st:
+                last[":".join(e["event_id"].split(":")[1:-2])] = st
+        off = [g for g in json.load(open(gp, encoding="utf-8")).get("rows", []) if last.get(g["id"]) != g.get("step")]
+        if off:
+            bad.append(f"Ledger: {len(off)} gate result(s) today are not the newest on the Project Ledger, e.g. "
+                       + "; ".join(f"{g['id']} ({g.get('step')})" for g in off[:3]))
+    return bad
 
 
 def check_one_resolver(run, root):

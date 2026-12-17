@@ -203,6 +203,9 @@ def qualified(date=None):
             e = _ev(d, x.get("builder"), None, x["id"], "qualified", sig[0], sig[1], actor="script", src=rel, project=x.get("project"))
             if x.get("builder_id"):   # already the registry key (lead_triage resolves it)
                 e["builder_id"], e["project_id"] = x["builder_id"], f"{x['builder_id']}|{x['id']}"
+            if e["builder_id"] in ("", "n:"):   # a filing that names no builder: its own nb: id, as in the table (signal_explorer.ledger_ids)
+                nb = "nb:" + re.sub(r"[^A-Za-z0-9_.:-]", "", x["id"])
+                e["builder_id"], e["project_id"] = nb, f"{nb}|{x['id']}"
             det = {"pattern": x.get("pattern", "")}
             if en:
                 det["engine"] = {"step": en.get("step", ""), "sig": esig, "evidence": en.get("evidence", {})}
@@ -210,6 +213,28 @@ def qualified(date=None):
             # an event carrying the engine's result has its own id: a plain one logged before the engine ran stays as it was
             e["event_id"] = f"qualified:{x['id']}:{d}" + (":e" + hashlib.md5(esig.encode()).hexdigest()[:8] if esig else "")
             e["detail"] = json.dumps(det)
+            out.append(e)
+        # Ryan, 2026-12-17 ("the ledger is the source of truth"): every project's gate result is on the ledger, whatever its
+        # origin. Ranked (cl:) and Projects & land (pl:) rows are not in leads.json, so they ride on their engine row. outcome
+        # is the lifecycle's word for the step (rules/lifecycle.json qualified); detail.engine keeps the exact step
+        import pool as _PL
+        for i, en in E.items():
+            if en.get("origin") not in ("ranked", "projects & land"):
+                continue
+            esig, step = en.get("sig", ""), en.get("step", "")
+            prev = last.get(i)
+            if prev and prev[2] == esig:
+                continue
+            last[i] = ("", "", esig)
+            oc = ("Pool" if step == "Pool" else "Ready" if step == "your approval" else
+                  "Not a fit" if step.startswith("held") else "Checking")
+            e = _ev(d, en.get("builder"), None, "", "qualified", oc, step, actor="script",
+                    src=os.path.relpath(os.path.join(os.path.dirname(p), "gates.json"), ROOT), project=en.get("project"))
+            b = _PL.bid(en.get("builder", ""))
+            e["builder_id"], e["project_id"] = b, f"{b}|{en.get('site_code') or i}"
+            e["rule_version"] = rh
+            e["event_id"] = f"qualified:{i}:{d}:e" + hashlib.md5(esig.encode()).hexdigest()[:8]
+            e["detail"] = json.dumps({"engine": {"step": step, "sig": esig, "evidence": en.get("evidence", {}), "origin": en.get("origin")}})
             out.append(e)
     return out
 
