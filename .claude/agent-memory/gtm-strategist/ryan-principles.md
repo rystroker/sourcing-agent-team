@@ -2434,3 +2434,7 @@ Ryan: "b" (asked: A = combine the scheduled tasks now, then build the queue; B =
 run queue and lock directly). Became reference/run-queue.md and scripts/run_queue.py (chunk 1 of 4): every run that
 writes main, the apps or HubSpot takes one lock in GTM db `run_queue`, queues behind it, refuses duplicates; a health
 run replaces the publish check and verify reminders (chunk 3, trigger changes on his yes).
+
+## 2026-12-17 — Stop the deed search; lat/long for loan and parcel checks (D-063)
+- Ryan (relayed by the Lead Verify Triage thread): "stop the deed search, use lat/long for loan and parcel checks". Asked directly: "A: Yes, use lat/long". Also "A: Yes, re-read now" to backfilling the 107 matched parcels' lat/long and county for D-059's flags.
+- Became: D-063; coordinates-only and address-not-at-site rows get map-area loan and parcel checks once the area facts land. Branch `claude/address-validation`, handed to the main trunk to merge (D-060).
