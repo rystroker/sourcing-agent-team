@@ -1,5 +1,5 @@
 # query: C3 mike [pulled 2026-12-16]
-# footer: Showing 3 of 49 total results. [2026-12-16 15:0x ET mid-day refresh: re-pulled live] [2026-12-17 morning run: re-pulled live, unchanged]
+# footer: Showing 3 of 49 total results. [2026-12-16 15:0x ET mid-day refresh: re-pulled live] [2026-12-17 morning run: re-pulled live, unchanged] [2026-12-17 data-refresh run: tail from 2026-12-14 re-pulled live]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
 Jordan Homes	123801979748	2026-12-16	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
 Giddens Homes	123782019653	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
