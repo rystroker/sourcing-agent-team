@@ -7,13 +7,13 @@
   "Keenan's sheet data": 55,
   "A rule change (Ryan)": 161,
   "Research a thread can do": 56,
-  "Nothing: correctly held": 536
+  "Stays held": 536
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
   "ryan": "A rule change (Ryan)",
   "research": "Research a thread can do",
-  "none": "Nothing: correctly held"
+  "none": "Stays held"
  },
  "sections": [
   {

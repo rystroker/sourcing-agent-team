@@ -588,7 +588,7 @@ HX_CSS = ("#sx-held .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-held tab
           "#sx-held tr.hx-g{cursor:pointer}#sx-held tr.hx-g:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}"
           "#sx-held tr.hx-g td.n{font:600 13px var(--mono)}#sx-held .hx-c{display:inline-block;width:14px;color:var(--muted);transition:transform .15s}"
           "#sx-held tr.hx-g[aria-expanded=true] .hx-c{transform:rotate(90deg)}#sx-held td.clr{color:var(--muted)}"
-          "#sx-held tr.hx-in>td{padding:0 0 8px 26px;background:var(--surface)}#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:12.5px}"
+          "#sx-held tr.hx-in>td{padding:0 0 8px 26px;background:var(--surface)}#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
           "#sx-held table.hx-p th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line);position:static}"
           "#sx-held table.hx-p td{padding:4px 8px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
           "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px}")
@@ -609,11 +609,10 @@ def held_table(date):
     chips = ('<button type="button" class="chip" data-who="" aria-pressed="true">All<span class="n" data-wn=""></span></button>'
              + "".join(f'<button type="button" class="chip" data-who="{k}" aria-pressed="false">{e(v)}<span class="n" data-wn="{k}"></span></button>' for k, v in W.items()))
     head = ('<th style="width:30%">Group</th><th class="num" style="width:8%">Projects</th>'
-            '<th style="width:40%">What clears it</th><th style="width:22%">Who can clear it</th>')
-    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2>Held</h2>'
-            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Who can clear it">' + chips + '</div>'
-            f'<span class="hint">Every project that did not reach the Allocation Pool, grouped by the gate that holds it and the shared reason '
-            f'(gate engine, runs/{e(date)}/gates.json). Fix a whole group, never one builder · click a group to see its projects</span></div>'
+            '<th style="width:40%">What clears it</th><th style="width:22%">Next step</th>')
+    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project that did not reach the Allocation Pool, grouped by the gate that holds it and the shared reason. Fix a whole group, never one builder.">Held at a gate</h2>'
+            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Next step">' + chips + '</div>'
+            '<span class="hint">Click a group to see its projects.</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="hx-b"></tbody></table></div></section>'
             '<script>(()=>{const G=' + json.dumps(G, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
             + ';const W=' + json.dumps(W) + ';'
@@ -621,7 +620,7 @@ def held_table(date):
             'let mk="",who="";const open=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
             'const wc=k=>k==="ryan"?"age-3":k==="keenan"?"hs-new":k==="research"?"hs-unc":"";'
             'function rows(g){const t=(q&&q.value||"").trim().toLowerCase();return g[4].filter(r=>(!mk||r[2]===mk)&&(!t||(r[0]+" "+r[1]).toLowerCase().includes(t)))}'
-            'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g)})).filter(x=>x.r.length);'
+            'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g),u:new Set(g[4].map(y=>y[6])).size===1})).filter(x=>x.r.length);'
             'const wn={"":0};V.forEach(x=>{wn[x.g[3]]=(wn[x.g[3]]||0)+x.r.length;wn[""]+=x.r.length});'
             'document.querySelectorAll("#sx-held [data-wn]").forEach(s=>s.textContent=wn[s.dataset.wn]||0);'
             'const S=V.filter(x=>!who||x.g[3]===who);let h="",gate="",tot=0;'
@@ -629,8 +628,8 @@ def held_table(date):
             'S.forEach(x=>{const g=x.g;tot+=x.r.length;if(g[0]!==gate){gate=g[0];h+=`<tr class="hx-gate"><td colspan="4">${E(gate)} · ${gt[gate]} held</td></tr>`}'
             'const o=open.has(x.i);h+=`<tr class="hx-g" data-i="${x.i}" tabindex="0" aria-expanded="${o}"><td><span class="hx-c">▸</span> ${E(g[1])}</td><td class="num n">${x.r.length}</td>'
             '<td class="clr">${E(g[2])}</td><td><span class="pill ${wc(g[3])}">${E(W[g[3]]||g[3])}</span></td></tr>`;'
-            'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Filed</th><th>Rep status</th><th>Reason (gate engine)</th></tr></thead><tbody>${'
-            'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4])}</td><td>${E(r[5]||"Never with a rep")}</td><td title="${E(r[6])}">${E(r[6])}</td></tr>`).join("")}</tbody></table></td></tr>`});'
+            'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}</tr></thead><tbody>${'
+            'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}</tr>`).join("")}</tbody></table></td></tr>`});'
             'n.textContent=tot+" projects · "+S.length+" groups";'
             'b.innerHTML=h||`<tr class="none"><td colspan="4">No held project matches these filters.</td></tr>`}'
             'b.addEventListener("click",ev=>{const r=ev.target.closest("tr.hx-g");if(!r)return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);draw()});'

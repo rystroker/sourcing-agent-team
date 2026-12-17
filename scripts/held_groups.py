@@ -22,7 +22,7 @@ GATE = [("entity_named", "Entity named"), ("timely", "Timely"), ("homebuilder", 
 
 # Who can clear a group (Ryan's brief, 2026-12-17)
 WHO = {"keenan": "Keenan's sheet data", "ryan": "A rule change (Ryan)", "research": "Research a thread can do",
-       "none": "Nothing: correctly held"}
+       "none": "Stays held"}
 
 # (gate, regex on the engine's "why", group label, what clears it, who). First match wins; order matters.
 PATTERNS = [
