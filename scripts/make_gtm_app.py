@@ -597,6 +597,17 @@ def signal_radar_page(date):
 
 
 GTM_CSS = """
+.fb h3{font:600 15px var(--f-head);margin:0 0 8px}.fb h3 small{font:400 13px var(--f-body);color:var(--muted)}
+.fb-note{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:15px;border:2px solid}
+.fb-note .ic{font-size:26px;line-height:1}.fb-note.sug{background:color-mix(in srgb,var(--warn) 16%,var(--panel));border-color:var(--warn)}.fb-note.sug .ic{color:var(--warn)}
+.fb-note.wat{background:color-mix(in srgb,var(--accent) 10%,var(--panel));border-color:var(--accent)}.fb-note.wat .ic{color:var(--accent)}
+.fb-note.ok{background:color-mix(in srgb,var(--ok) 12%,var(--panel));border-color:var(--ok)}.fb-note.ok .ic{color:var(--ok)}
+.fb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px}@media(max-width:900px){.fb-grid{grid-template-columns:minmax(0,1fr)}}
+.fb-set{display:flex;flex-direction:column;gap:8px}.fb-set button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;min-height:44px}
+.fb-set button[aria-checked=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}.fb-set button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb-set small{color:var(--muted);font-size:12.5px}.fb-set .m{font-size:12.5px;color:var(--muted)}.fb-set .m b{color:var(--fg)}
+.fb .fl{display:inline-block;border-radius:6px;padding:0 6px;font-weight:600;font-size:12.5px}.fb .fl.y{background:color-mix(in srgb,var(--ok) 18%,transparent)}.fb .fl.n{background:color-mix(in srgb,var(--bad) 16%,transparent)}.fb .fl.u{background:var(--line)}
+.fb .ag{font-weight:600;font-size:12.5px}.fb .ag.y{color:var(--ok)}.fb .ag.n{color:var(--bad)}
 body{--bg:var(--k-bg);--panel:var(--k-surface);--fg:var(--k-text);--muted:var(--k-text-2);--line:var(--k-border);--accent:var(--k-action);--ok:var(--k-ok);--warn:var(--k-warn);--bad:var(--k-bad);
 --f-body:Inter,system-ui,-apple-system,Segoe UI,sans-serif;--f-head:"Space Grotesk",Inter,system-ui,sans-serif;
 background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body);padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
@@ -893,6 +904,42 @@ def filings_section(date):
             f'<ul>{li}</ul>' + (f'<p class="note"><b>Fix:</b> {e(v.get("fix"))}</p>' if v.get("fix") else "") + '</section>')
 
 
+def feedback_section(date):
+    """Ryan, 2026-12-17: "Keep a running quick check feedback table at the top of the GTM Strategist Tab, next to a dynamic
+    timely gate settings, along with a notification panel that shows a very visual notification when theres been feedback
+    that suggest a settings change". Data: scripts/gate_feedback.py (rules intake.gate_engine.feedback)."""
+    import gate_feedback as GF, gates_page as GP
+    m = GF.load(date)
+    gp = os.path.join(ROOT, "runs", date, "gates.json")
+    G = json.load(open(gp, encoding="utf-8"))["rows"] if os.path.exists(gp) else []
+    codes = [GP._code("timely", (g.get("gates") or {}).get("timely") or {}) for g in G]
+    for s_ in m["settings"]:
+        s_["pass_n"] = sum(1 for c in codes if c not in s_["holds"])
+    D = {k: m[k] for k in ("rows", "labeled", "agree", "today", "suggest", "settings", "min_labels", "min_net")}
+    D["total"], D["watch"] = len(G), [{"builder": r["builder"], "project": r["project"], "label": r["label"], "basis": r["basis"], "gate_why": r["gate_why"]} for r in m["watch"]]
+    js = json.dumps(D, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<section class="card fb" id="gate-feedback" aria-label="Rep feedback on the Timely gate"><h2>Rep feedback → Timely gate</h2>'
+            f'<div class="fb-note" id="fbn" role="status"></div><div class="fb-grid"><div class="fb-l"><h3>Quick check feedback <small id="fbc"></small></h3>'
+            f'<div class="tw"><table><thead><tr><th>Date · rep</th><th>Builder · project</th><th>Rep says</th><th>Gate says (today\'s data)</th><th>Setting <span id="fbs"></span></th></tr></thead>'
+            f'<tbody id="fbt"></tbody></table></div><p class="note">Rep says = from the rep\'s own project and stage answers: timely = right project, stage before building; '
+            f'not timely = not theirs, no project, or building. Gate says = today\'s engine verdict on that project (the verdict on the day it was allocated is not kept yet).</p></div>'
+            f'<div class="fb-r"><h3>Timely gate setting</h3><div class="fb-set" role="radiogroup" aria-label="Timely setting" id="fbset"></div>'
+            f'<p class="note">Pick a setting to see how it grades each rep answer. Choosing here changes nothing live; a change goes through the rules log with your yes.</p></div></div>'
+            f'<script>{{const D={js};let sel=D.today;const e=s=>String(s??"").replace(/[&<>"\']/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}})[c]);'
+            'const lab=D.rows.filter(r=>r.label!=="unclear"&&r.code);'
+            'function note(){const n=document.getElementById("fbn"),S=D.suggest;'
+            'if(S){n.className="fb-note sug";n.innerHTML=`<span class="ic" aria-hidden="true">⚑</span><div><b>Suggested change: Timely → ${e(S.label)}</b><br>Rep feedback agrees with ${S.gain} more answers under ${e(S.label)} than today (${D.agree[S.to]} vs ${D.agree[D.today]} of ${D.labeled}). <a href="https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu">Open Gate Tuning</a></div>`;}'
+            'else if(D.watch.length){n.className="fb-note wat";n.innerHTML=`<span class="ic" aria-hidden="true">●</span><div><b>${D.watch.length} rep answer${D.watch.length>1?"s":""} disagree${D.watch.length>1?"":"s"} with today\'s Timely setting</b>: ${D.watch.map(w=>e(w.builder)+" ("+e(w.basis)+"; gate: "+e(w.gate_why)+")").join("; ")}.<br>Not enough to suggest a change yet: ${D.labeled} of ${D.min_labels} answers needed, and a setting must agree with ${D.min_net} more.</div>`;}'
+            'else{n.className="fb-note ok";n.innerHTML=`<span class="ic" aria-hidden="true">✓</span><div><b>Rep feedback agrees with today\'s Timely setting</b> (${D.labeled} graded answers).</div>`;}}'
+            'function draw(){const st=D.settings.find(s=>s.setting===sel);document.getElementById("fbc").textContent=`${D.rows.length} answers · ${D.labeled} graded`;document.getElementById("fbs").textContent=st.label;'
+            'document.getElementById("fbt").innerHTML=D.rows.map(r=>{const p=r.passes[sel],ok=r.label==="unclear"||p==null?null:(p===(r.label==="timely"));'
+            'return `<tr><td class="d">${e(r.at)} · ${e(r.rep)}</td><td>${e(r.builder)}<br><small>${e(r.project)}</small></td><td><span class="fl ${r.label==="timely"?"y":r.label==="not timely"?"n":"u"}">${e(r.label)}</span><br><small>${e(r.basis)}</small></td>`'
+            '+`<td><small>${e(r.gate_why)}</small></td><td>${p==null?"<small>not graded</small>":(p?"passes":"holds")+(ok===null?"":ok?\' <span class="ag y">✓ agrees</span>\':\' <span class="ag n">✕ disagrees</span>\')}</td></tr>`}).join("");'
+            'document.getElementById("fbset").innerHTML=D.settings.map(s=>`<button type="button" role="radio" aria-checked="${s.setting===sel}" data-fbs="${s.setting}"><b>${s.setting}. ${e(s.label)}${s.setting===D.today&&s.label!=="Today"?" · today":""}</b><small>${e(s.rule)}</small>'
+            '<span class="m"><b>${D.agree[s.setting]}</b> of ${D.labeled} rep answers agree · <b>${s.pass_n}</b> of ${D.total} pass Timely</span></button>`).join("");}'
+            'document.addEventListener("click",ev=>{const b=ev.target.closest("[data-fbs]");if(b){sel=+b.dataset.fbs;draw();}});note();draw();}</script></section>\n')
+
+
 def gtm_page(date):
     import glob
     found = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "gtm-decisions.json")) if x.split(os.sep)[-2] <= date)
@@ -921,7 +968,7 @@ def gtm_page(date):
     rel = os.path.relpath(src, ROOT)
     return (f"<style>{GTM_CSS}</style>\n"
             f'<header class="mhead"><div class="mh-l"><h1>GTM Strategist</h1><p>Ryan’s page, shared with Ron for the HubSpot Implementation list. Lists as of {e(as_of)}{"" if as_of == date else " (not refreshed today)"} ({e(rel)}).</p></div></header>\n'
-            + rough_size_section(date) +
+            + feedback_section(date) + rough_size_section(date) +
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
