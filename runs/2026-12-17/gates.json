@@ -2,65 +2,66 @@
 "date": "2026-12-17",
 "rules_hash": "e2f9721a6f75",
 "mode": "live",
-"leads": 808,
+"leads": 807,
 "steps": {
-"held: timely": 537,
+"held: timely": 536,
 "held: homebuilder": 149,
 "held: entity_named": 63,
 "held: project": 31,
 "your approval": 25,
-"Needs HubSpot": 3
+"Pool": 3
 },
 "by_gate": {
 "entity_named": {
-"pass": 745,
+"pass": 744,
 "held": 63
 },
 "timely": {
 "pass": 271,
-"held": 537
+"held": 536
 },
 "homebuilder": {
 "held": 270,
-"pass": 370,
+"pass": 369,
 "flag": 168
 },
 "project": {
-"pass": 584,
+"pass": 583,
 "held": 212,
 "flag": 12
 },
 "not_financed": {
-"pass": 289,
-"flag": 519
+"pass": 287,
+"flag": 520
 },
 "theirs": {
 "flag": 254,
-"pass": 550,
+"pass": 549,
 "held": 4
 },
 "contact_on_file": {
 "flag": 450,
-"pass": 358
+"pass": 357
 },
 "approval": {
-"n/a": 779,
+"n/a": 778,
 "wait": 25,
 "pass": 4
 },
 "paid_lookup": {
-"n/a": 807,
+"n/a": 806,
 "pass": 1
 },
 "hubspot": {
-"n/a": 804,
-"flag": 4
+"n/a": 803,
+"flag": 1,
+"pass": 3
 },
 "owner_set": {
-"n/a": 808
+"n/a": 807
 },
 "enrolled": {
-"n/a": 808
+"n/a": 807
 }
 },
 "diffs": {
@@ -2107,11 +2108,10 @@
 "id": "pi:10314658",
 "builder": "Risewell Homes",
 "project": "The Canopies Sec 6",
-"step": "Needs HubSpot",
-"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
 "evidence": {
-"theirs": "parcel owner MARCIO FERREIRA not tied to the builder",
-"hubspot": "Needs HubSpot: lead"
+"theirs": "parcel owner MARCIO FERREIRA not tied to the builder"
 },
 "gates": {
 "entity_named": {
@@ -2151,8 +2151,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -2170,11 +2170,10 @@
 "id": "pi:10314669",
 "builder": "Gracepoint Homes",
 "project": "Kresston Sec 14",
-"step": "Needs HubSpot",
-"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
 "evidence": {
-"theirs": "parcel owner SUSANA SALAZAR not tied to the builder",
-"hubspot": "Needs HubSpot: lead"
+"theirs": "parcel owner SUSANA SALAZAR not tied to the builder"
 },
 "gates": {
 "entity_named": {
@@ -2214,8 +2213,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -8688,11 +8687,10 @@
 "id": "pi:1456664",
 "builder": "Rockhaven Homes",
 "project": "Etowah Landing Phase 3",
-"step": "Needs HubSpot",
-"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ approval+ paid_lookup- hubspot+ owner_set- enrolled-",
 "evidence": {
-"theirs": "parcel owner ETOWAH LANDING INC not tied to the builder",
-"hubspot": "Needs HubSpot: lead"
+"theirs": "parcel owner ETOWAH LANDING INC not tied to the builder"
 },
 "gates": {
 "entity_named": {
@@ -8732,8 +8730,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -20268,6 +20266,77 @@
 },
 "origin": "lead",
 "approved_at": ""
+},
+{
+"id": "pl:S-13117-00112|Rockhaven Homes",
+"builder": "Rockhaven Homes",
+"project": "Etowah Landing Ph 1a",
+"step": "held: timely",
+"sig": "entity_named+ timelyx homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "S-13117-00112",
+"metro": "Atlanta",
+"lots": 91,
+"rank": "",
+"company_id": "31367822616",
+"approved_at": "",
+"county": "Forsyth",
+"type": "Project (subdivided)",
+"prioritizer": "candidate",
+"evidence": {
+"timely": "no date on record",
+"not_financed": "loan screen not run (it runs in the call window)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Rockhaven Homes"
+},
+"timely": {
+"result": "held",
+"why": "no date on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "91 lots"
+},
+"not_financed": {
+"result": "flag",
+"why": "loan screen not run (it runs in the call window)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
 },
 {
 "id": "pl:S-48491-00134|GFO Home",
@@ -37428,6 +37497,77 @@
 }
 },
 {
+"id": "pl:S-48339-00082|Gracepoint Homes",
+"builder": "Gracepoint Homes",
+"project": "Kresston",
+"step": "held: timely",
+"sig": "entity_named+ timelyx homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "S-48339-00082",
+"metro": "Houston",
+"lots": 24,
+"rank": "",
+"company_id": "35147584072",
+"approved_at": "",
+"county": "Montgomery",
+"type": "Project (subdivided)",
+"prioritizer": "candidate",
+"evidence": {
+"timely": "already building (not prioritized)",
+"not_financed": "loan screen not run (it runs in the call window)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Gracepoint Homes"
+},
+"timely": {
+"result": "held",
+"why": "already building (not prioritized)"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "24 lots"
+},
+"not_financed": {
+"result": "flag",
+"why": "loan screen not run (it runs in the call window)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
 "id": "pl:S-48339-00162|First America Homes",
 "builder": "First America Homes",
 "project": "Lexington Heights",
@@ -40767,73 +40907,6 @@
 }
 },
 {
-"id": "cl:S-48339-00082|Gracepoint Homes",
-"builder": "Gracepoint Homes",
-"project": "Kresston",
-"step": "held: timely",
-"sig": "entity_named+ timelyx homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-48339-00082",
-"metro": "Houston",
-"lots": 24,
-"rank": "45",
-"company_id": "35147584072",
-"approved_at": "",
-"evidence": {
-"timely": "call window: infill (infill: no filing in its window)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Gracepoint Homes"
-},
-"timely": {
-"result": "held",
-"why": "call window: infill (infill: no filing in its window)"
-},
-"homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
-},
-"project": {
-"result": "pass",
-"why": "24 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan screen: no site-tied loan"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at timely"
-},
-"approval": {
-"result": "n/a",
-"why": "held at timely"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-}
-},
-{
 "id": "cl:P-37119-00120|JR Homes",
 "builder": "JR Homes",
 "project": "McKee Road Subdivision",
@@ -41611,73 +41684,6 @@
 "not_financed": {
 "result": "flag",
 "why": "loan screen: unsure"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at timely"
-},
-"approval": {
-"result": "n/a",
-"why": "held at timely"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-}
-},
-{
-"id": "cl:S-48491-00258|Risewell Homes",
-"builder": "Risewell Homes",
-"project": "Bluffview",
-"step": "held: timely",
-"sig": "entity_named+ timelyx homebuilder+ project+ not_financed+ theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-48491-00258",
-"metro": "Austin",
-"lots": 20,
-"rank": "62",
-"company_id": "31357608234",
-"approved_at": "",
-"evidence": {
-"timely": "call window: infill (infill: no filing in its window)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Risewell Homes"
-},
-"timely": {
-"result": "held",
-"why": "call window: infill (infill: no filing in its window)"
-},
-"homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
-},
-"project": {
-"result": "pass",
-"why": "20 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan screen: no site-tied loan"
 },
 "theirs": {
 "result": "pass",
@@ -47330,74 +47336,6 @@
 "project": {
 "result": "pass",
 "why": "5 lots"
-},
-"not_financed": {
-"result": "flag",
-"why": "loan screen not run"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at timely"
-},
-"approval": {
-"result": "n/a",
-"why": "held at timely"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-}
-},
-{
-"id": "cl:S-13117-00112|Rockhaven Homes",
-"builder": "Rockhaven Homes",
-"project": "Etowah Landing Ph 1a",
-"step": "held: timely",
-"sig": "entity_named+ timelyx homebuilder+ project+ not_financed? theirs+ contact_on_file+ approval- paid_lookup- hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-13117-00112",
-"metro": "Atlanta",
-"lots": 91,
-"rank": "",
-"company_id": "31367822616",
-"approved_at": "",
-"evidence": {
-"timely": "call window: not in a window",
-"not_financed": "loan screen not run"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Rockhaven Homes"
-},
-"timely": {
-"result": "held",
-"why": "call window: not in a window"
-},
-"homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
-},
-"project": {
-"result": "pass",
-"why": "91 lots"
 },
 "not_financed": {
 "result": "flag",
@@ -55052,7 +54990,7 @@
 "site_code": "S-37119-00746",
 "metro": "Charlotte",
 "lots": 53,
-"rank": "31",
+"rank": "34",
 "company_id": "17254256248",
 "approved_at": "",
 "evidence": {},
