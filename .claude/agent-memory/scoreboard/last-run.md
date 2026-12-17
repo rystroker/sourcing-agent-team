@@ -32,3 +32,5 @@ Update: 2026-12-15 mid-day refresh (11:30 ET build; requested full refresh befor
 Update: last run **2026-12-16** (Tuesday, unattended cloud run; previous 2026-12-15; not committed). WSTART 2026-10-19, CSTART 2026-11-30. cp -r 12-15 raw, tails from 2026-12-11, ARM list 56 ids reused (all covered by cadence-arms/rough-state).
 
 Update: 2026-12-16 afternoon refresh (15:07 ET build; requested mid-day re-run, not committed). Tails from 12-13/14 re-pulled, Ben B4 gained Family Building Company (already emailed in June, not new). EM Dec Michael 36, Ben 31.
+
+Update: 2026-12-17 mid-day refresh (11:42 ET build; requested re-run, not committed). Tails from 12-14 re-pulled; ARM ids unchanged (57); B footers unchanged. Helper pattern: scratchpad merge.py (drop rows >= cutoff, append live).
