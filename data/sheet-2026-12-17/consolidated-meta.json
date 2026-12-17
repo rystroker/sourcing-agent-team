@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-14",
+ "rows": 634,
+ "columns": 108,
+ "source": "recent_signal_leads_2026-12-14_loancheck.csv",
+ "tab": "consolidated projects list",
+ "tab_rows": 652,
+ "duplicates_merged": 18,
+ "left_out": "contact phones and emails, site outline"
+}
