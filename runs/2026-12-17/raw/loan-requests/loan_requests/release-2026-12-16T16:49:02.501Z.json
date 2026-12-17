@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-16T16:49:02.501Z",
+  "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+  "done_at": "2026-12-16T16:52:40Z",
+  "group": "Release",
+  "group_by": "Release",
+  "ids": [
+    "x80e4cc841e",
+    "pi_raleigh:484340",
+    "pi:1454240",
+    "pi:1451165",
+    "pi_raleigh:484100"
+  ],
+  "kind": "release",
+  "result": "1 to Allocation · 4 stay on the Radar (no lots on record; buy box is 5+) · pushed to branch release/2026-12-16, not main",
+  "results": {
+    "pi:1451165": "Radar: web pass, loan CLEAR, but no lots on record (buy box is 5+): not loaded",
+    "pi:1454240": "Radar: web pass, loan CLEAR, but no lots on record (buy box is 5+): not loaded",
+    "pi_raleigh:484100": "Radar: web pass, loan CLEAR, but no lots on record (buy box is 5+): not loaded",
+    "pi_raleigh:484340": "Radar: web pass, loan CLEAR, but no lots on record (buy box is 5+): not loaded",
+    "x80e4cc841e": "Allocation: HubSpot Lead 615236986120 created and read back (company 39090660132); loan NO ADDRESS"
+  },
+  "run": "session_0126ACQks1cMVnHHjvE7KBzT",
+  "started_at": "2026-12-16T16:49:22Z",
+  "status": "done"
+}
