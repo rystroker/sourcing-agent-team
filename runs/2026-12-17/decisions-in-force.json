@@ -363,10 +363,6 @@
    "line": "No deed sweep for Entity named (2 of 44 held leads named a company, both Lennar). Rows whose Address gate reads 'coordinates only' or 'address not at site' get the Loan check (gate 4) and Parcel owner (gate 5) run on a map area around the Signal Explorer lat/long, instead of passing flagged 'NO ADDRESS' (D-051). D-051's flagged pass ends for them once the area facts land (recorder: Lead Verify Triage thread; gates.py reads area_* facts). (D-063)"
   },
   {
-   "id": "D-065",
-   "line": "A held project with a lot purchase, home permit or loan on Keenan's county record in the last 12 months passes Timely as 'active on the county record' instead of stalled, plat too old, past the window or no date (rules intake.gate_engine.timely_activity: days 365, fields latest_lot_purchase_on, site_latest_home_permit_on, latest_loan_on); it then faces the loan screen and the other gates. Already building, land-only and infill holds are unchanged. A row with no date reads the sheet's own plat_recorded_on when the plat-date file has none. Adds activity as a Timely signal beside the plat date (the plat date still dates the window, Ryan 2026-11-29/30). Dry run 2026-12-17: 80 Projects & land projects newly pass Timely (51 to the loan screen, 25 then held at Project, 4 at Homebuilder); runs/2026-12-17/dryruns/held-triage-panel/missing-data.md (D-065)"
-  },
-  {
    "id": "D-064",
    "line": "A Project submission (= a 'deal sourced' in the 2027 budget model) is a project whose rep has filled six AveOS (AOS) Project Summary fields, the minimum Gavin needs to share it with capital: market (MSA / submarket), product (home type), number of units, loan purpose, requested loan amount, requested close date. The MVP goal is output sized from the 2027 plan: 540 in FY2027 (20 a month Q1-27, 45 Q2, 55 Q3, 60 Q4; about 10 per effective sourcer a month). Until the count reads AOS, HubSpot's New Submission stage stays the count (D-064)"
   },
@@ -393,6 +389,14 @@
   {
    "id": "D-071",
    "line": "A rep's Quick check answer 'Self-funded' keeps the project a live lead everywhere: it stays in Active Projects on My Engaged Builders and still passes the rep-confirmed Address rule (D-069). Only 'Yes, lined up' rules financing out (D-071)"
+  },
+  {
+   "id": "D-072",
+   "line": "A project whose loan check is UNCLEAR (a loan found on or near the site, type unreadable) passes the loan gate flagged and reaches Ready for your approval with an 'UNCLEAR' flag; the rep asks about financing on the call. LOAN INTEL also passes flagged. Neither buys a paid contact lookup (unlock_loan_results unchanged). (D-072)"
+  },
+  {
+   "id": "D-073",
+   "line": "Timely reads only filing dates: the plat, plan or deed filing (and the sheet's own plat date when the plat-date file has none). Recent county activity (lot purchase, home permit, loan) no longer passes Timely (timely_activity.fields empty). Undoes D-065 (D-073)"
   }
  ]
 }
