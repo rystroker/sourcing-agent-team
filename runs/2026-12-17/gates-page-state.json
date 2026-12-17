@@ -1,6 +1,6 @@
 {
 "date": "2026-12-17",
-"rules_hash": "64bc7621f55e",
+"rules_hash": "021aeecf37cc",
 "gates": {
 "entity_named": {
 "held": 63,
@@ -1712,5 +1712,5 @@
 ]
 }
 },
-"built_at": "2026-12-17 13:57 ET"
+"built_at": "2026-12-17 14:03 ET"
 }

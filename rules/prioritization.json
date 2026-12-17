@@ -1151,6 +1151,10 @@
     ],
     "suggest_min_labels": 5,
     "suggest_min_net": 2
+   },
+   "address_validation": {
+    "max_m": 300,
+    "flags_only": true
    }
   },
   "builder_evidence": {

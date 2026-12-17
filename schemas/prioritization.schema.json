@@ -2511,6 +2511,24 @@
          "minimum": 1
         }
        }
+      },
+      "address_validation": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "max_m",
+        "flags_only"
+       ],
+       "properties": {
+        "max_m": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "flags_only": {
+         "type": "boolean",
+         "const": true
+        }
+       }
       }
      }
     },
