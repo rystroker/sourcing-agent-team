@@ -34,7 +34,11 @@ Hard rules: never contact anyone; HubSpot read-only here (no writes); never chan
    (re-applies picks loaded earlier today, then the new ones; a rep-owned engaged builder goes to My Engaged Builders).
 5. `ArtifactData` `batch` on GTM `picks`: `loaded_at` (now) on each newly loaded pick, pinned to the version read;
    `skip_reason` on each one refused, as load_picks printed it.
-6. `python3 -I scripts/funnel.py --sync --date <today>`.
+6. Rebuild the triage list, so a loaded builder's filings attach to its record instead of staying on triage (Ryan,
+   2026-12-17: release `pr_20261217185501` was blocked by check_run "triage" on 4 filings of 3 just-loaded builders):
+   `python3 -I scripts/lead_triage.py --snap <snap in runs/<today>/lead-triage.json> --date <today>`, then
+   `python3 -I scripts/leads.py --date <today>`.
+7. `python3 -I scripts/funnel.py --sync --date <today>`.
 
 ## 3. Build, check, publish
 1. `python3 -I scripts/refresh_today.py --date <today>` must end READY. NOT READY: doc `blocked` with its first line; stop.
