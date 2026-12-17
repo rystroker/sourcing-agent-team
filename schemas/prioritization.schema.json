@@ -2562,6 +2562,35 @@
          "type": "boolean"
         }
        }
+      },
+      "rep_confirmed_site": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "project_ok",
+        "stage_ok",
+        "financing_not"
+       ],
+       "properties": {
+        "project_ok": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "stage_ok": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "financing_not": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
       }
      }
     },

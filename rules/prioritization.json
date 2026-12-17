@@ -1164,6 +1164,18 @@
      "latest_loan_on"
     ],
     "plat_date_from_sheet": true
+   },
+   "rep_confirmed_site": {
+    "project_ok": [
+     "Right"
+    ],
+    "stage_ok": [
+     "Right",
+     "Fix"
+    ],
+    "financing_not": [
+     "Yes, lined up"
+    ]
    }
   },
   "builder_evidence": {
