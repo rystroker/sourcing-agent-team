@@ -2518,3 +2518,10 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 - Ryan (2026-12-18): "put a yellow section right below the header section ... 1/3 the height of the header. The yellow section simplifies the function name of each tab. Under Signal Explorer, 'Raw Leads', under Signal Radar 'FILTERS', under Allocation Pool 'Qualified Leads', Under Call Sheets 'Working Lists'" → make_app.TAB_BAND + BAND_JS, both apps (branch claude/tab-band).
 - Ryan (2026-12-18): "show a hairline vertical line between each tab through the yellow row. Change FILTERS to Filters. Last Add KPIs under Scoreboard" → done on claude/tab-band.
 - Ryan (2026-12-18): "the yellow line looks awful when the desktop view is resized" → the band is its own row under the header (not a header flex item); labels clipped to the visible tab strip.
+
+
+## 2026-12-18 — All Leads sort (All Leads design thread)
+- Asked: default sort of All Leads (A closest to a rep first / B urgency rank / C newest filing). Ryan: "give me sort functionality across all columns - default to the most recent filing date".
+- Became: every All Leads column sorts; default Filed newest first, est. dates by their estimate, "not on record" last (research/all-leads-design/design.md section 6).
+- 2026-12-18, same thread. Ryan: "In the ALL LEADS TAB, one column should be the furthest gate that was reached." Became: a "Furthest gate" column (gate name + result, sorts by run order, from the ledger's gate path); the per-gate dot strip moves into the expanded record.
+- 2026-12-18, same thread. Ryan: "I'm trying to create a master leads data table that Is the source of truth across all sources of market data as well as operational data. This table will keep the history of how the data has changed or moved for the sake of audit." ... "I need to define the MVP and deliver only to It - I cannot drift or add on functionality." ... "similar functionality that a google sheet does In terms of formatting, sorting and filtering". Became: research/all-leads-design/mvp.md (proposed; waiting on his yes).
