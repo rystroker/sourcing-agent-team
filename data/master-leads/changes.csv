@@ -1,0 +1,910 @@
+recorded_at,date,lead_id,field,old,new,by
+2026-12-18T16:20:45Z,2026-12-18,pi:1451101,(lead added),,Almont Homes | Sierra Lake,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00016|Almont Homes,(lead added),,Almont Homes | Sierra Lake,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449937,(lead added),,Almont Homes; SR Homes | Hunters Walk,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00019|Bowen & Bowen Homebuilders,(lead added),,Bowen & Bowen Homebuilders | River Manor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-13117-00104|David Patterson Homes,(lead added),,David Patterson Homes | Aspen Grove,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00099|David Patterson Homes,(lead added),,David Patterson Homes | Creekside Overlook,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449927,(lead added),,David Patterson Homes | Fireside Farms,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1454009,(lead added),,David Patterson Homes | Kelly Mill Reserve,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449728,(lead added),,David Patterson Homes; Hoff Homes | Shady Shores,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1453889,(lead added),,David Patterson Homes; Rivermont Homes | Julian Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00014|EA Homes,(lead added),,EA Homes | Heirloom,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1452342,(lead added),,EA Homes (Edward Andrews Homes) | Bridleton North,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449272,(lead added),,EA Homes (Edward Andrews Homes) | Halcyon Garden Center,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1481187,(lead added),,EA Homes (Edward Andrews Homes) | Somerdale,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449698,(lead added),,EA Homes; Patrick Malloy Communities | Wescott,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449711,(lead added),,Edward Andrews Homes (eahomes.com) | Heirloom,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449242,(lead added),,FrontDoor Communities | Traditions,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449964,(lead added),,HIGGCO LLC | Serenity,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00001|Hoff Homes,(lead added),,Hoff Homes | Shady Shores,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1452587,(lead added),,JW Collection | Laurel View,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00206|JW Collection,(lead added),,JW Collection | Laurel View,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00140|KM Homes,(lead added),,KM Homes | Glory Meadows,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449792,(lead added),,KM Homes | Vanns Tavern,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449358,(lead added),,Paran Homes | Westbrook Lake,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00181|Patrick Malloy Communities,(lead added),,Patrick Malloy Communities | Broadhollow,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00114|Peachland Homes,(lead added),,Peachland Homes | Manor Golf Course & Country Club,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1451351,(lead added),,Peachland Homes | Tony Brown Custom Homes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1451197,(lead added),,Peachtree Residential | Arden On Lanier,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449356,(lead added),,Peachtree Residential; Sharp Residential | Lake Haven,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00096|Rivermont Homes,(lead added),,Rivermont Homes | Julian Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00225|Ronnie Rock LLC,(lead added),,Ronnie Rock LLC | Timber Rock Manor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1450750,(lead added),,Sharp Residential | Parkstone,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449911,(lead added),,Sharp Residential | Westfall,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449652,(lead added),,Southwyck Homes | ,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1456659,(lead added),,Patrick Malloy Communities | ,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1449466,(lead added),,Bowen & Bowen Homebuilders | ,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-13117-00008|Southwyck Homes,(lead added),,Southwyck Homes | Vickery,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1454240,(lead added),,SR Homes | Mckinley Crossing At Lanier,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1451051,(lead added),,Streetman Homes | Davis Farms,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00223|Streetman Homes,(lead added),,Streetman Homes | Parc At Post Road,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00185|Suwanee Preserve,(lead added),,Suwanee Preserve | Suwanee Preserves,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00213|United Family Homes,(lead added),,United Family Homes | Bethelview Manor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00062|Waterford Homes,(lead added),,Waterford Homes | Arden On Lanier,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1450098,(lead added),,WD Thomas Homes | Wild Rose,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-13117-00026|WD Thomas Homes,(lead added),,WD Thomas Homes | Wild Rose,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10111785,(lead added),, | approval of the Oakmont Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00348|Baccus Jackson Custom Builders,(lead added),,Baccus Jackson Custom Builders | Villas At Cimarron Hills Pud,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00328|Blackburn Group Llc,(lead added),,Blackburn Group Llc | Heights At San Gabriel Condos,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00121|Caledonia Builders,(lead added),,Caledonia Builders | Northfork,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00283|Clark Wilson Builder,(lead added),,Clark Wilson Builder | Siena South,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00047|EHT OF TEXAS,(lead added),,EHT OF TEXAS | Parmer Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00001|EHT OF TEXAS,(lead added),,EHT OF TEXAS | Santa Rita Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00097|GFO Home,(lead added),,GFO Home | Danielle'S Trace,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00032|GFO Home,(lead added),,GFO Home | Lariat,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00134|GFO Home,(lead added),,GFO Home | Lariat Secs,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00076|GFO Home,(lead added),,GFO Home | Saddleback At Santa Rita Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00229|JHJ DREAM HOMES OF TEXAS LP dba GRAND ENDEAVOR HOMES,(lead added),,JHJ DREAM HOMES OF TEXAS LP dba GRAND ENDEAVOR HOMES | Villa Torre,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00113|Jimmy Jacobs Homes,(lead added),,Jimmy Jacobs Homes | Tesoro,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11730963,(lead added),,Josh Becker development LLCs | Spoonts Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00169|MileStone Community Builders,(lead added),,MileStone Community Builders | Sauls Ranch East,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00334|Pacesetter Homes,(lead added),,Pacesetter Homes | Saddlecreek Condo,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11529161,(lead added),,PHAU - LARIAT 108 LLC | Lariat Section 12A,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00188|PHAU ELDORADO 333 LLC,(lead added),,PHAU ELDORADO 333 LLC | Eldorado Liberty Hill,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11530489,(lead added),,RCG (Lynn Yuan land-fund family) | RCG 48,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11731102,(lead added),,Reese & Katie Phillips (Phillips Realty) | Dawsons Crossing,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00103|ROC Homes,(lead added),,ROC Homes | Ridge At Cross Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-48491-00001|Santa Rita KC, LLC",(lead added),,"Santa Rita KC, LLC | Santa Rita Ranch",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:12717170; pi:10113830,(lead added),,"Santa Rita KC, LLC | Santa Rita Ranch NW Ph 2 Sec 1",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00259|Scott Felder Homes,(lead added),,Scott Felder Homes | East View Terrace,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00131|Scott Felder Homes,(lead added),,Scott Felder Homes | Riverstone,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00001|Scott Felder Homes,(lead added),,Scott Felder Homes | Santa Rita Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:cimarron-hills|Sitterle Homes,(lead added),,Sitterle Homes | CIMARRON HILLS,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00313|Sitterle Homes,(lead added),,Sitterle Homes | Cottages At Parmer Ranch Condo,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00047|Sitterle Homes,(lead added),,Sitterle Homes | Parmer Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00001|Sitterle Homes,(lead added),,Sitterle Homes | Santa Rita Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00129|Stylecraft,(lead added),,Stylecraft | Rancho San Gabriel,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"cl:S-48491-00106|Tshh, LLC",(lead added),,"Tshh, LLC | Lidell Walker",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11528909,(lead added),,Turnstyle Homes LLC | VILLAS AT COTTONWOOD TRAIL,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00167|VALE BUILDING GROUP INC,(lead added),,VALE BUILDING GROUP INC | Daniels Mountain,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:12720075,(lead added),,VALE BUILDING GROUP INC | Prairie Springs,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11528887,(lead added),,"WHITESTONE CIVIL CONSTRUCTION, LLC | BERRY CREEK CROSSING",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650634,(lead added),, | 2002 Floral Avenue Retaining Walls,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651445,(lead added),, | 321 Latta Ave,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1649972,(lead added),, | 3215 MASON DRIVE SUBDIVISION,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650762,(lead added),, | Adeline Single Family,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650786,(lead added),, | Alverton Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2711111,(lead added),, | Axial Northgate,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651446,(lead added),, | Camp Stewart Residential - Sketch Plan,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651422,(lead added),, | Carmel Road SF,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650709,(lead added),, | COUNTRYWOODS MOBILE HOME PARK,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651442,(lead added),, | Durham Baptist Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650743,(lead added),, | Eagle Ridge Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650777,(lead added),, | Harwood Residential,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650638,(lead added),, | Luyten,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650684,(lead added),, | Maples of Shopton,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651447,(lead added),, | Marvin Road Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650641,(lead added),, | McCarron Woods Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1980333,(lead added),, | Melvin Graham Matthews Landing,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651437,(lead added),, | Mooreland Farms Road,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650722,(lead added),, | Morningside,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651124,(lead added),, | MT HOLLY-HUNTERSVILLE ROAD SUBDIVISION,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651428,(lead added),, | Neal Road Residential,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650754,(lead added),, | Newell Townhome RTAP,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651424,(lead added),, | Olivia Catherine Way Site (Farmington),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1649971,(lead added),, | Olympia & Wright at Moores Chapel,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651421,(lead added),, | Orchard Townhomes 4,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650689,(lead added),, | Oxbow 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1649939,(lead added),, | Rademacher Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651418,(lead added),, | Raysmoor Drive Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1649934,(lead added),, | Stonyford Duplexes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651444,(lead added),, | Subdivision CI101,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650708,(lead added),, | Summerwell Mountain Island - RTAP,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1649970,(lead added),, | Sunset Creek II,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650763,(lead added),, | Sunset Meadows RTAP,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651431,(lead added),, | University East Towns,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651440,(lead added),, | William's Reserve Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1980335,(lead added),, | Williams Preserve; Chandler Commons LLC,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1666569,(lead added),,A. Sydes Construction | Bryton Woodfield Apartments,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00635|Accent Homes,(lead added),,Accent Homes | TUCKASEEGEE TOWNS,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2712485,(lead added),,Alan Simonini Homes | 9426 Brief Rd,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2713317,(lead added),,Alan Simonini Homes | Thomas Pool,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:matthews|Ashland Custom Homes,(lead added),,Ashland Custom Homes | MATTHEWS,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1675464,(lead added),,Ashland Custom Homes | Reverdy Lane (Sub-Infra/BMP),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-45091-00094|Avencia Homes,(lead added),,Avencia Homes | Riverwalk,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651984,(lead added),,Barringer Homes | Charlotte Terminal,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37179-00038|Beechwood Organization (Beechwood Homes),(lead added),,Beechwood Organization (Beechwood Homes) | Broadmoor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00123|BELMONT RESERVE LLC,(lead added),,BELMONT RESERVE LLC | Belmont Reserve,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00140|BELMONT RESIDENTIAL LLC,(lead added),,BELMONT RESIDENTIAL LLC | Belmont Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-45091-00251|Beverly Homes,(lead added),,Beverly Homes | Allston,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-05241|BirdCo inc,(lead added),,BirdCo inc | Smallwood Seversville And Biddleville infill,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1666554,(lead added),,Blackburn Group Llc | Hambright Junction,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2714007; pi:2716536,(lead added),,Blue Heel Homes | Dove Creek at Cornelius (Formerly Old Statesville Residential),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1667867,(lead added),,Blue Heel Homes | Summers Walk Phase 6D (Sub-Infra/BMP),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00003|Broadstreet Homes,(lead added),,Broadstreet Homes | Abbington,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00165|Brookline Homes,(lead added),,Brookline Homes | Woodsdale Pl Se,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,xc0a643171e,(lead added),,Brookwood Home Building & Remodeling | Hannah's Meadow Ph 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-45091-00103|CANNON VILLAGE TMT LP,(lead added),,CANNON VILLAGE TMT LP | Cannon Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650745,(lead added),,Carmel Crossings LLC | Avalon Camel Commons II,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651948,(lead added),,CAROLINA CUSTOM HOMES LLC; Carolina Serenity homes; Classica Homes | Pool Build,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:laboratory-rd|Carolina Elite Builders,(lead added),,Carolina Elite Builders | LABORATORY RD,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37071-00036|Carolina Elite Builders,(lead added),,Carolina Elite Builders | N. York Street,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:southwest-dallas-2d|Carolina Elite Builders,(lead added),,Carolina Elite Builders | Southwest Dallas 2D,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650778,(lead added),,Carolinas Properties (Mukesh Guntaka) | Rayna Springs - RTAP,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1649947,(lead added),,Classic Homes | Redbud Place,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00598|Classica Homes,(lead added),,Classica Homes | ENCLAVE AT CARRINGTON,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00634|Classica Homes,(lead added),,Classica Homes | ENCLAVE AT MCKEE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-01256|Classica Homes,(lead added),,Classica Homes | Matthews,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4929277,(lead added),,Classica Homes | McLean South Shore Lot # 36,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-45091-00056|Classica Homes,(lead added),,Classica Homes | Mclean-South Shore,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4928541,(lead added),,Constructing Up LLC / Gaston Builders Inc | Magnolia Lot # 32,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00140|Copper Builders,(lead added),,Copper Builders | DAVIDSON WOODS,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1676551,(lead added),,Copper Builders | Lynnwood Drive Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00052|Coworkers inc,(lead added),,Coworkers inc | NORMAN PARK,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1652147,(lead added),,D.R. Horton | Arietta Pool Project,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4923321,(lead added),,D.R. Horton; DRB Homes; Lennar (site builders) | 4840201087 - Warbler Eay,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x030027452b,(lead added),,"Deep Roots Group LLC (Daniel Owen, Christopher Castano; also Castano Design Build) | Riverbrook",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00957|Dorton Street Towns LLC,(lead added),,Dorton Street Towns LLC | TRAILHEAD TOWNHOMES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650716,(lead added),,Doval Builders | HERSHEY STREET TOWNHOMES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651123,(lead added),,DreamKey Partners (nonprofit) | Newell Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651423,(lead added),,Durr Construction / Durr Capital Group | 3444 Marvin Road,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00036|EL & TAYLORS LLC,(lead added),,EL & TAYLORS LLC | N. York Street,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00311|Empire Communities (Empire Homes) / SouthCraft,(lead added),,Empire Communities (Empire Homes) / SouthCraft | ABERSHIRE SUBDIVISION,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00012|Essex Homes,(lead added),,Essex Homes | Grantham,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00024|Evans Coghill Homes  II,(lead added),,Evans Coghill Homes  II | Overlake,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2713338,(lead added),,Everwell Builders | 3707 Dashiel Drive,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4923482,(lead added),,Four South Group | 5560000325 - Longwaters Ct,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-45091-00018|Four South Group,(lead added),,Four South Group | Handsmill On Lake Wylie,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-45091-00024|Four South Group,(lead added),,Four South Group | Shepherds Trace,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4928441,(lead added),,Four South Group | Shepherds Trace - Lot 26,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1649912,(lead added),,FOX CREEK ESTATES LLC | Fox Creek Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4934392,(lead added),,GBM Land & Construction LLC | Reid Road Lots # 1-3,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:plat-16-178|Grand living Homes,(lead added),,Grand living Homes | PLAT 16-178,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37179-00118|Grand living Homes,(lead added),,Grand living Homes | The Bluffs At Wesley Chapel,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1675216,(lead added),,Grandfather Homes | Wiechers Divison,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00090|Graywood Companies,(lead added),,Graywood Companies | Beckenham,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37097-00006|Greybrook Homes,(lead added),,Greybrook Homes | Harbor Watch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-45091-00024|Greybrook Homes,(lead added),,Greybrook Homes | Shepherds Trace,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37179-00204|H & H Homes,(lead added),,H & H Homes | Arborwoods,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4934351,(lead added),,HD Builders LLC | Glynns at Carolina Crossing Lot # 49,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4934505,(lead added),,Homegrown Outdoor Services LLC | 2470000054 Gillespie - Invitation Lane,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-45091-00059|Homes by Christopher,(lead added),,Homes by Christopher | Stonecrest Meadows,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4931536,(lead added),,Homes by Christopher LLC | Smiths Bend Lot # 10,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00004|HOMES OF CHARLOTTE LLC,(lead added),,HOMES OF CHARLOTTE LLC | Allen Mills,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37097-00188|John R. McCormick Contracting,(lead added),,John R. McCormick Contracting | The Greens,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37179-00114|Jones Homes Usa,(lead added),,Jones Homes Usa | Heritage At Marvin,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4934479,(lead added),,JSII Builders LLC | Reid Rd / Tuckaway Rd Lots # 1-6,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x4caf0bb330,(lead added),,Juniper Property Co (owner) | 113-115 Stonecrest Cir SW,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4934323,(lead added),,"Karrus Design, LLC | 4560000015 Couick Place - Charlotte Highway",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00599|KD RAYNA CHARLOTTE LLC,(lead added),,KD RAYNA CHARLOTTE LLC | RAYNA ESTATES TOWNHOMES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37097-00098|Kenson Homes,(lead added),,Kenson Homes | Carson Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37109-00062|Key Builders Inc,(lead added),,Key Builders Inc | Ridge View Acres,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1674735,(lead added),,Keystone Custom Homes (Evans Coghill Homes) | Mayes Meadows Ph 2 (Sub-Infra/BMP),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1674958,(lead added),,Kingswood Custom Homes / Nest Homes (site builders) | Jonathan Basnett,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37071-00051|Knotts Builders,(lead added),,Knotts Builders | Bailey'S Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00037|Knotts Builders,(lead added),,Knotts Builders | MONTAGE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650757,(lead added),,Lanier/Van Sickle Construction Services | Park South Towns RTAP,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650734,(lead added),,Legacy Prime Services LLC | 3-BEDROOM DUPLEX,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1674739,(lead added),,likely Northwood Ravin | Greenway Gartens,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00076|Linnane Homes,(lead added),,Linnane Homes | THE VINEYARDS AT CHEVAL/SIENA,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37179-00044|Linnane Homes,(lead added),,Linnane Homes | Twin Lakes - Non-Lake Front,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2709688,(lead added),,LKI Realty (Troy Knight) | 7235 THERMAL FDP,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-45091-00019|LNR AIV LLC,(lead added),,LNR AIV LLC | Elizabeth,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00055|Madison Simmons Homes,(lead added),,Madison Simmons Homes | Eagle Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2714205,(lead added),,Marius Covaci | 8940 Shields Drive,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00070|Marley Homes Construction,(lead added),,Marley Homes Construction | Village At Parkside,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37097-00178|Mcgee Huntley,(lead added),,Mcgee Huntley | Harris Farms Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651028,(lead added),,MCSW ALTURA LLC | Sam Wilson Residential,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00129|Meeting Street Homes & Communities,(lead added),,Meeting Street Homes & Communities | The Villas At Tucker'S Walk,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00149|metropolitan group,(lead added),,metropolitan group | Tower Crest Of Belmont,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2709675,(lead added),,Mission Properties (Jason McArthur) | Mission Huntersville Cottages,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650502,(lead added),,Monarch Park LLC | Monarch Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00135|Nest Homes,(lead added),,Nest Homes | CLARK VILLAGE TOWNHOMES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37097-00196|Nest Homes,(lead added),,Nest Homes | Kennerly,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,xf7410dbd3c,(lead added),,Neta Homes | 699 Central Dr NW (Neta Homes),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x725a84e15b,(lead added),,New Life Developers | Kannapolis SW Sect 4 (Plat A & B),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00094|NewStyle Communities,(lead added),,NewStyle Communities | Courtyards At Harrisburg,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4934458,(lead added),,Norman Merritt Investments LLC | 2500000013 Norman Merritt Investments - Sutton Springs Rd,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2709776,(lead added),,North State Development (with Madison Simmons Homes & Communities) | Maxwell Ave Townhomes Ph 4,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37097-00179|North State Development (with Madison Simmons Homes & Communities),(lead added),,North State Development (with Madison Simmons Homes & Communities) | Meadow Springs,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00246|Nova Triad Homes,(lead added),,Nova Triad Homes | THE RAPIDS,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:harbortowne|NW Lake Wylie,(lead added),,NW Lake Wylie | Harbortowne,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-45091-00056|NW Lake Wylie,(lead added),,NW Lake Wylie | Mclean-South Shore,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:south-shore|NW Lake Wylie,(lead added),,NW Lake Wylie | SOUTH SHORE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37071-00002|NW Lake Wylie,(lead added),,NW Lake Wylie | South Shores,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00101|OAKLAWN PROJECT I LLC,(lead added),,OAKLAWN PROJECT I LLC | Oaklawn Development,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:P-37119-00055|Orleans Homes,(lead added),,Orleans Homes | Boyce Road Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00151|Orleans Homes,(lead added),,Orleans Homes | Christenbury Commons Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:fox-run-burtonwood|Orleans Homes,(lead added),,Orleans Homes | FOX RUN/BURTONWOOD,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:york-rd-youngblood-rd|Orleans Homes,(lead added),,Orleans Homes | YORK RD / YOUNGBLOOD RD,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:P-37119-00387|Orleans Homes,(lead added),,Orleans Homes | Youngblood South Phase 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00012|P & C Homes LLC,(lead added),,P & C Homes LLC | Florida Avenue,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00050|Peachtree Residential,(lead added),,Peachtree Residential | Cumberland,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00140|Peachtree Residential,(lead added),,Peachtree Residential | DAVIDSON WOODS,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1674966,(lead added),,Plattner Custom Builders | Giordano,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00019|PoP Homes,(lead added),,PoP Homes | Hemlock Avenue,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37097-00069|Princeton Homes,(lead added),,Princeton Homes | Fernleaf,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00127|Profile Homes,(lead added),,Profile Homes | Union Road Profile Homes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-45091-00104|PROJECT HOMES LLC,(lead added),,PROJECT HOMES LLC | Maybree Meadows,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650324,(lead added),,Rea Farms Construction | Rea Farms Major Infrastructure,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651436,(lead added),,Real Estate Properties Holding LLC | Sledge Road,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2715264,(lead added),,Red Cedar Homes (Red Cedar Capital Partners) | 13007-13009 Ethelyn Circle,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,xbfbfbbfb15,(lead added),,Red Dirt Properties of NC (owner-builder) | 1026 Tennessee St lots,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x52e901297b,(lead added),,Red Dirt Properties of NC (owner-builder) | Kathryn Dr SE Townhomes (832 & 836 Kathryn Dr),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00166|RES NC RESTORATION LLC,(lead added),,RES NC RESTORATION LLC | Mclain Road,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650481,(lead added),,ResiBuilt (ResiCap affiliate) | York Road Site,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00081|RIVER ROCK CONSTRUCTION LLC,(lead added),,RIVER ROCK CONSTRUCTION LLC | Roberta Crossing,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00810|savalex homes,(lead added),,savalex homes | CAMBRIDGE PARK TOWNHOMES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00072|SPC PHASE TWO LLC,(lead added),,SPC PHASE TWO LLC | Springs Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00072|JWC MH LLC,(lead added),,JWC MH LLC | Springs Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37159-00978|Spencer Lane Construction,(lead added),,Spencer Lane Construction | Plat 11149 (Goodnight),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37109-00108|Springs at Westport,(lead added),,Springs at Westport | Springs At Westport Llc Ph 4,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-45057-00058|Steven R. Harper Construction,(lead added),,Steven R. Harper Construction | Hunt Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00362|Streetman Homes,(lead added),,Streetman Homes | MARSH/POINDEXTER,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2709521,(lead added),,Terwilliger Pappas | Matthews Gateway Residential - Phase 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00074|Thomas Construction & Restoration,(lead added),,Thomas Construction & Restoration | Cramerton Mills,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2712201,(lead added),,Trails End Custom Homes | 13711 Hagers Ferry Density Avg,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4929544,(lead added),,Turn Key Home Builders Inc | Sanders Landing Lot # 94,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651015,(lead added),,Ujenzi Partners | 6213 Freedom Drive,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37179-00034|Victory Builders of America,(lead added),,Victory Builders of America | Rural Buford / State Line,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1651023,(lead added),,Wayfare Homes | 1712 Dunkirk,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00076|Westwood LLC,(lead added),,Westwood LLC | THE VINEYARDS AT CHEVAL/SIENA,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37071-00006|Wilson Family Builders,(lead added),,Wilson Family Builders | Cramer Woods,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37097-00097|Windstone Crossing Inc,(lead added),,Windstone Crossing Inc | Windstone At Weathers Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-45091-00042|Wjh LLC,(lead added),,Wjh LLC | Ebenezer Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:6738403,(lead added),, | Boone�s Addition No. 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:6724873,(lead added),, | BRAZOS BEND RANCH MODEL PARK AND COLLECTOR ROAD,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10083176,(lead added),, | Fox Creek Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10016774,(lead added),, | Southland Addition,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:6733051,(lead added),, | WALTER BURTON LEGACY SUBDIVISION,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10083241,(lead added),,3300 Anita Gardens LLC | Anita Trails,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11499988,(lead added),,3G Construction Group; ARISTIDES GARCIA HOMES; Ashlyn Homes | LAKE CONROE FOREST PH 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48157-00203|518SCR Ltd,(lead added),,518SCR Ltd | Southlake,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00526|A CARING SAFE PLACE INC,(lead added),,A CARING SAFE PLACE INC | Holleman,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00138|A CARING SAFE PLACE INC,(lead added),,A CARING SAFE PLACE INC | Liberty Road Manor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:6724867,(lead added),,AB Square Ventures LLC | Bluebonnet Meadows,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026858,(lead added),,Aeric Oaks LLC (Dhanesh Kumar; plat owner) | Aeric Oaks,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10023593,(lead added),,AFMC Holding Inc | Loduc Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-48157-00263|AGD Retirement Homes, LP",(lead added),,"AGD Retirement Homes, LP | Taj Residences",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10083168,(lead added),,AISLA LLC | Aisla Villas,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10010412,(lead added),,Alexandra McCauley (Alexandra Megan Homes / Del Vega Investments) | Laverne Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-01143|Arcada Homes LLC,(lead added),,Arcada Homes LLC | Old Yale Villas,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026370,(lead added),,AV Properties Joint Venture LLC (VMA Portfolios) | Brookfield Residences Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025647,(lead added),,AZ Homes LLC (Mohammad Albitar) | MDA Development,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00742|Azul Houses,(lead added),,Azul Houses | Azul Homes 2nd,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10315810,(lead added),,BALLATER LTD; DAVIS BUILDERS INC; David Weekley Homes | Ridgelake Shores Sec One,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48167-00138|Bayway Homes,(lead added),,Bayway Homes | Peacock Isles Sub,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10027385,(lead added),,BB Residential Group Inc (plat owner; same group as Fellows Village) | Almeda Genoa Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48167-00090|Black Trout Enterprises,(lead added),,Black Trout Enterprises | Cobblestone,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00408|Black Trout Enterprises,(lead added),,Black Trout Enterprises | Rosslyn Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00224|Black Trout Enterprises,(lead added),,Black Trout Enterprises | Woodland Lakes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:7080753,(lead added),,Brad Sweitzer (developer) | East Aldine Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00079|BRICKLAND HOMES,(lead added),,BRICKLAND HOMES | Chambers Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11516745,(lead added),,Bridge Tower (BT Roundhouse Cottages LLC) | ROUNDHOUSE COTTAGES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026348,(lead added),,Brittmoore Founders District LLC (plat owner) | Winged Oaks,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10021720,(lead added),,Brown Investment Group 23 | Parkhurst Cove,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00012|BROWNSTONE LIVING LLC,(lead added),,BROWNSTONE LIVING LLC | Houston Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11502798,(lead added),,Bull-G Construction Limited Liability Company | PAVING & ROADSIDE DITCH IMPROVEMENTS TO SERVE ROMAN FOREST,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025373,(lead added),,Cabe Builders LLC | Cara at West Alabama,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025232,(lead added),,Cabletex Communications LLC | Schurmier Residences,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00079|Caldwell Homes (Caldwell Companies),(lead added),,Caldwell Homes (Caldwell Companies) | Chambers Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00047|Caldwell Homes (Caldwell Companies),(lead added),,Caldwell Homes (Caldwell Companies) | The Highlands,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00316|CamiSull 50 LLC,(lead added),,CamiSull 50 LLC | North Meadows,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00015|Carothers Executive Homes,(lead added),,Carothers Executive Homes | Kings Colony,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10315729,(lead added),,CC SCOA III LP | HIGHLANDS PARKWAY NORTH PHASE 2 WS&D,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00047|CC SCOA III LP,(lead added),,CC SCOA III LP | The Highlands,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025070,(lead added),,Ceballos Construction LLC | Reserve at Mayle,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10017471,(lead added),,CEDA Investments LLC | White Oak Terrace Estates replat no 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00079|CHAMBERS TELGE LLC,(lead added),,CHAMBERS TELGE LLC | Chambers Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10313227,(lead added),,CHAMBERS TELGE LLC | Chambers Creek Sec 13 Amending Plat No. 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10023629,(lead added),,Chapter Investments HTX V LLC (plat owner) | Chapter at Bland replat no 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48157-00121|Charleston CMI Ltd,(lead added),,Charleston CMI Ltd | Charleston Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48157-00235|Clarity Homes,(lead added),,Clarity Homes | Fulshear Lakes Creekside,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00027|Clarity Homes,(lead added),,Clarity Homes | Sunterra,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10022176,(lead added),,Construmex Investments LLC (Edgar Villanueva) | Residences at Pate,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025245,(lead added),,Contempo Builder | Avvento,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00673|Contempo Builder,(lead added),,Contempo Builder | Palmi,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11500804,(lead added),,COOLEY CONSTRUCTION LLC | MAGNOLIA VILLAGE SOUTH PHASE 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00012|CORE BUILDERS LLC,(lead added),,CORE BUILDERS LLC | Houston Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00381|CORE BUILDERS LLC,(lead added),,CORE BUILDERS LLC | Houston Heights Annex,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10010958,(lead added),,Cortlandt Hights LLC | Residence at New Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:7078641,(lead added),,Cotton Oaks Estates LLC | Cotton Oaks Reserve,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10315876,(lead added),,"Cozi Homes LLC | Approve Order Allowing a Partial Lot Conveyance without Replat between Cozi Homes LLC, a Texas limited liability company",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48167-00047|Cp Ml 2024-Trm-SFR LLC,(lead added),,Cp Ml 2024-Trm-SFR LLC | Saltgrass Crossing,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11520097,(lead added),,CRH WU Investments (Richard Buxbaum) | ROSE HILL VILLAGE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10314757,(lead added),,Crostex Construction | WOODTRACE BOULEVARD PHASE 3,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00226|CUNNINGHAM CUSTOM BUILT HOMES,(lead added),,CUNNINGHAM CUSTOM BUILT HOMES | Spring Oaks,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10083225,(lead added),,CV Group LLC | Bonita Grand Replat no 1 and Extension,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48039-00043|CW-Audubon LLC,(lead added),,CW-Audubon LLC | Creekhaven,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025708,(lead added),,D & L Building Services LLC (Ali Akhavan) | Alabama Commons,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025688,(lead added),,D&KW Properties I LLC (plat owner) | Bianco Park South,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10312747,(lead added),,DAVIS BUILDERS INC; Dunn & Stone Builders; HUNTER JAMES CUSTOM HOMES INC | Partial Replat No. 1 of Crown Ranch Sec 3,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00006|Daybreak Custom Homes of Houston LLC,(lead added),,Daybreak Custom Homes of Houston LLC | Fulbrook,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00001|Design Tech Homes,(lead added),,Design Tech Homes | Republic Grand Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00033|DFC CYPRESS LLC,(lead added),,DFC CYPRESS LLC | Cypress Green,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-01291|DISAMA CONSTRUCTION & DEVELOPMENT LLC,(lead added),,DISAMA CONSTRUCTION & DEVELOPMENT LLC | Highland Heights Views,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00092|DSLD Homes,(lead added),,DSLD Homes | Two Step Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00039|Dunhill Builders (DH Homes),(lead added),,Dunhill Builders (DH Homes) | High Meadow West,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026904,(lead added),,Ecuahomes LLC | South Victory Grove,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00459|EHT OF TEXAS,(lead added),,EHT OF TEXAS | Bridgeland Creekland Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00053|EHT OF TEXAS,(lead added),,EHT OF TEXAS | Dellrose,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00125|EHT OF TEXAS,(lead added),,EHT OF TEXAS | Fulshear Lakes Lakeside Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10315572,(lead added),,Elk Ridge Homes LLC | PINE ROCK SOUTH,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00053|Empire  Homes,(lead added),,Empire  Homes | Dellrose,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00125|Empire  Homes,(lead added),,Empire  Homes | Fulshear Lakes Lakeside Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-01581|EUROPA HOMES,(lead added),,EUROPA HOMES | Buckingham Place Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00139|EUROPA HOMES,(lead added),,EUROPA HOMES | Highland Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00006|Fairmont Homes,(lead added),,Fairmont Homes | Fulbrook,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10023688,(lead added),,Famori family (Videlle Builders LLC) | Ambrose Court,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00160|First America Homes,(lead added),,First America Homes | Cielo,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00162|First America Homes,(lead added),,First America Homes | Lexington Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00106|First America Homes,(lead added),,First America Homes | Magnolia Springs,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00377|First America Homes,(lead added),,First America Homes | Pine Rock Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10313634,(lead added),,First America Homes | Pine Rock Estates Sec 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00275|Frontier Custom Builders,(lead added),,Frontier Custom Builders | Tealpointe Lake Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00076|FURLONG INC,(lead added),,FURLONG INC | Lake Conroe Hills,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10011445,(lead added),,Gore Investment Corp | Replat of York Runnels Villas,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10019507,(lead added),,Grand Estates Mutual LLC | Bellknap North Development,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10018859,(lead added),,Grand Estates Mutual LLC | Bellknap South Development,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025267,(lead added),,Hany Ahmed (landowner) | White Wing Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00039|Harrisburg Homes,(lead added),,Harrisburg Homes | High Meadow West,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00044|Harrisburg Homes,(lead added),,Harrisburg Homes | Mostyn Manor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00162|HCH SANTA FE LLC,(lead added),,HCH SANTA FE LLC | Lexington Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00381|HCH SANTA FE LLC,(lead added),,HCH SANTA FE LLC | The Enclave At Spring Branch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10010357,(lead added),,Hearthstone Homes | Magnolia Oaks,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48039-00032|Heritage Homes (Lake Jackson),(lead added),,Heritage Homes (Lake Jackson) | Heritage Oaks,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00027|highland homes,(lead added),,highland homes | Artavia,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00174|highland homes,(lead added),,highland homes | Bridgeland Central,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00010|highland homes,(lead added),,highland homes | Jordan Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00119|highland homes,(lead added),,highland homes | Jubilee,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00008|highland homes,(lead added),,highland homes | Sienna,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00027|highland homes,(lead added),,highland homes | Sunterra,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00158|HMH Lifestyles LP,(lead added),,HMH Lifestyles LP | Katy Lakes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00129|HMH Lifestyles LP,(lead added),,HMH Lifestyles LP | Sorella,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00027|HMH Lifestyles LP,(lead added),,HMH Lifestyles LP | Sunterra,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00086|HOMES BY ATH LLC,(lead added),,HOMES BY ATH LLC | Arrowhead Lakes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025376,(lead added),,Houston Business Development Inc | Serenity Palm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00951|Houston Habitat for Humanity,(lead added),,Houston Habitat for Humanity | Anderson Homes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00138|Houston Habitat for Humanity,(lead added),,Houston Habitat for Humanity | Liberty Road Manor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00420|Houston Habitat for Humanity,(lead added),,Houston Habitat for Humanity | Wilson Wm A,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48039-00168|HOWARD STREET CONDOS LP,(lead added),,HOWARD STREET CONDOS LP | Palm Point Sd,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10313421,(lead added),,Imagination Homes LLC | Magnolia Springs Sec 11,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:12744454,(lead added),,Innovent Capital LLC (Vibhu Sharma) | Amenities on Trailmobile,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10021124,(lead added),,J & S Ventures LLC | Orange Grove Sec 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00027|J. Patrick Homes,(lead added),,J. Patrick Homes | Artavia,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00088|J. Patrick Homes,(lead added),,J. Patrick Homes | Colton,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00010|J. Patrick Homes,(lead added),,J. Patrick Homes | Jordan Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00119|J. Patrick Homes,(lead added),,J. Patrick Homes | Jubilee,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00232|J. Patrick Homes,(lead added),,J. Patrick Homes | Redbird Meadows,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00008|J. Patrick Homes,(lead added),,J. Patrick Homes | Sienna,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00026|J. Patrick Homes,(lead added),,J. Patrick Homes | The Woodlands Hills,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00027|Jamestown Estate Homes,(lead added),,Jamestown Estate Homes | Artavia,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00079|Jamestown Estate Homes,(lead added),,Jamestown Estate Homes | Chambers Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00051|Jamestown Estate Homes,(lead added),,Jamestown Estate Homes | Grand Central Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00039|Jamestown Estate Homes,(lead added),,Jamestown Estate Homes | High Meadow West,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00001|Jamestown Estate Homes,(lead added),,Jamestown Estate Homes | Republic Grand Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00008|Jamestown Estate Homes,(lead added),,Jamestown Estate Homes | Sienna,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00158|Jamestown Estate Homes,(lead added),,Jamestown Estate Homes | Stallion Lakes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00406|JCM CUSTOM HOME & CONSTRUCTION LLC,(lead added),,JCM CUSTOM HOME & CONSTRUCTION LLC | Crockett Martin Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026586,(lead added),,JG Hollins Investment Inc (plat owner) | Esther Residences Square,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00163|JOHN MICHAEL LLC,(lead added),,JOHN MICHAEL LLC | Sunset Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025656,(lead added),,Jose Huerta Medina | Martin View Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026350,(lead added),,Juan Carlos Garcia Sanchez & Mencia Mara Santodomingo (individual owners) | Hazard Homes Enclave,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025301,(lead added),,KA Housing & Development LLC | Furray Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10311572,(lead added),,Kendall Homes | DEER PINES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00099|Kendall Homes,(lead added),,Kendall Homes | Rose Hill Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10013949,(lead added),,KOA Group Inc | Mason Garden Place,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:7080990,(lead added),,Lakhany family (LK POP Holdings / Lakhany Holdings) | Cordoba Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:18500-fm-1484-rd-conroe-tx-77303|LAMAR HOMES INC,(lead added),,"LAMAR HOMES INC | 18500 FM 1484 RD, CONROE TX 77303",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10311602,(lead added),,Lamerie / Justin Tipler | Pine Island at Woodforest Sec 5,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025420,(lead added),,Landroad Construction LLC | Yale Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026910,(lead added),,Larsa Properties LLC (plat owner) | Bennington Homes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00138|LAWRENCE BUILDERS LLC,(lead added),,LAWRENCE BUILDERS LLC | Liberty Road Manor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:6724854,(lead added),,Legacy At Harvest Green LLC | LEGACY MANOR SUBDIVISION,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00982|LEGION CUSTOM HOME BUILDERS LLC,(lead added),,LEGION CUSTOM HOME BUILDERS LLC | Highland Gardens,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-01183|LEGION CUSTOM HOME BUILDERS LLC,(lead added),,LEGION CUSTOM HOME BUILDERS LLC | Martin Villas,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00402|Liberty Home Builders,(lead added),,Liberty Home Builders | Anderson Lake,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00343|Lob West Inc,(lead added),,Lob West Inc | Oakberry Trails,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00016|LOOMIS HOMES INC,(lead added),,LOOMIS HOMES INC | Walden,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00016|GICOR INC,(lead added),,GICOR INC | Walden,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00230|MADISON BEND LTD,(lead added),,MADISON BEND LTD | Madison Bend,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00100|Magnolia Escondido LLC,(lead added),,Magnolia Escondido LLC | Escondido,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10312983,(lead added),,Magnolia Escondido LLC | Escondido Sec 11,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00880|MAYBERRY HOMES,(lead added),,MAYBERRY HOMES | Southern Palm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00630|McVaugh Custom Homes,(lead added),,McVaugh Custom Homes | Royal Oaks Landing,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00469|Megatel Homes,(lead added),,Megatel Homes | Saint Tropez,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00198|Mendoza Home Builders,(lead added),,Mendoza Home Builders | Bluejack National,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026205,(lead added),,Mesa Vieyra Enterprise LLC | Toliver Street Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00039|MJ AHH LLC,(lead added),,MJ AHH LLC | High Meadow West,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10009978,(lead added),,MTY Builders | Aurora Fields,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00017|MTY Builders,(lead added),,MTY Builders | Highland Heights Annex,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-01518|MTY Builders,(lead added),,MTY Builders | Paul Quinn Crossing,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00005|Newland Communities,(lead added),,Newland Communities | Elyson,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00495|Newland Communities,(lead added),,Newland Communities | Elyson Cy Fair,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00226|NORTHSTONE BUILDERS LLC,(lead added),,NORTHSTONE BUILDERS LLC | Spring Oaks,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10315833,(lead added),,Northtex Construction | Granger Pines Way Sec 4B,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10315699,(lead added),,Nuway Homes Texas LP (affiliate Lexington 26 LP) | OAK HILLS MONTGOMERY,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025650,(lead added),,Onyx Land Partners / BB Residential Group (Burbridge & Berlanga) | Fellows Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00764|ORACLE TIDWELL ELLA LP,(lead added),,ORACLE TIDWELL ELLA LP | Commons At Ella Forest,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026291,(lead added),,Parker Keaton Properties LLC | Farmer Park Residences,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00665|Pelican Builders,(lead added),,Pelican Builders | Memorial Green,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:7080904,(lead added),,Pelican Builders | Shiloh Hollister Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48039-00051|Peltier Builders,(lead added),,Peltier Builders | Woodshore,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48157-00025|PHHOU - SC 103 LLC,(lead added),,PHHOU - SC 103 LLC | Stonecreek Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:6592135,(lead added),,Platinum Gymkhana LP | PLATINUM GYMKHANA,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48039-00004|POMONA HD SPECIALTY LLC,(lead added),,POMONA HD SPECIALTY LLC | Pomona,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48157-00277|Psalms Fine Homes,(lead added),,Psalms Fine Homes | Monet Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00017|Quintessa Homes,(lead added),,Quintessa Homes | Highland Heights Annex,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00183|Quintessa Homes,(lead added),,Quintessa Homes | Westview Terrace,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025281,(lead added),,R & A Custom Builders LLC | Liberty Green,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:6733013,(lead added),,Ramulus LLC | LOTS ON MOODY,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00027|Ravenna Homes,(lead added),,Ravenna Homes | Artavia,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00089|Ravenna Homes,(lead added),,Ravenna Homes | Audubon Heron Run,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00089|CW Audubon Two LLC,(lead added),,CW Audubon Two LLC | Audubon Heron Run,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00089|EHT OF TEXAS,(lead added),,EHT OF TEXAS | Audubon Heron Run,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00127|Ravenna Homes,(lead added),,Ravenna Homes | Bridgeland Creekland Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00007|Ravenna Homes,(lead added),,Ravenna Homes | Bridgeland Parkland Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00011|Ravenna Homes,(lead added),,Ravenna Homes | Bridgeland Prairieland Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00047|Ravenna Homes,(lead added),,Ravenna Homes | The Highlands,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00026|Ravenna Homes,(lead added),,Ravenna Homes | The Woodlands Hills,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10010732,(lead added),,RDZ Holdings LLC | Highland Heights Green Partial Replat No 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00083|REVOLUTION HOMES,(lead added),,REVOLUTION HOMES | Lindale Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10314634,(lead added),,Royal Texan Homes LLC | GRAND LAKES ESTATES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00171|Royal Texan Homes LLC,(lead added),,Royal Texan Homes LLC | Lake Creek Ranch Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00001|Royal Texan Homes LLC,(lead added),,Royal Texan Homes LLC | Republic Grand Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10024238,(lead added),,S Ramirez Investments LLC / BC Encompass Holding LLC (plat owners) | Martin Develop Design McDaniels,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-01160|SAM HOUSTON HOMES,(lead added),,SAM HOUSTON HOMES | Elysium At Paul Quinn,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-01353|SAM HOUSTON HOMES,(lead added),,SAM HOUSTON HOMES | Elysium At West Montgomery,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48039-00063|Savannah Plantation Homes,(lead added),,Savannah Plantation Homes | Lincoln Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00033|Schenck Builders,(lead added),,Schenck Builders | April Sound,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10022686,(lead added),,SFA Caywood No 2 LLC | Caywood Park replat no 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00105|SG HOMES LLC,(lead added),,SG HOMES LLC | Commons Waterway,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026528,(lead added),,Shepherd D. Smith (individual owner) | Camay Oaks,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:395164|Signorelli Company,(lead added),,Signorelli Company | 395164,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:405115|Signorelli Company,(lead added),,Signorelli Company | 405115,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00097|Signorelli Company,(lead added),,Signorelli Company | Caney Mills,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00277|Signorelli Company,(lead added),,Signorelli Company | Granger Pines,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00106|Signorelli Company,(lead added),,Signorelli Company | Magnolia Springs,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00125|Sitterle Homes,(lead added),,Sitterle Homes | Fulshear Lakes Lakeside Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00131|Sitterle Homes,(lead added),,Sitterle Homes | Grand Prairie,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00139|SREI LLC,(lead added),,SREI LLC | Highland Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48167-00048|Sterling Builders,(lead added),,Sterling Builders | Sterling Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00262|STOECKER CORP,(lead added),,STOECKER CORP | The Lakes At Crockett Martin,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10314161,(lead added),,STONEMANOR HOMES | SUMMER PLACE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00415|STONEMANOR HOMES,(lead added),,STONEMANOR HOMES | Summer Place,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00509|STONEMANOR HOMES,(lead added),,STONEMANOR HOMES | Sur,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48157-00134|Sullivan Brothers Family of Companies,(lead added),,Sullivan Brothers Family of Companies | Fulshear Lakes Hillside,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00977|SZQ Properties,(lead added),,SZQ Properties | Highland Heights Place,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00077|Terrenos Houston,(lead added),,Terrenos Houston | Deerwood,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00082|Terrenos Houston,(lead added),,Terrenos Houston | Ridgewood Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00229|TIPLER Group,(lead added),,TIPLER Group | Pine Island At Woodforest,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"cl:S-48157-00040|Tphtl Rogers, LLC",(lead added),,"Tphtl Rogers, LLC | Pecan Ridge",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-00078|TPHTM 529 LLC,(lead added),,TPHTM 529 LLC | Grand Mason,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00039|TRINITY SIGNATURE HOMES,(lead added),,TRINITY SIGNATURE HOMES | High Meadow West,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-48201-00324|Tshh, LLC",(lead added),,"Tshh, LLC | Riviera Pines",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025579,(lead added),,Ultramar Investments LLC | Galicia,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025314,(lead added),,Urban Arc Properties LLC (plat owner) | Solara,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10009651,(lead added),,W & W Builders (Craig Weinstock) | Riverside Terrace Sec 6,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11510688,(lead added),,Wan Bridge | BELLAIRE TOWNHOMES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00023|Wbwt Balmoral Section 27 LLC,(lead added),,Wbwt Balmoral Section 27 LLC | Balmoral,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00138|WESTWOOD HOMES,(lead added),,WESTWOOD HOMES | Liberty Road Manor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026288,(lead added),,WISTERIA INTERESTS LLC | West 99 GP,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48039-00001|WS4 HOMES,(lead added),,WS4 HOMES | Bar X Ranch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10019126,(lead added),,ZC Estates LLC (Daniel Zairick) | Escatta,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-01232|ZOOM HOMES LLC,(lead added),,ZOOM HOMES LLC | Tuskegee Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-01215|ZOOM HOMES LLC,(lead added),,ZOOM HOMES LLC | Wheatley Landing,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19399458,(lead added),, | 1669 COLLINS MOUNTAIN RD CHAPEL HILL NC 27516,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19550785,(lead added),, | 6603 HIGH ROCK RD EFLAND NC 27243,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:14950015,(lead added),, | Belmont Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24073103,(lead added),, | Bourdon Highlands,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24074959,(lead added),, | Courtyards at Oak Grove II,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484265,(lead added),, | DSLC - 2321 NEW BERN TOWNHOMES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484474,(lead added),, | DSLC - DURHAM DR TOWNHOMES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484477,(lead added),, | DSLC - EVORA,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484146,(lead added),, | DSLC - Spring Arces,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484292,(lead added),, | DSLC - WINDY WOODS SUBDIVISION,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:502508,(lead added),, | Falls Lake Sanctuary,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24294427,(lead added),, | Morgan Meadows: Prelim,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:502411,(lead added),, | NC 42 Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:10699073,(lead added),, | New Hope Overlook First Plat Extension,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:1408273,(lead added),, | Purnell Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19551195,(lead added),, | Subdivision - Exempt SUB26-0107,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:502412,(lead added),, | Willow Spring Sanctuary,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:508159,(lead added),, | WILLOW SPRINGS SANCTUARY,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:508140,(lead added),, | Willow Springs Subdivision Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24136710,(lead added),,443 Infinity LLC | 443 Infinity Rd,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484319,(lead added),,AC Homes I LLC | Ayinza Homes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24136886,(lead added),,Aland Corp | 1004 W Murray Ave,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24136885,(lead added),,Aland Corp | 1014 W Murray Ave,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37063-10342|ALLIED MANAGEMENT GROUP LLC,(lead added),,ALLIED MANAGEMENT GROUP LLC | Plat 213-162 (Kent),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19550038,(lead added),,America's Home Place | 201 HURDLE MILLS RD CEDAR GROVE NC 27231,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10005|ARCHER'S PARK LLC,(lead added),,ARCHER'S PARK LLC | Archer'S Park Ph 1A,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10006|ARCHER'S PARK LLC,(lead added),,ARCHER'S PARK LLC | Archer'S Park Ph 1B,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10008|ARCHER'S PARK LLC,(lead added),,ARCHER'S PARK LLC | Archers Park Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37101-10109|Barringer Homes,(lead added),,Barringer Homes | Hinnant Farm East Ph 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11270004,(lead added),,BBNE Development LLC | HERITAGE HOLLOW (PRELIM/A),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37063-05209|Better Construction Llc,(lead added),,Better Construction Llc | Plat 215-197 (C),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37183-35059|Blue Heel Homes,(lead added),,Blue Heel Homes | Sunset Hills Extended,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-35052|BLUE HERON SIGNATURE HOMES LLC,(lead added),,BLUE HERON SIGNATURE HOMES LLC | Sanctuary At Falls Lake,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-37183-30047|Bost Construction Co., Inc.",(lead added),,"Bost Construction Co., Inc. | Wellington Reserve",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-05006|Bounty Construction,(lead added),,Bounty Construction | Marshall Landing,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24071085,(lead added),,BP Acquisition Co LLC (Devin Solow) | 2600 Duke Homestead,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24070961,(lead added),,BP Acquisition Co LLC (Devin Solow) | 2938 Ch Rd PL Revisions,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00084|BRANDYWINE HOMES INC,(lead added),,BRANDYWINE HOMES INC | Sanders Grove,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00084|Colebrooke Custom Homes,(lead added),,Colebrooke Custom Homes | Sanders Grove,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00085|Braswell Custom Homes,(lead added),,Braswell Custom Homes | Sorrell Oaks,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11517041,(lead added),,Bridgeport Homes | ATLANTIS HOMEBUYERS LLC (MIN/A),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24136992,(lead added),,Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs) | 120 Broadway Townhomes-Correction,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24202760,(lead added),,Buildology Ventures | 2803 Rochelle,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24202625,(lead added),,"C L Harris Group | 4717, 4716 Riverside-Property of Wilk W. Hix",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37101-10095|CARROLL CONSTRUCTION HOMES,(lead added),,CARROLL CONSTRUCTION HOMES | Graham'S Place Ph 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37085-00002|CATES BUILDING INC,(lead added),,CATES BUILDING INC | Anderson Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37085-00003|CATES BUILDING INC,(lead added),,"CATES BUILDING INC | Anderson Creek , Anderson Creek Club",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10147|CATES BUILDING INC,(lead added),,CATES BUILDING INC | Maggie Way Ph 3B,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10148|CATES BUILDING INC,(lead added),,CATES BUILDING INC | Maggie Way Ph 3C,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2573960,(lead added),,CATES BUILDING INC | Maggie Way Phase 4A Subdivision ( Lot# 250),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-70058|CATES BUILDING INC,(lead added),,CATES BUILDING INC | Shadow Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-15048|Chamberlain Homes,(lead added),,Chamberlain Homes | Old Mill Village - Lot5,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37101-05138|Chesapeake Homes,(lead added),,Chesapeake Homes | Highgate Ph 5,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:483194,(lead added),,Chesapeake Homes (Raleigh) | Renaissance Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24202826,(lead added),,Cimarron Homes | Raven St Utility Flagpole,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37063-10013|Copper Builders,(lead added),,Copper Builders | The Grove At Gordon St/Ph01-04,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:477419,(lead added),,CR 1306 & 0 LLC (project LLC) | 1306 Creech Road Homes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-37101-10209|Crosswind Custom Homes, Inc",(lead added),,"Crosswind Custom Homes, Inc | The Peninsula At Cattail Ph 1",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:506210,(lead added),,CSC Group LLC | 0 GIDEON DR WAKE FOREST 27587,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11268601,(lead added),,"Cumberland Homes Inc (Dunn NC); A&G Residential LLC (Fayetteville NC) | FOREST RIDGE (PRELIM/SEC 7 & 6, P 6)",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:508156,(lead added),,Darryl Evans Development | Riley Hill Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00077|Davson Custom Homes Company,(lead added),,Davson Custom Homes Company | Pilot Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00077|AWB HOMES,(lead added),,AWB HOMES | Pilot Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484175,(lead added),,Development Partners | DSLC - Winters Hollow,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:15734853,(lead added),,East Facing Construction Inc | Everest Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:6615654,(lead added),,Envision Homes | 1125 Evans Road Sewer Extension,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484340,(lead added),,"ENVISION HOMES, LLC | DSLC - ENCLAVE AT DREWRY HILLS",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11269822,(lead added),,Epic Construction Services LLC | PRAP2609-0003 (PREDEV/A),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37183-75015|ExperienceOne Homes,(lead added),,ExperienceOne Homes | Elizabeth Springs Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00050|FIDELIS CONSTRUCTION INC,(lead added),,FIDELIS CONSTRUCTION INC | Huntsburg,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37037-00007|Fitch Creations,(lead added),,Fitch Creations | Bradford Place,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:10639127,(lead added),,FITCH CREATIONS INC | FEARRINGTON,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37101-00093|Fleming Homes,(lead added),,Fleming Homes | Dogeye Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24075252,(lead added),,Florencio Gonzalez companies | 3722 Randolph Rd,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-05086|Future Homes Inc. By Jim Thompson,(lead added),,Future Homes Inc. By Jim Thompson | The Preserve At Holland,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37037-00032|GA 240 LLC,(lead added),,GA 240 LLC | Governors Club,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37101-05195|Gammon Communities,(lead added),,Gammon Communities | Oak Tree Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37085-05094|Gammon Communities,(lead added),,Gammon Communities | Tobacco Road,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:988003,(lead added),,Gander Development (land developer) | Stancil Farms - Phase II,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:523782,(lead added),,GARMAN HOMES LLC | 1400 PONDER LAKE PKWY WENDELL 27591,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-70050|GARMAN HOMES LLC,(lead added),,GARMAN HOMES LLC | Ponder,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37135-00029|GARMAN HOMES LLC,(lead added),,GARMAN HOMES LLC | Tupelo Junction South Ph3,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-00054|GEMSTONE HOMES LLC,(lead added),,GEMSTONE HOMES LLC | Mclaurin Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37101-10036|GLENWOOD HOMES LLC,(lead added),,GLENWOOD HOMES LLC | Carolina Landing Ph 2 Sec 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:483798,(lead added),,Goetze / Deacon Development | DSLC - The Townes at Worthelen,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:1408238,(lead added),,Goetze / Deacon Development | Wynstan,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00052|Grand Tradition,(lead added),,Grand Tradition | Kettle Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-45019|GRAND TRADITION LLC,(lead added),,GRAND TRADITION LLC | Pearl Street Twnhms Corr,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:1408270,(lead added),,GreyHill Development (Greyson Berry) | ,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484411,(lead added),,Habitat for Humanity of Wake County | DSLC - COTTAGES AT TRAILWOOD,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484100,(lead added),,Habitech Builders | DSLC  - 3616 LOUISBURY ROAD,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:1408173,(lead added),,Hayden Marshburn Custom Homes LLC | 3636 BAILEY MEADOWS DR,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19550784,(lead added),,"Heffner Properties Inc (not resolved) | Major Subdivision SUB26-0110 (Dimmock�s Mill Partners, LLC)",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37037-00067|HHHunt,(lead added),,HHHunt | Summit At Morgan,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37037-00067|J Fuller Homes,(lead added),,J Fuller Homes | Summit At Morgan,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24292667,(lead added),,Highlands at Highgrove LLC (David Raynor) | Highlands at Highgrove: Preliminary,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24075060,(lead added),,Hillandale Partners LLC (James Anthony) | Hillandale Partners Assemblage,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:land:forest-creek-estates-subdivision|Hoeken Design Build, Llc",(lead added),,"Hoeken Design Build, Llc | FOREST CREEK ESTATES SUBDIVISION",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:1408203,(lead added),,HOMES BY DICKERSON INC | 2129 LOWERY ESTATES DR WAKE FOREST 27587,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:23996343,(lead added),,"HOMES BY DICKERSON INC | 751 South, Excelsior Grand-Correction",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37037-00054|HOMES BY DICKERSON INC,(lead added),,HOMES BY DICKERSON INC | Parkland Dr,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24132311,(lead added),,HOMES BY DICKERSON INC | Pinecrest Lots 20 & 21 Recombination,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37063-10285|HOMES BY DICKERSON INC,(lead added),,HOMES BY DICKERSON INC | Plat 208-397 (Bivins),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10209|HOMES BY DICKERSON INC,(lead added),,HOMES BY DICKERSON INC | The Peninsula At Cattail Ph 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10210|HOMES BY DICKERSON INC,(lead added),,HOMES BY DICKERSON INC | The Peninsula At Cattail Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:507923,(lead added),,"ICG Homes, LLC | 2301 BALLYWATER LEA WAY WAKE FOREST 27587",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:1408166,(lead added),,"ICG Homes, LLC | 7928 WEXFORD WATERS LN WAKE FOREST 27587",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-37101-10063|ICG Homes, LLC",(lead added),,"ICG Homes, LLC | Earp Farm South Ph 1",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"cl:S-37183-05082|ICG Homes, LLC",(lead added),,"ICG Homes, LLC | Summerlin Estates",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-05082|Upright Builders,(lead added),,Upright Builders | Summerlin Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"cl:S-37183-05082|Poythress Construction Co., Inc.",(lead added),,"Poythress Construction Co., Inc. | Summerlin Estates",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:477597,(lead added),,JAKS Development Group (Schuller family) | Bridgeberry South,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:477677,(lead added),,JS Development / Envision Homes group (Raleigh) | Randall Farms Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-37101-10063|Ken Harvey Homes, L.L.C.",(lead added),,"Ken Harvey Homes, L.L.C. | Earp Farm South Ph 1",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"cl:S-37101-10064|Ken Harvey Homes, L.L.C.",(lead added),,"Ken Harvey Homes, L.L.C. | Earp Farm West",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:503893,(lead added),,"Ken Harvey Homes, L.L.C. | Extension of Water and Sewer Mains for Single Family Dwelling",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00042|LAWRENCE HOMES,(lead added),,LAWRENCE HOMES | Harvest View Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:483603,(lead added),,LEGACY CUSTOM HOMES INC | DSLC - GARDEN TOWNS AT WADE AVENUE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-35022|LEGACY CUSTOM HOMES INC,(lead added),,LEGACY CUSTOM HOMES INC | Grant Avenue Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-05013|LILIUM HOMES INC,(lead added),,LILIUM HOMES INC | Royale,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2574296,(lead added),,M.T. Murphy Construction | Beulahmoore Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10146|MAGGIE WAY LLC,(lead added),,MAGGIE WAY LLC | Maggie Way Ph 3A,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10147|MAGGIE WAY LLC,(lead added),,MAGGIE WAY LLC | Maggie Way Ph 3B,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10148|MAGGIE WAY LLC,(lead added),,MAGGIE WAY LLC | Maggie Way Ph 3C,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37101-10149|MAGGIE WAY LLC,(lead added),,MAGGIE WAY LLC | Maggie Way Ph 4,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:477593,(lead added),,Mangrum Building Custom Homes | The Nest Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:508144,(lead added),,Marquis Homes & Co | Clemons Falls Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:13796712,(lead added),,Matthew Winslow / Michael Moss group (Youngsville NC) | River Landing Subdivision Phase 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37183-45029|McKee Homes,(lead added),,McKee Homes | The Knoll At White Oak,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37101-05310|McKee Homes,(lead added),,"McKee Homes | The Walk @ East Village Ph 4A,4B,4C",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00053|McKinley Homes,(lead added),,McKinley Homes | Kinsley,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24137031,(lead added),,Modern Real Estate Holdings (Fowler family) | 1212 University Drive,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:508129,(lead added),,Morgan Development | 6721 SIBLEY DR WAKE FOREST 27587,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:10639138,(lead added),,Multiple custom builders | LAUREL RIDGE ESTATE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:1408275,(lead added),,"Multiple local builders | Waterstone Reserve, PH 2",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37101-05295|National Home Corporation,(lead added),,National Home Corporation | The Reserve At Four Oaks,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484005,(lead added),,North Hills Investment Partners LLC / Pinellas Corporation | DSLC - PARC VUE PHASE 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2573986,(lead added),,ONE 27 HOMES / RiverWILD (site builders) | Deals On Wheels Incorporated,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:18503586,(lead added),,PAKT CONSTRUCTION | Preserve West - Phase 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-37183-70011|Paragon Building Group, Inc",(lead added),,"Paragon Building Group, Inc | Brixley",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-37037-00043|Poythress Construction Co., Inc.",(lead added),,"Poythress Construction Co., Inc. | Laurel Ridge Estate",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37037-00019|Prewitt-Douglas Custom Homes,(lead added),,Prewitt-Douglas Custom Homes | Chapel Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37037-00053|Prewitt-Douglas Custom Homes,(lead added),,Prewitt-Douglas Custom Homes | North Chapel Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-37183-35105|RAYNOR BUILDERS, INC",(lead added),,"RAYNOR BUILDERS, INC | Aunset Hills Extension Lts 1-3",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37085-05026|Reese Construction,(lead added),,Reese Construction | Cotton Farms,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11269372,(lead added),,"REESE CONSTRUCTION, LLC | COTTON FARMS (FINAL/PH 2 & 3)",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10210|ROYALTY HOMES INC,(lead added),,ROYALTY HOMES INC | The Peninsula At Cattail Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37037-00043|Sadler Construction Inc,(lead added),,Sadler Construction Inc | Laurel Ridge Estate,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00013|Satterwhite Construction,(lead added),,Satterwhite Construction | Brannon Manor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:505582,(lead added),,SATTERWHITE CONSTRUCTION INC | SWEETWATER,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19550019,(lead added),,SCOTT DAVES CONSTRUCTION CO INC | 2123 BELFIELD LN HILLSBOROUGH NC 27278,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10205|Southview Homes LLC,(lead added),,Southview Homes LLC | Talton Pointe,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:21607198,(lead added),,SSN Builders | 1001 HARRIS MILL RD MORRISVILLE NC,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19589512,(lead added),,St. Clair Construction Group | 7132 STONY HILL RD WAKE FOREST 27587,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-00286|Stone Street Builders,(lead added),,Stone Street Builders | Winston Pointe Estates Ph 4A,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-00287|Stone Street Builders,(lead added),,Stone Street Builders | Winston Pointe Estates Ph 4B,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"cl:S-37183-60049|SUPERIOR CUSTOM BUILDERS, INC",(lead added),,"SUPERIOR CUSTOM BUILDERS, INC | Stonegate At St Andrews",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484436,(lead added),,Tall Pines Custom Homes | DSLC - Litchford Road Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19550786,(lead added),,Telesis Construction Management LLC | Subdivision - Regulated SUB26-0068,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19399487,(lead added),,Telesis Construction Management LLC (not in Elementix) | 6600 LEBANON RD MEBANE NC 27302,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484450,(lead added),,Tephra / Habitat Improvement (Stuart Cullinan) | DSLC - HOLMES ST TOWNS,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37037-00022|The Tuscan Group,(lead added),,The Tuscan Group | Chestnut Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37101-00198|TLE Homes,(lead added),,TLE Homes | Riley Glenn,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11438128,(lead added),,TLM Properties of NC LLC | LAKEN RIDGE (PRELIM/A),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24075171,(lead added),,Toledo Builders | 2638A and 2636 Kirk Rd,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:23996378; pi_raleigh:23996246,(lead added),,Triangle Wholesale Buyer (Olurinmade) | 3332A S Alston Detached Rowhouses 02,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37183-50233|Tripp Loyd Builders,(lead added),,Tripp Loyd Builders | Shadow Creek Estates Impv,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:507935,(lead added),,TRIPP LOYD BUILDERS LLC | 4828 PARKER MEADOW DR RALEIGH 27614,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11269607,(lead added),,Unknown (possible Caviness family) | RYDERBROOK (PRELIM/A),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24075137,(lead added),,Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC | Shaw Ridge III,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:505808,(lead added),,UPRIGHT BUILDERS | MONTVALE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37183-10063|Upright Builders,(lead added),,Upright Builders | Montvale,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37037-00075|Upright Builders,(lead added),,Upright Builders | The Vineyards,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"pl:S-37183-35058|UPTON & CO, INC",(lead added),,"UPTON & CO, INC | Sunset Hills",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37037-00075|WAGONER HOMES INC,(lead added),,WAGONER HOMES INC | The Vineyards,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-35011|WARDSON CONSTRUCTION INC,(lead added),,WARDSON CONSTRUCTION INC | Carriage Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484345,(lead added),,Waypoint Builders (Andrew Thompson) | DSLC - BROOKLYN TOWNES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11268823,(lead added),,Wellons (Wellco Contractors / RP Wellons Land & Development) | ROLLING SPRINGS (PRELIM/SEC 9),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37069-00065|West Homes,(lead added),,West Homes | Oak Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:7236685,(lead added),,White Oak Estates LLC | White Oak Estates Subdivison,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37183-35267|Williams Realty & Building Co,(lead added),,Williams Realty & Building Co | H J Bryson Property,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-13117-00112|Rockhaven Homes,(lead added),,Rockhaven Homes | Etowah Landing Ph 1a,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1456664,(lead added),,Rockhaven Homes | Etowah Landing Phase 3,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1450790,(lead added),,Silver Hill Homes | Chimney Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1451165,(lead added),,Silver Hill Homes | Yellowstone Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-13117-00159|Silver Hill Homes,(lead added),,Silver Hill Homes | Yellowstone Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00131|Giddens Homes,(lead added),,Giddens Homes | Riverstone,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:7075450,(lead added),,Giddens Homes | RIVERSTONE PHASE C,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48491-00191|Giddens Homes,(lead added),,Giddens Homes | Scofield Farms,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11529258,(lead added),,Giddens Homes | Scofield Farms Phase 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11528834,(lead added),,Risewell Homes | BRIGGS TRACT,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48491-00255|Risewell Homes,(lead added),,Risewell Homes | Lariat Secs 3 &,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1676257,(lead added),,Arthur Rutenberg Homes franchise (Monterey Bay Construction) | Ferguson Farms Farmhouse Cluster - Future Lot 9,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x204b9e8c76,(lead added),,Better Path Homes | Better Path Subdivision (Kerr St NW),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00549|DESIGNER CONSTRUCTION,(lead added),,DESIGNER CONSTRUCTION | GLENWOOD DRIVE SITE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x5398d74a5a,(lead added),,DIO Custom Homes (RF Property Holdings LLC) | Corinth Church Road Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1676325,(lead added),,Evans Coghill Homes | The Childers Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00048|Evans Coghill Homes,(lead added),,Evans Coghill Homes | VINEYARDS,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1674917,(lead added),,Exeter Building Company | Davidson Farms (Sub-Infra/BMP),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:4934347,(lead added),,Four Corners of Charlotte | 2100000038 Four Corners - Traylor Road,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650531,(lead added),,Four Corners of Charlotte | 8408 McClure Cir - RTAP #2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650362,(lead added),,Four Corners of Charlotte | Hirva Rose,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37119-00746|Four Corners of Charlotte,(lead added),,Four Corners of Charlotte | LONG CREEK,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-02442|Four Corners of Charlotte,(lead added),,Four Corners of Charlotte | Mcalpine,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650056,(lead added),,Four Corners of Charlotte | Sunlit Farms - RTAP,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650092,(lead added),,Four Corners of Charlotte | Valleyview Townhomes - RTAP #3,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00009|Hopper Communities,(lead added),,Hopper Communities | HOOD RD,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1980338,(lead added),,"Hopper Communities | Hopper Communities, Inc",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00052|Hopper Communities,(lead added),,Hopper Communities | NORMAN PARK,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:P-37119-00420|Hopper Communities,(lead added),,Hopper Communities | Sam Newell PCO Concept Plan,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00227|Hopper Communities,(lead added),,Hopper Communities | TILLEY MANOR,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1674727,(lead added),,Impression Homes | The Reserve At Smith Circle,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:P-37119-00120|JR Homes,(lead added),,JR Homes | McKee Road Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37179-00063|JR Homes,(lead added),,JR Homes | Rocky River Unplatted,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x880d780387,(lead added),,JR HOMES OF NORTH CAROLINA LLC (owner is the builder) | Chateau Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2711199,(lead added),,Kinger Development Group (Kinger Homes) | Mt Harmony Matthews Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1649959,(lead added),,Kinger Development Group (Kinger Homes) | Towns at Hayden Way,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-00194|Kinger Development Group (Kinger Homes),(lead added),,Kinger Development Group (Kinger Homes) | WILLIAMSON WOODS,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1675738,(lead added),,Kinger Homes | Dan Hood Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650029,(lead added),,Kinger Homes | Dogwood Townhomes - RTAP,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x9340e7dbca,(lead added),,Level Up Contracting | 82 Sumner Ave Townhomes,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00078|Niblock Homes,(lead added),,Niblock Homes | Cordera,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37025-00050|Niblock Homes,(lead added),,Niblock Homes | Cumberland,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,xc411f7d4ad,(lead added),,"Niblock Homes | Cumberland (Niblock), plats 109-94 and 109-95",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x5f9dc82b83,(lead added),,"Niblock Homes | Niblock site, 3303 NC Hwy 49 N (70 ac)",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37097-00082|Niblock Homes,(lead added),,Niblock Homes | Saddlehorn,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x6f971bd870,(lead added),,Northway Homes | 5316 Grand Canyon Rd NW,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x27286f0621,(lead added),,Northway Homes | 8988 Robinson Church Rd (annex/CZ),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2712501,(lead added),,Northway Homes | Blacksmith Simple EC plan,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37119-01224|Northway Homes,(lead added),,Northway Homes | Mcclure Acres/Mcclure Circle,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650096,(lead added),,Olympia & Wright (Balogh) | OLYMPIA & WRIGHT AT WILLIAM STOWE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,xc1b3b95aa0,(lead added),,Olympia & Wright Homes (owner-builder) | Olympia & Wright at Maiden (440 Maiden Ln SW),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00085|Pinnacle Homes USA,(lead added),,Pinnacle Homes USA | Bluffton Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,xcd92766a83,(lead added),,PINNACLE HOMES USA LLC (owner is the builder) | Mills Harris Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x80e4cc841e,(lead added),,PINNACLE HOMES USA LLC (owner is the builder) | Providence Road Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37159-00084|Prespro Homes,(lead added),,Prespro Homes | Map Of The L.J. Kluttz Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-45091-00118|PresPro Homes & Neighborhoods,(lead added),,PresPro Homes & Neighborhoods | Castle Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37025-00141|PresPro Homes & Neighborhoods,(lead added),,PresPro Homes & Neighborhoods | Kasen Bluff,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x8838ee130b,(lead added),,Sangster Investments | Church Street N Townhomes (unit 5),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,xedce94c035,(lead added),,Sangster Investments | Pine Circle Townhomes (902 Pine Circle Dr NW),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1675468,(lead added),,South Creek Construction (Bluestream Partners) | Bailey's Forest Ph 1 Map 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:2716871,(lead added),,South Creek Homes | Black Farms Rd Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1675423,(lead added),,South Creek Homes | Black Farms Road Farmhouse Cluster (#423643),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1675119,(lead added),,South Creek Homes | The Forest at Bailey's Glen: Clubhouse,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x59b49bb399,(lead added),,SSC LLC (owner-builder; Stancil Services) | Roberta Road Townhomes (2615 Roberta Rd),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x49ef6c661b,(lead added),,"TruForge Homes (Gaddis Bros Property Holdings) | Gaddis Gardens (N. Main Street Infill, SUB 2025-01), 816 N. Main St",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,x4e59914f39,(lead added),,TruForge Homes (Gaddis Bros Property Holdings) | Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:1650484,(lead added),,Veer Homes | Aria Townes (Sardis Road),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10011668,(lead added),,Adeo Homes LLC | Bennington Square Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10022365,(lead added),,Adeo Homes LLC | Braeswood Park Estate,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025421,(lead added),,America Intownhomes | Broad Oaks Reserve,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00518|America Intownhomes,(lead added),,America Intownhomes | Cottage Grove Lake,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:fluor-central-development-tract|America Intownhomes,(lead added),,America Intownhomes | FLUOR CENTRAL DEVELOPMENT TRACT,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:P-48201-00145|America Intownhomes,(lead added),,America Intownhomes | Mid Lane Reserve,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026535; pi:10026498,(lead added),,"Brookfield (Brookfield City Place LLC, master developer) | Gardenlight City Place Sec 2",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00088|Caruso Homes,(lead added),,Caruso Homes | Colton,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00364|Caruso Homes,(lead added),,Caruso Homes | Madeley Creek Preserve,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00047|Caruso Homes,(lead added),,Caruso Homes | The Highlands,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:0482160000022|City Choice Homes,(lead added),,City Choice Homes | 0482160000022,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00738|City Choice Homes,(lead added),,City Choice Homes | Colonial Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:7079546,(lead added),,City Choice Homes | Colonial Heights Annex,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:P-48201-00141|City Choice Homes,(lead added),,City Choice Homes | Tanglewood Manor,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026296,(lead added),,Cityside Homes LLC (plat owner) | Reserve at Spring Branch,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10018407,(lead added),,CMC Enterprises Inc (Sandy Leonard) | Highland Crossing replat no 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:6724566,(lead added),,Cross Custom Homes | FULSHEAR ROSE ESTATES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48167-00002|Cross Custom Homes,(lead added),,Cross Custom Homes | Lago Mar,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:11500627,(lead added),,Cross Custom Homes | LONGMIRE CREEK ESTATES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00415|Cross Custom Homes,(lead added),,Cross Custom Homes | Summer Place,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00039|Gracepoint Homes,(lead added),,Gracepoint Homes | High Meadow West,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00082|Gracepoint Homes,(lead added),,Gracepoint Homes | Kresston,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10314669,(lead added),,Gracepoint Homes | Kresston Sec 14,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00014|Gracepoint Homes,(lead added),,Gracepoint Homes | Woodforest,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10018843,(lead added),,Heaven Dream Homes LLC | Telge OST Development,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026501,(lead added),,Katyland Alliance LLC (plat owner) | Spring Branch Complex,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10026167,(lead added),,LEMA Properties LP | Napoleon Gardens,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48201-01313|Marbella Homes LLC,(lead added),,Marbella Homes LLC | Marbella At Holman,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10024355,(lead added),,Marbella Homes LLC (Nidal Abuata) | Winzer Heights,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025501,(lead added),,MX4 Real Estate & Investments Group / MX4 Construction | Oasis Residences,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00007|Newmark Homes,(lead added),,Newmark Homes | Bridgeland Parkland Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00011|Newmark Homes,(lead added),,Newmark Homes | Bridgeland Prairieland Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00088|Newmark Homes,(lead added),,Newmark Homes | Colton,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00044|Newmark Homes,(lead added),,Newmark Homes | Dunham Pointe,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00005|Newmark Homes,(lead added),,Newmark Homes | Elyson,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00005|Newmark Homes,(lead added),,Newmark Homes | Harvest Green,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00119|Newmark Homes,(lead added),,Newmark Homes | Jubilee,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00082|Newmark Homes,(lead added),,Newmark Homes | Kresston,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-48339-00082|Sanders Custom Builder,(lead added),,Sanders Custom Builder | Kresston,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00008|Newmark Homes,(lead added),,Newmark Homes | Sienna,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00047|Newmark Homes,(lead added),,Newmark Homes | The Highlands,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10039640,(lead added),,Partners in Building | Benders Grove,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00007|Partners in Building,(lead added),,Partners in Building | Bridgeland Parkland Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00011|Partners in Building,(lead added),,Partners in Building | Bridgeland Prairieland Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00079|Partners in Building,(lead added),,Partners in Building | Chambers Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00088|Partners in Building,(lead added),,Partners in Building | Colton,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:6591897,(lead added),,Partners in Building | Deer Run Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00221|Partners in Building,(lead added),,Partners in Building | Deer Run Estates,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00005|Partners in Building,(lead added),,Partners in Building | Harvest Green,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48167-00029|Partners in Building,(lead added),,Partners in Building | Legacy,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48157-00008|Partners in Building,(lead added),,Partners in Building | Sienna,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00047|Partners in Building,(lead added),,Partners in Building | The Highlands,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00092|Partners in Building,(lead added),,Partners in Building | Two Step Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00021|Risewell Homes,(lead added),,Risewell Homes | Marvida,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00343|Risewell Homes,(lead added),,Risewell Homes | Oakberry Trails,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00152|Risewell Homes,(lead added),,Risewell Homes | The Canopies,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10314658,(lead added),,Risewell Homes | The Canopies Sec 6,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00229|Riverway Homes,(lead added),,Riverway Homes | Cottage Grove,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10020720,(lead added),,Riverway Homes | Estates at Knoll Street replat no 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48339-00039|Riverway Homes,(lead added),,Riverway Homes | High Meadow West,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10311573,(lead added),,Riverway Homes | High Meadow West Sec Two,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00003|Riverway Homes,(lead added),,Riverway Homes | Newport,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:P-48201-00253|Robuck Homes,(lead added),,Robuck Homes | Gardenlight City Place Sec 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:P-48201-00203|Robuck Homes,(lead added),,Robuck Homes | Midline Sec 10,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:P-48201-00202|Robuck Homes,(lead added),,Robuck Homes | Midline Sec 9,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-48201-00229|SKYLINE HOME BUILDERS LLC,(lead added),,SKYLINE HOME BUILDERS LLC | Cottage Grove,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi:10025658,(lead added),,SKYLINE HOME BUILDERS LLC | Cullen Living,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:P-48201-00206|Stoneworks,(lead added),,Stoneworks | Walthall Manors,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37085-00003|Ascot Homes,(lead added),,"Ascot Homes | Anderson Creek , Anderson Creek Club",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37085-05091|Ascot Homes,(lead added),,Ascot Homes | The Haven,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-15049|Baker Residential,(lead added),,Baker Residential | Parc At Bradley Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37085-00001|Ben Stout Construction,(lead added),,Ben Stout Construction | Ambrosia Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11269547,(lead added),,Ben Stout Construction | AMBROSIA FARM (FINAL/PH 2 & 3),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-00056|Ben Stout Construction,(lead added),,Ben Stout Construction | Chantilly Acres,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10121|Ben Stout Construction,(lead added),,Ben Stout Construction | Julia Atkinson S/D,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10136|Ben Stout Construction,(lead added),,Ben Stout Construction | Lucas Park Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-00160|Ben Stout Construction,(lead added),,Ben Stout Construction | Margot Manor Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-00161|Ben Stout Construction,(lead added),,Ben Stout Construction | Margot Manor Sec 1,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:P-37085-10040|Ben Stout Construction,(lead added),,Ben Stout Construction | Sandhills Real Estate Development,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37085-00062|Ben Stout Construction,(lead added),,Ben Stout Construction | Thorntons Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,"cl:P-37183-30017|BUILD RALEIGH, LLC",(lead added),,"BUILD RALEIGH, LLC | DSLC- POWELL COTTAGE COURT",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:504993,(lead added),,Caruso Homes | Green Drive Development,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37063-05046|Caruso Homes,(lead added),,Caruso Homes | Stonewood Ii,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2574062,(lead added),,Caruso Homes (Caruso Builder) | Railstone Crossing Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24075229,(lead added),,Caruso Homes (carusohomes.com) | Windhaven Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484350,(lead added),,CLEAR CONSTRUCTION GROUP LLC | DSLC - 1013 GARDNER STREET,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37183-35136|Concept 8 Llc,(lead added),,Concept 8 Llc | Boulevard Park,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:P-37183-30015|Concept 8 Llc,(lead added),,Concept 8 Llc | DSLC - 1017 TRAILWOOD SUBDIVISION,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:483421,(lead added),,Concept 8 Llc | DSLC - CHANEY ROAD TOWNES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484341,(lead added),,Concept 8 Llc | DSLC - FAIRBANKS RESERVE,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24137020,(lead added),,DURHAM BUILDING CO LLC | 1202 Moreland Ave,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:24202803,(lead added),,DURHAM BUILDING CO LLC | 1320 Maplewood Drive,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:P-37063-10005|DURHAM BUILDING CO LLC,(lead added),,DURHAM BUILDING CO LLC | Preston Avenue Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:golden-oak|Exeter Building Company,(lead added),,Exeter Building Company | GOLDEN OAK,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:508137,(lead added),,Exeter Building Company | ROSEWOOD ESTATES,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19399255,(lead added),,Family Building Company | Subdivision - Regulated SUB26-0062,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:1410-sherron-rd|Hopper Communities,(lead added),,Hopper Communities | 1410 SHERRON RD,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:1524-pasture-ln|Hopper Communities,(lead added),,Hopper Communities | 1524 PASTURE LN,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:1564-pasture-ln|Hopper Communities,(lead added),,Hopper Communities | 1564 PASTURE LN,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37085-00001|JSJ Builders,(lead added),,JSJ Builders | Ambrosia Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37085-00003|JSJ Builders,(lead added),,"JSJ Builders | Anderson Creek , Anderson Creek Club",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10062|JSJ Builders,(lead added),,JSJ Builders | Earp Farm East,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2574292,(lead added),,JSJ Builders | Earp Farm East Subdivision ( Lots # 1 thru 13 ),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10077|JSJ Builders,(lead added),,JSJ Builders | Emily Gardens Ph 2B,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2571977,(lead added),,"JSJ Builders | Emily Gardens Phase 1, Section 1 (Lots # 61, 62 & 86)",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10121|JSJ Builders,(lead added),,JSJ Builders | Julia Atkinson S/D,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10136|JSJ Builders,(lead added),,JSJ Builders | Lucas Park Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11271190,(lead added),,LAMCO CUSTOM BUILDERS LLC | Bella Brook Place,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:987975,(lead added),,Mangum Design-Build | 800 STRADELLA RD RALEIGH 27614,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:1454113,(lead added),,Marquis Homes / Snyder Hankins Custom Homes | Averette Reserve Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37183-35011|Massengill Design-Build,(lead added),,Massengill Design-Build | Carriage Farm,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-05033|Massengill Design-Build,(lead added),,Massengill Design-Build | Holland Bluffs,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:831879,(lead added),,Massengill Design-Build | Royal Bluffs Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37085-05064|New Home Inc,(lead added),,New Home Inc | Partridge Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37085-05070|New Home Inc,(lead added),,New Home Inc | Plat 2026-667 (Day),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11268264,(lead added),,NEW HOME INC LLC | BALLARD WOODS (FINAL PH 6/A),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11269603,(lead added),,NEW HOME INC LLC | Eagles Landing Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:502376,(lead added),,NEW HOME INC LLC | Fish Hawk Ranch Ph 3 Lots 71-80 & 90-96,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2502308,(lead added),,"NEW HOME INC LLC | Fish Hawk Ranch- Phase 3, Lots 81-88",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37085-00039|NEW HOME INC LLC,(lead added),,NEW HOME INC LLC | Milton West,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10210|NEW HOME INC LLC,(lead added),,NEW HOME INC LLC | The Peninsula At Cattail Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:10639132,(lead added),,Phil Stone Homes | GOVERNORS CLUB STONEBROOK,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS,(lead added),,PRECISION CUSTOM HOMES & RENOVATIONS | Summit Springs,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:508130,(lead added),,Raleigh Custom Homes Inc. | 2101 RESERVE LN RALEIGH 27606,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:15079047,(lead added),,Raleigh Custom Homes Inc. | FLOOD STUDY,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37183-30047|Raleigh Custom Homes Inc.,(lead added),,Raleigh Custom Homes Inc. | Wellington Reserve,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:166900-76-7649|RiverWILD,(lead added),,RiverWILD | 166900-76-7649,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:270300-57-2300|RiverWILD,(lead added),,RiverWILD | 270300-57-2300,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-05002|RiverWILD,(lead added),,RiverWILD | Academy Pointe Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2574048,(lead added),,RiverWILD | Archers Park Phase 2 - 5 Lots,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-05005|RiverWILD,(lead added),,RiverWILD | Ashcroft Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-05011|RiverWILD,(lead added),,RiverWILD | Ashcroft Sec 2 Ph 1A,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2538778,(lead added),,RiverWILD | Ashcroft Section 2 Clubhouse,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2574254,(lead added),,RiverWILD | Country Store Meadows Subdivision,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10133|RiverWILD,(lead added),,RiverWILD | Longleaf Village,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10146|RiverWILD,(lead added),,RiverWILD | Maggie Way Ph 3A,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10148|RiverWILD,(lead added),,RiverWILD | Maggie Way Ph 3C,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10191|RiverWILD,(lead added),,RiverWILD | Riverside Ph 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10192|RiverWILD,(lead added),,RiverWILD | Riverwood Athletic Club Alpine Valley Ph 6A3,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11437955,(lead added),,RiverWILD | Sawyer Ridge,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11269817,(lead added),,RiverWILD Homes | SILVERSTONE FARMS (FINAL/A),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:19550052,(lead added),,Robuck Homes | 1231 MAGPIE LN HILLSBOROUGH NC 27278,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:14880695,(lead added),,Robuck Homes | Summerdale II,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:2502283,(lead added),,Scott Lee Homes | Big Pine 2,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:land:6348-tryon-rd|SHAIL CONSTRUCTION LLC,(lead added),,SHAIL CONSTRUCTION LLC | 6348 TRYON RD,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:6699335,(lead added),,SHAIL CONSTRUCTION LLC | Cottages at Wellington,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:484236,(lead added),,SHAIL CONSTRUCTION LLC | DSLC - Carolina Pines Multi-Family,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:1408175,(lead added),,"Speight Built, Llc | 6812 BRIXLEY CIR RALEIGH 27614",master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11438072,(lead added),,Stout (Benjamin Stout) | SUSAN TART TOWNHOMES (FINAL/A),master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:10699066,(lead added),,Tiara Homes | Hickory Mountain Reserve First Plat 7-27-2026,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pi_raleigh:11517480,(lead added),,TL Hardin Group | TL Hardin,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37037-00043|TRIPLE A HOMES INC,(lead added),,TRIPLE A HOMES INC | Laurel Ridge Estate,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:S-37037-00068|TRIPLE A HOMES INC,(lead added),,TRIPLE A HOMES INC | Summit Terrace,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37037-00085|TRIPLE A HOMES INC,(lead added),,TRIPLE A HOMES INC | Wolf Creek,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,pl:S-37101-10293|WEAVER HOMES,(lead added),,WEAVER HOMES | Everette Landing,master_leads.py
+2026-12-18T16:20:45Z,2026-12-18,cl:P-37085-00071|WEAVER HOMES,(lead added),,"WEAVER HOMES | Sandhills Real Estate Development, LLC",master_leads.py
