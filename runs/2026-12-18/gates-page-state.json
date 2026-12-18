@@ -1601,12 +1601,12 @@
 "approval": {
 "held": 0,
 "flag": 0,
-"pass": 3,
+"pass": 5,
 "held_ids": []
 },
 "hubspot": {
 "held": 0,
-"flag": 3,
+"flag": 5,
 "pass": 0,
 "held_ids": []
 },
@@ -1631,13 +1631,13 @@
 "cl:S-37085-00039|NEW HOME INC LLC",
 "cl:S-37085-05091|Ascot Homes",
 "cl:S-37183-05033|Massengill Design-Build",
-"cl:S-37119-00746|Four Corners of Charlotte",
 "cl:S-37037-00068|TRIPLE A HOMES INC",
 "cl:S-37183-15049|Baker Residential",
 "cl:S-37025-00078|Niblock Homes",
-"cl:S-37119-00549|DESIGNER CONSTRUCTION"
+"cl:S-37119-00549|DESIGNER CONSTRUCTION",
+"cl:S-37119-00746|Four Corners of Charlotte"
 ]
 }
 },
-"built_at": "2026-12-18 07:44 ET"
+"built_at": "2026-12-18 09:46 ET"
 }
