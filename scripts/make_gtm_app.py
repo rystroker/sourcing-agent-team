@@ -625,6 +625,11 @@ SX_DETAIL_JS = ("const RES={pass:'Pass',held:'Held',flag:'Check this',unknown:'N
                 "td.querySelector('.pd-grid').insertAdjacentHTML('afterbegin',h)}")
 
 
+# ledger_view.lead_status groups, as the All Leads filter and All Builders columns name them (Ryan, 2026-12-18)
+LEAD_GROUP = {"held": "Held at a gate", "waiting": "Waiting on data", "ready": "Ready for your approval", "needs": "Needs contact or HubSpot",
+              "pool": "In the Pool", "with a rep now": "With a rep now", "with a rep before": "With a rep before"}
+
+
 def status_group(x):
     """The Explorer's status filter: where a project is on the one path (or with which rep)."""
     st, a = x.get("step") or "", x.get("allocated") or "none"
@@ -690,7 +695,7 @@ def explorer_details(date, rows, live):
         path = [[lab, g["gates"][k].get("result", ""), g["gates"][k].get("why", "")] for k, lab in GATE_NAMES
                 if g and k in g.get("gates", {}) and g["gates"][k].get("result") != "n/a"]
         rep = (x.get("rep_status") or "") + (f" · {x['rep_status_basis']}" if x.get("rep_status_basis") else "")
-        facts = [[a, v] for a, v in [("Status", x.get("status")), ("Why held", x.get("hold") if x.get("hold") != x.get("status") else ""),
+        facts = [[a, v] for a, v in [("Status", x.get("lstatus") or x.get("status")), ("Why held", "" if x.get("hold") == x.get("status") or (x.get("lstatus") or "").startswith("Held:") else x.get("hold")),
                  ("Approved", x.get("approved_at")), ("With a rep", ALLOC.get(x.get("allocated") or "none", x.get("allocated"))),
                  ("Rep", (x.get("rep") or "").title()), ("Allocated on", x.get("allocated_on")), ("Rep status", rep.strip(" ·")),
                  ("Sources", x.get("sources")), ("Call List rank", x.get("rank")), ("Prioritizer", x.get("prioritizer")),
@@ -711,39 +716,34 @@ def explorer_details(date, rows, live):
 
 
 def ledger_leads(date, table):
-    """Ryan, 2026-12-18 ("Does this artifact align with the Lead Ledger? (it should)"; D-067, D-074): All Leads is the
-    Project Ledger's projects for the run date, one row each, in the Signal Explorer table's order. A table row folds every
-    ledger project that shares its site code or builder + name (two builders on one site, phases with no name): it is
-    split into one row per ledger project, each with the ledger's builder and step. A table row with no current ledger
-    project (a Radar lead the ledger records as Worked, Pool, Not a fit or left, never in the gate run) is left out and
-    counted. A ledger project no table row carries gets a row of its own. Returns (rows, info)."""
+    """Ryan, 2026-12-18 ("Does this artifact align with the Lead Ledger? (it should)"; D-067, D-074; then "show all leads,
+    including those sent to the reps. and show that status in the ALL LEADS tab"): All Leads is every lead on the Project
+    Ledger for the run date (ledger_view.leads: the gate run's projects plus the leads with a rep), one row each, in the
+    Signal Explorer table's order, each with its one plain-words status (lstatus) and group (lgroup). A table row folding
+    several ledger leads (two builders on one site, phases with no name) is split into one row per lead, each with the
+    ledger's builder and step. A ledger project no table row carries gets a row of its own. Returns (rows, info)."""
     import ledger_view as LV, pool as PL
-    cur = LV.current(date)
-    out, seen, left = [], set(), collections.Counter()
-    for x in table:
-        lids = (x.get("lead_ids") or "").split()
-        ids = [i for i in dict.fromkeys([x.get("approve_id") or ""] + lids + (x.get("engine_ids") or "").split(";")) if i in cur and i not in seen]
-        if not ids:
-            left[status_group(x)] += 1
-            continue
-        for i in ids:
-            seen.add(i)
-            L, y = cur[i], dict(x)
-            if len(ids) > 1:
-                y.update(builder=L["builder"] or x["builder"], project=L["project"] or x.get("project", ""), approve_id=i,
-                         lead_ids=i if i in lids else "", engine_ids=i, builder_id=PL.bid(L["builder"]) if L["builder"] else "")
-            y["step"], y["ledger_id"], y["ledger_builder_id"] = L["step"], i, L["builder_id"] if L["builder"] else ""
-            if (y.get("allocated") or "none") == "none":
-                y["status"], y["hold"] = L["step"], "" if L["step"] == "Pool" else L["step"]
-            out.append(y)
-    for i in sorted(set(cur) - seen):
-        L = cur[i]
-        out.append({"builder": L["builder"], "project": L["project"], "approve_id": i, "engine_ids": i, "step": L["step"], "status": L["step"],
-                    "hold": L["step"], "allocated": "none", "sources": "Project Ledger", "ledger_id": i,
-                    "ledger_builder_id": L["builder_id"] if L["builder"] else "", "builder_id": PL.bid(L["builder"]) if L["builder"] else ""})
-    T = LV.totals(cur)
-    return out, {"as_of": T["as_of"], "projects": T["projects"], "builders": T["builders"], "held": T["held"],
-                 "table_rows": len(table), "left_out": dict(left), "split": len(out) - len(table) + sum(left.values())}
+    ls = LV.leads(date, table)
+    out = []
+    for L in ls:
+        i = L["id"]
+        x = table[L["row"]] if L["row"] is not None else {"sources": "Project Ledger", "allocated": "none"}
+        y = dict(x)
+        if L["split"] or L["row"] is None:
+            y.update(builder=L["builder"] or x.get("builder", ""), project=L["project"] or x.get("project", ""), approve_id=i,
+                     lead_ids=i if i in (x.get("lead_ids") or "").split() else "", engine_ids=i if L["in_gate_run"] else "",
+                     builder_id=PL.bid(L["builder"]) if L["builder"] else "")
+        if L["alloc"] == "none" and (y.get("allocated") or "none") != "none":
+            y.update(allocated="none", rep="")   # the other builder on a shared site: not that rep's
+        y["step"], y["ledger_id"], y["ledger_builder_id"] = L["step"], i, L["builder_id"]
+        y["lstatus"], y["lgroup"] = L["status"], L["group"]
+        if L["in_gate_run"] and (y.get("allocated") or "none") == "none":
+            y["status"], y["hold"] = L["step"], "" if L["step"] == "Pool" else L["step"]
+        out.append(y)
+    T = LV.totals(LV.current(date))
+    lt = LV.lead_totals(ls)
+    return out, dict(lt, as_of=T["as_of"], projects=T["projects"], held=T["held"], table_rows=len(table),
+                     with_rep=lt["lead_status"]["with a rep now"] + lt["lead_status"]["with a rep before"])
 
 
 def asof_label(ts):
@@ -771,22 +771,26 @@ def explorer_table(date, live=None, rows=None):
         return '<p class="note">No Signal Explorer project file for this run yet (scripts/signal_explorer.py).</p>'
     X = explorer_details(date, rows, live or [])
     e = html.escape
+    # Ryan, 2026-12-18 ("show that status in the ALL LEADS tab"): Status = the ledger's one plain-words status per lead
+    # (ledger_view.lead_status, carried as lstatus / lgroup by ledger_leads); the filter offers its groups and each status
     data = [[x["builder"], x.get("project", ""), (x.get("metro") or "").split(" / ")[0], x.get("lots", ""), x.get("stage", ""),
-             x.get("filed", ""), x.get("sources", ""), status_group(x),
-             x.get("status", "") + (f" · {x['hold']}" if x.get("hold") and x.get("allocated") == "none" and x.get("hold") != x.get("status") else ""),
+             x.get("filed", ""), x.get("sources", ""), LEAD_GROUP.get(x.get("lgroup"), status_group(x)),
+             x.get("lstatus") or (x.get("status", "") + (f" · {x['hold']}" if x.get("hold") and x.get("allocated") == "none" and x.get("hold") != x.get("status") else "")),
              x.get("rep", "").title(), i] for i, x in enumerate(rows)]
     mk = sorted({d[2] for d in data if d[2]})
-    sg = ["Ready for your approval", "Waiting on data", "Needs contact", "Held at a gate", "Approved: HubSpot next", "In the Pool", "With a rep now", "With a rep before", "Not scored"]
-    cnt = collections.Counter(d[7] for d in data)
+    sg = list(LEAD_GROUP.values()) + ["Ready for your approval", "Waiting on data", "Needs contact", "Held at a gate", "Approved: HubSpot next", "In the Pool", "With a rep now", "With a rep before", "Not scored"]
+    sg = list(dict.fromkeys(sg))
+    cnt, sc = collections.Counter(d[7] for d in data), collections.Counter(d[8] for d in data)
     th = lambda k, lab, w, num=False: f'<th data-k="{k}" style="width:{w}"{" class=num" if num else ""}>{lab}</th>'
     head = ('<th class="ctl" style="width:30px" aria-label="Full record"></th>' + th(0, "Builder", "18%") + th(1, "Project", "15%") + th(2, "Market", "8%") + th(3, "Lots", "5%", True)
             + th(4, "Stage", "21%") + th(5, "Filed", "8%") + th(6, "Source", "9%") + th(8, "Status", "16%"))
-    opt = "".join(f'<option value="{e(k)}">{e(k)} ({cnt[k]})</option>' for k in sg if cnt[k])
-    return ('<section class="gsec" id="sx-one" aria-label="Every project, one list" hidden><div class="gtool"><h2>Projects</h2>'
+    opt = ('<optgroup label="Where it stands">' + "".join(f'<option value="g|{e(k)}">{e(k)} ({cnt[k]})</option>' for k in sg if cnt[k]) + "</optgroup>"
+           + '<optgroup label="Status">' + "".join(f'<option value="s|{e(k)}">{e(k)} ({sc[k]})</option>' for k in sorted(sc, key=lambda k: (-sc[k], k))) + "</optgroup>")
+    return ('<section class="gsec" id="sx-one" aria-label="Every lead, one list" hidden><div class="gtool"><h2>All Leads</h2>'
             '<span class="cnt" id="sx-n"></span>'
             f'<select class="bx-sel" id="sx-s" aria-label="Status"><option value="">Status: any</option>{opt}</select>'
-            '<span class="hint">One row per Project Ledger project: Keenan\'s lead tabs (the Radar), the Call List and Projects &amp; land. Never with a rep: '
-            'the gates, then your approval on the Signal Radar, then the Pool · Click a row for its full record · click a header to sort · With a rep, now or before: shown only here</span></div>'
+            '<span class="hint">Every lead on the Project Ledger, one row each, including those with a rep: Keenan\'s lead tabs (the Radar), the Call List and Projects &amp; land. '
+            'Never with a rep: the gates, then your approval on the Signal Radar, then the Pool · Status says where each stands · Click a row for its full record · click a header to sort</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="sx-b"></tbody></table></div></section>'
             '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'   # Keenan's lost characters, escaped as on the Radar
             'const X=' + json.dumps(X, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';const O=new Set();'
@@ -794,8 +798,8 @@ def explorer_table(date, live=None, rows=None):
             'const s=document.getElementById("sx-s"),b=document.getElementById("sx-b"),n=document.getElementById("sx-n"),q=document.getElementById("f-q");'
             'let mk="",sk=-1,sd=1;const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
             'const stc=t=>{t=t.toLowerCase();return t.includes("stall")?"st-stalled":t.includes("build")?"st-building":t.includes("plat")||t.includes("lots")||t.includes("subdivided")?"st-lots-ready":t?"st-land":""};'
-            'const sgc=g=>g==="Ready for your approval"?"age-3":g==="With a rep now"?"hs-hot":g==="In the Pool"||g==="Approved: HubSpot next"?"hs-new":g==="With a rep before"?"hs-open":g==="Held at a gate"?"":"hs-unc";'
-            'function draw(){const t=(q&&q.value||"").trim().toLowerCase();let R=D.filter(d=>(!mk||d[2]===mk)&&(!s.value||d[7]===s.value)&&(!t||(d[0]+" "+d[1]).toLowerCase().includes(t)));'
+            'const sgc=g=>g==="Ready for your approval"?"age-3":g==="With a rep now"?"hs-hot":g==="In the Pool"||g==="Approved: HubSpot next"||g==="Needs contact or HubSpot"?"hs-new":g==="With a rep before"?"hs-open":g==="Held at a gate"?"":"hs-unc";'
+            'function draw(){const t=(q&&q.value||"").trim().toLowerCase();let R=D.filter(d=>(!mk||d[2]===mk)&&(!s.value||(s.value[0]==="g"?d[7]:d[8])===s.value.slice(2))&&(!t||(d[0]+" "+d[1]).toLowerCase().includes(t)));'
             'if(sk>=0)R=R.slice().sort((x,y)=>{const a=x[sk],c=y[sk];if(sk===3)return((+a||-1)-(+c||-1))*sd;return String(a).localeCompare(String(c))*sd});'
             'n.textContent=R.length+" / "+D.length;'
             'const gb=b.closest(".gbox");if(gb)gb.style.setProperty("--gw",gb.clientWidth+"px");'
@@ -822,26 +826,26 @@ def builders_table(rows):
     B = collections.OrderedDict()
     for x in rows:
         k = x.get("ledger_builder_id")
-        if not k:
+        if not k or str(k).startswith("nb:"):
             continue
         b = B.setdefault(k, {"n": collections.Counter(), "m": set(), "f": "", "leads": 0, "held": 0, "rep": 0, "on": 0})
         b["n"][x["builder"]] += 1
         b["m"].add((x.get("metro") or "").split(" / ")[0])
         b["f"] = max(b["f"], x.get("filed") or "")
-        g = status_group(x)
+        g = LEAD_GROUP.get(x.get("lgroup"), status_group(x))
         b["leads"] += 1
         b["held"] += g == "Held at a gate"
         b["rep"] += g in ("With a rep now", "With a rep before")
     data = sorted([[b["n"].most_common(1)[0][0], " · ".join(sorted(m for m in b["m"] if m)), b["leads"], b["held"], b["leads"] - b["held"] - b["rep"],
                     b["rep"], b["f"], sorted(m for m in b["m"] if m)] for b in B.values()], key=lambda d: d[0].lower())
-    nob = sum(1 for x in rows if not x.get("ledger_builder_id"))
+    nob = sum(1 for x in rows if not x.get("ledger_builder_id") or str(x["ledger_builder_id"]).startswith("nb:"))
     th = lambda k, lab, w, num=False, t="": f'<th data-k="{k}" style="width:{w}"{" class=num" if num else ""}{f" title={chr(34)}{html.escape(t)}{chr(34)}" if t else ""}>{lab}</th>'
     head = (th(0, "Builder", "30%") + th(1, "Market", "16%") + th(2, "Leads", "9%", True, "Its projects on the Project Ledger")
-            + th(3, "Held at a gate", "12%", True, "Held at gates 1-5, never with a rep") + th(4, "Waiting or further", "13%", True, "Waiting on data, ready for your approval, Needs HubSpot or in the Pool")
+            + th(3, "Held at a gate", "12%", True, "Held at gates 1-5, never with a rep") + th(4, "Waiting or further", "13%", True, "Waiting on data, ready for your approval, needs contact or HubSpot, or in the Pool")
             + th(5, "With a rep", "10%", True, "Allocated to a rep, now or before") + th(6, "Newest filing", "10%"))
     return ('<section class="gsec" id="sx-bld" aria-label="Every builder with a lead on the Project Ledger" hidden><div class="gtool"><h2>All Builders</h2>'
             '<span class="cnt" id="lb-n"></span>'
-            f'<span class="hint">Every builder with a project on the Project Ledger, once ({nob} leads name no builder: in All Leads only) · click a builder to list its leads · click a header to sort</span></div>'
+            f'<span class="hint">Every builder with a lead on the Project Ledger (with a rep included), once ({nob} leads name no builder: in All Leads only) · click a builder to list its leads · click a header to sort</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="lb-b"></tbody></table></div></section>'
             '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'
             'const b=document.getElementById("lb-b"),n=document.getElementById("lb-n"),q=document.getElementById("f-q");let mk="",sk=-1,sd=1;'
@@ -1035,14 +1039,17 @@ def radar_page(date=None):
             # artifact align with the Lead Ledger? (it should)": each count is what its view lists, and equals the Project Ledger
             asof = asof_label(li["as_of"])
             nl = len(leads)
-            rn = sum(li["left_out"].get(k, 0) for k in ("With a rep now", "With a rep before"))
+            # Ryan, 2026-12-18: "then show all leads, including those sent to the reps. and show that status in the ALL LEADS tab"
+            ls = collections.Counter(x.get("lgroup") for x in leads)
+            shown = {k: ls[k] for k in LV.LEAD_GROUPS}
+            rn = shown["with a rep now"] + shown["with a rep before"]
+            nob = sum(1 for x in leads if not x.get("ledger_builder_id") or str(x["ledger_builder_id"]).startswith("nb:"))
             tip = {"h": f"Projects held at gates 1-5 on the Project Ledger as of {asof}: ledger held ({tot + ha + ho}), less {ha} already with a rep"
-                        + (f" and {ho} held at approval" if ho else "") + ". Waiting, passed and Pool projects are in All Leads.",
-                   "p": f"Every project on the Project Ledger as of {asof}, one row each ({nl} = the ledger's {li['projects']} projects). "
-                        f"Left out: {sum(li['left_out'].values())} Radar leads the ledger does not hold as gate-run projects ({rn} allocated to a rep, "
-                        f"{sum(li['left_out'].values()) - rn} worked under a builder already with a rep).",
-                   "b": f"Every builder named on a Project Ledger project as of {asof} ({nb} = the ledger's {li['builders']} builders). "
-                        f"{sum(1 for x in leads if not x.get('ledger_builder_id'))} leads name no builder and are counted in All Leads only."}
+                        + (f" and {ho} held at approval" if ho else "") + ". Every lead, with its status, is in All Leads.",
+                   "p": f"Every lead on the Project Ledger as of {asof}, including {rn} with a rep. One row each: "
+                        + "; ".join(f"{LEAD_GROUP[k]} {shown[k]}" for k in LV.LEAD_GROUPS) + ".",
+                   "b": f"Every builder named on a Project Ledger lead as of {asof}, with a rep included ({nb} = the ledger's {li['lead_builders']} builders). "
+                        f"{nob} leads name no builder and are counted in All Leads only."}
             bb = '<button class="tab" role="tab" type="button" data-view="b" aria-selected="true">Builders</button>'
             btn = '<button class="tab" role="tab" type="button" data-view="p" aria-selected="false">Projects</button>'
             assert idx.count(btn) == 1 and idx.count(bb) == 1, "Signal Explorer: the view buttons moved; the Held tab cannot be added"
@@ -1050,8 +1057,8 @@ def radar_page(date=None):
             idx = idx.replace(bb + "\n" + btn, f'<button class="tab" role="tab" type="button" data-view="h" aria-selected="true"{tt("h")}>Held at a gate ({tot})</button>\n'
                               + btn.replace(">Projects<", f"{tt('p')}>All Leads ({nl})<") + "\n"
                               + bb.replace('"true"', '"false"').replace(">Builders<", f"{tt('b')}>All Builders ({nb})<"), 1)
-            LV.record(date, "Signal Explorer tabs", {"projects": nl, "builders": nb, "held": tot + ha + ho, "held_tab": tot, "held_allocated": ha,
-                                                     "held_other": ho, "as_of": li["as_of"], "left_out": li["left_out"]})
+            LV.record(date, "Signal Explorer tabs", {"leads": nl, "lead_builders": nb, "lead_status": shown, "held": tot + ha + ho, "held_tab": tot,
+                                                     "held_allocated": ha, "held_other": ho, "with_rep": rn, "as_of": li["as_of"]})
             assert 'data-view="h"' in idx, "Signal Explorer: Builders and Projects buttons are no longer adjacent"
             idx, nd = re.subn(r'<details class="legend" id="definitions">.*?</details>', "", idx, count=1, flags=re.S)
             assert nd == 1, "Signal Explorer: the How stages explainer moved"
