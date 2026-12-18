@@ -130,3 +130,44 @@ date,lead_id,builder,project,stage,detail,source
 2026-12-11,pi_raleigh:508137,Exeter Building Company,ROSEWOOD ESTATES,released,picked for Mike,shared app picks
 2026-12-11,pi_raleigh:6699335,SHAIL CONSTRUCTION LLC,Cottages at Wellington,released,picked for Mike,shared app picks
 2026-12-11,pi_raleigh:6699335,SHAIL CONSTRUCTION LLC,Cottages at Wellington,in Rough,Mike's Rough and Call Sheet: DSLC - Carolina Pines Multi-Family,runs/2026-12-15/rough-state.json
+2026-12-17,pi:10022365,Adeo Homes LLC,Braeswood Park Estate,approved,approved on the Signal Radar,runs/2026-12-18/radar-triage.json
+2026-12-10,pi:10022365,Adeo Homes LLC,Braeswood Park Estate,loan checked,CLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-18,pi:10022365,Adeo Homes LLC,Braeswood Park Estate,on Allocation,approved and loan check CLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-17,pi:10022365,Adeo Homes LLC,Braeswood Park Estate,released,picked for Ben,shared app picks
+2026-12-17,pi:10022365,Adeo Homes LLC,Braeswood Park Estate,in Rough,Ben's Rough and Call Sheet: Braeswood Park Estate,runs/2026-12-18/rough-state.json
+2026-12-17,pi:10022686,SFA Caywood No 2 LLC,Caywood Park replat no 1,approved,approved on the Signal Radar,runs/2026-12-18/radar-triage.json
+2026-12-10,pi:10022686,SFA Caywood No 2 LLC,Caywood Park replat no 1,loan checked,CLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-17,pi:10024355,Marbella Homes LLC (Nidal Abuata),Winzer Heights,approved,approved on the Signal Radar,runs/2026-12-18/radar-triage.json
+2026-12-14,pi:10024355,Marbella Homes LLC (Nidal Abuata),Winzer Heights,loan checked,UNCLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-18,pi:10024355,Marbella Homes LLC (Nidal Abuata),Winzer Heights,on Allocation,approved and loan check UNCLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-17,pi:10024355,Marbella Homes LLC (Nidal Abuata),Winzer Heights,released,picked for Ben,shared app picks
+2026-12-17,pi:10024355,Marbella Homes LLC (Nidal Abuata),Winzer Heights,in Rough,Ben's Rough and Call Sheet: Winzer Heights,runs/2026-12-18/rough-state.json
+2026-12-17,pi:10314658,Risewell Homes,The Canopies Sec 6,approved,approved on the Signal Radar,runs/2026-12-18/radar-triage.json
+2026-12-09,pi:10314658,Risewell Homes,The Canopies Sec 6,loan checked,CLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-18,pi:10314658,Risewell Homes,The Canopies Sec 6,on Allocation,approved and loan check CLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-17,pi:10314658,Risewell Homes,The Canopies Sec 6,released,picked for Ben,shared app picks
+2026-12-17,pi:10314658,Risewell Homes,The Canopies Sec 6,in Rough,Ben's Rough and Call Sheet: The Canopies Sec 6,runs/2026-12-18/rough-state.json
+2026-12-17,pi:10314669,Gracepoint Homes,Kresston Sec 14,approved,approved on the Signal Radar,runs/2026-12-18/radar-triage.json
+2026-12-14,pi:10314669,Gracepoint Homes,Kresston Sec 14,loan checked,CLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-18,pi:10314669,Gracepoint Homes,Kresston Sec 14,on Allocation,approved and loan check CLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-17,pi:10314669,Gracepoint Homes,Kresston Sec 14,released,picked for Ben,shared app picks
+2026-12-17,pi:10314669,Gracepoint Homes,Kresston Sec 14,in Rough,Ben's Rough and Call Sheet: Kresston Sec 14,runs/2026-12-18/rough-state.json
+2026-12-17,pi:1456664,Rockhaven Homes,Etowah Landing Phase 3,approved,approved on the Signal Radar,runs/2026-12-18/radar-triage.json
+2026-12-14,pi:1456664,Rockhaven Homes,Etowah Landing Phase 3,loan checked,CLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-18,pi:1456664,Rockhaven Homes,Etowah Landing Phase 3,on Allocation,approved and loan check CLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-17,pi:1456664,Rockhaven Homes,Etowah Landing Phase 3,released,picked for Ben,shared app picks
+2026-12-17,pi:1456664,Rockhaven Homes,Etowah Landing Phase 3,in Rough,Ben's Rough and Call Sheet: Etowah Landing Phase 3,runs/2026-12-18/rough-state.json
+2026-12-17,pi:1674735,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),approved,approved on the Signal Radar,runs/2026-12-18/radar-triage.json
+2026-12-14,pi:1674735,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),loan checked,ENTITY MATCH,runs/2026-12-18/radar-loaded.json
+2026-12-17,pi_raleigh:1454113,Marquis Homes / Snyder Hankins Custom Homes,Averette Reserve Subdivision,approved,approved on the Signal Radar,runs/2026-12-18/radar-triage.json
+2026-12-10,pi_raleigh:1454113,Marquis Homes / Snyder Hankins Custom Homes,Averette Reserve Subdivision,loan checked,NO DATA,runs/2026-12-18/radar-loaded.json
+2026-12-18,pi_raleigh:1454113,Marquis Homes / Snyder Hankins Custom Homes,Averette Reserve Subdivision,on Allocation,approved and loan check NO DATA,runs/2026-12-18/radar-loaded.json
+2026-12-17,pi_raleigh:1454113,Marquis Homes / Snyder Hankins Custom Homes,Averette Reserve Subdivision,released,picked for Mike,shared app picks
+2026-12-17,pi_raleigh:1454113,Marquis Homes / Snyder Hankins Custom Homes,Averette Reserve Subdivision,in Rough,Mike's Rough and Call Sheet: Averette Reserve Subdivision,runs/2026-12-18/rough-state.json
+2026-12-17,pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),Randall Farms Subdivision,approved,approved on the Signal Radar,runs/2026-12-18/radar-triage.json
+2026-12-09,pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),Randall Farms Subdivision,loan checked,CLEAR,runs/2026-12-18/radar-loaded.json
+2026-12-16,x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),Providence Road Subdivision,approved,approved on the Signal Radar,runs/2026-12-18/radar-triage.json
+2026-12-14,x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),Providence Road Subdivision,loan checked,NO ADDRESS,runs/2026-12-18/radar-loaded.json
+2026-12-18,x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),Providence Road Subdivision,on Allocation,approved and loan check NO ADDRESS,runs/2026-12-18/radar-loaded.json
+2026-12-16,x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),Providence Road Subdivision,released,picked for Ben,shared app picks
+2026-12-16,x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),Providence Road Subdivision,in Rough,Ben's Rough and Call Sheet: Providence Road Subdivision,runs/2026-12-18/rough-state.json

@@ -1,0 +1,7 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17682205445','21136307526','31385767760','56848781414','39089917510','53545187162') GROUP BY COMPANY.hs_object_id, COMPANY.name  [supplementary pre-window rows, pulled 2026-12-02 for the window companies absent from B2/B3]
+# footer: Showing 4 of 4 total results.
+Company name [name]	Company [hs_object_id]	(Count) Activities [count]
+lgi homes	17682205445	13
+blandford homes	21136307526	6
+roots	39089917510	29
+centennial homes	56848781414	7

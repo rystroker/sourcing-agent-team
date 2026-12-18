@@ -1,0 +1,227 @@
+{
+ "date": "2026-12-18",
+ "since": "2026-12-01",
+ "rough_state": "runs/2026-12-18/rough-state.json",
+ "builders": {
+  "Impression Homes": [
+   "62356610688",
+   "17254236760",
+   "44952823968",
+   "62362748263"
+  ],
+  "Arthur Rutenberg Homes franchise": [
+   "56005535671"
+  ],
+  "Partners in Building": [
+   "35134229784"
+  ],
+  "Cross Custom Homes": [
+   "31664329076"
+  ],
+  "Hopper Communities": [
+   "20360293642"
+  ],
+  "Evans Coghill Homes": [],
+  "PINNACLE HOMES USA": [
+   "39090660132"
+  ],
+  "Family Building Company": [
+   "55592634253"
+  ],
+  "Niblock Homes": [
+   "55605177865"
+  ],
+  "NEW HOME INC LLC": [
+   "19238114686"
+  ],
+  "TruForge Homes": [
+   "62139887013"
+  ],
+  "Adeo Homes": [
+   "62907190587"
+  ],
+  "TRIPLE A HOMES INC": [
+   "25182864790"
+  ],
+  "Mangum Design-Build": [
+   "62640651127",
+   "62792797277"
+  ],
+  "Raleigh Custom Homes": [
+   "17254262139"
+  ],
+  "Gracepoint Homes": [
+   "35147584072"
+  ],
+  "Veer Homes": [
+   "61770317589"
+  ],
+  "Marbella Homes": [
+   "35140590456"
+  ],
+  "Risewell Homes": [
+   "31357608234"
+  ],
+  "Rockhaven Homes": [
+   "31367822616"
+  ],
+  "JR Homes": [
+   "62356597011",
+   "31650454351"
+  ],
+  "DESIGNER CONSTRUCTION": [
+   "61846618006"
+  ],
+  "Riverway Homes": [
+   "36311530405"
+  ],
+  "Level Up Contracting": [
+   "62247088476"
+  ],
+  "Concept 8 Llc": [
+   "39089794103",
+   "29863267955"
+  ],
+  "Sangster Investments": [
+   "39089855536"
+  ],
+  "SKYLINE HOME BUILDERS": [
+   "39089917359"
+  ],
+  "Robuck Homes": [
+   "28686608824"
+  ],
+  "PRECISION CUSTOM HOMES & RENOVATIONS": [
+   "31197305698"
+  ],
+  "Better Path Homes": [
+   "39089794081"
+  ],
+  "City Choice Homes": [
+   "36267256757"
+  ],
+  "Olympia & Wright Homes": [
+   "20564796596"
+  ],
+  "Stoneworks": [
+   "21468796524"
+  ],
+  "Ben Stout Construction": [
+   "29284564405"
+  ],
+  "JSJ Builders": [
+   "29214346911"
+  ],
+  "MX4 Real Estate & Investments Group / MX4 Construction": [
+   "62356546316"
+  ],
+  "SHAIL CONSTRUCTION": [
+   "62356544840"
+  ],
+  "LAMCO CUSTOM BUILDERS": [
+   "62356545638"
+  ],
+  "Four Corners of Charlotte": [
+   "17254256248"
+  ],
+  "Scott Lee Homes": [
+   "56015122979"
+  ],
+  "NEW HOME INC": [
+   "19238114686"
+  ],
+  "LEMA Properties": [
+   "62509833093"
+  ],
+  "Silver Hill Homes": [],
+  "Ascot Homes": [
+   "33759721627"
+  ],
+  "Baker Residential": [
+   "60502219407"
+  ],
+  "DURHAM BUILDING CO LLC": [
+   "61846616928"
+  ],
+  "WEAVER HOMES": [
+   "61859839855",
+   "56012774916",
+   "57101861239"
+  ],
+  "BUILD RALEIGH, LLC": [
+   "61846616676"
+  ],
+  "Marquis Homes / Snyder Hankins Custom Homes": [
+   "62906387557"
+  ],
+  "Caruso Homes": [
+   "21136298077"
+  ],
+  "RiverWILD": [
+   "62362749024",
+   "31952098156",
+   "46177026860"
+  ],
+  "Newmark Homes": [
+   "31380946806"
+  ],
+  "America Intownhomes": [
+   "59044887659"
+  ],
+  "CMC Enterprises": [
+   "20622672555"
+  ],
+  "SSC": [
+   "62247277493"
+  ],
+  "South Creek Construction": [
+   "62247134311",
+   "56020387354"
+  ],
+  "TL Hardin Group": [
+   "62247136864"
+  ],
+  "Giddens Homes": [
+   "62640898333"
+  ],
+  "Speight Built": [
+   "62356545637"
+  ],
+  "Rock Service Station, LLC": [],
+  "Kinger Homes": [
+   "20360324871"
+  ],
+  "Exeter Building Company": [
+   "62356547696"
+  ],
+  "Massengill Design-Build": [
+   "30631757861"
+  ],
+  "DIO Custom Homes": [],
+  "Northway Homes": [
+   "29285186464"
+  ],
+  "PresPro Homes & Neighborhoods": [
+   "21134433689",
+   "56006000259"
+  ],
+  "Phil Stone Homes": [
+   "62356578854"
+  ],
+  "Heaven Dream Homes": [
+   "62356546982"
+  ],
+  "CLEAR CONSTRUCTION GROUP": [
+   "62356544839"
+  ],
+  "Tiara Homes": [
+   "62356547695"
+  ]
+ },
+ "queries": {
+  "calls": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE (COMPANY.hs_object_id IN ('17254236760','17254256248','17254262139','19238114686','20360293642','20360324871','20564796596','20622672555','21134433689','21136298077','21468796524','25182864790','28686608824','29214346911','29284564405','29285186464','29863267955','30631757861','31197305698','31357608234','31367822616','31380946806','31650454351','31664329076','31952098156','33759721627','35134229784','35140590456','35147584072','36267256757','36311530405','39089794081','39089794103','39089855536','39089917359','39090660132','44952823968','46177026860','55592634253','55605177865','56005535671','56006000259','56012774916','56015122979','56020387354','57101861239','59044887659','60502219407','61770317589','61846616676','61846616928','61846618006','61859839855','62139887013','62247088476','62247134311','62247136864','62247277493','62356544839','62356544840','62356545637','62356545638','62356546316','62356546982','62356547695','62356547696','62356578854','62356597011','62356610688','62362748263','62362749024','62509833093','62640651127','62640898333','62792797277','62906387557','62907190587') OR COMPANY.name IN ('Adeo Homes','America Intownhomes','Arthur Rutenberg Homes franchise','Ascot Homes','BUILD RALEIGH, LLC','Baker Residential','Ben Stout Construction','Better Path Homes','CLEAR CONSTRUCTION GROUP','CMC Enterprises','Caruso Homes','City Choice Homes','Concept 8 Llc','Cross Custom Homes','DESIGNER CONSTRUCTION','DIO Custom Homes','DURHAM BUILDING CO LLC','Evans Coghill Homes','Exeter Building Company','Family Building Company','Four Corners of Charlotte','Giddens Homes','Gracepoint Homes','Heaven Dream Homes','Hopper Communities','Impression Homes','JR Homes','JSJ Builders','Kinger Homes','LAMCO CUSTOM BUILDERS','LEMA Properties','Level Up Contracting','MX4 Real Estate & Investments Group / MX4 Construction','Mangum Design-Build','Marbella Homes','Marquis Homes / Snyder Hankins Custom Homes','Massengill Design-Build','NEW HOME INC','NEW HOME INC LLC','Newmark Homes','Niblock Homes','Northway Homes','Olympia & Wright Homes','PINNACLE HOMES USA','PRECISION CUSTOM HOMES & RENOVATIONS','Partners in Building','Phil Stone Homes','PresPro Homes & Neighborhoods','Raleigh Custom Homes','Risewell Homes','RiverWILD','Riverway Homes','Robuck Homes','Rock Service Station, LLC','Rockhaven Homes','SHAIL CONSTRUCTION','SKYLINE HOME BUILDERS','SSC','Sangster Investments','Scott Lee Homes','Silver Hill Homes','South Creek Construction','Speight Built','Stoneworks','TL Hardin Group','TRIPLE A HOMES INC','Tiara Homes','TruForge Homes','Veer Homes','WEAVER HOMES')) AND hs_timestamp >= '2026-12-01' ORDER BY hs_timestamp DESC LIMIT 500",
+  "emails": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hubspot_owner_id, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE (COMPANY.hs_object_id IN ('17254236760','17254256248','17254262139','19238114686','20360293642','20360324871','20564796596','20622672555','21134433689','21136298077','21468796524','25182864790','28686608824','29214346911','29284564405','29285186464','29863267955','30631757861','31197305698','31357608234','31367822616','31380946806','31650454351','31664329076','31952098156','33759721627','35134229784','35140590456','35147584072','36267256757','36311530405','39089794081','39089794103','39089855536','39089917359','39090660132','44952823968','46177026860','55592634253','55605177865','56005535671','56006000259','56012774916','56015122979','56020387354','57101861239','59044887659','60502219407','61770317589','61846616676','61846616928','61846618006','61859839855','62139887013','62247088476','62247134311','62247136864','62247277493','62356544839','62356544840','62356545637','62356545638','62356546316','62356546982','62356547695','62356547696','62356578854','62356597011','62356610688','62362748263','62362749024','62509833093','62640651127','62640898333','62792797277','62906387557','62907190587') OR COMPANY.name IN ('Adeo Homes','America Intownhomes','Arthur Rutenberg Homes franchise','Ascot Homes','BUILD RALEIGH, LLC','Baker Residential','Ben Stout Construction','Better Path Homes','CLEAR CONSTRUCTION GROUP','CMC Enterprises','Caruso Homes','City Choice Homes','Concept 8 Llc','Cross Custom Homes','DESIGNER CONSTRUCTION','DIO Custom Homes','DURHAM BUILDING CO LLC','Evans Coghill Homes','Exeter Building Company','Family Building Company','Four Corners of Charlotte','Giddens Homes','Gracepoint Homes','Heaven Dream Homes','Hopper Communities','Impression Homes','JR Homes','JSJ Builders','Kinger Homes','LAMCO CUSTOM BUILDERS','LEMA Properties','Level Up Contracting','MX4 Real Estate & Investments Group / MX4 Construction','Mangum Design-Build','Marbella Homes','Marquis Homes / Snyder Hankins Custom Homes','Massengill Design-Build','NEW HOME INC','NEW HOME INC LLC','Newmark Homes','Niblock Homes','Northway Homes','Olympia & Wright Homes','PINNACLE HOMES USA','PRECISION CUSTOM HOMES & RENOVATIONS','Partners in Building','Phil Stone Homes','PresPro Homes & Neighborhoods','Raleigh Custom Homes','Risewell Homes','RiverWILD','Riverway Homes','Robuck Homes','Rock Service Station, LLC','Rockhaven Homes','SHAIL CONSTRUCTION','SKYLINE HOME BUILDERS','SSC','Sangster Investments','Scott Lee Homes','Silver Hill Homes','South Creek Construction','Speight Built','Stoneworks','TL Hardin Group','TRIPLE A HOMES INC','Tiara Homes','TruForge Homes','Veer Homes','WEAVER HOMES')) AND hs_timestamp >= '2026-12-01' ORDER BY hs_timestamp DESC LIMIT 500",
+  "contact_calls": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hubspot_owner_id, hs_call_disposition, CONTACT.associatedcompanyid FROM CALL WHERE CONTACT.associatedcompanyid IN ('17254236760','17254256248','17254262139','19238114686','20360293642','20360324871','20564796596','20622672555','21134433689','21136298077','21468796524','25182864790','28686608824','29214346911','29284564405','29285186464','29863267955','30631757861','31197305698','31357608234','31367822616','31380946806','31650454351','31664329076','31952098156','33759721627','35134229784','35140590456','35147584072','36267256757','36311530405','39089794081','39089794103','39089855536','39089917359','39090660132','44952823968','46177026860','55592634253','55605177865','56005535671','56006000259','56012774916','56015122979','56020387354','57101861239','59044887659','60502219407','61770317589','61846616676','61846616928','61846618006','61859839855','62139887013','62247088476','62247134311','62247136864','62247277493','62356544839','62356544840','62356545637','62356545638','62356546316','62356546982','62356547695','62356547696','62356578854','62356597011','62356610688','62362748263','62362749024','62509833093','62640651127','62640898333','62792797277','62906387557','62907190587') AND hs_timestamp >= '2026-12-01' ORDER BY hs_timestamp DESC LIMIT 500",
+  "contact_emails": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hubspot_owner_id, CONTACT.associatedcompanyid FROM EMAIL WHERE CONTACT.associatedcompanyid IN ('17254236760','17254256248','17254262139','19238114686','20360293642','20360324871','20564796596','20622672555','21134433689','21136298077','21468796524','25182864790','28686608824','29214346911','29284564405','29285186464','29863267955','30631757861','31197305698','31357608234','31367822616','31380946806','31650454351','31664329076','31952098156','33759721627','35134229784','35140590456','35147584072','36267256757','36311530405','39089794081','39089794103','39089855536','39089917359','39090660132','44952823968','46177026860','55592634253','55605177865','56005535671','56006000259','56012774916','56015122979','56020387354','57101861239','59044887659','60502219407','61770317589','61846616676','61846616928','61846618006','61859839855','62139887013','62247088476','62247134311','62247136864','62247277493','62356544839','62356544840','62356545637','62356545638','62356546316','62356546982','62356547695','62356547696','62356578854','62356597011','62356610688','62362748263','62362749024','62509833093','62640651127','62640898333','62792797277','62906387557','62907190587') AND hs_timestamp >= '2026-12-01' ORDER BY hs_timestamp DESC LIMIT 500"
+ }
+}

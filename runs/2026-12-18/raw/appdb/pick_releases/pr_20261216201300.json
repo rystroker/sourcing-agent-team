@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-16T20:13:00.994Z",
+  "builders": [
+    "Silver Hill Homes",
+    "PINNACLE HOMES USA",
+    "WEAVER HOMES",
+    "DURHAM BUILDING CO LLC",
+    "TRIPLE A HOMES INC",
+    "Baker Residential",
+    "NEW HOME INC"
+  ],
+  "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+  "done_at": "2026-12-16T20:19:27Z",
+  "result": "Blocked: refresh_today.py NOT READY. check_run card_link: WEAVER HOMES (Mike) links HubSpot 56012774916 (PA); its NC record is 61859839855. Nothing published; the 7 picks are marked loaded_at but the apps were not updated.",
+  "run": "session_0126ACQiNFBYru8vqhuTSPE7",
+  "started_at": "2026-12-16T20:13:26Z",
+  "status": "blocked"
+}

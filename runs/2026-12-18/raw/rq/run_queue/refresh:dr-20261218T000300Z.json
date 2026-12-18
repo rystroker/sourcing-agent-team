@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-18T00:12:21Z",
+  "fired_by": "Data refresh — fired by main trunk: first run under D-074 (main 9f0a19c9). Publish GTM, Reps and the Lead gates page (step 6.2b). Expect Signal Radar Ready = 2 and Lead gates to match.",
+  "key": "",
+  "kind": "refresh",
+  "requested_at": "2026-12-18T00:02:48Z",
+  "result": "DATA REFRESH PUBLISHED: GTM v179 / Reps v230 / Lead gates v37 (Gate Tuning v12), oldest pull 7:05 PM ET, 1 lead-level hold (4 Elementix re-checks due), 15 of 15 published today; calls 47, emails 82",
+  "since": "2026-12-18T00:02:48Z",
+  "status": "done"
+}

@@ -1,0 +1,38 @@
+{
+ "GTM gate feedback": {
+  "as_of": "2026-12-18T10:45:34Z",
+  "by_gate": {
+   "timely": {
+    "held": 533,
+    "pass": 266
+   }
+  },
+  "projects": 799,
+  "rules_hash": "e02c41d75028"
+ },
+ "Held view": {
+  "as_of": "2026-12-18T10:45:34Z",
+  "projects": 799,
+  "rules_hash": "e02c41d75028",
+  "steps": {
+   "Needs HubSpot": 2,
+   "held: address": 55,
+   "held: allocated": 8,
+   "held: entity_named": 58,
+   "held: homebuilder": 134,
+   "held: project": 30,
+   "held: timely": 502,
+   "paid lookup": 1,
+   "waiting on homebuilder": 2,
+   "waiting on homebuilder, theirs": 4,
+   "waiting on theirs": 1,
+   "your approval": 2
+  }
+ },
+ "Signal Radar": {
+  "as_of": "2026-12-18T10:45:34Z",
+  "ready": 2,
+  "rules_hash": "e02c41d75028",
+  "step_mismatch": 0
+ }
+}
