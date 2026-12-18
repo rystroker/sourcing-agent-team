@@ -172,35 +172,60 @@ def gate_sig(g):
     return " ".join(f"{k}{GATE_MARK.get((v or {}).get('result'), '?')}" for k, v in (g or {}).items())
 
 
+def step_outcome(step):
+    """The lifecycle's word for an engine step (rules/lifecycle.json qualified); detail.engine keeps the exact step."""
+    step = step or ""
+    return ("Pool" if step == "Pool" else "Ready" if step == "your approval" else "Needs contact" if step == "Needs contact" else
+            "Not a fit" if step.startswith("held") else "Checking")
+
+
 def _engine(day_dir):
-    """{lead id: gates.json row} from the gate engine's run that day (scripts/gates.py), or {} before it ran."""
+    """({id: gates.json row}, rules hash, as_of) from the gate engine's run that day (scripts/gates.py), or ({}, "", "")."""
     p = os.path.join(day_dir, "gates.json")
     if not os.path.exists(p):
-        return {}, ""
+        return {}, "", ""
     g = json.load(open(p, encoding="utf-8"))
-    return {r["id"]: r for r in g.get("rows", [])}, g.get("rules_hash", "")
+    return {r["id"]: r for r in g.get("rows", [])}, g.get("rules_hash", ""), g.get("built_at", "")
+
+
+def _h(s, n=8):
+    import hashlib
+    return hashlib.md5(s.encode()).hexdigest()[:n]
 
 
 def qualified(date=None):
-    """One event per lead per change (leads plan): a lead's first appearance, and each day its stage or gates differ.
-    The gate engine rides on the same event (Ryan, 2026-12-15: gates "integrated with the project ledger"): when
-    runs/<d>/gates.json exists, rule_version is its rules hash and detail carries {"engine": step, sig, evidence}. An event
-    also fires when only the engine's result changed. An event carrying the engine's result has event_id ending ":e<sig
-    hash>", so a replay adds nothing and an event logged before the engine ran keeps its plain id. outcome stays the lead's stage until cutover."""
-    import hashlib
-    out, last = [], {}
+    """The Project Ledger's gate record (Ryan, 2026-12-17: "the ledger is the source of truth"; D-067). One "qualified" event
+    per project per change, for EVERY row of runs/<d>/gates.json (Radar leads, ranked call-list rows, Projects & land rows):
+      outcome  the lifecycle's word for the engine step (step_outcome)
+      reason   the engine's full gate signature, every gate in rules order (gates.sig)
+      detail   {"engine": {id, step, sig, evidence, origin}, "as_of": the gate run's time, "pattern" (leads)}
+      rule_version  the rules hash (gates.rules_hash)
+    An event fires when the project first appears, and each day its step, its signature (or, for a lead, its stage) changes.
+    A project that leaves the day's gate run gets one event without "engine" (detail.left; a lead attached to a worked builder
+    keeps outcome Worked), so the ledger's current set is exactly the gate run's. Days before the engine ran (2026-12-15)
+    replay as they were logged: outcome = the lead's stage, reason = the 6 old gates. event_id: qualified:<id>:<day> plus
+    ":e<sig hash>" when it carries the engine's result (":left" when it records a leave), so a replay adds nothing."""
+    out, last = [], {}   # last[id] = (lead stage, old 6-gate sig, engine sig, engine step); engine sig "" = not in the gate run
     for p in _runs("leads.json", date):
         d, rel = _day(p), os.path.relpath(p, ROOT)
-        E, rh = _engine(os.path.dirname(p))
-        for x in json.load(open(p, encoding="utf-8")).get("leads", []):
+        E, rh, built = _engine(os.path.dirname(p))
+        grel = os.path.relpath(os.path.join(os.path.dirname(p), "gates.json"), ROOT)
+        seen = set()
+        leads = json.load(open(p, encoding="utf-8")).get("leads", [])
+        for x in leads:
             en = E.get(x["id"])
-            sig = (x.get("stage"), gate_sig(x.get("gates")))
-            esig = (en or {}).get("sig", "")
+            seen.add(x["id"])
+            st, osig = x.get("stage"), gate_sig(x.get("gates"))
+            esig, estep = (en or {}).get("sig", ""), (en or {}).get("step", "")
             prev = last.get(x["id"])
-            if prev and prev[:2] == sig and (not esig or prev[2] == esig):
+            if en:
+                if prev and prev[0] == st and prev[2] == esig and prev[3] == estep:
+                    continue
+            elif prev and prev[:2] == (st, osig) and (not E or not prev[2]):
                 continue
-            last[x["id"]] = (sig[0], sig[1], esig or (prev[2] if prev else ""))
-            e = _ev(d, x.get("builder"), None, x["id"], "qualified", sig[0], sig[1], actor="script", src=rel, project=x.get("project"))
+            last[x["id"]] = (st, osig, esig, estep)
+            e = _ev(d, x.get("builder"), None, x["id"], "qualified", step_outcome(estep) if en else st, esig if en else osig,
+                    actor="script", src=rel, project=x.get("project"))
             if x.get("builder_id"):   # already the registry key (lead_triage resolves it)
                 e["builder_id"], e["project_id"] = x["builder_id"], f"{x['builder_id']}|{x['id']}"
             if e["builder_id"] in ("", "n:"):   # a filing that names no builder: its own nb: id, as in the table (signal_explorer.ledger_ids)
@@ -208,33 +233,48 @@ def qualified(date=None):
                 e["builder_id"], e["project_id"] = nb, f"{nb}|{x['id']}"
             det = {"pattern": x.get("pattern", "")}
             if en:
-                det["engine"] = {"step": en.get("step", ""), "sig": esig, "evidence": en.get("evidence", {})}
+                det["engine"] = {"id": x["id"], "step": estep, "sig": esig, "evidence": en.get("evidence", {}), "origin": en.get("origin", "lead")}
+                det["as_of"] = built or d
                 e["rule_version"] = rh
+            elif E and prev and prev[2]:
+                det["left"], det["as_of"] = "not in the day's gate run", built or d
             # an event carrying the engine's result has its own id: a plain one logged before the engine ran stays as it was
-            e["event_id"] = f"qualified:{x['id']}:{d}" + (":e" + hashlib.md5(esig.encode()).hexdigest()[:8] if esig else "")
+            e["event_id"] = f"qualified:{x['id']}:{d}" + (":e" + _h(esig) if en else "")
             e["detail"] = json.dumps(det)
             out.append(e)
-        # Ryan, 2026-12-17 ("the ledger is the source of truth"): every project's gate result is on the ledger, whatever its
-        # origin. Ranked (cl:) and Projects & land (pl:) rows are not in leads.json, so they ride on their engine row. outcome
-        # is the lifecycle's word for the step (rules/lifecycle.json qualified); detail.engine keeps the exact step
+        # Ranked (cl:) and Projects & land (pl:) rows are not in leads.json: they ride on their engine row
         import pool as _PL
         for i, en in E.items():
-            if en.get("origin") not in ("ranked", "projects & land"):
+            if i in seen:
                 continue
+            seen.add(i)
             esig, step = en.get("sig", ""), en.get("step", "")
             prev = last.get(i)
-            if prev and prev[2] == esig:
+            if prev and prev[2] == esig and prev[3] == step:
                 continue
-            last[i] = ("", "", esig)
-            oc = ("Pool" if step == "Pool" else "Ready" if step == "your approval" else
-                  "Not a fit" if step.startswith("held") else "Checking")
-            e = _ev(d, en.get("builder"), None, "", "qualified", oc, step, actor="script",
-                    src=os.path.relpath(os.path.join(os.path.dirname(p), "gates.json"), ROOT), project=en.get("project"))
+            last[i] = ("", "", esig, step)
+            e = _ev(d, en.get("builder"), None, "", "qualified", step_outcome(step), esig, actor="script", src=grel, project=en.get("project"))
             b = _PL.bid(en.get("builder", ""))
             e["builder_id"], e["project_id"] = b, f"{b}|{en.get('site_code') or i}"
             e["rule_version"] = rh
-            e["event_id"] = f"qualified:{i}:{d}:e" + hashlib.md5(esig.encode()).hexdigest()[:8]
-            e["detail"] = json.dumps({"engine": {"step": step, "sig": esig, "evidence": en.get("evidence", {}), "origin": en.get("origin")}})
+            e["event_id"] = f"qualified:{i}:{d}:e" + _h(esig)
+            e["detail"] = json.dumps({"engine": {"id": i, "step": step, "sig": esig, "evidence": en.get("evidence", {}), "origin": en.get("origin")},
+                                      "as_of": built or d})
+            out.append(e)
+        if not E:
+            continue
+        # a project that was in the gate run and is not today (a lead gone from leads.json, a row off the call list): one leave
+        for i, prev in list(last.items()):
+            if i in seen or not prev[2]:
+                continue
+            last[i] = (prev[0], prev[1], "", "")
+            le = next((e for e in reversed(out) if e["event_id"].startswith(f"qualified:{i}:") and e["detail"] and '"engine"' in e["detail"]), None)
+            e = _ev(d, (le or {}).get("builder", ""), None, "", "qualified", "Checking", "left the gate run", actor="script", src=grel,
+                    project=(le or {}).get("project", ""))
+            if le:
+                e["builder_id"], e["project_id"] = le["builder_id"], le["project_id"]
+            e["event_id"] = f"qualified:{i}:{d}:left"
+            e["detail"] = json.dumps({"left": "not in the day's gate run", "as_of": built or d, "id": i})
             out.append(e)
     return out
 
@@ -306,10 +346,68 @@ def append(events, path=LOG):
                                                    "schema_version": SCHEMA_VERSION}.get(c, "") for c in COLS} for e in events)
 
 
+QID = re.compile(r"^qualified:(.+):(\d{4}-\d{2}-\d{2})(?::e[0-9a-f]{8})?(?::left)?(?::r[0-9a-f]{6})?$")
+
+
+def qid(e):
+    """The gate engine's id (lead id, cl:..., pl:...) a "qualified" event is about: detail.engine.id, detail.id, else parsed
+    from the event_id (events logged before the id was carried). "" for any other event."""
+    if e.get("stage") != "qualified":
+        return ""
+    try:
+        d = json.loads(e.get("detail") or "{}")
+    except ValueError:
+        d = {}
+    i = (d.get("engine") or {}).get("id") or d.get("id")
+    if i:
+        return i
+    m = QID.match(e.get("event_id") or "")
+    return m.group(1) if m else ""
+
+
+def qstate(e):
+    """What a "qualified" event says about its project now: in the gate run (step, signature, outcome, reason) or not."""
+    try:
+        d = json.loads(e.get("detail") or "{}")
+    except ValueError:
+        d = {}
+    en = d.get("engine")
+    return ("in", en.get("step", ""), en.get("sig", ""), e.get("outcome", ""), e.get("reason", "")) if en else ("out",)
+
+
 def sync(date=None, path=LOG, events=None):
-    """Append events not yet in the log. Never rewrites a row."""
-    have = {key(e) for e in load(path)}
-    new = [e for e in (collect(date) if events is None else events) if key(e) not in have]
+    """Append events not yet in the log. Never rewrites a row.
+    D-067 (Ryan, 2026-12-17, "the ledger MUST be the source of truth"): on the newest day synced, a project's "qualified"
+    event whose id is already logged but whose content differs from the project's newest logged event (a same-day gate
+    re-run, or an event logged by older code) is appended again under a salted id (":r<hash>"), so the newest event on the
+    ledger is always the day's gate result. A replay of the same files adds nothing."""
+    logged = load(path)
+    have = {key(e) for e in logged}
+    cand = collect(date) if events is None else events
+    top = max((e["ts"] for e in cand if e.get("stage") == "qualified"), default="")
+    newest = {}
+    for n, e in enumerate(logged):
+        q = qid(e)
+        if q and (e.get("ts", ""), n) >= newest.get(q, ("", -1, None))[:2]:
+            newest[q] = (e.get("ts", ""), n, qstate(e))
+    new = []
+    for e in cand:
+        if key(e) not in have:
+            new.append(e)
+            continue
+        if e.get("stage") != "qualified" or e["ts"] != top:
+            continue
+        q, st = qid(e), qstate(e)
+        nw = newest.get(q)
+        if not nw or nw[0] > e["ts"] or nw[2] == st:
+            continue
+        base, j = e["event_id"], 0
+        while True:
+            j += 1
+            x = dict(e, event_id=f"{base}:r{_h(json.dumps(st) + str(j), 6)}")
+            if key(x) not in have:
+                new.append(x)
+                break
     seen = set()
     new = [e for e in new if not (key(e) in seen or seen.add(key(e)))]
     new.sort(key=lambda e: (e["ts"], ORDER.index(e["stage"]) if e["stage"] in ORDER else 99))
@@ -380,7 +478,30 @@ def self_test():
     assert len(sync(path=p2, events=qe2)) == 3 and len(sync(path=p2, events=qe2)) == 0, "a second replay adds 0 rows"
     pr = precision(qe)
     assert list(pr.values()) == [{"pooled": 1, "dealt": 0, "engaged": 0, "submitted": 0}]
-    print("funnel self-test: 9 passed")
+    # D-067: every gate-run row (all origins) on the ledger; outcome from the step, reason = the full signature; a row that
+    # leaves the gate run gets a leave; a same-day re-run whose result changed supersedes under a salted id; replays add 0
+    os.makedirs(os.path.join(q, "2026-12-13")); json.dump({"leads": []}, open(os.path.join(q, "2026-12-13", "leads.json"), "w"))
+    json.dump({"rules_hash": "r1", "built_at": "2026-12-13T11:00:00Z", "rows": [
+        {"id": "cl:S|Oak", "builder": "Oak", "site_code": "S", "origin": "ranked", "step": "held: timely", "sig": "timelyx approval-", "evidence": {"timely": "old"}}]},
+        open(os.path.join(q, "2026-12-13", "gates.json"), "w"))
+    keep, ROOT = ROOT, os.path.dirname(q)
+    try:
+        qe3 = qualified()
+    finally:
+        ROOT = keep
+    cl = [e for e in qe3 if qid(e) == "cl:S|Oak"]
+    assert [(e["ts"], e["outcome"], e["reason"]) for e in cl] == [("2026-12-13", "Not a fit", "timelyx approval-")], cl
+    assert json.loads(cl[0]["detail"])["as_of"] == "2026-12-13T11:00:00Z" and cl[0]["rule_version"] == "r1"
+    l1 = [e for e in qe3 if qid(e) == "L1"]
+    assert [json.loads(e["detail"]).get("engine", {}).get("step", "left") for e in l1 if e["ts"] >= "2026-12-11"] == ["Pool", "Needs HubSpot", "left"], l1
+    assert l1[-2]["outcome"] == "Checking" and l1[-2]["reason"] == "timely+ hubspot?", "outcome from the step, reason = the engine signature"
+    p3 = os.path.join(tempfile.mkdtemp(), "f.csv")
+    sync(path=p3, events=qe3)
+    re_run = [dict(e, detail=json.dumps({**json.loads(e["detail"]), "engine": {**json.loads(e["detail"])["engine"], "step": "Pool"}}), outcome="Pool")
+              if qid(e) == "cl:S|Oak" else e for e in qe3]
+    n1 = sync(path=p3, events=re_run)
+    assert len(n1) == 1 and ":r" in n1[0]["event_id"] and sync(path=p3, events=re_run) == [], "a same-day change supersedes once"
+    print("funnel self-test: 14 passed")
 
 
 def main():

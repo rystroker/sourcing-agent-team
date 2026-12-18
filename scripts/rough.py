@@ -127,6 +127,75 @@ def next_workday(d):
     return d
 
 
+ARMS = ("loop", "control")
+
+
+def logged_entries(tag, day, events=None):
+    """CLAUDE.md split test: "arm set per builder at entry, alternating Loop / Control by entry order per rep". Once an
+    entry's arm is on the funnel log it never changes. {bkey: {"arm", "seq"}} for this rep's Rough entries dated day, as
+    the log first recorded them (the rough event's outcome = arm; the first slot record's seq). A same-day rebuild or a
+    re-load of today's picks re-uses these instead of counting the alternation again (2026-12-17: a re-load sorted a new
+    pick ahead of Gracepoint Homes and flipped it from Loop to Control)."""
+    if events is None:
+        import funnel as FN
+        events = FN.load()
+    out = {}
+    for e in events:
+        if e.get("rep") != tag or e.get("ts") != day or not e.get("builder"):
+            continue
+        if e.get("stage") == "rough" and e.get("outcome") in ARMS:
+            out.setdefault(F.bkey(e["builder"]), {}).setdefault("arm", e["outcome"])
+        elif e.get("stage") == "rough_record":
+            try:
+                d = json.loads(e.get("detail") or "{}")
+            except ValueError:
+                continue
+            rec = d.get("rec") or {}
+            if d.get("kind") == "slot" and rec.get("entered") == day and rec.get("builder") and rec.get("arm") in ARMS:
+                x = out.setdefault(F.bkey(rec["builder"]), {})
+                x.setdefault("rec_arm", rec["arm"])
+                if isinstance(rec.get("seq"), int):
+                    x.setdefault("seq", rec["seq"])
+    for x in out.values():
+        r_ = x.pop("rec_arm", None)
+        x.setdefault("arm", r_)
+    return out
+
+
+def entry_arm(rep, builder, kept):
+    """(arm, seq) for a builder entering rep's Rough. kept = logged_entries() for the rep and day. A builder already
+    logged today keeps its arm and seq; only a new entry takes the next number in the rep's alternation (odd = Loop),
+    numbered after every seq already used today, so a re-load never renumbers an existing entry."""
+    k = kept.get(F.bkey(builder)) or {}
+    used = [x["seq"] for x in kept.values() if isinstance(x.get("seq"), int)]
+    if k.get("arm") in ARMS:
+        if isinstance(k.get("seq"), int):
+            rep["entry_seq"] = max(rep.get("entry_seq", 0), k["seq"])
+        return k["arm"], k.get("seq")
+    rep["entry_seq"] = max([rep.get("entry_seq", 0)] + used) + 1
+    return ("loop" if rep["entry_seq"] % 2 == 1 else "control"), rep["entry_seq"]
+
+
+def test_arm_kept():
+    """Fails on the pre-2026-12-17 behavior (arm = entry_seq parity, recounted on every re-load in name order)."""
+    day = "2026-12-17"
+    rec = lambda b, arm, seq: {"ts": day, "rep": "ben", "stage": "rough_record", "builder": b,
+                               "detail": json.dumps({"kind": "slot", "i": 11, "rec": {"builder": b, "entered": day, "arm": arm, "seq": seq}})}
+    ev = [{"ts": day, "rep": "ben", "stage": "rough", "outcome": "loop", "builder": "Gracepoint Homes"},
+          rec("Gracepoint Homes", "loop", 35), rec("Gracepoint Homes", "control", 36),   # a later bad re-load: first record wins
+          {"ts": day, "rep": "ben", "stage": "rough", "outcome": "control", "builder": "Risewell Homes"}, rec("Risewell Homes", "control", 36),
+          {"ts": day, "rep": "mike", "stage": "rough", "outcome": "control", "builder": "Adeo Homes"},          # other rep: ignored
+          {"ts": "2026-12-16", "rep": "ben", "stage": "rough", "outcome": "control", "builder": "Adeo Homes"}]  # other day: ignored
+    kept = logged_entries("ben", day, ev)
+    rep = {"entry_seq": 34}   # rough.py rebuilt today from yesterday's record
+    got = {b: entry_arm(rep, b, kept) for b in sorted(["Adeo Homes", "Gracepoint Homes", "Marbella Homes", "Risewell Homes"])}
+    ok = [got["Gracepoint Homes"] == ("loop", 35), got["Risewell Homes"] == ("control", 36),
+          got["Adeo Homes"] == ("loop", 37), got["Marbella Homes"] == ("control", 38), rep["entry_seq"] == 38,
+          entry_arm({"entry_seq": 0}, "New Co", {}) == ("loop", 1)]
+    print("rough arm-kept self-test:", "PASS" if all(ok) else f"FAIL {ok} {got}")
+    return 0 if all(ok) else 1
+
+
 def add_bd(d, n):
     return cbk.add_business_days(d, n, HOLIDAYS)
 
@@ -883,6 +952,7 @@ def run(a):
                 taken_names.add(F.bkey(s["builder"]))
                 if s.get("company_id"):
                     taken_ids.add(s["company_id"])
+    kept_arms = {}
     for c in cands:
         open_by = {t: [s for s in reps[t]["slots"] if s["status"] == "open"][len(suggested[t]):] for t in active_tags}
         if not any(open_by.values()):
@@ -915,7 +985,9 @@ def run(a):
             continue
         rep = reps[tgt]
         slot = open_by[tgt][0]
-        rep["entry_seq"] += 1
+        if tgt not in kept_arms:   # an arm on the funnel log never changes (logged_entries)
+            kept_arms[tgt] = logged_entries(tgt, today.isoformat())
+        arm_, seq_ = entry_arm(rep, c["builder"], kept_arms[tgt])
         rep["first_alloc"] = rep["first_alloc"] or today.isoformat()
         is_refill = bool(slot.get("vacated_on")) and not slot.get("new_capacity")
         n = slot["slot"]
@@ -931,7 +1003,7 @@ def run(a):
         slot.clear()
         slot.update({"slot": n, "status": "filled", "builder": c["builder"], "key": c["key"], "company_id": c["company_id"],
                      "owner": c["owner"], "entered": today.isoformat(), "loop_start": next_workday(today).isoformat(),
-                     "arm": "loop" if rep["entry_seq"] % 2 == 1 else "control", "seq": rep["entry_seq"],
+                     "arm": arm_, "seq": seq_,
                      "project": c["project"], "site_code": c["site_code"], "metro": c["metro"], "type": c["type"],
                      "filed": c["filed"], "lots": c["lots"], "flag": c["flag"], "noLoan": c["noLoan"], "p_financed": c["p_financed"],
                      "why": ", ".join(why_bits), "refill": is_refill,
@@ -1080,7 +1152,7 @@ def inputs_sha256(run_dir):
 
 def main():
     if "--test" in sys.argv:
-        sys.exit(test_ceo_step())
+        sys.exit(test_ceo_step() or test_arm_kept())
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
     ap.add_argument("--run-dir", default=None, help="default runs/<date>")

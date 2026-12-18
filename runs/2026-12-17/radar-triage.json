@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-17T17:33:59Z",
+ "pulled": "2026-12-17T19:13:30Z",
  "source": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S triage",
  "docs": [
   {
@@ -20,11 +20,27 @@
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "pi:10022365",
+   "decision": "Approve",
+   "builder": "Adeo Homes LLC",
+   "project": "Braeswood Park Estate",
+   "at": "2026-12-17T19:11:49.367Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pi:10022686",
    "decision": "Approve",
    "builder": "SFA Caywood No 2 LLC",
    "project": "Caywood Park replat no 1",
    "at": "2026-12-17T17:06:32.923Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi:10024355",
+   "decision": "Approve",
+   "builder": "Marbella Homes LLC (Nidal Abuata)",
+   "project": "Winzer Heights",
+   "at": "2026-12-17T18:55:29.813Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
@@ -108,6 +124,14 @@
    "builder": "Impression Homes",
    "project": "The Reserve At Smith Circle",
    "at": "2026-12-07T11:23:30.257Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi:1674735",
+   "decision": "Approve",
+   "builder": "Keystone Custom Homes (Evans Coghill Homes)",
+   "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
+   "at": "2026-12-17T18:55:31.161Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
@@ -202,6 +226,14 @@
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "pi_raleigh:1454113",
+   "decision": "Approve",
+   "builder": "Marquis Homes / Snyder Hankins Custom Homes",
+   "project": "Averette Reserve Subdivision",
+   "at": "2026-12-17T18:55:30.478Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pi_raleigh:14880695",
    "decision": "Approve",
    "builder": "Robuck Homes",
@@ -247,6 +279,14 @@
    "builder": "JSJ Builders",
    "project": "Earp Farm East Subdivision ( Lots # 1 thru 13 )",
    "at": "2026-12-07T11:23:16.144Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:477677",
+   "decision": "Approve",
+   "builder": "JS Development / Envision Homes group (Raleigh)",
+   "project": "Randall Farms Subdivision",
+   "at": "2026-12-17T18:55:31.928Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {

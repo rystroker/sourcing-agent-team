@@ -1,0 +1,153 @@
+<title>GTM Sourcing MVP and MSP</title>
+<meta name="claude:search" content="A one-page definition of the minimum viable and minimum scalable product for a homebuilder sourcing sales team. It opens with the 2027 output goal, a quarterly ramp chart and a six-stage product framework, then tables of what is in each stage, the bar to pass, owners and today's status. Similar to a product roadmap or a stage-gate charter.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08142b);--ink:light-dark(#0b1a33,#e8eefb);--mute:light-dark(#4a5873,#a9b6cf);--line:light-dark(#dbe3f0,#1f3257);--navy:#0b2a5b;--blue:#1f6fd6;--sky:light-dark(#e9f1fd,#10264c);--accent:#f2a93b;--ok:light-dark(#0f7a4a,#5fd39a);--no:light-dark(#b3261e,#ff8a80);--part:light-dark(#9a6200,#f2c46b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(22px,3vw,30px);font-weight:700;margin-top:.2em}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero p{color:#c9d7f0;max-width:70ch}
+.draft{display:inline-block;font-size:13px;background:#ffffff1f;border:1px solid #ffffff40;border-radius:999px;padding:3px 12px;margin-bottom:18px;color:#fff}
+.big{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(48px,9vw,96px);color:var(--accent);line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:28px}
+.kpis div{border-top:2px solid #ffffff40;padding-top:12px}
+.kpis b{display:block;font:700 28px Montserrat,sans-serif;color:#fff}
+.kpis span{color:#c9d7f0;font-size:14px}
+.ramp{margin-top:30px;display:grid;gap:10px}
+.r{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:12px;font-size:14px;color:#c9d7f0}
+.r i{display:block;height:30px;background:#ffffff26;border-radius:4px;position:relative}
+.r i em{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px}
+.r i s{position:absolute;left:10px;top:4px;text-decoration:none;color:#0b1a33;font-weight:600;white-space:nowrap}
+.now{color:#fff;font-size:13px;margin-top:6px}
+.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:10px}
+.stages div{padding:12px 10px;font:600 13px/1.25 Montserrat,sans-serif;color:#fff;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%)}
+.stages div small{display:block;font:400 11px Inter,sans-serif;opacity:.85;margin-top:4px}
+.stages .on{outline:3px solid var(--accent);outline-offset:-3px}
+@media(max-width:720px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages div{clip-path:none;border-radius:6px}}
+.here{font-size:14px;color:var(--mute);margin-top:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.card{background:var(--sky);border-radius:10px;padding:20px 22px}
+.card h3{font-size:20px}
+.card ul{margin:0;padding-left:1.1em}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-top:14px}
+.fields div{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;padding:10px 12px;font-weight:600;font-size:15px}
+.fields small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Montserrat,sans-serif;font-size:13px;color:var(--mute);font-weight:600}
+.v{font-weight:700;white-space:nowrap}.v.ok{color:var(--ok)}.v.no{color:var(--no)}.v.part{color:var(--part)}
+.note{color:var(--mute);font-size:14px;max-width:80ch}
+.alt{background:var(--sky)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="band hero"><div class="wrap">
+  <span class="draft">Draft · 17 Dec 2026 · for the Sales Manager to share</span>
+  <h1>GTM Sourcing: 540 Project submissions in 2027</h1>
+  <p>The goal is output. The MVP proves 20 Project submissions a month with two reps in Q1 2027. The MSP is built alongside it from January and runs by April, so the team can reach 60 a month with six reps by Q4.</p>
+  <div class="kpis">
+    <div><b>20 a month</b><span>MVP bar · 2 reps × 10 · Q1 2027</span></div>
+    <div><b>60 a month</b><span>MSP bar · 6 reps × 10 · Q4 2027</span></div>
+    <div><b>~11 a month</b><span>Today's pace · 6 so far in December (Mike 3, Ben 3)</span></div>
+  </div>
+  <div class="ramp" id="ramp"></div>
+  <p class="now">Project submissions needed per month, from the 2027 budget model (Sourcing and Funnel tabs). About 10 per rep a month.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where we are on the product path</h2>
+  <div class="stages" id="stages"></div>
+  <p class="here">Prototype and MVP are built and in live use with real builders and real deals. The MVP has not yet hit its output bar. The MSP build starts in January.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>What counts as a Project submission</h2>
+  <p class="note">A project whose rep has filled these six fields of the AveOS (AOS) Project Summary: the minimum the Capital Team needs to share it with capital partners. Until the count reads AOS directly, HubSpot's New Submission stage is the count.</p>
+  <div class="fields" id="fields"></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="card"><h3>MVP: supports the business today</h3><ul>
+    <li>2 reps (Mike, Ben), 5 metros: Houston, Charlotte, Raleigh, Austin, Atlanta</li>
+    <li>Each morning, a checked call list of 25 new prospects per rep, plus a call sheet per builder</li>
+    <li>The Sales Manager releases leads and reads the Scoreboard and dashboard</li>
+    <li>Manual edges are fine: Keenan's sheet as a snapshot, the 7-touch sequence tracked by hand, a weekly HubSpot batch from Ron</li>
+    <li><b>Bar:</b> 20 Project submissions a month, Q1 2027</li></ul></div>
+  <div class="card"><h3>MSP: supports the 2027 plan</h3><ul>
+    <li>Every rep and market, at 10 Project submissions a month per rep</li>
+    <li>One feed from Keenan into one Master Data Table, matched row for row to the project record</li>
+    <li>The 7 gates as settings, each one measured; approval times the release and is not a gate</li>
+    <li>Monitored, permissioned, auditable, and integrated with HubSpot and AOS</li>
+    <li><b>Bar:</b> running by April 2027; 60 a month by Q4 2027</li></ul></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>MVP: bar and status today</h2>
+  <div class="scroll"><table class="stack" id="mvp"><thead><tr><th>Line</th><th>Bar</th><th>Today (17 Dec)</th><th>Status</th><th>Owner</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Leading signs come first because Project submissions lag first contact by months. The 6 December submissions mostly came from builders the reps already knew.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>MSP: what must be running by April</h2>
+  <div class="scroll"><table class="stack" id="msp"><thead><tr><th>Line</th><th>Bar</th><th>Today</th><th>Status</th><th>Owner</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div><h2>The constraint is supply</h2>
+    <p>10 Project submissions a month per rep takes about 150 new builders a month per rep. A list of 25 new prospects yields about 35. Today 0 new builders were ready to hand out, 9 await approval, and 17 of 50 list slots are empty.</p>
+    <p class="note">The MSP's first job is Keenan's one feed of all projects; adding reps without more qualified builders adds empty slots.</p></div>
+  <div><h2>Who owns what</h2>
+    <div class="scroll"><table class="stack" id="own"><thead><tr><th>Role</th><th>Person</th></tr></thead><tbody></tbody></table></div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Words used</h2>
+  <div class="scroll"><table class="stack" id="words"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Sources: Justin's Avenue One Firm Budget Model 2027 (Sourcing, Funnel); HubSpot via the 17 Dec Scoreboard and engagement-rate pull; run status files 15 to 17 Dec; project pool and list status 17 Dec; decision D-064 (Sales Manager, 17 Dec). Every figure is read-only.</p>
+</div></section>
+
+<script>{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ramp=[["Now",11,"~11 · pace in Dec 2026"],["Q1-27",20,"20 · 2–3 reps"],["Q2-27",45,"45 · 5 reps"],["Q3-27",55,"55 · 6 reps"],["Q4-27",60,"60 · 6 reps"]];
+document.getElementById('ramp').innerHTML=ramp.map(([q,n,t])=>`<div class="r"><span>${q}</span><i><em style="width:${n/60*100}%"></em><s>${t}</s></i></div>`).join('');
+const st=[["Define capability","the what, why, impact","#5aa2ef"],["Prototype","AI-drafted mock-up","#3d88e3"],["Minimum viable","we are here","#1f6fd6"],["Minimum scalable","build from Jan, run by Apr","#13509f"],["Minimum lovable","superior experience","#0d3d7c"],["Best in market","continuous improvement","#0b2a5b"]];
+document.getElementById('stages').innerHTML=st.map(([a,b,c],i)=>`<div class="${i==2?'on':''}" style="background:${c}">${a}<small>${b}</small></div>`).join('');
+const f=[["Market","MSA / submarket"],["Product","home type"],["Units","number of units"],["Loan purpose","e.g. AD&C, construction"],["Requested loan amount","$"],["Requested close date","date"]];
+document.getElementById('fields').innerHTML=f.map(([a,b])=>`<div>${esc(a)}<small>${esc(b)}</small></div>`).join('');
+const V={ok:"Met",no:"Not met",part:"Partly",early:"Too early"};
+const row=r=>`<tr>${r.slice(0,3).map(x=>`<td>${esc(x)}</td>`).join('')}<td class="v ${r[3]=='early'?'part':r[3]}">${V[r[3]]}</td><td>${esc(r[4])}</td></tr>`;
+const mvp=[
+["Output","20 Project submissions a month (2 reps)","6 so far in December, pace ~11 a month","no","Reps"],
+["Engagement of new prospects","33% of builders touched","30% (14 of 47 touched since 1 Dec)","part","Reps"],
+["Gate precision","90%+ of first calls confirm the project is right","Not on record yet","no","GTM Strategist"],
+["Supply","Qualified builders offered ≥ open list slots each morning","0 offered; 17 of 50 slots open","no","Keenan, GTM Strategist"],
+["Calls logged","Every touched builder has its calls logged","No logged call: Mike 56 of 66, Ben 41 of 62 builders","no","Reps"],
+["Fresh lists each morning","Apps published by 8 am ET, 9 of 10 weekdays","Blocked 2 of the last 3 mornings","no","Lead build thread"],
+["Only checked builders reach a rep","0 builders reach a rep outside the gates","Enforced by an automatic check since 17 Dec","ok","GTM Strategist"],
+["Sales Manager sees results","Scoreboard and dashboard every weekday","Both written 17 Dec","ok","GTM Strategist"]];
+document.querySelector('#mvp tbody').innerHTML=mvp.map(row).join('');
+const msp=[
+["One feed","Keenan delivers one list of all projects on a set schedule","Sheet unchanged since 14 Dec; no daily feed","no","Keenan"],
+["One source of truth","Master Data Table matches the project record row for row","894 of 894 rows on the record; code still names 3 older lists","part","Lead build thread"],
+["Gates as settings","All 7 gates measured; approval times releases","5 of 7 gates measured; approval still acts as a gate","part","GTM Strategist; Sales Manager decides"],
+["Sequence in HubSpot","The 7-touch sequence runs in HubSpot for every rep","Not built","no","Ron"],
+["Outcome capture","Each call's outcome and every lost reason recorded","142 of 155 lost deals have no reason","no","Keenan, Gavin"],
+["AOS count","Project submissions counted from the 6 AOS fields","Counted from HubSpot New Submission for now","no","Lead build thread"],
+["Runs without a person","Publishes on its own; a stop alerts and names the fixer","Alerts live; no watchdog for a run that never finishes","part","Lead build thread"],
+["Add a rep or market as data","New rep = one settings row + HubSpot sequence","Reps and markets are settings (2 reps, 5 metros)","part","Sales Manager, Ron"]];
+document.querySelector('#msp tbody').innerHTML=msp.map(row).join('');
+const own=[["Decides goals, rules and releases","Ryan Stroker, Sales Manager"],["HubSpot changes; the sequence in HubSpot","Ron Kolias"],["Project data feed; call-outcome capture","Keenan Meyer"],["Capital Review; reasons for lost deals","Gavin O'Hara"],["2027 plan (the targets)","Justin Martina"],["Runs the system","Six AI agents, led by the GTM Strategist"]];
+document.querySelector('#own tbody').innerHTML=own.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+const w=[["Project submission","A project with the six AOS fields filled; what the 2027 plan calls a deal sourced"],["List of new prospects","A rep's 25 new builders at a time (internally, the Rough)"],["7-touch sequence","Calls and emails over 10 business days (internally, the Loop)"],["7 gates","Builder Named, Call Window, Homebuilder, 5+ Lots, No Loan Yet, Own Project, Contact on File"],["Engaged","The builder replied, took a call or met; a voicemail does not count"]];
+document.querySelector('#words tbody').innerHTML=w.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+}</script>

@@ -1,0 +1,3 @@
+id,builder,project,county,metro,stage,date,lots,address,builder_confidence,builder_basis,target_fit,phone,email,hubspot_id,suggest,why
+pi_raleigh:484350,CLEAR CONSTRUCTION GROUP LLC,DSLC - 1013 GARDNER STREET,Wake,Raleigh,Plan approved,2026-10-19,5,"1013 GARDNER ST, Wake County, NC",confirmed,Our data: owner on preliminary plan; parcel owner on preliminary plan,in target (builder from our data),False,False,,Verify,no facts yet
+pi_raleigh:11271190,LAMCO CUSTOM BUILDERS LLC,Bella Brook Place,Harnett,Raleigh,Plan filed,2026-06-30,19,"60 HOWARD MAC LN BROADWAY, NC 27505",confirmed,Our data: owner on preliminary plan; parcel owner on preliminary plan,in target (builder from our data),False,False,,Verify,no facts yet

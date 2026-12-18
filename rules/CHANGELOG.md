@@ -160,3 +160,11 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 - 2026-12-10 — daily_cap.hand_per_rep_per_loop 15 → 25, and the refill (paused since 2026-12-03) back on mid-day: 10 new builders per rep today. Outreach Alignment meeting with Ben and Mike; Ryan: "nothing waits until tomororw. now." then "A: Yes to both". No ranking change (eval agreement unchanged: size only).
 - 2026-12-10 — rules/workers.json: Outreach Prep paused (no briefs, no Gmail drafts) until the Loop runs as a HubSpot Sequence. Ryan: "Pause on the Outreach Prep until we've implemented the sequence integration into HubSpot". Briefs already written stay; 3 drafts made today stay in Ryan's Gmail unsent.
 - 2026-12-10 — `intake.web_presence` (new) and `placement.unlock_order` + "web": a builder with only freemail addresses and no HubSpot company domain is "no website" (scripts/facts.py `web_presence`), sorts last inside its group (Pool board, Signal Radar, unlock queue) and shows NO WEBSITE. A fact, never a gate. Ben in the rep meeting after Level Up Contracting declined; Ryan: "nothing waits until tomororw. now." and "A". 2026-12-10 leads: yes 136, no 5, unknown 278. Eval agreement unchanged (order inside a group only; no labeled row moves group).
+
+## 2026-12-17 — D-065 Timely reads recent county activity
+- Change: a held project with a lot purchase, home permit or loan on Keenan's record in the last 12 months passes Timely ("active on the county record"); a no-date row reads the sheet's plat date. Ryan: "a".
+- Score before/after: no labeled eval rows for the Timely gate; dry run 2026-12-17: 80 Projects & land projects newly pass Timely (51 to the loan screen, 25 held at Project, 4 at Homebuilder).
+
+## 2026-12-17 — D-070 Contact lookup before approval
+- Change: the paid Elementix contact lookup runs once every other gate passes and no contact is on file, before the approval click (was: after approval). Ryan: "change my rule - a contact lookup comes after all other checks have been implemented, no after Sale Manager approval".
+- Score before/after: no eval rows; 3 projects queued on 2026-12-17.

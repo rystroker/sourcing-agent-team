@@ -72,7 +72,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 50526864518,Opencasa,81820750,opportunity,2026-07-23,2026-03-19,2026-08-25,2,Opencasa
 50631438935,New Peak Construction,404745642,customer,2026-08-03,2026-03-30,2026-12-09,3,New Peak Construction
 53359686689,Alpa Investments,404745642,customer,,,2026-11-12,7,Alpa Investments
-53509263397,Executive Construction Homes,81820750,opportunity,,,2026-12-16,2,Executive Construction Homes
+53509263397,Executive Construction Homes,81820750,opportunity,,,2026-12-17,2,Executive Construction Homes
 53941782843,Option One,81820750,salesqualifiedlead,2026-12-02,,2026-12-16,0,Option One
 54348801352,River North Real Estate Partners,81820750,salesqualifiedlead,2026-12-15,,2026-12-15,0,River North Real Estate Partners
 55375878957,The Beach Company,404745642,salesqualifiedlead,2026-07-28,,2026-08-14,1,The Beach Company

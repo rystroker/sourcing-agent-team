@@ -20,3 +20,5 @@ date,time_utc,tool,input
 2026-12-14,2026-12-14T18:40:07Z,submit_contact_enrichment,"{'personId': 'cafd6c69-96fb-59b5-9639-ede46074be68', 'context': 'Paid unlock of a former managing member recorded on the builder's own parcel for an approved lead with no usable contact'}"
 2026-12-14,2026-12-14T18:40:23Z,submit_contact_enrichment,"{'personId': '7a505fc9-ec82-51fe-b7cf-798b2675ce5f', 'context': 'Paid unlock of the vice president of the builder's own company for an approved lead with no officer on file'}"
 2026-12-14,2026-12-14T18:40:24Z,submit_contact_enrichment,"{'personId': 'aa170ee7-aa11-5056-b817-e662cfb0cc1f', 'context': 'Paid unlock of the principal named on the builder's own website for an approved lead with no matching entity'}"
+2026-12-17,2026-12-17T22:30:29Z,submit_contact_enrichment,"{'personId': '1859bb13-b2b8-5894-a1a4-b0aed5ce939f', 'context': 'Approved paid contact lookup for a builder lead (1 of 2).'}"
+2026-12-17,2026-12-17T22:30:30Z,submit_contact_enrichment,"{'personId': '86298ca2-1ef4-5b73-97b4-744cd57b776a', 'context': 'Approved paid contact lookup for a builder lead (2 of 2).'}"

@@ -14,6 +14,8 @@ recorded words.
 
     python3 -I scripts/decisions.py --render [--date D]   # write the view and the in-force file
     python3 -I scripts/decisions.py --check               # exit 1 on a bad row or a stale view
+    python3 -I scripts/decisions.py --number              # main trunk, at merge: D-NEW-<tag> -> the next D-### (D-067)
+    python3 -I scripts/decisions.py --check --strict      # also fails a D-NEW left unnumbered (before a push to main)
     python3 -I scripts/decisions.py --test
 Stdlib only."""
 import argparse, csv, datetime as dt, json, os, re, sys, tempfile
@@ -32,12 +34,18 @@ def load(path=REG):
     return list(csv.DictReader(open(path, newline="", encoding="utf-8"))) if os.path.exists(path) else []
 
 
-def problems(rows):
+NEW = re.compile(r"\bD-NEW(?:-[a-z0-9]+)*\b")   # Ryan, 2026-12-17 ("go with D-NEW numbered at merge"): a branch never picks a number
+
+
+def problems(rows, strict=False):
     out, ids = [], set()
     for i, r in enumerate(rows, 2):
         rid = (r.get("id") or "").strip()
-        if not re.match(r"^D-\d{3}[a-z]?$", rid):
-            out.append(f"line {i}: id '{rid}' is not D-### ")
+        if NEW.fullmatch(rid):
+            if strict:
+                out.append(f"line {i}: {rid} is not numbered yet: run scripts/decisions.py --number (the main trunk, at merge)")
+        elif not re.match(r"^D-\d{3}[a-z]?$", rid):
+            out.append(f"line {i}: id '{rid}' is not D-### or D-NEW-<tag>")
         if rid in ids:
             out.append(f"line {i}: duplicate id {rid}")
         ids.add(rid)
@@ -118,9 +126,41 @@ def render(date, path=REG, view_path=VIEW, run_dir=None):
     return rows
 
 
-def check(date, path=REG, view_path=VIEW):
+def number(base="origin/main", path=REG, root=ROOT):
+    """Give every D-NEW row the next free D-### (register order) and replace the same token in every file this merge
+    changed. Only the main trunk runs it (D-060: one merger, so two branches can never get the same number)."""
+    import subprocess
     rows = load(path)
-    out = problems(rows)
+    todo = [r for r in rows if NEW.fullmatch((r.get("id") or "").strip())]
+    if not todo:
+        return {}
+    top = max([int(m.group(1)) for r in rows for m in [re.match(r"^D-(\d{3})", r.get("id") or "")] if m] or [0])
+    tokens = [r["id"].strip() for r in todo]
+    if len(set(tokens)) != len(tokens):
+        raise SystemExit(f"two rows share a placeholder ({', '.join(tokens)}): give each D-NEW-<tag> its own tag first")
+    mapping = {t: f"D-{top + i:03d}" for i, t in enumerate(tokens, 1)}
+    for r in rows:
+        r["id"] = mapping.get(r["id"].strip(), r["id"])
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        x = csv.DictWriter(f, fieldnames=COLS); x.writeheader(); x.writerows(rows)
+    git = lambda *a: subprocess.run(["git", *a], cwd=root, capture_output=True, text=True).stdout.split("\n")
+    files = {f for f in git("diff", "--name-only", f"{base}...HEAD") + git("diff", "--name-only", "HEAD")
+             + git("ls-files", "--others", "--exclude-standard") if f}
+    for f in sorted(files):
+        fp = os.path.join(root, f)
+        try:
+            txt = open(fp, encoding="utf-8").read()
+        except Exception:
+            continue
+        new = NEW.sub(lambda m: mapping.get(m.group(0), m.group(0)), txt)
+        if new != txt:
+            open(fp, "w", encoding="utf-8").write(new)
+    return mapping
+
+
+def check(date, path=REG, view_path=VIEW, strict=False):
+    rows = load(path)
+    out = problems(rows, strict)
     if not rows:
         out.append("data/decisions.csv is missing or empty")
     elif not os.path.exists(view_path) or open(view_path, encoding="utf-8").read() != view(rows, date):
@@ -151,6 +191,18 @@ def self_test():
     bad = problems(load(p))
     assert any("still 'settled'" in b for b in bad) and any("review_on" in b for b in bad), bad
     assert check("2026-12-13", p, v)
+    nr = dict.fromkeys(COLS, "") | {"id": "D-NEW-queue", "topic": "operations.x", "rule_in_force": "r", "ryan_words": "w",
+                                    "date": "2026-12-17", "status": "settled"}
+    w(rows + [nr])
+    assert not problems(load(p)) and problems(load(p), strict=True)          # a branch may carry D-NEW; main may not
+    g = os.path.join(d, "repo"); os.makedirs(g)
+    import subprocess, shutil
+    run = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=g, capture_output=True)
+    run("init", "-q", "-b", "main"); shutil.copy(p, os.path.join(g, "d.csv")); run("add", "."); run("commit", "-qm", "x")
+    open(os.path.join(g, "note.md"), "w").write("Became D-NEW-queue.\n")
+    m = number("HEAD", os.path.join(g, "d.csv"), g)
+    assert m == {"D-NEW-queue": "D-003"} and "D-003" in open(os.path.join(g, "note.md")).read(), m
+    assert not problems(load(os.path.join(g, "d.csv")), strict=True)
     print("decisions self-test: PASS")
     return 0
 
@@ -160,17 +212,26 @@ def main():
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--number", action="store_true")
+    ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--base", default="origin/main")
     ap.add_argument("--date", default="")
     a = ap.parse_args()
     if a.test:
         return self_test()
     date = a.date or dt.datetime.now().strftime("%Y-%m-%d")
+    if a.number:
+        m = number(a.base)
+        print("numbered: " + (", ".join(f"{k} -> {v}" for k, v in m.items()) or "nothing to number"))
+        if m:
+            render(date)
+        return 0
     if a.render:
         rows = render(date)
         n = {s: sum(1 for r in rows if r["status"] == s) for s in STATUS}
         print(f"decisions: {n['settled']} settled, {n['trial']} trial, {n['superseded']} superseded -> reference/decisions.md, runs/{date}/decisions-in-force.json")
         return 0
-    bad = check(date)
+    bad = check(date, strict=a.strict)
     print("decisions register: ok" if not bad else "\n".join(bad))
     return 1 if bad else 0
 

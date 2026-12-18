@@ -345,6 +345,62 @@
   {
    "id": "D-059",
    "line": "Address validation runs with the Address gate and only flags, never holds: 'address not at site' when the matched parcel is over about 300 m from the Signal Explorer lat/long or outside the site outline (the loan and parcel checks then use the map area); 'wrong county' when the parcel's county differs from the lead's; placeholder addresses are flagged as in D-058. To build: the parcel pull must save the parcel's own lat/long and county (schemas/pulls/parcel-owners.csv.json), and the map-area checks come from the lat/long research. (D-059)"
+  },
+  {
+   "id": "D-060",
+   "line": "Only the main trunk thread merges and pushes to main; the Daily run, Data refresh and Pick release push their own run files. Other threads push a branch and message the trunk. The trunk merges in the 15 minutes before the 11:37 AM and 3:37 PM Data refresh or after the 5:37 PM one (scripts/merge_desk.py); releases and urgent data fixes any time. tool_guard.py refuses other pushes to main (D-060)"
+  },
+  {
+   "id": "D-061",
+   "line": "Threads do not ask Ryan questions; they send them to the main trunk, which puts them on one slate (Decisions waiting) in Ryan's format, one at a time (D-061)"
+  },
+  {
+   "id": "D-062",
+   "line": "A change to a rep-facing file merges only after the 5:37 PM Data refresh and goes live with the next morning run; HubSpot data still refreshes all day (D-062)"
+  },
+  {
+   "id": "D-063",
+   "line": "No deed sweep for Entity named (2 of 44 held leads named a company, both Lennar). Rows whose Address gate reads 'coordinates only' or 'address not at site' get the Loan check (gate 4) and Parcel owner (gate 5) run on a map area around the Signal Explorer lat/long, instead of passing flagged 'NO ADDRESS' (D-051). D-051's flagged pass ends for them once the area facts land (recorder: Lead Verify Triage thread; gates.py reads area_* facts). (D-063)"
+  },
+  {
+   "id": "D-064",
+   "line": "A Project submission (= a 'deal sourced' in the 2027 budget model) is a project whose rep has filled six AveOS (AOS) Project Summary fields, the minimum Gavin needs to share it with capital: market (MSA / submarket), product (home type), number of units, loan purpose, requested loan amount, requested close date. The MVP goal is output sized from the 2027 plan: 540 in FY2027 (20 a month Q1-27, 45 Q2, 55 Q3, 60 Q4; about 10 per effective sourcer a month). Until the count reads AOS, HubSpot's New Submission stage stays the count (D-064)"
+  },
+  {
+   "id": "D-066",
+   "line": "The Radar release run pushes its results (ledger, hubspot-writes, runs/<date>) straight to main while it holds the run-queue lock; a branch only when a push still fails after one rebase, then the main trunk merges it any time (D-066)"
+  },
+  {
+   "id": "D-068",
+   "line": "A new decision on a branch gets D-NEW-<tag>, never a number. The main trunk numbers it at merge with scripts/decisions.py --number (same token replaced in the files the merge changed); tool_guard refuses a push to main while data/decisions.csv has a D-NEW row (D-068)"
+  },
+  {
+   "id": "D-067",
+   "line": "The Project Ledger (data/events/funnel.csv) is the one record of every project's gate results and step: one 'qualified' event per gate-run row (all origins) per change, outcome from the engine step, reason = the full gate signature in rules order, detail.engine + as_of, rule_version = gates.rules_hash(). The Signal Explorer, Signal Radar, Lead gates page, Held view, Gate Tuning and the Scoreboard funnel counts are views of it (scripts/ledger_view.py); none computes its own gate verdict. All views rebuild in the same refresh (gates.py, then funnel.py --sync, then pool.py and the pages), stamped with the ledger's one as-of time and rules hash. check_run views_agree fails when any view's totals (projects, per-gate held/flag/pass, passed, ready, approved) differ from the ledger. Gate Tuning settings stay a sandbox: a gate change goes live only on Ryan's yes via rules/prioritization-log.csv (scripts/rules_log.py), like any rule (D-067)"
+  },
+  {
+   "id": "D-069",
+   "line": "A project held at the Address gate passes, flagged 'site known to the rep (<rep>, Quick check <date>)', when that rep's Quick check marks the project Right and the stage Right or fixed (not yet building) and financing is not 'Yes, lined up'. A gate does not overrule a rep's first-hand answer unless the money is already there. (D-069)"
+  },
+  {
+   "id": "D-070",
+   "line": "The paid Elementix contact lookup runs once every other gate passes and no contact is on file, before the sales manager's approval (rules intake.placement.unlock_requires gates_passed; gate_engine step paid_lookup moved before approval). Loan rule unchanged: only a CLEAR loan check, NO ADDRESS or Wake NO DATA (Ryan, 2026-12-09). Daily cap 25 unchanged. A project with no contact shows 'paid lookup' until the lookup ends, then 'Ready for your approval'. Applies to every origin (Radar leads, Projects & land, ranked). (D-070)"
+  },
+  {
+   "id": "D-071",
+   "line": "A rep's Quick check answer 'Self-funded' keeps the project a live lead everywhere: it stays in Active Projects on My Engaged Builders and still passes the rep-confirmed Address rule (D-069). Only 'Yes, lined up' rules financing out (D-071)"
+  },
+  {
+   "id": "D-072",
+   "line": "A project whose loan check is UNCLEAR (a loan found on or near the site, type unreadable) passes the loan gate flagged and reaches Ready for your approval with an 'UNCLEAR' flag; the rep asks about financing on the call. LOAN INTEL also passes flagged. Neither buys a paid contact lookup (unlock_loan_results unchanged). (D-072)"
+  },
+  {
+   "id": "D-073",
+   "line": "Timely reads only filing dates: the plat, plan or deed filing (and the sheet's own plat date when the plat-date file has none). Recent county activity (lot purchase, home permit, loan) no longer passes Timely (timely_activity.fields empty). Undoes D-065 (D-073)"
+  },
+  {
+   "id": "D-074",
+   "line": "Every lead-status page is rebuilt from the funnel ledger and published in the same run as the apps; none is published by hand (D-074)"
   }
  ]
 }

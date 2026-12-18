@@ -1,0 +1,13 @@
+wrote runs/2026-12-18/decisions.csv: 244 decisions (240 from the older log format)
+
+## Jev (typed decisions)
+
+| kind | made | cached | auto | escalated | shadow | dry-run | input tokens |
+|---|---|---|---|---|---|---|---|
+|  | 240 | 0 | 0 | 0 | 0 | 0 | 0 |
+| hubspot_match | 4 | 4 | 0 | 4 | 0 | 0 | 2148 |
+
+| agent | Jev input tokens |
+|---|---|
+| (untagged) | 0 |
+| builder-prioritization | 2148 |

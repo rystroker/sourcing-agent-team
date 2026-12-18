@@ -2411,3 +2411,99 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Became: gate 2 Address (after Entity named). 2026-12-17: 598 street, 127 coordinates only, 82 neither of 807 rows; 65 newly held at Address; no Ready lead held (the 10 otherwise-passing rows held there are already with a rep). On branch `claude/loan-screen-holds`, held for the batch merge.
 - Then (relayed): "no house number would not stop a lead from moving through, it should be flagged to the rep however"; asked directly: "A: Yes, pass it flagged". Became: 598 street, 56 no house number (pass, flagged), 85 coordinates only, 68 neither (held; 55 newly) of 807; Ready unchanged.
 - And address validation (relayed "A"; asked directly: "A: Yes, flag both"): D-059, flags only ("address not at site" over ~300 m or outside the outline; "wrong county"). To build once the parcel pull saves the parcel's lat/long and county.
+## 2026-12-17 — Gate logic handoff to a colleague (handoff thread)
+- Quotes: "I want to hand off this builder priortization and gates / filtering optimization project to a colleague"; "this is not a system / coding project, it's a logic and workflow gating project"; picked "A: Propose gate changes".
+- Became: the colleague studies hold reasons and brings Ryan A/B proposals with before → after counts; Ryan decides (ground rule 6, D-047 unchanged); a Claude thread applies and logs. No repo onboarding note (not a coding handoff). Handoff page: https://claude.ai/artifact/3hRHirxngFwA6QDVzDED9j (private; Ryan shares it). Colleague's name not yet given.
+
+## 2026-12-17 — Pick release rebuilds the triage list; the rep feedback panel is not a "not theirs" card
+- Ryan, on release `pr_20261217185501` blocked by check_run "triage" (4 filings of 3 just-loaded builders still on the triage list): "I need to push this through, and then fix the problem".
+- Became: `.claude/skills/daily/pick-release.md` step 2.6 runs `lead_triage.py` and `leads.py` after the load, before the funnel sync.
+- Asked: the next block was check_run "not_theirs" on the new rep feedback panel (Riverway Homes · Estates at Knoll Street replat no 1, Ben's own "not theirs" answer); A: the check skips the panel's rows, B: the panel leaves those rows out, C: wait. Quote: "a".
+- Became: `scripts/check_run.py` `_projects_shown` skips a row whose basis is "rep: not their project" (the record of the answer, not a card).
+
+## 2026-12-17 — Held at a gate view: focus on what data could qualify a held lead (Held Leads Triage thread)
+- Ryan: "given the ledger, I don't want to see leads that were already allocated to a rep"; "dont put the approvals at top, I only want to focus on leads that got pushed back to determine if there is more data I can find or extrapolate that would qualify them"; "a" (regroup by the missing fact and where to find it); "a" (merge).
+- Became: Signal Explorer's Held view shows only projects pushed back at a gate and never allocated on the ledger (677 on 2026-12-17), grouped by gate and reason, each with the missing fact that could qualify it and where to find it (Keenan's sheet, county record, Elementix, web search); groups no data would qualify (under 5 lots, not single-family, Forsyth case types, held name; 14) fold into one closed row. Expert panel (7 of 7 agree with changes): runs/2026-12-17/dryruns/held-triage-panel/panel.md.
+
+## 2026-12-17 — Name the missing data, then go find it (Held Leads Triage thread)
+- Ryan: "One of the GTM Strategist critical goals is to be resourceful to find ways to improve the pull through of Qualified Leads from the Master Filings Data that Keenan uploads. Telling me that Keenans' sheet is the solution is stupid - WHAT in the data is missing - THAT is what is helpful."
+- Became: for held leads, the Strategist names the exact field that is missing or contradicts the hold (e.g. 40 of 60 "Stalled" have a lot purchase, permit or loan in the last 12 months), and proposes how we find it ourselves; "ask Keenan" is never the answer on its own. Finding: runs/2026-12-17/dryruns/held-triage-panel/missing-data.md.
+## 2026-12-17 — One merger, one decision desk, rep screens once a day (operations audit thread)
+Ryan: "2 and 3 and implement the one-merger" (after the ops audit, https://claude.ai/artifact/PNJAntCU8szNsvrB3eL59k,
+and the Strategist and mentor's 5 improvements: 2 = one decision desk, 3 = freeze rep screens during selling hours).
+Became D-060 (only the main trunk merges to main; tool_guard.py enforces it; scripts/merge_desk.py sets the windows),
+D-061 (threads send their questions to the main trunk), D-062 (rep-facing changes merge after 5:37 PM, live next morning).
+Releases still push to release/<date> (no yes recorded for release-to-main). Review 2027-01-07: misses (merged but not
+live), pushes refused, Ryan's open questions.
+
+## 2026-12-17 — One run queue and lock, built directly (operations audit thread)
+Ryan: "b" (asked: A = combine the scheduled tasks now, then build the queue; B = skip the interim step and build the
+run queue and lock directly). Became reference/run-queue.md and scripts/run_queue.py (chunk 1 of 4): every run that
+writes main, the apps or HubSpot takes one lock in GTM db `run_queue`, queues behind it, refuses duplicates; a health
+run replaces the publish check and verify reminders (chunk 3, trigger changes on his yes).
+
+## 2026-12-17 — Health check replaces the sweep, the 6:17 check and the verify reminders (operations audit thread)
+Ryan: "go" (asked: chunk 3, one health run; turn off the 6:17 AM publish check and the hourly comment sweep). Became
+.claude/skills/daily/health.md: the comment sweep task (trig_014efELFN9qZNW4MsPqA54Uu) runs it at 7:06, 11:06, 3:06 and
+6:06 PM ET into the main trunk; the morning publish check (trig_01WpCuvqh3U2MPRL2kjRpyWh) is disabled once that is live;
+no more one-off "verify" reminders.
+
+## 2026-12-17 — The morning run joins the run queue (operations audit thread)
+Ryan: "go" (chunk 4: chain the morning instead of fixed times). Became: the Daily run takes the run_queue lock
+(kind daily, first in line) and, when it ends, starts any Data refresh or Release that queued behind it
+(.claude/skills/daily/SKILL.md, scripts/run_queue.py). The Source Repoint shadow keeps its 6:25 slot until it ends Dec 22.
+## 2026-12-17 — Stop the deed search; lat/long for loan and parcel checks (D-063)
+- Ryan (relayed by the Lead Verify Triage thread): "stop the deed search, use lat/long for loan and parcel checks". Asked directly: "A: Yes, use lat/long". Also "A: Yes, re-read now" to backfilling the 107 matched parcels' lat/long and county for D-059's flags.
+- Became: D-063; coordinates-only and address-not-at-site rows get map-area loan and parcel checks once the area facts land. Branch `claude/address-validation`, handed to the main trunk to merge (D-060).
+## 2026-12-17: The MVP's goal is output, sized from the 2027 plan (MVP/MSP thread)
+- Context: MVP/MSP definition on Ryan's 6-stage framework (Define capability → Prototype → Minimum viable → Minimum scalable → Minimum lovable → Best in market). Asked: what must the MVP prove, A the list works (pull-through) or B the volume works (output).
+- Quote: "the goal is output - and we need to determine a number to what that number needs to be given our 2027 plan"
+- Became: the MVP goal is output. The number is read from Justin's 2027 budget model (Sourcing and Funnel tabs, read 2026-12-17): deals sourced 20 a month in Q1-27, 45 Q2, 55 Q3, 60 Q4 (540 in FY2027); capacity 10 deals a month per effective sourcer. Proposed (not yet decided): MVP bar = 20 a month from 2 reps (10 each) by Q1-27; MSP = 60 a month from 6 effective sourcers by Q4-27. Open: whether a model "deal sourced" = a HubSpot Project submission (New Submission).
+
+## 2026-12-17: A deal sourced = a Project submission = the AOS Project Summary filled (D-064; MVP/MSP thread)
+- Quote: "yes, deal sourced means a Project submission - meaning the rep is able to: fill in the "Project Summary/Overview" fields/page in AOS. This is the minimum set of info Gavin needs to share the opportunity out to Capital. (high level info: market, product request type, etc.)"
+- Context: screenshot of AOS ECH_OldfieldTHPhases2&3_COLA (New Submission): Project summary with four cards, Project, Product, Sponsor, Financing request; "When every row is filled, it's ready to send."
+- Became: D-064. The 2027 plan's 540 deals sourced are Project submissions; MVP output bar 20 a month (2 reps) by Q1-27, MSP 60 a month by Q4-27 (proposed). Open: which Project Summary fields are required (all rows, or a minimum set).
+- 2026-12-17, same thread. Asked: what counts as a Project submission (A the high-level set: market, home type, units, loan purpose, loan amount, close date; B every row filled; C Gavin names the set). Quote: "A - but \"close date\" is really \"requested close date\"". Became: D-064 names the six AOS fields: market (MSA / submarket), product (home type), number of units, loan purpose, requested loan amount, requested close date.
+- 2026-12-17, same thread. Asked: when does MSP work start (A after 3 months of MVP proof at 20 a month; B in parallel from January, MSP running by April for the Q2 ramp of 45 a month and 5 effective reps). Quote: "B". Became: MSP build starts January 2027 alongside the MVP's Q1 proof; first MSP parts: Keenan's one feed, the Master Data Table matched to the ledger, the Loop as a HubSpot Sequence. Bars: MVP 20 Project submissions a month from 2 reps (Q1-27); MSP 60 a month from 6 reps by Q4-27, running by April 2027.
+
+## 2026-12-17 — Release pushes to main (operations audit thread)
+Ryan: "yes, let Release push to main". This is the yes release.md step 5 waited for. Became D-066: the Radar release run
+pushes to main while it holds the run-queue lock (tool_guard main_writers allows it); release/<date> only as a fallback
+when a push still fails after one rebase. Closes audit problem 6 (Adeo, Marbella, Marquis sat on a branch at 2:10 PM).
+
+## 2026-12-17 — Decision numbers are given at merge (operations audit thread)
+Ryan: "go with D-NEW numbered at merge" (asked: how to stop two threads taking the same D-number, as D-057 was taken twice).
+Became D-068 (numbered by the main trunk at merge): branches write D-NEW-<tag>; scripts/decisions.py --number
+gives the next D-### and replaces the token in the merged files; tool_guard refuses a push to main with a D-NEW row left.
+## 2026-12-17: Ledger fix sent to the main trunk (MVP/MSP thread)
+- Context: the Lead gates page (803 leads, 7 pass, 5 approved, 9 checks), the Project Ledger (913 projects, 17 'Pool' of which 14 stale, only the old 6 gates on 332 rows) and the Signal Explorer (894 projects, 5 passed) disagree. Also corrected in the thread: 106 projects had no gate verdict (not "passed"); 5 of 894 pass all gates.
+- Quote: "send the ledger fix to the main trunk".
+- Became: message to the main trunk: the ledger records all 7 gates (map names) plus Address for every project; the Lead gates page and the Signal Radar read counts from the ledger; check_run fails when the three totals differ.
+- 2026-12-17, same thread. Asked: should the Gate Tuning, Signal Radar, Signal Explorer, Lead gates page and the ledger all stay updated alike (A add an "all views alike" rule to the ledger fix; B ledger fix only). Quote: "yes, the ledger MUST be the source of truth". Became: sent to the main trunk for a decisions.csv row: every view reads the Project Ledger, all rebuild in one refresh with one as-of time and rules hash, check_run fails on any differing total; Gate Tuning stays a sandbox until the Sales Manager's yes.
+
+## 2026-12-17 — Research branch, rep-confirmed site, merge now
+- Ryan: "merge the research branch, pass rep-confirmed projects"
+- Became: claude/latlong-research merged as the record behind the lat/long decision. Address gate: a project passes flagged "site known to the rep" when the rep's Quick check marks project and stage right AND financing is not lined up (built by the Signal Radar thread as D-NEW-rep-confirmed-site; JR Homes / McKee Road and Exeter / Rosewood stay held: both "Yes, lined up").
+- Ryan: "merge everything now instead of waiting" (5:20 PM ET): ops-audit (D-066, D-068 numbering), ledger-views (D-067), mvp-msp, feedback-all-gates, held-triage, latlong-research merged under the run-queue lock; the 5:37 PM Data refresh publishes them.
+
+## 2026-12-17 — D-069 rep-confirmed site + loan screen for Projects & land
+- Ryan: "pass rep-confirmed projects" → D-069 (rules intake.gate_engine.rep_confirmed_site). Open on the slate: should "Self-funded" also count as financing in place (Level Up Contracting answered "Self-funded")?
+- Ryan (to the Held Leads Triage thread): "run those projects through the loan screen now - I want to see these put all the way through" → Projects & land rows now read the loan screen (bug fix: they were held at not_financed forever); 30 D-065 projects screened, 0 dropped; 18 at "your approval".
+## 2026-12-17 — Contact lookup before approval (Held Leads Triage thread)
+- Ryan: "run those projects through the loan screen now- I want to see these put all the way through"; then "change my rule - a contact lookup comes after all other checks have been implemented, no after Sale Manager approval".
+- Became: D-070. The paid lookup runs once every gate passes, before the approval click (replaces 2026-12-14 "only once new leads are approved"). Also: Projects & land rows now read the loan screen (they were always "not run"), and 30 D-065 projects were screened in Elementix (0 drops).
+## 2026-12-17 — Self-funded stays a live lead (main trunk)
+- Asked how "Self-funded" is determined (answer: only the rep's Quick check answer; no data source). Ryan: "keep self-funded as a live lead in both places".
+- Became: D-071. My Engaged Builders no longer rules a project out on "Self-funded" (callsheet_shared.py ruledOut); D-069's Address pass already let it through. Only "Yes, lined up" rules financing out.
+## 2026-12-17 — Ready means every check shows (main trunk)
+- Ryan: "I don't see all checks complete when looking at the radar signal page". 15 of 19 Ready rows looked unfinished: 8 LOAN INTEL and 3 lookup-found contacts were display bugs, Empire Homes (lookup found no one) belonged in Needs contact (bug), 3 loan checks UNCLEAR.
+- Asked: UNCLEAR loan → A hold off Ready / B reach Ready flagged, rep asks about financing on the call. Ryan: "B".
+- Became: branch claude/ready-checks (D-072, numbered at merge); LOAN INTEL and UNCLEAR pass flagged.
+- Ryan: "since when does 'Timeline' represent 'recent activity' unrelated to a deed, plan or plat filing?" Options A keep D-065 / B undo / C deeds only. Ryan: "b".
+- Became: D-073 (supersedes D-065). Timely reads only filing dates; rules timely_activity.fields emptied. UNCLEAR loan "B" became D-072.
+- Ryan: "The ledger should update all related lead status artifacts" → D-074. reference/lead-status-pages.json lists GTM, Reps, Lead gates; the Data refresh rebuilds and publishes all of them from the same ledger (data-refresh.md 6.2b); Pick release republishes Lead gates. Gate Tuning is labeled a dated research snapshot.
+
+## 2026-12-17: Signal Explorer reads today's data and shows the research (held-triage thread)
+- Ryan: "but the Signal Explorer has not updated". Options A rebuild header + All Builders from today's sheet / B show the research on each row / C both. Ryan: "C".
+- Became: the Explorer's header and All Builders read the newest copy of Keenan's sheet (data/sheet-<d>/projects.csv, builders.csv; subdivided projects only inside rules lot_band), labelled with the sheet's last edit date, not the 24 Nov export. Held rows show a "Research found" column and the All Leads record a "Research found" line (scripts/research_view.py: Elementix results + web lookups, read only). Presentation only; no gate or rule changed.

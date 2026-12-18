@@ -75,11 +75,20 @@ self-check. Run every script with `python3 -I`.
    as daily SKILL step 1a6 says: web search, three answers (site, homebuilder, legit), recorded only through
    `scripts/web_lookup.py --record`; directories are not websites; up to 20 a day. Signal Radar leads are looked up before
    approval from `web_lookup.py --lead-queue` (Ryan, 2026-12-14; cap 350; `--site unknown` when no own site can be confirmed).
+   **Map-area read for coordinates-only sites (gates 4 and 5; Ryan, 2026-12-17: "stop the deed search, use lat/long for loan
+   and parcel checks").** `python3 -I scripts/verify_queue.py --date <today> --area-todo` lists sites whose Address gate reads
+   coordinates only or address not at site and that reach the loan gate (`runs/<today>/verify/area-todo.csv`, with a `bounds`
+   box from the Signal Explorer lat/long and outline acres). For each row, Elementix `list_transactions` with `bounds` exactly
+   as given: deeds (isBusinessPurpose true, last 36 months) for the current company owner of the site land; mortgages
+   (isBusinessPurpose true) whose borrower is that owner, the builder or a related LLC, with the four checks. Homebuyers'
+   loans are loan intel only; an area with nothing recorded is NO DATA, never CLEAR; individuals are counted, never named.
+   Write `runs/<today>/area-checks.csv` (schema `schemas/pulls/area-checks.csv.json`) and merge it:
+   `python3 -I scripts/verify_queue.py --date <today> --merge runs/<today>/area-checks.csv`.
    **Parcel owner (gate 3, "truly theirs"; rules `intake.address_check`).** `python3 -I scripts/verify_queue.py --date <today>
    --parcel-todo` records leads with no usable address and lists the rest in `runs/<today>/verify/parcel-todo.csv`. For each
    row, read only: Elementix `match_address` (address, state); if none, `search` (entityFilter address, state) for the
    street and keep the one candidate with the same street number and name whose `get_address` county is the lead's county
-   (`parcel_match` street+county; zero or several → none) → `get_address_ownership` (perPage 2; the current owner has no
+   (`parcel_match` street+county; zero or several → none) → `get_address` for the parcel's own latitude, longitude and county (`parcel_lat`, `parcel_lon`, `parcel_county`; D-059) → `get_address_ownership` (perPage 2; the current owner has no
    end date) → for a COMPANY owner, `get_entity_associated_people`. Copy the values into `runs/<today>/parcel-owners.csv`
    (columns and format: `schemas/pulls/parcel-owners.csv.json`; no match = `parcel_match` none). Never an unlock, never a
    judgment: `python3 -I scripts/verify_queue.py --date <today> --merge runs/<today>/parcel-owners.csv`, and the engine

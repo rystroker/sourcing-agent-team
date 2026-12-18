@@ -1,0 +1,47 @@
+[
+ {
+  "id": "pl:S-37101-10148|CATES BUILDING INC",
+  "key": "S-37101-10148|CATES BUILDING INC",
+  "builder": "CATES BUILDING INC",
+  "project": "Maggie Way Ph 3C",
+  "county": "Johnston",
+  "metro": "Raleigh",
+  "lots": "6",
+  "address": "",
+  "parcel_apn": "",
+  "lat": "35.7388726",
+  "lon": "-78.3660748",
+  "builder_entity": "CATES BUILDING INC",
+  "plat_recorded_on": "not found"
+ },
+ {
+  "id": "pl:S-37101-10210|HOMES BY DICKERSON INC",
+  "key": "S-37101-10210|HOMES BY DICKERSON INC",
+  "builder": "HOMES BY DICKERSON INC",
+  "project": "The Peninsula At Cattail Ph 2",
+  "county": "Johnston",
+  "metro": "Raleigh",
+  "lots": "10",
+  "address": "",
+  "parcel_apn": "",
+  "lat": "35.6848337",
+  "lon": "-78.2793097",
+  "builder_entity": "HOMES BY DICKERSON INC",
+  "plat_recorded_on": "not found"
+ },
+ {
+  "id": "pl:S-13117-00026|WD Thomas Homes",
+  "key": "S-13117-00026|WD Thomas Homes",
+  "builder": "WD Thomas Homes",
+  "project": "Wild Rose",
+  "county": "Forsyth",
+  "metro": "Atlanta",
+  "lots": "12",
+  "address": "5990 CRESCENT MOON RDG",
+  "parcel_apn": "",
+  "lat": "34.2933383",
+  "lon": "-84.0361598",
+  "builder_entity": "WD THOMAS HOMES NGA LLC",
+  "plat_recorded_on": "2024-12-09"
+ }
+]

@@ -858,7 +858,7 @@
     "web",
     "builder"
    ],
-   "unlock_requires": "approved",
+   "unlock_requires": "gates_passed",
    "unlock_terminal": [
     "none_found",
     "no_entity",
@@ -1050,16 +1050,16 @@
      "path": "HubSpot MCP first, then Keenan's tab"
     },
     {
-     "id": "approval",
-     "when": "approval",
-     "cost": "free"
-    },
-    {
      "id": "paid_lookup",
-     "when": "after_approval",
+     "when": "before_approval",
      "cost": "paid",
      "path": "Elementix",
      "needs": "Ryan's click, every gate passes, no contact on file; the last step before release to the Pool"
+    },
+    {
+     "id": "approval",
+     "when": "approval",
+     "cost": "free"
     },
     {
      "id": "hubspot",
@@ -1151,6 +1151,27 @@
     ],
     "suggest_min_labels": 5,
     "suggest_min_net": 2
+   },
+   "address_validation": {
+    "max_m": 300,
+    "flags_only": true
+   },
+   "timely_activity": {
+    "days": 365,
+    "fields": [],
+    "plat_date_from_sheet": true
+   },
+   "rep_confirmed_site": {
+    "project_ok": [
+     "Right"
+    ],
+    "stage_ok": [
+     "Right",
+     "Fix"
+    ],
+    "financing_not": [
+     "Yes, lined up"
+    ]
    }
   },
   "builder_evidence": {

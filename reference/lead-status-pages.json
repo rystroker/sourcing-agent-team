@@ -1,0 +1,23 @@
+{
+ "rule": "D-074 (Ryan, 2026-12-17: \"The ledger should update all related lead status artifacts\"): every lead-status page is rebuilt from the funnel ledger (data/events/funnel.csv, D-067) and published in the same run as the apps; none is published by hand. scripts/lead_pages.py reads this list; publish_ledger.py, ledger_hook.py and check_run views_agree read it too.",
+ "pages": [
+  {"key": "reps", "name": "Reps app (Sourcing)", "kind": "app", "live": true,
+   "url": "https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz",
+   "build": "python3 -I scripts/refresh_today.py --date <d>",
+   "file": "runs/<d>/launch/app.html", "views": []},
+  {"key": "gtm", "name": "GTM app", "kind": "app", "live": true,
+   "url": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S",
+   "build": "python3 -I scripts/refresh_today.py --date <d>",
+   "file": "runs/<d>/launch/gtm-app.html", "views": ["Signal Radar", "Held view", "GTM gate feedback"]},
+  {"key": "gates", "name": "Lead gates", "kind": "page", "live": true,
+   "url": "https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc",
+   "build": "python3 -I scripts/gates_page.py --date <d>",
+   "file": "runs/<d>/lead-gates.html", "views": ["Lead gates page"]},
+  {"key": "tuning", "name": "Gate Tuning", "kind": "snapshot", "live": false, "snapshot_of": "2026-12-17",
+   "url": "https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu",
+   "build": "",
+   "file": "research/gate-tuning/gate-tuning.html", "views": [],
+   "why_snapshot": "A research mock with 808 gates.json rows spliced in by hand (research/gate-tuning/README.md); no script rebuilds it from the ledger. Its header says it is a snapshot and points to Lead gates. Published only when the file changes (its sha256 differs from its newest publish-ledger row)."}
+ ],
+ "retired_views": {"Gate Tuning": "the GTM app's gate feedback panel recorded under this name until 2026-12-17; now \"GTM gate feedback\""}
+}

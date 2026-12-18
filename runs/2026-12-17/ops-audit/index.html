@@ -1,0 +1,218 @@
+<title>Operations audit, Dec 17</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="An audit of one day of the sourcing team's automated runs and work threads: a timeline of scheduled runs, releases and commits, a table of every task and thread, the root causes of missed publishes, and operating options to choose from. Looks like an incident report with a swimlane timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#e9edf1);--mut:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e7eb,#2a3138);--y:#ffd84a;--yk:#101418;--bad:light-dark(#c23a1a,#ff7a5a);--ok:light-dark(#1d7a4a,#5fd39a);
+--trunk:#1240e0;--leadprio:#d9480f;--map:#7a4fd0;--held:#0f8a8a;--sefmt:#c2367a;--release:#b8860b;--refresh:#5b6670;--merge:#9aa6b1;--daily:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--daily:#e9edf1}}:root[data-theme=dark]{--daily:#e9edf1}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:0 0 12px;font-weight:800}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px;font-weight:800}
+p{margin:0 0 10px;max-width:72ch}
+.mut{color:var(--mut);font-size:14px}
+.slab{background:var(--y);color:var(--yk);display:inline-block;padding:2px 10px;border-radius:4px;font-weight:800}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:20px 0 6px}
+.fig b{display:block;font-size:40px;line-height:1;font-weight:800}
+.fig span{font-size:14px;color:var(--mut)}
+.fig.k b{background:var(--y);color:var(--yk);display:inline-block;padding:2px 8px;border-radius:4px}.fig.k span{display:block}
+ul.pts{margin:8px 0 0;padding-left:20px;max-width:80ch}ul.pts li{margin:4px 0}
+.scroll{overflow-x:auto}
+.tl{min-width:760px;position:relative;margin-top:8px}
+.lane{display:grid;grid-template-columns:150px 1fr;align-items:center;border-top:1px solid var(--line)}
+.lane>div:first-child{font-size:13px;font-weight:700;padding:8px 8px 8px 0}
+.track{position:relative;height:50px}
+.bar{position:absolute;top:14px;height:18px;border-radius:3px}.bar:nth-child(even) span{top:19px}.bar.r span{left:auto;right:100%;padding:0 2px 0 0}.bar span{position:absolute;left:100%;top:-13px;font-size:11px;white-space:nowrap;padding-left:2px;color:var(--ink)}
+.dot{position:absolute;top:16px;width:9px;height:14px;border-radius:2px;margin-left:-4px}
+.tick{position:absolute;top:10px;width:2px;height:26px;background:var(--mut);opacity:.6}
+.flag{position:absolute;top:9px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--y);color:var(--yk);font-weight:800;font-size:13px;line-height:24px;text-align:center;border:2px solid var(--yk)}
+.axis{display:grid;grid-template-columns:150px 1fr}.axis .track{height:22px}
+.axis span{position:absolute;font-size:12px;color:var(--mut);transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:700}
+.st{font-weight:700;white-space:nowrap}.st.w{color:var(--bad)}.st.d{color:var(--ok)}
+.miss{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.miss .flag{position:static;margin:0}
+.rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.rc div{border-top:3px solid var(--ink);padding-top:10px}
+.rc b{display:block;font-size:17px;margin-bottom:4px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.opt div{border:1px solid var(--line);border-radius:6px;padding:14px}
+.opt div.pick{border:3px solid var(--ink);background:light-dark(#fffbe6,#1c1a10)}
+.opt h3{margin:0 0 6px;font-size:18px}
+.diagram{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;font-size:14px;font-weight:700}
+.diagram span{border:2px solid var(--ink);border-radius:6px;padding:6px 10px}
+.diagram span.y{background:var(--y);color:var(--yk);border-color:var(--yk)}
+.diagram em{font-style:normal;color:var(--mut)}
+.ph{display:none}@media(max-width:600px){.ph{display:block}}.opts tr.pick td{background:light-dark(#fffbe6,#1c1a10);font-weight:600}.now{border-left:6px solid var(--bad);padding:10px 14px;background:light-dark(#fff1ec,#2a1712);margin-top:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.lane,.axis{grid-template-columns:110px 1fr}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="band"><div class="in">
+<p class="mut">Operations audit · Thursday 2026-12-17 · times US Eastern · audit at 2:15 PM, fixes live by 3:44 PM, Release and numbering fixes merging next window</p>
+<h1>Fixed the same day: one merger, one run queue, one health check.</h1>
+<p class="mut">main = the live branch the apps build from. Main trunk = the thread that merges into it.</p>
+<div class="figs">
+<div class="fig k"><b>15</b><span>sessions wrote to main today (8 work threads + 7 run sessions)</span></div>
+<div class="fig"><b>67</b><span>commits to main by 2:15 PM</span></div>
+<div class="fig"><b>8</b><span>Data refresh fires → 6 publishes (Reps v217–v222, GTM v167–v171)</span></div>
+<div class="fig"><b>4</b><span>threads waiting on your answer now</span></div>
+<div class="fig"><b>178</b><span>branches with work never merged</span></div>
+</div>
+<ul class="pts">
+<li>Cause: too many threads merge to main at any minute; the Data refresh runs every 2 hours. The scheduled tasks themselves work.</li>
+<li>Every Data refresh did its job. Misses come from <b>merges landing just after a refresh starts</b>, and <b>releases landing on a branch</b>.</li>
+<li>13 threads opened in 3 days. Each asks you its own questions, and every answer becomes a change that same hour (15 decisions recorded today).</li>
+<li><a href="#built">Jump to what we built</a></li>
+</ul>
+<p class="mut">The figures above are the audit at 2:15 PM. The 2:11 PM duplicate Release was merged by the main trunk as ledger rows only (07293eb4).</p>
+</div></section>
+
+<section class="band" id="built" style="border-top:1px solid var(--line);background:light-dark(#fffbe6,#1c1a10)"><div class="in">
+<h2>What we built (live by 3:44 PM)</h2>
+<div class="diagram"><span>Threads</span><em>push a branch + message →</em><span class="y">Main trunk: the only merger</span><em>→</em><span>main</span></div>
+<div class="diagram"><span>Daily run · Release · Pick release · Data refresh · merges</span><em>→</em><span class="y">one lock, one queue</span><em>→ one at a time; the finisher starts the next →</em><span>apps + HubSpot</span></div>
+<div class="diagram"><span class="y">Health check 7:06 · 11:06 · 3:06 · 6:06</span><em>→ reads every run, the lock and app comments → speaks only when something is wrong</em></div>
+<div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Fixes</th><th>Live proof</th></tr></thead><tbody>
+<tr><td style="font-weight:700">One merger (D-060)</td><td>15 sessions writing main</td><td>A push to main from any other cloud thread is refused in code (tool_guard self-test 64 of 64)</td></tr>
+<tr><td style="font-weight:700">One decision desk (D-061)</td><td>4 threads asking you at once</td><td>Threads send questions to the main trunk; it brings them to you one at a time</td></tr>
+<tr><td style="font-weight:700">Rep screens once a day (D-062)</td><td>Call sheets changing all day</td><td>Rep-facing code merges after 5:37 PM, live with the morning run</td></tr>
+<tr><td style="font-weight:700">Merge desk</td><td>Merges landing just after a refresh starts</td><td>Merges in the 15 min before the 11:37 and 3:37 refresh, or after 5:37; releases and urgent fixes any time</td></tr>
+<tr><td style="font-weight:700">Run queue + lock</td><td>Release and Pick release colliding (1:55 PM); morning run late</td><td>2:52 PM and 3:38 PM refreshes each took the lock, published (GTM v173, v174) and released it</td></tr>
+<tr><td style="font-weight:700">Release button repeat block</td><td>2 duplicate Releases today</td><td>Live in GTM v173 and v174</td></tr>
+<tr><td style="font-weight:700">Health check</td><td>Hourly sweep, 6:17 AM check, "verify" reminders</td><td>Sweep task replaced (4 a day); 6:17 AM check turned off</td></tr>
+<tr><td style="font-weight:700">Release saves to main (D-066)</td><td>Released leads stuck on a branch (Adeo, Marbella, Marquis at 2:10 PM)</td><td>Built; the main trunk merges it in the next window. Saves while holding the lock; a branch only if saving fails twice</td></tr>
+<tr><td style="font-weight:700">Decision numbers at merge</td><td>D-057 used by two threads</td><td>Built; merges in the next window. Threads write D-NEW-&lt;tag&gt;; the main trunk numbers them at merge; a push with D-NEW left is refused (self-test passes)</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px"><b>Scheduled tasks: 7 recurring + about 5 reminders a day → 4 recurring, no routine reminders.</b> Daily run 5:30 AM · Data refresh every 2 h · Health check 4 a day · Source Repoint shadow (ends Dec 22). Release and Pick release stay on their buttons and join the queue.</p>
+<h3 style="margin:18px 0 8px;font-size:18px">The 7 problems now</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Problem</th><th>Status</th></tr></thead><tbody>
+<tr><td>1</td><td>Morning run published nothing</td><td><span class="st d">Fixed</span> (main trunk code fix 6:50 AM; health check catches a repeat)</td></tr>
+<tr><td>2</td><td>GTM held on 2 bad characters</td><td><span class="st d">Fixed</span> (main trunk code fix 8:12 AM)</td></tr>
+<tr><td>3</td><td>Release pressed twice</td><td><span class="st d">Fixed</span> (button and queue refuse repeats)</td></tr>
+<tr><td>4</td><td>Held tab missed the refresh</td><td><span class="st d">Fixed</span> (merge windows + lock)</td></tr>
+<tr><td>5</td><td>Pick release blocked</td><td><span class="st d">Fixed</span> (runs queue instead of colliding)</td></tr>
+<tr><td>6</td><td>Released leads stuck on a branch</td><td><span class="st d">Fixed</span> (D-066, merging next window)</td></tr>
+<tr><td>7</td><td>Same decision number twice</td><td><span class="st d">Fixed</span> (numbers given at merge, merging next window)</td></tr>
+</tbody></table></div>
+<p class="mut">Sources: <code>data/publish-ledger.csv</code> on main, GTM db <code>run_queue</code>, <code>list_triggers</code>. Code: <code>scripts/tool_guard.py</code>, <code>scripts/merge_desk.py</code>, <code>scripts/run_queue.py</code>, <code>.claude/skills/daily/health.md</code>; design <code>reference/run-queue.md</code>.</p>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in">
+<h2>The audit: today, lane by lane (to 2:15 PM)</h2>
+<p class="mut">Each mark is from a source: commits from <code>git log origin/main</code> (session trailer), runs from <code>list_triggers</code> and GTM db <code>data_refreshes</code>, releases from GTM db <code>loan_requests</code>, versions from <code>data/publish-ledger.csv</code>. Yellow numbers = problems, listed below. Problem 7 is all-day and not on the timeline.</p>
+<p class="mut ph">Swipe sideways to see the whole day.</p><div class="scroll"><div class="tl" id="tl"></div></div>
+<div class="legend" id="lg"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in">
+<h2>7 places it went wrong today</h2>
+<div id="miss"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in">
+<h2>Tasks: all fired; 2 ended blocked (Daily run, Pick release)</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>When</th><th>Writes to</th><th>Publishes?</th><th>Today</th></tr></thead><tbody id="tasks"></tbody></table></div>
+<p class="mut" style="margin-top:8px">The daily run is set for 5:30 AM. CLAUDE.md says 6:02 AM; CLAUDE.md is out of date. Source: trigger trig_013sR4uCnLvy3KttHrSdJ53f, cron "30 5 * * 1-5".</p>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in">
+<h2>Threads: 13 opened by the trunk in 3 days, 4 waiting on you</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Thread</th><th>Opened</th><th>Asked for</th><th>Status</th><th>Overlaps with</th></tr></thead><tbody id="thr"></tbody></table></div>
+<p class="mut" style="margin-top:8px">Source: <code>list_sessions</code> (parent = main trunk), unmerged commits from <code>git log origin/main..&lt;branch&gt;</code>. The GTM app builder <code>scripts/make_gtm_app.py</code> was changed by 4 sessions today. The funnel log <code>data/events/funnel.csv</code> was written by 9 commits from 4 kinds of writer.</p>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in">
+<h2>Root causes</h2>
+<div class="rc" id="rc"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in">
+<h2 id="q">What you decided</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>You said</th><th>Became</th></tr></thead><tbody>
+<tr><td>"2 and 3 and implement the one-merger"</td><td>D-060 one merger, D-061 one decision desk, D-062 rep screens once a day</td></tr>
+<tr><td>"b" (build the queue directly)</td><td>One run queue and lock, no interim step</td></tr>
+<tr><td>"go" × 3</td><td>Queue wired into every run, health check, morning run first in line</td></tr>
+<tr><td>"yes, let Release push to main"</td><td>D-066: Release saves straight to main under the lock</td></tr>
+<tr><td>"go with D-NEW numbered at merge"</td><td>Branches write D-NEW-&lt;tag&gt;; the main trunk numbers them at merge (this rule becomes D-067)</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:8px">Still open from the root causes: the 3-thread cap isn't enforced, and 178 old unmerged branches remain. Your words are recorded in <code>ryan-principles.md</code>, 2026-12-17.</p>
+</div></section>
+
+<script>{
+const S=300,E=870,W=E-S,pc=m=>((m-S)/W*100).toFixed(2)+'%';
+const C={trunk:'Main trunk',leadprio:'Lead Prioritization ("Signal Radar optimization")',map:'Process Map',held:'Held Leads Triage',sefmt:'Signal Explorer Format',release:'Release run',refresh:'Data refresh run',merge:'Merge commit (no trailer)',daily:'Daily run'};
+const commits=[[349,"daily"],[410,"merge"],[410,"trunk"],[451,"leadprio"],[451,"merge"],[452,"leadprio"],[454,"merge"],[455,"trunk"],[466,"refresh"],[492,"trunk"],[503,"refresh"],[530,"leadprio"],[530,"leadprio"],[535,"sefmt"],[536,"map"],[539,"trunk"],[541,"leadprio"],[542,"leadprio"],[546,"leadprio"],[546,"leadprio"],[549,"sefmt"],[557,"map"],[578,"sefmt"],[579,"merge"],[580,"trunk"],[590,"refresh"],[603,"map"],[607,"map"],[648,"map"],[677,"merge"],[678,"trunk"],[680,"trunk"],[682,"map"],[683,"trunk"],[683,"trunk"],[684,"trunk"],[689,"map"],[691,"trunk"],[699,"trunk"],[700,"map"],[705,"map"],[705,"map"],[705,"refresh"],[710,"map"],[724,"trunk"],[727,"trunk"],[728,"trunk"],[731,"release"],[732,"release"],[744,"leadprio"],[745,"leadprio"],[754,"merge"],[755,"release"],[767,"held"],[769,"held"],[780,"trunk"],[782,"held"],[783,"held"],[785,"trunk"],[791,"held"],[797,"map"],[824,"refresh"],[826,"trunk"],[834,"leadprio"],[836,"leadprio"],[838,"leadprio"],[850,"refresh"]];
+const bar=(a,b,t,c)=>`<div class="bar${a>800?' r':''}" style="left:${pc(a)};width:${Math.max(.6,(b-a)/W*100)}%;background:${c}"><span>${t}</span></div>`;
+const flag=(m,n)=>`<div class="flag" style="left:${pc(m)}">${n}</div>`;
+const g='var(--refresh)';
+const lanes=[
+['Scheduled + refresh runs',bar(333,350,'Daily',"var(--daily)")+bar(456,468,'Reps v217 · GTM held',g)+bar(495,503,'GTM v167',g)+bar(578,591,'GTM v168',g)+bar(698,705,'GTM v169',g)+bar(818,824,'GTM v170',g)+bar(842,850,'GTM v171',g)],
+['Comment sweep (hourly, into trunk)',[487,547,607,667,727,787].map(m=>`<div class="tick" style="left:${pc(m)}"></div>`).join('')],
+['Releases (numbered)',bar(728,732,'1 → branch','var(--release)')+bar(753,755,'2 dup','var(--release)')+bar(780,781,'1 merged','var(--trunk)')+bar(835,841,'3 → branch','var(--release)')+bar(851,856,'4 dup','var(--release)')],
+['Commits to main',commits.map(([m,k])=>`<div class="dot" style="left:${pc(m)};background:var(--${k})" title="${C[k]}"></div>`).join('')],
+['Problems',flag(349,1)+flag(466,2)+flag(755,3)+flag(822,4)+flag(838,5)+flag(854,6)]
+];
+const ax=[300,360,420,480,540,600,660,720,780,840].map(m=>`<span style="left:${pc(m)}">${((m/60|0)-1)%12+1}${m<720?'a':'p'}</span>`).join('');
+document.getElementById('tl').innerHTML=lanes.map(([n,h])=>`<div class="lane"><div>${n}</div><div class="track">${h}</div></div>`).join('')+`<div class="axis"><div></div><div class="track">${ax}</div></div>`;
+document.getElementById('lg').innerHTML=Object.entries(C).map(([k,v])=>`<span><i style="background:var(--${k})"></i>${v}</span>`).join('');
+const miss=[
+['5:49 AM','The morning run pushed, but the apps did not publish. A safety check stopped the publish: Durham was removed and re-added the same day. The main trunk fixed the code at 6:50. Apps were stale until 7:46.'],
+['7:46 AM','The first refresh published Reps v217 only. GTM was held by 2 bad characters in Keenan\'s project names. The main trunk fixed it at 8:12 and fired a second Data refresh (v167 at 8:23).'],
+['12:08 / 12:33 PM','Release pressed twice for the same 4 leads. R2 found 0 new. Both pushed to branch release/2026-12-17, not main (rule until your yes). The main trunk merged it by hand at 1:00.'],
+['1:46 PM','The Held tab merged to main 8 minutes after the 1:38 Data refresh started, so GTM v170 went live without it. It took an extra Data refresh (GTM v171 at 2:10).'],
+['1:55 PM','The Pick release run (loads your approved picks into a Rough) blocked and left its work on branch claude/confident-pasteur-n5wdn5 ("not published, not for main"). Nothing loaded from that pick doc.'],
+['2:01–2:10 PM','Release 3 put Adeo, Marbella and Marquis in HubSpot (company, contact, Lead read back) and pushed to the branch. GTM v171 published at 2:10 from main, so the apps don\'t show those 3 in Allocation yet. Release 4 (same 5 leads) started at 2:11.'],
+['All day','Two threads took the same decision number. On main, D-057 = "allocated projects held" (Lead Prioritization, renumbered after a clash at 1:54). On branch claude/mvp-msp, D-057 = "a deal sourced is a Project submission" (MVP/MSP, 1:59).']
+];
+document.getElementById('miss').innerHTML=miss.map(([t,x],i)=>`<div class="miss"><div class="flag">${i+1}</div><div><b>${t}.</b> ${x}</div></div>`).join('');
+const tasks=[
+['Daily run','5:30 AM weekdays','main (runs/&lt;d&gt;)','Tries to; stopped today','Commit 5:49; apps not published (problem 1)'],
+['Morning publish check','6:17 AM','nothing (read-only)','No','Ran 6:18'],
+['Source Repoint shadow','6:25 AM, to Dec 22','branch claude/source-repoint','No','Also fired at 2:06 PM (hand re-run)'],
+['Data refresh','every 2 h 7:37 AM–5:37 PM + on demand','main','Yes, the only publisher','8 fires, 6 publishes; 2 fires were skipped because one was already running (as designed)'],
+['Comment sweep','hourly 8:07 AM–6:07 PM','branches, into the trunk thread','No','11 fires a day into the same thread that merges'],
+['Radar release','on the Release button','branch release/&lt;d&gt;','No','4 runs: 2 were duplicates; 1 of 3 finished runs merged'],
+['Pick release','on the Pick button','main (approved D-033)','Yes','1 run, blocked, left a branch'],
+['One-off reminders','from the trunk','none (check-ins)','No','5 today ("verify the refresh published", "merge release then refresh")']
+];
+document.getElementById('tasks').innerHTML=tasks.map(r=>`<tr>${r.map((c,i)=>`<td${i==0?' style="font-weight:700"':''}>${c}</td>`).join('')}</tr>`).join('');
+const thr=[
+['Process Map','Dec 17','System map v3 (one door)','<span class="st d">Done, merged, archived</span>','Held Triage (gate counts); Lead Prioritization (gates)'],
+['Signal Explorer Format Fix','Dec 17','Restore the Radar look on the Signal Explorer','<span class="st d">Done, merged, archived</span>','Held Triage, trunk: same tab, same builder file'],
+['Held Leads Triage','Dec 17','Held-at-a-gate view','<span class="st d">Merged</span> (5 panel notes left on branch)','Signal Explorer, trunk, Lead Prioritization: make_gtm_app.py'],
+['Handoff','Dec 17','Gate logic handoff to a colleague','<span class="st w">Waiting on you</span>: the colleague\'s name; 3 commits unmerged','Lead Prioritization: same gates'],
+['MVP / MSP','Dec 17','What counts as a Project submission','<span class="st w">Waiting on you</span>: A/B/C; 4 commits unmerged','Lead Prioritization: decision D-057'],
+['Lead Prioritization ("Signal Radar optimization")','Dec 14','Gates, Radar, ledger, feedback panel','<span class="st w">Waiting on you</span>: re-read 107 parcels?','Everyone: 13 commits to main today, fired its own refresh'],
+['Lead Research &amp; Enrichment','Dec 15','Lat/long, parcels, address checks','<span class="st w">Waiting on you</span>: deed search A/B; 8 commits on 3 branches','Lead Prioritization: Address gate D-058/D-059'],
+['Source Repoint','Dec 15','Keenan\'s sheet → Signal Explorer (shadow)','<span class="st d">Archived</span>; daily shadow runs to Dec 22','Signal Explorer data'],
+['Signal Radar refinement','Dec 14','Radar tab','<span class="st d">Archived</span>','—'],
+['Style &amp; Formatting','Dec 15','Look of both apps','<span class="st d">Archived</span>','—'],
+['Data Freshness','Dec 15','Data refresh run','<span class="st d">Archived</span>','—'],
+['Contact Info','Dec 15','Contact values out of git','<span class="st d">Archived</span>','—'],
+['Operations audit','Dec 17','This page','Ready for you','—']
+];
+document.getElementById('thr').innerHTML=thr.map(r=>`<tr>${r.map((c,i)=>`<td${i==0?' style="font-weight:700"':''}>${c}</td>`).join('')}</tr>`).join('');
+const rc=[
+['1. No one owns the order of merges','15 sessions wrote to main today, each merging its own work on its own "yes". Nothing lines merges up with publishes.'],
+['2. Merge clock ≠ publish clock','Merges land at any minute. The refresh starts at :37 every 2 hours. A merge 8 minutes late waits 2 hours, or needs an extra on-demand refresh plus a "verify" reminder (5 today).'],
+['3. Releases land on a branch','Until your yes is recorded, Release pushes to release/&lt;date&gt;. Every release needs a hand merge by the trunk. The Release button has no "already running" guard, so it ran 2 duplicates.'],
+['4. Change intake has no cap','13 threads in 3 days, an hourly comment sweep, and each thread asks its own questions. Every answer ships the same hour (15 decisions today). Threads collide on one file (make_gtm_app.py) and on decision numbers.'],
+['5. Run leftovers clutter git','Each refresh rewrites tracked files (the PLAN.md open-items table, Scoreboard memory) after its commit. That leaves a stray branch with one change (4 today). 178 unmerged branches hide the real unmerged work.']
+];
+document.getElementById('rc').innerHTML=rc.map(([h,t])=>`<div><b>${h}</b>${t}</div>`).join('');
+const opt=[
+['A. Main trunk merges in 2 windows (pick)','Main trunk only; urgent data fixes any time','After the 11:37 AM and 3:37 PM Data refresh','main','Causes 1–4. Plus: at most 3 child threads; comment sweep 3 times a day','A look change waits for the next window. Work finished after 3:30 PM waits until 11:30 AM',true],
+['B. Main trunk merges any time, Data refresh after each merge','Main trunk','Minutes after each merge (up to ~10 publishes a day)','main','Causes 2–3','Keeps the churn; you still answer every thread',false],
+['C. Weekly change window','Main trunk','Data fixes daily; look and layout changes Fridays','main','Causes 1, 2, 4. Plus a 3-thread cap','Your feedback waits up to a week to show',false]
+];
+const oe=document.getElementById('opt');if(oe)oe.innerHTML=opt.map(r=>`<tr class="${r[6]?'pick':''}">${r.slice(0,6).map((c,i)=>`<td${i==0?' style="font-weight:700"':''}>${c}</td>`).join('')}</tr>`).join('');
+}</script>

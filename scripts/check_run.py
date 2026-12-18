@@ -559,6 +559,9 @@ def check_schema(run, root):
     return bad
 
 
+ARM_FROZEN_FROM = "2026-12-17"   # rough.entry_arm: an entry's arm is kept from the funnel log
+
+
 def check_rough_log_parity(run, root):
     """Systems plan step 2: the Rough log now reads the funnel log. Until rough-state.json retires, both must give the same
     rows (rep, builder, entry day, where, result, days, efforts); a difference means the funnel log is missing a fact."""
@@ -583,6 +586,22 @@ def check_rough_log_parity(run, root):
     bad += [f"Rough log: {A[x]['builder']} {c}: {A[x][c]} (rough-state) vs {B[x][c]} (funnel log)" for x in set(A) & set(B) for c in f if A[x][c] != B[x][c]]
     # Systems plan step 6: the funnel log is the one record of the Rough; the day's rough-state.json is only its view
     st = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
+    # CLAUDE.md split test: an entry's arm is set once and never changes. A slot's arm must be the one the funnel log first
+    # recorded for that entry (2026-12-17: a re-load flipped Gracepoint Homes from Loop to Control). Entries from
+    # ARM_FROZEN_FROM on; earlier flips (PINNACLE HOMES USA, 2026-12-16: control at entry, loop since) predate the fix
+    import rough as RO
+    _kept = {}
+    for t_, rp in st.get("reps", {}).items():
+        for s_ in rp.get("slots", []):
+            if s_.get("status") != "filled" or str(s_.get("entered") or "") < ARM_FROZEN_FROM or s_.get("arm") not in RO.ARMS:
+                continue
+            kk = (t_, s_["entered"])
+            if kk not in _kept:
+                _kept[kk] = RO.logged_entries(t_, s_["entered"], ev)
+            was = (_kept[kk].get(FACTS.bkey(s_["builder"])) or {}).get("arm")
+            if was and was != s_["arm"]:
+                bad.append(f"Rough arm: {s_['builder']} ({t_}, entered {s_['entered']}) is {s_['arm']} in rough-state.json, "
+                           f"but the funnel log set it {was} at entry; an arm never changes (rough.entry_arm)")
     if st.get("approved"):
         import rough_events as RE
         bad += [f"Rough view: {x}" for x in RE.view_matches(st, date)]
@@ -948,6 +967,10 @@ def _projects_shown(v, builder="", under_others=False):
     "Their other projects")."""
     out = []
     if isinstance(v, dict):
+        if v.get("basis") == "rep: not their project":
+            # the rep feedback panel (scripts/gate_feedback.py) records the rep's "not theirs" answer itself: that row is
+            # the record of the answer, not a card showing the project (Ryan, 2026-12-17: "a")
+            return out
         b = v.get("sheet_builder") or v.get("builder") or builder
         name = v.get("project") if isinstance(v.get("project"), str) else (v.get("name") if under_others else None)
         if b and name:
@@ -1347,24 +1370,36 @@ def check_ledger_table(run, root):
     miss = [r for r in csv.DictReader(open(p, encoding="utf-8")) if not any(i in have for i in SE.ledger_ids(r))]
     bad = [f"Ledger: {len(miss)} project(s) in the table have no Project Ledger event, e.g. "
            + "; ".join(f"{r.get('builder')} · {r.get('project')}" for r in miss[:3])] if miss else []
-    # each project's gate result today is its newest engine step on the ledger (funnel.qualified, every origin)
+    # each project's gate result today is its newest engine step on the ledger (funnel.qualified, every origin; D-067)
     gp = os.path.join(run, "gates.json")
     if os.path.exists(gp):
-        last = {}
-        for e in csv.DictReader(open(fp, encoding="utf-8")):
-            if e.get("stage") != "qualified" or not str(e.get("event_id", "")).startswith("qualified:") or e.get("ts", "") > os.path.basename(run.rstrip("/")):
-                continue
-            try:
-                st = (json.loads(e.get("detail") or "{}").get("engine") or {}).get("step")
-            except ValueError:
-                continue
-            if st:
-                last[":".join(e["event_id"].split(":")[1:-2])] = st
-        off = [g for g in json.load(open(gp, encoding="utf-8")).get("rows", []) if last.get(g["id"]) != g.get("step")]
+        import ledger_view as LV
+        cur = LV.current(os.path.basename(run.rstrip("/")), path=fp)
+        G = json.load(open(gp, encoding="utf-8")).get("rows", [])
+        off = [g for g in G if (cur.get(g["id"]) or {}).get("step") != g.get("step")]
+        extra = sorted(set(cur) - {g["id"] for g in G})
         if off:
-            bad.append(f"Ledger: {len(off)} gate result(s) today are not the newest on the Project Ledger, e.g. "
+            bad.append(f"Ledger: {len(off)} gate result(s) today are not the newest on the Project Ledger (run funnel.py --sync after gates.py), e.g. "
                        + "; ".join(f"{g['id']} ({g.get('step')})" for g in off[:3]))
+        if extra:
+            bad.append(f"Ledger: {len(extra)} project(s) current on the Project Ledger are not in today's gate run, e.g. " + "; ".join(extra[:3]))
     return bad
+
+
+VIEWS_HOME = {"log": None}
+
+
+def check_views_agree(run, root):
+    """D-067 (Ryan, 2026-12-17: "yes, the ledger MUST be the source of truth"): every view's totals (projects, per-gate
+    held / flag / pass, passed, ready, approved, steps) equal the Project Ledger's for the day (scripts/ledger_view.py):
+    the Lead gates page, the Signal Explorer, the Signal Radar, the Held view and the GTM gate feedback panel.
+    D-074 (Ryan, 2026-12-17: "The ledger should update all related lead status artifacts"): every live page in
+    reference/lead-status-pages.json is covered: its views must be built from the ledger's newest state (same as_of) with
+    the same totals, and a live page that recorded nothing today is a finding. Gate Tuning is a dated research snapshot
+    (live: false) and is never compared."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import ledger_view as LV
+    return LV.check(os.path.basename(run.rstrip("/")), run, path=VIEWS_HOME["log"] or ONE_HOME["funnel"] or None)
 
 
 def check_one_resolver(run, root):
@@ -1431,7 +1466,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("blockers", "Publish blockers: each typed, and each blocking one cleared by a Data refresh step", check_publish_blockers),
           ("one_door", "One door: every Rough slot and callable Pool row comes through the gate engine (pool.json)", check_one_door),
           ("one_resolver", "One resolver: each slot holds the HubSpot company pool.json gives its builder", check_one_resolver),
-          ("ledger_table", "Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger", check_ledger_table)]
+          ("ledger_table", "Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger", check_ledger_table),
+          ("views_agree", "Ledger views: every view's totals equal the Project Ledger's (D-067)", check_views_agree)]
 
 
 def run_checks(run, root, only=None):
@@ -1455,6 +1491,16 @@ def severity(root=None):
     except (OSError, ValueError):
         c = {}
     return set(c.get("flag") or []), int(c.get("flag_escalate_days") or 3), c.get("publish_rule") or "no_regression"
+
+
+def lead_checks(root=None):
+    """check_run keys reference/publish-blockers.json types level "lead": listed as warnings, never a stop."""
+    try:
+        c = json.load(open(os.path.join(root or ROOT, "reference", "publish-blockers.json"), encoding="utf-8")).get("checks") or {}
+    except (OSError, ValueError):
+        return set()
+    keys = {k for k, _, _ in CHECKS}
+    return {k for k, v in c.items() if k in keys and v.get("level") == "lead"}
 
 
 def gate(results, flags, baseline, rule="no_regression"):
@@ -1736,7 +1782,21 @@ def self_test():
         _f.write("date,mode,received,new,repeat,updated,probable_duplicate,rejected\n2026-12-15,registry,10,1,1,1,1,1\n")
     with open(os.path.join(tmp, "dryruns", "repoint", "id-survival.csv"), "w") as _f:   # plant: a filing id that would churn
         _f.write("filing_id,origin,builder,project,lead_id\nF:pi:planted,held leads,Planted,Planted,pi:planted\n")
+    VIEWS_HOME["log"] = os.path.join(tmp, "planted-ledger.csv")   # plant: a view whose totals are not the ledger's (D-067)
+    with open(VIEWS_HOME["log"], "w", encoding="utf-8", newline="") as _f:   # a one-project ledger on the run day, so as_of is known
+        _w = csv.DictWriter(_f, fieldnames=["ts", "stage", "builder", "project", "rule_version", "event_id", "detail"]); _w.writeheader()
+        _w.writerow({"ts": os.path.basename(tmp), "stage": "qualified", "builder": "Planted", "project": "P", "rule_version": "h",
+                     "event_id": f"qualified:planted:{os.path.basename(tmp)}:e1",
+                     "detail": json.dumps({"engine": {"id": "planted", "step": "your approval", "sig": "timely+"}, "as_of": os.path.basename(tmp) + "T10:00:00Z"})})
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import ledger_view as _LV
+    _LV.record(os.path.basename(tmp), "Planted view", {"projects": -1}, tmp)
+    _LV.record(os.path.basename(tmp), "Lead gates page", {"projects": -1, "as_of": "2000-01-01T00:00:00Z"}, tmp)   # plant: a stale Lead gates page
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    if not any(x.startswith("Lead gates (Lead gates page): stale") for x in after.get("views_agree", [])):
+        print("FAIL views_agree: a Lead gates page built from an older ledger state was not caught (D-074)"); return 1
+    print("  Lead-status pages: a Lead gates page built from an older ledger state was caught")
+    VIEWS_HOME["log"] = None
     PII_HOME["extra"] = None
     STD_HOME["log"] = None
     if os.path.basename(tmp) >= "2026-12-15" and not any("missing the v2 columns" in x for x in after.get("standards", [])):
@@ -1768,6 +1828,7 @@ def self_test():
     g2 = gate(R, {"touches"}, None)
     gok = g1 == ([("build", ["x"]), ("rules", ["new"])], [("touches", ["w"])]) and g2[0] == [("build", ["x"]), ("rules", ["old", "new"])] \
         and gate(R, {"touches"}, {"rules": ["old", "new"], "build": ["x"]})[0] == []
+    gok &= "views_agree" in lead_checks() and "views_agree" not in refresh_blocks()   # D-067: a warning, never a stop
     print(f"  Publish gate: {'flags never block; only new findings block' if gok else 'WRONG'}")
     ok &= gok
     print("self-test:", "PASS" if ok else "FAIL")
@@ -1790,6 +1851,7 @@ def main():
     results = run_checks(run, ROOT, set(x for x in a.only.split(",") if x) or None)
     text = render(a.date, results)
     flags, days, rule = severity()
+    flags |= lead_checks()   # check_run keys typed "lead" in reference/publish-blockers.json warn, never block (views_agree, D-067)
     if a.refresh:   # the refresh's own short list: only the 3 dangers stop it (bad data, contact leak, overwrite)
         flags = flags | (set(k for k, _, _ in CHECKS) - refresh_blocks())
     base = None

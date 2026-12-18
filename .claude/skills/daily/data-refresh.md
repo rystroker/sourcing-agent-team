@@ -13,7 +13,7 @@ waits for the publish message instead of publishing itself.
 GTM app: https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S · Sourcing app: https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz
 
 Hard rules: never contact anyone; HubSpot read-only here (no writes); never change `scripts/` or `rules/`; one writer per
-app (`reference/app-threads.md`); never `git add -f`. **Any failed step stops the run before publishing**: set the lock
+app (`reference/app-threads.md`); never `git add -f`. **Any failed step stops the run before publishing** (a lead-status page that fails its own check, step 6.2b, stops that page only): set the lock
 doc `blocked` with the step and its first error line, end with `DATA REFRESH NOT PUBLISHED: <step>: <reason>`. After a
 stop, push nothing to main and never push with `-f`; if the Stop hook asks for a commit, commit to this session's own
 branch and push it plainly.
@@ -22,7 +22,7 @@ branch and push it plainly.
 "Data refresh stopped at <step>: <reason>. Who fixes it: <owner>. Rep answers and HubSpot data are as of <last publish time>."
 The owner is the thread or person the blocking item names (`reference/publish-blockers.json` "owner", or the thread that
 last changed the failing file on main per `git log -1 --format=%s -- <file>`). Also `send_message` the MAIN TRUNK THREAD.
-Mark every `queued` lock doc (step 0) `blocked` with the same reason.
+Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then release the run queue (section "Last") with `--status blocked`.
 
 ## 0. Lock
 - `ArtifactData` `list` on the GTM app, collection `data_refreshes`. A doc with `status == "running"` and `started_at`
@@ -31,6 +31,13 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
   "DATA REFRESH QUEUED behind <doc id>". The running refresh serves it (step 7).
 - A `running` doc 60 minutes old or more is dead: mark it `blocked` ("no result after 60 minutes"), alert as for a stop, and
   take the lock.
+- **Run queue first** (Ryan, 2026-12-17, "b"; `reference/run-queue.md`): `ArtifactData` `list` GTM `run_queue` with
+  `out_dir`, then `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --start --kind refresh --key ""
+  --job "refresh:<the new data_refreshes doc id>" --fired-by "<this task's text>"`. Make exactly the `writes` it prints (`batch`, pinned). **TAKE**: go on.
+  **QUEUE**: `set` this run's `data_refreshes` doc `{status: "queued", requested_at, fired_by, behind: <holder>}` and end with
+  "DATA REFRESH QUEUED behind <holder>" (the holder fires this task when it ends). **DUPLICATE**: (a refresh has no key, so never.) A refused pinned write = another run won: list again and repeat once;
+  refused again = treat as QUEUE. If the db refuses the collection itself (an error, not a version conflict), go on
+  without the queue and say so in the final line: a queue fault must never stop a run.
 - `set` a new doc: `{status: "running", run: <this session id>, started_at: <date -u +%Y-%m-%dT%H:%M:%SZ>, fired_by: <task text>}`.
   If the db refuses the collection, go on without a lock and say so in the final line.
 - **Every write to a `data_refreshes` doc goes to both apps** (GTM and Sourcing, same doc id and data; Ryan, 2026-12-16):
@@ -64,7 +71,7 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
 ## 4. The Rough block (safe mid-day since 2026-12-14: same-day removals and loads carry)
 1. `ArtifactData` `list` GTM `picks` → `runs/<today>/launch/picks.json`; Sourcing `engage_checks` →
    `runs/<today>/launch/engage-checks.json` (both `{"docs":[{id,...}]}`). Note this time (UTC) as the **app db read time**.
-2. `python3 -I scripts/gates.py --date <today>` and `python3 -I scripts/pool.py --date <today>` (one door: the Signal Explorer's one project file, then pool.json, after the HubSpot pull, before the Rough; D-053), then `python3 -I scripts/rough.py --date <today>`.
+2. `python3 -I scripts/gates.py --date <today>`, `python3 -I scripts/funnel.py --sync --date <today>` (D-067: every view reads the gate results back from the ledger) and `python3 -I scripts/pool.py --date <today>` (one door: the Signal Explorer's one project file, then pool.json, after the HubSpot pull, before the Rough; D-053), then `python3 -I scripts/rough.py --date <today>`.
 3. `python3 -I scripts/load_picks.py --date <today> --picks runs/<today>/launch/picks.json --released-only --apply --quote "Released on the Allocation board by Ryan (<released_at>)"`
    (re-applies picks loaded earlier today). Set `loaded_at` in GTM `picks` for any newly loaded pick, pinned to the version read.
 4. `python3 -I scripts/funnel.py --sync --date <today>`.
@@ -91,6 +98,21 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
    (omit `capabilities`); skip an app under HOLD (step 5.2). The publish hook (`scripts/ledger_hook.py`) records each
    publish in the ledger at once; step 2 adds the version number.
 2. `python3 -I scripts/publish_ledger.py --record --app reps|gtm --file … --version vN --artifact-version … --thread "Data refresh"`.
+2b. **Every lead-status page, from the same ledger state** (D-074; Ryan, 2026-12-17: "The ledger should update
+   all related lead status artifacts"). The list is `reference/lead-status-pages.json` (GTM, Reps, Lead gates; Gate Tuning
+   is a dated research snapshot, republished only when its file changes). None is published by hand.
+   1. `python3 -I scripts/lead_pages.py --build --date <today>`: runs each page's builder (Lead gates:
+      `gates_page.py --date <today>`, never `--rebuild`, which moves the ledger past the apps) and checks each page's
+      totals and as_of equal the ledger's.
+   2. For each page it marks READY: `Artifact` `read` its url, save it, then
+      `python3 -I scripts/publish_ledger.py --check --app <key> --live <saved file> --date <today>` (keys: `gates`, `tuning`).
+   3. `python3 -I scripts/lead_pages.py --ready --date <today>`. For each `PUBLISH <key>` line, in one response:
+      `Artifact` publish, `file_path` and `url` exactly as printed, omit `capabilities` and `icon`; today that is
+      `file_path: runs/<today>/lead-gates.html`, `url: https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc` (and, only when
+      printed, `file_path: research/gate-tuning/gate-tuning.html`, `url: https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu`).
+   4. `python3 -I scripts/publish_ledger.py --record --app <key> --file <that file> --version vN --artifact-version … --thread "Data refresh"`.
+   A `STOPPED <key>` line (failed build, view not the ledger's, or an outside publish live) stops **that page only**: the
+   apps and other pages still publish, no alert beyond the final line, which names it ("Lead gates stopped: <reason>").
 3. `git add -A data runs/<today>`, then `python3 -I lib/pii.py --clean-staged` (any phone or email becomes a token; never a blocked commit); `git ls-files -ci --exclude-standard` must print nothing. Commit
    "Data refresh: full HubSpot refresh (GTM vN / Reps vM)"; push to main (retry 4 times; on a non-fast-forward,
    `git pull --no-rebase origin main`, then push).
@@ -103,4 +125,12 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason.
 - Count today's lock docs: published (`done`) vs all; put "<n> of <m> refreshes published today" in the final line.
 - `send_message` the MAIN TRUNK THREAD, the Signal Radar optimization thread, "Scoreboard to 8.5" and the STYLE &
   FORMATTING THREAD (session ids in the latest `runs/<today>/run-status.md`, or `list_sessions`): one line, the versions.
-- End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM, oldest pull <time> ET, <h> leads held, <n> of <m> published today`.
+- Release the run queue (section "Last" below), then:
+- End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM / Lead gates vK, oldest pull <time> ET, <h> leads held, <n> of <m> published today`,
+  plus `; <page> stopped: <reason>` for each page `lead_pages.py --ready` stopped (its last line).
+
+## Last: release the run queue (every ending, a stop included)
+`ArtifactData` `list` GTM `run_queue` (`out_dir`); `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --finish
+--job "refresh:<data_refreshes doc id>" --status done|blocked --result "<the final DATA REFRESH line>"`; make its `writes` (pinned). If it names a next job, do what
+its `say` line prints (`fire_trigger` with that text, or `send_message` the main trunk for a merge). A run left holding
+the lock blocks every other run for 60 minutes.

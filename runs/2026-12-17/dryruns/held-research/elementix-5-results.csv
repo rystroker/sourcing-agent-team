@@ -1,0 +1,45 @@
+id,group,found,owner_name,owner_type,builder_role,homes_sold_since_2023,lots_bought_since_2023,lots_owned_now,latest_lot_purchase_on,first_lot_deed_on,address_found,lat_found,lon_found,evidence,elementix_url
+pi:1980335,No company named on the filing,no,,,,,,,,,"2318 WILLIAMS RD, MATTHEWS, NC 28105",,,Address matched; no ownership history on record,https://app.elementix.com/address/4ed60100-958d-5943-a868-8f1527a83579
+pi:1980333,No company named on the filing,yes,family irrevocable trust (name withheld),trust,,,,,,,"2801 SAM NEWELL RD, MATTHEWS, NC 28105",,,Owner since 2022-12-20 (deed $55k); prior holder a related trust,https://app.elementix.com/address/816e40b1-1a02-5ac3-a05c-3a3329c3a260
+pi:1651437,No company named on the filing,yes,individual,individual,,,,,,,"3812 MOORELAND FARMS RD, CHARLOTTE, NC 28226",,,"2 individuals took title 2024-12-11 (non-arms-length, $0); no builder/company",https://app.elementix.com/address/d927e7b6-5921-524f-80f4-417e7f108f73
+pi:1650709,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:1650708,No company named on the filing,no,,,,,,,,,"4401 OAKDALE RD, CHARLOTTE, NC 28216",,,Address matched; no ownership history on record,https://app.elementix.com/address/4ab70385-6589-5d37-815e-49290936a06c
+pi:1650689,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:1649939,No company named on the filing,yes,individual,individual,,,,,,,"7201 MT HOLLY HUNTERSVILLE RD, CHARLOTTE, NC 28216",,,2 individuals bought 2025-03-31 for $1.3M; no company owner,https://app.elementix.com/address/038d044b-8369-5790-9538-1c5d3aafd79d
+pi:1651431,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:1650684,No company named on the filing,yes,individual,individual,,,,,,,"4316 SHOPTON RD, CHARLOTTE, NC 28217",,,2 individuals bought 2019-09-06 for $190k; no company owner,https://app.elementix.com/address/2943ca99-96fb-5a54-8a1c-dd11ae9e6a69
+pi:1651428,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:1651424,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:1651421,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi:1651422,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:1649934,No company named on the filing,yes,SHRI GROUP LLC,other,,,,,,,"2014 STONYFORD PL, CHARLOTTE, NC 28216",,,SHRI GROUP LLC bought 2023-01-24 for $295k; builder role not checked,https://app.elementix.com/address/95d34b7e-308d-55f9-a72e-9297e0de8ad9
+pi:1650641,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:1651418,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:1650638,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:1650634,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:1674739,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:6733051,No company named on the filing,yes,individual,individual,,,,,,,"5735 VAN STEINBERG RD, EAST BERNARD, TX 77435",,,"2 individuals took title 2026-11-12 ($0, chain gap); no company owner",https://app.elementix.com/address/459c34ca-eb39-57ab-a3a2-d2174ae9d57d
+pi:6724873,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:6738403,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi:10083176,No company named on the filing,no,,,,,,,,,"8405 BURG ST, HOUSTON, TX 77088",,,Address matched; no ownership history on record,https://app.elementix.com/address/f3c78e58-4f45-521c-ae28-d49c2a00c899
+pi:10016774,No company named on the filing,yes,individual,individual,,,,,,,"6740 DEL RIO ST, HOUSTON, TX 77021",,,"2 individuals hold since 2022-06-15 (non-arms-length, $0); no company owner",https://app.elementix.com/address/9d812edb-411a-554b-9ec6-87e680c77ae4
+pi_raleigh:508159,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:19551195,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi_raleigh:19399458,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:1408273,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:10699073,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:508140,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:24073103,No company named on the filing,no,,,,,,,,,,,,No usable address or lat/long; nothing searched,
+pi_raleigh:24074959,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:24294427,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:484292,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:484477,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:484474,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:502412,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:502508,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:502411,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:14950015,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:19550785,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:484146,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:484265,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,
+pi_raleigh:11269607,No company named on the filing,no,,,,,,,,,,,,No Elementix address match for this site,

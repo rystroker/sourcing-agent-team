@@ -2,7 +2,8 @@
 """The Lead gates page, generated (Ryan, 2026-12-15: "my goal is establish the workflow and gates engine so that I can see
 what's working and what's being held up"; "I need this to refresh as I adjust the gates").
 
-One page, rebuilt in about a minute from the rules and today's lead data, never by hand:
+One page, rebuilt in about a minute from the rules and the Project Ledger (D-067: every step and count is the ledger's
+newest "qualified" event per project, scripts/ledger_view.py; gates.json fills only the text), never by hand:
   the workflow   every step of rules intake.gate_engine in order: when it runs, what it costs, its rule, in plain words,
                  and today's held / flag / pass counts
   what moved     each gate's counts against the last build (runs/<d>/gates-page-state.json)
@@ -13,7 +14,9 @@ One page, rebuilt in about a minute from the rules and today's lead data, never 
     python3 -I scripts/gates_page.py --date D --rebuild  first re-run the chain after a gate change:
                                                          verify_queue --verdicts, leads.py, gates.py (no HubSpot pull)
     python3 -I scripts/gates_page.py --test
-Then publish runs/D/lead-gates.html to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc (the same link every time).
+The page is published to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc only by a run that publishes the apps, from the
+same ledger state (scripts/lead_pages.py, reference/lead-status-pages.json; D-074: never by hand). That run
+uses --date D without --rebuild: --rebuild re-runs gates.py and moves the ledger past the apps it just published.
 Shadow: the page shows what the engine decides; nothing reps see changes until a gate is switched on. Stdlib only."""
 import argparse, glob, html, json, os, subprocess, sys
 
@@ -224,7 +227,7 @@ def model(G, L, prev):
     after = sorted([r["builder"], r["project"], r["step"]] for r in G["rows"] if r["step"] in ("Pool", "Needs HubSpot"))
     pre = [s["id"] for s in ge["steps"] if s["when"] == "before_approval" and s["cost"] == "free" and s["id"] != "contact_on_file"]
     clean = sum(all((r["gates"].get(k) or {"result": "pass"})["result"] == "pass" for k in pre) for r in G["rows"])
-    return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean, "npre": len(pre),
+    return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "as_of": G.get("as_of", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean, "npre": len(pre),
             "ready": ready, "after": after, "steps": steps, "moved": moved(prev, cur),
             "prev": (prev or {}).get("built_at", ""), "checks": checks(G, L)}, cur
 
@@ -349,11 +352,16 @@ def gate_docs():
          "q": "Is the filing in or near its call window, and not already building?",
          "pass": f"The stage and date put it in call-window group 1, 2 or 4: a plat recorded inside {CW['plat_lead_days']} days, "
                  f"a plan approved inside 12 months (AD&C loan closes at approval), or a hearing / council vote inside "
-                 f"{CW['scheduled_decision']['before_days']} days. An extrapolated date passes, labeled \"est.\".",
+                 f"{CW['scheduled_decision']['before_days']} days. An extrapolated date passes, labeled \"est.\". "
+                 + (f" Also passes, as \"active on the county record\", a stalled, old or undated project with a lot purchase, home permit "
+                    f"or loan on the record in the last {(GE.get('timely_activity') or {}).get('days', 365)} days (D-065)."
+                    if (GE.get('timely_activity') or {}).get('fields') else
+                    " Only filing dates count (plat, plan or deed); recent loans, permits or lot purchases do not (Ryan, 2026-12-17, D-065 undone)."),
          "held": f"Filed over {cap} months ago; already building (over half the lots permitted or sold); past its window; "
                  "a plan approved over 12 months ago with no plat.",
          "wait": "No stage date on record and none can be extrapolated.",
-         "checks": "Code only: the stage and date on Keenan's row, his permit and sale counts, and the county medians for each step.",
+         "checks": "Code only: the stage and date on Keenan's row, his permit and sale counts, the county medians for each step, "
+                   "and the latest lot purchase, home permit and loan dates (Keenan's row, plus site-level Elementix findings).",
          "sources": "Keenan's sheet (Signal Explorer): stage, filing date, permits, sales. County medians for each step.",
          "who": "Automatic: every lead, every run. No person, no model.",
          "settings": "Hold past window + building (today's rule) · Hold past window only · Hold already building only · Off.",
@@ -406,12 +414,15 @@ def gate_docs():
         {"id": "loan", "name": "Loan check",
          "q": "Is the project not already financed?",
          "pass": f"CLEAR: no open construction loans covering {cov}%+ of its lots. NO DATA (Wake County, no mortgage records) "
-                 "passes, flagged. NO ADDRESS passes, flagged; the rep confirms the site (D-051).",
+                 "passes, flagged. NO ADDRESS passes, flagged; the rep confirms the site (D-051). LOAN INTEL (lot, land, A&D, tract "
+                 "or bank-line loan, no construction loan on the site) passes, flagged. UNCLEAR (a loan on or near the site, type "
+                 "unreadable) passes, flagged; the rep asks about financing on the call (D-072). Neither buys a paid contact lookup.",
          "held": f"LOAN IN PLACE: open construction loans on its own lots cover {cov}%+ of them (the lender is shown).",
-         "wait": "The check has not run, or the loan found is UNCLEAR (type unreadable).",
+         "wait": "The check has not run.",
          "checks": "Four checks per loan: " + " · ".join(f"{k[2:].replace('_', ' ')}: {v}" for k, v in LS["four_checks"].items()) + ".",
          "sources": "Elementix recorded mortgages for the entity and the site (link per loan).",
-         "who": "The release run, after your approval.",
+         "who": "The morning screen for every project in its window, and the lead thread on demand; Projects & land rows read the "
+                "same screen (fixed 2026-12-17: before, they were always \"not run\").",
          "settings": "Loan in place holds (today) · Also hold loan intel (lot, land or bank-line loans).",
          "gaps": "Elementix has no open/closed field: \"still open\" means no satisfaction on record."},
         {"id": "parcel", "name": "Parcel owner",
@@ -427,11 +438,11 @@ def gate_docs():
         {"id": "contact", "name": "HubSpot contact",
          "q": "Can a rep reach a decision maker?",
          "pass": "A phone, a deliverable email, or a HubSpot contact on the builder's company. HubSpot is checked first.",
-         "held": "Never held here. With no contact, the paid lookup runs after your click, only when every gate passes (D-048).",
+         "held": "Never held here. With no contact, the paid lookup runs once every other gate passes, before your approval (D-070).",
          "wait": "No contact on file: shown, and the lead can still reach Ready.",
-         "checks": f"HubSpot company and contacts, Keenan's tab; then, after approval, an Elementix officer contact lookup (up to {lk} a day).",
+         "checks": f"HubSpot company and contacts, Keenan's tab; then, once every gate passes, an Elementix officer contact lookup (up to {lk} a day).",
          "sources": "HubSpot (the record); Keenan's tab; Elementix contact lookup (each lookup logged, never bought twice).",
-         "who": "Automatic check every run; the release run buys lookups after your approval.",
+         "who": "Automatic check every run; the lookup runs before approval, once every gate passes (D-070).",
          "settings": "Contact optional (today) · Contact required.",
          "gaps": "Phones and emails live in HubSpot, never in git; a lead with only a phone goes to Needs email."}]
 
@@ -446,7 +457,7 @@ def render(M, built_at):
 <section class="hero"><div class="wrap"><h1>Lead gates</h1>
 <p>Every step a raw lead goes through on its way to a rep, and what is passing or held up at each one. Gates filter only; the GTM Strategist prioritizes once a lead is qualified.</p>
 <div class="sum"><div><b>{M['leads']}</b>leads checked</div><div><b>{M['clean']}</b>pass all {M.get('npre', 5)} free gates</div><div><b>{len(M['ready'])}</b>ready for your approval</div><div><b>{len(M['after'])}</b>approved: HubSpot or Pool</div></div>
-<p class="note" style="color:#fff;opacity:.85;margin-top:10px">Built {e(built_at)} from the run of {e(M['date'])} · rules {e(M['rules_hash'])} · {e(M['mode'])}: {'the gate engine is the one path; what it decides is what reps get (D-048)' if M['mode'] == 'live' else 'what the engine decides; reps see no change until a gate is switched on'}.</p></div></section>
+<p class="note" style="color:#fff;opacity:.85;margin-top:10px">Built {e(built_at)} from the Project Ledger as of {e(M.get('as_of') or M['date'])} · rules {e(M['rules_hash'])} · {e(M['mode'])}: {'the gate engine is the one path; what it decides is what reps get (D-048)' if M['mode'] == 'live' else 'what the engine decides; reps see no change until a gate is switched on'}.</p></div></section>
 <nav class="tabs" role="tablist"><div class="wrap"><button role="tab" aria-selected="true" data-tab="gates">Gates &amp; filter</button><button role="tab" aria-selected="false" data-tab="docs">How each gate works</button></div></nav>
 <div id="tab-gates">
 <section class="band"><div class="wrap"><h2>What moved since the last build</h2><div class="moved" id="moved"></div></div></section>
@@ -479,10 +490,14 @@ def render(M, built_at):
 
 def build(date, rebuild=False):
     if rebuild:
-        for args in (["verify_queue.py", "--date", date, "--verdicts"], ["leads.py", "--date", date], ["gates.py", "--date", date]):
+        for args in (["verify_queue.py", "--date", date, "--verdicts"], ["leads.py", "--date", date], ["gates.py", "--date", date],
+                     ["funnel.py", "--sync", "--date", date]):   # D-067: the page reads the gate results back from the ledger
             subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", args[0])] + args[1:], check=True, stdout=subprocess.DEVNULL)
     d = os.path.join(ROOT, "runs", date)
     G = json.load(open(os.path.join(d, "gates.json"), encoding="utf-8"))
+    import ledger_view as LV   # D-067: every count and step on the page is the Project Ledger's (the newest qualified event)
+    G["rows"] = LV.rows(date, G.get("rows", []))
+    G["as_of"], G["rules_hash"] = LV.stamp(date)
     L = {x["id"]: x for x in json.load(open(os.path.join(d, "leads.json"), encoding="utf-8"))["leads"]}
     sp = sorted(p for p in glob.glob(os.path.join(ROOT, "runs", "*", "gates-page-state.json")) if p.split(os.sep)[-2] <= date)
     prev = json.load(open(sp[-1], encoding="utf-8")) if sp else None
@@ -496,7 +511,15 @@ def build(date, rebuild=False):
     out = os.path.join(d, "lead-gates.html")
     open(out, "w", encoding="utf-8").write(render(M, now))
     json.dump({**cur, "built_at": now}, open(os.path.join(d, "gates-page-state.json"), "w", encoding="utf-8"), indent=0)
+    LV.record(date, "Lead gates page", shown(M, cur))
     return out, M
+
+
+def shown(M, cur):
+    """The page's own counts, from what it displays (check_run views_agree compares them with the ledger's)."""
+    by = {k: {r: v[r] for r in ("held", "flag", "pass") if v[r]} for k, v in cur["gates"].items()}
+    return {"projects": M["leads"], "passed": M["clean"], "ready": len(M["ready"]), "after": len(M["after"]), "by_gate": by,
+            "rules_hash": M["rules_hash"], "as_of": M.get("as_of", "")}
 
 
 def self_test():
@@ -546,7 +569,7 @@ def main():
         return self_test()
     out, M = build(a.date, a.rebuild)
     print(f"{os.path.relpath(out, ROOT)}: {M['leads']} leads, {M['clean']} pass all {M.get('npre', 5)} free gates, {len(M['ready'])} ready for approval; "
-          f"{len(M['moved'])} gate(s) moved. Publish to {URL}")
+          f"{len(M['moved'])} gate(s) moved. Published to {URL} by the run that publishes the apps (scripts/lead_pages.py)")
 
 
 if __name__ == "__main__":

@@ -2,8 +2,8 @@
 """Held-leads triage (Ryan, 2026-12-17: "create a tab in Signal Explorer that triages the leads that did not make it
 through to the Allocation pool, by grouping similar issues").
 
-Reads the gate engine's result for every project (runs/<d>/gates.json, scripts/gates.py: the ledger's "qualified" event)
-and groups the projects that did not reach the Pool by the gate that holds them, then by the pattern of its reason.
+Reads the gate engine's result for every project from the Project Ledger (D-067: scripts/ledger_view.py rows, the newest
+"qualified" event per project; runs/<d>/gates.json only fills the text) and groups the projects that did not reach the Pool by the gate that holds them, then by the pattern of its reason.
 Each group says what would clear it and who can clear it, so a whole group is fixed at once (D-047: no single-builder
 calls). Project details (market, lots, filed, rep status) come from the one project table (data/signal-explorer/
 projects.csv, D-053), keyed on approve_id; pool.json fills market and lots for a gate row the table lacks.
@@ -16,9 +16,11 @@ Presentation and grouping only: no rule is read or changed here; the gate result
 import argparse, collections, csv, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 # Gate labels as the app shows them today (plain names await Ryan's A/B in the main trunk thread)
-GATE = [("entity_named", "Entity named"), ("timely", "Timely"), ("homebuilder", "Homebuilder"), ("project", "Project")]
+GATE = [("entity_named", "Entity named"), ("address", "Address"), ("timely", "Timely"), ("homebuilder", "Homebuilder"), ("project", "Project"),
+        ("not_financed", "Not financed")]
 
 # Who can clear a group (Ryan's brief, 2026-12-17)
 WHO = {"keenan": "Keenan's sheet data", "ryan": "A rule change (Ryan)", "research": "Research a thread can do",
@@ -75,6 +77,41 @@ PATTERNS = [
     ("project", r"project not named", "Project not named",
      "The project named on Keenan's sheet", "keenan"),
 ]
+# Ryan, 2026-12-17 ("a"): the view answers "what data could qualify it". Per group: the missing fact and where it could come
+# from. Sources: keenan (Keenan's sheet), county (a county record), elementix (deeds, loans), web (a web search).
+# An empty source list = no data would qualify it (folded into one closed row).
+# Ryan, 2026-12-17: "Remove the Keenan Adds it to his sheet ... and replace with the actual data that is missing"
+SOURCES = {"county": "Look up the county filing", "elementix": "Elementix deed or loan search", "web": "Web search on the builder", "auto": "Runs on its own each morning"}
+DATA = {
+    "No company named on the filing": ("Who bought the lots or is building them", ["elementix", "county"]),
+    "Already building: lots permitted": ("Lots not yet permitted or sold (permit counts run low)", ["county", "elementix"]),
+    "Already building: lots permitted or sold (Keenan's tab)": ("Lots not yet permitted or sold (permit counts run low)", ["elementix"]),
+    "Already building (stage on record)": ("Lots still unbuilt", ["county"]),
+    "Infill: no filing in its window": ("A new filing for this builder inside its window", ["county"]),
+    "Outside the call window (Call List)": ("A newer filing or status change", ["county"]),
+    "Stalled on the county record": ("Why it stalled and who owns the lots now", ["elementix", "county"]),
+    "Plat over 12 months old, nothing started": ("A lot takedown deed or first permit since the plat", ["elementix", "county"]),
+    "Plat recorded, past the window": ("A lot takedown deed or first permit since the plat", ["elementix", "county"]),
+    "Plan approved over 12 months ago, no plat": ("The plat recording, or whether the plan expired", ["county"]),
+    "No date on record": ("A filing date (or the first lot deed date, est.)", ["county", "elementix"]),
+    "Land only: no plan or plat": ("A plan or plat filing on the land", ["county"]),
+    "No website found (web check)": ("Evidence they build homes to sell", ["web", "elementix"]),
+    "Builder not confirmed (research done)": ("Evidence they build homes to sell", ["web", "elementix"]),
+    "Web says not a homebuilder; Keenan says builder": ("Which source is right", ["web"]),
+    "May not be a home builder": ("Evidence they build homes to sell", ["web"]),
+    "Builder unverified (name-only attach)": ("A tie between the builder and the site", ["elementix"]),
+    "Builder not on record": ("The builder's name", ["county"]),
+    "Lot count not on record": ("The lot count", ["county"]),
+    "Project not named": ("The project name", ["county"]),
+    "No street address or lat/long": ("The site's street address or lat/long", ["elementix", "county"]),
+    "Loan screen not run yet": ("Whether a construction loan already covers the lots", ["auto"]),
+    "Held name (rules)": ("", []), "Not a home-building project": ("", []),
+    "Not a development filing (Forsyth case type)": ("", []), "Under 5 lots": ("", []),
+}
+PATTERNS += [
+    ("address", r"no location on record", "No street address or lat/long", "Nothing until a location is on record", "research"),
+    ("not_financed", r"loan screen not run", "Loan screen not run yet", "The next morning loan screen", "none"),
+]
 OTHER = ("Other", "Read the reasons in the group", "research")
 
 
@@ -105,8 +142,10 @@ def build(date, gates, table, pool):
             if k:
                 P.setdefault(k, r)
     out = {g: collections.OrderedDict() for g, _ in GATE}
-    appr = collections.OrderedDict()
     skipped = collections.Counter()
+    import research_view as RV   # Ryan, 2026-12-17 ("C"): what the research found, on each held row
+    rv = RV.load(date) if date else {"by_id": {}, "by_builder": {}}
+    import pool as PL
     for r in gates.get("rows", []):
         step = r.get("step") or ""
         t, p = T.get(r["id"]) or {}, P.get(r["id"]) or {}
@@ -121,13 +160,12 @@ def build(date, gates, table, pool):
             g = step[6:]
             why = (r.get("gates", {}).get(g) or {}).get("why") or (r.get("evidence") or {}).get(g) or ""
             lab, clears, who = classify(g, why)
-            grp = out.setdefault(g, collections.OrderedDict()).setdefault(lab, {"label": lab, "clears": clears, "who": who, "rows": []})
-            grp["rows"].append(dict(row, why=why))
-        elif step == "your approval":
-            lab = {"current": "With a rep now: never re-offered", "past": "With a rep before: never re-offered"}.get(alloc, "Never with a rep: waiting for your click")
-            clears = "Your approval on the Signal Radar" if alloc == "none" else "Nothing: a project with a rep, now or before, is never re-offered"
-            grp = appr.setdefault(lab, {"label": lab, "clears": clears, "who": "ryan" if alloc == "none" else "none", "rows": []})
-            grp["rows"].append(dict(row, why="passes the gates; waiting at your approval"))
+            miss, src = DATA.get(lab, ("Read the reasons in the group", ["web"]))
+            grp = out.setdefault(g, collections.OrderedDict()).setdefault(lab, {"label": lab, "clears": clears, "who": who, "missing": miss, "sources": src, "rows": []})
+            found = RV.line(rv, [r["id"]], t.get("builder_id") or (PL.bid(row["builder"]) if rv["by_builder"] else ""))
+            grp["rows"].append(dict(row, why=why, research=found))
+        elif step == "your approval":   # passed every gate: not pushed back, so not in this view (Ryan, 2026-12-17)
+            skipped["passed"] += 1
     gl = dict(GATE)
     res = []
     for g in [x for x, _ in GATE] + [x for x in out if x not in gl]:
@@ -138,20 +176,17 @@ def build(date, gates, table, pool):
             x["count"] = len(x["rows"])
             x["rows"].sort(key=lambda y: (y["market"], y["builder"].lower()))
         res.append({"gate": g, "label": gl.get(g, g), "held": sum(x["count"] for x in groups), "groups": groups})
-    ag = sorted(appr.values(), key=lambda x: -len(x["rows"]))
-    for x in ag:
-        x["count"] = len(x["rows"])
-    if ag:
-        res.append({"gate": "approval", "label": "Passed every gate: waiting at your approval", "held": sum(x["count"] for x in ag), "groups": ag})
     by_who = collections.Counter()
     for s in res:
         for x in s["groups"]:
             by_who[x["who"]] += x["count"]
-    return {"date": date, "source": "runs/%s/gates.json (gate engine, the ledger's qualified event); data/signal-explorer/projects.csv" % date,
-            "gates_rows": len(gates.get("rows", [])), "not_in_pool": sum(s["held"] for s in res), "held": sum(s["held"] for s in res if s["gate"] != "approval"),
-            "passed": sum(s["held"] for s in res if s["gate"] == "approval"),
+    return {"date": date, "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
+            "as_of": gates.get("as_of", ""), "rules_hash": gates.get("rules_hash", ""),
+            "steps": dict(collections.Counter(r.get("step") or "" for r in gates.get("rows", []))),
+            "gates_rows": len(gates.get("rows", [])), "not_in_pool": sum(s["held"] for s in res) + skipped["passed"], "held": sum(s["held"] for s in res if s["gate"] != "approval"),
+            "passed": skipped["passed"],
             "allocated_left_out": {"with a rep now": skipped["current"], "with a rep before": skipped["past"]},
-            "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "sections": res}
+            "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "source_labels": SOURCES, "no_data": sum(x["count"] for s in res for x in s["groups"] if not x["sources"]), "sections": res}
 
 
 def write(date):
@@ -160,7 +195,10 @@ def write(date):
     gp = os.path.join(d, "gates.json")
     if not os.path.exists(gp):
         return None
-    gates = json.load(open(gp, encoding="utf-8"))
+    import ledger_view as LV   # D-067: the verdict is the ledger's
+    rows = LV.rows(date, json.load(open(gp, encoding="utf-8")).get("rows", []))
+    as_of, rh = LV.stamp(date)
+    gates = {"rows": rows, "as_of": as_of, "rules_hash": rh}
     tp = os.path.join(d, "signal-explorer.csv")
     tp = tp if os.path.exists(tp) else os.path.join(ROOT, "data", "signal-explorer", "projects.csv")
     table = list(csv.DictReader(open(tp, encoding="utf-8"))) if os.path.exists(tp) else []
@@ -168,6 +206,7 @@ def write(date):
     pool = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) else {}
     res = build(date, gates, table, pool)
     json.dump(res, open(os.path.join(d, "held-groups.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    LV.record(date, "Held view", {"projects": res["gates_rows"], "steps": res["steps"], "rules_hash": rh, "as_of": as_of})
     return res
 
 
@@ -177,6 +216,12 @@ def load(date):
     d = os.path.join(ROOT, "runs", date)
     p = os.path.join(d, "held-groups.json")
     ins = [os.path.join(d, f) for f in ("gates.json", "signal-explorer.csv", "pool.json") if os.path.exists(os.path.join(d, f))]
+    led = os.path.join(ROOT, "data", "events", "funnel.csv")   # the ledger the verdicts come from (D-067)
+    ins += [led] if ins and os.path.exists(led) else []
+    import glob   # and the research shown on each row (research_view)
+    ins += glob.glob(os.path.join(ROOT, "runs", "*", "dryruns", "held-research", "elementix-*-results.csv")) if ins else []
+    wl = os.path.join(ROOT, "data", "registry", "web-lookups.csv")
+    ins += [wl] if ins and os.path.exists(wl) else []
     if ins and (not os.path.exists(p) or max(os.path.getmtime(x) for x in ins) > os.path.getmtime(p)):
         return write(date)
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
@@ -190,7 +235,7 @@ def main():
     if a.test:
         return test()
     res = write(a.date)
-    print("held-groups (allocated left out: %s): %d held at a gate + %d passed, waiting at approval = %d of %d not in the Pool, %d groups -> runs/%s/held-groups.json"
+    print("held-groups (allocated left out: %s): %d held at a gate (%d passed every gate, not shown) = %d of %d not in the Pool, %d groups -> runs/%s/held-groups.json"
           % (res["allocated_left_out"], res["held"], res["passed"], res["not_in_pool"], res["gates_rows"], sum(len(s["groups"]) for s in res["sections"]), a.date))
     for s in res["sections"]:
         print("  %-13s %4d  %s" % (s["label"], s["held"], "; ".join("%s %d" % (x["label"], x["count"]) for x in s["groups"][:4])))
@@ -211,12 +256,12 @@ def test():
          {"approve_id": "e", "allocated": "current"}]
     r = build("2026-01-01", g, t, {"rows": [{"lead_id": "b", "metro": "Raleigh", "lots": ""}]})
     S = {s["gate"]: s for s in r["sections"]}
-    ok = r["not_in_pool"] == 4 and r["held"] == 3 and r["passed"] == 1 and r["allocated_left_out"]["with a rep now"] == 1 and [s["gate"] for s in r["sections"]] == ["timely", "project", "approval"]
+    ok = r["not_in_pool"] == 4 and r["held"] == 3 and r["passed"] == 1 and r["allocated_left_out"]["with a rep now"] == 1 and [s["gate"] for s in r["sections"]] == ["timely", "project"]
+    ok &= S["timely"]["groups"][0]["sources"] == ["county", "elementix"] and all(k in DATA for k, *_ in [(p[2],) for p in PATTERNS])
     ok &= S["timely"]["groups"][0]["who"] == "none" and S["timely"]["groups"][0]["rows"][0]["market"] == "Houston"
     ok &= S["timely"]["groups"][0]["rows"][0]["rep"] == "Touched"
     ok &= {x["label"] for x in S["project"]["groups"]} == {"Lot count not on record", "Other"}
     ok &= S["project"]["groups"][0]["rows"][0]["market"] in ("Raleigh", "")
-    ok &= {x["label"] for x in S["approval"]["groups"]} == {"Never with a rep: waiting for your click"}
     print("held_groups --test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

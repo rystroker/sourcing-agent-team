@@ -329,7 +329,8 @@ const mp=S.reps[rep].mine_pulled;h+=`<section class="cs-card" aria-label="My Eng
    Call that group 'Active Projects' instead of grouping 'with a deal'". Active = the lead project qualifies (call window,
    5+ lots, not building) and the rep's Quick check doesn't rule it out, or another qualifying project is on record.
    Order: the builder is looking for financing now, then the master rank. */
-const ruledOut=x=>!!x&&(x.project_ok==="Not theirs"||x.stage_fix==="Already built"||x.financing==="Self-funded"||x.financing==="Yes, lined up");
+/* Ryan, 2026-12-17: "keep self-funded as a live lead in both places" - only "Yes, lined up" rules financing out. */
+const ruledOut=x=>!!x&&(x.project_ok==="Not theirs"||x.stage_fix==="Already built"||x.financing==="Yes, lined up");
 const isActive=r=>{const p=r.myp||{};return (!!p.active_lead&&!ruledOut(chkOf(r)))||(p.active_other||0)>0};
 const looking=r=>{const x=chkOf(r);return x&&x.financing==="Not yet, still looking"?0:1};
 const Q0=M.filter(([r])=>needsCheck(r)),QA=M.filter(([r])=>!r.my&&engagedCard(r)&&!needsCheck(r)),M2=M.filter(([r])=>r.my&&!needsCheck(r)),

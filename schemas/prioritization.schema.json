@@ -2082,6 +2082,7 @@
        "type": "string",
        "enum": [
         "approved",
+        "gates_passed",
         "suggested"
        ]
       },
@@ -2509,6 +2510,86 @@
         "suggest_min_net": {
          "type": "integer",
          "minimum": 1
+        }
+       }
+      },
+      "address_validation": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "max_m",
+        "flags_only"
+       ],
+       "properties": {
+        "max_m": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "flags_only": {
+         "type": "boolean",
+         "const": true
+        }
+       }
+      },
+      "timely_activity": {
+       "type": "object",
+       "required": [
+        "days",
+        "fields",
+        "plat_date_from_sheet"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "days": {
+         "type": "integer",
+         "minimum": 30,
+         "maximum": 730
+        },
+        "fields": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "latest_lot_purchase_on",
+           "site_latest_home_permit_on",
+           "latest_loan_on",
+           "first_lot_deed_on",
+           "site_first_home_permit_on"
+          ]
+         },
+         "uniqueItems": true
+        },
+        "plat_date_from_sheet": {
+         "type": "boolean"
+        }
+       }
+      },
+      "rep_confirmed_site": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "project_ok",
+        "stage_ok",
+        "financing_not"
+       ],
+       "properties": {
+        "project_ok": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "stage_ok": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "financing_not": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
         }
        }
       }
