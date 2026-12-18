@@ -905,7 +905,7 @@ HX_CSS = (# Ryan, 2026-12-18: "show me which gate, and then group the specific i
           "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held table.hx-p td.hx-rf{white-space:normal;max-width:420px;font-size:12.5px}#sx-held table.hx-p .clr{color:var(--muted)}#sx-held tr.hx-r{cursor:pointer}#sx-held tr.hx-r:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}#sx-held tr.hx-r .cx{all:unset;cursor:pointer;color:var(--muted);display:inline-block;width:14px;transition:transform .15s}#sx-held tr.hx-r.open .cx{transform:rotate(90deg)}#sx-held tr.hx-sub>td{white-space:normal!important;max-width:none!important;overflow:visible!important;padding:6px 0 12px}#sx-held .hx-led{margin:6px 0 8px;font-size:13px;color:var(--muted)}#sx-held .sx-r{font-weight:600;margin-right:4px}#sx-held .sx-pass{color:var(--accent)}#sx-held .sx-held{color:var(--debt)}#sx-held .sx-flag,#sx-held .sx-unknown{color:var(--warn)}#sx-held .hx-led b{color:var(--fg)}")
 
 
-def held_table(date, live=None):
+def held_table(date, live=None, leads=None):
     """The Signal Explorer's Held view: every project pushed back at a gate, grouped by the gate and the shared reason, with
     the missing fact that could qualify it and where to find it (scripts/held_groups.py; Ryan, 2026-12-17: "a").
     Ryan, 2026-12-18: one block per gate, in the gates' run order (names and questions as on the Lead gates page), its
@@ -919,8 +919,14 @@ def held_table(date, live=None):
     # section, every column of the one project table, Keenan's record, the research); Ryan, 2026-12-18
     import signal_explorer as SE
     # a row also in the one table reuses All Leads' record (window.SXX, same index); only the rest are built here, after it
-    tab = SE.load(date)
-    T = {r.get("approve_id"): i for i, r in enumerate(tab) if r.get("approve_id")}
+    # the index must be the All Leads list's own (window.SXX is built from those rows, ledger_leads order); keyed by the
+    # ledger id first, so a split row (two builders on one site) opens its own record (2026-12-18: a held row opened another lead)
+    tab = leads if leads is not None else SE.load(date)
+    T = {}
+    for i, r in enumerate(tab):
+        for k in [r.get("ledger_id")] + [r.get("approve_id")] + (r.get("engine_ids") or "").split(";"):
+            if k and k not in T:
+                T[k] = i
     flat = [y for s in res["sections"] for x in s["groups"] for y in x["rows"]]
     extra = [y for y in flat if y["id"] not in T]
     X = explorer_details(date, [{"builder": y["builder"], "project": y["project"], "approve_id": y["id"], "lead_ids": y["id"], "metro": y["market"],
@@ -1090,7 +1096,7 @@ def radar_page(date=None):
         idx = idx.replace("setHidden('#plive'", "setHidden('#sx-one'")
         code = code.replace("setHidden('#plive', v !== 'p')", "setHidden('#sx-one', v !== 'p')")
         tail = "\n<script>" + scr
-        held = held_table(date, live)
+        held = held_table(date, live, leads)
         if held:   # the Held view: a third tab after Builders | Projects (Ryan, 2026-12-17)
             hsec, hscr = held.split("<script>", 1)
             idx = idx.replace('<section class="gsec" id="plive-keenan"', hsec + '<section class="gsec" id="plive-keenan"', 1)
