@@ -488,7 +488,13 @@ def render(M, built_at):
 <script>{JS.replace('__DATA__', data).replace('__CHECKS_N__', json.dumps([n.lower() for _k, n, _s in CHECKS])).replace('__SRC__', json.dumps([src for _k, _n, src in CHECKS]))}</script></body></html>"""
 
 
-def build(date, rebuild=False):
+def build(date, rebuild=False, fmt=False):
+    """fmt (Format publish, D-NEW-formatpublish; Ryan, 2026-12-18): rebuild the page with the new code on the same data,
+    as the last full build made it: its own built_at and the state it compared against (gates-page-state.json
+    "compared_to"), and the state file is not rewritten. A state with no "compared_to" (built before 2026-12-18) cannot be
+    reproduced: SystemExit, so the Format publish says "needs a full refresh"."""
+    if rebuild and fmt:
+        raise SystemExit("gates_page: --format never re-runs the gates (--rebuild moves the ledger)")
     if rebuild:
         for args in (["verify_queue.py", "--date", date, "--verdicts"], ["leads.py", "--date", date], ["gates.py", "--date", date],
                      ["funnel.py", "--sync", "--date", date]):   # D-067: the page reads the gate results back from the ledger
@@ -500,17 +506,27 @@ def build(date, rebuild=False):
     G["as_of"], G["rules_hash"] = LV.stamp(date)
     L = {x["id"]: x for x in json.load(open(os.path.join(d, "leads.json"), encoding="utf-8"))["leads"]}
     sp = sorted(p for p in glob.glob(os.path.join(ROOT, "runs", "*", "gates-page-state.json")) if p.split(os.sep)[-2] <= date)
-    prev = json.load(open(sp[-1], encoding="utf-8")) if sp else None
+    if fmt:
+        st_p = os.path.join(d, "gates-page-state.json")
+        st = json.load(open(st_p, encoding="utf-8")) if os.path.exists(st_p) else {}
+        if "compared_to" not in st or not st.get("built_at"):
+            raise SystemExit(f"gates_page --format: {os.path.relpath(st_p, ROOT)} has no compared_to/built_at "
+                             "(built before the Format publish existed): needs a full refresh")
+        prev, now = st["compared_to"], st["built_at"]
+    else:
+        prev = json.load(open(sp[-1], encoding="utf-8")) if sp else None
+        import datetime as dt
+        try:
+            from zoneinfo import ZoneInfo
+            now = dt.datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M ET")
+        except Exception:
+            now = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
     M, cur = model(G, L, prev)
-    import datetime as dt
-    try:
-        from zoneinfo import ZoneInfo
-        now = dt.datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M ET")
-    except Exception:
-        now = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
     out = os.path.join(d, "lead-gates.html")
     open(out, "w", encoding="utf-8").write(render(M, now))
-    json.dump({**cur, "built_at": now}, open(os.path.join(d, "gates-page-state.json"), "w", encoding="utf-8"), indent=0)
+    if not fmt:   # the state keeps what it compared against, so a Format publish can rebuild this exact page
+        was = {k: prev[k] for k in ("gates", "built_at") if k in prev} if prev else None
+        json.dump({**cur, "built_at": now, "compared_to": was}, open(os.path.join(d, "gates-page-state.json"), "w", encoding="utf-8"), indent=0)
     LV.record(date, "Lead gates page", shown(M, cur))
     return out, M
 
@@ -563,11 +579,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
     ap.add_argument("--rebuild", action="store_true")
+    ap.add_argument("--format", action="store_true", help="Format publish: same data and stamps as the last full build")
     ap.add_argument("--test", action="store_true")
     a = ap.parse_args()
     if a.test:
         return self_test()
-    out, M = build(a.date, a.rebuild)
+    out, M = build(a.date, a.rebuild, a.format)
     print(f"{os.path.relpath(out, ROOT)}: {M['leads']} leads, {M['clean']} pass all {M.get('npre', 5)} free gates, {len(M['ready'])} ready for approval; "
           f"{len(M['moved'])} gate(s) moved. Published to {URL} by the run that publishes the apps (scripts/lead_pages.py)")
 

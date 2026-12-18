@@ -15,7 +15,8 @@ import argparse, datetime, glob, json, os, sys
 
 STALE_MIN = 60     # a lock held this long is dead (same as the three runbooks' 60 minutes)
 LATE_MIN = 30      # health: a running job or a queued job older than this is an alert
-ORDER = {"daily": 0, "merge": 1, "release": 2, "pick": 3, "refresh": 4}   # next when several wait: the morning run first, refresh last
+ORDER = {"daily": 0, "merge": 1, "release": 2, "pick": 3, "refresh": 4, "format": 5}   # next when several wait: the morning run first,
+# refresh then format last (a Format publish after a refresh publishes only what is still new; D-NEW-formatpublish, 2026-12-18)
 
 
 def iso(t):
@@ -84,7 +85,9 @@ def finish(docs, job, status, result, now):
         kind, text = docs[nxt][0].get("kind"), docs[nxt][0].get("fired_by") or f"Queue job {nxt}"
         trig = (targets().get("triggers") or {}).get(kind, "")
         out.update(next_kind=kind, trigger=trig, text=text,
-                   say=(f"fire_trigger {trig} with text: {text}" if trig else f"send_message the main trunk: merge window open ({text})"))
+                   say=(f"fire_trigger {trig} with text: {text}" if trig else
+                        f"send_message the main trunk: merge window open ({text})" if kind == "merge" else
+                        f"send_message the main trunk: fire the {kind} task (no trigger id in reference/run-queue.json yet) with text: {text}"))
     return out
 
 
@@ -134,6 +137,10 @@ def test():
     ok.append(health(dead, now)["do"] == "ALERT" and health({}, now)["do"] == "OK")
     morning = {"lock": ({"holder": "daily:2026-12-17", "kind": "daily", "since": t(10)}, 4)}
     ok.append(start(morning, "refresh", "", "refresh:r1", now)["do"] == "QUEUE")    # the 7:37 refresh waits for a late morning run
+    ok.append(start(held, "format", "", "format:f1", now)["do"] == "QUEUE")          # a Format publish waits behind a refresh
+    f3 = finish(dict(held, j7=({"kind": "format", "status": "queued", "requested_at": t(1), "fired_by": "Format publish — fired by trunk"}, 1),
+                     j8=({"kind": "refresh", "status": "queued", "requested_at": t(0)}, 1)), "j1", "done", "", now)
+    ok.append(f3["next"] == "j8")                                                     # a queued refresh goes before a format
     print(f"run_queue self-test: {sum(ok)} of {len(ok)} passed")
     return 0 if all(ok) else 1
 
