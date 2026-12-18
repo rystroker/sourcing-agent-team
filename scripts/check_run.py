@@ -1837,10 +1837,17 @@ def self_test():
     import ledger_view as _LV
     _LV.record(os.path.basename(tmp), "Planted view", {"projects": -1}, tmp)
     _LV.record(os.path.basename(tmp), "Lead gates page", {"projects": -1, "as_of": "2000-01-01T00:00:00Z"}, tmp)   # plant: a stale Lead gates page
+    # plant: Signal Explorer tab counts (Held at a gate, All Leads, All Builders; Ryan, 2026-12-18) the ledger does not hold
+    _LV.record(os.path.basename(tmp), "Signal Explorer tabs", {"projects": 2, "builders": 3, "held": 4, "held_tab": 4, "held_allocated": 0,
+                                                              "as_of": os.path.basename(tmp) + "T10:00:00Z"}, tmp)
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     if not any(x.startswith("Lead gates (Lead gates page): stale") for x in after.get("views_agree", [])):
         print("FAIL views_agree: a Lead gates page built from an older ledger state was not caught (D-074)"); return 1
     print("  Lead-status pages: a Lead gates page built from an older ledger state was caught")
+    _tabs = [x for x in after.get("views_agree", []) if x.startswith("Signal Explorer tabs: ")]
+    if not all(any(x.startswith(f"Signal Explorer tabs: {k} ") for x in _tabs) for k in ("projects", "builders", "held")):
+        print("FAIL views_agree: Signal Explorer tab counts (All Leads, All Builders, Held) that differ from the ledger were not caught: " + "; ".join(_tabs)); return 1
+    print("  Signal Explorer tabs: All Leads, All Builders and Held counts that differ from the ledger were caught")
     VIEWS_HOME["log"] = None
     PII_HOME["extra"] = None
     STD_HOME["log"] = None

@@ -168,6 +168,14 @@ def self_test():
         r = build("2026-12-17", d, pages, ev, ledger=led)
         assert r["gates"]["status"] == "stopped" and "as of 2026-12-16" in r["gates"]["why"], r["gates"]
         assert r["gtm"]["status"] == "app" and r["gtm"]["why"].startswith("WARN") and "ready 5" in r["gtm"]["why"], r["gtm"]
+        # plant: the GTM app's Signal Explorer tab counts (Held, All Leads, All Builders) differ from the ledger
+        pages[0]["views"] = ["Radar", "Signal Explorer tabs"]
+        LV.record("2026-12-17", "Signal Explorer tabs", {"projects": 2, "builders": 0, "held": 1, "as_of": "2026-12-17T10:00:00Z"}, d)
+        w = build("2026-12-17", d, pages, ev, ledger=led)["gtm"]["why"]
+        assert "Signal Explorer tabs: projects 2" in w and "Signal Explorer tabs: held 1" in w and "Signal Explorer tabs: builders" not in w, w
+        LV.record("2026-12-17", "Signal Explorer tabs", {"projects": 1, "builders": 0, "held": 0, "as_of": "2026-12-17T10:00:00Z"}, d)
+        LV.record("2026-12-17", "Radar", {"ready": 1, "as_of": "2026-12-17T10:00:00Z"}, d)
+        assert not build("2026-12-17", d, pages, ev, ledger=led)["gtm"]["why"], "tab counts equal to the ledger pass"
         # ready: a page with no live check, or with an outside publish live, stops; others publish
         LV.record("2026-12-17", "Lead gates page", {"projects": 1, "ready": 1, "as_of": "2026-12-17T10:00:00Z"}, d)
         build("2026-12-17", d, pages, ev, ledger=led)
@@ -181,7 +189,7 @@ def self_test():
         assert any(x.startswith("STOPPED gates: outside publish live") for x in ready("2026-12-17", d)[0])
     keys = [p["key"] for p in load()]
     assert {"gtm", "reps", "gates", "tuning"} <= set(keys) and set(keys) <= set(PL.APPS), keys
-    print("lead_pages self-test: 11 passed")
+    print("lead_pages self-test: 13 passed")
     return 0
 
 

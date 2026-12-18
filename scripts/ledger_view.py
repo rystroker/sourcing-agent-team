@@ -6,7 +6,7 @@ The ledger (data/events/funnel.csv) holds one "qualified" event per project per 
 gate engine's step, full gate signature, held/flag evidence, as_of and rules hash). This module is the one definition of
   current(date)   per project (the engine id: lead id, cl:..., pl:...), its newest qualified event on or before date: step,
                   gate results, origin, as_of, rules hash. A project whose newest event records a leave is not current.
-  totals(cur)     projects, steps, per-gate held / flag / pass, passed (every free gate passes), ready (your approval),
+  totals(cur)     projects, builders (distinct named builders: builder_id, never a no-builder "nb:" id), steps, per-gate held / flag / pass, passed (every free gate passes), ready (your approval),
                   approved (approval gate passes), pool, needs_hubspot, after (Pool + Needs HubSpot), held, as_of, rules_hash
   rows(date)      gates.json-shaped rows whose verdict (step, sig, every gate's result) is the ledger's; text the ledger does
                   not keep (a passing gate's "why", metro, site code, company) is filled from that day's gates.json
@@ -29,7 +29,7 @@ SYM = {"+": "pass", "?": "flag", "x": "held", "-": "n/a", ".": "wait"}
 VIEWS_FILE = "ledger-views.json"   # runs/<d>/: what each view showed, as it was built
 PAGES_FILE = os.path.join(ROOT, "reference", "lead-status-pages.json")
 FANOUT_FROM = "2026-12-17"   # D-074: from this run date every live page must have recorded its view
-COMPARE = ("projects", "passed", "ready", "approved", "pool", "needs_hubspot", "after", "held", "steps", "by_gate", "step_mismatch")
+COMPARE = ("projects", "builders", "passed", "ready", "approved", "pool", "needs_hubspot", "after", "held", "steps", "by_gate", "step_mismatch")
 
 
 def pre_gates():
@@ -92,6 +92,7 @@ def totals(cur, pre=None):
     asof = max((x.get("as_of", "") for x in xs), default="")
     rh = max(((x.get("as_of", ""), x.get("rules_hash", "")) for x in xs if x.get("rules_hash")), default=("", ""))[1]
     return {"projects": len(xs), "steps": dict(sorted(steps.items())),
+            "builders": len({x.get("builder_id") for x in xs if x.get("builder_id") and not str(x["builder_id"]).startswith("nb:") and x.get("builder")}),
             "by_gate": {k: {r: c[r] for r in ("held", "flag", "pass") if c[r]} for k, c in sorted(by.items())},
             "passed": sum(all(((x.get("gates") or {}).get(k) or {"result": "pass"})["result"] == "pass" for k in pre) for x in xs),
             "ready": steps["your approval"], "approved": by["approval"]["pass"], "pool": steps["Pool"],
@@ -221,7 +222,7 @@ def self_test():
     import tempfile
     sig = "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-"
     assert parse_sig(sig)["approval"] == "wait" and parse_sig(sig)["theirs"] == "flag" and len(parse_sig(sig)) == 13
-    E = lambda ts, i, step, s=sig, n="", ev=None: {"ts": ts, "stage": "qualified", "builder": "B", "project": "P", "rule_version": "h" + ts[-1],
+    E = lambda ts, i, step, s=sig, n="", ev=None: {"ts": ts, "stage": "qualified", "builder": "B", "builder_id": "BB", "project": "P", "rule_version": "h" + ts[-1],
                                                      "event_id": f"qualified:{i}:{ts}:e00000000{n}",
                                                      "detail": json.dumps({"engine": {"id": i, "step": step, "sig": s, "evidence": ev or {}}, "as_of": ts + "T10:00:00Z"})}
     held = sig.replace("timely+", "timelyx")
@@ -235,6 +236,7 @@ def self_test():
     t = totals(c15)
     assert (t["projects"], t["passed"], t["ready"], t["pool"], t["after"]) == (2, 0, 1, 1, 1), t  # theirs is a flag: not every free gate passes
     t16 = totals(c16)
+    assert t["builders"] == 1, "two projects of one builder are one builder"
     assert t16["held"] == 1 and t16["by_gate"]["timely"] == {"held": 1} and t16["as_of"] == "2026-12-16T10:00:00Z" and t16["rules_hash"] == "h6"
     R = rows("2026-12-16", [{"id": "L1", "metro": "Houston", "step": "Pool", "gates": {"timely": {"result": "pass", "why": "in window"}}},
                             {"id": "X", "step": "Pool", "gates": {}}], events=ev)

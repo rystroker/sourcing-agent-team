@@ -604,6 +604,10 @@ SX_CSS = ("#sx-one .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-one table
           "#sx-one .bxg th[data-k]:after{content:attr(data-o);color:var(--accent);margin-left:4px}"
           "#radar.v-p #f-age,#radar.v-p #f-stage,#radar.v-p .tog:has(#f-sold),#radar.v-p .chip[data-metro=Dallas],#radar.v-p #metros .chip .n{display:none!important}"
           "@media(max-width:700px){#sx-one table.bxg{min-width:900px}}"
+          "#sx-bld .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-bld table.bxg{width:100%;min-width:760px}"
+          "#sx-bld .bxg tbody tr[data-b]:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}"
+          "#sx-bld .bxg th[data-k]{cursor:pointer}#sx-bld .bxg th[data-k]:after{content:attr(data-o);color:var(--accent);margin-left:4px}"
+          "#radar.v-lb #f-hs,#radar.v-lb #f-owner,#radar.v-lb #f-conf,#radar.v-lb .tog:has(#f-inv),#radar.v-lb .tog:has(#f-excl){display:none!important}"
           "#sx-one .bxg tbody tr[data-i]{cursor:pointer}#sx-one .sx-r{font-weight:600;margin-right:4px}"
           "#sx-one .sx-pass{color:var(--accent)}#sx-one .sx-held{color:var(--debt)}#sx-one .sx-flag,#sx-one .sx-unknown{color:var(--warn)}")
 # The one list's expanded row (Keenan, 2026-12-17): the old Projects grid's full record (app.js liveDetail, via window.BXLive)
@@ -706,12 +710,63 @@ def explorer_details(date, rows, live):
     return out
 
 
-def explorer_table(date, live=None):
+def ledger_leads(date, table):
+    """Ryan, 2026-12-18 ("Does this artifact align with the Lead Ledger? (it should)"; D-067, D-074): All Leads is the
+    Project Ledger's projects for the run date, one row each, in the Signal Explorer table's order. A table row folds every
+    ledger project that shares its site code or builder + name (two builders on one site, phases with no name): it is
+    split into one row per ledger project, each with the ledger's builder and step. A table row with no current ledger
+    project (a Radar lead the ledger records as Worked, Pool, Not a fit or left, never in the gate run) is left out and
+    counted. A ledger project no table row carries gets a row of its own. Returns (rows, info)."""
+    import ledger_view as LV, pool as PL
+    cur = LV.current(date)
+    out, seen, left = [], set(), collections.Counter()
+    for x in table:
+        lids = (x.get("lead_ids") or "").split()
+        ids = [i for i in dict.fromkeys([x.get("approve_id") or ""] + lids + (x.get("engine_ids") or "").split(";")) if i in cur and i not in seen]
+        if not ids:
+            left[status_group(x)] += 1
+            continue
+        for i in ids:
+            seen.add(i)
+            L, y = cur[i], dict(x)
+            if len(ids) > 1:
+                y.update(builder=L["builder"] or x["builder"], project=L["project"] or x.get("project", ""), approve_id=i,
+                         lead_ids=i if i in lids else "", engine_ids=i, builder_id=PL.bid(L["builder"]) if L["builder"] else "")
+            y["step"], y["ledger_id"], y["ledger_builder_id"] = L["step"], i, L["builder_id"] if L["builder"] else ""
+            if (y.get("allocated") or "none") == "none":
+                y["status"], y["hold"] = L["step"], "" if L["step"] == "Pool" else L["step"]
+            out.append(y)
+    for i in sorted(set(cur) - seen):
+        L = cur[i]
+        out.append({"builder": L["builder"], "project": L["project"], "approve_id": i, "engine_ids": i, "step": L["step"], "status": L["step"],
+                    "hold": L["step"], "allocated": "none", "sources": "Project Ledger", "ledger_id": i,
+                    "ledger_builder_id": L["builder_id"] if L["builder"] else "", "builder_id": PL.bid(L["builder"]) if L["builder"] else ""})
+    T = LV.totals(cur)
+    return out, {"as_of": T["as_of"], "projects": T["projects"], "builders": T["builders"], "held": T["held"],
+                 "table_rows": len(table), "left_out": dict(left), "split": len(out) - len(table) + sum(left.values())}
+
+
+def asof_label(ts):
+    """'2026-12-18T14:59:05Z' -> '18 Dec 2026, 9:59 AM ET' (the ledger's newest gate result, Eastern)."""
+    import datetime as dt
+    try:
+        t = dt.datetime.fromisoformat((ts or "").replace("Z", "+00:00"))
+    except ValueError:
+        return ts or "not on record"
+    if t.tzinfo:   # US Eastern without zoneinfo: EDT from the second Sunday of March to the first Sunday of November
+        y = t.year
+        start = dt.datetime(y, 3, 8 + (6 - dt.date(y, 3, 8).weekday()) % 7, 7, tzinfo=dt.timezone.utc)
+        end = dt.datetime(y, 11, 1 + (6 - dt.date(y, 11, 1).weekday()) % 7, 6, tzinfo=dt.timezone.utc)
+        t = t + dt.timedelta(hours=-4 if start <= t < end else -5)
+    return f"{t.day} {t:%b %Y}, {t:%I:%M %p}".replace(", 0", ", ") + " ET"
+
+
+def explorer_table(date, live=None, rows=None):
     """Ryan, 2026-12-16: "then create a single file that combines all together into 1 - and that lives in the Signal
     Explorer". The one table: data/signal-explorer/projects.csv (scripts/signal_explorer.py), filtered by market and status.
     Each row expands in place to the project's full record (explorer_details; Keenan, 2026-12-17)."""
     import signal_explorer as SE
-    rows = SE.load(date)
+    rows = SE.load(date) if rows is None else rows
     if not rows:
         return '<p class="note">No Signal Explorer project file for this run yet (scripts/signal_explorer.py).</p>'
     X = explorer_details(date, rows, live or [])
@@ -730,7 +785,7 @@ def explorer_table(date, live=None):
     return ('<section class="gsec" id="sx-one" aria-label="Every project, one list" hidden><div class="gtool"><h2>Projects</h2>'
             '<span class="cnt" id="sx-n"></span>'
             f'<select class="bx-sel" id="sx-s" aria-label="Status"><option value="">Status: any</option>{opt}</select>'
-            '<span class="hint">One list: Keenan\'s lead tabs (the Radar) and the Call List, each project once. Never with a rep: '
+            '<span class="hint">One row per Project Ledger project: Keenan\'s lead tabs (the Radar), the Call List and Projects &amp; land. Never with a rep: '
             'the gates, then your approval on the Signal Radar, then the Pool · Click a row for its full record · click a header to sort · With a rep, now or before: shown only here</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="sx-b"></tbody></table></div></section>'
             '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'   # Keenan's lost characters, escaped as on the Radar
@@ -757,6 +812,51 @@ def explorer_table(date, live=None):
             'document.querySelectorAll("#sx-one th[data-k]").forEach(h=>h.onclick=()=>{const k=+h.dataset.k;sd=sk===k?-sd:1;sk=k;'
             'document.querySelectorAll("#sx-one th[data-k]").forEach(o=>o.dataset.o=o===h?(sd>0?"▲":"▼"):"");draw()});'
             's.onchange=draw;draw()})();</script>')
+
+
+def builders_table(rows):
+    """All Builders (Ryan, 2026-12-18: align with the Lead Ledger): one row per distinct named builder among All Leads'
+    rows (the ledger's builder_id), with its leads by where they stand. Keenan's own Builders grid (every builder on his
+    sheet, most with no ledger project) stays in the page, never shown, as his projects grid does. A lead whose filing names
+    no builder is in All Leads only. Click a builder to list its leads in All Leads. Returns (html, builder count)."""
+    B = collections.OrderedDict()
+    for x in rows:
+        k = x.get("ledger_builder_id")
+        if not k:
+            continue
+        b = B.setdefault(k, {"n": collections.Counter(), "m": set(), "f": "", "leads": 0, "held": 0, "rep": 0, "on": 0})
+        b["n"][x["builder"]] += 1
+        b["m"].add((x.get("metro") or "").split(" / ")[0])
+        b["f"] = max(b["f"], x.get("filed") or "")
+        g = status_group(x)
+        b["leads"] += 1
+        b["held"] += g == "Held at a gate"
+        b["rep"] += g in ("With a rep now", "With a rep before")
+    data = sorted([[b["n"].most_common(1)[0][0], " · ".join(sorted(m for m in b["m"] if m)), b["leads"], b["held"], b["leads"] - b["held"] - b["rep"],
+                    b["rep"], b["f"], sorted(m for m in b["m"] if m)] for b in B.values()], key=lambda d: d[0].lower())
+    nob = sum(1 for x in rows if not x.get("ledger_builder_id"))
+    th = lambda k, lab, w, num=False, t="": f'<th data-k="{k}" style="width:{w}"{" class=num" if num else ""}{f" title={chr(34)}{html.escape(t)}{chr(34)}" if t else ""}>{lab}</th>'
+    head = (th(0, "Builder", "30%") + th(1, "Market", "16%") + th(2, "Leads", "9%", True, "Its projects on the Project Ledger")
+            + th(3, "Held at a gate", "12%", True, "Held at gates 1-5, never with a rep") + th(4, "Waiting or further", "13%", True, "Waiting on data, ready for your approval, Needs HubSpot or in the Pool")
+            + th(5, "With a rep", "10%", True, "Allocated to a rep, now or before") + th(6, "Newest filing", "10%"))
+    return ('<section class="gsec" id="sx-bld" aria-label="Every builder with a lead on the Project Ledger" hidden><div class="gtool"><h2>All Builders</h2>'
+            '<span class="cnt" id="lb-n"></span>'
+            f'<span class="hint">Every builder with a project on the Project Ledger, once ({nob} leads name no builder: in All Leads only) · click a builder to list its leads · click a header to sort</span></div>'
+            f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="lb-b"></tbody></table></div></section>'
+            '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'
+            'const b=document.getElementById("lb-b"),n=document.getElementById("lb-n"),q=document.getElementById("f-q");let mk="",sk=-1,sd=1;'
+            'const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
+            'function draw(){const t=(q&&q.value||"").trim().toLowerCase();let R=D.filter(d=>(!mk||d[7].includes(mk))&&(!t||d[0].toLowerCase().includes(t)));'
+            'if(sk>=0)R=R.slice().sort((x,y)=>{const a=x[sk],c=y[sk];return(typeof a==="number"?a-c:String(a).localeCompare(String(c)))*sd});'
+            'n.textContent=R.length+" / "+D.length;'
+            'b.innerHTML=R.length?R.map(d=>`<tr data-b="${E(d[0])}" tabindex="0" style="cursor:pointer"><td class="nm" title="${E(d[0])}">${E(d[0])}</td><td>${E(d[1])}</td><td class="num">${d[2]}</td><td class="num">${d[3]}</td><td class="num">${d[4]}</td><td class="num">${d[5]}</td><td class="num" style="text-align:left">${E(d[6])}</td></tr>`).join(""):`<tr class="none"><td colspan="7">No builder matches these filters.</td></tr>`}'
+            # a builder's row lists its leads in All Leads (the search box carries its name)
+            'b.addEventListener("click",ev=>{const tr=ev.target.closest("tr[data-b]");if(!tr||!q)return;q.value=tr.dataset.b;q.dispatchEvent(new Event("input",{bubbles:true}));const p=document.querySelector(\'#vsw .tab[data-view=p]\');if(p)p.click()});'
+            'b.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.matches("tr[data-b]"))ev.target.click()});'
+            'const M=document.getElementById("metros");if(M)M.addEventListener("click",ev=>{const x=ev.target.closest(".chip");if(x){mk=x.dataset.metro||"";draw()}});'
+            'if(q)q.addEventListener("input",draw);const r=document.getElementById("f-reset");if(r)r.addEventListener("click",()=>{mk="";setTimeout(draw)});'
+            'document.querySelectorAll("#sx-bld th[data-k]").forEach(h=>h.onclick=()=>{const k=+h.dataset.k;sd=sk===k?-sd:(k>=2&&k<=5?-1:1);sk=k;'
+            'document.querySelectorAll("#sx-bld th[data-k]").forEach(o=>o.dataset.o=o===h?(sd>0?"▲":"▼"):"");draw()});draw()})();</script>'), len(data)
 
 
 # Ryan, 2026-12-17: "create a tab in Signal Explorer that triages the leads that did not make it through to the Allocation
@@ -822,11 +922,13 @@ def held_table(date):
 
 
 # setView in Keenan's app.js knows two views (b, p); the Held view (h) hides what Projects hides. Each patch must apply once.
-HX_PATCH = [("r.classList.toggle('v-p', v === 'p')", "r.classList.toggle('v-p', v !== 'b')"),
-            ("setHidden('#builders, #projects', v === 'p')", "setHidden('#builders, #projects', v !== 'b')"),
+# Ryan, 2026-12-18 (align with the Lead Ledger): the b view shows All Builders (#sx-bld, the ledger's builders); Keenan's
+# Builders grid and its project pane stay in the page, never shown, as his projects grid does
+HX_PATCH = [("r.classList.toggle('v-p', v === 'p')", "(r.classList.toggle('v-p', true), r.classList.toggle('v-lb', v === 'b'))"),
+            ("setHidden('#builders, #projects', v === 'p')", "setHidden('#builders, #projects', true);setHidden('#sx-bld', v !== 'b')"),
             ("setHidden('#sx-one', v !== 'p')", "setHidden('#sx-one', v !== 'p');setHidden('#sx-held', v !== 'h')"),
-            ("if (v === 'p') setHidden('#split', true); else paneChrome();", "if (v !== 'b') setHidden('#split', true); else paneChrome();"),
-            ("if (BX.view !== 'p') paneChrome();", "if (BX.view === 'b') paneChrome();")]
+            ("if (v === 'p') setHidden('#split', true); else paneChrome();", "setHidden('#split', true);"),
+            ("if (BX.view !== 'p') paneChrome();", "")]
 
 
 RADAR_INT = {"sheet_row", "lots", "homes_permitted", "homes_sold", "builder_projects_in_list", "first_year", "last_year"}
@@ -907,7 +1009,9 @@ def radar_page(date=None):
     # Ryan, 2026-12-07: "move the Builder Stage Radar section to a new tab called Signal Explorer, Next to the Signal Radar"
     # Ryan, 2026-12-16 ("combines all together into 1"): the one project table leads the tab; Keenan's source views
     # (his consolidated tab, builders, HubSpot matches) stay below, folded, for reference only
-    one = explorer_table(date, live) if date else ""
+    import signal_explorer as SE
+    leads, li = ledger_leads(date, SE.load(date)) if date else ([], {})
+    one = explorer_table(date, live, leads) if date and leads else ""
     if one:   # the Projects view shows the one list; Keenan's own projects grid stays in the page, never shown (its draws still run)
         sec, scr = one.split("<script>", 1)
         idx = idx.replace('<section class="gsec" id="plive" aria-label="Projects" hidden>', sec + '<section class="gsec" id="plive-keenan" aria-label="Projects" hidden>', 1)
@@ -918,15 +1022,36 @@ def radar_page(date=None):
         if held:   # the Held view: a third tab after Builders | Projects (Ryan, 2026-12-17)
             hsec, hscr = held.split("<script>", 1)
             idx = idx.replace('<section class="gsec" id="plive-keenan"', hsec + '<section class="gsec" id="plive-keenan"', 1)
-            import held_groups as HG
-            tot = HG.load(date)["held"]
+            import held_groups as HG, ledger_view as LV
+            hg = HG.load(date)
+            tot, ha, ho = hg["held"], hg.get("held_allocated", 0), hg.get("held_other", 0)
+            # All Builders: the ledger's builders (builders_table); Keenan's Builders grid stays in the page, never shown
+            bt, nb = builders_table(leads)
+            bhtml, bjs = bt.split("<script>", 1)
+            idx = idx.replace('<section class="gsec" id="builders" aria-label="Builders">', bhtml + '<section class="gsec" id="builders" aria-label="Builders">', 1)
             # Ryan, 2026-12-17: "Move the Held at Gate tab to the first, far left, then show 'all Leads' then 'all Builders'",
-            # Held opens first, and the "How stages, stalled" explainer is removed
+            # Held opens first, and the "How stages, stalled" explainer is removed.
+            # Ryan, 2026-12-18: "Show a count next to the Held at Gate, All Leads an All Builders in parenthesis. Does this
+            # artifact align with the Lead Ledger? (it should)": each count is what its view lists, and equals the Project Ledger
+            asof = asof_label(li["as_of"])
+            nl = len(leads)
+            rn = sum(li["left_out"].get(k, 0) for k in ("With a rep now", "With a rep before"))
+            tip = {"h": f"Projects held at gates 1-5 on the Project Ledger as of {asof}: ledger held ({tot + ha + ho}), less {ha} already with a rep"
+                        + (f" and {ho} held at approval" if ho else "") + ". Waiting, passed and Pool projects are in All Leads.",
+                   "p": f"Every project on the Project Ledger as of {asof}, one row each ({nl} = the ledger's {li['projects']} projects). "
+                        f"Left out: {sum(li['left_out'].values())} Radar leads the ledger does not hold as gate-run projects ({rn} allocated to a rep, "
+                        f"{sum(li['left_out'].values()) - rn} worked under a builder already with a rep).",
+                   "b": f"Every builder named on a Project Ledger project as of {asof} ({nb} = the ledger's {li['builders']} builders). "
+                        f"{sum(1 for x in leads if not x.get('ledger_builder_id'))} leads name no builder and are counted in All Leads only."}
             bb = '<button class="tab" role="tab" type="button" data-view="b" aria-selected="true">Builders</button>'
             btn = '<button class="tab" role="tab" type="button" data-view="p" aria-selected="false">Projects</button>'
             assert idx.count(btn) == 1 and idx.count(bb) == 1, "Signal Explorer: the view buttons moved; the Held tab cannot be added"
-            idx = idx.replace(bb + "\n" + btn, f'<button class="tab" role="tab" type="button" data-view="h" aria-selected="true">Held at a gate ({tot})</button>\n'
-                              + btn.replace(">Projects<", ">All Leads<") + "\n" + bb.replace('"true"', '"false"').replace(">Builders<", ">All Builders<"), 1)
+            tt = lambda k: f' title="{html.escape(tip[k])}"'
+            idx = idx.replace(bb + "\n" + btn, f'<button class="tab" role="tab" type="button" data-view="h" aria-selected="true"{tt("h")}>Held at a gate ({tot})</button>\n'
+                              + btn.replace(">Projects<", f"{tt('p')}>All Leads ({nl})<") + "\n"
+                              + bb.replace('"true"', '"false"').replace(">Builders<", f"{tt('b')}>All Builders ({nb})<"), 1)
+            LV.record(date, "Signal Explorer tabs", {"projects": nl, "builders": nb, "held": tot + ha + ho, "held_tab": tot, "held_allocated": ha,
+                                                     "held_other": ho, "as_of": li["as_of"], "left_out": li["left_out"]})
             assert 'data-view="h"' in idx, "Signal Explorer: Builders and Projects buttons are no longer adjacent"
             idx, nd = re.subn(r'<details class="legend" id="definitions">.*?</details>', "", idx, count=1, flags=re.S)
             assert nd == 1, "Signal Explorer: the How stages explainer moved"
@@ -934,7 +1059,7 @@ def radar_page(date=None):
             for a, b in HX_PATCH:
                 assert code.count(a) == 1, "Signal Explorer: setView changed; Held patch missing: " + a
                 code = code.replace(a, b)
-            tail += "\n<script>" + hscr
+            tail += "\n<script>" + hscr + "\n<script>" + bjs
     else:
         tail = ""
     return (f"<style>{css}</style>\n<style>{SX_CSS}{HX_CSS}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n</script>{tail}")
