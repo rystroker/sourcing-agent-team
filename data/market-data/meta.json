@@ -2,12 +2,14 @@
  "date": "2026-12-18",
  "workbook_copy": "data/sheet-2026-12-18",
  "workbook_last_edit": "2026-12-14T20:54:13.874Z",
- "records": 8322,
+ "records": 8324,
  "tab_rows": {
-  "Projects & land": 7903,
+  "Projects & land": 7868,
   "held leads": 297,
-  "just new project leads": 122
+  "just new project leads": 122,
+  "consolidated projects list": 634,
+  "consolidated joined to a tab record": 597
  },
- "built_at": "2026-12-18T17:21:30Z",
- "changes": 8322
+ "built_at": "2026-12-18T17:31:52Z",
+ "changes": 0
 }

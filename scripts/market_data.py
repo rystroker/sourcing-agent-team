@@ -7,6 +7,8 @@ Three files in data/market-data/:
   market.csv   one row per project, land parcel or lead filing on Keenan's workbook, keyed by market_id
   changes.csv  append-only: one row per record added, removed or field changed (never rewritten)
   meta.json    which copy of the workbook was read, its last edit time, the row counts per tab
+  builders.csv the Builders tab whole (one row per builder; a builder with no project row is only here)
+  definitions.csv  Keenan's Definitions tab as pulled (saved by the agent that pulls it; text, not records)
 
 Read from the newest dated copy of the workbook (data/sheet-<date>/): the Projects & land tab, the Builders tab (joined
 on as builder columns) and the two lead tabs (held leads, just new project leads). Nothing is estimated or filled in;
@@ -28,11 +30,35 @@ COLS = ["market_id", "record_type", "source_tab", "metro", "county", "jurisdicti
         "builder_type", "builder_excluded", "builder_confidence", "builder_basis", "target_fit", "stage", "stage_on_source",
         "stage_date", "stage_date_basis", "first_filed", "plan_filed_on", "plan_approved_on", "plat_review_on", "bond_on",
         "plat_recorded_on", "first_lot_deed_on", "builder_land_date", "lots", "acres", "homes_permitted", "homes_sold", "style",
-        "site_code", "parcel_apn", "address", "lat", "lon", "land_use", "tract_of_site", "source_record", "elementix_url", "note"]
+        "site_code", "parcel_apn", "address", "lat", "lon", "land_use", "tract_of_site", "source_record", "elementix_url", "note",
+        # the rest of each tab's own columns (Ryan, 2026-12-18, "a": every column from every tab; contacts stay out)
+        "type", "months_in_stage", "plat_source", "size_band", "in_10_75_band", "builder_projects_in_list", "builder_projects_10_75",
+        "new_to_our_list", "call_window", "in_hubspot", "data_loaded_on", "call_sheet", "lead_grade", "lead_grade_reason",
+        "plan_approved_basis", "plat_pdf_owner"]
+P_EXTRA = ["type", "months_in_stage", "plat_source", "size_band", "in_10_75_band", "builder_projects_in_list", "builder_projects_10_75"]
+LEAD_EXTRA = ["new_to_our_list", "call_window", "in_hubspot", "data_loaded_on", "call_sheet", "lead_grade", "lead_grade_reason",
+              "plan_approved_basis", "plat_pdf_owner"]
+BUILDER_COLS = ["metros", "counties", "projects_10_75", "active_10_75", "projects_2_4", "projects_5_9", "projects_76_plus",
+                "projects_no_lot_count", "projects_in_list", "projects_land", "projects_lots_planned_platted", "projects_building",
+                "projects_stalled", "projects_sold_out", "projects_built_out_inactive", "homes_land", "homes_lots_planned_platted",
+                "homes_building", "homes_stalled", "homes_inventory_total", "pct_land", "pct_lots_planned_platted", "pct_building",
+                "pct_stalled", "projects_all", "lots_all", "first_year", "last_year"]
+# the consolidated projects list: its own columns, joined onto the record it describes (a row no tab carries becomes a record)
+CONS_SKIP = {"source_tab", "lead_id", "merged_rows", "contact_1_name", "contact_1_title", "contact_2_name", "contact_2_title"}
+CONS_COLS = ["also_on", "lead_tier", "loan_check", "loan_check_reason", "research_next", "loan_type", "land_dev_loans_found", "latest_signal",
+             "latest_signal_on", "days_since_signal", "signals_last_6mo", "what_comes_next", "new_phase", "already_building", "phase_check",
+             "latest_land_deed_on", "land_deed_buyer", "concept_plan_on", "plan_filed_source", "plan_approved_source", "construction_plan_on",
+             "grading_permit_on", "stormwater_permit_on", "utility_extension_on", "latest_lot_purchase_on", "lots_bought_last_6mo",
+             "site_first_home_permit_on", "site_latest_home_permit_on", "site_home_permits_last_6mo", "site_latest_home_sale_on",
+             "site_home_sales_last_6mo", "latest_loan_on", "loan_lender", "loan_borrower", "loans_last_2y", "loan_on", "loan_amount",
+             "loan_lender_ex", "loan_borrower_ex", "loan_term_months", "loan_maturity", "loan_url", "builder_loans_in_county_since_2024_06",
+             "latest_filing_on", "latest_filing", "latest_filing_url", "filing_url", "expected_but_missing", "location_basis", "outline_acres"]
+COLS = COLS + ["builders_" + c for c in BUILDER_COLS] + ["on_consolidated"] + CONS_COLS
 CHANGE_COLS = ["recorded_at", "date", "market_id", "field", "old", "new", "by"]
 LEAD_TABS = [("tab-held-leads.json", "held leads"), ("tab-just-new-project-leads.json", "just new project leads")]
 PII = re.compile(r"@|\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b")
 norm = lambda s: re.sub(r"\s+", " ", (s or "").strip())
+slug = lambda s: re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
 
 
 def stage_word(r, lead=False):
@@ -86,10 +112,22 @@ def _tab(path):
     return [r for r in (dict(zip(h, list(x) + [""] * (len(h) - len(x)))) for x in J[1:]) if norm(r.get("project")) or norm(r.get("builder"))]
 
 
+def projects_tab(src):
+    """Keenan's Projects & land rows. projects.csv also carries rows our own pipeline copied in from his lead tabs (their
+    note says so); those are left out here, because the lead tabs bring the same filings in under their own ids."""
+    raw = sorted(glob.glob(os.path.join(src, "raw", "projects-*.json")))
+    if raw:   # the tab as pulled, cell for cell
+        V = [x for f in raw for x in json.load(open(f, encoding="utf-8"))]
+        h = V[0]
+        return [dict(zip(h, list(x) + [""] * (len(h) - len(x)))) for x in V[1:] if x != h]
+    P = list(csv.DictReader(open(os.path.join(src, "projects.csv"), encoding="utf-8")))
+    return [r for r in P if "from Keenan's new project leads tab" not in (r.get("note") or "")]
+
+
 def build(date, src=None):
     """(rows, meta) from the newest copy of Keenan's workbook on or before date."""
     src = src or sheet_dir(date)
-    P = list(csv.DictReader(open(os.path.join(src, "projects.csv"), encoding="utf-8")))
+    P = projects_tab(src)
     bp = os.path.join(src, "builders.csv")
     B = {norm(b["builder"]).lower(): b for b in csv.DictReader(open(bp, encoding="utf-8"))} if os.path.exists(bp) else {}
     metro_of = {}
@@ -109,6 +147,7 @@ def build(date, src=None):
         seen[i] = row
         b = B.get(row["builder"].lower(), {})
         row["builder_type"], row["builder_excluded"] = b.get("builder_type", ""), b.get("excluded", "")
+        row.update({"builders_" + c: norm(b.get(c)) for c in BUILDER_COLS})
         for k in COLS:
             row.setdefault(k, "")
             if k not in ("market_id", "project", "builder", "builder_entity", "elementix_url") and PII.search(str(row[k])):
@@ -122,6 +161,7 @@ def build(date, src=None):
              "metro": g(r, "metro"), "county": g(r, "county"), "project": g(r, "project"), "builder": g(r, "builder"),
              "builder_entity": g(r, "builder_entity"), "stage": stage_word(r), "stage_on_source": g(r, "stage") or g(r, "type"),
              "stage_date": g(r, "entered_stage_on"), "stage_date_basis": "entered_stage_on" if g(r, "entered_stage_on") else "",
+             **{k: g(r, k) for k in P_EXTRA},
              **{k: g(r, k) for k in ("plat_review_on", "bond_on", "plat_recorded_on", "first_lot_deed_on", "lots", "acres", "homes_permitted",
                                      "homes_sold", "style", "site_code", "parcel_apn", "address", "lat", "lon", "land_use", "tract_of_site", "note")}})
     for f, tab in LEAD_TABS:
@@ -139,9 +179,48 @@ def build(date, src=None):
                  "builder_confidence": g(r, "builder_confidence"), "builder_basis": g(r, "builder_basis"), "target_fit": g(r, "target_fit"),
                  "stage": stage_word(r, lead=True), "stage_on_source": g(r, "stage"), "stage_date": g(r, "signal_date"),
                  "stage_date_basis": g(r, "signal_date_basis"), "lots": lots if re.match(r"\d", lots) else "",
-                 "address": g(r, "site_address"), "source_record": g(r, "source"),
+                 "address": g(r, "site_address"), "source_record": g(r, "source"), **{k: g(r, k) for k in LEAD_EXTRA},
                  **{k: g(r, k) for k in ("first_filed", "plan_filed_on", "plan_approved_on", "plat_review_on", "plat_recorded_on",
                                          "builder_land_date", "elementix_url")}})
+    cp = os.path.join(src, "consolidated.csv")
+    C = list(csv.DictReader(open(cp, encoding="utf-8"))) if os.path.exists(cp) else []
+    by_sbp, by_sb, by_apn, by_bp = {}, {}, {}, {}
+    for r in rows:
+        by_bp.setdefault((r["builder"].lower(), slug(r["project"])), []).append(r)
+        if r["parcel_apn"]:
+            by_apn.setdefault((r["parcel_apn"], r["builder"].lower()), []).append(r)
+        if r["site_code"]:
+            by_sbp.setdefault((r["site_code"], r["builder"].lower(), r["project"].lower()), []).append(r)
+            by_sb.setdefault((r["site_code"], r["builder"].lower()), []).append(r)
+    counts["consolidated projects list"], joined = len(C), 0
+    for c in C:
+        ids = [x.strip() for x in (c.get("lead_id") or "").split(";") if x.strip()]
+        hit = [seen[i] for i in ids if i in seen]
+        if not hit:
+            k = (g(c, "site_code"), g(c, "builder").lower())
+            a, b_ = by_sbp.get(k + (g(c, "project").lower(),), []), by_sb.get(k, [])
+            hit = a if len(a) == 1 else b_ if len(b_) == 1 else []
+        if not hit:   # a land parcel by its parcel number, else the builder's only record of that name
+            a = by_apn.get((g(c, "parcel_apn"), g(c, "builder").lower()), []) if g(c, "parcel_apn") else []
+            b_ = by_bp.get((g(c, "builder").lower(), slug(g(c, "project"))), [])
+            hit = a if len(a) == 1 else b_ if len(b_) == 1 else []
+        if not hit:   # on the consolidated list only (e.g. its Dallas rows): a record of its own
+            add({"market_id": (ids[0] if ids else "cons:" + hashlib.md5("|".join(g(c, k).lower() for k in ("county", "project", "builder")).encode()).hexdigest()[:10]),
+                 "record_type": "Lead filing" if not g(c, "site_code") else "Project", "source_tab": "consolidated projects list",
+                 "stage": stage_word(c, lead=not g(c, "site_code")), "stage_on_source": g(c, "stage"),
+                 "stage_date": g(c, "entered_stage_on") or g(c, "signal_date"), "stage_date_basis": g(c, "signal_date_basis"),
+                 "source_record": g(c, "source"), "lots": g(c, "lots") if re.match(r"\d", g(c, "lots")) else "",
+                 **{k: g(c, k) for k in COLS if k in c and k not in ("stage", "lots", "note", "source_tab") and not k.startswith("builders_")},
+                 "note": g(c, "note")})
+            hit = [rows[-1]]
+        else:
+            joined += 1
+        for r in hit:
+            r["on_consolidated"] = "yes"
+            for k in CONS_COLS:
+                v = g(c, k)
+                r[k] = "" if PII.search(v) and "url" not in k else v
+    counts["consolidated joined to a tab record"] = joined
     mp = os.path.join(src, "raw", "meta.json")
     m = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
     return rows, {"date": date, "workbook_copy": os.path.relpath(src, ROOT), "workbook_last_edit": m.get("modifiedTime", ""),
@@ -170,9 +249,6 @@ def write(rows, meta, home=HOME, now=None):
         w.writerows(ch)
     json.dump(dict(meta, built_at=now, changes=len(ch)), open(os.path.join(home, "meta.json"), "w", encoding="utf-8"), indent=1)
     return len(ch)
-
-
-slug = lambda s: re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
 
 
 def lead_match(lead, M, by_sb, by_site, by_bp=None):
@@ -215,8 +291,17 @@ def check(date, home=HOME):
     stored, bad = _read(os.path.join(home, "market.csv")), []
     if len({r["market_id"] for r in stored}) != len(stored):
         bad.append("a market_id repeats in market.csv")
+    rp = os.path.join(sheet_dir(date), "raw", "projects-00.json")
+    raw_n = sum(len(json.load(open(f, encoding="utf-8"))) for f in sorted(glob.glob(rp.replace("-00.json", "-*.json")))) - 1 if os.path.exists(rp) else None
+    if raw_n is not None and raw_n != meta["tab_rows"]["Projects & land"]:
+        bad.append(f"Projects & land: {meta['tab_rows']['Projects & land']} rows read, Keenan's tab copy holds {raw_n}")
     want = meta["tab_rows"]["Projects & land"]
     got = sum(1 for r in stored if r["source_tab"] == "Projects & land")
+    cols = set(stored[0]) if stored else set()
+    for name, have in (("Projects & land", set(projects_tab(sheet_dir(date))[0])),):
+        gone = sorted(c for c in have if c not in cols and c not in ("stage", "entered_stage_on", "builder_type", "excluded"))
+        if gone:
+            bad.append(f"{name} columns not in market.csv: {', '.join(gone)}")
     if got != want:
         bad.append(f"market.csv holds {got} Projects & land records, the tab {want}")
     n = len(ML.diff(stored, rows, date, "", cols=COLS, key="market_id"))
@@ -256,7 +341,18 @@ def self_test():
         rows, meta = build("2026-12-18", t)
         ids = [r["market_id"] for r in rows]
         assert ids[:3] == ["S-1|Acme|Oak", "S-1|Acme|Oak|OAK DEV LLC", "land:Wake:99|Acme"] and len(set(ids)) == 5, ids
-        assert meta["tab_rows"] == {"Projects & land": 3, "held leads": 1, "just new project leads": 2}, meta
+        assert rows[0]["type"] == "Project (subdivided)" and "builders_metros" in rows[0]
+        with open(os.path.join(t, "consolidated.csv"), "w", newline="") as f:   # one row joins Oak's record, one is on this list only
+            csv.writer(f).writerows([["lead_id", "site_code", "builder", "project", "county", "stage", "loan_check", "contact_1_name", "plan_filed_on"],
+                                     ["pi:9", "", "Zed", "Pine", "Wake", "Plan filed", "CLEAR", "Pat Doe", ""],
+                                     ["", "", "Dallas Co", "Elm Park", "Dallas", "Plan filed", "", "", "2026-10-01"]])
+        rows, meta = build("2026-12-18", t)
+        assert meta["tab_rows"] == {"Projects & land": 3, "held leads": 1, "just new project leads": 2, "consolidated projects list": 2,
+                                    "consolidated joined to a tab record": 1}, meta
+        z9, dl = next(r for r in rows if r["market_id"] == "pi:9"), rows[-1]
+        assert z9["loan_check"] == "CLEAR" and z9["on_consolidated"] == "yes" and "Pat Doe" not in str(rows)
+        assert dl["source_tab"] == "consolidated projects list" and dl["builder"] == "Dallas Co" and dl["stage"] == "Plan filed" and len(rows) == 6
+        rows = rows[:5]
         z = next(r for r in rows if r["market_id"] == "pi:9")
         assert z["source_tab"] == "held leads + just new project leads" and z["lots"] == "" and z["metro"] == "Raleigh" and z["stage"] == "Plan filed"
         assert rows[0]["builder_type"] == "regional" and not any(ph in str(v) for r in rows for v in r.values()) and rows[4]["source_record"] == ""
@@ -291,6 +387,10 @@ def main():
         return 1 if bad else 0
     rows, meta = build(a.date)
     n = write(rows, meta)
+    bp = os.path.join(sheet_dir(a.date), "builders.csv")   # the Builders tab whole: 1 row per builder, incl. builders with no project row
+    if os.path.exists(bp):
+        import shutil
+        shutil.copyfile(bp, os.path.join(HOME, "builders.csv"))
     print(f"market_data {a.date}: {len(rows)} records from {meta['workbook_copy']} (workbook last edited {meta['workbook_last_edit']}); "
           f"tabs {meta['tab_rows']}; {n} change rows appended")
     return 0
