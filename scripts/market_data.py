@@ -369,6 +369,36 @@ def check(date, home=HOME):
     return bad, {"records": len(stored), "leads": len(leads), "leads_found": len(leads) - len(miss), "leads_not_found": miss}
 
 
+def emit_sheet(date):
+    """Write the folder the gate run reads (data/sheet-<date>/) from the same stored, door-checked copy this table is
+    built from, so the gates and the Market Data table read one version of the market facts, in one build (Ryan,
+    2026-12-18: "the Gate run then shoulndt happen until the leads get tot he market data table"). The tabs go out in the
+    intake layout (raw/*.json and projects.csv, builders.csv, cell for cell); the pipeline's own import_consolidated.py
+    then writes consolidated.csv from the consolidated tab, unchanged. Returns the folder."""
+    import pull_workbook as PW, subprocess
+    d, meta, tabs = PW.load(date)
+    if not d:
+        raise SystemExit("market_data --emit-sheet: no stored copy of the workbook")
+    out = os.path.join(ROOT, "data", "sheet-" + date)   # the converters write here by date
+    os.makedirs(os.path.join(out, "raw"), exist_ok=True)
+    vals = lambda name: [tabs[name][0]] + tabs[name][1]
+    for f, name in (("projects-00.json", "Projects & land"), ("builders-00.json", "Builders"), ("new-leads-00.json", "just new project leads"),
+                    ("tab-just-new-project-leads.json", "just new project leads"), ("tab-held-leads.json", "held leads")):
+        json.dump(vals(name), open(os.path.join(out, "raw", f), "w", encoding="utf-8"), ensure_ascii=False)
+    mm = os.path.join(HOME, "meta.json")
+    built = json.load(open(mm, encoding="utf-8")).get("built_at", "") if os.path.exists(mm) else ""
+    json.dump({"modifiedTime": meta.get("workbook_last_edit", ""), "pulled_at": built,
+               "source": f"written by scripts/market_data.py --emit-sheet from {os.path.relpath(d, ROOT)} (the Market Data table's own copy; market.csv built {built})"},
+              open(os.path.join(out, "raw", "meta.json"), "w", encoding="utf-8"), indent=1)
+    S = os.path.join(ROOT, "scripts")
+    for f, name in (("projects.csv", "Projects & land"), ("builders.csv", "Builders")):   # the two tabs as CSV, cell for cell
+        with open(os.path.join(out, f), "w", newline="", encoding="utf-8") as fh:
+            csv.writer(fh).writerows(vals(name))
+    subprocess.run([sys.executable, "-I", os.path.join(S, "import_consolidated.py"), "--date", date,
+                    "--tab", os.path.join(d, PW.TABS["consolidated projects list"] + ".csv")], check=True, capture_output=True, cwd=ROOT)
+    return out
+
+
 SCHEMA = os.path.join(ROOT, "schemas", "market_data.schema.json")
 OURS = {"market_id": "the record's id: site code + builder + project, a land parcel's county + parcel number, or Keenan's lead_id",
         "record_type": "Project, Land or Lead filing", "source_tab": "the tab(s) of Keenan's workbook the record came from",
@@ -514,9 +544,13 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--dictionary", action="store_true", help="write the schema file and the data dictionary")
+    ap.add_argument("--emit-sheet", action="store_true", help="write data/sheet-<date>/ (what the gate run reads) from the table's own copy")
     a = ap.parse_args()
     if a.test:
         return self_test()
+    if a.emit_sheet:
+        print("market_data --emit-sheet: " + os.path.relpath(emit_sheet(a.date), ROOT))
+        return 0
     if a.dictionary:
         json.dump(schema(), open(SCHEMA, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print("market_data --dictionary: schemas/market_data.schema.json, " + os.path.relpath(dictionary(), ROOT))

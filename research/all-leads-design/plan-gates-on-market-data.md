@@ -40,3 +40,15 @@ Gate rules do not change. Only what the gates read changes.
 
 Owner of the gate engine: the main trunk. This thread builds on a branch and hands each chunk over.
 Out of scope: gate rules and thresholds; the scraper feed; a database.
+
+## Status, 2026-12-18 (MVP: 4 chunks)
+
+| # | Chunk | Status |
+|---|---|---|
+| 1 | What each gate reads | Done: `gate-input-contract.md`. Three doors, all reading `data/sheet-<date>/` |
+| 2 | Adapter | Done: `python3 -I scripts/market_data.py --emit-sheet --date <d>` writes `data/sheet-<d>/` (projects.csv, builders.csv, consolidated.csv, raw/*.json) from the table's own door-checked copy; gate code untouched. Compared with today's folder in a scratch copy: builders.csv identical; projects.csv identical apart from the 35 rows our pipeline adds later; consolidated.csv same 634 rows x 108 columns, 73 cells differ only in how a number is written (188.0 vs 188) |
+| 3 | Run the gates both ways, list changed leads; named check: do the 18 lot-count leads clear | Next |
+| 4 | Ryan reads the list; switch | — |
+
+Design note: the adapter writes the gate run's files from the same stored copy the table is built from, in the Market Data
+build, not by re-deriving them from market.csv's merged columns. Same facts, same build, nothing lost in translation.
