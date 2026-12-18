@@ -203,7 +203,62 @@ def draft(card, sender, today=None):
     if not name:
         basis.append("No contact first name on record: greeting reads \"Hi there\"")
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
-    return {"kind": k, "label": label, "subject": subject.strip(), "body": body, "basis": basis}
+    d = {"kind": k, "label": label, "subject": subject.strip(), "body": body, "basis": basis}
+    ctx = {"name": name or "there", "project": project, "filing": filing, "stage": kind_stage, "comp": comp,
+           "touch": touch, "recent": bool(touch) and (today - datetime.date.fromisoformat(touch)).days <= 45, "sender": sender}
+    d["choices"] = {"A": {"name": "Detailed", "subject": d["subject"], "body": body},
+                    "B": dict(name="Concise", **_concise(k, ctx)), "C": dict(name="Warm", **_warm(k, ctx))}
+    return d
+
+
+def _cap(s):
+    return s[:1].upper() + s[1:]
+
+
+def _concise(k, x):
+    """B) Concise (Ryan, 2026-12-18): the same step in two or three short lines."""
+    n, p, s = x["name"], x["project"], x["sender"]
+    if k == "e1":
+        lead = f"Saw the {x['filing']} for {p}. Congrats." if x["filing"] else f"Reaching out about {p}."
+        body = f"Hi {n},\n\n{lead} If funding the homes is on your list, worth a quick call?\n\n{s}"
+        return {"subject": _cap(p), "body": body}
+    if k == "e2":
+        idea = ("One facility can sit across all the lots, so a start isn't waiting on a new loan." if x["stage"] == "plat"
+                else "Land, development and construction can sit in one loan instead of three.")
+        return {"subject": f"One idea for {p}", "body": f"Hi {n},\n\nOne idea for {p}: {idea} Worth a quick call?\n\n{s}"}
+    if k == "e3":
+        return {"subject": f"{_cap(p)}: now or later?",
+                "body": f"Hi {n},\n\nIs funding {p} worth a conversation now, later, or not at all? One word is plenty.\n\n{s}"}
+    return {"subject": f"{_cap(p)}: checking in",
+            "body": f"Hi {n},\n\nWhere do things stand on funding {p}? Glad to take a fresh look.\n\n{s}"}
+
+
+def _warm(k, x):
+    """C) Warm (Ryan, 2026-12-18): relationship first, the same facts, no pressure."""
+    n, p, s, comp = x["name"], x["project"], x["sender"], x["comp"]
+    when = _month(x["touch"])
+    if k == "e1":
+        hello = (f"It's been a while since we were last in touch in {when}, and I hope the year has been good to you. " if when else "")
+        lead = (f"Congratulations on the {x['filing']} for {p}; that's a real milestone." if x["filing"]
+                else f"I came across {p} and wanted to say hello.")
+        deal = f" {comp}" if comp else ""
+        body = (f"Hi {n},\n\n{hello}{lead}{deal}\n\nI'd enjoy hearing how {p} is shaping up and how you're thinking about funding "
+                f"the homes. Is there a good time for a quick call?\n\nAll the best,\n{s}")
+        return {"subject": f"Congrats on {p}" if x["filing"] else _cap(p), "body": body}
+    if k == "e2":
+        body = (f"Hi {n},\n\nHope the work at {p} is moving along well. I know this stretch gets busy, so no pressure at all.\n\n"
+                "If it would help to talk through how the financing could come together, I'm glad to make that easy. "
+                f"Who on your side usually handles that conversation?\n\nThanks,\n{s}")
+        return {"subject": f"Thinking of {p}", "body": body}
+    if k == "e3":
+        body = (f"Hi {n},\n\nI don't want to crowd your inbox, so this is my last note for now. Wishing you the very best with {p}.\n\n"
+                "If financing ever comes up, or there's a better time or a better person to talk to, just tell me and I'll work "
+                f"around you.\n\nAll the best,\n{s}")
+        return {"subject": f"Wishing you well with {p}", "body": body}
+    lead = ("It was good to talk recently" if x["recent"] else f"It was good to talk in {when}" if when else "I've been thinking about our conversation")
+    body = (f"Hi {n},\n\n{lead} about {p}, and I wanted to see how things are moving. Where do things stand on funding? "
+            f"Happy to take a fresh look whenever it helps.\n\nAll the best,\n{s}")
+    return {"subject": f"Following up on {p}", "body": body}
 
 
 def _allowed_numbers(card, sender):
@@ -256,14 +311,27 @@ def for_card(card, sender, today, over=None):
     if not d:
         return None
     o = (over or {}).get(card.get("key") or "")
-    if o and o.get("body"):
-        cand = dict(d, subject=o.get("subject") or d["subject"], body=o["body"], basis=d["basis"] + ["Rewritten in your voice by Outreach Prep"])
-        if not check(cand, card, sender, source="agent"):
-            return cand
-    probs = check(d, card, sender)
-    if probs:
-        return dict(d, body="", subject="", basis=d["basis"] + ["Not shown: " + "; ".join(probs)])
-    return d
+    if o and o.get("body"):   # a rewrite with no choices replaces A
+        o = dict(o, choices={"A": {"subject": o.get("subject"), "body": o["body"]}})
+    ch, notes = {}, []
+    for c in ("A", "B", "C"):
+        base = d["choices"][c]
+        ov = ((o or {}).get("choices") or {}).get(c) or {}
+        if ov.get("body"):
+            cand = {"kind": d["kind"], "subject": ov.get("subject") or base["subject"], "body": ov["body"]}
+            if not check(cand, card, sender, source="agent"):
+                ch[c] = dict(base, subject=cand["subject"], body=cand["body"], rewritten=True)
+                notes.append(f"{c} rewritten in your voice by Outreach Prep")
+                continue
+        probs = check(dict(base, kind=d["kind"]), card, sender)
+        if probs:
+            notes.append(f"{c} not shown: " + "; ".join(probs))
+        else:
+            ch[c] = base
+    first = next((ch[c] for c in ("A", "B", "C") if c in ch), None)
+    if not first:
+        return dict(d, body="", subject="", choices={}, basis=d["basis"] + notes)
+    return dict(d, subject=first["subject"], body=first["body"], choices=ch, basis=d["basis"] + notes)
 
 
 def _cards(path):
@@ -304,11 +372,15 @@ def self_test():
     assert "Rewritten" not in " ".join(for_card(base, "Mike", today, bad)["basis"])
     good = {"S-1|Test Homes": {"key": "S-1|Test Homes", "subject": "Maple Ridge", "body": "Hi Dana,\n\nSaw the plat on Maple Ridge. Worth a call?\n\nMike"}}
     assert for_card(base, "Mike", today, good)["body"].startswith("Hi Dana,\n\nSaw the plat")
+    for kk, card_ in (("e1", base), ("e2", dict(base, loop={"emails": 1})), ("e3", dict(base, loop={"emails": 3})), ("checkin", eng), ("e1", plan)):
+        fc = for_card(card_, "Mike", today)
+        assert set(fc["choices"]) == {"A", "B", "C"} and fc["kind"] == kk, (kk, fc["basis"])
+        assert len(fc["choices"]["B"]["body"].split()) < len(fc["choices"]["A"]["body"].split()), kk
     ph, em = "704" + "-555-" + "0100", "a" + "@" + "example.com"   # built at run time: the git sync hook tokenizes literals
     assert "a phone number or email address is in the text" in check({"kind": "e2", "subject": "x", "body": "Call " + ph}, base)
     assert "a phone number or email address is in the text" in check({"kind": "e2", "subject": "x", "body": "Write " + em}, base)
     assert "a rate or term promise" in check({"kind": "e2", "subject": "x", "body": "at 6% rate"}, base)
-    print("email_drafts self-test: 16 passed")
+    print("email_drafts self-test: 21 passed")
 
 
 if __name__ == "__main__":

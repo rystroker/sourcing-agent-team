@@ -46,7 +46,8 @@ when that scope returns.
    them), rewrite each draft in that rep's voice: same facts, same step, shorter if anything. Use only facts on the card
    (project, filing, last time in touch, the similar Avenue One deal's `say` line). Never mortgage data, a rate, a term,
    a number not on the card, or the words Rough, Loop, Corral, Control.
-3. Write `runs/<today>/email-drafts.json`: `{"drafts": [{"key": <card key>, "rep": "mike", "subject": ..., "body": ...}]}`.
+3. Write `runs/<today>/email-drafts.json`: `{"drafts": [{"key": <card key>, "rep": "mike", "choices": {"A": {"subject": ..., "body": ...},
+   "B": {...}, "C": {...}}}]}` (A Detailed, B Concise, C Warm; Ryan, 2026-12-18). A choice you leave out keeps the code version.
    The call-sheet build uses a rewrite only when `email_drafts.check()` passes; otherwise the code draft stands. Say in
    your Check line how many rewrites passed.
 4. No examples on file yet: do nothing and say so in one line. The code drafts are shown as they are.
