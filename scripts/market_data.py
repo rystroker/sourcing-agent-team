@@ -7,7 +7,8 @@ Three files in data/market-data/:
   market.csv   one row per project, land parcel or lead filing on Keenan's workbook, keyed by market_id
   changes.csv  append-only: one row per record added, removed or field changed (never rewritten)
   meta.json    which copy of the workbook was read, its last edit time, the row counts per tab
-  builders.csv the Builders tab whole (one row per builder; a builder with no project row is only here)
+  builders-without-projects.csv  only the Builders tab rows whose builder has no record in market.csv; a builder
+               with a matching project is never in it (its builder columns ride on its records)
   definitions.csv  Keenan's Definitions tab as pulled (saved by the agent that pulls it; text, not records)
 
 Read from the newest dated copy of the workbook (data/sheet-<date>/): the Projects & land tab, the Builders tab (joined
@@ -227,6 +228,27 @@ def build(date, src=None):
                   "records": len(rows), "tab_rows": counts}
 
 
+def builders_without_projects(rows, src, home=HOME):
+    """Write builders-without-projects.csv: the Builders tab rows whose builder has no record in the table. A builder with a
+    matching project is never here: its builder columns already ride on each of its records (Ryan, 2026-12-18: "there should
+    be no builders in this file if there are projects matching them"). Returns the number written."""
+    bp = os.path.join(src, "builders.csv")
+    if not os.path.exists(bp):
+        return 0
+    have = {r["builder"].lower() for r in rows}
+    B = list(csv.DictReader(open(bp, encoding="utf-8")))
+    out = [b for b in B if norm(b.get("builder")).lower() not in have]
+    os.makedirs(home, exist_ok=True)
+    with open(os.path.join(home, "builders-without-projects.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, list(B[0]) if B else ["builder"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(out)
+    old = os.path.join(home, "builders.csv")
+    if os.path.exists(old):
+        os.remove(old)
+    return len(out)
+
+
 def _read(path):
     return list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []
 
@@ -357,6 +379,9 @@ def self_test():
         assert z["source_tab"] == "held leads + just new project leads" and z["lots"] == "" and z["metro"] == "Raleigh" and z["stage"] == "Plan filed"
         assert rows[0]["builder_type"] == "regional" and not any(ph in str(v) for r in rows for v in r.values()) and rows[4]["source_record"] == ""
         ok += 1
+        with open(os.path.join(t, "builders.csv"), "a", newline="") as f:
+            csv.writer(f).writerow(["Lonely Homes", "local", "left out"])
+        assert builders_without_projects(rows, t, t) == 1 and [b["builder"] for b in _read(os.path.join(t, "builders-without-projects.csv"))] == ["Lonely Homes"]
         assert write(rows, meta, t, "t1") == 5 and write(rows, meta, t, "t2") == 0
         rows[0]["lots"] = "14"
         assert write(rows, meta, t, "t3") == 1 and _read(os.path.join(t, "changes.csv"))[-1]["old"] == "12"
@@ -387,10 +412,8 @@ def main():
         return 1 if bad else 0
     rows, meta = build(a.date)
     n = write(rows, meta)
-    bp = os.path.join(sheet_dir(a.date), "builders.csv")   # the Builders tab whole: 1 row per builder, incl. builders with no project row
-    if os.path.exists(bp):
-        import shutil
-        shutil.copyfile(bp, os.path.join(HOME, "builders.csv"))
+    k = builders_without_projects(rows, sheet_dir(a.date))
+
     print(f"market_data {a.date}: {len(rows)} records from {meta['workbook_copy']} (workbook last edited {meta['workbook_last_edit']}); "
           f"tabs {meta['tab_rows']}; {n} change rows appended")
     return 0
