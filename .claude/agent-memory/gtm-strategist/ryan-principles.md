@@ -2542,3 +2542,4 @@ rep screens; fixes go to a branch for the main trunk to merge (D-060).
 ## 2026-12-18 — Format publish run by the main trunk
 - Routines the trunk creates can't reach the repo, and the trunk can't start Ryan's own Format Publish routine (trig_01QuafQ4dAqHvwtXdQpquRYM, http_api). Asked A (Ryan clicks Run) / B (trunk runs it). Ryan: "If I choose B - then going forward I'll be able to publish any format changes that are main, correct?" → yes, with the data proof and freshness limit → "b".
 - Became: D-078. "format" → the trunk runs format-publish.md itself.
+- Ryan (2026-12-18): "change the 2 hours old restraint" → D-079: no age limit for a format publish within the day; the data-match proof is the guard; tool_guard passes the exact proven file.
