@@ -25,6 +25,10 @@
   {
    "id": "D-028",
    "line": "Agents may change the owner field (only) of an existing company, contact or Lead, through Ryan's access and on his yes, logged in data/hubspot-writes.csv; every other field of a Lead stays create-only (.claude/guardrails.json owner_update_types) (D-028)"
+  },
+  {
+   "id": "D-075",
+   "line": "Every project released to the Allocation Pool gets its HubSpot Lead at release (D-002), even when its filing date is missing or only estimated: filing_date is then left blank (the field carries no label) and filing_to_mention says 'plat recorded around <Month YYYY> (est.)' or 'filing date not on record' (ground rule 4). Only a project with no stage (no track) or already building gets no Lead (D-075)"
   }
  ],
  "reps": [
@@ -115,6 +119,10 @@
   {
    "id": "D-035",
    "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank), then the Allocation Pool. A lead enters the Pool only when HubSpot holds all three (read back). Agents create the missing ones for every lead headed to the Pool, whether its contact was paid for in Elementix or came from Keenan's tab (widens ground rule 2). Until then the lead waits on the Signal Radar in 'Needs HubSpot' with what is missing and who fixes it; a possible duplicate waits there for Ryan's link-or-new call (D-035)"
+  },
+  {
+   "id": "D-075",
+   "line": "Every project released to the Allocation Pool gets its HubSpot Lead at release (D-002), even when its filing date is missing or only estimated: filing_date is then left blank (the field carries no label) and filing_to_mention says 'plat recorded around <Month YYYY> (est.)' or 'filing date not on record' (ground rule 4). Only a project with no stage (no track) or already building gets no Lead (D-075)"
   }
  ],
  "all": [
@@ -401,6 +409,10 @@
   {
    "id": "D-074",
    "line": "Every lead-status page is rebuilt from the funnel ledger and published in the same run as the apps; none is published by hand (D-074)"
+  },
+  {
+   "id": "D-075",
+   "line": "Every project released to the Allocation Pool gets its HubSpot Lead at release (D-002), even when its filing date is missing or only estimated: filing_date is then left blank (the field carries no label) and filing_to_mention says 'plat recorded around <Month YYYY> (est.)' or 'filing date not on record' (ground rule 4). Only a project with no stage (no track) or already building gets no Lead (D-075)"
   }
  ]
 }

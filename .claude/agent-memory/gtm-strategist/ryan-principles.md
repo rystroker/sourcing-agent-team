@@ -2503,3 +2503,7 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 ## 2026-12-17: Signal Explorer reads today's data and shows the research (held-triage thread)
 - Ryan: "but the Signal Explorer has not updated". Options A rebuild header + All Builders from today's sheet / B show the research on each row / C both. Ryan: "C".
 - Became: the Explorer's header and All Builders read the newest copy of Keenan's sheet (data/sheet-<d>/projects.csv, builders.csv; subdivided projects only inside rules lot_band), labelled with the sheet's last edit date, not the 24 Nov export. Held rows show a "Research found" column and the All Leads record a "Research found" line (scripts/research_view.py: Elementix results + web lookups, read only). Presentation only; no gate or rule changed.
+## 2026-12-18 — Lead at release, even with an estimated date (main trunk)
+- Release of GFO Home (Lariat Secs) and Garman (Tupelo Junction South Ph3) stopped: the Lead plan for Projects & land rows had no filing date and the wrong track. Fixed (hubspot_sync project_filing). Garman's only plat date is an estimate; asked A hold / B write the estimate.
+- Ryan: "a HubSpot lead should be created once the lead becomes an opportunity, when it's released to the Allocation Pool".
+- Became: D-075. The Lead is written at release; an estimated date goes only in filing_to_mention "(est.)", filing_date blank.
