@@ -6,6 +6,8 @@ HubSpot. A change that only moves pixels or words does not need that: this run r
 page with main's new code **on the data the last full refresh committed for today**, proves only presentation changed,
 and publishes.
 
+**Who runs it (Ryan, 2026-12-18, "b"; D-078):** the main trunk thread runs this runbook itself when Ryan says "format", because routines the trunk creates cannot reach the repo and it cannot start routines Ryan creates. Same lock, same data proof, same publish log; the Format Publish routine (trig_01QuafQ4dAqHvwtXdQpquRYM) stays for Ryan to click if he prefers.
+
 **Which run (Ryan, 2026-12-18: "I'll say "format" and/or "data" to clarify - If you need clarity, you can always ask me"):**
 
 | Ryan says | Run |

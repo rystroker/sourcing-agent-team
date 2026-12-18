@@ -2539,3 +2539,6 @@ rep screens; fixes go to a branch for the main trunk to merge (D-060).
 - Ryan: "When I adjust a format, I don't need to refresh everything". Asked: "Should I add a format publish for layout-only changes?" Ryan: "a".
 - Ryan: "I'll say "format" and/or "data" to clarify - If you need clarity, you can always ask me".
 - Became: D-077 (numbered at merge). On-demand "Format publish" run (.claude/skills/daily/format-publish.md, scripts/format_publish.py): same run_queue lock (kind format), no HubSpot/Elementix/Sheets call, rebuilds GTM, Reps and Lead gates with main's code from the last full refresh's committed files; publishes only when each page's data print equals the live page's and no data file moved, else "needs a full refresh: <page> data differs". Refused past 2.5 h or another day. "format" = Format publish; "data" or both = Data refresh; neither = the trunk asks him.
+## 2026-12-18 — Format publish run by the main trunk
+- Routines the trunk creates can't reach the repo, and the trunk can't start Ryan's own Format Publish routine (trig_01QuafQ4dAqHvwtXdQpquRYM, http_api). Asked A (Ryan clicks Run) / B (trunk runs it). Ryan: "If I choose B - then going forward I'll be able to publish any format changes that are main, correct?" → yes, with the data proof and freshness limit → "b".
+- Became: D-078. "format" → the trunk runs format-publish.md itself.
