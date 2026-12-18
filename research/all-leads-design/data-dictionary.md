@@ -1,135 +1,225 @@
-# All Leads: data dictionary, by column (proposal, 2026-12-18)
-
-One row = one lead on the Project Ledger (D-067). Every column sorts; default **Filed, newest first** (Ryan, 2026-12-18).
-Counts are today's: Status and Source from the ledger list (909 leads); Stage, Market, Lots, Filed from the Signal Explorer
-file (894 rows); Furthest gate from the gate run (799 leads). The build makes all of them read the same 909.
+# Master leads table: data dictionary (verified against `data/master-leads/leads.csv`, 2026-12-18)
+Generated from the table itself: **909 leads, 20 columns**, key `lead_id` (909 unique). Blank = not on record / not run.
+History: `data/master-leads/changes.csv` (append-only): `recorded_at, date, lead_id, field, old, new, by`.
 
 ---
+## 1. lead_id
+**Source:** Project Ledger (`data/events/funnel.csv`): the ledger's own id for the lead. `pi:` = Radar lead, `pl:` = Projects & land row, `cl:` = Call List row.
 
-## 1. Builder
-**Source:** Project Ledger (`data/events/funnel.csv`), which takes the `builder` column from Keenan's sheet (lead tabs, Projects & land).
+**Filled:** 909 of 909
 
-**Output:** the builder's name, e.g. `CEDA Investments LLC`.
-Sorts A→Z.
+**Example:** `pi:1451101`
 
-## 2. Project
-**Source:** Project Ledger, which takes `project` + `site_code` from Keenan's sheet.
+## 2. builder
+**Source:** Project Ledger, which takes Keenan's `builder` column.
 
-**Output:** the project name, e.g. `White Oak Terrace Estates replat no 1`.
-Sorts A→Z.
+**Filled:** 848 of 909 · blank 61
 
-## 3. Market
-**Source:** Keenan's sheet, `metro` column: the Radar lead tab for Radar leads, the Projects & land tab for the rest (Call List rows carry the same column through the master ranking).
+**Example:** `Almont Homes`
 
-**Options (5):**
+## 3. builder_id
+**Source:** Our builder registry id (one per builder, so two spellings join).
 
-| Market | Leads |
+**Filled:** 848 of 909 · blank 61
+
+**Example:** `B5b485a73`
+
+## 4. project
+**Source:** Project Ledger, which takes Keenan's `project` name.
+
+**Filled:** 905 of 909 · blank 4
+
+**Example:** `Sierra Lake`
+
+## 5. site_code
+**Source:** Keenan's sheet, `site_code`.
+
+**Filled:** 887 of 909 · blank 22
+
+**Example:** `S-13117-00016`
+
+## 6. market
+**Source:** Keenan's sheet, `metro` (Radar lead tab or Projects & land tab).
+
+**Filled:** 909 of 909
+
+| Option | Leads |
 |---|---|
-| Houston | 305 |
-| Raleigh | 264 |
-| Charlotte | 238 |
-| Atlanta | 45 |
+| Houston | 309 |
+| Raleigh | 269 |
+| Charlotte | 239 |
+| Atlanta | 50 |
 | Austin | 42 |
+| **Total** | **909** |
 
-## 4. Lots
-**Source:** Keenan's sheet, `lots` column (Radar lead tab or Projects & land; Call List uses its `units`). Keenan reads it from the plat or plan.
+## 7. county
+**Source:** Keenan's sheet, `county`.
 
-**Output:** a number, e.g. `42`, or `not on record` (141 today). Sorts high→low; "not on record" last.
+**Filled:** 686 of 909 · blank 223
 
-## 5. Stage
-**Source:** Keenan's sheet: the Radar lead's `window`, or the Projects & land `stage` + `plat_recorded_on` date; mapped to the 8 words below by code (`ledger_view`, at build).
+**Example:** `Forsyth`
 
-**Options (8, in order of the land's progress):**
+## 8. lots
+**Source:** Keenan's sheet, `lots` (Call List: `units`); Keenan reads it from the plat or plan.
 
-| Stage | Loan it points to (tooltip) | Leads |
-|---|---|---|
-| Land | none yet | 22 |
-| Plan filed | land development loan coming | 222 |
-| Plan approved | AD&C loan now | 127 |
-| Plat in review | construction loan next | 39 |
-| Plat recorded | construction loan now | 303 |
-| Building | — (Timely holds it) | 131 |
-| Stalled | — | 29 |
-| Sold / built out | — | 21 |
+**Filled:** 766 of 909 · blank 143
 
-Replaces 12 mixed labels today ("plat recorded", "Plat recorded, in the window: …", "Project (subdivided)" …).
-Sorts by the order above.
+**Example:** `212`
 
-## 6. Filed
-**Source:** Keenan's sheet: the Radar lead's filing `date` (plat, plan or deed), or Projects & land `entered_stage_on`. An "est." date = first filing + the county median for that step (ground rule 4).
+## 9. stage
+**Source:** Keenan's sheet: the Radar lead's `window`, or Projects & land `stage` + `plat_recorded_on`; mapped to 8 words by `master_leads.stage_word`.
 
-**Output (3 forms):**
+**Filled:** 909 of 909
 
-| Form | Example | Leads |
-|---|---|---|
-| a date on record | `2026-10-14` | 626 with a date |
-| an estimate | `2026-10-14 est.` (grey; hover shows the basis) | (inside the 626) |
-| none | `not on record` | 268 |
-
-**Default sort:** newest first; an estimate sorts by its date; "not on record" last.
-
-## 7. Furthest gate
-**Source:** the gate engine's run (`runs/<date>/gates.json`), recorded per lead in the Project Ledger. Each gate's own evidence comes from Keenan's sheet, Elementix (builder, loan, parcel), web lookups and HubSpot.
-
-**Output:** `<step> · <result>`: the last step the lead reached (Ryan, 2026-12-18).
-
-| Group | Options | Leads |
-|---|---|---|
-| Free gates (run order) | Company named · held | 58 |
-| | Address · held | 55 |
-| | Timely · held | 502 |
-| | Homebuilder · held | 134 |
-| | Project · held | 30 |
-| | Not financed · held / flagged | 0 held |
-| | Owns the land · held / flagged | 0 held |
-| Waiting on data | `<gate> · waiting` (a check not run yet) | 7 |
-| After the gates | Contact on file · needed | 0 |
-| | Paid lookup · found / none | 0 |
-| | Your approval · waiting | 0 |
-| | HubSpot · needed | 2 |
-| | Pool | 2 |
-| With a rep | Rep (Ben) / Rep (Mike) | 9 in the gate run; 110 rep rows join at build |
-
-Sorts by run order (Company named first, Rep last).
-
-## 8. Status
-**Source:** Project Ledger (`ledger_view.lead_status`): the lead's step, plus HubSpot company owner for the "With a rep" groups.
-
-**Options (where it stands today; words from the ledger):**
-
-| Group | Status | Leads |
-|---|---|---|
-| Held | Held: Timely | 413 |
-| | Held: Homebuilder | 128 |
-| | Held: Company named | 58 |
-| | Held: Address | 31 |
-| | Held: Project | 28 |
-| Waiting | Waiting on data | 7 |
-| Next steps | Ready for your approval | 0 |
-| | Needs contact | 0 |
-| | Needs HubSpot | 2 |
-| | In the Pool | 2 |
-| With a rep now | With Ben now | 80 |
-| | With Mike now | 71 |
-| With a rep before | With a rep before (Ben) | 58 |
-| | With a rep before (Mike) | 24 |
-| | With a rep before (rep not on record) | 5 |
-| | With a rep before (rep has left) | 2 |
-| **Total** | | **909** |
-
-Gate names shown without numbers if Ryan picks Q2 = A.
-
----
-
-## Filter only (not a column)
-
-| Filter | Options |
+| Option | Leads |
 |---|---|
-| Source | Radar 381 · Projects & land 267 · Call List 223 · Radar + Call List 38 |
-| Intel | has loan check · has Elementix result · has web lookup · has rep Quick check · none |
-| Search | builder, project, site code |
+| Land | 22 |
+| Plan filed | 227 |
+| Plan approved | 127 |
+| Plat in review | 39 |
+| Plat recorded | 313 |
+| Building | 131 |
+| Stalled | 29 |
+| Sold / built out | 21 |
+| **Total** | **909** |
 
-## Under each row (opens with ▸)
+## 10. stage_on_source
+**Source:** The label exactly as the source file carries it, kept for audit.
 
-Where it stands · Gate path · Project · Builder · Land/parcel · Financing intel (D-032) · Contact readiness (no phone or
-email) · Rep & HubSpot · Research history · Ledger history. Every line = fact · source · date.
+**Filled:** 909 of 909
+
+| Option | Leads |
+|---|---|
+| Project (subdivided) | 240 |
+| plat recorded | 212 |
+| Plan filed: land development loan coming | 183 |
+| Plan approved: AD&C loan now | 127 |
+| Plat recorded, in the window: construction loan now | 41 |
+| Plat in review: construction loan next | 39 |
+| Builder land (not subdivided) | 22 |
+| Plat recorded, past the window | 17 |
+| plan filed | 11 |
+| Plat recorded (window not graded by Keenan) | 8 |
+| Project (plan filed) | 5 |
+| Plat recorded, window not open yet | 4 |
+| **Total** | **909** |
+
+## 11. filed
+**Source:** Keenan's sheet: the Radar lead's filing `date`, or Projects & land `entered_stage_on`.
+
+**Filled:** 641 of 909 · blank 268
+
+**Example:** `2026-09-01`
+
+## 12. furthest_gate
+**Source:** Gate run (`runs/<date>/gates.json`) as recorded in the Project Ledger; rep groups from the ledger's allocation.
+
+**Filled:** 909 of 909
+
+| Option | Leads |
+|---|---|
+| Timely · held | 413 |
+| Homebuilder · held | 128 |
+| Rep before | 89 |
+| Rep (Ben) | 80 |
+| Rep (Mike) | 71 |
+| Company named · held | 58 |
+| Address · held | 31 |
+| Project · held | 28 |
+| Homebuilder · waiting | 6 |
+| Pool | 2 |
+| HubSpot · needed | 2 |
+| Owns the land · waiting | 1 |
+| **Total** | **909** |
+
+## 13. status
+**Source:** Project Ledger (`ledger_view.lead_status`).
+
+**Filled:** 909 of 909
+
+| Option | Leads |
+|---|---|
+| Held: 1 Timely | 413 |
+| Held: 2 Homebuilder | 128 |
+| With Ben now | 80 |
+| With Mike now | 71 |
+| Held: Company named | 58 |
+| With a rep before (Ben) | 58 |
+| Held: Address | 31 |
+| Held: 3 Project | 28 |
+| With a rep before (Mike) | 24 |
+| Waiting on data | 7 |
+| With a rep before (rep not on record) | 5 |
+| With a rep before (rep has left) | 2 |
+| In the Pool | 2 |
+| Needs HubSpot | 2 |
+| **Total** | **909** |
+
+## 14. status_group
+**Source:** Project Ledger: the group the status belongs to.
+
+**Filled:** 909 of 909
+
+| Option | Leads |
+|---|---|
+| held | 658 |
+| with a rep now | 151 |
+| with a rep before | 89 |
+| waiting | 7 |
+| pool | 2 |
+| needs | 2 |
+| **Total** | **909** |
+
+## 15. rep
+**Source:** Project Ledger allocation / HubSpot company owner.
+
+**Filled:** 233 of 909 · blank 676
+
+| Option | Leads |
+|---|---|
+| (blank) | 676 |
+| Ben | 138 |
+| Mike | 95 |
+| **Total** | **909** |
+
+## 16. loan_check
+**Source:** Gate run, Not financed gate: the loan screen's result (Elementix mortgages). D-032: never ranks, never an opener.
+
+**Filled:** 770 of 909 · blank 139
+
+**Example:** `loan check CLEAR`
+
+## 17. elementix
+**Source:** Elementix held research (`runs/*/dryruns/held-research/elementix-*-results.csv`), newest run.
+
+**Filled:** 404 of 909 · blank 505
+
+**Example:** `Elementix: not found (Entity-level only (no site). Props acquired since 2023: 0; owned now: 0; sold since 2023`
+
+## 18. web
+**Source:** Web lookups (`data/registry/web-lookups.csv`), newest per builder.
+
+**Filled:** 268 of 909 · blank 641
+
+**Example:** `Web (2026-12-17): site not confirmed; builder not confirmed`
+
+## 19. hubspot_company_id
+**Source:** HubSpot company matched to the builder (id only; contacts stay in HubSpot).
+
+**Filled:** 455 of 909 · blank 454
+
+**Example:** `31416043383`
+
+## 20. sources
+**Source:** Which input the row came from, kept for audit (not a viewer column).
+
+**Filled:** 909 of 909
+
+| Option | Leads |
+|---|---|
+| Radar | 381 |
+| Projects & land | 267 |
+| Call List | 223 |
+| Radar + Call List | 38 |
+| **Total** | **909** |
+
