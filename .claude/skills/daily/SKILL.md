@@ -11,8 +11,9 @@ Run the morning cycle for today as described in your "Every morning" section, st
 with step zero (`python3 -I lib/jev_decide.py --doctor --date <today>`) and ending with
 the daily dashboard and `usage.md`. Prefer the workflow script `.claude/workflows/daily.js`
 once it is marked ready in README.md; until then run the specialists yourself in the stated
-order (Skip Tracing stays on hold until its process is in `CLAUDE.md`; Outreach Prep is skipped while
-`rules/workers.json` has `outreach_prep.paused` true: no briefs, no Gmail drafts, one line in Blocked / flagged). After the
+order (Skip Tracing stays on hold until its process is in `CLAUDE.md`; Outreach Prep runs only within
+`rules/workers.json` `outreach_prep.scope`: since 2026-12-18 that is `call_sheet_drafts` (the suggested email under "Log a
+call", built with the call sheets by `scripts/email_drafts.py`); no briefs, no Gmail drafts). After the
 specialists, run your scripts first (`scripts/strategist_status.py`,
 `strategist_conversion.py`, `strategist_dryrun.py` per rule row, `refute.py`,
 `strategist_usage.py`; the table in your agent file) and spend Fable only on the Strategist
@@ -223,7 +224,7 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    day's file), then `python3 -I scripts/make_launch_sheets.py --date <today>` (the allocation board on the newest sheet,
    charted at today, each rep's Rough shown as their picks; writes `runs/<today>/launch/`), then
    `python3 -I scripts/check_picks.py --date <today>` (Ryan, 2026-12-02: the board's picks and the call sheets "always need to
-   be aligned"; a difference exits 1 and leads **Blocked / flagged**, and the board is not republished), then, unless `rules/workers.json` has `outreach_prep.paused` true, `python3 -I scripts/brief_facts.py
+   be aligned"; a difference exits 1 and leads **Blocked / flagged**, and the board is not republished), then, unless `rules/workers.json` has `outreach_prep.paused` true or "briefs" is not in `outreach_prep.scope`, `python3 -I scripts/brief_facts.py
    --sheet runs/<today>/call-sheets/ben.html --sheet runs/<today>/call-sheets/mike.html --out runs/<today>/briefs --rough
    runs/<today>/rough-state.json` (the briefs re-rendered
    from the rebuilt sheets; a builder added today gets its first-email draft from Outreach Prep on the next run). A line

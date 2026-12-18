@@ -123,6 +123,19 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 #list{background:none;border:0;border-radius:0;overflow:visible;max-height:none;position:static}
 .cs-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
 .cs-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 12px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
+/* Suggested email (Ryan, 2026-12-18: "add a like suggested outreach email right below like log a call"; then "3 different
+   choices A) detailed, B) concise and C) warm", subject and body editable, no bullet points) */
+.dbox{margin:0 0 12px;padding:8px 14px;border:1px solid var(--k-border-2);border-radius:10px;background:var(--k-surface);font:400 14px var(--k-f-body);color:var(--k-text)}
+.dbox .cb-hd{justify-content:space-between;flex-wrap:nowrap;align-items:center}.dbox .db-l{flex:1 1 auto}.dbox.open .cb-hd{margin:0 0 8px}.db-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.db-seg{flex:0 0 auto;display:inline-flex;border:1px solid var(--k-border-2);border-radius:8px;overflow:hidden;margin-left:auto}
+.db-ch{white-space:nowrap;font:600 13px var(--k-f-body);background:var(--k-surface);color:var(--k-text-2);border:0;padding:0 12px;min-height:34px;cursor:pointer}
+.db-ch+.db-ch{border-left:1px solid var(--k-border-2)}.db-ch[aria-pressed=true]{background:#0073E6;color:#FFFFFF}.db-ch:focus-visible{outline:2px solid #0073E6;outline-offset:-2px}
+.db-f{display:block;margin:0 0 4px;font:600 12px var(--k-f-body);color:var(--k-text-2);text-transform:uppercase;letter-spacing:.04em}
+.db-subj,.db-body{display:block;width:100%;box-sizing:border-box;font:400 15px/1.5 var(--k-f-body);color:var(--k-text);background:var(--k-surface);border:1px solid var(--k-border-2);border-radius:8px;padding:8px 12px}
+.db-subj{font-weight:600;margin:0 0 10px}.db-body{resize:vertical;margin:0 0 10px;min-height:180px;field-sizing:content}
+.db-subj:focus,.db-body:focus{outline:2px solid #0073E6;outline-offset:0;border-color:#0073E6}
+@media (max-width:560px){.dbox .cb-hd{flex-wrap:wrap}.db-seg{margin-left:0;width:100%}.db-ch{flex:1;padding:0 6px}}
+.db-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.db-st{color:#067647;font-weight:700}.db-ed{color:#B54708;font-weight:600}
 .callbar{margin:0 0 12px;padding:8px 14px;border:1px solid var(--k-border-2);border-radius:10px;background:var(--k-surface);font:400 14px var(--k-f-body);color:var(--k-text)}
 .cb-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}.callbar.open .cb-hd{margin:0 0 4px}.cb-tog{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;cursor:pointer;color:var(--k-text)}.cb-chev{font-size:14px;color:#0073E6;width:14px}.cb-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cbw{font:600 14px var(--k-f-body);min-height:38px;border:1.5px solid var(--k-border-2);border-radius:999px;padding:6px 14px;background:var(--k-surface);color:var(--k-text);cursor:pointer}.cbw:hover{border-color:#0073E6}.cbw[aria-pressed=true]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.cb-st:empty{display:none}.cb-hint{margin:8px 0 0;font:400 13px var(--k-f-body)}.cb-hd b{font:700 16px var(--k-f-body)}.cb-hd small{font:400 13px var(--k-f-body);color:var(--k-text-2)}
 .cb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -144,6 +157,13 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 @media (prefers-color-scheme:dark){.cs-row.needck .due,.rs-num .rs-lt,.eck-hd b{color:var(--k-bad)}}
 .rs-num{display:flex!important;flex-direction:column;align-items:flex-end;gap:0;white-space:nowrap}.rs-num .rs-l{font:600 13px var(--k-f-body);color:var(--k-text-2)}
 .rs-num .rs-n{font:400 16px var(--k-f-body);color:var(--k-text-2)}.rs-num .rs-n b{font:700 28px/1.1 var(--k-f-num);color:var(--k-text)}.rs-num .rs-lt{font:700 13px var(--k-f-body);color:var(--k-bad)}
+/* Ryan, 2026-12-18: "the section under the header must be 25% of what it is right now": the six-line key moves behind a "Key" button (popover), one row of controls stays */
+.ltl-wrap{position:relative;display:block}.kybtn{font:600 13px var(--k-f-body);color:var(--k-action,#0062C4);background:var(--k-surface,#fff);border:1px solid var(--k-border-2,#C4C9D2);border-radius:var(--k-r-md,8px);min-height:30px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.kybtn:hover,.kybtn[aria-expanded="true"]{background:var(--k-surface-2,#F2F4F7)}.kybtn:focus-visible{outline:2px solid var(--accent,#0062C4);outline-offset:2px}
+.kybtn i{width:9px;height:9px;border-radius:50%;box-sizing:border-box;background:#A6DCC0;border:1.5px solid #2E8B5E}
+.ltl-wrap>.ltl-key{position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:max-content;max-width:min(320px,92vw);background:var(--k-surface,#fff);border:1px solid var(--k-border-2,#C4C9D2);border-radius:var(--k-r-md,8px);box-shadow:0 8px 24px rgba(17,19,23,.16);padding:12px 14px;gap:8px;font-size:13px}
+.ltl-wrap>.ltl-key[hidden]{display:none}.ltl-key span{white-space:normal}
+@media (max-width:700px){.kybtn{min-height:44px}.ltl-wrap{position:static}.mhead:has(.ltl-key){position:relative}.ltl-wrap>.ltl-key{left:12px;right:12px;width:auto;max-width:none;top:calc(100% - 6px)}}
 .k-chip[data-tone=ok],.k-chip[data-tone=warn]{background:var(--k-neutral-soft);color:var(--k-neutral)}.k-chip[data-tone=ok]::before,.k-chip[data-tone=warn]::before{display:none}
 .k-sb1{background:#8A91A0}.k-sb2{background:#7A8191}.k-sb3{background:#6A7182}.k-sb4{background:#5E6575}.k-sb5{background:#3B4150}
 .k-hl{border-left-color:var(--k-border);color:var(--k-text)}.k-hl .k-hlbig .k-hlu{background:var(--k-neutral);color:var(--k-surface)}
@@ -591,6 +611,38 @@ document.addEventListener("click",ev=>{const b=ev.target.closest(".callbar .cbw"
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#cbpush");if(!b||b.disabled)return;ev.stopPropagation();const r=D[cur];if(!r)return;
 b.disabled=true;if(DICT&&DICTK){try{await DICT.stop()}catch(_){}}callSave(r)},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;COPEN[k]=!COPEN[k];draw()},true);
+/* Suggested email (scripts/email_drafts.py), Ryan 2026-12-18: three choices, A) Detailed, B) Concise, C) Warm, toggled top
+   right; subject and body editable. Edits live only until the rep switches choice; "Copy email" keeps them for that choice
+   (this browser, this builder, this email step). Nothing is sent from this page. Opens collapsed, like "Log a call". */
+let DOPEN={},DCH={},DLIVE={},DFOC=null,DSAVED={};
+try{DSAVED=JSON.parse(localStorage.getItem("cs-drafts")||"{}")||{}}catch(_){DSAVED={}}
+const DCHS=[["A","Detailed"],["B","Concise"],["C","Warm"]];
+const dsk=(k,d,c)=>k+"|"+d.kind+"|"+c;
+function dcur(r){const d=r.draft,k=eckey(r),cs=d.choices||{A:{subject:d.subject,body:d.body}};
+let c=DCH[k];if(!cs[c])c=DCH[k]=["A","B","C"].find(x=>cs[x]);const o=cs[c],sv=DSAVED[dsk(k,d,c)],lv=DLIVE[k];
+const v=lv&&lv.c===c?lv:sv||o;return {k,d,cs,c,o,subject:v.subject,body:v.body,edited:!!(lv&&lv.c===c&&(lv.subject!==(sv||o).subject||lv.body!==(sv||o).body)),saved:!!sv}}
+function draftBox(r){const d=r&&r.draft;if(!d||!(d.body||(d.choices&&Object.keys(d.choices).length)))return "";const k=eckey(r),open=!!DOPEN[k];
+const x=open?dcur(r):null;
+if(open&&DFOC&&DFOC.k===k){const f=Object.assign({},DFOC);setTimeout(()=>{const el=document.getElementById(f.id);if(el&&document.activeElement!==el){el.focus();try{el.setSelectionRange(f.s,f.e)}catch(_){}DFOC=f}},0)}
+return `<section class="dbox${open?" open":""}" role="group" aria-label="Suggested email"><div class="cb-hd"><div class="db-l"><button type="button" class="cb-tog" id="dtog" data-k="${e(k)}" aria-expanded="${open}"><span class="cb-chev" aria-hidden="true">${open?"▾":"▸"}</span><b>Suggested email</b></button><small>${e(d.label)} · edit, then copy</small></div>`
++(open?`<div class="db-seg" role="group" aria-label="Email style">${DCHS.filter(([c])=>x.cs[c]).map(([c,n])=>`<button type="button" class="db-ch" data-k="${e(k)}" data-c="${c}" aria-pressed="${x.c===c}">${c} · ${n}</button>`).join("")}</div>`:"")+`</div>`
++(open?`<label class="db-f" for="dsubj">Subject</label><input type="text" class="db-subj" id="dsubj" data-k="${e(k)}" value="${e(x.subject)}" spellcheck="true">`
++`<label class="db-f" for="dbody">Email</label><textarea class="db-body" id="dbody" data-k="${e(k)}" rows="${Math.max(8,String(x.body).split("\n").length+Math.ceil(String(x.body).length/80))}" spellcheck="true">${e(x.body)}</textarea>`
++`<div class="db-act"><button type="button" class="callb" id="dcopy" data-k="${e(k)}">Copy email</button><span class="db-st" id="dst" aria-live="polite">${x.edited?`<span class="db-ed">Edited: copy to keep your changes</span>`:x.saved?"Your saved version":""}</span></div>`:"")+`</section>`}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#dtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;DOPEN[k]=!DOPEN[k];delete DLIVE[k];draw()},true);
+/* switching choice drops unsaved edits: the other choice opens as written, or as last copied */
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest(".db-ch");if(!b)return;ev.stopPropagation();const k=b.dataset.k;if(DCH[k]===b.dataset.c)return;DCH[k]=b.dataset.c;delete DLIVE[k];DFOC=null;draw()},true);
+document.addEventListener("input",ev=>{const t=ev.target;if(!t||(t.id!=="dsubj"&&t.id!=="dbody"))return;const r=D[cur];if(!r||!r.draft)return;const x=dcur(r);
+DLIVE[x.k]={c:x.c,subject:t.id==="dsubj"?t.value:x.subject,body:t.id==="dbody"?t.value:x.body};DFOC={k:x.k,id:t.id,s:t.selectionStart,e:t.selectionEnd};
+const st=document.getElementById("dst");if(st)st.innerHTML='<span class="db-ed">Edited: copy to keep your changes</span>'},true);
+document.addEventListener("focusin",ev=>{const t=ev.target;if(t&&(t.id==="dsubj"||t.id==="dbody")&&D[cur])DFOC={k:eckey(D[cur]),id:t.id,s:t.selectionStart,e:t.selectionEnd}},true);
+document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#dcopy");if(!b)return;ev.stopPropagation();const r=D[cur];if(!r||!r.draft)return;
+const s=document.getElementById("dsubj"),bd=document.getElementById("dbody"),st=document.getElementById("dst");const x=dcur(r);
+const subject=s?s.value:x.subject,body=bd?bd.value:x.body,txt="Subject: "+subject+"\n\n"+body;
+const sk=dsk(x.k,x.d,x.c);if(subject!==x.o.subject||body!==x.o.body)DSAVED[sk]={subject,body};else delete DSAVED[sk];delete DLIVE[x.k];
+try{localStorage.setItem("cs-drafts",JSON.stringify(DSAVED))}catch(_){}
+try{await navigator.clipboard.writeText(txt);if(st)st.textContent=DSAVED[sk]?"Copied · your edits are kept for "+x.c:"Copied"}
+catch(_){if(bd){bd.focus();bd.select()}if(st)st.textContent="Selected: press Ctrl+C or ⌘C"}},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#eckedit");if(!b)return;ev.stopPropagation();const k0=b.dataset.k,x=ECK[k0],r0=D[cur];if(!x||!r0)return;const k=ckey(r0);ECKPREV[k]=x;delete ECK[k0];
 EDR[k]={project_ok:x.project_ok,lots_ok:x.lots_ok,lots_fix:x.lots_fix,stage_ok:x.stage_ok,stage_fix:x.stage_fix,financing:x.financing,loan_kind:x.loan_kind};delete ECK[k];draw()},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbundo");if(!b)return;ev.stopPropagation();const r=D[cur];if(!r)return;const d=(CALLS[eckey(r)]||[])[0];if(!d)return;
@@ -662,9 +714,14 @@ el.className="rsum meter";el.innerHTML=`<div class="rs-row rs-num" role="img" ar
   tl.innerHTML=ST.map(x=>`<li class="lt-${x[2]}${x[0]==="1"?" lt-2":""}"${x[4]?` title="${e(x[4])}"`:""}><i>${x[1]}</i><span class="lt-tx"><b>${e(x[3])}</b><small>Day ${x[0]}${x[4]?'<span class="lt-who"> · Ryan sends</span>':""}</small></span></li>`).join("");
   [...ml.children].forEach(c=>{if(c.id!=="sw")c.hidden=true});const sw=document.getElementById("sw"),fr=document.querySelector(".fresh");
   const rc=document.createElement("div");rc.className="mh-rc";if(sw)rc.appendChild(sw);if(fr)rc.appendChild(fr);
-  const key=document.createElement("div");key.className="ltl-key";key.setAttribute("aria-label","Circle key");
+  const key=document.createElement("div");key.className="ltl-key";key.setAttribute("aria-label","Circle key");key.id="cs-key";key.hidden=true;
   key.innerHTML='<span><i class="k-g"></i>Done on pace</span><span><i class="k-r"></i>Missed or done late</span><span><i class="k-y"></i>Day 1: email sent, no call logged</span><span><i></i>Not yet · all empty = not started</span><span><i class="k-x"></i>Not live yet (CEO reply)</span><span><b class="cs-win" aria-hidden="true" style="font-size:13px;line-height:1;color:#E0A800">★</b>Win: project submission this week</span>';   /* Ryan, 2026-12-16 (comment): "make sure there is a legend at the top so the user knows what a gold star represents" */
-  const wrap=document.createElement("div");wrap.className="ltl-wrap";wrap.appendChild(key);ml.appendChild(wrap);hr.appendChild(rc)}   /* Ryan, 2026-12-09: "remove the visual in the main header bar"; the six icons live in each Project Status bar */
+  const wrap=document.createElement("div");wrap.className="ltl-wrap";
+  const kb=document.createElement("button");kb.type="button";kb.className="kybtn";kb.setAttribute("aria-expanded","false");kb.setAttribute("aria-controls","cs-key");kb.title="What the circles and the star mean";kb.innerHTML='<i></i>Key';
+  const shut=back=>{key.hidden=true;kb.setAttribute("aria-expanded","false");if(back)kb.focus()};
+  kb.onclick=()=>{const open=key.hidden;key.hidden=!open;kb.setAttribute("aria-expanded",String(open))};
+  document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!key.hidden)shut(true)});document.addEventListener("click",ev=>{if(!key.hidden&&!wrap.contains(ev.target))shut(false)});
+  wrap.appendChild(kb);wrap.appendChild(key);ml.appendChild(wrap);hr.appendChild(rc)}   /* Ryan, 2026-12-09: "remove the visual in the main header bar"; the six icons live in each Project Status bar */
  if(hr&&(el.parentNode!==hr||hr.lastElementChild!==el))hr.appendChild(el)}
 el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})})}
 function callNow(r){Kit.liveCon(r.hsid,()=>draw());const C=Kit.liveFill(r.contacts||[],r.hsid);   /* values live from HubSpot (Ryan, 2026-12-15, contact-info "A") */
@@ -709,7 +766,7 @@ def _swaps(logo_uri):
         ("function file(){const r=D[cur],c=r.contacts;",
          'function file(){if(!D.length){document.getElementById("file").innerHTML="<p>No builders in this Rough today.</p>";return}const r=D[cur],c=r.contacts;'),
         ("draw();\n</script>", BOOT + "draw();\n</script>"),
-        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof callBar===\"function\"?callBar(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
+        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof callBar===\"function\"?callBar(r):\"\"}${typeof draftBox===\"function\"?draftBox(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
         ('<article class="file" id="file" aria-live="polite"></article></div>',
          '<div class="rcol"><section id="sum" aria-label="The Rough"></section>'
          '<article class="file" id="file" aria-live="polite"></article></div></div>'),

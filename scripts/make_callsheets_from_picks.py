@@ -455,6 +455,16 @@ for _ex in EXTRA.values():
         _ck.pop("site_code", None)
 _sps = importlib.util.spec_from_file_location("css_", os.path.join(ROOT, "scripts", "callsheet_shared.py"))
 CSS_ = importlib.util.module_from_spec(_sps); _sps.loader.exec_module(CSS_)
+# Suggested email under "Log a call" (Ryan, 2026-12-18: "turn the outreach prep back on to focus on this task"):
+# scripts/email_drafts.py builds it from the card; an Outreach Prep rewrite (runs/<date>/email-drafts.json) is used only
+# when it passes the same check. Off when rules/workers.json says outreach_prep.paused or drafts are not in its scope.
+_spe = importlib.util.spec_from_file_location("email_drafts", os.path.join(ROOT, "scripts", "email_drafts.py"))
+ED = importlib.util.module_from_spec(_spe); _spe.loader.exec_module(ED)
+_W = (json.load(open(os.path.join(ROOT, "rules", "workers.json"), encoding="utf-8")).get("outreach_prep") or {})
+DRAFTS_ON = not _W.get("paused") and "call_sheet_drafts" in (_W.get("scope") or [])
+_ED_OVER = ED.overrides(os.path.join(ROOT, "runs", RUN_DATE.isoformat())) if DRAFTS_ON else {}
+def _draft(card, first):
+    return ED.for_card(card, first, RUN_DATE, _ED_OVER) if DRAFTS_ON else None
 SHARED = {}  # rep key -> (name, cards written about the rep by name), for the one shared page
 for rep, hand in HANDS.items():
     first = rep.split()[0]
@@ -598,8 +608,10 @@ for rep, hand in HANDS.items():
             sc.update({"my": True, "myp": MYROW.get(n, {}), "loop": {"group": "mine", "days_late": 0, "next_label": "", "next_due": ""}})
             _ms = (MYROW.get(n) or {}).get("snap") or {}   # the My Projects pull carries the latest call and email dates
             sc["snap"] = {k: max((sc.get("snap") or {}).get(k) or "", _ms.get(k) or "") for k in sorted(set(sc.get("snap") or {}) | set(_ms))}   # sorted: a set's order changes run to run (one build, byte-identical)
+            sc["draft"] = _draft(sc, first)
             mine_cards.append(sc)
             continue
+        sc["draft"] = _draft(sc, first)
         shared_cards.append(sc)
         hid = (r.get("hs") or "").rstrip("/").split("/")[-1] if r.get("hs") else ""
         arms.append({"date_assigned": "2026-11-30", "rep": rep, "position_in_hand": pos, "board_group": r["group_label"],
