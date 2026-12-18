@@ -99,7 +99,7 @@ def entry_offer(rows, builder, at=None, row=None):
     if not row:
         return None
     return {"key": row.get("key", ""), "lead_id": row.get("lead_id", ""), "offer": row.get("offer", ""), "step": row.get("step", ""),
-            "hold": row.get("hold", ""), "at": at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            "hold": row.get("hold", ""), "company_id": str(row.get("company_id") or ""), "at": at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
 
 def run(date, out_dir=None, gates_path=None):
