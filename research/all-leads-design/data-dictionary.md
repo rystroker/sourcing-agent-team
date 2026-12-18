@@ -7,14 +7,20 @@ file (894 rows); Furthest gate from the gate run (799 leads). The build makes al
 ---
 
 ## 1. Builder
-**Output:** the builder's name, e.g. `CEDA Investments LLC`. **Source:** the Project Ledger (Keenan's builder column).
+**Source:** Project Ledger (`data/events/funnel.csv`), which takes the `builder` column from Keenan's sheet (lead tabs, Projects & land).
+
+**Output:** the builder's name, e.g. `CEDA Investments LLC`.
 Sorts A→Z.
 
 ## 2. Project
-**Output:** the project name, e.g. `White Oak Terrace Estates replat no 1`. **Source:** the Project Ledger / Keenan's sheet.
+**Source:** Project Ledger, which takes `project` + `site_code` from Keenan's sheet.
+
+**Output:** the project name, e.g. `White Oak Terrace Estates replat no 1`.
 Sorts A→Z.
 
 ## 3. Market
+**Source:** Keenan's sheet, `metro` column: the Radar lead tab for Radar leads, the Projects & land tab for the rest (Call List rows carry the same column through the master ranking).
+
 **Options (5):**
 
 | Market | Leads |
@@ -26,9 +32,13 @@ Sorts A→Z.
 | Austin | 42 |
 
 ## 4. Lots
-**Output:** a number, e.g. `42`, or `not on record` (141 today). **Source:** Keenan's sheet / the plat. Sorts high→low; "not on record" last.
+**Source:** Keenan's sheet, `lots` column (Radar lead tab or Projects & land; Call List uses its `units`). Keenan reads it from the plat or plan.
+
+**Output:** a number, e.g. `42`, or `not on record` (141 today). Sorts high→low; "not on record" last.
 
 ## 5. Stage
+**Source:** Keenan's sheet: the Radar lead's `window`, or the Projects & land `stage` + `plat_recorded_on` date; mapped to the 8 words below by code (`ledger_view`, at build).
+
 **Options (8, in order of the land's progress):**
 
 | Stage | Loan it points to (tooltip) | Leads |
@@ -46,6 +56,8 @@ Replaces 12 mixed labels today ("plat recorded", "Plat recorded, in the window: 
 Sorts by the order above.
 
 ## 6. Filed
+**Source:** Keenan's sheet: the Radar lead's filing `date` (plat, plan or deed), or Projects & land `entered_stage_on`. An "est." date = first filing + the county median for that step (ground rule 4).
+
 **Output (3 forms):**
 
 | Form | Example | Leads |
@@ -57,6 +69,8 @@ Sorts by the order above.
 **Default sort:** newest first; an estimate sorts by its date; "not on record" last.
 
 ## 7. Furthest gate
+**Source:** the gate engine's run (`runs/<date>/gates.json`), recorded per lead in the Project Ledger. Each gate's own evidence comes from Keenan's sheet, Elementix (builder, loan, parcel), web lookups and HubSpot.
+
 **Output:** `<step> · <result>`: the last step the lead reached (Ryan, 2026-12-18).
 
 | Group | Options | Leads |
@@ -79,6 +93,8 @@ Sorts by the order above.
 Sorts by run order (Company named first, Rep last).
 
 ## 8. Status
+**Source:** Project Ledger (`ledger_view.lead_status`): the lead's step, plus HubSpot company owner for the "With a rep" groups.
+
 **Options (where it stands today; words from the ledger):**
 
 | Group | Status | Leads |
