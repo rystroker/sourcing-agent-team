@@ -58,7 +58,7 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-list>li:first-child{border-top:0;padding-top:0}
 .k-list>li>.k-chip{flex:none}
 /* 7. data table */
-.k-tw{overflow-x:auto}
+.k-tw{overflow-x:auto;position:relative}  /* relative: an absolute child (.k-sr) stays inside the scroller, never widens a phone page (2026-12-18) */
 .k-table{width:100%;border-collapse:collapse;font-size:var(--k-fs-sm)}
 .k-table th{font:600 var(--k-fs-xs)/1.3 var(--k-f-body);color:var(--k-text-2);text-align:left;text-transform:none;letter-spacing:0;padding:6px 10px 6px 0;border-bottom:1px solid var(--k-border);white-space:nowrap;vertical-align:bottom}
 .k-table td{padding:7px 10px 7px 0;border-bottom:1px solid var(--k-border);vertical-align:top}

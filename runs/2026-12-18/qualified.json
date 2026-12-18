@@ -1192,7 +1192,7 @@
   {
    "gate": "Real homebuilder",
    "in": 373,
-   "kept": 174,
+   "kept": 175,
    "stops": [
     {
      "result": "fail",
@@ -1202,12 +1202,12 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: no evidence yet",
-     "n": 58
+     "n": 57
     },
     {
      "result": "unknown",
      "why": "builder not confirmed: web: hubspot domain",
-     "n": 24
+     "n": 23
     },
     {
      "result": "fail",
@@ -1246,6 +1246,11 @@
     },
     {
      "result": "unknown",
+     "why": "builder not confirmed: web lookup: builds homes",
+     "n": 1
+    },
+    {
+     "result": "unknown",
      "why": "builder not confirmed: Builders tab: regional builder, 90 homes on rec",
      "n": 1
     },
@@ -1263,7 +1268,7 @@
   },
   {
    "gate": "Real project",
-   "in": 174,
+   "in": 175,
    "kept": 96,
    "stops": [
     {
@@ -1274,7 +1279,7 @@
     {
      "result": "fail",
      "why": "not a home-building project (project name)",
-     "n": 7
+     "n": 8
     },
     {
      "result": "fail",
@@ -4004,7 +4009,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
+     "why": "Verify facts: homebuilder; web: hubspot domain; web lookup: builds homes · agrees with Keenan"
     },
     "project": {
      "result": "unknown",
@@ -8674,17 +8679,17 @@
    "metro": "Charlotte",
    "lots": 62,
    "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: web: hubspot domain",
+   "stop": "Real project",
+   "stop_result": "fail",
+   "stop_why": "not a home-building project (project name)",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plan approved 2026-08-25 (115 days ago); AD&C typically closes at approval; plat not on record"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
+     "result": "pass",
+     "why": "web: hubspot domain; web lookup: builds homes · disagrees with Keenan"
     },
     "project": {
      "result": "fail",
@@ -10392,7 +10397,7 @@
    "source": "lead tab",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web lookup: builds homes",
    "gates": {
     "timely": {
      "result": "pass",
@@ -10400,7 +10405,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web lookup: builds homes"
     },
     "project": {
      "result": "fail",

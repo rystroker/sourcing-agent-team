@@ -180,8 +180,8 @@ document.addEventListener("click",ev=>{const a=ev.target.closest(".appbar nav a"
 /* Ryan, 2026-12-06: "I want the top section to be the same size for both tabs so that when I toggle, the grey section below
    starts at the same place, no matter the size of the window". Allocation and Call Sheets headers take the taller natural
    height of the two, re-measured on resize, on a tab switch and whenever a header's content changes. */
-const HEADS=(()=>{const ids=["allocation"];/* 2026-12-18 (Ryan): Call Sheets keeps its own one-row band; only Allocation is measured */let busy=false,t=0;
-function measure(){if(busy)return;busy=true;const H=ids.map(k=>document.querySelector("#m-"+k+" .mhead")).filter(Boolean);if(H.length<1){busy=false;return}
+const HEADS=(()=>{const ids=["allocation","call-sheets"];let busy=false,t=0;
+function measure(){if(busy)return;busy=true;const H=ids.map(k=>document.querySelector("#m-"+k+" .mhead")).filter(Boolean);if(H.length<2){busy=false;return}
 const vis=document.querySelector(".module:not([hidden])"),w=vis?vis.getBoundingClientRect().width:innerWidth;
 const hs=H.map(h=>{const m=h.closest(".module"),was=m.hidden;if(was){m.hidden=false;m.style.cssText+=";position:absolute;visibility:hidden;left:0;top:0;box-sizing:border-box;width:"+w+"px"}
 h.style.minHeight="";const v=h.getBoundingClientRect().height;if(was){m.hidden=true;m.style.position=m.style.visibility=m.style.left=m.style.top=m.style.width=m.style.boxSizing=""}return v});
@@ -286,6 +286,13 @@ CS_CSS = """
 #m-call-sheets .mhead .rs-num{flex-direction:row!important;align-items:baseline;gap:8px}#m-call-sheets .mhead .rs-num .rs-n b{font-size:20px}#m-call-sheets .mhead .rs-num .rs-l,#m-call-sheets .mhead .rs-num .rs-lt{font-size:13px}
 @media (max-width:900px){#m-call-sheets .mhead{flex-wrap:wrap}#m-call-sheets .mhead:has(.ltl-key) .mh-l{margin-left:0}#m-call-sheets .mhead .mh-rc{flex-wrap:wrap}#m-call-sheets .mhead .mh-r .meter{order:2}#m-call-sheets .mhead:has(.ltl-key) .mh-l{order:3}
 #m-call-sheets .mhead .swb,#m-call-sheets .mhead .mh-r .rfb{min-height:44px}#m-call-sheets .mhead .mh-r .fresh .rf-msg{white-space:normal}}#m-call-sheets .swb{background:none;cursor:pointer}#m-call-sheets .sw{display:inline-flex}
+/* Ryan, 2026-12-18 ("a"): Allocation's band is one row too, the same height as Call Sheets, so the grey area starts at the same y on both tabs: [date · HubSpot as of] ... [Key] [Ben n of 25 · late] [Mike ...] */
+#m-allocation .mhead.mh-al{flex-wrap:nowrap;align-items:center;gap:8px 14px;padding-top:5px;padding-bottom:5px;margin-bottom:12px}
+#m-allocation .mh-al .mh-l{flex:1 1 auto;min-width:0}#m-allocation .mh-al .mh-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#m-allocation .mh-al .mh-r{margin-left:auto;flex:0 0 auto;flex-wrap:nowrap}#m-allocation .mhead.mh-al .mh-r .bar{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 14px}
+#m-allocation .mh-al .bar .rs{gap:18px;align-items:center}#m-allocation .mh-al .rs-big{flex-direction:row;align-items:baseline;gap:8px}
+#m-allocation .mh-al .rs-num .rs-n b{font-size:20px}#m-allocation .mh-al .rs-num .rs-n{font-size:14px}#m-allocation .mh-al .rs-num .rs-sub{min-height:0;font-size:13px}#m-allocation .mh-al .rs-sub:empty{display:none}
+@media (max-width:900px){#m-allocation .mhead.mh-al{flex-wrap:wrap}#m-allocation .mh-al .mh-l{flex:1 0 100%}#m-allocation .mh-al .mh-sub{white-space:normal}#m-allocation .mh-al .mh-r{margin-left:0;flex-wrap:wrap;justify-content:flex-start}#m-allocation .mhead.mh-al .mh-r,#m-allocation .mhead.mh-al .mh-r .bar{max-width:100%;min-width:0}#m-allocation .mhead.mh-al .bar .rs{gap:8px 16px;flex:1 0 100%;flex-wrap:wrap;min-width:0}}
 """
 
 AL_CSS = """

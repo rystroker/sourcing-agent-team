@@ -4,7 +4,9 @@
   "ack_ryan": [],
   "blockers": [],
   "briefs": [],
-  "build": [],
+  "build": [
+   "gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py"
+  ],
   "call_list": [],
   "card_link": [],
   "contact_record": [],
