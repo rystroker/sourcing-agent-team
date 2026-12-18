@@ -11,7 +11,7 @@ Worker's own word. Every check is a rule Ryan already set; none adds a rule.
 Exit 1 when any check has a finding. A check whose input file is missing reports "not produced", which is a finding
 for the Workers that ran. Stdlib only; reads the run folder, writes only checks.md.
 """
-import argparse, csv, glob, importlib.util, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, collections, csv, glob, importlib.util, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = ("ranked", "next up", "needs a person")
@@ -1307,32 +1307,84 @@ def _pool_for(day):
     return json.load(open(p, encoding="utf-8")).get("rows", []) if os.path.exists(p) else None
 
 
+def _slot_detail(e):
+    """The {"kind", "i", "rec"} body of a rough_record event, or {} (either JSON spelling)."""
+    try:
+        d = json.loads(e.get("detail") or "{}")
+    except ValueError:
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def _entry_evidence(events):
+    """The ledger's durable record of what the gate engine offered when each slot entered (2026-12-18: pool.json for the
+    entry day is rewritten by later same-day Data refreshes, and a rule change can flip it, so it cannot prove an entry).
+    Returns {(rep, builder, entered): (first entry time, builder ids, offered-at-entry on the slot's own event)} and
+    {builder id: [(day, recorded time)]} of the engine's "Pool" step (qualified events)."""
+    entries, pooled = {}, collections.defaultdict(list)
+    for e in events:
+        st = e.get("stage")
+        if st == "rough_record":
+            d = _slot_detail(e)
+            rec = d.get("rec") or {}
+            if d.get("kind") != "slot" or not rec.get("entered") or not rec.get("builder") \
+                    or not any(w in (e.get("source_ref") or e.get("src") or "") for w in SLOT_WRITERS):
+                continue
+            k = (e.get("rep") or "", rec["builder"], rec["entered"])
+            t0, ids, off = entries.get(k, ("", set(), False))
+            t = e.get("recorded_time") or ""
+            ids.add(e.get("builder_id") or "")
+            entries[k] = (min(x for x in (t0, t) if x) if (t0 or t) else "", ids,
+                          off or (rec.get("entry_offer") or {}).get("offer") == "yes")
+        elif st == "qualified":
+            try:
+                en = (json.loads(e.get("detail") or "{}") or {}).get("engine") or {}
+            except ValueError:
+                en = {}
+            if en.get("step") == "Pool" and e.get("builder_id"):
+                pooled[e["builder_id"]].append((e.get("ts") or "", e.get("recorded_time") or ""))
+    return entries, pooled
+
+
 def check_one_door(run, root):
     """One door (2026-12-16 plan, agreed by the System Engineer and the GTM Strategist): from the cutover, a builder reaches
-    a Rough only through the gate engine. Every slot entered on or after it has an offered pool.json row on its entry day;
-    every callable Pool board row carries its pool.json key; every slot event in the funnel log comes from a slot writer."""
+    a Rough only through the gate engine. Every slot entered on or after it was offered by the engine when it entered:
+    an offered row in its entry day's pool.json, or (that file is rewritten by later same-day refreshes; 2026-12-18) the
+    Project Ledger's durable record: the slot's own entry event carries entry_offer.offer=yes, or the engine's "Pool" step
+    for that builder was logged on the entry day at or before the slot's first entry event. A slot with neither fails.
+    Every callable Pool board row carries its pool.json key; every slot event in the funnel log comes from a slot writer."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import pool as PO
     bad, frm = [], ONE_HOME["from"]
+    fp = ONE_HOME["funnel"] or os.path.join(ROOT, "data", "events", "funnel.csv")
+    events = list(csv.DictReader(open(fp, encoding="utf-8"))) if os.path.exists(fp) else []
+    entries, pooled = None, None
     st = rough_state(run) or {}
     for tag, rep in (st.get("reps") or {}).items():
         for s in rep.get("slots") or []:
             if s.get("status") != "filled" or str(s.get("entered") or "") < frm:
                 continue
             rows = _pool_for(s["entered"])
-            if rows is None:
-                bad.append(f"{tag}: {s['builder']} entered {s['entered']} with no pool.json that day")
-            elif not any(r.get("offer") == "yes" and r.get("builder_id") == PO.bid(s["builder"]) for r in rows):
-                bad.append(f"{tag}: {s['builder']} entered {s['entered']} but the gate engine did not offer it")
+            b_id = PO.bid(s["builder"])
+            if rows is not None and any(r.get("offer") == "yes" and r.get("builder_id") == b_id for r in rows):
+                continue
+            if entries is None:
+                entries, pooled = _entry_evidence(events)
+            t0, ids, off = entries.get((tag, s["builder"], s["entered"]), ("", set(), False))
+            ids = {i for i in ids | {b_id} if i}
+            ok = bool(t0 or off) and (off or any(day == s["entered"] and (not t0 or not rt or rt <= t0)
+                                                 for i in ids for day, rt in pooled.get(i, [])))
+            if ok:
+                continue
+            why = "no pool.json that day" if rows is None else "the gate engine did not offer it"
+            bad.append(f"{tag}: {s['builder']} entered {s['entered']} with {why}, and the Project Ledger has no offer at its entry")
     bc = os.path.join(run, "launch", "board-callable.json")
     if os.path.exists(bc):
         bad += [f"Pool board: {r.get('builder')} is callable without a pool.json row" for r in json.load(open(bc, encoding="utf-8")) if not r.get("pool_key")]
-    fp = ONE_HOME["funnel"] or os.path.join(ROOT, "data", "events", "funnel.csv")
-    if os.path.exists(fp):
-        for e in csv.DictReader(open(fp, encoding="utf-8")):
-            if e.get("ts", "") >= frm and e.get("stage") == "rough_record" and '"kind": "slot"' in (e.get("detail") or "") \
-                    and not any(w in (e.get("src") or "") for w in SLOT_WRITERS):
-                bad.append(f"funnel log: a Rough slot for {e.get('builder')} on {e.get('ts')} written by {e.get('src') or 'unknown'}, not a slot writer")
+    for e in events:
+        if e.get("ts", "") >= frm and e.get("stage") == "rough_record" and _slot_detail(e).get("kind") == "slot" \
+                and not any(w in (e.get("source_ref") or e.get("src") or "") for w in SLOT_WRITERS):
+            bad.append(f"funnel log: a Rough slot for {e.get('builder')} on {e.get('ts')} written by {e.get('source_ref') or e.get('src') or 'unknown'}, not a slot writer")
     return bad
 
 
@@ -1655,13 +1707,32 @@ def self_test():
     _st = json.load(open(_ps)); _r0 = _st["reps"][sorted(_st["reps"])[0]]
     _r0["slots"].append({"slot": 95, "status": "filled", "builder": "Planted Door Builder", "entered": "2099-01-01", "arm": "loop"})
     _r0["slots"].append({"slot": 94, "status": "filled", "builder": "Planted Resolver Builder", "entered": "2099-01-02", "arm": "loop", "company_id": "2"})
+    # plants (2026-12-18): entry day 2099-01-04's pool.json was rewritten after the entries and offers none of them. The ledger
+    # shows the engine's Pool step before entry (Rewritten) or the offer on the slot's own event (Entry): both pass. Pool only
+    # after the entry (Late) or no ledger record at all (Bare): both still fail
+    os.makedirs(os.path.join(_od, "2099-01-04"), exist_ok=True)
+    json.dump({"rows": [{"builder": n, "builder_id": PO_BID(n), "offer": "no", "hold": "allocated: current (x)"}
+                        for n in ("Planted Rewritten Builder", "Planted Entry Builder", "Planted Late Builder", "Planted Bare Builder")]},
+              open(os.path.join(_od, "2099-01-04", "pool.json"), "w"))
+    _rk = sorted(_st["reps"])[0]
+    for _i, _n in enumerate(("Planted Rewritten Builder", "Planted Entry Builder", "Planted Late Builder", "Planted Bare Builder")):
+        _r0["slots"].append({"slot": 90 - _i, "status": "filled", "builder": _n, "entered": "2099-01-04", "arm": "loop"})
     json.dump(_st, open(_ps, "w"))
     os.makedirs(os.path.join(tmp, "launch"), exist_ok=True)
     json.dump([{"builder": "Planted Callable Builder", "pool_key": ""}], open(os.path.join(tmp, "launch", "board-callable.json"), "w"))
     _ff = os.path.join(_od, "funnel.csv")
     with open(_ff, "w", newline="", encoding="utf-8") as _f:
-        _w = csv.DictWriter(_f, fieldnames=["ts", "stage", "builder", "src", "detail"]); _w.writeheader()
+        _w = csv.DictWriter(_f, fieldnames=["ts", "stage", "builder", "builder_id", "rep", "src", "source_ref", "recorded_time", "detail"]); _w.writeheader()
         _w.writerow({"ts": "2099-01-03", "stage": "rough_record", "builder": "Planted Hand Builder", "src": "hand edit", "detail": '{"kind": "slot", "i": 1}'})
+        _src = "runs/2099-01-04/rough-state.json (load_picks.py)"
+        for _n, _t, _off in (("Planted Rewritten Builder", "2099-01-04T15:00:00Z", None), ("Planted Entry Builder", "2099-01-04T15:00:00Z", "yes"),
+                             ("Planted Late Builder", "2099-01-04T15:00:00Z", None)):
+            _rec = {"builder": _n, "entered": "2099-01-04", **({"entry_offer": {"offer": _off}} if _off else {})}
+            _w.writerow({"ts": "2099-01-04", "stage": "rough_record", "builder": _n, "builder_id": "Bp" + _n.split()[1], "rep": _rk,
+                         "source_ref": _src, "recorded_time": _t, "detail": json.dumps({"kind": "slot", "i": 2, "rec": _rec}, separators=(",", ":"))})
+        for _n, _t in (("Planted Rewritten Builder", "2099-01-04T14:00:00Z"), ("Planted Late Builder", "2099-01-04T16:00:00Z")):
+            _w.writerow({"ts": "2099-01-04", "stage": "qualified", "builder": _n, "builder_id": "Bp" + _n.split()[1], "source_ref": "runs/2099-01-04/gates.json",
+                         "recorded_time": _t, "detail": json.dumps({"engine": {"id": "pi:" + _n, "step": "Pool"}})})
     ONE_HOME["funnel"] = _ff
     _sx = os.path.join(tmp, "signal-explorer.csv")   # plant: a table row with no ledger event
     _sxr = list(csv.DictReader(open(_sx, encoding="utf-8"))) if os.path.exists(_sx) else []
@@ -1783,6 +1854,12 @@ def self_test():
     if _rt.returncode != 2 or "REFUSED" not in _rt.stdout:   # plant: an --ack with no --ryan-yes must stop before any build
         print("FAIL refresh_today: an --ack with no --ryan-yes was not refused"); return 1
     print("  Overrides: refresh_today refused an --ack with no --ryan-yes")
+    _od_f = " ".join(after.get("one_door", []))
+    if "Planted Rewritten Builder" in _od_f or "Planted Entry Builder" in _od_f:
+        print("FAIL one_door: a slot whose entry-day pool.json was rewritten later failed although the ledger shows its offer at entry"); return 1
+    if "Planted Late Builder" not in _od_f or "Planted Bare Builder" not in _od_f or "Planted Door Builder" not in _od_f:
+        print("FAIL one_door: a slot with no offer on the ledger at its entry passed"); return 1
+    print("  One door: a rewritten pool.json with the ledger's offer at entry passed; no offer at entry (late, bare, none) failed")
     if not any(x.startswith(os.path.join("call-sheets", "planted.html")) for x in after["card_link"]):
         print("FAIL card_link: a call sheet on a merged-away id was not caught"); return 1
     tracked = _tr

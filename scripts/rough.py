@@ -1000,6 +1000,13 @@ def run(a):
             why_bits.append(f"{c['lots']} lots")
         if c["noLoan"]:
             why_bits.append("no construction loan on record")
+        # one door: the engine's offer at entry rides on the slot's ledger event (check_run one_door; pool.json is rewritten
+        # by later same-day refreshes, 2026-12-18)
+        try:
+            import pool as _POOLE
+            _eo = _POOLE.entry_offer(_POOLE.load(today.isoformat()), c["builder"])
+        except Exception:
+            _eo = None
         slot.clear()
         slot.update({"slot": n, "status": "filled", "builder": c["builder"], "key": c["key"], "company_id": c["company_id"],
                      "owner": c["owner"], "entered": today.isoformat(), "loop_start": next_workday(today).isoformat(),
@@ -1008,6 +1015,7 @@ def run(a):
                      "filed": c["filed"], "lots": c["lots"], "flag": c["flag"], "noLoan": c["noLoan"], "p_financed": c["p_financed"],
                      "why": ", ".join(why_bits), "refill": is_refill,
                      **({"project_set_by": c["project_set_by"]} if c.get("project_set_by") else {}),
+                     **({"entry_offer": _eo} if _eo else {}),
                      "from_warm_list": bool(a.warm_list and c["known_builder"])})
         slot_progress(slot, [], today)
         taken_names.add(F.bkey(c["builder"]))

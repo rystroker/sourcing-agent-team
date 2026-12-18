@@ -299,7 +299,9 @@ def main():
                              "project": c["project"], "site_code": c["site_code"], "metro": c["metro"], "type": c["type"],
                              "filed": c["filed"], "lots": c["lots"], "flag": c["flag"], "noLoan": c["noLoan"],
                              "p_financed": c["p_financed"], "why": "Ryan's pick on the allocation board", "refill": False,
-                             "project_set_by": f"Ryan's pick on the allocation board ({a.date})", "from_warm_list": False})
+                             "project_set_by": f"Ryan's pick on the allocation board ({a.date})", "from_warm_list": False,
+                             # one door: the engine's offer at entry rides on the slot's ledger event (check_run one_door)
+                             "entry_offer": _POOL.entry_offer(None, b, row=_off)})
                 R.slot_progress(slot, [], today)
                 rep["slots"].sort(key=lambda s: s["slot"])
                 where[b] = (tag, slot)

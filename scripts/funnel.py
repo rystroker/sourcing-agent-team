@@ -193,7 +193,7 @@ def _h(s, n=8):
     return hashlib.md5(s.encode()).hexdigest()[:n]
 
 
-def qualified(date=None):
+def qualified(date=None, full_last=False):
     """The Project Ledger's gate record (Ryan, 2026-12-17: "the ledger is the source of truth"; D-067). One "qualified" event
     per project per change, for EVERY row of runs/<d>/gates.json (Radar leads, ranked call-list rows, Projects & land rows):
       outcome  the lifecycle's word for the engine step (step_outcome)
@@ -204,10 +204,16 @@ def qualified(date=None):
     A project that leaves the day's gate run gets one event without "engine" (detail.left; a lead attached to a worked builder
     keeps outcome Worked), so the ledger's current set is exactly the gate run's. Days before the engine ran (2026-12-15)
     replay as they were logged: outcome = the lead's stage, reason = the 6 old gates. event_id: qualified:<id>:<day> plus
-    ":e<sig hash>" when it carries the engine's result (":left" when it records a leave), so a replay adds nothing."""
-    out, last = [], {}   # last[id] = (lead stage, old 6-gate sig, engine sig, engine step); engine sig "" = not in the gate run
-    for p in _runs("leads.json", date):
+    ":e<sig hash>" when it carries the engine's result (":left" when it records a leave), so a replay adds nothing.
+    full_last: on the last day replayed, also emit every engine row the replay calls unchanged from the day before (sync uses
+    it to compare the day's gate result with the ledger's newest event: a same-day gate re-run that went A -> B -> A logged B,
+    and the replay of the day's files, which sees only A -> A, would never put A back; 2026-12-18 DESIGNER CONSTRUCTION)."""
+    out, last = [], {}
+    paths = _runs("leads.json", date)
+    lastday = _day(paths[-1]) if paths else ""   # last[id] = (lead stage, old 6-gate sig, engine sig, engine step); engine sig "" = not in the gate run
+    for p in paths:
         d, rel = _day(p), os.path.relpath(p, ROOT)
+        keep = full_last and d == lastday
         E, rh, built = _engine(os.path.dirname(p))
         grel = os.path.relpath(os.path.join(os.path.dirname(p), "gates.json"), ROOT)
         seen = set()
@@ -219,7 +225,7 @@ def qualified(date=None):
             esig, estep = (en or {}).get("sig", ""), (en or {}).get("step", "")
             prev = last.get(x["id"])
             if en:
-                if prev and prev[0] == st and prev[2] == esig and prev[3] == estep:
+                if prev and prev[0] == st and prev[2] == esig and prev[3] == estep and not keep:
                     continue
             elif prev and prev[:2] == (st, osig) and (not E or not prev[2]):
                 continue
@@ -250,7 +256,7 @@ def qualified(date=None):
             seen.add(i)
             esig, step = en.get("sig", ""), en.get("step", "")
             prev = last.get(i)
-            if prev and prev[2] == esig and prev[3] == step:
+            if prev and prev[2] == esig and prev[3] == step and not keep:
                 continue
             last[i] = ("", "", esig, step)
             e = _ev(d, en.get("builder"), None, "", "qualified", step_outcome(step), esig, actor="script", src=grel, project=en.get("project"))
@@ -375,7 +381,7 @@ def qstate(e):
     return ("in", en.get("step", ""), en.get("sig", ""), e.get("outcome", ""), e.get("reason", "")) if en else ("out",)
 
 
-def sync(date=None, path=LOG, events=None):
+def sync(date=None, path=LOG, events=None, full=None):
     """Append events not yet in the log. Never rewrites a row.
     D-067 (Ryan, 2026-12-17, "the ledger MUST be the source of truth"): on the newest day synced, a project's "qualified"
     event whose id is already logged but whose content differs from the project's newest logged event (a same-day gate
@@ -385,6 +391,17 @@ def sync(date=None, path=LOG, events=None):
     have = {key(e) for e in logged}
     cand = collect(date) if events is None else events
     top = max((e["ts"] for e in cand if e.get("stage") == "qualified"), default="")
+    # the day's full gate result (qualified(full_last=True)): a row the day-over-day replay calls unchanged is still checked
+    # against the ledger's newest event below, so a same-day re-run that returned to yesterday's result is logged again
+    extra = set()
+    if full is None and events is None:
+        full = qualified(date, full_last=True)
+    if full:
+        top = max([top] + [e["ts"] for e in full if e.get("stage") == "qualified"])
+        ck = {key(e) for e in cand}
+        for e in full:
+            if e["ts"] == top and e.get("detail") and '"engine"' in e["detail"] and key(e) not in ck:
+                cand.append(e); ck.add(key(e)); extra.add(key(e))
     newest = {}
     for n, e in enumerate(logged):
         q = qid(e)
@@ -393,6 +410,10 @@ def sync(date=None, path=LOG, events=None):
     new = []
     for e in cand:
         if key(e) not in have:
+            if key(e) in extra:   # not a change from yesterday: logged only when the ledger's newest says otherwise
+                nw = newest.get(qid(e))
+                if nw and nw[0] <= e["ts"] and nw[2] == qstate(e):
+                    continue
             new.append(e)
             continue
         if e.get("stage") != "qualified" or e["ts"] != top:
@@ -501,7 +522,26 @@ def self_test():
               if qid(e) == "cl:S|Oak" else e for e in qe3]
     n1 = sync(path=p3, events=re_run)
     assert len(n1) == 1 and ":r" in n1[0]["event_id"] and sync(path=p3, events=re_run) == [], "a same-day change supersedes once"
-    print("funnel self-test: 14 passed")
+    # 2026-12-18 (DESIGNER CONSTRUCTION): yesterday A, today's first gate run B (logged), a re-run back to A. The day-over-day
+    # replay sees A -> A and emits nothing; the full result (full_last) puts A back as the newest, once
+    os.makedirs(os.path.join(q, "2026-12-14")); json.dump({"leads": []}, open(os.path.join(q, "2026-12-14", "leads.json"), "w"))
+    A = {"id": "cl:S|Oak", "builder": "Oak", "site_code": "S", "origin": "ranked", "step": "held: timely", "sig": "timelyx approval-", "evidence": {}}
+    json.dump({"rules_hash": "r1", "built_at": "2026-12-14T10:00:00Z", "rows": [dict(A, step="paid lookup", sig="timely+ approval.")]},
+              open(os.path.join(q, "2026-12-14", "gates.json"), "w"))
+    p4 = os.path.join(tempfile.mkdtemp(), "f.csv")
+    keep, ROOT = ROOT, os.path.dirname(q)
+    try:
+        sync(path=p4, events=qualified(), full=[])                     # morning: B logged
+        json.dump({"rules_hash": "r1", "built_at": "2026-12-14T10:01:00Z", "rows": [A]}, open(os.path.join(q, "2026-12-14", "gates.json"), "w"))
+        qa, qf = qualified(), qualified(full_last=True)                 # the re-run: back to A
+    finally:
+        ROOT = keep
+    assert not [e for e in qa if qid(e) == "cl:S|Oak" and e["ts"] == "2026-12-14"], "the replay alone misses A -> B -> A"
+    n4 = sync(path=p4, events=qa, full=qf)
+    assert [(qid(e), json.loads(e["detail"])["engine"]["step"]) for e in n4] == [("cl:S|Oak", "held: timely")], n4
+    assert sync(path=p4, events=qa, full=qf) == [], "and only once"
+    assert not [e for e in sync(path=p4, events=qa, full=qf) if qid(e) == "L1"], "an unchanged row adds nothing"
+    print("funnel self-test: 17 passed")
 
 
 def main():

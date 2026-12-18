@@ -89,6 +89,19 @@ def bid(name):
         return F.bkey(name)
 
 
+def entry_offer(rows, builder, at=None, row=None):
+    """What a Rough slot keeps from the gate engine's offer at the moment it enters (check_run one_door reads it from the
+    rough_record event on the ledger, since a later same-day Data refresh rewrites pool.json; 2026-12-18). None = no row."""
+    from datetime import datetime, timezone
+    if row is None:
+        rs = by_builder(rows).get(bid(builder), []) if rows else []
+        row = next((r for r in rs if r.get("offer_builder")), None) or next((r for r in rs if r.get("offer") == "yes"), None)
+    if not row:
+        return None
+    return {"key": row.get("key", ""), "lead_id": row.get("lead_id", ""), "offer": row.get("offer", ""), "step": row.get("step", ""),
+            "hold": row.get("hold", ""), "at": at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+
 def run(date, out_dir=None, gates_path=None):
     """pool.json from the Signal Explorer's one project file (signal_explorer.py: both sources, deduped, with allocation)."""
     import registry as REG, signal_explorer as SE
