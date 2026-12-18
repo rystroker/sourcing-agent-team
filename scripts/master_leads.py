@@ -141,22 +141,23 @@ def build(date):
     return rows, {"date": date, "ledger_as_of": as_of, "rules_hash": rules, "leads": len(rows)}
 
 
-def diff(old, new, date, now):
-    """Change rows between two tables (lists of dicts keyed by lead_id)."""
-    O, N = {r["lead_id"]: r for r in old}, {r["lead_id"]: r for r in new}
+def diff(old, new, date, now, cols=None, key="lead_id", by="master_leads.py", label="lead"):
+    """Change rows between two tables (lists of dicts keyed by `key`)."""
+    cols = cols or COLS
+    O, N = {r[key]: r for r in old}, {r[key]: r for r in new}
     out = []
-    mk = lambda i, f, a, b: {"recorded_at": now, "date": date, "lead_id": i, "field": f, "old": a, "new": b, "by": "master_leads.py"}
+    mk = lambda i, f, a, b: {"recorded_at": now, "date": date, key: i, "field": f, "old": a, "new": b, "by": by}
     for i, r in N.items():
         if i not in O:
-            out.append(mk(i, "(lead added)", "", f"{r.get('builder', '')} | {r.get('project', '')}"))
+            out.append(mk(i, f"({label} added)", "", f"{r.get('builder', '')} | {r.get('project', '')}"))
             continue
-        for f in COLS[1:]:
+        for f in cols[1:]:
             a, b = O[i].get(f, "") or "", r.get(f, "") or ""
             if a != b:
                 out.append(mk(i, f, a, b))
     for i, r in O.items():
         if i not in N:
-            out.append(mk(i, "(lead removed)", f"{r.get('builder', '')} | {r.get('project', '')}", ""))
+            out.append(mk(i, f"({label} removed)", f"{r.get('builder', '')} | {r.get('project', '')}", ""))
     return out
 
 
