@@ -846,8 +846,12 @@ def mark_personal_emails(contacts, web_value):
         return contacts
     free, note = set(WEB["freemail"]), WEB.get("personal_email_note", "personal email")
     for k in contacts or []:
-        dom = (str(k.get("email") or "").rsplit("@", 1)[-1]).strip().lower()
-        if "@" in str(k.get("email") or "") and dom in free:
+        em = str(k.get("email") or "")
+        # a redacted email ("[email:<domain>:<hash>]", lib/pii.py) keeps its domain: the note is the same before and after
+        # redaction, so a rebuild from committed files equals the refresh's build (Format publish data proof, 2026-12-18)
+        tok = re.match(r"\[email:([a-z0-9.-]+):[0-9a-f]{16}\]$", em.strip())
+        dom = tok.group(1) if tok else em.rsplit("@", 1)[-1].strip().lower()
+        if ("@" in em or tok) and dom in free:
             k["email_note"] = note
     return contacts
 

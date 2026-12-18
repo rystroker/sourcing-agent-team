@@ -35,3 +35,6 @@ runs/*/raw/company-match/*.jsonl*
 runs/*/raw/lead-hubspot/*.jsonl*
 runs/*/raw/dedupe/*.jsonl*
 runs/*/raw/pulls-queue.json
+
+# Format publish working file: each page's data print, used only inside the run (scripts/format_publish.py)
+runs/*/launch/format-publish.json

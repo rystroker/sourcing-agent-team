@@ -2531,3 +2531,7 @@ Ryan: "B" (asked: A = a 1-week sweep with 10 platform agents then one daily run;
 Scout, Root-Cause Analyst, Build Doctor, cheaper, fixes the morning publish stop first). Became: a 3-agent pass on the
 morning publish stops (Dec 17 and Dec 18 both "APPS NOT PUBLISHED"); the platform team never changes rules/, targets or
 rep screens; fixes go to a branch for the main trunk to merge (D-060).
+## 2026-12-18: Format publish for layout-only changes (branch claude/format-publish)
+- Ryan: "When I adjust a format, I don't need to refresh everything". Asked: "Should I add a format publish for layout-only changes?" Ryan: "a".
+- Ryan: "I'll say "format" and/or "data" to clarify - If you need clarity, you can always ask me".
+- Became: D-NEW-formatpublish (numbered at merge). On-demand "Format publish" run (.claude/skills/daily/format-publish.md, scripts/format_publish.py): same run_queue lock (kind format), no HubSpot/Elementix/Sheets call, rebuilds GTM, Reps and Lead gates with main's code from the last full refresh's committed files; publishes only when each page's data print equals the live page's and no data file moved, else "needs a full refresh: <page> data differs". Refused past 2.5 h or another day. "format" = Format publish; "data" or both = Data refresh; neither = the trunk asks him.
