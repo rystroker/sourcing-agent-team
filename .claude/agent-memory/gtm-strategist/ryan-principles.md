@@ -2508,3 +2508,4 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 - Ryan: "a HubSpot lead should be created once the lead becomes an opportunity, when it's released to the Allocation Pool".
 - Became: D-075. The Lead is written at release; an estimated date goes only in filing_to_mention "(est.)", filing_date blank.
 - Ryan (2026-12-18): "put a yellow section right below the header section ... 1/3 the height of the header. The yellow section simplifies the function name of each tab. Under Signal Explorer, 'Raw Leads', under Signal Radar 'FILTERS', under Allocation Pool 'Qualified Leads', Under Call Sheets 'Working Lists'" → make_app.TAB_BAND + BAND_JS, both apps (branch claude/tab-band).
+- Ryan (2026-12-18): "show a hairline vertical line between each tab through the yellow row. Change FILTERS to Filters. Last Add KPIs under Scoreboard" → done on claude/tab-band.

@@ -39,12 +39,16 @@ NAV_CSS = """
 
 # Ryan, 2026-12-18: "put a yellow section right below the header section ... 1/3 the height of the header. The yellow
 # section simplifies the function name of each tab": one plain name under each tab (tabs with none stay blank)
-TAB_BAND = {"explorer": "Raw Leads", "radar": "FILTERS", "allocation": "Qualified Leads", "call-sheets": "Working Lists"}
+TAB_BAND = {"explorer": "Raw Leads", "radar": "Filters", "allocation": "Qualified Leads", "call-sheets": "Working Lists",
+            "scoreboard": "KPIs"}
 NAV_CSS += """
 .appbar:has(.ybar){row-gap:0}
 .appbar .ybar{flex:0 0 auto;width:calc(100% + max(24px,env(safe-area-inset-left,0px)) + max(24px,env(safe-area-inset-right,0px)));
  margin:0 calc(-1 * max(24px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(24px,env(safe-area-inset-left,0px)));
  position:relative;background:#FFD84D;height:20px;order:99;overflow:hidden}
+.appbar .ybar i{position:absolute;top:0;bottom:0;width:1px;background:rgba(17,19,23,.28)}
+.appbar nav a.stg+a.stg{box-shadow:inset 1px 0 0 rgba(255,255,255,.32)}
+.appbar nav a[data-m=explorer]+a[data-m=radar]{box-shadow:inset 1px 0 0 #C9CED8}
 .appbar .ybar span{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;
  font:700 12px/1 Inter,system-ui,sans-serif;color:#1A1A1A;letter-spacing:.02em}
 """
@@ -53,8 +57,10 @@ BAND_JS = """
 const y=document.createElement("div");y.className="ybar";h.appendChild(y);
 const nav=h.querySelector("nav");const sp={};
 for(const k in B){const a=h.querySelector('nav a[data-m="'+k+'"]');if(!a)continue;const s=document.createElement("span");s.textContent=B[k];y.appendChild(s);sp[k]=[a,s]}
+const tabs=[...h.querySelectorAll("nav a")];const ln=[];for(let i=0;i<=tabs.length;i++){const l=document.createElement("i");y.appendChild(l);ln.push(l)}
 const fit=()=>{y.style.height="0px";const H=h.getBoundingClientRect().height;y.style.height=Math.max(14,Math.min(24,Math.round(H/3)))+"px";
-const o=y.getBoundingClientRect().left;for(const k in sp){const r=sp[k][0].getBoundingClientRect();sp[k][1].style.left=(r.left-o)+"px";sp[k][1].style.width=r.width+"px"}};
+const o=y.getBoundingClientRect().left;for(const k in sp){const r=sp[k][0].getBoundingClientRect();sp[k][1].style.left=(r.left-o)+"px";sp[k][1].style.width=r.width+"px"}
+tabs.forEach((a,i)=>{const r=a.getBoundingClientRect();ln[i].style.left=(r.left-o)+"px";if(i===tabs.length-1)ln[i+1].style.left=(r.right-o-1)+"px"});ln[0].style.display="none"};
 fit();addEventListener("resize",fit);if(nav)nav.addEventListener("scroll",fit,{passive:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 """.replace("__BAND__", __import__("json").dumps(TAB_BAND))
