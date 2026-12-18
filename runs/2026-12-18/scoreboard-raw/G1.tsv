@@ -1,5 +1,5 @@
 # query: G1 [pulled 2026-12-14]
-# footer: none [2026-12-17 19:0x ET scoreboard agent data-refresh step 3: full re-pulled live] [2026-12-17 19:2x ET scoreboard agent evening data-refresh: re-pulled live, unchanged] [2026-12-18 morning run: re-pulled live] [2026-12-18 ~07:4x ET data-refresh: re-pulled live, unchanged] [2026-12-18 ~09:4x ET mid-day data-refresh: re-pulled live, unchanged] [2026-12-18 ~16:0x ET (UTC 15:59-16:3x) scoreboard agent data-refresh step 3: re-pulled live, CHANGED (Unassigned 26 to 27, Michael 18 to 19)] [2026-12-18 ~11:2x ET mid-day data-refresh: re-pulled live, unchanged]
+# footer: none [2026-12-17 19:0x ET scoreboard agent data-refresh step 3: full re-pulled live] [2026-12-17 19:2x ET scoreboard agent evening data-refresh: re-pulled live, unchanged] [2026-12-18 morning run: re-pulled live] [2026-12-18 ~07:4x ET data-refresh: re-pulled live, unchanged] [2026-12-18 ~09:4x ET mid-day data-refresh: re-pulled live, unchanged] [2026-12-18 ~16:0x ET (UTC 15:59-16:3x) scoreboard agent data-refresh step 3: re-pulled live, CHANGED (Unassigned 26 to 27, Michael 18 to 19)] [2026-12-18 ~11:2x ET mid-day data-refresh: re-pulled live, unchanged] [2026-12-18 ~11:45 ET mid-day refresh: full re-pulled live]
 Company owner [hubspot_owner_id]	(Count) Companies [count]
 Ben Conte (404745642)	33
 Unassigned	27

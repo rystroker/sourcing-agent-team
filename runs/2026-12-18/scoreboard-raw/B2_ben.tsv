@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2025-09-01' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 421 of 421 total results. [2026-12-17 18:5x ET data-refresh step 3: live footer total re-read (total 421); tail ids from 2026-12-10 verified present, unchanged]
+# footer: Showing 421 of 421 total results. [2026-12-17 18:5x ET data-refresh step 3: live footer total re-read (total 421); tail ids from 2026-12-10 verified present, unchanged] [2026-12-18 ~11:45 ET mid-day refresh: pre-window sets: live LIMIT 1 footer totals re-read (B2 131/421, B3 528/446, B5 13/393), unchanged; no new candidate ids since last V2/V5]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2024-06-05T20:39:32.206Z	Unassigned
 svn® international corp	2024-07-15T15:31:48.223Z	9127636591
@@ -218,7 +218,6 @@ kaiizen.com	2025-05-13T20:03:23.483Z	28234484896
 link real estate nyc	2024-11-20T18:10:17.696Z	28237888580
 financier	2025-01-21T19:29:45.534Z	28240449432
 alpha capital cre	2024-10-08T19:53:04.891Z	28246989888
-#1 cash flow source	2024-11-05T18:48:14.128Z	28248535662
 woodbrook capital	2024-12-30T16:15:00Z	28259648953
 hi-key home buyers	2024-11-12T16:23:19.089Z	28259803805
 ldry.com	2024-11-12T20:22:52.330Z	28261533241

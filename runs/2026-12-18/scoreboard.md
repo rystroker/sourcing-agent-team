@@ -1,7 +1,7 @@
 # Sourcing Scoreboard — 2026-12-18            (previous: 2026-12-17)
 
 ## Blocked / flagged
-Loop follow-up calls and status fields remain the gaps (HubSpot re-pulled live 2026-12-18 ~11:1x to 11:2x ET (UTC 16:15 to 16:2x); Loop lateness from runs/2026-12-18/overdue-flags.md). Three biggest logging gaps: (1) Calls vs emails this month: Michael 11 calls against 96 emails, Ben 36 calls against 72 emails; Michael logged 1 call on 12-16 and 0 on 12-17 against 10 and 7 emails; Ben 5 calls on 12-16 and 2 on 12-17 against 6 and 2 emails (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 19, Ben 21 of 33 (16 and 20 with no engaged_date; Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps (2+ business days, missing log counts as not done, 12-18 file): Michael RiverWILD 9 bd, Ascot Homes 6, Caruso Homes 6, BUILD RALEIGH 5, America Intownhomes 5, South Creek Construction 4; Ben NEW HOME INC LLC 8, TruForge Homes 2. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; retried 2026-12-18); meeting outcome is blank for Michael. Decision for Ryan: none.
+Loop follow-up calls and status fields remain the gaps (HubSpot re-pulled live 2026-12-18 ~11:25 to 11:45 ET; Loop lateness from runs/2026-12-18/overdue-flags.md). Three biggest logging gaps: (1) Calls vs emails this month: Michael 11 calls against 97 emails, Ben 36 calls against 72 emails; Michael logged 1 call on 12-16 and 0 on 12-17 against 10 and 7 emails; Ben 5 calls on 12-16 and 2 on 12-17 against 6 and 2 emails (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 19, Ben 21 of 33 (16 and 20 with no engaged_date; Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps (2+ business days, missing log counts as not done, 12-18 file): Michael RiverWILD 9 bd, Ascot Homes 6, Caruso Homes 6, BUILD RALEIGH 5, America Intownhomes 5, South Creek Construction 4; Ben NEW HOME INC LLC 8, TruForge Homes 2. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; retried 2026-12-18); meeting outcome is blank for Michael. Decision for Ryan: none.
 
 **Data gaps found by the pull (generated):**
 - Michael Lipman: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
@@ -77,7 +77,7 @@ Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3
 | Arm | builders | touches | logged calls | replied | met | replied or met | Project submissions |
 |---|---|---|---|---|---|---|---|
 | Loop | 29 | 60 | 25 | 4 | 0 | 4 | 1 |
-| Control | 29 | 47 | 19 | 3 | 0 | 3 | 0 |
+| Control | 29 | 48 | 19 | 3 | 0 | 3 | 0 |
 Loop adherence: 1 of 29 loop builders have had 6 touches including 3 logged calls inside 15 business days; 29 of them are still inside their 15 business days.
 Call exit condition (logged calls connect below 1 in 20): loop calls spoken 5 of 25 logged = 20.0%, above the exit line.
 **Arm difference: too early to compare: loop 29, control 29 builders; needs 120 in each arm.** Counts only; nothing is concluded from them.
@@ -112,7 +112,7 @@ Unlogged-activity flags:
 - Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: America Intownhomes, Day 6 Email 2, 4 bd late
 - Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: America Intownhomes, Day 8 follow-up call, 2 bd late
 - Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: South Creek Construction, Day 5 follow-up call, 4 bd late
-- Engaged with no outreach-attempted date, 2026-12-18 (X4/X5/X6): Michael Lipman 16 of 18 (15 with no engaged_date), Ben Conte 21 of 33 (20 with no engaged_date); Ben: Broadtail Homes has nothing logged (unchanged from 2026-12-17).
+- Engaged with no outreach-attempted date, 2026-12-18 (X4/X5/X6): Michael Lipman 16 of 19 (16 with no engaged_date), Ben Conte 21 of 33 (20 with no engaged_date); Ben: Broadtail Homes has nothing logged (unchanged from 2026-12-17).
 - HDI_VCI_KNX (Michael Lipman): New Submission date 2026-12-16 but Capital Review date 2026-12-11 (stage moved back). December submissions 7 and Capital Review 6 (Banner_Ridgeville_CHS and TSGResidential_DavidsonCarwash_CLT, Ben Conte, entered 2026-12-17). Check with Ron whether intended.
 - Deals with no company link (DalamarHomes_BorrowingBase) are in D1/D2 counts but not D3/D4/D8 rows, so per-rep month-to-date submissions undercount.
 
@@ -199,7 +199,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-2026-12-18 mid-day data-refresh (11:15 to 11:20 ET, unattended, no subagents; requested, not committed). Re-pulled live: E1/E2/E3/C1/C2/M1 tails from 2026-12-14, K1/K2 tails from 2026-12-15, C3 both reps, D1-D8, G1, G2, G2d (from 12-01), X1-X7, B1/B4 LIMIT 1 footers (93/87/24/10 equal saved rows), ARM-E/C tails from 12-15 and ARM-R/M/D, engagement RWh/MWf and EM Dec (Ben 32, Michael 38). Changes vs the earlier 12-18 file: none in D*, G*, X*, B*, RW/MW; E1/E2/E3/C1/C2/M1/K1/K2/C3 tails equal except re-merge. One late row: Michael's 12-18 email to Marquis Homes (62906387557, id 123952428931) was missing from my first K1/ARM-E tail pull and was added from a direct query (already in B1, so not a new builder). Spot checks live: December Capital Review 6 (D1) and Project submissions 7 (D2); Ben sent 12-15 to 12-18 = 12, 6, 2, 0 and Michael 6, 10, 7, 1 (E1). Pre-window B2/B3/B5 and V2/V5 (Ben) not re-pulled (WSTART unchanged). CB1 and ARM-prop still absent (callback_date, call_outcome, cadence_arm not on COMPANY). Layout unchanged.
+2026-12-18 mid-day full refresh (about 11:25 to 11:50 ET, unattended, no subagents; requested, not committed). Re-pulled live in this pass: D1-D8, G1, G2, G2d, X1-X7 (full); E1/E2/E3/C1/C2/M1 tails from 2026-12-14 (M1 incl. future-dated rows); K1/K2 tails from 2026-12-14; C3 both reps; ARM-E/C/R/M/D in full (63-id list, still covers cadence-arms.csv); B1/B4 LIMIT 1 footer totals (Michael 87 and 10, Ben 93 and 24; equal saved rows); pre-window B2/B3/B5 LIMIT 1 footer totals (B2 131/421, B3 528/446, B5 13/393; equal saved sets; no new candidate ids, so V2/V5 not re-run); engagement RWh/MWf in full and EM December (Michael 39, Ben 32); CB1 and ARM-prop re-tried (callback_date, call_outcome, cadence_arm still not on COMPANY). Not re-pulled row by row: pre-window B2/B3/B5 and V2/V5 bodies, and rows of E/C/M/K files before 2026-12-14 (footer totals only). Changes vs the earlier 12-18 file: Michael E1 12-18 emails 1 to 2 (Durham Building Co LLC 61846616928, 12-18; already in B1 from earlier emails, not a new builder; added to K1 and ARM-E, ARM-E now 67 rows); RWh gained Michael Lipman reply on Material Capital Partners 20621951355 (12-18T15:39Z); EM Dec Michael 38 to 39. Nothing else moved. Spot checks live: December Capital Review 6 (D1) and Project submissions 7 (D2); Michael 12-18 sent emails 2 (COUNT(*) direct query); Ben sent 12-15 to 12-18 = 12, 6, 2, 0. Layout unchanged section for section; notes refreshed by hand (blocked, flags, gaps, check).
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-19.
@@ -215,7 +215,7 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-11-23 | 33 | 0 | 33 | 3 | 2 | 1 | 3 | 0 | 0 |
 | 2026-11-30 | 38 | 1 | 39 | 5 | 6 | 2 | 2 | 0 | 0 |
 | 2026-12-07 | 31 | 3 | 34 | 3 | 4 | 3 | 2 | 1 | 2 |
-| 2026-12-14 (to date) | 33 | 7 | 40 | 8 | not logged (Michael) | 0 | 5 | 2 | 0 |
+| 2026-12-14 (to date) | 34 | 7 | 41 | 8 | not logged (Michael) | 0 | 5 | 2 | 0 |
 | **8-week average** | 27.1 | 0.5 | 27.6 | 2.6 | 7.1 | 1.4 | 1.2 | 0.8 | 0.4 |
 (Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 39 (E3); only those on sourcing-flagged companies count as replies.)
 
@@ -236,4 +236,4 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 7 (D2).
 
-_Generated 2026-12-18T11:18:30-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-18T11:43:33-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._

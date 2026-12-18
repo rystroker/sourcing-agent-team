@@ -36,9 +36,9 @@
   "no ranked candidates (call-list.csv missing or empty): nothing to fill"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "4343d05294e4498b06f8177b3b233ee3a3e2aedce1f083e44ce25bd589cfc5c7",
+  "builder-history.csv": "2264aa6897a41ddd643814b8c4ec6669b3f9bb228c87d3704a127e44d68cc33c",
   "launch/engage-checks.json": "5fa843a089cc84a73a0cf9d22f909665558468854219e8a0eecfa54fc1f0d549",
-  "rough-activity-hubspot.csv": "b3923487be296b92c8110a7038b649b36422902622ac45a9a3909bfe51e4c8af"
+  "rough-activity-hubspot.csv": "543684405acfbd454778f340cc7f2caf16d29bb33a9de212cc5dd3d87cb1595c"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-18)",
  "reps": {
@@ -7035,8 +7035,8 @@
      "calls_without_disposition": 0,
      "circles": [
       [
-       "o",
-       "Attempt 1: your own cadence",
+       "g",
+       "Attempt 1 logged",
        "touch"
       ],
       [
@@ -7066,25 +7066,25 @@
       ]
      ],
      "company_id": "61846616928",
-     "day": 0,
-     "emails": 0,
+     "day": 1,
+     "emails": 1,
      "entered": "2026-12-16",
      "filed": "2024-01-08",
      "flag": "stale filing; loan screen unsure",
      "from_warm_list": false,
      "key": "P-37063-10005|DURHAM BUILDING CO LLC",
-     "last_touch": null,
+     "last_touch": "2026-12-18",
      "loop_start": "2026-12-16",
-     "loop_started": null,
+     "loop_started": "2026-12-18",
      "loop_summary": {
       "days_late": 0,
       "finished": false,
-      "group": "notstarted",
+      "group": "later",
       "live_steps": 7,
       "next_due": "",
       "next_label": "Your own cadence",
       "overdue": 0,
-      "steps_done": 0,
+      "steps_done": 1,
       "window_closed": false
      },
      "lots": "20",
@@ -7185,9 +7185,9 @@
      "site_code": "P-37063-10005",
      "slot": 3,
      "status": "filled",
-     "steps_done": 0,
+     "steps_done": 1,
      "texts": 0,
-     "touches": 0,
+     "touches": 1,
      "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
     },

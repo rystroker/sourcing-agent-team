@@ -72,9 +72,9 @@
   },
   "mike": {
    "name": "Michael Lipman",
-   "attempted": 381,
+   "attempted": 382,
    "engaged": 65,
-   "pct": 17.1,
+   "pct": 17.0,
    "excluded": {
     "engaged_before_window": 62,
     "engaged_before_rep_first_touch": 33
@@ -112,9 +112,9 @@
     },
     {
      "quarter": "2026 Q4",
-     "attempted": 17,
+     "attempted": 18,
      "engaged": 2,
-     "pct": 11.8
+     "pct": 11.1
     }
    ]
   }
@@ -1135,11 +1135,12 @@
    "62356545637": "2026-12-14T13:04:46-05:00",
    "62640898333": "2026-12-15T13:24:24-05:00",
    "62247134311": "2026-12-16T13:13:38-05:00",
-   "44398484906": "2026-12-17T10:34:34-05:00"
+   "44398484906": "2026-12-17T10:34:34-05:00",
+   "62906387557": "2026-12-18T10:57:07-05:00"
   }
  },
  "team": {
-  "attempted": 788,
+  "attempted": 789,
   "engaged": 165,
   "pct": 20.9,
   "note": "Ben and Michael added together; a builder both touched counts once for each"
