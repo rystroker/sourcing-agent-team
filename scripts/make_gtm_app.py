@@ -788,7 +788,9 @@ ML_LABEL = {"lead_id": "Lead ID", "source": "Source", "source_id": "Source ID", 
             "stage_on_source": "Stage (source wording)", "market_stage": "Keenan's stage", "filed": "Filed", "furthest_gate": "Furthest gate", "status": "Status",
             "held_reason": "Why held", "held_detail": "Why held (gate's words)", "rep": "Rep", "loan_check": "Loan check",
             "loan_source": "Loan check source", "loan_checked_on": "Loan checked on", "loan_note": "Loan note",
-            "elementix": "Elementix research", "web": "Web research", "hubspot_company_id": "HubSpot company ID"}
+            "elementix": "Elementix research", "web": "Web research", "hubspot_company_id": "HubSpot company ID", "contact_1_name": "Contact 1", "contact_1_title": "Contact 1 title",
+            "contact_1_phones": "Contact 1 phones", "contact_1_emails": "Contact 1 emails", "contact_2_name": "Contact 2",
+            "contact_2_title": "Contact 2 title", "contact_2_phones": "Contact 2 phones", "contact_2_emails": "Contact 2 emails"}
 ML_SHOWN = ["builder", "project", "market", "lots", "stage", "filed", "furthest_gate", "status"]   # 8 by default (UX gate, 2026-12-18); the rest are in Columns
 ML_CSS = ("#sx-one table.sxm{table-layout:auto;width:max-content;min-width:100%}#sx-one .sxm th,#sx-one .sxm td{max-width:170px;min-width:0;width:auto!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:10px}#sx-one .sxm th.num,#sx-one .sxm td.num{max-width:70px}"
           "#sx-one .sxm thead th{position:sticky;top:0;z-index:2;background:var(--panel,#fff);cursor:pointer}#sx-one .sxm thead tr.flt th{top:var(--sxh,30px);cursor:default;padding:2px 4px;font-weight:400}"
@@ -811,7 +813,7 @@ def master_view(date, rows, X):
     everything on the lead, its change history (data/master-leads/changes.csv) and the project's full record (X)."""
     import master_leads as ML
     M, meta = ML.build(date)
-    cols = ML.COLS
+    cols = ML.COLS   # every column, Keenan's contacts included (Ryan, 2026-12-18: "record all contact details phones and emails")
     at = {r.get("ledger_id"): i for i, r in enumerate(rows)}
     ids = meta.get("_ids") or {}
     hist = collections.defaultdict(list)

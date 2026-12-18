@@ -441,6 +441,10 @@
   {
    "id": "D-NEW-noworkbook",
    "line": "Keenan's Google workbook is no longer read: no morning re-pull and no other read, from 2026-12-18. The Market Data table (data/market-data/market.csv, built from the copy stored 2026-12-18) is the current market data. New filings reach the table only when Keenan's scraper writes into it; until that feed exists the table does not change and no new filing reaches the Radar. (D-NEW-noworkbook)"
+  },
+  {
+   "id": "D-NEW-contactsinrepo",
+   "line": "Keenan's contact details for a lead (names, titles, phone numbers, emails) are recorded in the repo and the system: the stored workbook copy (data/workbook/), the Market Data table and the Master Leads table (columns contact_1_* and contact_2_*), and the All Leads view. These files are exempt from the contact guard (rules/pii.json never_scan). This replaces 'phones and emails live in HubSpot, never in git' for these files; to be cleaned up later. (D-NEW-contactsinrepo)"
   }
  ]
 }

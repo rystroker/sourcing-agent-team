@@ -21,7 +21,9 @@ NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
       "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
 TABS = {"Projects & land": "projects-and-land", "Builders": "builders", "just new project leads": "just-new-project-leads",
         "held leads": "held-leads", "Definitions": "definitions", "consolidated projects list": "consolidated-projects-list"}
-DROP = re.compile(r"^contact_\d+_(name|title|phones|emails)$|^site_outline_geojson$")   # never kept
+# Ryan, 2026-12-18: "if Keenan has contacts, don't lost them ... add them to the Repo - this is an issue that can be clean up
+# later. This is not a problem for me. remove all gates preventing that from happening": contact columns are kept.
+DROP = re.compile(r"^site_outline_geojson$")   # the site outline shapes only (size)
 KEYS = {"Projects & land": ["type", "metro", "county", "project", "builder", "stage", "site_code", "lots"],
         "Builders": ["builder", "builder_type", "excluded"],
         "just new project leads": ["county", "project", "builder", "stage", "lead_id"],
@@ -143,7 +145,7 @@ def door_checks(tabs):
                 off = [v for v in vals if not re.match(r"-?\d+(\.\d+)?$", v)]
                 if off:
                     bad.append(f"{name}.{c}: {len(off)} values are not numbers (e.g. {off[0]!r})")
-            if not re.search(r"url|source|basis|note|reason|filing|project|builder|owner|buyer|lender|borrower|address|signal|missing|next|check|apn|code|id$", c):
+            if not re.search(r"contact|url|source|basis|note|reason|filing|project|builder|owner|buyer|lender|borrower|address|signal|missing|next|check|apn|code|id$", c):
                 hit = [v for v in vals if PII.search(v)]
                 if hit:
                     bad.append(f"{name}.{c}: {len(hit)} cells look like a phone or email")
@@ -153,7 +155,7 @@ def door_checks(tabs):
 def store(tabs, date, modified, home=HOME, source=""):
     d = os.path.join(home, date)
     os.makedirs(d, exist_ok=True)
-    meta = {"date": date, "workbook_last_edit": modified, "source": source, "left_out": "contact names, titles, phones and emails; site outline shapes",
+    meta = {"date": date, "workbook_last_edit": modified, "source": source, "left_out": "site outline shapes",
             "tabs": {}}
     for name, slug in TABS.items():
         h, recs = tabs[name]
@@ -199,7 +201,7 @@ def self_test():
     ok += 1
     h, recs = table([["builder", "contact_1_phones", "lots", "site_outline_geojson", ""], ["Acme", "x", "12", "{}", ""], ["", "", "", "", ""],
                      ["builder", "contact_1_phones", "lots", "site_outline_geojson", ""], ["Zed", "", "7"]])
-    assert h == ["builder", "lots"] and recs == [["Acme", "12"], ["Zed", "7"]], (h, recs)
+    assert h == ["builder", "contact_1_phones", "lots"] and recs == [["Acme", "x", "12"], ["Zed", "", "7"]], (h, recs)
     ok += 1
     big = lambda n, row: [list(row) for _ in range(n)]
     P = (KEYS["Projects & land"] + ["entered_stage_on", "lat"], [["t", "m", "c", f"p{i}", "b", "s", f"S-{i}", "5", "2026-01-02", "35.1"] for i in range(5000)])
