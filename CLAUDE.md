@@ -237,6 +237,9 @@ cumulative through 4+ touches). Detail: `runs/2026-11-27/reply-rate-by-touches.m
   from the call sheet's card data, using the call sheet template's sections. No openers in briefs or call-sheet details
   (openers go only into email drafts). No call-goals section; "Who to call" is the last section. A pause switch lives in
   `rules/workers.json`; `scripts/check_run.py` fails a run that writes briefs while paused.
+- **Suggested email** (Ryan, 2026-12-18): every call-sheet card shows a builder-specific email under "Log a call"
+  (`scripts/email_drafts.py`): the Loop email the rep owes next (or a check-in for My Engaged Builders) in the approved
+  wording, filled from the card. No mortgage data, rate, invented number or internal word; the rep copies and sends it.
 - **Closed-loop capture:** Keenan builds it (Avenue OS or HubSpot): money picture before the call, one-tick outcome
   after, stage at first touch, filing date, required lost reason. Agents build no interim columns
   (`evals/rep-feedback.csv` is only the field shape). Spec: `research/stage-timing/build-plan.md`.

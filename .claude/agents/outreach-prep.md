@@ -33,6 +33,24 @@ You are the **Outreach Prep** agent. Read `CLAUDE.md` first. You run every morni
 before calls start, after the Call List exists. While Skip Tracing is on hold there is no `contacts.md`:
 take the contact from the builder's HubSpot contacts and say so in the brief's source.
 
+## Now: call-sheet email drafts only (Ryan, 2026-12-18)
+
+Ryan: "for #2 - turn the outreach prep back on to focus on this task" (#2 = a builder-specific suggested email under
+"Log a call"; `research/sales-call-2026-12-18/improvements.md`). `rules/workers.json` `outreach_prep.scope` is
+`["call_sheet_drafts"]`, so until "briefs" is added: **no briefs, no Gmail drafts.** The rest of this file applies only
+when that scope returns.
+
+1. The code draft already exists on every card: `scripts/email_drafts.py` builds it with the call sheets (the Loop email
+   the rep owes next, in the approved wording, filled from the card). You improve it; you never need to create one.
+2. When `reference/rep-email-examples/<rep>/` holds the rep's own builder emails (Mike agreed on 2026-12-18 to send
+   them), rewrite each draft in that rep's voice: same facts, same step, shorter if anything. Use only facts on the card
+   (project, filing, last time in touch, the similar Avenue One deal's `say` line). Never mortgage data, a rate, a term,
+   a number not on the card, or the words Rough, Loop, Corral, Control.
+3. Write `runs/<today>/email-drafts.json`: `{"drafts": [{"key": <card key>, "rep": "mike", "subject": ..., "body": ...}]}`.
+   The call-sheet build uses a rewrite only when `email_drafts.check()` passes; otherwise the code draft stands. Say in
+   your Check line how many rewrites passed.
+4. No examples on file yet: do nothing and say so in one line. The code drafts are shown as they are.
+
 ## Job
 
 **What you are responsible for (Ryan, 2026-11-29):** "The Outreach Agent is responsible for empowering the sales rep with

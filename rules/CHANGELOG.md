@@ -168,3 +168,7 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 ## 2026-12-17 — D-070 Contact lookup before approval
 - Change: the paid Elementix contact lookup runs once every other gate passes and no contact is on file, before the approval click (was: after approval). Ryan: "change my rule - a contact lookup comes after all other checks have been implemented, no after Sale Manager approval".
 - Score before/after: no eval rows; 3 projects queued on 2026-12-17.
+
+## 2026-12-18 — D-NEW-drafts Outreach Prep back on, call-sheet email drafts only
+- Change: `rules/workers.json` outreach_prep paused false, scope `call_sheet_drafts`. Every call-sheet card shows a "Suggested email" under "Log a call" (`scripts/email_drafts.py`). Briefs and Gmail drafts stay off. Ryan: "for #2 - turn the outreach prep back on to focus on this task".
+- Score before/after: no labeled eval rows for email wording. Build check on 2026-12-18 data: 58 of 58 cards show a draft, 0 refused by the check; 17 carry a real similar Avenue One deal; self-test 14 passed.

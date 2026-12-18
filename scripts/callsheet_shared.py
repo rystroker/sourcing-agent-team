@@ -123,6 +123,11 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 #list{background:none;border:0;border-radius:0;overflow:visible;max-height:none;position:static}
 .cs-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
 .cs-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 12px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
+/* Suggested email (Ryan, 2026-12-18: "add a like suggested outreach email right below like log a call") */
+.dbox{margin:0 0 12px;padding:8px 14px;border:1px solid var(--k-border-2);border-radius:10px;background:var(--k-surface);font:400 14px var(--k-f-body);color:var(--k-text)}
+.dbox.open .cb-hd{margin:0 0 6px}.db-sub{margin:4px 0 6px}.db-body{white-space:pre-wrap;font:400 15px/1.5 var(--k-f-body);margin:0 0 8px;padding:10px 12px;border-radius:8px;background:var(--k-surface-2,rgba(127,127,127,.08));max-width:68ch;overflow-wrap:anywhere}
+.db-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.db-st{color:#067647;font-weight:700}
+.db-basis{margin:8px 0 0;padding-left:18px;color:var(--k-text-2);font-size:13px}
 .callbar{margin:0 0 12px;padding:8px 14px;border:1px solid var(--k-border-2);border-radius:10px;background:var(--k-surface);font:400 14px var(--k-f-body);color:var(--k-text)}
 .cb-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}.callbar.open .cb-hd{margin:0 0 4px}.cb-tog{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;cursor:pointer;color:var(--k-text)}.cb-chev{font-size:14px;color:#0073E6;width:14px}.cb-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cbw{font:600 14px var(--k-f-body);min-height:38px;border:1.5px solid var(--k-border-2);border-radius:999px;padding:6px 14px;background:var(--k-surface);color:var(--k-text);cursor:pointer}.cbw:hover{border-color:#0073E6}.cbw[aria-pressed=true]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.cb-st:empty{display:none}.cb-hint{margin:8px 0 0;font:400 13px var(--k-f-body)}.cb-hd b{font:700 16px var(--k-f-body)}.cb-hd small{font:400 13px var(--k-f-body);color:var(--k-text-2)}
 .cb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -591,6 +596,16 @@ document.addEventListener("click",ev=>{const b=ev.target.closest(".callbar .cbw"
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#cbpush");if(!b||b.disabled)return;ev.stopPropagation();const r=D[cur];if(!r)return;
 b.disabled=true;if(DICT&&DICTK){try{await DICT.stop()}catch(_){}}callSave(r)},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;COPEN[k]=!COPEN[k];draw()},true);
+/* Suggested email (scripts/email_drafts.py): built from the card each morning; the rep copies, edits and sends it.
+   Nothing is sent from this page. Opens collapsed, like "Log a call". */
+let DOPEN={};
+function draftBox(r){const d=r&&r.draft;if(!d||!d.body)return "";const k=eckey(r),open=!!DOPEN[k];
+return `<section class="dbox${open?" open":""}" role="group" aria-label="Suggested email"><div class="cb-hd"><button type="button" class="cb-tog" id="dtog" data-k="${e(k)}" aria-expanded="${open}"><span class="cb-chev" aria-hidden="true">${open?"▾":"▸"}</span><b>Suggested email</b></button><small>${e(d.label)} · read and edit before you send</small></div>`
++(open?`<div class="db-sub"><span class="k-muted">Subject:</span> <b>${e(d.subject)}</b></div><div class="db-body" id="dbody">${e(d.body)}</div><div class="db-act"><button type="button" class="callb" id="dcopy" data-k="${e(k)}">Copy email</button><span class="db-st" id="dst" aria-live="polite"></span></div><ul class="db-basis" aria-label="Built from">${(d.basis||[]).map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:"")+`</section>`}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#dtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;DOPEN[k]=!DOPEN[k];draw()},true);
+document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#dcopy");if(!b)return;ev.stopPropagation();const r=D[cur],d=r&&r.draft;if(!d)return;
+const txt="Subject: "+d.subject+"\n\n"+d.body,st=document.getElementById("dst");
+try{await navigator.clipboard.writeText(txt);if(st)st.textContent="Copied"}catch(_){const el=document.getElementById("dbody");if(el){const g=document.createRange();g.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(g)}if(st)st.textContent="Selected: press Ctrl+C or ⌘C"}},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#eckedit");if(!b)return;ev.stopPropagation();const k0=b.dataset.k,x=ECK[k0],r0=D[cur];if(!x||!r0)return;const k=ckey(r0);ECKPREV[k]=x;delete ECK[k0];
 EDR[k]={project_ok:x.project_ok,lots_ok:x.lots_ok,lots_fix:x.lots_fix,stage_ok:x.stage_ok,stage_fix:x.stage_fix,financing:x.financing,loan_kind:x.loan_kind};delete ECK[k];draw()},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbundo");if(!b)return;ev.stopPropagation();const r=D[cur];if(!r)return;const d=(CALLS[eckey(r)]||[])[0];if(!d)return;
@@ -709,7 +724,7 @@ def _swaps(logo_uri):
         ("function file(){const r=D[cur],c=r.contacts;",
          'function file(){if(!D.length){document.getElementById("file").innerHTML="<p>No builders in this Rough today.</p>";return}const r=D[cur],c=r.contacts;'),
         ("draw();\n</script>", BOOT + "draw();\n</script>"),
-        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof callBar===\"function\"?callBar(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
+        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof callBar===\"function\"?callBar(r):\"\"}${typeof draftBox===\"function\"?draftBox(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
         ('<article class="file" id="file" aria-live="polite"></article></div>',
          '<div class="rcol"><section id="sum" aria-label="The Rough"></section>'
          '<article class="file" id="file" aria-live="polite"></article></div></div>'),

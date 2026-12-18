@@ -2542,3 +2542,7 @@ rep screens; fixes go to a branch for the main trunk to merge (D-060).
 ## 2026-12-18 — Format publish run by the main trunk
 - Routines the trunk creates can't reach the repo, and the trunk can't start Ryan's own Format Publish routine (trig_01QuafQ4dAqHvwtXdQpquRYM, http_api). Asked A (Ryan clicks Run) / B (trunk runs it). Ryan: "If I choose B - then going forward I'll be able to publish any format changes that are main, correct?" → yes, with the data proof and freshness limit → "b".
 - Became: D-078. "format" → the trunk runs format-publish.md itself.
+
+## 2026-12-18 — Outreach Prep back on for call-sheet email drafts (sales-call thread)
+- Asked (end-of-week sales call improvements, #2): a builder-specific email draft under "Log a call"; Outreach Prep had been paused since 2026-12-10 until the HubSpot Sequence. Ryan: "for #2 - turn the outreach prep back on to focus on this task".
+- Became: D-NEW-drafts. `rules/workers.json` outreach_prep scope `call_sheet_drafts` (no briefs, no Gmail drafts). `scripts/email_drafts.py` builds the draft from the card in the approved Loop wording; `callsheet_shared.py` shows it collapsed under "Log a call" with Copy email. Outreach Prep rewrites in the rep's voice once `reference/rep-email-examples/` has the reps' emails (Mike agreed on the call). Branch claude/sales-call-2026-12-18.
