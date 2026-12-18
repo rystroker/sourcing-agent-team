@@ -1,20 +1,20 @@
 {
  "gtm": {
   "status": "pass",
-  "message": "gtm: live page is v186 as published by Data refresh (2026-12-18T16:59:18Z)",
-  "live_sha256": "07d31210ef508befef35ffb46ff58cbfb0469c50bb8006de1fc829d7fccc30b6",
-  "checked_utc": "2026-12-18T18:46:30Z"
+  "message": "gtm: live page is v187 as published by Data refresh (2026-12-18T18:47:36Z)",
+  "live_sha256": "8996d9d255523f0ed2fdc55006f456cdc6c71dc46ef982b0128652c0c1f91d83",
+  "checked_utc": "2026-12-18T20:45:45Z"
  },
  "reps": {
   "status": "pass",
-  "message": "reps: live page is v237 as published by Data refresh (2026-12-18T16:59:17Z)",
-  "live_sha256": "04e4ca6dd1abb573f61f267b642fd71ad3ccdda51cca7a0a2fc197b9edffd73c",
-  "checked_utc": "2026-12-18T18:46:30Z"
+  "message": "reps: live page is v238 as published by Data refresh (2026-12-18T18:47:36Z)",
+  "live_sha256": "6efeb73448ca7454afb09c72a5e90efc6230edf324d5cb61783991784232a92a",
+  "checked_utc": "2026-12-18T20:45:46Z"
  },
  "gates": {
   "status": "pass",
-  "message": "gates: live page is v44 as published by Data refresh (2026-12-18T16:59:30Z)",
-  "live_sha256": "66bbc0040d6a72378bb6462c54cea97e2664286452ca791d448b4012edb54c6d",
-  "checked_utc": "2026-12-18T18:47:46Z"
+  "message": "gates: live page is v45 as published by Data refresh (2026-12-18T18:47:55Z)",
+  "live_sha256": "945abea3a2755e33a93e027e17b25a77307af2aa61feada601dc82e4687ccfdb",
+  "checked_utc": "2026-12-18T20:47:05Z"
  }
 }

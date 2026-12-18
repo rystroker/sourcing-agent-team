@@ -1,5 +1,5 @@
 {
- "pulled_at": "2026-12-18T18:39:05Z",
+ "pulled_at": "2026-12-18T20:38:59Z",
  "window_start": "2026-12-04",
  "source": "HubSpot query_crm_data (pull_calendar.py --plan)",
  "engaged": [

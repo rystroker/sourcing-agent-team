@@ -92,7 +92,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-18",
- "generated_at": "2026-12-18T13:45:16-05:00",
+ "generated_at": "2026-12-18T15:43:14-05:00",
  "previous_run": "2026-12-17",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -1599,7 +1599,7 @@
     "2026-11-23": 45,
     "2026-11-30": 71,
     "2026-12-07": 47,
-    "2026-12-14": 39
+    "2026-12-14": 40
    },
    "last_14_days": {
     "window": [
@@ -1682,7 +1682,7 @@
      "calls_texted": null,
      "meetings": 9,
      "touches": 41,
-     "email_replies": 27,
+     "email_replies": 30,
      "call_replies_connected": null,
      "new_builders": 3,
      "engaged_entered": 4,
@@ -1714,7 +1714,7 @@
      "calls_texted": null,
      "meetings": 15,
      "touches": 108,
-     "email_replies": 44,
+     "email_replies": 47,
      "call_replies_connected": null,
      "new_builders": 12,
      "engaged_entered": 18,
@@ -1910,7 +1910,7 @@
      "calls_texted": null,
      "meetings": 9,
      "touches": 41,
-     "email_replies": 27,
+     "email_replies": 30,
      "call_replies_connected": null,
      "new_builders": 3,
      "replies": null,
@@ -2735,7 +2735,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 52
+    "2026-12-14": 56
    },
    "last_14_days": {
     "window": [
@@ -2753,7 +2753,7 @@
      "Wrong number": 1
     },
     "emails_sent": 41,
-    "email_replies": 34,
+    "email_replies": 37,
     "sources": {
      "calls": "K2",
      "emails_sent": "E1",
@@ -3046,7 +3046,7 @@
    "company": "Equilibrium Advisory Partners, LLC",
    "owner": "Ben Conte",
    "engaged_date": "",
-   "last_logged": "2026-12-17"
+   "last_logged": "2026-12-18"
   },
   {
    "company": "ARK Homes",
