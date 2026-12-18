@@ -1,0 +1,268 @@
+{
+ "table": "data/master-leads/leads.csv",
+ "key": "lead_id",
+ "note": "One owner per column. Blank = not on record / not run. Checked by scripts/master_leads.py --check; the data dictionary is generated from this file.",
+ "columns": [
+  {
+   "name": "lead_id",
+   "label": "Lead ID",
+   "owner": "Master Leads",
+   "source": "data/master-leads/ids.csv: given once, never reused",
+   "type": "id"
+  },
+  {
+   "name": "source",
+   "label": "Source",
+   "owner": "Lead Ledger",
+   "source": "which input the lead came from",
+   "type": "text"
+  },
+  {
+   "name": "source_id",
+   "label": "Source ID",
+   "owner": "Lead Ledger",
+   "source": "the ledger's own id for the lead (pi: Radar, pl: Projects & land, cl: Call List, x: hand-added)",
+   "type": "text"
+  },
+  {
+   "name": "market_id",
+   "label": "Market record ID",
+   "owner": "Master Leads",
+   "source": "data/master-leads/market-links.csv: the lead's record in the Market Data table, matched once and stored",
+   "type": "text"
+  },
+  {
+   "name": "builder",
+   "label": "Builder",
+   "owner": "Lead Ledger",
+   "source": "the builder as the ledger names it",
+   "type": "text"
+  },
+  {
+   "name": "builder_id",
+   "label": "Builder ID",
+   "owner": "Lead Ledger",
+   "source": "our builder registry id",
+   "type": "text"
+  },
+  {
+   "name": "project",
+   "label": "Project",
+   "owner": "Market Data",
+   "source": "market.csv project",
+   "type": "text"
+  },
+  {
+   "name": "site_code",
+   "label": "Site code",
+   "owner": "Lead Ledger",
+   "source": "our site code for the lead (Keenan's S- code, or our own NL- code for a Radar lead)",
+   "type": "text"
+  },
+  {
+   "name": "market",
+   "label": "Market",
+   "owner": "Market Data",
+   "source": "market.csv metro",
+   "type": "text"
+  },
+  {
+   "name": "county",
+   "label": "County",
+   "owner": "Market Data",
+   "source": "market.csv county",
+   "type": "text"
+  },
+  {
+   "name": "address",
+   "label": "Address",
+   "owner": "Market Data",
+   "source": "market.csv address; where Keenan has none, the Address gate's finding",
+   "type": "text"
+  },
+  {
+   "name": "address_note",
+   "label": "Address note",
+   "owner": "Gate run",
+   "source": "the Address gate's flag",
+   "type": "text"
+  },
+  {
+   "name": "lat",
+   "label": "Lat",
+   "owner": "Market Data",
+   "source": "market.csv lat; where Keenan has none, our own",
+   "type": "number"
+  },
+  {
+   "name": "lon",
+   "label": "Lon",
+   "owner": "Market Data",
+   "source": "market.csv lon; where Keenan has none, our own",
+   "type": "number"
+  },
+  {
+   "name": "lots",
+   "label": "Lots",
+   "owner": "Market Data",
+   "source": "market.csv lots; where Keenan has none, the count our research found",
+   "type": "number"
+  },
+  {
+   "name": "stage",
+   "label": "Stage",
+   "owner": "Lead Ledger",
+   "source": "our reading of the stage (Call List / Radar call window), in 8 words",
+   "type": "enum",
+   "allowed": [
+    "Land",
+    "Plan filed",
+    "Plan approved",
+    "Plat in review",
+    "Plat recorded",
+    "Building",
+    "Stalled",
+    "Sold / built out"
+   ]
+  },
+  {
+   "name": "stage_on_source",
+   "label": "Stage (source wording)",
+   "owner": "Lead Ledger",
+   "source": "the label our stage was read from",
+   "type": "text"
+  },
+  {
+   "name": "market_stage",
+   "label": "Keenan's stage",
+   "owner": "Market Data",
+   "source": "market.csv stage: Keenan's own stage, in the same 8 words",
+   "type": "enum",
+   "allowed": [
+    "Land",
+    "Plan filed",
+    "Plan approved",
+    "Plat in review",
+    "Plat recorded",
+    "Building",
+    "Stalled",
+    "Sold / built out"
+   ]
+  },
+  {
+   "name": "filed",
+   "label": "Filed",
+   "owner": "Market Data",
+   "source": "market.csv stage_date (entered_stage_on, or the lead filing's signal date)",
+   "type": "date"
+  },
+  {
+   "name": "furthest_gate",
+   "label": "Furthest gate",
+   "owner": "Gate run",
+   "source": "runs/<date>/gates.json: the last step reached and its result",
+   "type": "text"
+  },
+  {
+   "name": "status",
+   "label": "Status",
+   "owner": "Lead Ledger",
+   "source": "ledger_view.lead_status",
+   "type": "text"
+  },
+  {
+   "name": "held_reason",
+   "label": "Why held",
+   "owner": "Gate run",
+   "source": "reason code of the gate that holds the lead",
+   "type": "enum",
+   "allowed": [
+    "Already with a rep",
+    "Builder does not own the land",
+    "Homebuilder not confirmed",
+    "Loan in place",
+    "No company named",
+    "No location on record",
+    "Not a qualifying project",
+    "Not timely"
+   ]
+  },
+  {
+   "name": "held_detail",
+   "label": "Why held (gate's words)",
+   "owner": "Gate run",
+   "source": "the gate's own words",
+   "type": "text"
+  },
+  {
+   "name": "rep",
+   "label": "Rep",
+   "owner": "Lead Ledger",
+   "source": "allocation / HubSpot company owner",
+   "type": "text"
+  },
+  {
+   "name": "loan_check",
+   "label": "Loan check",
+   "owner": "Gate run / Call List",
+   "source": "the loan screen's result (D-032: never ranks, never an opener)",
+   "type": "enum",
+   "allowed": [
+    "Clear",
+    "Loan intel",
+    "Unclear",
+    "Loan in place",
+    "No address",
+    "No data",
+    "No mortgage records",
+    "Not run"
+   ]
+  },
+  {
+   "name": "loan_source",
+   "label": "Loan check source",
+   "owner": "Gate run / Call List",
+   "source": "which of the two recorded the result",
+   "type": "enum",
+   "allowed": [
+    "Gate run",
+    "Call List"
+   ]
+  },
+  {
+   "name": "loan_checked_on",
+   "label": "Loan checked on",
+   "owner": "Gate run / Call List",
+   "source": "date the check ran; blank = not on record",
+   "type": "date"
+  },
+  {
+   "name": "loan_note",
+   "label": "Loan note",
+   "owner": "Gate run / Call List",
+   "source": "the check's full wording",
+   "type": "text"
+  },
+  {
+   "name": "elementix",
+   "label": "Elementix research",
+   "owner": "Research files",
+   "source": "runs/*/dryruns/held-research/elementix-*-results.csv, newest",
+   "type": "text"
+  },
+  {
+   "name": "web",
+   "label": "Web research",
+   "owner": "Research files",
+   "source": "data/registry/web-lookups.csv, newest per builder",
+   "type": "text"
+  },
+  {
+   "name": "hubspot_company_id",
+   "label": "HubSpot company ID",
+   "owner": "HubSpot",
+   "source": "the company matched to the builder (id only)",
+   "type": "text"
+  }
+ ]
+}
