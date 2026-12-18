@@ -1,7 +1,7 @@
 {
- "pulled_at": "2026-12-18T20:38:59Z",
+ "pulled_at": "2026-12-18T21:57:00Z",
  "window_start": "2026-12-04",
- "source": "HubSpot query_crm_data (pull_calendar.py --plan)",
+ "source": "HubSpot query_crm_data, 2026-12-18",
  "engaged": [
   {
    "id": "20360324871",
@@ -67,7 +67,7 @@
    "id": "54348801352",
    "name": "River North Real Estate Partners",
    "owner": "81820750",
-   "day": "2026-12-15"
+   "day": "2026-12-14"
   },
   {
    "id": "55647434501",

@@ -15,8 +15,8 @@
 "holidays": {},
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
-"wins": "HubSpot query_crm_data (pull_calendar.py --plan)",
-"wins_pulled_at": "2026-12-18T20:38:59Z"
+"wins": "HubSpot query_crm_data, 2026-12-18",
+"wins_pulled_at": "2026-12-18T21:57:00Z"
 },
 "reps": {
 "ben": {
@@ -286,6 +286,12 @@
 "wins": [
 {
 "kind": "engaged",
+"name": "River North Real Estate Partners",
+"hubspot_name": "River North Real Estate Partners",
+"tracked": false
+},
+{
+"kind": "engaged",
 "name": "Exeter Building Company",
 "hubspot_name": "Exeter Building Company",
 "tracked": true
@@ -298,12 +304,6 @@
 "replies": 1,
 "meetings": 0,
 "wins": [
-{
-"kind": "engaged",
-"name": "River North Real Estate Partners",
-"hubspot_name": "River North Real Estate Partners",
-"tracked": false
-},
 {
 "kind": "engaged",
 "name": "Celestial Fund",
