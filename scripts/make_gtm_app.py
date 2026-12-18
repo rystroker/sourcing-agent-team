@@ -892,7 +892,7 @@ HX_CSS = (# Ryan, 2026-12-18: "show me which gate, and then group the specific i
           "#sx-held .hx-it{all:unset;cursor:pointer;display:flex;gap:4px;font-size:14px;font-weight:600;color:var(--fg);min-width:0}"
           "#sx-held .hx-it:hover{color:var(--accent)}#sx-held .hx-n{font:600 14px var(--mono);color:var(--fg)}"
           "#sx-held .clr{color:var(--muted);font-size:13.5px}#sx-held .hx-w .pill{max-width:none;margin:0 4px 4px 0}"
-          "#sx-held .hx-k{display:none}#sx-held .hx-lw{overflow-x:auto;padding:0 14px 10px 32px}#sx-held .hx-lw table.hx-p{min-width:820px}"
+          "#sx-held .hx-k{display:none}#sx-held .hx-lw{overflow-x:auto;padding:0 14px 10px 32px}#sx-held .hx-lw table.hx-p{min-width:820px;table-layout:fixed}#sx-held table.hx-p th:nth-child(1){width:24px}#sx-held table.hx-p th:nth-child(2){width:13%}#sx-held table.hx-p th:nth-child(3){width:13%}#sx-held table.hx-p th:nth-child(4){width:7%}#sx-held table.hx-p th:nth-child(5){width:5%}#sx-held table.hx-p th:nth-child(6){width:10%}#sx-held table.hx-p th:nth-child(7){width:7%}#sx-held table.hx-p th:nth-child(8){width:10%}#sx-held table.hx-p td.hx-rf{max-width:none}"
           "#sx-held .hx-fin{border-top:1px dashed var(--line)}#sx-held .hx-ft{all:unset;cursor:pointer;display:block;padding:9px 14px;color:var(--muted);font-size:13.5px}"
           "#sx-held .hx-ft:hover{color:var(--fg)}#sx-held .hx-fin .hx-it{color:var(--muted)}"
           "#sx-held .hx-none{color:var(--muted);padding:16px 0}"
