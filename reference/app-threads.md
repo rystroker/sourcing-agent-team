@@ -42,7 +42,8 @@ Data refresh or landed on branches. Three rules, D-060 to D-062:
 - **One merger (D-060).** Only the main trunk thread merges and pushes to main. The Daily run, the Data refresh and the
   Pick release and the Radar release (D-066) push their own run files. Every other thread pushes a branch and sends the main trunk one line with
   send_message: branch, what changed, Ryan's words. `scripts/tool_guard.py` refuses a push to main from any other cloud
-  session (`.claude/guardrails.json` "main_writers"). The main trunk runs `python3 -I scripts/merge_desk.py <branches>`
+  session (`.claude/guardrails.json` "main_writers"). The main trunk runs `python3 -I scripts/merge_desk.py --check <branches>`
+  (a trial merge that runs the branch's script self-tests, `check_run --test` and today's gate; any failure is HOLD)
   and merges what it says MERGE NOW: in the 15 minutes before the 11:37 AM and 3:37 PM Data refresh, or after the
   5:37 PM one. Release branches and urgent data fixes (a stopped publish, a wrong number live) merge any time.
   Before merging, the main trunk takes the run queue lock (`scripts/run_queue.py --start --kind merge --job merge:<HHMM>`,
