@@ -9014,3 +9014,11 @@ recorded_at,date,market_id,field,old,new,by,cause
 2026-12-18T19:57:49Z,2026-12-18,cons:b562c68021,months_in_stage,8.0,8,market_data.py,source changed
 2026-12-18T19:57:49Z,2026-12-18,cons:fd15eab87f,acres,0.0,0,market_data.py,source changed
 2026-12-18T19:57:49Z,2026-12-18,cons:39efa2c5ec,acres,0.0,0,market_data.py,source changed
+2026-12-18T21:19:41Z,2026-12-18,*,contact_1_name,,(column added; filled on 190 of 8325),market_data.py,column added
+2026-12-18T21:19:41Z,2026-12-18,*,contact_1_title,,(column added; filled on 189 of 8325),market_data.py,column added
+2026-12-18T21:19:41Z,2026-12-18,*,contact_1_phones,,(column added; filled on 81 of 8325),market_data.py,column added
+2026-12-18T21:19:41Z,2026-12-18,*,contact_1_emails,,(column added; filled on 78 of 8325),market_data.py,column added
+2026-12-18T21:19:41Z,2026-12-18,*,contact_2_name,,(column added; filled on 95 of 8325),market_data.py,column added
+2026-12-18T21:19:41Z,2026-12-18,*,contact_2_title,,(column added; filled on 93 of 8325),market_data.py,column added
+2026-12-18T21:19:41Z,2026-12-18,*,contact_2_phones,,(column added; filled on 10 of 8325),market_data.py,column added
+2026-12-18T21:19:41Z,2026-12-18,*,contact_2_emails,,(column added; filled on 9 of 8325),market_data.py,column added

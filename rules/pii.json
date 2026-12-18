@@ -1,7 +1,35 @@
 {
-  "version": "2026-12-15.1",
-  "allowed_email_domains": ["avenueone.com", "aveone.com", "anthropic.com", "example.com", "example.org", "users.noreply.github.com"],
-  "allowed_email_locals": ["noreply", "no-reply"],
-  "phone_fields": ["phone", "mobilephone", "mobile", "cell", "tel", "phone_number", "hs_calculated_phone_number"],
-  "never_scan": ["lib/pii.py", "rules/pii.json"]
+ "version": "2026-12-15.1",
+ "allowed_email_domains": [
+  "avenueone.com",
+  "aveone.com",
+  "anthropic.com",
+  "example.com",
+  "example.org",
+  "users.noreply.github.com"
+ ],
+ "allowed_email_locals": [
+  "noreply",
+  "no-reply"
+ ],
+ "phone_fields": [
+  "phone",
+  "mobilephone",
+  "mobile",
+  "cell",
+  "tel",
+  "phone_number",
+  "hs_calculated_phone_number"
+ ],
+ "never_scan": [
+  "lib/pii.py",
+  "rules/pii.json",
+  "data/workbook/*/*.csv",
+  "data/market-data/market.csv",
+  "data/market-data/changes.csv",
+  "data/master-leads/leads.csv",
+  "data/master-leads/changes.csv",
+  "data/master-leads/shadow-diff.csv"
+ ],
+ "never_scan_note": "Ryan, 2026-12-18: Keenan's contacts are kept in the Market Data and Master Leads tables (D-NEW-contactsinrepo); these files are not scanned or tokenised."
 }

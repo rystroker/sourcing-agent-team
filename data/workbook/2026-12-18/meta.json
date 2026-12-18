@@ -2,7 +2,7 @@
  "date": "2026-12-18",
  "workbook_last_edit": "2026-12-18T19:14:19Z",
  "source": "Google Drive export (xlsx) of Keenan's workbook, read-only",
- "left_out": "contact names, titles, phones and emails; site outline shapes",
+ "left_out": "site outline shapes",
  "tabs": {
   "Projects & land": {
    "file": "projects-and-land.csv",
@@ -19,32 +19,14 @@
   "just new project leads": {
    "file": "just-new-project-leads.csv",
    "rows": 122,
-   "columns": 30,
-   "dropped_columns": [
-    "contact_1_name",
-    "contact_1_title",
-    "contact_1_phones",
-    "contact_1_emails",
-    "contact_2_name",
-    "contact_2_title",
-    "contact_2_phones",
-    "contact_2_emails"
-   ]
+   "columns": 38,
+   "dropped_columns": []
   },
   "held leads": {
    "file": "held-leads.csv",
    "rows": 297,
-   "columns": 30,
-   "dropped_columns": [
-    "contact_1_name",
-    "contact_1_title",
-    "contact_1_phones",
-    "contact_1_emails",
-    "contact_2_name",
-    "contact_2_title",
-    "contact_2_phones",
-    "contact_2_emails"
-   ]
+   "columns": 38,
+   "dropped_columns": []
   },
   "Definitions": {
    "file": "definitions.csv",
@@ -55,16 +37,8 @@
   "consolidated projects list": {
    "file": "consolidated-projects-list.csv",
    "rows": 652,
-   "columns": 103,
+   "columns": 111,
    "dropped_columns": [
-    "contact_1_name",
-    "contact_1_title",
-    "contact_1_phones",
-    "contact_1_emails",
-    "contact_2_name",
-    "contact_2_title",
-    "contact_2_phones",
-    "contact_2_emails",
     "site_outline_geojson"
    ]
   }

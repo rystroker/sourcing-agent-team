@@ -828,6 +828,54 @@
    "from_tab": "consolidated projects list",
    "keenan_column": "outline_acres",
    "type": "text"
+  },
+  {
+   "name": "contact_1_name",
+   "from_tab": "held leads / just new project leads / consolidated projects list",
+   "keenan_column": "contact_1_name",
+   "type": "text"
+  },
+  {
+   "name": "contact_1_title",
+   "from_tab": "held leads / just new project leads / consolidated projects list",
+   "keenan_column": "contact_1_title",
+   "type": "text"
+  },
+  {
+   "name": "contact_1_phones",
+   "from_tab": "held leads / just new project leads / consolidated projects list",
+   "keenan_column": "contact_1_phones",
+   "type": "text"
+  },
+  {
+   "name": "contact_1_emails",
+   "from_tab": "held leads / just new project leads / consolidated projects list",
+   "keenan_column": "contact_1_emails",
+   "type": "text"
+  },
+  {
+   "name": "contact_2_name",
+   "from_tab": "held leads / just new project leads / consolidated projects list",
+   "keenan_column": "contact_2_name",
+   "type": "text"
+  },
+  {
+   "name": "contact_2_title",
+   "from_tab": "held leads / just new project leads / consolidated projects list",
+   "keenan_column": "contact_2_title",
+   "type": "text"
+  },
+  {
+   "name": "contact_2_phones",
+   "from_tab": "held leads / just new project leads / consolidated projects list",
+   "keenan_column": "contact_2_phones",
+   "type": "text"
+  },
+  {
+   "name": "contact_2_emails",
+   "from_tab": "held leads / just new project leads / consolidated projects list",
+   "keenan_column": "contact_2_emails",
+   "type": "text"
   }
  ]
 }

@@ -7382,3 +7382,11 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-18T20:04:44Z,2026-12-18,L-000688,market_stage,Building,Plat recorded,master_leads.py,table rebuilt
 2026-12-18T20:04:44Z,2026-12-18,L-000688,filed,2024-02-14,2026-08-04,master_leads.py,table rebuilt
 2026-12-18T20:05:32Z,2026-12-18,L-000737,filed,Land purchase 2/26,,master_leads.py,table rebuilt
+2026-12-18T21:19:43Z,2026-12-18,*,contact_1_name,,(column added; filled on 188 of 906),master_leads.py,column added
+2026-12-18T21:19:43Z,2026-12-18,*,contact_1_title,,(column added; filled on 187 of 906),master_leads.py,column added
+2026-12-18T21:19:43Z,2026-12-18,*,contact_1_phones,,(column added; filled on 81 of 906),master_leads.py,column added
+2026-12-18T21:19:43Z,2026-12-18,*,contact_1_emails,,(column added; filled on 78 of 906),master_leads.py,column added
+2026-12-18T21:19:43Z,2026-12-18,*,contact_2_name,,(column added; filled on 94 of 906),master_leads.py,column added
+2026-12-18T21:19:43Z,2026-12-18,*,contact_2_title,,(column added; filled on 92 of 906),master_leads.py,column added
+2026-12-18T21:19:43Z,2026-12-18,*,contact_2_phones,,(column added; filled on 10 of 906),master_leads.py,column added
+2026-12-18T21:19:43Z,2026-12-18,*,contact_2_emails,,(column added; filled on 9 of 906),master_leads.py,column added

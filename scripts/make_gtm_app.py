@@ -791,8 +791,9 @@ ML_LABEL = {"lead_id": "Lead ID", "source": "Source", "source_id": "Source ID", 
             "stage_on_source": "Stage (source wording)", "market_stage": "Keenan's stage", "filed": "Filed", "furthest_gate": "Furthest gate", "status": "Status",
             "held_reason": "Why held", "held_detail": "Why held (gate's words)", "rep": "Rep", "loan_check": "Loan check",
             "loan_source": "Loan check source", "loan_checked_on": "Loan checked on", "loan_note": "Loan note",
-            "elementix": "Elementix research", "web": "Web research", "hubspot_company_id": "HubSpot company ID"}
-ML_SHOWN = ["builder", "project", "market", "lots", "stage", "filed", "furthest_gate", "status"]   # 8 by default (UX gate, 2026-12-18); the rest are in Columns
+            "elementix": "Elementix research", "web": "Web research", "hubspot_company_id": "HubSpot company ID",
+            "web_ck": "Web", "loan_ck": "Loan", "contact_ck": "Contact"}
+ML_SHOWN = ["builder", "project", "market", "lots", "stage", "filed", "furthest_gate", "status", "web_ck", "loan_ck", "contact_ck"]   # 8 by default (UX gate, 2026-12-18); the rest are in Columns
 ML_CSS = ("#sx-one table.sxm{table-layout:auto;width:max-content;min-width:100%}#sx-one .sxm th,#sx-one .sxm td{max-width:170px;min-width:0;width:auto!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:10px}#sx-one .sxm th.num,#sx-one .sxm td.num{max-width:70px}"
           "#sx-one .sxm thead th{position:sticky;top:0;z-index:2;background:var(--panel,#fff);cursor:pointer}#sx-one .sxm thead tr.flt th{top:var(--sxh,30px);cursor:default;padding:2px 4px;font-weight:400}"
           "#sx-one .sxm tr.flt input,#sx-one .sxm tr.flt select{width:100%;min-width:44px;box-sizing:border-box;font:12px Inter,system-ui,sans-serif;padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--panel,#fff);color:inherit}"
@@ -804,7 +805,12 @@ ML_CSS = ("#sx-one table.sxm{table-layout:auto;width:max-content;min-width:100%}
           "#sx-one .sxm-old{max-width:var(--gw,100%)}#sx-one .sx-led{font-size:13px;color:var(--muted)}#sx-one .sx-led.bad{color:var(--debt);font-weight:600}"
           "#sx-one details.sx-cols{position:relative;font-size:13px}#sx-one details.sx-cols summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px}"
           "#sx-one details.sx-cols>div{position:absolute;right:0;z-index:5;background:var(--panel,#fff);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:grid;grid-template-columns:repeat(2,max-content);gap:2px 16px;max-height:60vh;overflow:auto;box-shadow:0 8px 24px rgba(17,19,23,.16)}"
-          "#sx-one details.sx-cols label{white-space:nowrap}")
+          "#sx-one details.sx-cols label{white-space:nowrap}"
+          "#sx-one .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
+          "#sx-one .sxm th,#sx-one .sxm td{max-width:140px}#sx-one .sxm th[data-ck],#sx-one .sxm td.ckc,#sx-one .sxm tr.flt th.ckf{max-width:76px;width:76px!important;padding-right:4px}"
+          "#sx-one .sxm tr.flt th.ckf select{min-width:0;padding:3px 0}"
+          "#sx-one .sxm td.ckc{text-align:center;white-space:nowrap}#sx-one .sxm th[data-ck]{text-align:center}#sx-one .sx-ck{font-size:15px;line-height:18px;font-weight:700;display:inline-block;min-width:14px}"
+          "#sx-one .sx-ck.ok{color:#1F7A4D}#sx-one .sx-ck.bad{color:var(--debt,#B42318)}#sx-one .sx-ck svg{vertical-align:-2px}#sx-one .sx-ci{display:inline-flex;margin-left:4px;color:#1F7A4D;vertical-align:-2px}")
 MASTER_INFO = {}
 
 
@@ -814,26 +820,38 @@ def master_view(date, rows, X):
     everything on the lead, its change history (data/master-leads/changes.csv) and the project's full record (X)."""
     import master_leads as ML
     M, meta = ML.build(date)
-    cols = ML.COLS
+    # Ryan, 2026-12-18: "no need to show the actual telelphone numbers, emails or contact names in the Signal Explorer View -
+    # show the same was the Signal Radar, with a check, yield, email icons": the contact values stay in the table; the view
+    # shows three check columns (Web, Loan, Contact) the way the Radar draws them.
+    live = lambda v: (v or "").strip().lower() not in ("", "unknown", "none", "n/a", "not found", "none found")
+    for r in M:
+        w = (r.get("web") or "").lower()
+        r["web_ck"] = "" if not w else "Fail" if "not a homebuilder" in w else "Pass" if "builds homes" in w and "site http" in w or ("builds homes" in w and "site found" in w) else "Check"
+        r["loan_ck"] = {"Clear": "Pass", "Loan intel": "Pass", "Unclear": "Check", "Loan in place": "Fail"}.get(r.get("loan_check"), "")
+        ph, em = live(r.get("contact_1_phones")) or live(r.get("contact_2_phones")), live(r.get("contact_1_emails")) or live(r.get("contact_2_emails"))
+        r["contact_ck"] = "Phone + email" if ph and em else "Phone only" if ph else "Email only" if em else ""
+    cols = [c for c in ML.COLS if c not in ML.CONTACT_COLS] + ["web_ck", "loan_ck", "contact_ck"]
     at = {r.get("ledger_id"): i for i, r in enumerate(rows)}
     ids = meta.get("_ids") or {}
     hist = collections.defaultdict(list)
     cp = os.path.join(ML.HOME, "changes.csv")
     for c in (csv.DictReader(open(cp, encoding="utf-8")) if os.path.exists(cp) else []):
         k = c["lead_id"] if c["lead_id"].startswith("L-") else ids.get(c["lead_id"].split("; ")[0], "")
-        if k:
+        if k and c["field"] not in ML.CONTACT_COLS:   # contact names, phones and emails are not shown in the view
             hist[k].append([c["recorded_at"][:10], c["field"], c["old"][:160], c["new"][:160]])
     data = []
     for r in M:
         ri = next((at[s] for s in r["source_id"].split("; ") if s in at), -1)
         data.append([r.get(c, "") for c in cols] + [ri])
     gate_order = [n for _, n in ML.GATES] + ["Pool", "Rep before", "Rep"]
-    rank = {"stage": {s: i for i, s in enumerate(ML.STAGES)}, "loan_check": {s: i for i, s in enumerate(ML.LOAN_VALUES)},
+    ck = {"Pass": 0, "Phone + email": 0, "Check": 1, "Phone only": 1, "Email only": 2, "Fail": 3, "": 9}
+    rank = {"web_ck": ck, "loan_ck": ck, "contact_ck": ck,
+            "stage": {s: i for i, s in enumerate(ML.STAGES)}, "loan_check": {s: i for i, s in enumerate(ML.LOAN_VALUES)},
             "furthest_gate": {v: next((i for i, g in enumerate(gate_order) if v.startswith(g)), 99) for v in {r["furthest_gate"] for r in M}}}
     spec = []
     for i, c in enumerate(cols):
         vals = collections.Counter(r.get(c, "") for r in M)
-        kind = "n" if c in ("lots", "lat", "lon") else "o" if c in rank else "t"
+        kind = "n" if c in ("lots", "lat", "lon") else "i" if c.endswith("_ck") else "o" if c in rank else "t"
         sel = len(vals) <= 20 and c not in ("lots",)
         opts = sorted(vals, key=lambda v: (rank.get(c, {}).get(v, 99), -vals[v], v)) if sel else []
         spec.append([c, ML_LABEL.get(c, c), kind, [[v, vals[v]] for v in opts], 1 if c in ML_SHOWN else 0])
@@ -861,25 +879,35 @@ const LB=Object.fromEntries(C.map(c=>[c[0],c[1]]));const ix=k=>C.findIndex(c=>c[
 let mk="",sk=FI,sd=-1;const F={},V=new Set(C.map((c,i)=>c[4]?i:-1).filter(i=>i>=0));const LS="sx-master-v1";try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){const v=(s.v||[]).map(ix).filter(i=>i>=0);if(v.length){V.clear();v.forEach(i=>V.add(i))}const k=ix(s.k);if(k>=0){sk=k;sd=s.d<0?-1:1}}}catch(_){}const save=()=>{try{localStorage.setItem(LS,JSON.stringify({v:[...V].map(i=>C[i][0]),k:C[sk][0],d:sd}))}catch(_){}};
 const stc=t=>{t=t.toLowerCase();return t.includes("stall")?"st-stalled":t.includes("build")?"st-building":t.includes("plat")?"st-lots-ready":t?"st-land":""};
 const sgc=s=>/^Ready/.test(s)?"age-3":/now$/.test(s)?"hs-hot":/Pool|HubSpot|contact/.test(s)?"hs-new":/before/.test(s)?"hs-open":/^Held/.test(s)?"":"hs-unc";
-const cell=(c,v)=>{if(v==="")return '<td class="nr">not on record</td>';const k=C[c][0];
+const WI=ix("web"),LI=ix("loan_check"),LN=ix("loan_note");
+const YLD='<svg viewBox="0 0 20 18" width="15" height="13" aria-hidden="true"><path d="M1.5 1.5h17L10 16.5z" fill="#F5A524" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+PH='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+EM='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4.2V18h16V8.2l-8 5-8-5zM4.6 6 12 10.6 19.4 6z"/></svg>';
+const mark=(s,tip)=>s==="Pass"?`<span class="sx-ck ok" role="img" aria-label="Passed: ${E(tip)}" title="${E(tip)}">✓</span>`:s==="Fail"?`<span class="sx-ck bad" role="img" aria-label="Failed: ${E(tip)}" title="${E(tip)}">✗</span>`
+ :s==="Check"?`<span class="sx-ck warn" role="img" aria-label="Check: ${E(tip)}" title="${E(tip)}">${YLD}</span>`:`<span class="sx-ck no" title="${E(tip)}"><span class="k-sr">Not run: ${E(tip)}</span></span>`;
+function icon(k,v,d){if(k==="web_ck")return mark(v,d[WI]||"Web lookup not run");
+ if(k==="loan_ck")return mark(v,d[LI]+(d[LN]?" · "+d[LN]:""));
+ const p=/Phone/.test(v),m=/email|Email/.test(v)&&v!=="Phone only",tip=v?v+" on record (Keenan's list)":"No phone or email on Keenan's list";
+ return mark(v==="Phone + email"?"Pass":v?"Check":"",tip)+(p?`<span class="sx-ci" title="Phone on record">${PH}</span>`:"")+(m?`<span class="sx-ci" title="Email on record">${EM}</span>`:"")}
+const cell=(c,v,d)=>{const k=C[c][0];if(C[c][2]==="i")return `<td class="ckc">${icon(k,v,d)}</td>`;if(v==="")return '<td class="nr">not on record</td>';
  if(k==="stage")return `<td title="${E(v)}"><span class="pill ${stc(v)}">${E(v)}</span></td>`;
  if(k==="status")return `<td title="${E(v)}"><span class="pill ${sgc(v)}">${E(v)}</span></td>`;
  return `<td${C[c][2]==="n"?' class="num"':""} title="${E(v)}">${E(v)}</td>`};
 const cmp=(x,y)=>{const a=x[sk],c=y[sk];if(a===""||c==="")return a===c?0:a===""?1:-1;const t=C[sk][2];
- if(t==="n")return((+a)-(+c))*sd;if(t==="o"){const r=RK[C[sk][0]]||{};return(((r[a]??99)-(r[c]??99))||String(a).localeCompare(String(c)))*sd}
+ if(t==="n")return((+a)-(+c))*sd;if(t==="o"||t==="i"){const r=RK[C[sk][0]]||{};return(((r[a]??99)-(r[c]??99))||String(a).localeCompare(String(c)))*sd}
  return String(a).localeCompare(String(c),undefined,{numeric:true})*sd};
 function head(){const vs=[...V].sort((a,c)=>a-c);
- hd.innerHTML='<th class="ctl" style="width:30px" aria-label="Full record"></th>'+vs.map(i=>`<th data-k="${i}" data-o="${sk===i?(sd>0?"▲":"▼"):""}"${C[i][2]==="n"?' class="num"':""} aria-sort="${sk===i?(sd>0?"ascending":"descending"):"none"}">${E(C[i][1])}</th>`).join("");
- fl.innerHTML="<th></th>"+vs.map(i=>C[i][3].length?`<th><select data-f="${i}" aria-label="Filter ${E(C[i][1])}"><option value="\u0000">All</option>${C[i][3].map(([v,k])=>`<option value="${E(v)}"${F[i]===v?" selected":""}>${E(v||"(not on record)")} (${k})</option>`).join("")}</select></th>`
+ hd.innerHTML='<th class="ctl" style="width:30px" aria-label="Full record"></th>'+vs.map(i=>`<th data-k="${i}" data-o="${sk===i?(sd>0?"▲":"▼"):""}"${C[i][2]==="i"?" data-ck":""}${C[i][2]==="n"?' class="num"':""} aria-sort="${sk===i?(sd>0?"ascending":"descending"):"none"}">${E(C[i][1])}</th>`).join("");
+ fl.innerHTML="<th></th>"+vs.map(i=>C[i][3].length?`<th${C[i][2]==="i"?' class="ckf"':""}><select data-f="${i}" aria-label="Filter ${E(C[i][1])}"><option value="\u0000">All</option>${C[i][3].map(([v,k])=>`<option value="${E(v)}"${F[i]===v?" selected":""}>${E(v||(C[i][2]==="i"?"Not run":"(not on record)"))} (${k})</option>`).join("")}</select></th>`
   :`<th><input data-f="${i}" type="search" placeholder="contains" value="${E(F[i]||"")}" aria-label="Filter ${E(C[i][1])}"></th>`).join("");
  const gb=b.closest(".gbox");if(gb)gb.style.setProperty("--sxh",hd.offsetHeight+"px")}
 function draw(){const t=(q&&q.value||"").trim().toLowerCase(),fs=Object.entries(F).filter(([,v])=>v!==undefined&&v!==null);
  let R=D.filter(d=>(!mk||d[MI]===mk)&&(!t||(d[BI]+" "+d[PI]+" "+d[ID]).toLowerCase().includes(t))&&fs.every(([i,v])=>C[i][3].length?d[i]===v:String(d[i]).toLowerCase().includes(String(v).toLowerCase())));
  R=R.slice().sort(cmp);n.textContent=R.length+" / "+D.length;const vs=[...V].sort((a,c)=>a-c),span=vs.length+1;
  const gb=b.closest(".gbox");if(gb)gb.style.setProperty("--gw",(gb.clientWidth-24)+"px");
- b.innerHTML=R.length?R.map(d=>{const o=O.has(d[ID]);return `<tr data-i="${E(d[ID])}"${o?' class="open"':""}><td class="ctl"><button type="button" class="cx" aria-expanded="${o}" aria-label="${o?"Hide":"Show"} everything on ${E(d[PI]||d[BI]||d[ID])}">▸</button></td>${vs.map(i=>cell(i,d[i])).join("")}</tr>`+(o?`<tr class="sub"><td colspan="${span}" data-x="${E(d[ID])}"></td></tr>`:"")}).join(""):`<tr class="none"><td colspan="${span}">No lead matches these filters.</td></tr>`;
+ b.innerHTML=R.length?R.map(d=>{const o=O.has(d[ID]);return `<tr data-i="${E(d[ID])}"${o?' class="open"':""}><td class="ctl"><button type="button" class="cx" aria-expanded="${o}" aria-label="${o?"Hide":"Show"} everything on ${E(d[PI]||d[BI]||d[ID])}">▸</button></td>${vs.map(i=>cell(i,d[i],d)).join("")}</tr>`+(o?`<tr class="sub"><td colspan="${span}" data-x="${E(d[ID])}"></td></tr>`:"")}).join(""):`<tr class="none"><td colspan="${span}">No lead matches these filters.</td></tr>`;
  b.querySelectorAll("td[data-x]").forEach(td=>{const d=D.find(r=>r[ID]===td.dataset.x),h=H[d[ID]]||[];
-  td.innerHTML=`<div class="sxm-rec"><div><h4>Everything on this lead</h4><dl>${C.map((c,i)=>i).sort((a,c)=>(/^(lead_id|source_id|market_id)$/.test(C[a][0])-/^(lead_id|source_id|market_id)$/.test(C[c][0]))||a-c).map(i=>[C[i],i]).map(([c,i])=>`<dt>${E(c[1])}</dt><dd>${d[i]===""?'<span class="nr" style="color:var(--muted)">not on record</span>':E(d[i])}</dd>`).join("")}</dl></div>`
+  td.innerHTML=`<div class="sxm-rec"><div><h4>Everything on this lead</h4><dl>${C.map((c,i)=>i).sort((a,c)=>(/^(lead_id|source_id|market_id)$/.test(C[a][0])-/^(lead_id|source_id|market_id)$/.test(C[c][0]))||a-c).map(i=>[C[i],i]).map(([c,i])=>`<dt>${E(c[1])}</dt><dd>${d[i]===""?`<span class="nr" style="color:var(--muted)">${c[2]==="i"?(c[0]==="contact_ck"?"none on Keenan's list":"not run"):"not on record"}</span>`:E(d[i])}</dd>`).join("")}</dl></div>`
    +`<div><h4>History in the Master Leads table (${h.length})</h4>${h.length?`<table>${h.map(([a,f,o,w])=>`<tr><td>${E(a)}</td><td class="hl">${E(LB[f]||f.replace(/^\((.*)\)$/,(m,x)=>x[0].toUpperCase()+x.slice(1)))}</td><td>${f[0]==="("?E(w||o):E(o||"blank")+" → "+E(w||"blank")}</td></tr>`).join("")}</table>`:'<p class="muted">No change recorded yet.</p>'}</div></div><div class="sxm-old"></div>`;
   if(d[RI]>=0)sxDetail(td.querySelector(".sxm-old"),d[RI])})}
 function cols(){$("sx-cols").innerHTML=C.map((c,i)=>`<label><input type="checkbox" data-c="${i}"${V.has(i)?" checked":""}> ${E(c[1])}</label>`).join("")}

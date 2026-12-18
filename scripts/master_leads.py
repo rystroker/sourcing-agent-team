@@ -23,7 +23,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(ROOT, "data", "master-leads")
 COLS = ["lead_id", "source", "source_id", "market_id", "builder", "builder_id", "project", "site_code", "market", "county", "address",
         "address_note", "lat", "lon", "lots", "stage", "stage_on_source", "market_stage", "filed", "furthest_gate", "status", "held_reason",
-        "held_detail", "rep", "loan_check", "loan_source", "loan_checked_on", "loan_note", "elementix", "web", "hubspot_company_id"]
+        "held_detail", "rep", "loan_check", "loan_source", "loan_checked_on", "loan_note", "elementix", "web", "hubspot_company_id",
+        "contact_1_name", "contact_1_title", "contact_1_phones", "contact_1_emails",
+        "contact_2_name", "contact_2_title", "contact_2_phones", "contact_2_emails"]
+CONTACT_COLS = COLS[-8:]   # Keenan's contacts for the lead, from its Market Data record (Ryan, 2026-12-18: kept in the repo)
 CHANGE_COLS = ["recorded_at", "date", "lead_id", "field", "old", "new", "by", "cause"]
 # the ledger's gates in the order the engine runs them; names as on the Lead gates page, no numbers
 GATES = [("entity_named", "Company named"), ("address", "Address"), ("timely", "Timely"), ("homebuilder", "Homebuilder"),
@@ -411,8 +414,11 @@ def build(date, ids=None, route=None, home=None):
     M = {r["market_id"]: r for r in market}
     for r in rows:
         r.pop("_primary", None)
-    for r in rows:   # Keenan's stage beside ours, whichever route the plain facts take
-        r["market_stage"] = (M.get(r.get("market_id", "")) or {}).get("stage", "")
+    for r in rows:   # Keenan's stage beside ours, and his contacts, whichever route the plain facts take
+        m = M.get(r.get("market_id", "")) or {}
+        r["market_stage"] = m.get("stage", "")
+        for k in CONTACT_COLS:
+            r[k] = m.get(k, "")
     meta["market_columns_from"] = route
     return rows, meta
 
@@ -590,12 +596,17 @@ def dictionary(home=HOME, out=None):
     for i, c in enumerate(S["columns"]):
         k = collections.Counter(r.get(c["name"], "") or "(blank)" for r in rows)
         o.append(f"## {L(i)}. {c['label']} (`{c['name']}`)\n**Owner:** {c['owner']}\n\n**Source:** {c['source']}\n\n**Filled:** {fill(c['name'])} of {n}\n\n")
-        if c.get("allowed") or len(k) <= 20:
+        if re.search(r"_(phones|emails)$", c["name"]):
+            o.append("Values are in the table, not shown in this document.\n\n")
+        elif c.get("allowed") or len(k) <= 20:
             order = (c.get("allowed") or []) + [v for v, _ in k.most_common() if v not in (c.get("allowed") or [])]
             o.append("| Option | Leads |\n|---|---|\n" + "".join(f"| {v} | {k[v]} |\n" for v in order if k[v]) + "\n")
         else:
-            ex = next((r[c["name"]] for r in rows if r.get(c["name"])), "")
-            o.append(f"**Example:** `{ex[:110]}`\n\n")
+            if re.search(r"_(phones|emails)$", c["name"]):
+                o.append("Values are in the table, not shown in this document.\n\n")
+            else:
+                ex = next((r[c["name"]] for r in rows if r.get(c["name"])), "")
+                o.append(f"**Example:** `{ex[:110]}`\n\n")
     out = out or os.path.join(ROOT, "research", "all-leads-design", "data-dictionary.md")
     open(out, "w", encoding="utf-8").write("".join(o))
     return out

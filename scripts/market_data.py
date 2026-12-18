@@ -45,7 +45,10 @@ BUILDER_COLS = ["metros", "counties", "projects_10_75", "active_10_75", "project
                 "homes_building", "homes_stalled", "homes_inventory_total", "pct_land", "pct_lots_planned_platted", "pct_building",
                 "pct_stalled", "projects_all", "lots_all", "first_year", "last_year"]
 # the consolidated projects list: its own columns, joined onto the record it describes (a row no tab carries becomes a record)
-CONS_SKIP = {"source_tab", "lead_id", "merged_rows", "contact_1_name", "contact_1_title", "contact_2_name", "contact_2_title"}
+CONS_SKIP = {"source_tab", "lead_id", "merged_rows"}
+# Keenan's contacts for a lead filing (Ryan, 2026-12-18: kept in the repo; "don't lost them")
+CONTACT_COLS = ["contact_1_name", "contact_1_title", "contact_1_phones", "contact_1_emails",
+                "contact_2_name", "contact_2_title", "contact_2_phones", "contact_2_emails"]
 CONS_COLS = ["also_on", "lead_tier", "loan_check", "loan_check_reason", "research_next", "loan_type", "land_dev_loans_found", "latest_signal",
              "latest_signal_on", "days_since_signal", "signals_last_6mo", "what_comes_next", "new_phase", "already_building", "phase_check",
              "latest_land_deed_on", "land_deed_buyer", "concept_plan_on", "plan_filed_source", "plan_approved_source", "construction_plan_on",
@@ -54,7 +57,7 @@ CONS_COLS = ["also_on", "lead_tier", "loan_check", "loan_check_reason", "researc
              "site_home_sales_last_6mo", "latest_loan_on", "loan_lender", "loan_borrower", "loans_last_2y", "loan_on", "loan_amount",
              "loan_lender_ex", "loan_borrower_ex", "loan_term_months", "loan_maturity", "loan_url", "builder_loans_in_county_since_2024_06",
              "latest_filing_on", "latest_filing", "latest_filing_url", "filing_url", "expected_but_missing", "location_basis", "outline_acres"]
-COLS = COLS + ["builders_" + c for c in BUILDER_COLS] + ["on_consolidated"] + CONS_COLS
+COLS = COLS + ["builders_" + c for c in BUILDER_COLS] + ["on_consolidated"] + CONS_COLS + CONTACT_COLS
 CHANGE_COLS = ["recorded_at", "date", "market_id", "field", "old", "new", "by", "cause"]
 LEAD_TABS = [("tab-held-leads.json", "held leads"), ("tab-just-new-project-leads.json", "just new project leads")]
 PII = re.compile(r"@|\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b")
@@ -169,8 +172,8 @@ def build(date, src=None):
         row.update({"builders_" + c: norm(b.get(c)) for c in BUILDER_COLS})
         for k in COLS:
             row.setdefault(k, "")
-            if k not in ("market_id", "project", "builder", "builder_entity", "elementix_url") and PII.search(str(row[k])):
-                row[k] = ""   # no phone or email in git
+            if k not in ("market_id", "project", "builder", "builder_entity", "elementix_url") and k not in CONTACT_COLS and PII.search(str(row[k])):
+                row[k] = ""   # a phone or email outside the contact columns is not a market fact
         rows.append(row)
 
     for r in P:
@@ -198,6 +201,7 @@ def build(date, src=None):
                  "stage": stage_word(r, lead=True), "stage_on_source": g(r, "stage"), "stage_date": g(r, "signal_date"),
                  "stage_date_basis": g(r, "signal_date_basis"), "lots": lots if re.match(r"\d", lots) else "",
                  "address": g(r, "site_address"), "source_record": g(r, "source"), **{k: g(r, k) for k in LEAD_EXTRA},
+                 **{k: g(r, k) for k in CONTACT_COLS},
                  **{k: g(r, k) for k in ("first_filed", "plan_filed_on", "plan_approved_on", "plat_review_on", "plat_recorded_on",
                                          "builder_land_date", "elementix_url")}})
     C = I["C"]
@@ -234,6 +238,9 @@ def build(date, src=None):
             joined += 1
         for r in hit:
             r["on_consolidated"] = "yes"
+            for k in CONTACT_COLS:   # the consolidated list's contact where the record has none of its own
+                if not r.get(k) and g(c, k):
+                    r[k] = g(c, k)
             for k in CONS_COLS:
                 v = g(c, k)
                 r[k] = "" if PII.search(v) and "url" not in k else v
@@ -362,6 +369,36 @@ def check(date, home=HOME):
     return bad, {"records": len(stored), "leads": len(leads), "leads_found": len(leads) - len(miss), "leads_not_found": miss}
 
 
+def emit_sheet(date):
+    """Write the folder the gate run reads (data/sheet-<date>/) from the same stored, door-checked copy this table is
+    built from, so the gates and the Market Data table read one version of the market facts, in one build (Ryan,
+    2026-12-18: "the Gate run then shoulndt happen until the leads get tot he market data table"). The tabs go out in the
+    intake layout (raw/*.json and projects.csv, builders.csv, cell for cell); the pipeline's own import_consolidated.py
+    then writes consolidated.csv from the consolidated tab, unchanged. Returns the folder."""
+    import pull_workbook as PW, subprocess
+    d, meta, tabs = PW.load(date)
+    if not d:
+        raise SystemExit("market_data --emit-sheet: no stored copy of the workbook")
+    out = os.path.join(ROOT, "data", "sheet-" + date)   # the converters write here by date
+    os.makedirs(os.path.join(out, "raw"), exist_ok=True)
+    vals = lambda name: [tabs[name][0]] + tabs[name][1]
+    for f, name in (("projects-00.json", "Projects & land"), ("builders-00.json", "Builders"), ("new-leads-00.json", "just new project leads"),
+                    ("tab-just-new-project-leads.json", "just new project leads"), ("tab-held-leads.json", "held leads")):
+        json.dump(vals(name), open(os.path.join(out, "raw", f), "w", encoding="utf-8"), ensure_ascii=False)
+    mm = os.path.join(HOME, "meta.json")
+    built = json.load(open(mm, encoding="utf-8")).get("built_at", "") if os.path.exists(mm) else ""
+    json.dump({"modifiedTime": meta.get("workbook_last_edit", ""), "pulled_at": built,
+               "source": f"written by scripts/market_data.py --emit-sheet from {os.path.relpath(d, ROOT)} (the Market Data table's own copy; market.csv built {built})"},
+              open(os.path.join(out, "raw", "meta.json"), "w", encoding="utf-8"), indent=1)
+    S = os.path.join(ROOT, "scripts")
+    for f, name in (("projects.csv", "Projects & land"), ("builders.csv", "Builders")):   # the two tabs as CSV, cell for cell
+        with open(os.path.join(out, f), "w", newline="", encoding="utf-8") as fh:
+            csv.writer(fh).writerows(vals(name))
+    subprocess.run([sys.executable, "-I", os.path.join(S, "import_consolidated.py"), "--date", date,
+                    "--tab", os.path.join(d, PW.TABS["consolidated projects list"] + ".csv")], check=True, capture_output=True, cwd=ROOT)
+    return out
+
+
 SCHEMA = os.path.join(ROOT, "schemas", "market_data.schema.json")
 OURS = {"market_id": "the record's id: site code + builder + project, a land parcel's county + parcel number, or Keenan's lead_id",
         "record_type": "Project, Land or Lead filing", "source_tab": "the tab(s) of Keenan's workbook the record came from",
@@ -381,6 +418,8 @@ def column_origin(c):
         return "Builders", {"builder_excluded": "excluded"}.get(c, c)
     if c in CONS_COLS:
         return "consolidated projects list", c
+    if c in CONTACT_COLS:
+        return "held leads / just new project leads / consolidated projects list", c
     if c in LEAD_EXTRA or c in ("jurisdiction", "builder_confidence", "builder_basis", "target_fit", "first_filed", "plan_filed_on", "plan_approved_on",
                                 "builder_land_date", "elementix_url"):
         return "held leads / just new project leads", c
@@ -471,12 +510,12 @@ def self_test():
         assert meta["tab_rows"] == {"Projects & land": 3, "held leads": 1, "just new project leads": 2, "consolidated projects list": 2,
                                     "consolidated joined to a tab record": 1}, meta
         z9, dl = next(r for r in rows if r["market_id"] == "pi:9"), rows[-1]
-        assert z9["loan_check"] == "CLEAR" and z9["on_consolidated"] == "yes" and "Pat Doe" not in str(rows)
+        assert z9["loan_check"] == "CLEAR" and z9["on_consolidated"] == "yes" and z9["contact_1_name"] == "Pat Doe" and z9["contact_1_phones"] == ph
         assert dl["source_tab"] == "consolidated projects list" and dl["builder"] == "Dallas Co" and dl["stage"] == "Plan filed" and len(rows) == 6
         rows = rows[:5]
         z = next(r for r in rows if r["market_id"] == "pi:9")
         assert z["source_tab"] == "held leads + just new project leads" and z["lots"] == "" and z["metro"] == "Raleigh" and z["stage"] == "Plan filed"
-        assert rows[0]["builder_type"] == "regional" and not any(ph in str(v) for r in rows for v in r.values()) and rows[4]["source_record"] == ""
+        assert rows[0]["builder_type"] == "regional" and rows[4]["source_record"] == ""   # a phone in a non-contact column is still dropped
         ok += 1
         with open(os.path.join(t, "builders.csv"), "a", newline="") as f:
             csv.writer(f).writerow(["Lonely Homes", "local", "left out"])
@@ -505,9 +544,13 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--dictionary", action="store_true", help="write the schema file and the data dictionary")
+    ap.add_argument("--emit-sheet", action="store_true", help="write data/sheet-<date>/ (what the gate run reads) from the table's own copy")
     a = ap.parse_args()
     if a.test:
         return self_test()
+    if a.emit_sheet:
+        print("market_data --emit-sheet: " + os.path.relpath(emit_sheet(a.date), ROOT))
+        return 0
     if a.dictionary:
         json.dump(schema(), open(SCHEMA, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print("market_data --dictionary: schemas/market_data.schema.json, " + os.path.relpath(dictionary(), ROOT))

@@ -88,7 +88,7 @@ Slash commands: `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
      list (owner = the rep), for every contact we paid Elementix for, assigned or not (owner blank; Ryan, 2026-12-10), and
      for every lead headed to the Allocation Pool, Keenan's contact included (owner blank; D-035).
      The release sets the owner of a company this team created with a blank owner. Never delete or merge; no other update.
-     The repo holds keys only (`data/hubspot-writes.csv`); phones and emails live in HubSpot, never in git;
+     The repo holds keys only (`data/hubspot-writes.csv`); phones and emails live in HubSpot, never in git, with one exception (D-083, Ryan 2026-12-18): Keenan's contacts are kept in the Master Leads and Market Data tables (`data/master-leads/`, `data/market-data/`, `data/workbook/`, the six paths in `rules/pii.json` `never_scan`), never shown in a view; Matt, Keenan and Trevor own that call;
    - create one Lead per project headed to the Pool (Ron's 5 Lead fields, `signal_id` unique; D-035: no lead enters the Pool
      until HubSpot holds its company, a contact and this Lead), associated to its company and primary
      contact; create only, never update (except its owner, D-028), delete or merge a Lead (D-001, D-004; Ryan, 2026-12-11: "yes, allow Lead creation");
@@ -325,7 +325,7 @@ Each agent flags these in its output until filled. Use the default meanwhile.
 | Recency window | Ryan | 24 months; revisit after 2 weeks of calls on 12–24-month rows |
 | HubSpot data model: 3 deal properties, true first-touch timestamp, required Lost reason (142 of 155 lost have none), 22 deals in HOLD, call-note template; reps must log calls | Ron | — |
 | Confirm Capital Review stage dates are real before the count is a target | Gavin | — |
-| Lead data effort (Master Leads / Market Data tables, Keenan's scraper feed) and whether Keenan's phones and emails may be kept in the repo (Ryan, 2026-12-18: "add that decision to be made by Matt, Keenan and Trevor as they build this. I am handing the lead data effort to them") | Matt, Keenan, Trevor | ground rule 2 stands until they decide: contacts in HubSpot, not git |
+| Lead data effort (Master Leads / Market Data tables, Keenan's scraper feed into `data/market-data/market.csv`), incl. whether Keenan's phones and emails stay in the repo (Ryan, 2026-12-18: "add that decision to be made by Matt, Keenan and Trevor as they build this. I am handing the lead data effort to them"; then "confirm and merge tonight") | Matt, Keenan, Trevor | kept in the repo (D-083) until they decide otherwise; no Keenan workbook reads (D-082) |
 | Engagement check answers (Ryan, 2026-12-07, "A") live in the shared app db `engage_checks` until Keenan's closed-loop capture ships | Keenan | interim; field spec in `research/stage-timing/build-plan.md` |
 
 ## Models, cost and typed decisions

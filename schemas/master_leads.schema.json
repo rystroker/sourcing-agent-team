@@ -263,6 +263,62 @@
    "owner": "HubSpot",
    "source": "the company matched to the builder (id only)",
    "type": "text"
+  },
+  {
+   "name": "contact_1_name",
+   "label": "Contact 1",
+   "owner": "Market Data",
+   "source": "market.csv contact_1_name: the contact on Keenan's lead lists",
+   "type": "text"
+  },
+  {
+   "name": "contact_1_title",
+   "label": "Contact 1 title",
+   "owner": "Market Data",
+   "source": "market.csv contact_1_title: the contact on Keenan's lead lists",
+   "type": "text"
+  },
+  {
+   "name": "contact_1_phones",
+   "label": "Contact 1 phones",
+   "owner": "Market Data",
+   "source": "market.csv contact_1_phones: the contact on Keenan's lead lists",
+   "type": "text"
+  },
+  {
+   "name": "contact_1_emails",
+   "label": "Contact 1 emails",
+   "owner": "Market Data",
+   "source": "market.csv contact_1_emails: the contact on Keenan's lead lists",
+   "type": "text"
+  },
+  {
+   "name": "contact_2_name",
+   "label": "Contact 2",
+   "owner": "Market Data",
+   "source": "market.csv contact_2_name: the contact on Keenan's lead lists",
+   "type": "text"
+  },
+  {
+   "name": "contact_2_title",
+   "label": "Contact 2 title",
+   "owner": "Market Data",
+   "source": "market.csv contact_2_title: the contact on Keenan's lead lists",
+   "type": "text"
+  },
+  {
+   "name": "contact_2_phones",
+   "label": "Contact 2 phones",
+   "owner": "Market Data",
+   "source": "market.csv contact_2_phones: the contact on Keenan's lead lists",
+   "type": "text"
+  },
+  {
+   "name": "contact_2_emails",
+   "label": "Contact 2 emails",
+   "owner": "Market Data",
+   "source": "market.csv contact_2_emails: the contact on Keenan's lead lists",
+   "type": "text"
   }
  ]
 }
