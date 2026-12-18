@@ -1,8 +1,8 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-18",
  "rows": 634,
  "columns": 108,
- "source": "recent_signal_leads_2026-12-14_loancheck.csv",
+ "source": "Sheets get_values, tab gid 582686848",
  "tab": "consolidated projects list",
  "tab_rows": 652,
  "duplicates_merged": 18,
