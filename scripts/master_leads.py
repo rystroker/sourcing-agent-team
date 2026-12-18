@@ -21,9 +21,9 @@ import argparse, csv, datetime as dt, glob, json, os, re, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(ROOT, "data", "master-leads")
-COLS = ["lead_id", "builder", "builder_id", "project", "site_code", "market", "county", "address", "address_note", "lat", "lon", "lots", "stage", "stage_on_source",
-        "filed", "furthest_gate", "status", "status_group", "rep", "loan_check", "elementix", "web", "hubspot_company_id",
-        "sources"]
+COLS = ["lead_id", "source", "source_id", "builder", "builder_id", "project", "site_code", "market", "county", "address",
+        "address_note", "lat", "lon", "lots", "stage", "stage_on_source", "filed", "furthest_gate", "status", "held_reason",
+        "held_detail", "rep", "loan_check", "loan_checked_on", "loan_note", "elementix", "web", "hubspot_company_id"]
 CHANGE_COLS = ["recorded_at", "date", "lead_id", "field", "old", "new", "by"]
 # the ledger's gates in the order the engine runs them; names as on the Lead gates page, no numbers
 GATES = [("entity_named", "Company named"), ("address", "Address"), ("timely", "Timely"), ("homebuilder", "Homebuilder"),
@@ -103,8 +103,117 @@ def furthest_gate(lead, gate_row):
             "Needs HubSpot": "HubSpot · needed", "Pool": "Pool"}.get(step, "")
 
 
-def build(date):
-    """(rows, meta): the table for one date, from the files on disk."""
+LOAN_VALUES = ["Clear", "Loan intel", "Unclear", "Loan in place", "No address", "No data", "No mortgage records", "Not run"]
+HELD_REASON = {"entity_named": "No company named", "address": "No location on record", "timely": "Not timely",
+               "homebuilder": "Homebuilder not confirmed", "project": "Not a qualifying project", "not_financed": "Loan in place",
+               "theirs": "Builder does not own the land", "allocated": "Already with a rep"}
+GROUP_RANK = ["held", "waiting", "needs", "ready", "pool", "with a rep before", "with a rep now"]   # later = further along
+
+
+def loan_value(text):
+    """One of LOAN_VALUES for the Not financed gate's wording (the board groups in CLAUDE.md; Ryan, 2026-12-18)."""
+    s = (text or "").lower()
+    if not s or "not run" in s or "not checked" in s or s.startswith("n/a"):
+        return "Not run"
+    if "no mortgage records" in s:
+        return "No mortgage records"
+    if "no address" in s:
+        return "No address"
+    if "loan intel" in s:
+        return "Loan intel"
+    if "unclear" in s or "unsure" in s:
+        return "Unclear"
+    if "drop" in s or "loan in place" in s:
+        return "Loan in place"
+    if "no data" in s or "no entity" in s:
+        return "No data"
+    if "clear" in s or "no site-tied loan" in s:
+        return "Clear"
+    return "Not run"
+
+
+def held_why(lead, gate_row):
+    """(reason code, the gate's own words) for a held lead; ("", "") when it is not held."""
+    if lead["group"] != "held":
+        return "", ""
+    g = (gate_row or {}).get("gates", {})
+    k = next((k for k, _ in GATES if g.get(k, {}).get("result") == "held"), "") or (lead.get("step") or "").split(":", 1)[-1].strip()
+    return HELD_REASON.get(k, k.replace("_", " ").capitalize()), (g.get(k, {}) or {}).get("why", "")
+
+
+def _progress(r):
+    """How far a row got, for choosing between two rows on one site: its group, then the gate it reached."""
+    names = [n for _, n in GATES]
+    gate = (r.get("furthest_gate") or "").split(" · ")[0]
+    return (GROUP_RANK.index(r["_group"]) if r["_group"] in GROUP_RANK else 0, names.index(gate) if gate in names else len(names))
+
+
+def merge_same_site(rows):
+    """One lead per site code + builder (Ryan, 2026-12-18, "go"): rows that share both are one lead. The row that got
+    furthest is kept, blanks filled from the other; both source ids and sources are kept. Rows with no site code are never
+    merged. Returns (rows, number of rows folded away)."""
+    out, at, folded = [], {}, 0
+    for r in rows:
+        k = (r["site_code"], r["builder_id"] or r["builder"].lower()) if r["site_code"] and (r["builder_id"] or r["builder"]) else None
+        if k is None or k not in at:
+            if k is not None:
+                at[k] = len(out)
+            out.append(r)
+            continue
+        a, folded = out[at[k]], folded + 1
+        win, lose = (r, a) if _progress(r) > _progress(a) else (a, r)
+        m = dict(win)
+        for c, v in lose.items():
+            if not m.get(c):
+                m[c] = v
+        m["source_id"] = "; ".join(dict.fromkeys(a["source_id"].split("; ") + r["source_id"].split("; ")))
+        m["source"] = " + ".join(dict.fromkeys(p for s in (a["source"], r["source"]) for p in s.split(" + ") if p))
+        out[at[k]] = m
+    return out, folded
+
+
+def load_ids(home=None):
+    """{source id: lead id} from ids.csv: the registry that gives each lead one id for good."""
+    p = os.path.join(home or HOME, "ids.csv")
+    return {r["source_id"]: r["lead_id"] for r in csv.DictReader(open(p, encoding="utf-8"))} if os.path.exists(p) else {}
+
+
+def assign_ids(rows, ids):
+    """Set lead_id on every row from the registry; a lead never seen gets the next number (never reused, never renumbered).
+    Returns the registry including the new entries."""
+    ids = dict(ids)
+    n = max([int(v.split("-")[1]) for v in ids.values()] or [0])
+    for r in rows:
+        parts = [s for s in r["source_id"].split("; ") if s]
+        have = sorted({ids[s] for s in parts if s in ids})
+        if not have:
+            n += 1
+            have = [f"L-{n:06d}"]
+        r["lead_id"] = have[0]
+        for s in parts:
+            ids.setdefault(s, have[0])
+    return ids
+
+
+def loan_dates(date):
+    """{lead source id or "site|builder": the date its loan check was run}, from the files the checks wrote."""
+    out = {}
+    fp = os.path.join(ROOT, "data", "verify", "facts.csv")
+    if os.path.exists(fp):
+        for r in csv.DictReader(open(fp, encoding="utf-8")):
+            if r.get("loan_result") and (r.get("gathered_on") or "") <= date:
+                out[r["id"]] = r["gathered_on"]
+    for f in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "decisions-loan.csv"))):
+        d = f.split(os.sep)[-2]
+        if d <= date:
+            for r in csv.DictReader(open(f, encoding="utf-8")):
+                if r.get("key"):
+                    out[r["key"]] = d
+    return out
+
+
+def build(date, ids=None):
+    """(rows, meta): the table for one date, from the files on disk. ids = the id registry (load_ids)."""
     import signal_explorer as SE, ledger_view as LV, research_view as RV
     table = SE.load(date)
     leads = LV.leads(date, table)
@@ -119,26 +228,36 @@ def build(date):
                 sheet.setdefault(r.get("site_code", ""), r)
             break
     res = RV.load(date)
+    LD = loan_dates(date)
     rows = []
     for L in leads:
         x = table[L["row"]] if L["row"] is not None else {}
         g = G.get(L["id"])
         addr, note, lat, lon = location(g, sheet.get(x.get("site_code") or "\0"))
         loan = ((g or {}).get("gates", {}).get("not_financed", {}) or {}).get("why", "")
-        rows.append({"lead_id": L["id"], "builder": L["builder"], "builder_id": L["builder_id"], "project": L["project"],
+        reason, detail = held_why(L, g)
+        lv = loan_value(loan)
+        rows.append({"lead_id": "", "source": x.get("sources", ""), "source_id": L["id"], "_group": L["group"],
+                     "held_reason": reason, "held_detail": detail, "loan_checked_on": "" if lv == "Not run" else (LD.get(L["id"]) or LD.get(f"{x.get('site_code', '')}|{L['builder']}", "")),
+                     "loan_note": loan, "builder": L["builder"], "builder_id": L["builder_id"], "project": L["project"],
                      "site_code": x.get("site_code", ""), "market": (x.get("metro") or "").split(" / ")[0], "county": x.get("county", ""), "address": addr, "address_note": note, "lat": lat, "lon": lon,
                      "lots": x.get("lots", ""), "stage": stage_word(x.get("stage"), sheet.get(x.get("site_code") or "\0")),
                      "stage_on_source": x.get("stage", ""), "filed": x.get("filed", ""), "furthest_gate": furthest_gate(L, g),
-                     "status": L["status"], "status_group": L["group"], "rep": L["rep"],
-                     "loan_check": loan if "loan" in loan.lower() else "",
+                     "status": L["status"], "rep": L["rep"], "loan_check": lv,
                      "elementix": res["by_id"].get(L["id"], ""), "web": res["by_builder"].get(L["builder_id"], ""),
-                     "hubspot_company_id": x.get("company_id", ""), "sources": x.get("sources", "")})
+                     "hubspot_company_id": x.get("company_id", "")})
     for r in rows:
         for k, v in r.items():
-            if k not in ("lead_id", "project", "builder") and RV.PII.search(str(v)):   # no phone or email in git
+            if k not in ("lead_id", "source_id", "project", "builder") and RV.PII.search(str(v)):   # no phone or email in git
                 r[k] = ""
+    ledger_n = len(rows)
+    rows, folded = merge_same_site(rows)
+    reg = assign_ids(rows, load_ids() if ids is None else ids)
+    for r in rows:
+        r.pop("_group", None)
     as_of, rules = LV.stamp(date)
-    return rows, {"date": date, "ledger_as_of": as_of, "rules_hash": rules, "leads": len(rows)}
+    return rows, {"date": date, "ledger_as_of": as_of, "rules_hash": rules, "leads": len(rows), "ledger_leads": ledger_n,
+                  "merged_same_site": folded, "_ids": reg}
 
 
 def diff(old, new, date, now, cols=None, key="lead_id", by="master_leads.py", label="lead"):
@@ -170,9 +289,21 @@ def write(rows, meta, home=HOME, now=None):
     os.makedirs(home, exist_ok=True)
     lp, cp = os.path.join(home, "leads.csv"), os.path.join(home, "changes.csv")
     now = now or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    ch = diff(_read(lp), rows, meta["date"], now)
+    reg = meta.pop("_ids", None)
+    old = _read(lp)
+    if old and "source_id" not in old[0] and reg:   # the table before leads had their own id: its lead_id was the source id
+        old = [dict(r, source_id=r["lead_id"], source=r.get("sources", ""), lead_id=reg.get(r["lead_id"].split("; ")[0], r["lead_id"])) for r in old]
+    ch = diff(old, rows, meta["date"], now)
+    if reg is not None:   # the registry only grows: an id, once given, stays with its source ids
+        had = load_ids(home)
+        first = {r["source_id"]: r["first_seen"] for r in _read(os.path.join(home, "ids.csv"))}
+        with open(os.path.join(home, "ids.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["lead_id", "source_id", "first_seen"])
+            for s, i in sorted({**reg, **had}.items(), key=lambda kv: (kv[1], kv[0])):
+                w.writerow([i, s, first.get(s, meta["date"])])
     with open(lp, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, COLS, lineterminator="\n")
+        w = csv.DictWriter(f, COLS, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
     new = not os.path.exists(cp)
@@ -186,13 +317,19 @@ def write(rows, meta, home=HOME, now=None):
 
 
 def check(date, home=HOME):
-    """Problems: the stored table differs from a fresh build, an id repeats, or the count is not the ledger's."""
+    """Problems: the stored table differs from a fresh build, an id repeats or is missing, a site + builder repeats, a
+    loan value is off the list, or the count is not the ledger's less the same-site rows folded together."""
     rows, meta = build(date)
     stored, bad = _read(os.path.join(home, "leads.csv")), []
-    if len({r["lead_id"] for r in stored}) != len(stored):
-        bad.append("a lead id repeats in leads.csv")
-    if len(stored) != meta["leads"]:
-        bad.append(f"leads.csv has {len(stored)} leads, the Project Ledger {meta['leads']}")
+    if len({r["lead_id"] for r in stored}) != len(stored) or any(not re.match(r"L-\d{6}$", r["lead_id"]) for r in stored):
+        bad.append("a lead id repeats or is missing in leads.csv")
+    sb = [(r["site_code"], r["builder_id"] or r["builder"].lower()) for r in stored if r["site_code"] and (r["builder_id"] or r["builder"])]
+    if len(set(sb)) != len(sb):
+        bad.append("two leads share a site code + builder")
+    if any(r["loan_check"] not in LOAN_VALUES for r in stored):
+        bad.append("a loan_check value is not on the list")
+    if len(stored) + meta["merged_same_site"] != meta["ledger_leads"]:
+        bad.append(f"leads.csv has {len(stored)} leads + {meta['merged_same_site']} folded, the Project Ledger {meta['ledger_leads']}")
     n = len([c for c in diff(stored, rows, date, "")])
     if n:
         bad.append(f"leads.csv is behind the files it is built from: {n} differences (run master_leads.py --date {date})")
@@ -234,6 +371,26 @@ def self_test():
         assert write(full(b), {"date": "2026-12-18", "leads": 2}, t, "t3") == 0
         c = _read(os.path.join(t, "changes.csv"))
         assert len(c) == 5 and [x["recorded_at"] for x in c] == ["t1", "t1", "t2", "t2", "t2"] and len(_read(os.path.join(t, "leads.csv"))) == 2
+    ok += 1
+    assert [loan_value(s) for s in ("loan check CLEAR", "map area: loan check CLEAR", "loan screen: no site-tied loan", "LOAN INTEL: lot loan found",
+                                    "UNCLEAR: a loan on or near the site", "loan screen: unsure", "loan check drop", "NO ADDRESS: no loan check possible",
+                                    "loan screen: no data", "loan screen: no entity", "no mortgage records (Wake County)", "loan screen not run (held)",
+                                    "loan check not checked", "")] == ["Clear", "Clear", "Clear", "Loan intel", "Unclear", "Unclear", "Loan in place", "No address", "No data",
+                                                                     "No data", "No mortgage records", "Not run", "Not run", "Not run"]
+    ok += 1
+    assert held_why({"group": "held", "step": "held: timely"}, {"gates": {"timely": {"result": "held", "why": "past the window"}}}) == ("Not timely", "past the window")
+    assert held_why({"group": "pool", "step": "Pool"}, {}) == ("", "") and held_why({"group": "held", "step": "held: allocated"}, None) == ("Already with a rep", "")
+    ok += 1
+    R = lambda sid, site, grp, gate, **k: dict({"source_id": sid, "source": k.pop("src", "Radar"), "site_code": site, "builder_id": "B1", "builder": "Acme",
+                                               "_group": grp, "furthest_gate": gate, "lots": "", "lead_id": ""}, **k)
+    m, n = merge_same_site([R("pi:1", "S-1", "held", "Project · held"), R("cl:S-1|Acme", "S-1", "held", "Timely · held", src="Call List", lots="12"),
+                            R("pi:2", "", "held", "Timely · held"), R("pi:3", "", "held", "Timely · held")])
+    assert n == 1 and len(m) == 3 and m[0]["source_id"] == "pi:1; cl:S-1|Acme" and m[0]["source"] == "Radar + Call List"
+    assert m[0]["furthest_gate"] == "Project · held" and m[0]["lots"] == "12"   # the row that got furthest wins; blanks filled
+    ids = assign_ids(m, {"cl:S-1|Acme": "L-000007"})
+    assert [r["lead_id"] for r in m] == ["L-000007", "L-000008", "L-000009"] and ids["pi:1"] == "L-000007"
+    again = assign_ids([R("pi:3", "", "held", "x"), R("pi:9", "", "held", "x")], ids)   # an id stays; a new lead takes the next number
+    assert again["pi:3"] == "L-000009" and again["pi:9"] == "L-000010"
     ok += 1
     print(f"master_leads --test: {ok} passed")
     return 0

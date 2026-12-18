@@ -276,11 +276,12 @@ def write(rows, meta, home=HOME, now=None):
 def lead_match(lead, M, by_sb, by_site, by_bp=None):
     """The market_id for one Master Leads row, or "": its own id (a lead filing), else site code + builder (+ project when
     a site holds several of that builder's projects), else the only record on the site."""
-    i = lead["lead_id"]
-    for part in [p.strip() for p in i.split(";")]:
+    i = lead.get("source_id") or lead["lead_id"]   # the id the source gave it; lead_id is the Master Leads id
+    parts = [p.strip() for p in i.split(";")]
+    for part in parts:
         if part in M:
             return part
-    m = re.match(r"(?:pl|cl):(?:land:)?([^|]*)\|(.*)$", i)
+    m = next((x for x in (re.match(r"(?:pl|cl):(?:land:)?([^|]*)\|(.*)$", p) for p in parts) if x), None)
     site, b = (lead.get("site_code") or (m.group(1) if m else "")), norm(lead.get("builder") or (m.group(2) if m else "")).lower()
     c = by_sb.get((site, b), [])
     if len(c) > 1:
