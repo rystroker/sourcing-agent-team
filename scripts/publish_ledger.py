@@ -27,7 +27,7 @@ PAGES_FILE = os.path.join(ROOT, "reference", "lead-status-pages.json")
 
 
 def _pages():
-    """Every page the ledger tracks (reference/lead-status-pages.json; D-NEW-ledgerfanout): the two apps, Lead gates and
+    """Every page the ledger tracks (reference/lead-status-pages.json; D-074): the two apps, Lead gates and
     the Gate Tuning snapshot. {key: url}."""
     try:
         return {p["key"]: p["url"] for p in json.load(open(PAGES_FILE, encoding="utf-8"))["pages"]}

@@ -196,7 +196,7 @@ def main():
         _lc = json.load(open(_lc_p, encoding="utf-8"))
     except (OSError, ValueError):
         _lc = {}
-    # D-NEW-ledgerfanout: live-check.json also holds the lead-status pages' checks (gates, tuning); a page's outside publish
+    # D-074: live-check.json also holds the lead-status pages' checks (gates, tuning); a page's outside publish
     # stops that page only (scripts/lead_pages.py --ready), never the apps, so only the two apps count here
     _lc = {k: v for k, v in _lc.items() if k in ("gtm", "reps")}
     _lc_age = (_t.time() - os.path.getmtime(_lc_p)) if os.path.exists(_lc_p) else 1e9
@@ -265,7 +265,7 @@ def main():
           "Publish now, then record each publish (scripts/publish_ledger.py --record --app gtm|reps --file <published html> "
           "--version vN --thread <name>) and commit data/publish-ledger.csv with the launch files to main at once "
           "(reference/app-threads.md).")
-    print(f"THEN THE LEAD PAGES (D-NEW-ledgerfanout): python3 -I scripts/lead_pages.py --build --date {a.date}, check each page "
+    print(f"THEN THE LEAD PAGES (D-074): python3 -I scripts/lead_pages.py --build --date {a.date}, check each page "
           f"live (publish_ledger.py --check --app <key>), lead_pages.py --ready --date {a.date}, publish each PUBLISH line in the same "
           "run. A page it STOPS is named in the run's last line; the apps still publish.")
     return 0

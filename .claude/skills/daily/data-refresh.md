@@ -98,7 +98,7 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
    (omit `capabilities`); skip an app under HOLD (step 5.2). The publish hook (`scripts/ledger_hook.py`) records each
    publish in the ledger at once; step 2 adds the version number.
 2. `python3 -I scripts/publish_ledger.py --record --app reps|gtm --file … --version vN --artifact-version … --thread "Data refresh"`.
-2b. **Every lead-status page, from the same ledger state** (D-NEW-ledgerfanout; Ryan, 2026-12-17: "The ledger should update
+2b. **Every lead-status page, from the same ledger state** (D-074; Ryan, 2026-12-17: "The ledger should update
    all related lead status artifacts"). The list is `reference/lead-status-pages.json` (GTM, Reps, Lead gates; Gate Tuning
    is a dated research snapshot, republished only when its file changes). None is published by hand.
    1. `python3 -I scripts/lead_pages.py --build --date <today>`: runs each page's builder (Lead gates:

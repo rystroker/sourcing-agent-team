@@ -12,7 +12,7 @@ gate engine's step, full gate signature, held/flag evidence, as_of and rules has
                   not keep (a passing gate's "why", metro, site code, company) is filled from that day's gates.json
 The views (Lead gates page, Signal Explorer, Signal Radar, Held view, GTM gate feedback) read rows() and record what they
 show with record(); check_run "views_agree" compares each view's totals with totals() and fails on any difference.
-Ryan, 2026-12-17 ("The ledger should update all related lead status artifacts"; D-NEW-ledgerfanout): the pages that show
+Ryan, 2026-12-17 ("The ledger should update all related lead status artifacts"; D-074): the pages that show
 these views are listed in reference/lead-status-pages.json. A view built from an older ledger state than today's newest
 (its as_of differs) is reported stale, naming its page; a live page with no view recorded today is reported missing; a
 snapshot page (live: false, e.g. Gate Tuning) and a retired view name are never compared.
@@ -28,7 +28,7 @@ LOG = os.path.join(ROOT, "data", "events", "funnel.csv")
 SYM = {"+": "pass", "?": "flag", "x": "held", "-": "n/a", ".": "wait"}
 VIEWS_FILE = "ledger-views.json"   # runs/<d>/: what each view showed, as it was built
 PAGES_FILE = os.path.join(ROOT, "reference", "lead-status-pages.json")
-FANOUT_FROM = "2026-12-17"   # D-NEW-ledgerfanout: from this run date every live page must have recorded its view
+FANOUT_FROM = "2026-12-17"   # D-074: from this run date every live page must have recorded its view
 COMPARE = ("projects", "passed", "ready", "approved", "pool", "needs_hubspot", "after", "held", "steps", "by_gate", "step_mismatch")
 
 
@@ -205,7 +205,7 @@ def check(date, run_dir=None, events=None, path=None, pages_path=None):
     for view, vt in sorted(shown.items()):
         pg = page_of.get(view)
         if view in retired or (pg and not pg.get("live")):
-            continue   # a retired name, or a dated research snapshot: never compared (D-NEW-ledgerfanout)
+            continue   # a retired name, or a dated research snapshot: never compared (D-074)
         if vt.get("as_of") and T["as_of"] and vt["as_of"] != T["as_of"]:
             bad.append(f"{pg['name'] + ' (' + view + ')' if pg else view}: stale, built from the ledger as of {vt['as_of']}; the ledger is at "
                        f"{T['as_of']}. Rebuild and republish it in the same run (scripts/lead_pages.py)")
@@ -249,7 +249,7 @@ def self_test():
         w = csv.DictWriter(f, fieldnames=["approve_id", "lead_ids", "step"]); w.writeheader(); w.writerow({"approve_id": "L1", "step": "Pool"})
     bad = check("2026-12-16", d, ev)
     assert any(b.startswith("Signal Radar: ready 2 vs ledger 0") for b in bad) and any("Signal Explorer: step_mismatch 1" in b for b in bad), bad
-    # D-NEW-ledgerfanout: a view from an older ledger state is stale (named by its page); a live page with no view is
+    # D-074: a view from an older ledger state is stale (named by its page); a live page with no view is
     # missing; a snapshot page's view and a retired name are skipped
     pg = os.path.join(d, "pages.json")
     json.dump({"pages": [{"key": "gates", "name": "Lead gates", "live": True, "views": ["Lead gates page"], "file": "f", "url": "u", "build": "b"},

@@ -15,7 +15,7 @@ newest "qualified" event per project, scripts/ledger_view.py; gates.json fills o
                                                          verify_queue --verdicts, leads.py, gates.py (no HubSpot pull)
     python3 -I scripts/gates_page.py --test
 The page is published to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc only by a run that publishes the apps, from the
-same ledger state (scripts/lead_pages.py, reference/lead-status-pages.json; D-NEW-ledgerfanout: never by hand). That run
+same ledger state (scripts/lead_pages.py, reference/lead-status-pages.json; D-074: never by hand). That run
 uses --date D without --rebuild: --rebuild re-runs gates.py and moves the ledger past the apps it just published.
 Shadow: the page shows what the engine decides; nothing reps see changes until a gate is switched on. Stdlib only."""
 import argparse, glob, html, json, os, subprocess, sys

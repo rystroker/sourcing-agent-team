@@ -52,7 +52,7 @@ Hard rules: never contact anyone; HubSpot read-only here (no writes); never chan
    BLOCK (a page newer than main): doc `blocked: another thread published; the 6:02 am run loads it`; stop.
 3. Publish `runs/<today>/launch/app.html` to the Sourcing app URL and `gtm-app.html` to the GTM app URL.
 4. `publish_ledger.py --record --app reps|gtm --file … --version vN --artifact-version … --thread "Pick release"`.
-4b. Lead-status pages (D-NEW-ledgerfanout: every lead-status page goes out in the same run as the apps): the same steps as
+4b. Lead-status pages (D-074: every lead-status page goes out in the same run as the apps): the same steps as
    the Data refresh, `.claude/skills/daily/data-refresh.md` step 6.2b (`lead_pages.py --build`, read + `publish_ledger.py
    --check --app <key>`, `lead_pages.py --ready`, publish each `PUBLISH` line, `--record ... --thread "Pick release"`).
    A `STOPPED` page stops that page only; name it in the doc's `result`.

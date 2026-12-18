@@ -1373,7 +1373,7 @@ def check_views_agree(run, root):
     """D-067 (Ryan, 2026-12-17: "yes, the ledger MUST be the source of truth"): every view's totals (projects, per-gate
     held / flag / pass, passed, ready, approved, steps) equal the Project Ledger's for the day (scripts/ledger_view.py):
     the Lead gates page, the Signal Explorer, the Signal Radar, the Held view and the GTM gate feedback panel.
-    D-NEW-ledgerfanout (Ryan, 2026-12-17: "The ledger should update all related lead status artifacts"): every live page in
+    D-074 (Ryan, 2026-12-17: "The ledger should update all related lead status artifacts"): every live page in
     reference/lead-status-pages.json is covered: its views must be built from the ledger's newest state (same as_of) with
     the same totals, and a live page that recorded nothing today is a finding. Gate Tuning is a dated research snapshot
     (live: false) and is never compared."""
@@ -1768,7 +1768,7 @@ def self_test():
     _LV.record(os.path.basename(tmp), "Lead gates page", {"projects": -1, "as_of": "2000-01-01T00:00:00Z"}, tmp)   # plant: a stale Lead gates page
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     if not any(x.startswith("Lead gates (Lead gates page): stale") for x in after.get("views_agree", [])):
-        print("FAIL views_agree: a Lead gates page built from an older ledger state was not caught (D-NEW-ledgerfanout)"); return 1
+        print("FAIL views_agree: a Lead gates page built from an older ledger state was not caught (D-074)"); return 1
     print("  Lead-status pages: a Lead gates page built from an older ledger state was caught")
     VIEWS_HOME["log"] = None
     PII_HOME["extra"] = None

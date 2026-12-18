@@ -1,5 +1,5 @@
 {
- "rule": "D-NEW-ledgerfanout (Ryan, 2026-12-17: \"The ledger should update all related lead status artifacts\"): every lead-status page is rebuilt from the funnel ledger (data/events/funnel.csv, D-067) and published in the same run as the apps; none is published by hand. scripts/lead_pages.py reads this list; publish_ledger.py, ledger_hook.py and check_run views_agree read it too.",
+ "rule": "D-074 (Ryan, 2026-12-17: \"The ledger should update all related lead status artifacts\"): every lead-status page is rebuilt from the funnel ledger (data/events/funnel.csv, D-067) and published in the same run as the apps; none is published by hand. scripts/lead_pages.py reads this list; publish_ledger.py, ledger_hook.py and check_run views_agree read it too.",
  "pages": [
   {"key": "reps", "name": "Reps app (Sourcing)", "kind": "app", "live": true,
    "url": "https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz",

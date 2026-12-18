@@ -1,5 +1,5 @@
 #!/usr/bin/env python3 -I
-"""Lead-status pages: rebuilt from the funnel ledger and published in the same run as the apps (D-NEW-ledgerfanout).
+"""Lead-status pages: rebuilt from the funnel ledger and published in the same run as the apps (D-074).
 
 Ryan, 2026-12-17: "The ledger should update all related lead status artifacts". Until now only the two apps were rebuilt
 and published by the Data refresh; the Lead gates page was published by hand and went stale (it showed the 2:52 PM build

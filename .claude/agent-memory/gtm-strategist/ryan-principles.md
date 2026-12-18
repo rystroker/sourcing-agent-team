@@ -2498,3 +2498,4 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 - Became: branch claude/ready-checks (D-072, numbered at merge); LOAN INTEL and UNCLEAR pass flagged.
 - Ryan: "since when does 'Timeline' represent 'recent activity' unrelated to a deed, plan or plat filing?" Options A keep D-065 / B undo / C deeds only. Ryan: "b".
 - Became: D-073 (supersedes D-065). Timely reads only filing dates; rules timely_activity.fields emptied. UNCLEAR loan "B" became D-072.
+- Ryan: "The ledger should update all related lead status artifacts" → D-074. reference/lead-status-pages.json lists GTM, Reps, Lead gates; the Data refresh rebuilds and publishes all of them from the same ledger (data-refresh.md 6.2b); Pick release republishes Lead gates. Gate Tuning is labeled a dated research snapshot.

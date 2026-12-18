@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 
 def _pages():
-    """{artifact id: (key, file regex)} for every page in reference/lead-status-pages.json (D-NEW-ledgerfanout): the two
+    """{artifact id: (key, file regex)} for every page in reference/lead-status-pages.json (D-074): the two
     apps, Lead gates and the Gate Tuning snapshot."""
     try:
         P = json.load(open(os.path.join(ROOT, "reference", "lead-status-pages.json"), encoding="utf-8"))["pages"]
@@ -65,7 +65,7 @@ def main():
                     "file_path": "runs/2026-12-16/launch/app.html"}, "tool_response": "ok"}) is None   # wrong file for the app
         ok &= plan({"tool_name": "Artifact", "tool_input": {"action": "read", "url": "x"}}) is None
         ok &= plan({"tool_name": "Artifact", "tool_input": {"url": "https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc",
-                    "file_path": "runs/2026-12-17/lead-gates.html"}, "tool_response": "ok"})[0] == "gates"   # D-NEW-ledgerfanout
+                    "file_path": "runs/2026-12-17/lead-gates.html"}, "tool_response": "ok"})[0] == "gates"   # D-074
         ok &= plan({"tool_name": "Artifact", "tool_input": {"url": "https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu",
                     "file_path": "/x/research/gate-tuning/gate-tuning.html"}, "tool_response": "ok"})[0] == "tuning"
         ok &= plan({"tool_name": "Artifact", "tool_input": {"url": "https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc",

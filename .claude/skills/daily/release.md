@@ -11,7 +11,7 @@ task "Radar release" with the doc id. The morning run (daily SKILL, "Radar appro
 doc still `requested`, or `running` for more than 60 minutes. Call sheets do not change here: they change only in the
 morning run. This run never publishes either app (D-014): the Radar reads each doc's result lines live. It publishes no lead-status
 page either: the next run that publishes the apps (Data refresh, Pick release, morning run) rebuilds and publishes Lead gates
-from the ledger (D-NEW-ledgerfanout, `reference/lead-status-pages.json`).
+from the ledger (D-074, `reference/lead-status-pages.json`).
 
 Order for each released lead:  ① web presence → ② loan check → ③ paid contact → ④ HubSpot → ⑤ Allocation Pool.
 ④ gates ⑤ (D-035): a lead enters the Pool only when HubSpot holds its company, a contact and its Lead (read back). Until
