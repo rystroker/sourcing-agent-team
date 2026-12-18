@@ -156,3 +156,7 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-17T19:00:37Z,AO-B610c473a-NL-22B19152,Marquis Homes / Snyder Hankins Custom Homes,verified,62906387557,271076225310,,"read back: properties match, owner blank, primary company 62906387557 and primary contact 271076225310 on the Lead",create_lead,,615910592845
 2026-12-18T14:56:40Z,AO-Bccf5a504-S-48491-00134,GFO Home,intent,42424830531,,,"create_lead: live duplicate search to run, then write; plan 2026-12-18",create_lead,,
 2026-12-18T14:56:40Z,AO-B2ba4b4ae-S-37135-00029,GARMAN HOMES LLC,intent,19100250774,,,"create_lead: live duplicate search to run, then write; plan 2026-12-18",create_lead,,
+2026-12-18T14:57:02Z,AO-Bccf5a504-S-48491-00134,GFO Home,created,42424830531,,,,create_lead,,616092507145
+2026-12-18T14:57:08Z,AO-B2ba4b4ae-S-37135-00029,GARMAN HOMES LLC,created,19100250774,,,,create_lead,,616092504917
+2026-12-18T14:57:17Z,AO-Bccf5a504-S-48491-00134,GFO Home,verified,42424830531,,,"read back: properties match, company 42424830531 associated, no contact association (plan had no contact id); owner came back 81820750 (Mike, the company owner): set by HubSpot, not written by this run",create_lead,,616092507145
+2026-12-18T14:57:17Z,AO-B2ba4b4ae-S-37135-00029,GARMAN HOMES LLC,verified,19100250774,,,"read back: properties match (filing_date blank, est. in filing_to_mention, D-075), company 19100250774 associated, no contact association (plan had no contact id); owner blank",create_lead,,616092504917
