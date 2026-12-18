@@ -50,7 +50,7 @@ self-check. Run every script with `python3 -I`.
    **Blocked / flagged** and carry on: every typed decision then dry-runs to "needs a
    person", which is safe but means nothing gets settled today. Never skip this step; a
    placeholder key once sent every screened project to a person silently (2026-11-27).
-1. **Snapshot.** If `data/sheet-<today>/projects.csv` does not exist, pull it as
+1. **Snapshot (D-082, D-084, from 2026-12-18): no Keenan sheet or workbook read.** If `data/sheet-<today>/` does not exist, run `python3 -I scripts/market_data.py --date <today>` then `python3 -I scripts/market_data.py --emit-sheet --date <today>`; do not pull Keenan's tabs and skip the rest of this step's sheet pulls (kept below for history only). Formerly: if `data/sheet-<today>/projects.csv` does not exist, pull it as
    `scripts/pull_sheet.md` says (a subagent writes the raw parts; rows never go into prose),
    then `scripts/sheet_json_to_csv.py data/sheet-<today>`. Then, every morning even when the snapshot already existed,
    Keenan's "just new project leads" tab (Ryan, 2026-12-02:

@@ -2575,4 +2575,4 @@ rep screens; fixes go to a branch for the main trunk to merge (D-060).
 
 ## 2026-12-18 — The gate run reads the Market Data build (All Leads design thread; decision relayed by the main trunk)
 - Ryan, in this thread: "the Gate run then shoulndt happen until the leads get tot he market data table, no?" MVP plan of 4 chunks: "go". To the main trunk (relayed): "switch the Radar to the Master Leads table now" ("B"), then "I want to merge and publish asap".
-- Became: D-NEW-radarmaster. scripts/market_data.py --emit-sheet writes the folder the gate run and the Radar's lead list read, from the Market Data build. Shadow run on 2026-12-18: 0 of 799 leads changed (research/all-leads-design/shadow-gates-2026-12-18.md). The Radar's lead list stays 306 lead filings; nothing was redefined.
+- Became: D-084. scripts/market_data.py --emit-sheet writes the folder the gate run and the Radar's lead list read, from the Market Data build. Shadow run on 2026-12-18: 0 of 799 leads changed (research/all-leads-design/shadow-gates-2026-12-18.md). The Radar's lead list stays 306 lead filings; nothing was redefined.
