@@ -59,6 +59,66 @@ folder came from earlier pulls. `market_data.py --emit-sheet` now writes it from
 the main trunk merges it into the morning run. Two older stored files also still feed the gate run and the Master Leads
 table and are not drawn above: the Signal Explorer file and the Call List (both built from the same market data).
 
+## From a lead to a deal: where the Sourcing app comes in
+
+The first map ends at the All Leads tab. This one starts there and shows what the app's five tabs do, and what each one records.
+
+```
+┌──────────────────────────────────┐
+│ MASTER LEADS TABLE + LEAD LEDGER │
+└────────────────┬─────────────────┘
+                 ▼
+┌──────────────────────────────────┐
+│ 1 SIGNAL EXPLORER  (raw leads)   │
+│ All Leads: every lead, its gate  │
+│ and its research. Nothing is     │
+│ decided here                     │
+└────────────────┬─────────────────┘
+                 ▼  leads that passed the gates
+┌──────────────────────────────────┐
+│ 2 SIGNAL RADAR  (validation)     │──► records: the sales manager's
+│ The sales manager approves or    │    Approve or Hold on each lead
+│ holds each lead                  │
+└────────────────┬─────────────────┘
+                 ▼  approved → HubSpot company, contact and Lead created
+┌──────────────────────────────────┐
+│ 3 ALLOCATION POOL (qualified)    │──► records: which lead went
+│ Priority groups by loan check.   │    to which rep, and when
+│ The sales manager releases       │
+│ leads to a rep                   │
+└────────────────┬─────────────────┘
+                 ▼  25 open slots per rep ("the Rough")
+┌──────────────────────────────────┐
+│ 4 CALL SHEETS  (outreach)        │──► records: every touch (call or
+│ The rep's working list: 7        │    email), replies, the rep's
+│ touches in 10 business days      │    Quick check answers
+└────────────────┬─────────────────┘
+                 ▼  builder engages → project submitted
+┌──────────────────────────────────┐
+│ 5 SCOREBOARD  (pipeline)         │──► shows: Project submissions,
+│ HubSpot numbers only             │    Capital Review, Deals
+└──────────────────────────────────┘
+
+        every record above flows back:
+  HubSpot + app answers ─► LEAD LEDGER ─► MASTER LEADS TABLE
+```
+
+| What happens | Who does it | Where it is recorded | Shows up in |
+|---|---|---|---|
+| A lead passes or fails a gate | the gate run | Lead Ledger (`qualified`) | Signal Explorer, Signal Radar; Master Leads `furthest_gate`, `held_reason` |
+| Approve or Hold a lead | the sales manager, on the Signal Radar | the app's own store (`triage`), then the Lead Ledger (`triage_decision`) | Radar; Master Leads `status` |
+| HubSpot company, contact and Lead created | the release run, on approval | HubSpot; keys in `data/hubspot-writes.csv` | Allocation Pool |
+| Priority group (Priority Projects / UNCLEAR / LOAN IN PLACE) | the loan check | Lead Ledger (`loan_check`) | Allocation Pool; Master Leads `loan_check` |
+| A lead is released to a rep | the sales manager, on the Allocation Pool | Lead Ledger (`placed`, `rough`); HubSpot owner | Call Sheets; Master Leads `rep`, `status` "With Ben now" |
+| A touch: a call or an email | the rep, logged in HubSpot | HubSpot activity, read into the Lead Ledger (`touch`) | Call Sheets (the 6 Loop circles), Scoreboard |
+| The builder replies or a call connects | the builder / the rep | HubSpot activity, read into the Lead Ledger (`engaged`) | Call Sheets "My Engaged Builders"; a Rough slot opens |
+| Quick check (project, lots, stage right? financing lined up?) | the rep, on the Call Sheet | the app's own store (`engage_checks`), then the Lead Ledger (`check_answered`) | Call Sheets; feeds the Address gate and the gate feedback on the GTM tab |
+| A slot opens and refills | the morning run | Lead Ledger (`left_rough`, `rough`) | Call Sheets |
+| Project submitted, Capital Review, Deal | the rep and the Capital Team, in HubSpot | HubSpot deal stages, read into the Lead Ledger | Scoreboard |
+
+Two rules behind this: HubSpot is the record for touches and deals (the app shows them, it does not replace them), and
+the Lead Ledger is the one log every tab reads, so a lead's history can be followed end to end.
+
 ## Decisions that shape this (in `data/decisions.csv`)
 
 | Id | Decision |
