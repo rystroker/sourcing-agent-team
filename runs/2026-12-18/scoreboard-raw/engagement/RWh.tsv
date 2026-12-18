@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-19' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [pulled 2026-12-14 mid-day refresh] [2026-12-15 mid-day refresh: window extended to run date +1] [2026-12-16 morning run: window extended to run date +1] [2026-12-17 morning run: window extended to run date +1] [2026-12-18 morning run: window extended to run date +1]
-# footer: Showing 34 of 34 total results. [2026-12-18 morning run: re-pulled live] [2026-12-18 ~09:4x ET mid-day data-refresh: re-pulled live, unchanged] [2026-12-18 ~16:0x ET (UTC 15:59-16:3x) scoreboard agent data-refresh step 3: re-pulled live, unchanged]
+# footer: Showing 34 of 34 total results. [2026-12-18 morning run: re-pulled live] [2026-12-18 ~09:4x ET mid-day data-refresh: re-pulled live, unchanged] [2026-12-18 ~16:0x ET (UTC 15:59-16:3x) scoreboard agent data-refresh step 3: re-pulled live, unchanged] [2026-12-18 ~11:3x ET mid-day data-refresh (second): re-pulled live, unchanged]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2026-12-10T20:38:58Z	Justin Martina (98062500)	9127760448
 2026-12-14T22:33:38Z	Ben Conte (404745642)	18003574052

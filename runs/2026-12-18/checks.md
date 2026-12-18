@@ -52,16 +52,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
 
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Giddens Homes · Scofield Farms Phase 2 (group 1)
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
-
-## Ledger views: every view's totals equal the Project Ledger's (D-067)
-
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-18T14:24:22Z; the ledger is at 2026-12-18T14:59:05Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Publish gate
 
