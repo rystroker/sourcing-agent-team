@@ -774,7 +774,7 @@ def asof_label(ts):
 # table viewer. first establish the table, then we'll builder the viewer (In the All Leads Tab)"; "similar functionality that
 # a google sheet does In terms of formatting, sorting and filtering"; "give me sort functionality across all columns -
 # default to the most recent filing date"; "one column should be the furthest gate that was reached").
-ML_LABEL = {"lead_id": "Lead ID", "source": "Source", "source_id": "Source ID", "builder": "Builder", "builder_id": "Builder ID",
+ML_LABEL = {"lead_id": "Lead ID", "source": "Source", "source_id": "Source ID", "market_id": "Market record ID", "builder": "Builder", "builder_id": "Builder ID",
             "project": "Project", "site_code": "Site code", "market": "Market", "county": "County", "address": "Address",
             "address_note": "Address note", "lat": "Lat", "lon": "Lon", "lots": "Lots", "stage": "Stage",
             "stage_on_source": "Stage (source wording)", "filed": "Filed", "furthest_gate": "Furthest gate", "status": "Status",
@@ -868,7 +868,7 @@ function draw(){const t=(q&&q.value||"").trim().toLowerCase(),fs=Object.entries(
  const gb=b.closest(".gbox");if(gb)gb.style.setProperty("--gw",(gb.clientWidth-24)+"px");
  b.innerHTML=R.length?R.map(d=>{const o=O.has(d[ID]);return `<tr data-i="${E(d[ID])}"${o?' class="open"':""}><td class="ctl"><button type="button" class="cx" aria-expanded="${o}" aria-label="${o?"Hide":"Show"} everything on ${E(d[PI]||d[BI]||d[ID])}">▸</button></td>${vs.map(i=>cell(i,d[i])).join("")}</tr>`+(o?`<tr class="sub"><td colspan="${span}" data-x="${E(d[ID])}"></td></tr>`:"")}).join(""):`<tr class="none"><td colspan="${span}">No lead matches these filters.</td></tr>`;
  b.querySelectorAll("td[data-x]").forEach(td=>{const d=D.find(r=>r[ID]===td.dataset.x),h=H[d[ID]]||[];
-  td.innerHTML=`<div class="sxm-rec"><div><h4>Everything on this lead</h4><dl>${C.map((c,i)=>i).sort((a,c)=>(/^(lead_id|source_id)$/.test(C[a][0])-/^(lead_id|source_id)$/.test(C[c][0]))||a-c).map(i=>[C[i],i]).map(([c,i])=>`<dt>${E(c[1])}</dt><dd>${d[i]===""?'<span class="nr" style="color:var(--muted)">not on record</span>':E(d[i])}</dd>`).join("")}</dl></div>`
+  td.innerHTML=`<div class="sxm-rec"><div><h4>Everything on this lead</h4><dl>${C.map((c,i)=>i).sort((a,c)=>(/^(lead_id|source_id|market_id)$/.test(C[a][0])-/^(lead_id|source_id|market_id)$/.test(C[c][0]))||a-c).map(i=>[C[i],i]).map(([c,i])=>`<dt>${E(c[1])}</dt><dd>${d[i]===""?'<span class="nr" style="color:var(--muted)">not on record</span>':E(d[i])}</dd>`).join("")}</dl></div>`
    +`<div><h4>History in the Master Leads table (${h.length})</h4>${h.length?`<table>${h.map(([a,f,o,w])=>`<tr><td>${E(a)}</td><td class="hl">${E(LB[f]||f.replace(/^\((.*)\)$/,(m,x)=>x[0].toUpperCase()+x.slice(1)))}</td><td>${f[0]==="("?E(w||o):E(o||"blank")+" → "+E(w||"blank")}</td></tr>`).join("")}</table>`:'<p class="muted">No change recorded yet.</p>'}</div></div><div class="sxm-old"></div>`;
   if(d[RI]>=0)sxDetail(td.querySelector(".sxm-old"),d[RI])})}
 function cols(){$("sx-cols").innerHTML=C.map((c,i)=>`<label><input type="checkbox" data-c="${i}"${V.has(i)?" checked":""}> ${E(c[1])}</label>`).join("")}

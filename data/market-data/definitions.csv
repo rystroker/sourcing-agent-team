@@ -1,7 +1,6 @@
 a,b,c
 Definitions,,
 "Projects of 2 or more homes built by small and mid-sized home builders, and the land those builders own, as of 30 Nov 2026.",,
-,,
 About this data,,
 Topic,What it means,
 Where it comes from,"County public records (parcels, recorded plats, deeds, building permits and completions) for the counties we have loaded, plus recorded mortgages and deeds from Elementix.",
@@ -15,7 +14,6 @@ Builder land,"Parcels of 2.5 to 50 acres owned by a home builder, with no buildi
 Balance-sheet builders,Builders that finance projects from the balance sheet or corporate credit lines are left out (see the excluded column on the Builders tab). They are judged by size and by how rarely they record mortgages against their own projects.,
 Plat dates,"Most counties' plats were loaded but had never been linked to their lots; as of 30 Nov they are. Plat dates now cover most lots in Mecklenburg (96%), Cabarrus (91%), Williamson (73%), Fort Bend (69%), Montgomery (64%), Harris, Wake and Iredell (53%) and Johnston (44%). Gaston has plat dates only from Dec 2024 on; Franklin, Lincoln, York, Union and Lancaster have none yet. plat_source says where each date came from.",
 Known gaps,"Wake County has no recorded mortgage data. Some counties publish few or no building permits (for example Chatham, Franklin, York, Union), so a project's stage there is read from sales.",
-,,
 Projects & land tab,,
 Column,What it means,How it is worked out
 type,What the row is.,Project (subdivided): lots recorded on a plat. Project (plan filed): a plan is filed or approved but no plat is recorded yet. Builder land (not subdivided): a parcel the builder owns with no lots yet.
@@ -49,7 +47,6 @@ tract_of_site,"If this parcel is the parent tract of an existing site, that site
 note,Caveats on the row.,no permits on record; stage from sales: the county publishes few or no permits. entered = latest deed on the parcel: how the land date is set. Plan rows give the lead's stage.
 builder_projects_in_list,How many projects (not land parcels) this builder has on this tab.,
 builder_projects_10_75,How many of those are 10 to 75 lots.,
-,,
 Builders tab,,
 Column,What it means,How it is worked out
 builder,"The home builder, under its parent brand where known.",One row per builder. Matches the builder column on the Projects & land tab.
@@ -83,7 +80,6 @@ lots_all,"All of the builder's new-home lots since 2016, in our counties.",Used 
 first_year,Year of the builder's first permit or sale in our data.,
 last_year,Year of the builder's most recent permit or sale in our data.,
 excluded,"Blank means the builder is in the list. Otherwise, why it is left out.",See Excluded values below.
-,,
 Stage values,,
 Value,What it means,entered_stage_on is
 "Land, not yet subdivided",The builder owns the parcel (2.5 to 50 acres) and it has no lots yet.,"The latest deed on the parcel, usually when the builder bought it."
@@ -92,7 +88,6 @@ Building homes,"At least one permit or sale, the latest within the last 12 month
 Stalled,"Permits or sales exist, but none in the last 12 to 36 months, and under 95% of lots sold.",The last permit or sale plus 12 months.
 Sold out,95% or more of the lots sold.,The date of the sale that reached 95%.
 Built out (inactive 3+ yrs),"No permit or sale in 3 or more years and under 95% recorded as sold. Usually finished, with the remaining sales missing from the records.",The last permit or sale.
-,,
 Plat source values,,
 Value,What it means,
 plat milestone,"A plat date already on the lot in our data (Wake, Harnett, Chatham).",
@@ -106,7 +101,6 @@ county lot-card date (~1 month after recording),The date the county created the 
 lots on tax roll,"When the lots first appeared on the appraisal roll, used where no plat date exists (Montgomery). Usually a few months after approval.",
 FNCR county recording date,"Register of Deeds recording date from a colleague's research files (Mecklenburg, Wake, Johnston).",
 estimated from plat book order,"Plat books fill page by page, so the date is estimated between the nearest known dates in the same book (Mecklenburg, Wake). Tested in Mecklenburg: typically within a few days.",
-,,
 Excluded values (Builders tab),,
 Value,What it means,
 "very large: 5,000+ new lots since 2016",A builder this large finances from its balance sheet or corporate lines.,

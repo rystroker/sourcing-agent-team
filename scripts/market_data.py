@@ -55,7 +55,7 @@ CONS_COLS = ["also_on", "lead_tier", "loan_check", "loan_check_reason", "researc
              "loan_lender_ex", "loan_borrower_ex", "loan_term_months", "loan_maturity", "loan_url", "builder_loans_in_county_since_2024_06",
              "latest_filing_on", "latest_filing", "latest_filing_url", "filing_url", "expected_but_missing", "location_basis", "outline_acres"]
 COLS = COLS + ["builders_" + c for c in BUILDER_COLS] + ["on_consolidated"] + CONS_COLS
-CHANGE_COLS = ["recorded_at", "date", "market_id", "field", "old", "new", "by"]
+CHANGE_COLS = ["recorded_at", "date", "market_id", "field", "old", "new", "by", "cause"]
 LEAD_TABS = [("tab-held-leads.json", "held leads"), ("tab-just-new-project-leads.json", "just new project leads")]
 PII = re.compile(r"@|\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b")
 norm = lambda s: re.sub(r"\s+", " ", (s or "").strip())
@@ -125,12 +125,30 @@ def projects_tab(src):
     return [r for r in P if "from Keenan's new project leads tab" not in (r.get("note") or "")]
 
 
+def inputs(date, src=None):
+    """Keenan's tabs as lists of rows: {P, B, leads: [(tab, rows)], C, defs, copy, edit}. Read from the stored workbook copy
+    (data/workbook/<date>/, written by pull_workbook.py after its door checks). src = a folder in the older data/sheet-<date>
+    layout, used by the self-test only."""
+    if src:
+        bp, cp, mp = os.path.join(src, "builders.csv"), os.path.join(src, "consolidated.csv"), os.path.join(src, "raw", "meta.json")
+        return {"P": projects_tab(src), "B": list(csv.DictReader(open(bp, encoding="utf-8"))) if os.path.exists(bp) else [],
+                "leads": [(tab, _tab(os.path.join(src, "raw", f))) for f, tab in LEAD_TABS],
+                "C": list(csv.DictReader(open(cp, encoding="utf-8"))) if os.path.exists(cp) else [], "defs": [],
+                "copy": os.path.relpath(src, ROOT), "edit": (json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}).get("modifiedTime", "")}
+    import pull_workbook as PW
+    d, meta, tabs = PW.load(date)
+    if not d:
+        raise SystemExit("market_data: no stored copy of Keenan's workbook (run scripts/pull_workbook.py first)")
+    rows = lambda name: [dict(zip(tabs[name][0], r)) for r in tabs[name][1]]
+    return {"P": rows("Projects & land"), "B": rows("Builders"), "leads": [(tab, [r for r in rows(tab) if norm(r.get("project")) or norm(r.get("builder"))]) for _, tab in LEAD_TABS],
+            "C": rows("consolidated projects list"), "defs": tabs["Definitions"][1], "copy": os.path.relpath(d, ROOT), "edit": meta.get("workbook_last_edit", "")}
+
+
 def build(date, src=None):
-    """(rows, meta) from the newest copy of Keenan's workbook on or before date."""
-    src = src or sheet_dir(date)
-    P = projects_tab(src)
-    bp = os.path.join(src, "builders.csv")
-    B = {norm(b["builder"]).lower(): b for b in csv.DictReader(open(bp, encoding="utf-8"))} if os.path.exists(bp) else {}
+    """(rows, meta) from the newest stored copy of Keenan's workbook on or before date."""
+    I = inputs(date, src)
+    P = I["P"]
+    B = {norm(b["builder"]).lower(): b for b in I["B"]}
     metro_of = {}
     for r in P:
         metro_of.setdefault(norm(r.get("county")).lower(), r.get("metro", ""))
@@ -165,8 +183,7 @@ def build(date, src=None):
              **{k: g(r, k) for k in P_EXTRA},
              **{k: g(r, k) for k in ("plat_review_on", "bond_on", "plat_recorded_on", "first_lot_deed_on", "lots", "acres", "homes_permitted",
                                      "homes_sold", "style", "site_code", "parcel_apn", "address", "lat", "lon", "land_use", "tract_of_site", "note")}})
-    for f, tab in LEAD_TABS:
-        T = _tab(os.path.join(src, "raw", f))
+    for tab, T in I["leads"]:
         counts[tab] = len(T)
         for r in T:
             i = lead_key(r)
@@ -183,8 +200,7 @@ def build(date, src=None):
                  "address": g(r, "site_address"), "source_record": g(r, "source"), **{k: g(r, k) for k in LEAD_EXTRA},
                  **{k: g(r, k) for k in ("first_filed", "plan_filed_on", "plan_approved_on", "plat_review_on", "plat_recorded_on",
                                          "builder_land_date", "elementix_url")}})
-    cp = os.path.join(src, "consolidated.csv")
-    C = list(csv.DictReader(open(cp, encoding="utf-8"))) if os.path.exists(cp) else []
+    C = I["C"]
     by_sbp, by_sb, by_apn, by_bp = {}, {}, {}, {}
     for r in rows:
         by_bp.setdefault((r["builder"].lower(), slug(r["project"])), []).append(r)
@@ -222,21 +238,17 @@ def build(date, src=None):
                 v = g(c, k)
                 r[k] = "" if PII.search(v) and "url" not in k else v
     counts["consolidated joined to a tab record"] = joined
-    mp = os.path.join(src, "raw", "meta.json")
-    m = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
-    return rows, {"date": date, "workbook_copy": os.path.relpath(src, ROOT), "workbook_last_edit": m.get("modifiedTime", ""),
-                  "records": len(rows), "tab_rows": counts}
+    return rows, {"date": date, "workbook_copy": I["copy"], "workbook_last_edit": I["edit"], "records": len(rows), "tab_rows": counts,
+                  "_inputs": I}
 
 
-def builders_without_projects(rows, src, home=HOME):
+def builders_without_projects(rows, B, home=HOME):
     """Write builders-without-projects.csv: the Builders tab rows whose builder has no record in the table. A builder with a
     matching project is never here: its builder columns already ride on each of its records (Ryan, 2026-12-18: "there should
     be no builders in this file if there are projects matching them"). Returns the number written."""
-    bp = os.path.join(src, "builders.csv")
-    if not os.path.exists(bp):
+    if not B:
         return 0
     have = {r["builder"].lower() for r in rows}
-    B = list(csv.DictReader(open(bp, encoding="utf-8")))
     out = [b for b in B if norm(b.get("builder")).lower() not in have]
     os.makedirs(home, exist_ok=True)
     with open(os.path.join(home, "builders-without-projects.csv"), "w", newline="", encoding="utf-8") as f:
@@ -258,17 +270,22 @@ def write(rows, meta, home=HOME, now=None):
     os.makedirs(home, exist_ok=True)
     mp, cp = os.path.join(home, "market.csv"), os.path.join(home, "changes.csv")
     now = now or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    ch = ML.diff(_read(mp), rows, meta["date"], now, cols=COLS, key="market_id", by="market_data.py", label="record")
+    I = meta.pop("_inputs", None)
+    meta["source_stamp"] = f"{meta.get('workbook_copy', '')}|{meta.get('workbook_last_edit', '')}"
+    ch = ML.diff(_read(mp), rows, meta["date"], now, cols=COLS, key="market_id", by="market_data.py", label="record",
+                 cause=ML.cause_of(home, meta["source_stamp"]))
+    if I is not None:   # the two side files, from the same copy of the workbook
+        builders_without_projects(rows, I["B"], home)
+        if I["defs"]:
+            with open(os.path.join(home, "definitions.csv"), "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f, lineterminator="\n")
+                w.writerow(["a", "b", "c"])
+                w.writerows(I["defs"])
     with open(mp, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, COLS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    new = not os.path.exists(cp)
-    with open(cp, "a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, CHANGE_COLS, lineterminator="\n")
-        if new:
-            w.writeheader()
-        w.writerows(ch)
+    ML.append_changes(cp, CHANGE_COLS, ch)
     json.dump(dict(meta, built_at=now, changes=len(ch)), open(os.path.join(home, "meta.json"), "w", encoding="utf-8"), indent=1)
     return len(ch)
 
@@ -314,14 +331,14 @@ def check(date, home=HOME):
     stored, bad = _read(os.path.join(home, "market.csv")), []
     if len({r["market_id"] for r in stored}) != len(stored):
         bad.append("a market_id repeats in market.csv")
-    rp = os.path.join(sheet_dir(date), "raw", "projects-00.json")
-    raw_n = sum(len(json.load(open(f, encoding="utf-8"))) for f in sorted(glob.glob(rp.replace("-00.json", "-*.json")))) - 1 if os.path.exists(rp) else None
-    if raw_n is not None and raw_n != meta["tab_rows"]["Projects & land"]:
-        bad.append(f"Projects & land: {meta['tab_rows']['Projects & land']} rows read, Keenan's tab copy holds {raw_n}")
+    I = meta.pop("_inputs")
+    for tab in ("held leads", "just new project leads", "consolidated projects list"):   # every tab row is a record or joined onto one
+        if tab != "consolidated projects list" and not any(tab in r["source_tab"] for r in stored) and meta["tab_rows"].get(tab):
+            bad.append(f"no record in market.csv comes from the {tab} tab")
     want = meta["tab_rows"]["Projects & land"]
     got = sum(1 for r in stored if r["source_tab"] == "Projects & land")
     cols = set(stored[0]) if stored else set()
-    for name, have in (("Projects & land", set(projects_tab(sheet_dir(date))[0])),):
+    for name, have in (("Projects & land", set(I["P"][0]) if I["P"] else set()),):
         gone = sorted(c for c in have if c not in cols and c not in ("stage", "entered_stage_on", "builder_type", "excluded"))
         if gone:
             bad.append(f"{name} columns not in market.csv: {', '.join(gone)}")
@@ -382,7 +399,7 @@ def self_test():
         ok += 1
         with open(os.path.join(t, "builders.csv"), "a", newline="") as f:
             csv.writer(f).writerow(["Lonely Homes", "local", "left out"])
-        assert builders_without_projects(rows, t, t) == 1 and [b["builder"] for b in _read(os.path.join(t, "builders-without-projects.csv"))] == ["Lonely Homes"]
+        assert builders_without_projects(rows, list(csv.DictReader(open(os.path.join(t, "builders.csv")))), t) == 1 and [b["builder"] for b in _read(os.path.join(t, "builders-without-projects.csv"))] == ["Lonely Homes"]
         assert write(rows, meta, t, "t1") == 5 and write(rows, meta, t, "t2") == 0
         rows[0]["lots"] = "14"
         assert write(rows, meta, t, "t3") == 1 and _read(os.path.join(t, "changes.csv"))[-1]["old"] == "12"
@@ -413,7 +430,6 @@ def main():
         return 1 if bad else 0
     rows, meta = build(a.date)
     n = write(rows, meta)
-    k = builders_without_projects(rows, sheet_dir(a.date))
 
     print(f"market_data {a.date}: {len(rows)} records from {meta['workbook_copy']} (workbook last edited {meta['workbook_last_edit']}); "
           f"tabs {meta['tab_rows']}; {n} change rows appended")

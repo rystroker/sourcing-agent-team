@@ -21,10 +21,10 @@ import argparse, csv, datetime as dt, glob, json, os, re, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(ROOT, "data", "master-leads")
-COLS = ["lead_id", "source", "source_id", "builder", "builder_id", "project", "site_code", "market", "county", "address",
+COLS = ["lead_id", "source", "source_id", "market_id", "builder", "builder_id", "project", "site_code", "market", "county", "address",
         "address_note", "lat", "lon", "lots", "stage", "stage_on_source", "filed", "furthest_gate", "status", "held_reason",
         "held_detail", "rep", "loan_check", "loan_source", "loan_checked_on", "loan_note", "elementix", "web", "hubspot_company_id"]
-CHANGE_COLS = ["recorded_at", "date", "lead_id", "field", "old", "new", "by"]
+CHANGE_COLS = ["recorded_at", "date", "lead_id", "field", "old", "new", "by", "cause"]
 # the ledger's gates in the order the engine runs them; names as on the Lead gates page, no numbers
 GATES = [("entity_named", "Company named"), ("address", "Address"), ("timely", "Timely"), ("homebuilder", "Homebuilder"),
          ("project", "Project"), ("not_financed", "Not financed"), ("theirs", "Owns the land"),
@@ -195,6 +195,71 @@ def assign_ids(rows, ids):
     return ids
 
 
+# Market columns: what the project is. Owned by the Market Data table (data/market-data/market.csv); everything else on a
+# lead (is it a lead, where it stands, what we learned) is owned by the Lead Ledger, the gate run, HubSpot and the research
+# files. Master Leads column -> Market Data column.
+MARKET_COLS = {"project": "project", "site_code": "site_code", "market": "metro", "county": "county", "address": "address",
+               "lat": "lat", "lon": "lon", "lots": "lots", "stage": "stage", "stage_on_source": "stage_on_source", "filed": "stage_date"}
+ROUTES = ("signal-explorer", "market-data")
+
+
+def route_setting(home=None):
+    """Where the market columns are read from: data/master-leads/settings.json {"market_columns_from": ...}. One setting
+    switches the table between the earlier route (the Signal Explorer file) and the Market Data table."""
+    p = os.path.join(home or HOME, "settings.json")
+    v = json.load(open(p, encoding="utf-8")).get("market_columns_from") if os.path.exists(p) else None
+    return v if v in ROUTES else "signal-explorer"
+
+
+def link_market(rows, market, stored, date):
+    """Each lead's Market Data record: ({lead_id: {market_id, linked_on, how}}, [exceptions]). A link already stored is
+    kept while its record still exists, so a lead is matched once, not by name on every build. A lead with no record, or
+    whose name fits several parcels, is listed as an exception with the reason."""
+    import market_data as MD
+    M = {r["market_id"]: r for r in market}
+    by_bp = {}
+    for r in market:
+        by_bp.setdefault((r["builder"].lower(), MD.slug(r["project"])), []).append(r)
+    found = MD.coverage(market, rows)
+    links, exc = {}, []
+    for r in rows:
+        i, old = r["lead_id"], stored.get(r["lead_id"])
+        if old and old["market_id"] in M:
+            links[i] = old
+            if old.get("how", "").startswith("newest of"):
+                exc.append({"lead_id": i, "source_id": r["source_id"], "builder": r["builder"], "project": r["project"],
+                            "kind": "several parcels share this name", "detail": old["how"] + ": " + old["market_id"]})
+            continue
+        m, how = found.get(i, ""), "matched by id or site + builder"
+        if not m:
+            c = by_bp.get(((r["builder"] or "").strip().lower(), MD.slug(r["project"])), [])
+            if len(c) > 1:   # several land parcels under one name: the newest deed stands for the lead; all are named
+                c = sorted(c, key=lambda x: (x["stage_date"], x["market_id"]), reverse=True)
+                m, how = c[0]["market_id"], f"newest of {len(c)} parcels with this name"
+                exc.append({"lead_id": i, "source_id": r["source_id"], "builder": r["builder"], "project": r["project"],
+                            "kind": "several parcels share this name", "detail": how + ": " + "; ".join(x["market_id"] for x in c)})
+        if m:
+            links[i] = {"market_id": m, "linked_on": date, "how": how}
+        else:
+            exc.append({"lead_id": i, "source_id": r["source_id"], "builder": r["builder"], "project": r["project"],
+                        "kind": "not on Keenan's workbook", "detail": "no record by id, site + builder, or builder + project name"})
+    return links, exc
+
+
+def apply_market(rows, links, market):
+    """Overwrite each linked lead's market columns with its Market Data record's values. An unlinked lead keeps the name the
+    ledger gives it and has no other market value."""
+    M = {r["market_id"]: r for r in market}
+    for r in rows:
+        m = M.get((links.get(r["lead_id"]) or {}).get("market_id", ""))
+        for k, mk in MARKET_COLS.items():
+            if m is not None:
+                r[k] = m.get(mk, "") or (r[k] if k == "project" else "")
+            elif k != "project":
+                r[k] = ""
+    return rows
+
+
 def call_list_value(screened, p_financed, basis):
     """One of LOAN_VALUES for a Call List row's loan screen (loan_screened, p_financed, p_financed_basis)."""
     if screened == "yes":
@@ -246,8 +311,9 @@ def loan_dates(date):
     return out
 
 
-def build(date, ids=None):
-    """(rows, meta): the table for one date, from the files on disk. ids = the id registry (load_ids)."""
+def build(date, ids=None, route=None, home=None):
+    """(rows, meta): the table for one date, from the files on disk. ids = the id registry (load_ids); route = where the
+    market columns come from (route_setting when not given)."""
     import signal_explorer as SE, ledger_view as LV, research_view as RV
     table = SE.load(date)
     leads = LV.leads(date, table)
@@ -304,21 +370,57 @@ def build(date, ids=None):
     for r in rows:
         r.pop("_group", None)
     as_of, rules = LV.stamp(date)
-    return rows, {"date": date, "ledger_as_of": as_of, "rules_hash": rules, "leads": len(rows), "ledger_leads": ledger_n,
-                  "merged_same_site": folded, "_ids": reg}
+    meta = {"date": date, "ledger_as_of": as_of, "rules_hash": rules, "leads": len(rows), "ledger_leads": ledger_n,
+            "merged_same_site": folded, "_ids": reg}
+    import market_data as MD
+    mm = os.path.join(MD.HOME, "meta.json")
+    market = MD._read(os.path.join(MD.HOME, "market.csv"))
+    route = route or route_setting(home)
+    if market:   # the link to the Market Data table, stored once per lead
+        lp = os.path.join(home or HOME, "market-links.csv")
+        stored = {r["lead_id"]: r for r in _read(lp)}
+        links, exc = link_market(rows, market, stored, date)
+        mmeta = json.load(open(mm, encoding="utf-8")) if os.path.exists(mm) else {}
+        for r in rows:
+            r["market_id"] = (links.get(r["lead_id"]) or {}).get("market_id", "")
+        meta.update(_links=links, _exceptions=exc, market_built_at=mmeta.get("built_at", ""), market_workbook_edit=mmeta.get("workbook_last_edit", ""))
+        if route == "market-data":
+            import pull_workbook as PW
+            newest = PW.load(date)[1].get("workbook_last_edit", "")
+            if newest and newest != mmeta.get("workbook_last_edit"):   # never build on a Market Data table older than the workbook copy
+                raise SystemExit(f"master_leads: the Market Data table was built from the workbook as of {mmeta.get('workbook_last_edit')}, "
+                                 f"the stored copy is as of {newest}: run scripts/market_data.py --date {date} first")
+            apply_market(rows, links, market)
+    elif route == "market-data":
+        raise SystemExit("master_leads: market_columns_from is market-data but data/market-data/market.csv is missing")
+    else:
+        for r in rows:
+            r["market_id"] = ""
+    meta["market_columns_from"] = route
+    return rows, meta
 
 
-def diff(old, new, date, now, cols=None, key="lead_id", by="master_leads.py", label="lead"):
-    """Change rows between two tables (lists of dicts keyed by `key`)."""
+CAUSES = ("source changed", "table rebuilt", "column added")
+
+
+def diff(old, new, date, now, cols=None, key="lead_id", by="master_leads.py", label="lead", cause=""):
+    """Change rows between two tables (lists of dicts keyed by `key`). cause says why the rows differ: the source changed,
+    or the table was rebuilt from the same source by changed code or rules. A column new to the table is one row
+    ("column added"), not one per record."""
     cols = cols or COLS
     O, N = {r[key]: r for r in old}, {r[key]: r for r in new}
     out = []
-    mk = lambda i, f, a, b: {"recorded_at": now, "date": date, key: i, "field": f, "old": a, "new": b, "by": by}
+    mk = lambda i, f, a, b, c=None: {"recorded_at": now, "date": date, key: i, "field": f, "old": a, "new": b, "by": by, "cause": cause if c is None else c}
+    fresh = [f for f in cols[1:] if old and f not in old[0]]
+    for f in fresh:
+        out.append(mk("*", f, "", f"(column added; filled on {sum(1 for r in new if r.get(f))} of {len(new)})", "column added"))
     for i, r in N.items():
         if i not in O:
             out.append(mk(i, f"({label} added)", "", f"{r.get('builder', '')} | {r.get('project', '')}"))
             continue
         for f in cols[1:]:
+            if f in fresh:
+                continue
             a, b = O[i].get(f, "") or "", r.get(f, "") or ""
             if a != b:
                 out.append(mk(i, f, a, b))
@@ -326,6 +428,29 @@ def diff(old, new, date, now, cols=None, key="lead_id", by="master_leads.py", la
         if i not in N:
             out.append(mk(i, f"({label} removed)", f"{r.get('builder', '')} | {r.get('project', '')}", ""))
     return out
+
+
+def append_changes(path, change_cols, rows):
+    """Append to an audit log. A log written before rows carried a cause gets the column added (blank) once; no row is changed."""
+    have = _read(path)
+    if have and set(change_cols) - set(have[0]):
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, change_cols, lineterminator="\n", restval="")
+            w.writeheader()
+            w.writerows(have)
+    new = not os.path.exists(path)
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, change_cols, lineterminator="\n", restval="")
+        if new:
+            w.writeheader()
+        w.writerows(rows)
+
+
+def cause_of(home, stamp):
+    """"source changed" when this build read a different source state than the stored one did, else "table rebuilt"."""
+    p = os.path.join(home, "meta.json")
+    prev = json.load(open(p, encoding="utf-8")).get("source_stamp") if os.path.exists(p) else None
+    return "source changed" if prev != stamp else "table rebuilt"
 
 
 def _read(path):
@@ -338,10 +463,23 @@ def write(rows, meta, home=HOME, now=None):
     lp, cp = os.path.join(home, "leads.csv"), os.path.join(home, "changes.csv")
     now = now or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     reg = meta.pop("_ids", None)
+    links, exc = meta.pop("_links", None), meta.pop("_exceptions", None)
+    if links is not None:
+        with open(os.path.join(home, "market-links.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(["lead_id", "market_id", "linked_on", "how"])
+            for i in sorted(links):
+                w.writerow([i, links[i]["market_id"], links[i].get("linked_on", ""), links[i].get("how", "")])
+        with open(os.path.join(home, "exceptions.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, ["lead_id", "source_id", "builder", "project", "kind", "detail"], lineterminator="\n")
+            w.writeheader()
+            w.writerows(exc)
+        meta["market_exceptions"] = len(exc)
     old = _read(lp)
     if old and "source_id" not in old[0] and reg:   # the table before leads had their own id: its lead_id was the source id
         old = [dict(r, source_id=r["lead_id"], source=r.get("sources", ""), lead_id=reg.get(r["lead_id"].split("; ")[0], r["lead_id"])) for r in old]
-    ch = diff(old, rows, meta["date"], now)
+    meta["source_stamp"] = "|".join(str(meta.get(k, "")) for k in ("ledger_as_of", "rules_hash", "market_built_at"))
+    ch = diff(old, rows, meta["date"], now, cause=cause_of(home, meta["source_stamp"]))
     if reg is not None:   # the registry only grows: an id, once given, stays with its source ids
         had = load_ids(home)
         first = {r["source_id"]: r["first_seen"] for r in _read(os.path.join(home, "ids.csv"))}
@@ -354,12 +492,7 @@ def write(rows, meta, home=HOME, now=None):
         w = csv.DictWriter(f, COLS, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
-    new = not os.path.exists(cp)
-    with open(cp, "a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, CHANGE_COLS, lineterminator="\n")
-        if new:
-            w.writeheader()
-        w.writerows(ch)
+    append_changes(cp, CHANGE_COLS, ch)
     json.dump(dict(meta, built_at=now, changes=len(ch)), open(os.path.join(home, "meta.json"), "w", encoding="utf-8"), indent=1)
     return len(ch)
 
@@ -369,6 +502,12 @@ def check(date, home=HOME):
     loan value is off the list, or the count is not the ledger's less the same-site rows folded together."""
     rows, meta = build(date)
     stored, bad = _read(os.path.join(home, "leads.csv")), []
+    known = {(e["lead_id"], e["kind"]) for e in _read(os.path.join(home, "exceptions.csv"))}
+    fresh = [e for e in meta.get("_exceptions") or [] if (e["lead_id"], e["kind"]) not in known]
+    if fresh:   # a lead with no Market Data record that nobody has seen yet
+        bad.append(f"{len(fresh)} new lead(s) with no clean Market Data record (e.g. {fresh[0]['lead_id']} {fresh[0]['builder']}: {fresh[0]['kind']}); run master_leads.py to list them")
+    if meta.get("_links") is not None and any(not r.get("market_id") for r in stored) and len([r for r in stored if not r.get("market_id")]) != sum(1 for e in _read(os.path.join(home, "exceptions.csv")) if e["kind"].startswith("not on")):
+        bad.append("a lead has no market_id and is not on the exceptions list")
     if len({r["lead_id"] for r in stored}) != len(stored) or any(not re.match(r"L-\d{6}$", r["lead_id"]) for r in stored):
         bad.append("a lead id repeats or is missing in leads.csv")
     sb = [(r["site_code"], r["builder_id"] or r["builder"].lower()) for r in stored if r["site_code"] and (r["builder_id"] or r["builder"])]
@@ -382,6 +521,28 @@ def check(date, home=HOME):
     if n:
         bad.append(f"leads.csv is behind the files it is built from: {n} differences (run master_leads.py --date {date})")
     return bad
+
+
+def shadow(date, home=HOME):
+    """The differences the switch to the Market Data table would make: one row per lead and market column whose value
+    changes. Writes shadow-diff.csv; changes nothing else. Returns (rows, counts by column)."""
+    cur, _ = build(date, route="signal-explorer", home=home)
+    new, _ = build(date, route="market-data", home=home)
+    N = {r["lead_id"]: r for r in new}
+    out = []
+    for r in cur:
+        n = N[r["lead_id"]]
+        for k in MARKET_COLS:
+            a, b = r.get(k, "") or "", n.get(k, "") or ""
+            if a != b:
+                kind = "gains a value" if not a else "loses its value" if not b else "same when case and spaces are ignored" if re.sub(r"\W+", "", a).lower() == re.sub(r"\W+", "", b).lower() else "changes"
+                out.append({"lead_id": r["lead_id"], "builder": r["builder"], "project": r["project"], "status": r["status"], "market_id": n.get("market_id", ""),
+                            "column": k, "now": a, "from_market_data": b, "kind": kind})
+    with open(os.path.join(home, "shadow-diff.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, ["lead_id", "builder", "project", "status", "market_id", "column", "now", "from_market_data", "kind"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(out)
+    return out, len(cur)
 
 
 def self_test():
@@ -410,7 +571,10 @@ def self_test():
     a = [{"lead_id": "x1", "builder": "Acme", "project": "Oak", "lots": "10"}, {"lead_id": "x2", "builder": "Zed", "project": "Pine", "lots": ""}]
     b = [{"lead_id": "x1", "builder": "Acme", "project": "Oak", "lots": "12"}, {"lead_id": "x3", "builder": "Cato", "project": "Ash", "lots": "7"}]
     d = diff(a, b, "2026-12-18", "t")
-    assert [(c["lead_id"], c["field"], c["old"], c["new"]) for c in d] == [("x1", "lots", "10", "12"), ("x3", "(lead added)", "", "Cato | Ash"), ("x2", "(lead removed)", "Zed | Pine", "")], d
+    assert [(c["lead_id"], c["field"], c["old"], c["new"]) for c in d if c["cause"] != "column added"] == [("x1", "lots", "10", "12"), ("x3", "(lead added)", "", "Cato | Ash"), ("x2", "(lead removed)", "Zed | Pine", "")], d
+    ok += 1
+    d2 = diff([{"lead_id": "x1", "builder": "Acme"}], [{"lead_id": "x1", "builder": "Acme", "lots": "9"}], "d", "t", cols=["lead_id", "builder", "lots"], cause="table rebuilt")
+    assert [(c["lead_id"], c["field"], c["cause"]) for c in d2] == [("*", "lots", "column added")] and "1 of 1" in d2[0]["new"], d2   # one row, not one per lead
     ok += 1
     with tempfile.TemporaryDirectory() as t:   # the change log only grows; an unchanged build adds nothing
         full = lambda rs: [dict({c: "" for c in COLS}, **r) for r in rs]
@@ -452,10 +616,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--shadow", action="store_true", help="list what the switch to the Market Data table would change; write nothing else")
     ap.add_argument("--test", action="store_true")
     a = ap.parse_args()
     if a.test:
         return self_test()
+    if a.shadow:
+        import collections
+        out, n = shadow(a.date)
+        c = collections.Counter((x["column"], x["kind"]) for x in out)
+        print(f"master_leads --shadow {a.date}: {len({x['lead_id'] for x in out})} of {n} leads would change in at least one market column -> data/master-leads/shadow-diff.csv")
+        for (k, kind), v in sorted(c.items()):
+            print(f"  {k}: {kind} {v}")
+        return 0
     if a.check:
         bad = check(a.date)
         print("master_leads --check: " + ("; ".join(bad) if bad else "leads.csv equals the Project Ledger's leads and a fresh build"))
