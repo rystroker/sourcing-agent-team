@@ -112,7 +112,7 @@ def bad_leads(path):
 
 def bad_leads_md(rows, date):
     out = [f"# Bad leads sent back by reps, {date}", "",
-           f"**{len(rows)} open.** Reps press Bad lead on the Call Sheets tab (Ryan, 2026-12-18). Ryan reviews; the slot is not freed by this alone.", ""]
+           f"**{len(rows)} open.** Reps press Bad lead on the Call Sheets tab (Ryan, 2026-12-18). The morning run takes each out of the rep's Rough (scripts/bad_leads.py); Ryan reviews on the GTM tab.", ""]
     if rows:
         out += ["| Sent | Rep | Builder | Project | Reason | Note |", "|---|---|---|---|---|---|"]
         out += [f"| {str(r.get('at'))[:10]} | {r.get('rep')} | {r.get('builder')} | {r.get('project') or 'not on record'} | {r.get('reason')} | {(r.get('note') or '').replace('|', '/')} |" for r in rows]

@@ -1367,6 +1367,46 @@ def refill_section(date):
             f'{e(" · ".join(opens))}.</p><p class="note">Lift it by telling Claude "lift the refill pause".</p></section>')
 
 
+def bad_leads_section(date):
+    """Ryan, 2026-12-18 ("a"): every builder a rep sent back with the Call Sheets "Bad lead" button, for Ryan's review.
+    Pending ones are already out of the rep's Rough and held from the refill (scripts/bad_leads.py). Agree keeps it held
+    with the rep's reason; Disagree sends it back to the Allocation Pool. Each click queues a loan_requests doc (kind
+    "bad_lead_review") that the morning run reads; nothing changes in HubSpot."""
+    import bad_leads as BL
+    e = lambda v: html.escape(str(v if v is not None else ""))
+    rows = BL.statuses(BL.reports_path(date), BL.reviews_dir(date))
+    pend = [r for r in rows if r["status"] == "pending"]
+    body = "".join(
+        f'<tr data-k="{e(r["key"])}" data-at="{e(r.get("at"))}"><td>{e(str(r.get("at"))[:10])}</td><td>{e(r.get("rep"))}</td>'
+        f'<td>{e(r.get("builder"))}</td><td>{e(r.get("project") or "not on record")}</td><td><b>{e(r.get("reason"))}</b>'
+        f'{("<br><small>" + e(r.get("note")) + "</small>") if r.get("note") else ""}</td>'
+        f'<td class="bl-st">{e({"pending": "Waiting on you", "agreed": "Agreed: held", "disagreed": "Back in the Pool"}[r["status"]])}</td>'
+        f'<td><button type="button" class="k-btn k-sm" data-bl="agree">Agree</button> '
+        f'<button type="button" class="k-btn k-sm" data-bl="disagree">Disagree</button></td></tr>'
+        for r in sorted(rows, key=lambda r: (r["status"] != "pending", str(r.get("at"))), reverse=False))
+    table = (f'<div class="tw"><table><thead><tr><th>Sent</th><th>Rep</th><th>Builder</th><th>Project</th><th>Reason</th>'
+             f'<th>Status</th><th>Your call</th></tr></thead><tbody>{body}</tbody></table></div>') if rows else '<p class="note">No bad leads sent back.</p>'
+    return (f'<section class="card" id="bad-leads"><h2>Bad leads <span class="note">{len(pend)} waiting on you</span></h2>'
+            '<p class="note">Builders a rep sent back with the Bad lead button. They are already out of the rep\'s Rough, and the slot '
+            'refills next morning. <b>Agree</b>: stays held with the rep\'s reason (No date, No address and No contact come back when the '
+            'data arrives). <b>Disagree</b>: back to the Allocation Pool. Applied at the next update.</p>'
+            f'{table}<p id="bl-msg" class="note" role="status"></p>'
+            '<script>(()=>{let DB=null,UID="";const m=document.getElementById("bl-msg"),say=t=>{m.textContent=t};'
+            'const did=k=>String(k).replace(/[^A-Za-z0-9_.~:@+-]/g,"_").slice(0,200);'
+            'const sec=document.getElementById("bad-leads");'
+            'sec.addEventListener("click",ev=>{const b=ev.target.closest("button[data-bl]");if(!b)return;const tr=b.closest("tr"),v=b.dataset.bl;'
+            'if(!DB){say("Your call needs the saved store, which is not available here; tell Claude in chat instead.");return}'
+            'const at=new Date().toISOString();b.disabled=true;'
+            'DB.collection("loan_requests").doc(did("bad-lead-"+tr.dataset.k+"-"+at)).set({kind:"bad_lead_review",key:tr.dataset.k,report_at:tr.dataset.at,decision:v,at,by:UID,status:"requested"})'
+            '.then(()=>{tr.querySelector(".bl-st").textContent=v==="agree"?"Agreed: held (next update)":"Back to the Pool (next update)";say("Saved. Applied at the next update.")})'
+            '.catch(er=>say("Not saved ("+((er&&er.code)||"error")+"). Try again, or tell Claude in chat."))'
+            '.finally(()=>{b.disabled=false})});'
+            '(async()=>{try{const c=window.claude;DB=c&&c.use?await c.use("db"):null;try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}'
+            'if(DB)DB.collection("loan_requests").onSnapshot(sn=>{const w={};sn.docs.forEach(d=>{const x=d.data()||{};if(x.kind==="bad_lead_review"&&(!w[x.key]||x.at>w[x.key].at))w[x.key]=x});'
+            'sec.querySelectorAll("tr[data-k]").forEach(tr=>{const x=w[tr.dataset.k];if(x&&x.report_at===tr.dataset.at&&x.status==="requested")'
+            'tr.querySelector(".bl-st").textContent=x.decision==="agree"?"Agreed: held (next update)":"Back to the Pool (next update)"})},()=>{})}catch(_){}})()})();</script></section>')
+
+
 def rough_size_section(date):
     """Ryan, 2026-12-10: "Add the functionality to the GTM Strategist to be able to change the size of the rough". The size
     lives in rules daily_cap.hand_per_rep_per_loop; this card queues a change (db loan_requests, kind "rough_size") that the
@@ -1691,7 +1731,7 @@ def gtm_page(date):
     rel = os.path.relpath(src, ROOT)
     return (f"<style>{GTM_CSS}</style>\n"
             f'<header class="mhead"><div class="mh-l"><h1>GTM Strategist</h1><p>Ryan’s page, shared with Ron for the HubSpot Implementation list. Lists as of {e(as_of)}{"" if as_of == date else " (not refreshed today)"} ({e(rel)}).</p></div></header>\n'
-            + feedback_section(date) + rough_size_section(date) +
+            + bad_leads_section(date) + feedback_section(date) + rough_size_section(date) +
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
