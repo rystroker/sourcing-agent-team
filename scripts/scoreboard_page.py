@@ -621,7 +621,7 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-game .g-p table{width:100%;background:#111A33;border:3px solid #2A3A66;border-radius:4px;border-collapse:separate;border-spacing:0;padding:2px 14px}#s-game .g-p.lead table{border-color:#80C0FF}
 #s-game .g-p tr:last-child td{border-bottom:0}
 #s-game .g-tw{font:400 10px "Press Start 2P",monospace;color:#80C0FF;text-transform:uppercase;margin:14px 0 -6px;text-align:left;padding-left:4px}
-#s-game .g-ws span{display:block}
+#s-game .g-ws span{display:block;white-space:nowrap}#s-game .g-ws{margin-top:8px}@media(max-width:760px){#s-game .g-ws span{white-space:normal}}
 #s-game .g-art{display:block;width:100%;max-width:920px;height:auto;margin:18px auto 0;border:3px solid #2A3A66;border-radius:4px;image-rendering:pixelated}
 .dn{color:var(--k-text-2)}.at-tile.t-bad{border-left-color:var(--k-bad)}.at-tile.t-bad b{color:var(--k-bad)}.at-tile.t-warn{border-left-color:var(--k-border-2)}
 .tp-d i{background:#8A91A0!important}.at-bar i.c{background:#8A91A0}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
@@ -1003,7 +1003,7 @@ const card=(r,i)=>`<div class="g-p${i===0&&lead>0?" lead":""}">${BOX[r.tag]?`<im
 const WK1=Date.parse("2026-11-30T12:00:00"),wkn=d=>Math.round((Date.parse(d+"T12:00:00")-WK1)/(7*864e5))+1;
 /* Ryan, 2026-12-17: "Remove the Nov 23-29 box, start with the Nov 30 to Dec 6 as the Week 1. each box should represent a week" */
 const WKS=Gm.weeks.filter(w=>wkn(w.week[0])>=1);
-const tile=w=>{const nm=`Week ${wkn(w.week[0])}`,win=w.winner,sc=w.reps.map(x=>`<span>${e(x.name)}: ${x.counts.engaged} engaged · ${x.counts.submissions} submission${x.counts.submissions===1?"":"s"}</span>`).join("");   /* Ryan, 2026-12-18: "don't show the total points inside each box, show the engagements and submission totals" */
+const tile=w=>{const nm=`Week ${wkn(w.week[0])}`,win=w.winner,sc=(w.reps||[]).length?["engaged","submissions"].map(k=>`<span>${k==="engaged"?"Engaged":"Projects"}: ${w.reps.map(x=>`${e(x.name)} ${x.counts[k]}`).join(" · ")}</span>`).join(""):"";   /* Ryan, 2026-12-18: "too much copy in this small box. just show Engaged: "X" Projects: "X" - one on each line under a space below the Weekly Coin winner" */   /* Ryan, 2026-12-18: "don't show the total points inside each box, show the engagements and submission totals" */
 return `<div class="g-w ${w.status}${w.kind==="past"?" past":""}"><div class="g-wl">${nm}</div><div class="g-wd">${wd(w.week[0])} to ${wd(w.week[1])}</div>
 <div class="g-ww">${w.status==="future"?"Ready?":win==null?"no points":win==="tie"?"Tie":(w.status==="live"?"week leader: "+e(win):COIN+e(win))}</div><div class="g-ws">${w.status==="future"?"":sc}</div></div>`};
 /* Ryan, 2026-12-15: "Remove Capital Review and LOI as a counted stage for points - this is a top of funnel focus" */
