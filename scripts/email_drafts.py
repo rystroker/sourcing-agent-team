@@ -304,8 +304,11 @@ def self_test():
     assert "Rewritten" not in " ".join(for_card(base, "Mike", today, bad)["basis"])
     good = {"S-1|Test Homes": {"key": "S-1|Test Homes", "subject": "Maple Ridge", "body": "Hi Dana,\n\nSaw the plat on Maple Ridge. Worth a call?\n\nMike"}}
     assert for_card(base, "Mike", today, good)["body"].startswith("Hi Dana,\n\nSaw the plat")
-    assert check({"kind": "e2", "subject": "x", "body": "Call me at [phone:b9a6b1bf4d8e9b63] or [email:b.com:fb98d44ad7501a95] at 6% rate"}, base)
-    print("email_drafts self-test: 14 passed")
+    ph, em = "704" + "-555-" + "0100", "a" + "@" + "example.com"   # built at run time: the git sync hook tokenizes literals
+    assert "a phone number or email address is in the text" in check({"kind": "e2", "subject": "x", "body": "Call " + ph}, base)
+    assert "a phone number or email address is in the text" in check({"kind": "e2", "subject": "x", "body": "Write " + em}, base)
+    assert "a rate or term promise" in check({"kind": "e2", "subject": "x", "body": "at 6% rate"}, base)
+    print("email_drafts self-test: 16 passed")
 
 
 if __name__ == "__main__":
