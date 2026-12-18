@@ -123,6 +123,15 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 #list{background:none;border:0;border-radius:0;overflow:visible;max-height:none;position:static}
 .cs-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
 .cs-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 12px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
+/* Bad lead (Ryan, 2026-12-18 sales call: "a button we could press to say basically like send back"; then "add a bad lead button
+   just to the left of the HubSpot button") */
+.badb{font:600 14px var(--k-f-body);min-height:34px;padding:0 12px;border-radius:8px;border:1.5px solid #D92D20;background:var(--k-surface);color:#B42318;cursor:pointer}
+.badb[aria-pressed=true]{background:#FEF3F2;border-color:#B42318}.badb:focus-visible{outline:2px solid #D92D20;outline-offset:2px}
+.badbox{margin:0 0 12px;padding:10px 14px;border:1.5px solid #FDA29B;border-radius:10px;background:#FFFBFA;font:400 14px var(--k-f-body);color:var(--k-text)}
+.badbox .bq{font-weight:700;margin:0 0 8px}.bad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:560px){.bad-grid{grid-template-columns:repeat(2,1fr)}.badb{min-height:44px}}
+.badbox textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0;min-height:56px;font:400 15px var(--k-f-body);border:1px solid var(--k-border-2);border-radius:8px;padding:8px 10px;background:var(--k-surface);color:var(--k-text)}
+.bad-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bad-st{font-weight:700}.bad-st.err{color:#B42318}
 /* Suggested email (Ryan, 2026-12-18: "add a like suggested outreach email right below like log a call"; then "3 different
    choices A) detailed, B) concise and C) warm", subject and body editable, no bullet points) */
 .dbox{margin:0 0 12px;padding:8px 14px;border:1px solid var(--k-border-2);border-radius:10px;background:var(--k-surface);font:400 14px var(--k-f-body);color:var(--k-text)}
@@ -475,7 +484,7 @@ if(f==="stage"){delete d.stage_fix;d.stage_ok=v==="__right"?"Right":v==="Not ask
 else{d[f]=v;if(f==="financing"&&!KINDQ.has(v))delete d.loan_kind}edKeep();draw()},true);
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;try{const u=c.use?await c.use("user"):null;EUID=u?String((await u.me()).id||""):"";if(u&&u.can){ECAN=await u.can("data.write");if(ECAN===false)draw()}}catch(_){}
 db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={},c={};(sn.docs||[]).forEach(d=>{const x=d.data?d.data():d;if(!x)return;const ck=String(x.company_id||x.builder||"");
-if(x.kind==="call"){if(x.rep===rep)(c[ck]=c[ck]||[]).push(x)}else if((x.kind||"check")==="check"&&(x.financing||x.q1||x.q2)){const pk=ck+"|"+(x.project_ok==="Not theirs"?"*":pnorm(x.project));if(!n[pk]||String(x.at)>String(n[pk].at))n[pk]=x}});
+if(x.kind==="bad_lead"){const bk=ck+"|"+pnorm(x.project);if(!BAD[bk]||String(x.at)>String(BAD[bk].at))BAD[bk]=x}else if(x.kind==="call"){if(x.rep===rep)(c[ck]=c[ck]||[]).push(x)}else if((x.kind||"check")==="check"&&(x.financing||x.q1||x.q2)){const pk=ck+"|"+(x.project_ok==="Not theirs"?"*":pnorm(x.project));if(!n[pk]||String(x.at)>String(n[pk].at))n[pk]=x}});
 Object.values(c).forEach(a=>a.sort((p,q)=>String(q.at).localeCompare(String(p.at))));ECK=Object.assign(n,ECK);CALLS=Object.assign(c,CALLS);draw()},()=>{})}catch(_){}})();
 
 /* Ryan, 2026-12-10 (Outreach Alignment): the rep marks each PHONE call's outcome at the moment of the call ("only need
@@ -611,6 +620,34 @@ document.addEventListener("click",ev=>{const b=ev.target.closest(".callbar .cbw"
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#cbpush");if(!b||b.disabled)return;ev.stopPropagation();const r=D[cur];if(!r)return;
 b.disabled=true;if(DICT&&DICTK){try{await DICT.stop()}catch(_){}}callSave(r)},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;COPEN[k]=!COPEN[k];draw()},true);
+/* Bad lead (Ryan, 2026-12-18): the rep sends a builder back to Ryan with one reason. Saved as kind "bad_lead" in
+   engage_checks (scripts/rep_inputs.py); the morning run lists them in runs/<date>/bad-leads.md for Ryan's review. It does
+   not free the Rough slot by itself. Undo marks the row undone; nothing is deleted. Nothing goes to HubSpot. */
+let BAD={},BOPEN={},BSEL={},BNOTE={},BERR={};
+const BADR=["Too late","No address","No date","No contact","Wrong company","Not a builder","Too large","Other"];
+const bkey=r=>eckey(r)+"|"+pnorm(r.project);
+const bcur=r=>{const x=BAD[bkey(r)];return x&&!x.undone?x:null};
+function badBtn(r){if(!r)return "";const x=bcur(r),k=bkey(r);
+return `<button type="button" class="badb" id="badtog" data-k="${e(k)}" aria-pressed="${!!x}" aria-expanded="${!!BOPEN[k]}">${x?"Bad lead · sent":"Bad lead"}</button>`}
+function badBox(r){if(!r)return "";const k=bkey(r);if(!BOPEN[k])return "";const x=bcur(r);
+if(x)return `<section class="badbox" role="group" aria-label="Bad lead"><div class="bq">Sent to Ryan ${e(String(x.at).slice(0,10))}: ${e(x.reason)}</div>${x.note?`<div>${e(x.note)}</div>`:""}<div class="bad-act" style="margin-top:8px"><button type="button" class="callb" id="badundo" data-k="${e(k)}">Undo</button><button type="button" class="callb" id="badclose" data-k="${e(k)}">Close</button><span class="bad-st err" aria-live="polite">${e(BERR[k]||"")}</span></div></section>`;
+const s=BSEL[k]||"";
+return `<section class="badbox" role="group" aria-label="Bad lead"><div class="bq">Why is this a bad lead?</div><div class="bad-grid">${BADR.map(o=>`<button type="button" class="callb badr" data-k="${e(k)}" data-o="${e(o)}" aria-pressed="${s===o}">${e(o)}</button>`).join("")}</div>`
++`<textarea id="badnote" data-k="${e(k)}" placeholder="Optional: what you saw (no phone numbers or emails)" aria-label="Bad lead note">${e(BNOTE[k]||"")}</textarea>`
++`<div class="bad-act"><button type="button" class="callb" id="badsend" data-k="${e(k)}" ${s&&ECAN!==false?"":"disabled"}>Send to Ryan</button><button type="button" class="callb" id="badclose" data-k="${e(k)}">Cancel</button><span class="bad-st err" aria-live="polite">${e(BERR[k]||"")}</span></div></section>`}
+async function badSave(r,patch){const k=bkey(r);BERR[k]="";
+const doc=Object.assign({kind:"bad_lead",builder:String(r.builder||""),company_id:String(r.hsid||r.company_id||""),project:String(r.project||""),site_code:String((r.key||"").split("|")[0]||""),rep,by:EUID||"",at:new Date().toISOString()},patch);
+if(!doc.company_id)delete doc.company_id;if(!doc.site_code)delete doc.site_code;
+try{if(!EDB)throw{code:"no shared store in this view"};await EDB.collection("engage_checks").doc(rkey("bad_"+rep+"_"+eckey(r)+"_"+pnorm(r.project))).set(doc);BAD[k]=doc;return true}
+catch(err){BERR[k]="Not saved ("+((err&&err.code)||"no answer")+"). Try again, or tell Ryan.";return false}}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#badtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;BOPEN[k]=!BOPEN[k];draw()},true);
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest(".badbox .badr");if(!b)return;ev.stopPropagation();BSEL[b.dataset.k]=b.dataset.o;draw()},true);
+document.addEventListener("input",ev=>{const t=ev.target;if(t&&t.id==="badnote")BNOTE[t.dataset.k]=t.value},true);
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#badclose");if(!b)return;ev.stopPropagation();BOPEN[b.dataset.k]=false;draw()},true);
+document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#badsend");if(!b||b.disabled)return;ev.stopPropagation();const r=D[cur];if(!r)return;const k=bkey(r);b.disabled=true;
+if(await badSave(r,{reason:BSEL[k],note:scrub(BNOTE[k]||"")})){delete BSEL[k];delete BNOTE[k]}draw()},true);
+document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#badundo");if(!b)return;ev.stopPropagation();const r=D[cur],x=r&&bcur(r);if(!x)return;b.disabled=true;
+if(await badSave(r,{reason:x.reason,note:x.note||"",undone:true}))BOPEN[bkey(r)]=false;draw()},true);
 /* Suggested email (scripts/email_drafts.py), Ryan 2026-12-18: three choices, A) Detailed, B) Concise, C) Warm, toggled top
    right; subject and body editable. Edits live only until the rep switches choice; "Copy email" keeps them for that choice
    (this browser, this builder, this email step). Nothing is sent from this page. Opens collapsed, like "Log a call". */
@@ -766,7 +803,8 @@ def _swaps(logo_uri):
         ("function file(){const r=D[cur],c=r.contacts;",
          'function file(){if(!D.length){document.getElementById("file").innerHTML="<p>No builders in this Rough today.</p>";return}const r=D[cur],c=r.contacts;'),
         ("draw();\n</script>", BOOT + "draw();\n</script>"),
-        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof callBar===\"function\"?callBar(r):\"\"}${typeof draftBox===\"function\"?draftBox(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
+        ('const BH=Kit.bh(r,{rank:cur+1,rep:typeof rep!=="undefined"?rep:""});', 'const BH=Kit.bh(r,{rank:cur+1,rep:typeof rep!=="undefined"?rep:"",pre:typeof badBtn==="function"?badBtn(r):""});'),
+        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof badBox===\"function\"?badBox(r):\"\"}${typeof callBar===\"function\"?callBar(r):\"\"}${typeof draftBox===\"function\"?draftBox(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
         ('<article class="file" id="file" aria-live="polite"></article></div>',
          '<div class="rcol"><section id="sum" aria-label="The Rough"></section>'
          '<article class="file" id="file" aria-live="polite"></article></div></div>'),
