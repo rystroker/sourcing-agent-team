@@ -139,7 +139,10 @@ def build(date):
         for p_ in people.get(i, []):
             nm = " ".join(x for x in (label(p_.get("firstname")), label(p_.get("lastname"))) if x)
             ph = label(p_.get("phone")) or label(p_.get("mobilephone"))
-            ks.append({"name": nm, "title": label(p_.get("jobtitle")).lstrip("/"), "phone": ph, "email": label(p_.get("email"))})
+            # the contact's HubSpot id rides along: a Lead is associated to its company's primary contact (D-035;
+            # 2026-12-18: GFO Home and Garman Homes got Leads with no contact because the board kept no contact id)
+            ks.append({"id": (p_.get("hs_object_id") or "").strip(), "name": nm, "title": label(p_.get("jobtitle")).lstrip("/"),
+                       "phone": ph, "email": label(p_.get("email"))})
         lc = label(c.get("MAX|notes_last_contacted") or c.get("notes_last_contacted"))[:10]
         out[b] = {"hubspot_company_id": i, "hubspot_company_name": (prev.get(b) or {}).get("hubspot_company_name") or b,
                   "owner": label(c.get("hubspot_owner_id")) or "no owner", "last_outreach": lc,

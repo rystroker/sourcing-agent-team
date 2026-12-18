@@ -101,6 +101,41 @@ def board_contacts(date):
     return out
 
 
+def board_contact_ids(date):
+    """{company id: [{id, name, title, phone, email}]} from the newest board pull: the contacts HubSpot holds on each company,
+    with their HubSpot ids (pull_board_hubspot.py keeps them from 2026-12-18). A pull from before then has no ids: skipped."""
+    out = {}
+    bp = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")) if x.split(os.sep)[-3] <= date)
+    for x in bp[-1:]:
+        for b, v in json.load(open(x, encoding="utf-8")).items():
+            if not b.startswith("_") and isinstance(v, dict) and v.get("hubspot_company_id"):
+                cs = [c for c in v.get("contacts") or [] if str(c.get("id") or "").strip()]
+                if cs:
+                    out.setdefault(str(v["hubspot_company_id"]), []).extend(cs)
+    return out
+
+
+def primary_contact(contacts):
+    """The id of the contact the call sheets put first under "Who to call" (callsheet_feed.best_contacts: phone, then a
+    deliverable work email, then seniority; a general line or personal email ranks lower), or "" when none has an id."""
+    import callsheet_feed as CF
+    rows = [(str(c["id"]).strip(), {"firstname": c.get("name", ""), "jobtitle": c.get("title", ""), "phone": c.get("phone", ""),
+                                    "email": c.get("email", "")}) for c in contacts or [] if str(c.get("id") or "").strip()]
+    best = CF.best_contacts(rows, n=1) if rows else []
+    return best[0]["source"].rsplit(" ", 1)[-1] if best else ""
+
+
+def lead_contact(cid, L, board_ids_):
+    """(contact id, where it came from) for a Lead on company cid (D-035): (1) a contact our ledger wrote or linked on it,
+    (2) else the primary of the contacts HubSpot already holds on it (the newest board pull), else ("", "")."""
+    con = next((x["contact_ids"].split(",")[0] for x in L.values() if x.get("company_id") == cid and x.get("contact_ids")
+                and x.get("status") in DONE), "")
+    if con:
+        return con, "ledger"
+    con = primary_contact((board_ids_ or {}).get(cid))
+    return (con, "HubSpot board pull") if con else ("", "")
+
+
 def _n(v):
     v = (v or "").strip().lower()
     d = re.sub(r"\D", "", v)
@@ -137,7 +172,8 @@ def pending_rows(date):
             for r in rows if r.get("where") == "Needs HubSpot"}
 
 
-def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None, pool=None, loaded=None):
+def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None, pool=None, loaded=None,
+             con_ids=None):
     """-> list of op dicts (status ready / blocked / held, with why). Pure given its inputs (the self-test passes them)."""
     L = RC.ledger() if L is None else L
     cl = cl if cl is not None else {r["builder"]: r for r in RC.rd(os.path.join(ROOT, "runs", date, "call-list.csv"))}
@@ -253,12 +289,14 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
             ops.append({"op": "set_owner", "key": k + "|owner", "builder": b, "status": "ready", "why": "", "company_id": cid,
                         "owner_id": owner, "rep": rep})
     loaded = loaded_projects(date) if loaded is None else loaded
-    ops += lead_ops(loaded, L, lambda b_: company_of(b_, RC.key_of(b_), L, cl_ids, look, bids), released, owners)
+    con_ids = board_contact_ids(date) if con_ids is None else con_ids
+    ops += lead_ops(loaded, L, lambda b_: company_of(b_, RC.key_of(b_), L, cl_ids, look, bids), released, owners, con_ids)
     # D-035: a Lead is associated to its primary contact, so it waits while that builder's contact is still to be written
     # (the release runbook plans again after the contact creates)
     con_due = {o["builder"] for o in ops if o["op"] in ("create_company", "create_contact") and o["status"] == "ready"}
     for o in ops:
-        if o["op"] == "create_lead" and o["status"] == "ready" and not o.get("contact_id") and o["builder"] in con_due:
+        if o["op"] == "create_lead" and o["status"] in ("ready", "blocked") and not o.get("contact_id") and o["builder"] in con_due \
+                and not o.get("why", "").startswith(("Lead not planned", "waiting on the company")):
             o.update(status="blocked", why="after its contact is created: plan again once the contact creates are read back")
     return ops
 
@@ -381,9 +419,10 @@ def lead_props(p, today=None):
     return props
 
 
-def lead_ops(loaded, L, cid_of, released, owners):
+def lead_ops(loaded, L, cid_of, released, owners, con_ids=None):
     """create_lead for each loaded project with no Lead yet (company first: no company id -> blocked, the lead still sits in
-    the Pool); set_lead_owner when its builder is released to a rep and our Lead has no owner. Ids from the ledger only."""
+    the Pool); set_lead_owner when its builder is released to a rep and our Lead has no owner. The contact id comes from our
+    ledger, else the board pull's contacts on the company (con_ids); none -> blocked (D-035)."""
     ops = []
     for p in loaded:
         k, led = p["signal_id"], L.get(p["signal_id"])
@@ -399,11 +438,16 @@ def lead_ops(loaded, L, cid_of, released, owners):
                 ops.append({"op": "create_lead", "key": k, "builder": p["builder"], "status": "blocked",
                             "why": "waiting on the company record (Ron item 17 if it has no owner)"})
                 continue
-            con = next((x["contact_ids"].split(",")[0] for x in L.values() if x.get("company_id") == cid and x.get("contact_ids")
-                        and x.get("status") in DONE), "")
-            ops.append({"op": "create_lead", "key": k, "builder": p["builder"], "status": "ready", "why": "" if con else "no contact id on record: company only",
-                        "company_id": cid, "contact_id": con, "lead": {"properties": lead_props(p)}, "filing_basis": p.get("basis", ""),
-                        "search": {"lead_signal_id": k}})
+            con, src = lead_contact(cid, L, con_ids)
+            if not con:
+                # D-035: a Lead is associated to its company and primary contact; never company-only (GFO Home and Garman
+                # Homes, 2026-12-18, got Leads with no contact). plan_ops says "after its contact is created" when one is due.
+                ops.append({"op": "create_lead", "key": k, "builder": p["builder"], "status": "blocked", "company_id": cid,
+                            "why": "no contact on the company (D-035): the Lead waits for a contact id (our ledger or the board pull)"})
+                continue
+            ops.append({"op": "create_lead", "key": k, "builder": p["builder"], "status": "ready", "why": "",
+                        "company_id": cid, "contact_id": con, "contact_source": src, "lead": {"properties": lead_props(p)},
+                        "filing_basis": p.get("basis", ""), "search": {"lead_signal_id": k}})
             continue
         rel = released.get(RC.key_of(p["builder"]))
         owner = owners.get(rel[1]["pick"].lower(), "") if rel else ""
@@ -629,6 +673,33 @@ def self_test():
     o7 = [o for o in plan_ops("2026-12-18", L=L4, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lr) if o["op"] == "create_lead"]
     ok += [len(o7) == 2 and not any("Lead not planned" in (o.get("why") or "") for o in o7)
            and all("filing_date" not in o["lead"]["properties"] for o in o7 if o.get("lead"))]
+    # D-035 (2026-12-18, GFO Home / Garman Homes): the Lead's contact comes from our ledger, else the primary of the
+    # contacts HubSpot holds on the company (board pull, ids kept), else the Lead is blocked, never company-only
+    bc = {"900": [{"id": "301", "name": "Sal Es", "title": "New Home Sales Ambassador", "phone": "", "email": "s@kb.test"},
+                  {"id": "302", "name": "Ceo Ann", "title": "Chief Executive Officer", "phone": "919-555-0109", "email": "a@kb.test"},
+                  {"id": "", "name": "No Id", "title": "Owner", "phone": "919-555-0108", "email": "n@kb.test"}]}
+    lp1 = lp[:1]
+    o8 = [o for o in plan_ops("2026-12-18", L={}, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lp1, con_ids=bc)
+          if o["op"] == "create_lead"]
+    o9 = [o for o in plan_ops("2026-12-18", L={}, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lp1, con_ids={})
+          if o["op"] == "create_lead"]
+    o10 = [o for o in plan_ops("2026-12-18", L=L4, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lp1, con_ids=bc)
+           if o["op"] == "create_lead"]
+    o11 = [o for o in plan_ops("2026-12-18", L={}, cl={}, look=look, pk={}, board=board, paid=paid[1:2], owners={}, bids={}, loaded=lp1,
+                               con_ids={}) if o["op"] == "create_lead"]
+    import pull_board_hubspot as PB
+    tp = os.path.join(os.environ.get("TMPDIR") or "/tmp", "hs-sync-test-contacts.tsv")
+    open(tp, "w", encoding="utf-8").write("Record ID [hs_object_id]\tFirst Name [firstname]\tCompany [hs_object_id]\n55\tAnn\t900\n")
+    try:
+        tr = PB.tsv(tp)
+    finally:
+        os.remove(tp)
+    ok += [len(o8) == 1 and o8[0]["status"] == "ready" and o8[0]["contact_id"] == "302" and o8[0]["contact_source"] == "HubSpot board pull",
+           len(o9) == 1 and o9[0]["status"] == "blocked" and o9[0]["why"].startswith("no contact on the company (D-035)") and "lead" not in o9[0],
+           len(o10) == 1 and o10[0]["contact_id"] == "77" and o10[0]["contact_source"] == "ledger",
+           len(o11) == 1 and o11[0]["status"] == "blocked" and o11[0]["why"].startswith("after its contact is created"),
+           primary_contact(bc["900"][2:]) == "" and primary_contact([]) == "",
+           tr == [{"hs_object_id": "55", "firstname": "Ann", "company": "900"}]]
     # the two Projects & land rows Ryan released 2026-12-18 (release-2026-12-18T14:22:46.847Z), from that day's data
     if os.path.exists(os.path.join(ROOT, "runs", "2026-12-18", "signal-explorer.csv")):
         got = {p["id"]: p for p in loaded_projects("2026-12-18")}
