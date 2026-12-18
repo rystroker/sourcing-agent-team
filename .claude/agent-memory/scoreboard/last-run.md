@@ -36,3 +36,5 @@ Update: 2026-12-16 afternoon refresh (15:07 ET build; requested mid-day re-run, 
 Update: 2026-12-17 data-refresh re-pull (14:24 ET build; requested, not committed). Aggregates and tails from 12-14 re-pulled; B1/B4/ARM in full; all unchanged. Only stamp footers on files actually re-pulled.
 
 Update: 2026-12-17 ~15:41 ET data-refresh re-pull (requested, not committed). Aggregates, tails from 12-14, B1/B4/ARM in full; only E3 Ben week 12-14 changed (40 to 41). Pre-window B2/B3/B5/V2/V5 not re-pulled.
+
+Update: 2026-12-17 19:0x ET data-refresh step 3 (requested, not committed; build 19:09 ET). Aggregates/tails from 12-14/B4/ARM re-pulled; only EM Dec changed (Michael 38, Ben 32). ARM id list grew to 63 (3 arm ids from the 12-17 cadence-arms.csv: 62906387557, 35140590456, 62907190587).
