@@ -223,3 +223,13 @@ History: `data/master-leads/changes.csv` (append-only): `recorded_at, date, lead
 | Radar + Call List | 38 |
 | **Total** | **909** |
 
+
+## Added 2026-12-18 (Ryan: "a"): location columns, between county and lots
+
+| Column | Source | Filled (of 909) |
+|---|---|---|
+| address | the Address gate's finding in the gate run; else Keenan's sheet `address` for the site | 676 |
+| address_note | the Address gate's flag: coordinates only (85) · no house number (54) · address not at site (12) | 151 |
+| lat, lon | Keenan's sheet `lat` / `lon` for the site; else the gate's "coordinates only" pair | 468 |
+
+Address or lat/long on 762 leads; neither on 147. The table now has 24 columns.

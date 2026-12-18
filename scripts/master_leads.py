@@ -16,12 +16,12 @@ ledger, the research files); nothing is estimated or filled in. No phone or emai
   python3 -I scripts/master_leads.py --date 2026-12-18 --check   # leads.csv equals a fresh build and the ledger's count
   python3 -I scripts/master_leads.py --test
 """
-import argparse, csv, datetime as dt, glob, json, os, sys, tempfile
+import argparse, csv, datetime as dt, glob, json, os, re, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(ROOT, "data", "master-leads")
-COLS = ["lead_id", "builder", "builder_id", "project", "site_code", "market", "county", "lots", "stage", "stage_on_source",
+COLS = ["lead_id", "builder", "builder_id", "project", "site_code", "market", "county", "address", "address_note", "lat", "lon", "lots", "stage", "stage_on_source",
         "filed", "furthest_gate", "status", "status_group", "rep", "loan_check", "elementix", "web", "hubspot_company_id",
         "sources"]
 CHANGE_COLS = ["recorded_at", "date", "lead_id", "field", "old", "new", "by"]
@@ -60,6 +60,26 @@ def stage_word(raw, sheet_row=None):
     if "plat" in s:
         return "Plat recorded"
     return ""
+
+
+def location(gate_row, sheet_row):
+    """(address, note, lat, lon) on record for a lead: the Address gate's finding first (the gate run reads every source), then
+    Keenan's sheet row for the site. "" where none is on record; nothing is geocoded or filled in (Ryan, 2026-12-18, "a")."""
+    why = (((gate_row or {}).get("gates", {}).get("address", {}) or {}).get("why") or "").strip()
+    k = sheet_row or {}
+    addr, note, lat, lon = "", "", (k.get("lat") or "").strip(), (k.get("lon") or "").strip()
+    m = re.match(r"coordinates only:\s*(-?\d+\.\d+),\s*(-?\d+\.\d+)", why)
+    n = re.match(r"no house number:.*?\((.+?)(?:\s*\(no house number\))?\)\s*$", why)
+    if m:
+        lat, lon = lat or m.group(1), lon or m.group(2)
+    elif n:
+        addr, note = n.group(1).strip(), "no house number"
+    elif why and not why.lower().startswith(("no location", "n/a", "site known")) and re.match(r"\d", why):
+        addr, _, flag = why.partition(" · ")
+        note = flag.replace("FLAG ", "").strip()
+    if not addr and not note and m:
+        note = "coordinates only"
+    return addr.strip() or (k.get("address") or "").strip(), note, lat, lon
 
 
 def furthest_gate(lead, gate_row):
@@ -103,9 +123,10 @@ def build(date):
     for L in leads:
         x = table[L["row"]] if L["row"] is not None else {}
         g = G.get(L["id"])
+        addr, note, lat, lon = location(g, sheet.get(x.get("site_code") or "\0"))
         loan = ((g or {}).get("gates", {}).get("not_financed", {}) or {}).get("why", "")
         rows.append({"lead_id": L["id"], "builder": L["builder"], "builder_id": L["builder_id"], "project": L["project"],
-                     "site_code": x.get("site_code", ""), "market": (x.get("metro") or "").split(" / ")[0], "county": x.get("county", ""),
+                     "site_code": x.get("site_code", ""), "market": (x.get("metro") or "").split(" / ")[0], "county": x.get("county", ""), "address": addr, "address_note": note, "lat": lat, "lon": lon,
                      "lots": x.get("lots", ""), "stage": stage_word(x.get("stage"), sheet.get(x.get("site_code") or "\0")),
                      "stage_on_source": x.get("stage", ""), "filed": x.get("filed", ""), "furthest_gate": furthest_gate(L, g),
                      "status": L["status"], "status_group": L["group"], "rep": L["rep"],
@@ -185,6 +206,14 @@ def self_test():
     assert stage_word("Project (subdivided)", {"stage": "Lots planned or platted, no homes started", "plat_recorded_on": "2026-01-01"}) == "Plat recorded"
     assert stage_word("Project (subdivided)", {"stage": "Lots planned or platted, no homes started"}) == "Plan filed"
     assert stage_word("Builder land (not subdivided)") == "Land" and stage_word("") == "" and stage_word("Project (subdivided)") == ""
+    ok += 1
+    G = lambda w: {"gates": {"address": {"result": "pass", "why": w}}}
+    assert location(G("6528 T C JESTER BLVD, HOUSTON, TX 77091"), {"lat": "29.8", "lon": "-95.4"}) == ("6528 T C JESTER BLVD, HOUSTON, TX 77091", "", "29.8", "-95.4")
+    assert location(G("coordinates only: 35.59577, -78.18756"), None) == ("", "coordinates only", "35.59577", "-78.18756")
+    assert location(G("no house number: confirm the site with the builder (BAPTIST GROVE RD FUQUAY-VARINA, NC 27526 (no house number))"), {}) == ("BAPTIST GROVE RD FUQUAY-VARINA, NC 27526", "no house number", "", "")
+    assert location(G("no location on record (no street address or lat/long; returns when Keenan adds one)"), {}) == ("", "", "", "")
+    assert location(G("4095 MAYHILL CIR, Forsyth County, GA · FLAG address not at site: 7.5 km"), {}) == ("4095 MAYHILL CIR, Forsyth County, GA", "address not at site: 7.5 km", "", "")
+    assert location(None, {"address": "12 Oak St", "lat": "1.5", "lon": "2.5"}) == ("12 Oak St", "", "1.5", "2.5")
     ok += 1
     L = lambda **k: dict({"group": "held", "rep": "", "step": ""}, **k)
     assert furthest_gate(L(step="held: timely"), {"gates": {"entity_named": {"result": "pass"}, "timely": {"result": "held"}, "project": {"result": "held"}}}) == "Timely · held"
