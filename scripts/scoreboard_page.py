@@ -647,6 +647,9 @@ table.k-stack td:empty{display:none}}
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
 <div class="mh-r"><div class="k-seg" id="repsw" role="group" aria-label="Who"></div><div class="k-seg" id="vwsw" role="group" aria-label="View"></div></div></header>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>/* Ryan, 2026-12-18: "remove everything below "Cadence: 6 touches in 15 business days, at least 3 calls"; remove "the Rough
+   this week section"; remove "needs attention"". The renderers still run (other code reads their sections); nothing shows */
+#s-att,#s-rough,#s-act,#s-split,#s-src,#persw{display:none!important}</style>
 <section id="s-game" hidden></section>
 <section class="k-card" id="s-top" data-vw="today" hidden></section>
 <section class="k-card" id="s-goal" data-vw="today" hidden></section>
@@ -654,11 +657,11 @@ table.k-stack td:empty{display:none}}
 <section class="k-card" id="s-out" data-vw="pipeline"></section>
 <section class="k-card" id="s-rel" data-vw="relationships"></section>
 <section class="k-card" id="s-kpi" hidden></section>
-<details class="sb-det" id="s-det0" data-vw="today"><summary>Daily effort and the Rough: last 2 weeks by day, slots and late steps</summary>
+<details class="sb-det" id="s-det0" data-vw="today"><summary>Daily effort: last 2 weeks by day</summary>
 <section class="k-card" id="s-cal" hidden></section>
 <section class="k-card" id="s-rough"></section>
 </details>
-<details class="sb-det" id="s-det" data-vw="today"><summary>More detail: engagement rate, cadence, activity logged, split test</summary>
+<details class="sb-det" id="s-det" data-vw="today"><summary>More detail: engagement rate, cadence</summary>
 <div class="k-seg" id="persw" role="group" aria-label="Period for Activity logged"></div>
 <section class="k-card" id="s-eng"></section>
 <section class="k-card" id="s-cad"></section>
