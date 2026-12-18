@@ -2507,3 +2507,7 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 - Release of GFO Home (Lariat Secs) and Garman (Tupelo Junction South Ph3) stopped: the Lead plan for Projects & land rows had no filing date and the wrong track. Fixed (hubspot_sync project_filing). Garman's only plat date is an estimate; asked A hold / B write the estimate.
 - Ryan: "a HubSpot lead should be created once the lead becomes an opportunity, when it's released to the Allocation Pool".
 - Became: D-075. The Lead is written at release; an estimated date goes only in filing_to_mention "(est.)", filing_date blank.
+
+## 2026-12-18 — All Leads sort (All Leads design thread)
+- Asked: default sort of All Leads (A closest to a rep first / B urgency rank / C newest filing). Ryan: "give me sort functionality across all columns - default to the most recent filing date".
+- Became: every All Leads column sorts; default Filed newest first, est. dates by their estimate, "not on record" last (research/all-leads-design/design.md section 6).

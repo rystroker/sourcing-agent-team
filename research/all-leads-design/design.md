@@ -110,8 +110,9 @@ Every line = **fact · source · date**. Missing = "not on record" / "not run". 
 | Intel | has loan check · has Elementix · has web · has rep Quick check · none |
 | Search | builder, project, site code |
 
-**Default sort (Q1):** closest to a rep first: Ready → Needs contact/HubSpot → held at the latest gate → held at the earliest;
-inside a group, urgency rank. Click any header to re-sort.
+**Sort (Ryan, 2026-12-18, Q1):** "give me sort functionality across all columns - default to the most recent filing date".
+Every column header sorts (click again to reverse). Default: Filed, newest first; an "est." date sorts by its estimate;
+"not on record" (268 today) sorts last. Gates sorts by how far the lead got; Status by the ledger's group order.
 
 ## 7. What stays out
 
