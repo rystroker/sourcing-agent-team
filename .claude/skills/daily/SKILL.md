@@ -85,6 +85,8 @@ place on the Radar ("On Allocation" or "Stays on the Radar"). **One door (plan 2
 appends each lead's new step to `data/progress-log.csv`, the Lead journey on the GTM Strategist tab (Ryan, 2026-12-07). If the db cannot be read, say so in Blocked / flagged and load
 from the newest earlier `radar-triage.json`.
 
+**Master Leads, every morning (D-080).** After the gate engine and `pool.py`, before the app build: when Keenan's workbook changed, `python3 -I scripts/pull_workbook.py --date <today>` (Drive export); then `python3 -I scripts/market_data.py --date <today>` and `python3 -I scripts/master_leads.py --date <today>`; commit `data/market-data` and `data/master-leads` with the run.
+
 **Held research, every morning (D-076; Ryan, 2026-12-18: "a").** After `gates.py`: `python3 -I scripts/held_research_queue.py --date <today>` writes today's batches (held projects with no Elementix result yet, and builders with no web lookup; caps and order in `rules/prioritization.json` `intake.held_research`) to `runs/<today>/dryruns/held-research/`. One Builder Prioritization worker per batch follows `reference/held-research-brief.md` (read only, never a contact tool) and writes `<batch>-results.csv` beside it. Then `python3 -I scripts/held_research_merge.py --date <today>` (the only writer of the stores the gates read) and `gates.py` again, so a project the research qualifies reaches Ready the same morning. Over the cap, the rest wait for tomorrow; if Elementix does not answer, say so in Blocked / flagged.
 
 **Worker checks (full mode since 2026-12-02; Ryan, 2026-12-01: "yes").** After the specialists, the scripts and `rough.py`

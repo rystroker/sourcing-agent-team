@@ -1,0 +1,753 @@
+lead_id,builder,project,status,market_id,column,now,from_market_data,kind
+L-000001,Almont Homes,Sierra Lake,Held: 3 Project,S-13117-00016|Almont Homes|Sierra Lake,address,"4095 MAYHILL CIR, Forsyth County, GA",3710 RENWOOD CT,changes
+L-000001,Almont Homes,Sierra Lake,Held: 3 Project,S-13117-00016|Almont Homes|Sierra Lake,filed,2026-09-01,2018-03-29,changes
+L-000003,Bowen & Bowen Homebuilders,River Manor,Held: 1 Timely,S-13117-00019|Bowen & Bowen Homebuilders|River Manor,county,,Forsyth,gains a value
+L-000004,David Patterson Homes,Aspen Grove,Held: 1 Timely,S-13117-00104|David Patterson Homes|Aspen Grove,filed,,2025-10-02,gains a value
+L-000005,David Patterson Homes,Creekside Overlook,Held: 1 Timely,S-13117-00099|David Patterson Homes|Creekside Overlook,county,,Forsyth,gains a value
+L-000010,EA Homes,Heirloom,Held: 1 Timely,S-13117-00014|EA Homes|Heirloom,county,,Forsyth,gains a value
+L-000018,Hoff Homes,Shady Shores,Held: 1 Timely,S-13117-00001|Hoff Homes|Shady Shores,county,,Forsyth,gains a value
+L-000019,JW Collection,Laurel View,Held: 3 Project,S-13117-00206|JW Collection|Laurel View,address,"MATHIS AIRPORT PKWY, Forsyth County, GA",3415 VERMILLION VIEW,changes
+L-000019,JW Collection,Laurel View,Held: 3 Project,S-13117-00206|JW Collection|Laurel View,filed,2026-08-13,2025-01-28,changes
+L-000020,KM Homes,Glory Meadows,Held: 1 Timely,S-13117-00140|KM Homes|Glory Meadows,county,,Forsyth,gains a value
+L-000021,KM Homes,Vanns Tavern,With a rep before (rep has left),pi:1449792,address,,"8930 CYPRESS OAKS PL, Forsyth County, GA",gains a value
+L-000022,Paran Homes,Westbrook Lake,With Mike now,pi:1449358,address,,"5150 STATEN LN, Forsyth County, GA",gains a value
+L-000023,Patrick Malloy Communities,Broadhollow,Held: 1 Timely,S-13117-00181|Patrick Malloy Communities|Broadhollow,county,,Forsyth,gains a value
+L-000024,Peachland Homes,Manor Golf Course & Country Club,Held: 1 Timely,S-13117-00114|Peachland Homes|Manor Golf Course & Country Club,county,,Forsyth,gains a value
+L-000028,Rivermont Homes,Julian Ridge,Held: 1 Timely,S-13117-00096|Rivermont Homes|Julian Ridge,county,,Forsyth,gains a value
+L-000029,Ronnie Rock LLC,Timber Rock Manor,Held: 1 Timely,S-13117-00225|Ronnie Rock LLC|Timber Rock Manor,county,,Forsyth,gains a value
+L-000033,Patrick Malloy Communities,,Held: 3 Project,pi:1456659,address,"HUBERT MARTIN RD, Forsyth County, GA","HUBERT MARTIN RD, Forsyth County, GA (no house number)",changes
+L-000033,Patrick Malloy Communities,,Held: 3 Project,pi:1456659,filed,2026-11-10,2026-09-15,changes
+L-000034,Bowen & Bowen Homebuilders,,Held: 2 Homebuilder,pi:1449466,filed,2026-11-10,2026-07-07,changes
+L-000035,Southwyck Homes,Vickery,Held: 1 Timely,S-13117-00008|Southwyck Homes|Vickery,filed,,2025-05-07,gains a value
+L-000038,Streetman Homes,Parc At Post Road,Held: 1 Timely,S-13117-00223|Streetman Homes|Parc At Post Road,county,,Forsyth,gains a value
+L-000039,Suwanee Preserve,Suwanee Preserves,Held: 1 Timely,S-13117-00185|Suwanee Preserve|Suwanee Preserves,county,,Forsyth,gains a value
+L-000040,United Family Homes,Bethelview Manor,Held: 1 Timely,S-13117-00213|United Family Homes|Bethelview Manor,county,,Forsyth,gains a value
+L-000041,Waterford Homes,Arden On Lanier,Held: 1 Timely,S-13117-00062|Waterford Homes|Arden On Lanier,county,,Forsyth,gains a value
+L-000043,WD Thomas Homes,Wild Rose,Held: 1 Timely,S-13117-00026|WD Thomas Homes|Wild Rose,filed,,2025-05-30,gains a value
+L-000045,Baccus Jackson Custom Builders,Villas At Cimarron Hills Pud,Held: 1 Timely,S-48491-00348|Baccus Jackson Custom Builders|Villas At Cimarron Hills Pud,county,,Williamson,gains a value
+L-000045,Baccus Jackson Custom Builders,Villas At Cimarron Hills Pud,Held: 1 Timely,S-48491-00348|Baccus Jackson Custom Builders|Villas At Cimarron Hills Pud,address,"150 OAK GROVE CV, GEORGETOWN, TX  78628","150 OAK GROVE CV, GEORGETOWN, TX 78628",same when case and spaces are ignored
+L-000046,Blackburn Group Llc,Heights At San Gabriel Condos,Held: 1 Timely,S-48491-00328|Blackburn Group Llc|Heights At San Gabriel Condos,county,,Williamson,gains a value
+L-000046,Blackburn Group Llc,Heights At San Gabriel Condos,Held: 1 Timely,S-48491-00328|Blackburn Group Llc|Heights At San Gabriel Condos,address,"5900 WHISPER CREEK DR, UNIT #1, GEORGETOWN, TX  78628","5900 WHISPER CREEK DR, UNIT #1, GEORGETOWN, TX 78628",same when case and spaces are ignored
+L-000047,Caledonia Builders,Northfork,Held: 1 Timely,S-48491-00121|Caledonia Builders|Northfork,county,,Williamson,gains a value
+L-000047,Caledonia Builders,Northfork,Held: 1 Timely,S-48491-00121|Caledonia Builders|Northfork,address,"104 HAMILTON BR, LIBERTY HILL, TX  78642","104 HAMILTON BR, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000048,Clark Wilson Builder,Siena South,Held: 1 Timely,S-48491-00283|Clark Wilson Builder|Siena South,county,,Williamson,gains a value
+L-000048,Clark Wilson Builder,Siena South,Held: 1 Timely,S-48491-00283|Clark Wilson Builder|Siena South,address,"5301 OVILE ST, ROUND ROCK, TX  78665","5301 OVILE ST, ROUND ROCK, TX 78665",same when case and spaces are ignored
+L-000049,EHT OF TEXAS,Parmer Ranch,Held: 1 Timely,S-48491-00047|EHT OF TEXAS|Parmer Ranch,address,"100 CHARRO CT, GEORGETOWN, TX  78633","100 CHARRO CT, GEORGETOWN, TX 78633",same when case and spaces are ignored
+L-000049,EHT OF TEXAS,Parmer Ranch,Held: 1 Timely,S-48491-00047|EHT OF TEXAS|Parmer Ranch,filed,,2022-10-28,gains a value
+L-000050,EHT OF TEXAS,Santa Rita Ranch,Held: 1 Timely,S-48491-00001|EHT OF TEXAS|Santa Rita Ranch,address,"100 LOTTI LN, LIBERTY HILL, TX  78642","100 LOTTI LN, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000050,EHT OF TEXAS,Santa Rita Ranch,Held: 1 Timely,S-48491-00001|EHT OF TEXAS|Santa Rita Ranch,filed,,2024-12-06,gains a value
+L-000051,GFO Home,Danielle'S Trace,Held: 1 Timely,S-48491-00097|GFO Home|Danielle'S Trace,county,,Williamson,gains a value
+L-000051,GFO Home,Danielle'S Trace,Held: 1 Timely,S-48491-00097|GFO Home|Danielle'S Trace,address,"1101 DOELLING DR, FLORENCE, TX  76527","1101 DOELLING DR, FLORENCE, TX 76527",same when case and spaces are ignored
+L-000052,GFO Home,Lariat,Held: 1 Timely,S-48491-00032|GFO Home|Lariat,address,"104 JACKSON RD, LIBERTY HILL, TX  78642","104 JACKSON RD, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000052,GFO Home,Lariat,Held: 1 Timely,S-48491-00032|GFO Home|Lariat,filed,,2025-02-11,gains a value
+L-000053,GFO Home,Lariat Secs,In the Pool,S-48491-00134|GFO Home|Lariat Secs,address,"108 UPHILL DR, LIBERTY HILL, TX  78642","108 UPHILL DR, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000053,GFO Home,Lariat Secs,In the Pool,S-48491-00134|GFO Home|Lariat Secs,filed,,2026-09-29,gains a value
+L-000054,GFO Home,Saddleback At Santa Rita Ranch,Held: 1 Timely,S-48491-00076|GFO Home|Saddleback At Santa Rita Ranch,address,"100 LILLY WAY, LIBERTY HILL, TX  78642","100 LILLY WAY, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000054,GFO Home,Saddleback At Santa Rita Ranch,Held: 1 Timely,S-48491-00076|GFO Home|Saddleback At Santa Rita Ranch,filed,,2024-03-21,gains a value
+L-000055,JHJ DREAM HOMES OF TEXAS LP dba GRAND ENDEAVOR HOMES,Villa Torre,Held: 1 Timely,S-48491-00229|JHJ DREAM HOMES OF TEXAS LP dba GRAND ENDEAVOR HOMES|Villa Torre,county,,Williamson,gains a value
+L-000055,JHJ DREAM HOMES OF TEXAS LP dba GRAND ENDEAVOR HOMES,Villa Torre,Held: 1 Timely,S-48491-00229|JHJ DREAM HOMES OF TEXAS LP dba GRAND ENDEAVOR HOMES|Villa Torre,address,"100 SANDIA TRL, GEORGETOWN, TX  78633","100 SANDIA TRL, GEORGETOWN, TX 78633",same when case and spaces are ignored
+L-000056,Jimmy Jacobs Homes,Tesoro,Held: 1 Timely,S-48491-00113|Jimmy Jacobs Homes|Tesoro,county,,Williamson,gains a value
+L-000056,Jimmy Jacobs Homes,Tesoro,Held: 1 Timely,S-48491-00113|Jimmy Jacobs Homes|Tesoro,address,"105 DIAMANTES DR, LIBERTY HILL, TX  78642","105 DIAMANTES DR, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000058,MileStone Community Builders,Sauls Ranch East,Held: 1 Timely,S-48491-00169|MileStone Community Builders|Sauls Ranch East,county,,Williamson,gains a value
+L-000058,MileStone Community Builders,Sauls Ranch East,Held: 1 Timely,S-48491-00169|MileStone Community Builders|Sauls Ranch East,address,"1024 SONATA PL, ROUND ROCK, TX  78681","1024 SONATA PL, ROUND ROCK, TX 78681",same when case and spaces are ignored
+L-000059,Pacesetter Homes,Saddlecreek Condo,Held: 1 Timely,S-48491-00334|Pacesetter Homes|Saddlecreek Condo,county,,Williamson,gains a value
+L-000059,Pacesetter Homes,Saddlecreek Condo,Held: 1 Timely,S-48491-00334|Pacesetter Homes|Saddlecreek Condo,address,"100 FURLONG DR, GEORGETOWN, TX  78626","100 FURLONG DR, GEORGETOWN, TX 78626",same when case and spaces are ignored
+L-000061,PHAU ELDORADO 333 LLC,Eldorado Liberty Hill,Held: 1 Timely,S-48491-00188|PHAU ELDORADO 333 LLC|Eldorado Liberty Hill,address,"100 ENSBERG LN, LIBERTY HILL, TX  78642","100 ENSBERG LN, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000061,PHAU ELDORADO 333 LLC,Eldorado Liberty Hill,Held: 1 Timely,S-48491-00188|PHAU ELDORADO 333 LLC|Eldorado Liberty Hill,filed,,2025-07-16,gains a value
+L-000063,Reese & Katie Phillips (Phillips Realty),Dawsons Crossing,Held: 2 Homebuilder,pi:11731102,address,"COUNTY ROAD 330, GRANGER, TX 76530","COUNTY ROAD 330, GRANGER, TX 76530 (no house number)",changes
+L-000064,ROC Homes,Ridge At Cross Creek,Held: 1 Timely,S-48491-00103|ROC Homes|Ridge At Cross Creek,county,,Williamson,gains a value
+L-000064,ROC Homes,Ridge At Cross Creek,Held: 1 Timely,S-48491-00103|ROC Homes|Ridge At Cross Creek,address,"128 LAZY CREEK DR, GEORGETOWN, TX  78628","128 LAZY CREEK DR, GEORGETOWN, TX 78628",same when case and spaces are ignored
+L-000065,"Santa Rita KC, LLC",Santa Rita Ranch,Held: 1 Timely,"S-48491-00001|Santa Rita KC, LLC|Santa Rita Ranch",address,"100 REATA RIDGE LOOP, LIBERTY HILL, TX  78642","100 REATA RIDGE LOOP, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000065,"Santa Rita KC, LLC",Santa Rita Ranch,Held: 1 Timely,"S-48491-00001|Santa Rita KC, LLC|Santa Rita Ranch",filed,,2025-07-01,gains a value
+L-000067,Scott Felder Homes,East View Terrace,Held: 1 Timely,S-48491-00259|Scott Felder Homes|East View Terrace,county,,Williamson,gains a value
+L-000067,Scott Felder Homes,East View Terrace,Held: 1 Timely,S-48491-00259|Scott Felder Homes|East View Terrace,address,"100 CARLSBAD CT, GEORGETOWN, TX  78626","100 CARLSBAD CT, GEORGETOWN, TX 78626",same when case and spaces are ignored
+L-000068,Scott Felder Homes,Riverstone,Held: 1 Timely,S-48491-00131|Scott Felder Homes|Riverstone,address,"1000 BREEZY LEAF WAY, GEROGETOWN, TX  78628","1000 BREEZY LEAF WAY, GEROGETOWN, TX 78628",same when case and spaces are ignored
+L-000068,Scott Felder Homes,Riverstone,Held: 1 Timely,S-48491-00131|Scott Felder Homes|Riverstone,filed,,2024-04-18,gains a value
+L-000069,Scott Felder Homes,Santa Rita Ranch,Held: 1 Timely,S-48491-00001|Scott Felder Homes|Santa Rita Ranch,address,"100 ALICANTE LN, LIBERTY HILL, TX  78642","100 ALICANTE LN, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000069,Scott Felder Homes,Santa Rita Ranch,Held: 1 Timely,S-48491-00001|Scott Felder Homes|Santa Rita Ranch,filed,,2015-03-11,gains a value
+L-000070,Sitterle Homes,CIMARRON HILLS,Held: Address,S-48491-00021|Sitterle Homes|Cimarron Hills,project,CIMARRON HILLS,Cimarron Hills,same when case and spaces are ignored
+L-000070,Sitterle Homes,CIMARRON HILLS,Held: Address,S-48491-00021|Sitterle Homes|Cimarron Hills,address,,"101 GRAND OAKS LN, GEORGETOWN, TX 78628",gains a value
+L-000070,Sitterle Homes,CIMARRON HILLS,Held: Address,S-48491-00021|Sitterle Homes|Cimarron Hills,lat,,30.6409171,gains a value
+L-000070,Sitterle Homes,CIMARRON HILLS,Held: Address,S-48491-00021|Sitterle Homes|Cimarron Hills,lon,,-97.7903758,gains a value
+L-000070,Sitterle Homes,CIMARRON HILLS,Held: Address,S-48491-00021|Sitterle Homes|Cimarron Hills,lots,,75,gains a value
+L-000070,Sitterle Homes,CIMARRON HILLS,Held: Address,S-48491-00021|Sitterle Homes|Cimarron Hills,filed,,2025-12-19,gains a value
+L-000071,Sitterle Homes,Cottages At Parmer Ranch Condo,Held: 1 Timely,S-48491-00313|Sitterle Homes|Cottages At Parmer Ranch Condo,county,,Williamson,gains a value
+L-000071,Sitterle Homes,Cottages At Parmer Ranch Condo,Held: 1 Timely,S-48491-00313|Sitterle Homes|Cottages At Parmer Ranch Condo,address,"100 COTTAGE TRAIL DR, UNIT #76, GEORGETOWN, TX  78628","100 COTTAGE TRAIL DR, UNIT #76, GEORGETOWN, TX 78628",same when case and spaces are ignored
+L-000072,Sitterle Homes,Parmer Ranch,Held: 1 Timely,S-48491-00047|Sitterle Homes|Parmer Ranch,address,"100 OLD EAGLE RD, GEORGETOWN, TX  78633","100 OLD EAGLE RD, GEORGETOWN, TX 78633",same when case and spaces are ignored
+L-000072,Sitterle Homes,Parmer Ranch,Held: 1 Timely,S-48491-00047|Sitterle Homes|Parmer Ranch,filed,,2022-07-29,gains a value
+L-000073,Sitterle Homes,Santa Rita Ranch,Held: 1 Timely,S-48491-00001|Sitterle Homes|Santa Rita Ranch,address,"100 CIVITA RD, LIBERTY HILL, TX  78642","100 CIVITA RD, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000073,Sitterle Homes,Santa Rita Ranch,Held: 1 Timely,S-48491-00001|Sitterle Homes|Santa Rita Ranch,filed,,2018-09-21,gains a value
+L-000074,Stylecraft,Rancho San Gabriel,Held: 1 Timely,S-48491-00129|Stylecraft|Rancho San Gabriel,county,,Williamson,gains a value
+L-000074,Stylecraft,Rancho San Gabriel,Held: 1 Timely,S-48491-00129|Stylecraft|Rancho San Gabriel,address,"101 HECTOR LOOP, GEORGETOWN, TX  78626","101 HECTOR LOOP, GEORGETOWN, TX 78626",same when case and spaces are ignored
+L-000075,"Tshh, LLC",Lidell Walker,Held: 1 Timely,"S-48491-00106|Tshh, LLC|Lidell Walker",county,,Williamson,gains a value
+L-000075,"Tshh, LLC",Lidell Walker,Held: 1 Timely,"S-48491-00106|Tshh, LLC|Lidell Walker",address,"100 DIVISADERO DR, HUTTO, TX  78634","100 DIVISADERO DR, HUTTO, TX 78634",same when case and spaces are ignored
+L-000076,Turnstyle Homes LLC,VILLAS AT COTTONWOOD TRAIL,Held: 2 Homebuilder,pi:11528909,address,"MAGER LN, HUTTO, TX 78634","MAGER LN, HUTTO, TX 78634 (no house number)",changes
+L-000077,VALE BUILDING GROUP INC,Daniels Mountain,Held: 1 Timely,S-48491-00167|VALE BUILDING GROUP INC|Daniels Mountain,county,,Williamson,gains a value
+L-000077,VALE BUILDING GROUP INC,Daniels Mountain,Held: 1 Timely,S-48491-00167|VALE BUILDING GROUP INC|Daniels Mountain,address,"1116 MOUNTAIN POND RD, GEORGETOWN, TX  78633","1116 MOUNTAIN POND RD, GEORGETOWN, TX 78633",same when case and spaces are ignored
+L-000079,"WHITESTONE CIVIL CONSTRUCTION, LLC",BERRY CREEK CROSSING,Held: 2 Homebuilder,pi:11528887,address,"near N IH 35, GEORGETOWN, TX 78626","near N IH 35, GEORGETOWN, TX 78626 (no house number)",changes
+L-000083,,Adeline Single Family,Held: Company named,pi:1650762,address,,no address on record (see source link),gains a value
+L-000084,,Alverton Subdivision,Held: Company named,pi:1650786,address,,no address on record (see source link),gains a value
+L-000085,,Axial Northgate,Held: Company named,pi:2711111,address,"CHURCH ST, Mecklenburg County, NC","CHURCH ST, Mecklenburg County, NC (no house number)",changes
+L-000087,,Carmel Road SF,Held: Company named,pi:1651422,address,,no address on record (see source link),gains a value
+L-000088,,COUNTRYWOODS MOBILE HOME PARK,Held: Company named,pi:1650709,address,,no address on record (see source link),gains a value
+L-000095,,McCarron Woods Subdivision,Held: Company named,pi:1650641,address,,no address on record (see source link),gains a value
+L-000100,,Neal Road Residential,Held: Company named,pi:1651428,address,,no address on record (see source link),gains a value
+L-000102,,Olivia Catherine Way Site (Farmington),Held: Company named,pi:1651424,address,,no address on record (see source link),gains a value
+L-000103,,Olympia & Wright at Moores Chapel,Held: Company named,pi:1649971,address,"OLD MOORES CHAPEL RD CHARLOTTE, NC","OLD MOORES CHAPEL RD CHARLOTTE, NC (no house number)",changes
+L-000105,,Oxbow 2,Held: Company named,pi:1650689,address,,no address on record (see source link),gains a value
+L-000112,,Sunset Meadows RTAP,Held: Company named,pi:1650763,address,,no address on record (see source link),gains a value
+L-000113,,University East Towns,Held: Company named,pi:1651431,address,,no address on record (see source link),gains a value
+L-000117,Accent Homes,TUCKASEEGEE TOWNS,Held: 1 Timely,S-37119-00635|Accent Homes|TUCKASEEGEE TOWNS,county,,Mecklenburg,gains a value
+L-000120,Ashland Custom Homes,MATTHEWS,Held: Address,land:Mecklenburg:22706131|Ashland Custom Homes,lat,,35.1022396,gains a value
+L-000120,Ashland Custom Homes,MATTHEWS,Held: Address,land:Mecklenburg:22706131|Ashland Custom Homes,lon,,-80.7570687,gains a value
+L-000120,Ashland Custom Homes,MATTHEWS,Held: Address,land:Mecklenburg:22706131|Ashland Custom Homes,filed,,2025-05-09,gains a value
+L-000122,Avencia Homes,Riverwalk,Held: 1 Timely,S-45091-00094|Avencia Homes|Riverwalk,county,,York,gains a value
+L-000124,Beechwood Organization (Beechwood Homes),Broadmoor,Held: 1 Timely,S-37179-00038|Beechwood Organization (Beechwood Homes)|Broadmoor,county,,Union,gains a value
+L-000125,BELMONT RESERVE LLC,Belmont Reserve,Held: 1 Timely,S-37071-00123|BELMONT RESERVE LLC|Belmont Reserve,county,,Gaston,gains a value
+L-000126,BELMONT RESIDENTIAL LLC,Belmont Village,Held: 1 Timely,S-37071-00140|BELMONT RESIDENTIAL LLC|Belmont Village,county,,Gaston,gains a value
+L-000127,Beverly Homes,Allston,Held: 1 Timely,S-45091-00251|Beverly Homes|Allston,county,,York,gains a value
+L-000128,BirdCo inc,Smallwood Seversville And Biddleville infill,Held: 1 Timely,S-37119-05241|BirdCo inc|Smallwood Seversville And Biddleville infill,filed,,2025-12-20,gains a value
+L-000129,Blackburn Group Llc,Hambright Junction,With a rep before (rep not on record),pi:1666554,address,,"near 11601 HAMBRIGHT RD HUNTERSVILLE, NC",gains a value
+L-000130,Blue Heel Homes,Dove Creek at Cornelius (Formerly Old Statesville Residential),With Ben now,pi:2714007; pi:2716536,address,,"19335 S MAIN ST CORNELIUS, NC",gains a value
+L-000131,Blue Heel Homes,Summers Walk Phase 6D (Sub-Infra/BMP),With Ben now,pi:1667867,address,,"near 16408 LEAVITT LN DAVIDSON, NC",gains a value
+L-000132,Broadstreet Homes,Abbington,Held: 1 Timely,S-37025-00003|Broadstreet Homes|Abbington,county,,Cabarrus,gains a value
+L-000133,Brookline Homes,Woodsdale Pl Se,Held: 1 Timely,S-37025-00165|Brookline Homes|Woodsdale Pl Se,county,,Cabarrus,gains a value
+L-000135,CANNON VILLAGE TMT LP,Cannon Village,Held: 1 Timely,S-45091-00103|CANNON VILLAGE TMT LP|Cannon Village,county,,York,gains a value
+L-000138,Carolina Elite Builders,LABORATORY RD,Held: Address,land:Lincoln:3622886967|Carolina Elite Builders,address,,LABORATORY RD,gains a value
+L-000138,Carolina Elite Builders,LABORATORY RD,Held: Address,land:Lincoln:3622886967|Carolina Elite Builders,lat,,35.4577056,gains a value
+L-000138,Carolina Elite Builders,LABORATORY RD,Held: Address,land:Lincoln:3622886967|Carolina Elite Builders,lon,,-81.2542664,gains a value
+L-000138,Carolina Elite Builders,LABORATORY RD,Held: Address,land:Lincoln:3622886967|Carolina Elite Builders,filed,,2024-07-24,gains a value
+L-000140,Carolina Elite Builders,Southwest Dallas 2D,Held: Address,land:Gaston:313328|Carolina Elite Builders,address,,2430 PUETTS CHAPEL RD,gains a value
+L-000140,Carolina Elite Builders,Southwest Dallas 2D,Held: Address,land:Gaston:313328|Carolina Elite Builders,lat,,35.3280639,gains a value
+L-000140,Carolina Elite Builders,Southwest Dallas 2D,Held: Address,land:Gaston:313328|Carolina Elite Builders,lon,,-81.2481765,gains a value
+L-000143,Classica Homes,ENCLAVE AT CARRINGTON,Held: 1 Timely,S-37119-00598|Classica Homes|ENCLAVE AT CARRINGTON,county,,Mecklenburg,gains a value
+L-000144,Classica Homes,ENCLAVE AT MCKEE,Held: 1 Timely,S-37119-00634|Classica Homes|ENCLAVE AT MCKEE,filed,,2026-02-11,gains a value
+L-000145,Classica Homes,Matthews,Held: 1 Timely,S-37119-01256|Classica Homes|Matthews,filed,,2026-01-24,gains a value
+L-000146,Classica Homes,McLean South Shore Lot # 36,With Ben now,pi:4929277,address,,"1202 GREAT EGRET DR, York County, SC",gains a value
+L-000147,Classica Homes,Mclean-South Shore,Held: 1 Timely,S-45091-00056|Classica Homes|Mclean-South Shore,filed,,2025-09-30,gains a value
+L-000149,Copper Builders,DAVIDSON WOODS,Held: 1 Timely,S-37119-00140|Copper Builders|DAVIDSON WOODS,filed,,2025-08-22,gains a value
+L-000150,Copper Builders,Lynnwood Drive Townhomes,With Ben now,pi:1676551,address,,"near 2031 LYNNWOOD DR CHARLOTTE, NC",gains a value
+L-000151,Coworkers inc,NORMAN PARK,Held: 1 Timely,S-37119-00052|Coworkers inc|NORMAN PARK,county,,Mecklenburg,gains a value
+L-000155,Dorton Street Towns LLC,TRAILHEAD TOWNHOMES,Held: 1 Timely,S-37119-00957|Dorton Street Towns LLC|TRAILHEAD TOWNHOMES,county,,Mecklenburg,gains a value
+L-000157,DreamKey Partners (nonprofit),Newell Townhomes,Held: Address,pi:1651123,address,,no address on record (see source link),gains a value
+L-000159,EL & TAYLORS LLC,N. York Street,Held: 1 Timely,S-37071-00036|EL & TAYLORS LLC|N. York Street,county,,Gaston,gains a value
+L-000160,Empire Communities (Empire Homes) / SouthCraft,ABERSHIRE SUBDIVISION,Held: 1 Timely,S-37119-00311|Empire Communities (Empire Homes) / SouthCraft|ABERSHIRE SUBDIVISION,county,,Mecklenburg,gains a value
+L-000161,Essex Homes,Grantham,Held: 1 Timely,S-37025-00012|Essex Homes|Grantham,county,,Cabarrus,gains a value
+L-000162,Evans Coghill Homes  II,Overlake,Held: 1 Timely,S-37071-00024|Evans Coghill Homes II|Overlake,county,,Gaston,gains a value
+L-000165,Four South Group,Handsmill On Lake Wylie,Held: 1 Timely,S-45091-00018|Four South Group|Handsmill On Lake Wylie,county,,York,gains a value
+L-000166,Four South Group,Shepherds Trace,Held: 1 Timely,S-45091-00024|Four South Group|Shepherds Trace,filed,,2026-06-23,gains a value
+L-000169,GBM Land & Construction LLC,Reid Road Lots # 1-3,Held: 2 Homebuilder,pi:4934392,address,"REID RD, York County, SC","REID RD, York County, SC (no house number)",changes
+L-000170,Grand living Homes,PLAT 16-178,Held: Address,land:York:7280000007|Grand living Homes,address,,273 OSBORNE FARM RD,gains a value
+L-000170,Grand living Homes,PLAT 16-178,Held: Address,land:York:7280000007|Grand living Homes,lat,,35.0554387,gains a value
+L-000170,Grand living Homes,PLAT 16-178,Held: Address,land:York:7280000007|Grand living Homes,lon,,-80.9228212,gains a value
+L-000170,Grand living Homes,PLAT 16-178,Held: Address,land:York:7280000007|Grand living Homes,filed,,2022-05-04,gains a value
+L-000171,Grand living Homes,The Bluffs At Wesley Chapel,Held: 1 Timely,S-37179-00118|Grand living Homes|The Bluffs At Wesley Chapel,county,,Union,gains a value
+L-000172,Grandfather Homes,Wiechers Divison,With Mike now,pi:1675216,address,,"3004 MAPLE WAY DR, Mecklenburg County, NC",gains a value
+L-000173,Graywood Companies,Beckenham,Held: 1 Timely,S-37025-00090|Graywood Companies|Beckenham,county,,Cabarrus,gains a value
+L-000174,Greybrook Homes,Harbor Watch,Held: 1 Timely,S-37097-00006|Greybrook Homes|Harbor Watch,county,,Iredell,gains a value
+L-000175,Greybrook Homes,Shepherds Trace,Held: 1 Timely,S-45091-00024|Greybrook Homes|Shepherds Trace,filed,,2023-01-17,gains a value
+L-000176,H & H Homes,Arborwoods,Held: 1 Timely,S-37179-00204|H & H Homes|Arborwoods,county,,Union,gains a value
+L-000178,Homegrown Outdoor Services LLC,2470000054 Gillespie - Invitation Lane,Held: 2 Homebuilder,pi:4934505,address,"SIERRA RD, York County, SC","SIERRA RD, York County, SC (no house number)",changes
+L-000179,Homes by Christopher,Stonecrest Meadows,Held: 1 Timely,S-45091-00059|Homes by Christopher|Stonecrest Meadows,county,,York,gains a value
+L-000181,HOMES OF CHARLOTTE LLC,Allen Mills,Held: 1 Timely,S-37025-00004|HOMES OF CHARLOTTE LLC|Allen Mills,county,,Cabarrus,gains a value
+L-000182,John R. McCormick Contracting,The Greens,Held: 1 Timely,S-37097-00188|John R. McCormick Contracting|The Greens,county,,Iredell,gains a value
+L-000183,Jones Homes Usa,Heritage At Marvin,Held: 1 Timely,S-37179-00114|Jones Homes Usa|Heritage At Marvin,county,,Union,gains a value
+L-000187,KD RAYNA CHARLOTTE LLC,RAYNA ESTATES TOWNHOMES,Held: 1 Timely,S-37119-00599|KD RAYNA CHARLOTTE LLC|RAYNA ESTATES TOWNHOMES,county,,Mecklenburg,gains a value
+L-000188,Kenson Homes,Carson Creek,Held: 1 Timely,S-37097-00098|Kenson Homes|Carson Creek,county,,Iredell,gains a value
+L-000189,Key Builders Inc,Ridge View Acres,Held: 1 Timely,S-37109-00062|Key Builders Inc|Ridge View Acres,county,,Lincoln,gains a value
+L-000190,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),Needs HubSpot,pi:1674735,address,,no address on record (see source link),gains a value
+L-000191,Kingswood Custom Homes / Nest Homes (site builders),Jonathan Basnett,With a rep before (rep not on record),pi:1674958,address,,"near 17019 BELLE ISLE DR CORNELIUS, NC",gains a value
+L-000192,Knotts Builders,Bailey'S Farm,Held: 1 Timely,S-37071-00051|Knotts Builders|Bailey'S Farm,filed,,2026-07-07,gains a value
+L-000193,Knotts Builders,MONTAGE,Held: 1 Timely,S-37119-00037|Knotts Builders|MONTAGE,county,,Mecklenburg,gains a value
+L-000196,likely Northwood Ravin,Greenway Gartens,Held: Company named,pi:1674739,address,,no address on record (see source link),gains a value
+L-000197,Linnane Homes,THE VINEYARDS AT CHEVAL/SIENA,Held: 1 Timely,S-37119-00076|Linnane Homes|THE VINEYARDS AT CHEVAL/SIENA,filed,,2026-09-28,gains a value
+L-000198,Linnane Homes,Twin Lakes - Non-Lake Front,Held: 1 Timely,S-37179-00044|Linnane Homes|Twin Lakes - Non-Lake Front,county,,Union,gains a value
+L-000200,LNR AIV LLC,Elizabeth,Held: 1 Timely,S-45091-00019|LNR AIV LLC|Elizabeth,county,,York,gains a value
+L-000201,Madison Simmons Homes,Eagle Park,Held: 1 Timely,S-37071-00055|Madison Simmons Homes|Eagle Park,county,,Gaston,gains a value
+L-000203,Marley Homes Construction,Village At Parkside,Held: 1 Timely,S-37071-00070|Marley Homes Construction|Village At Parkside,county,,Gaston,gains a value
+L-000204,Mcgee Huntley,Harris Farms Townhomes,Held: 1 Timely,S-37097-00178|Mcgee Huntley|Harris Farms Townhomes,county,,Iredell,gains a value
+L-000205,MCSW ALTURA LLC,Sam Wilson Residential,Held: 2 Homebuilder,pi:1651028,address,"SAM WILSON RD, Mecklenburg County, NC","SAM WILSON RD, Mecklenburg County, NC (no house number)",changes
+L-000206,Meeting Street Homes & Communities,The Villas At Tucker'S Walk,Held: 1 Timely,S-37025-00129|Meeting Street Homes & Communities|The Villas At Tucker'S Walk,county,,Cabarrus,gains a value
+L-000207,metropolitan group,Tower Crest Of Belmont,Held: 1 Timely,S-37071-00149|metropolitan group|Tower Crest Of Belmont,county,,Gaston,gains a value
+L-000208,Mission Properties (Jason McArthur),Mission Huntersville Cottages,Held: Address,pi:2709675,address,,no address on record (see source link),gains a value
+L-000209,Monarch Park LLC,Monarch Park,Held: Address,pi:1650502,address,,no address on record (see source link),gains a value
+L-000210,Nest Homes,CLARK VILLAGE TOWNHOMES,Held: 1 Timely,S-37119-00135|Nest Homes|CLARK VILLAGE TOWNHOMES,filed,,2026-02-18,gains a value
+L-000211,Nest Homes,Kennerly,Held: 1 Timely,S-37097-00196|Nest Homes|Kennerly,county,,Iredell,gains a value
+L-000214,NewStyle Communities,Courtyards At Harrisburg,Held: 1 Timely,S-37025-00094|NewStyle Communities|Courtyards At Harrisburg,county,,Cabarrus,gains a value
+L-000216,North State Development (with Madison Simmons Homes & Communities),Maxwell Ave Townhomes Ph 4,Held: Address,pi:2709776,address,,no address on record (see source link),gains a value
+L-000217,North State Development (with Madison Simmons Homes & Communities),Meadow Springs,Held: 1 Timely,S-37097-00179|North State Development (with Madison Simmons Homes & Communities)|Meadow Springs,county,,Iredell,gains a value
+L-000218,Nova Triad Homes,THE RAPIDS,Held: 1 Timely,S-37119-00246|Nova Triad Homes|THE RAPIDS,county,,Mecklenburg,gains a value
+L-000219,NW Lake Wylie,Harbortowne,Held: Address,land:Gaston:309525|NW Lake Wylie,address,,ARMSTRONG RD,gains a value
+L-000219,NW Lake Wylie,Harbortowne,Held: Address,land:Gaston:309525|NW Lake Wylie,lat,,35.1592114,gains a value
+L-000219,NW Lake Wylie,Harbortowne,Held: Address,land:Gaston:309525|NW Lake Wylie,lon,,-81.0421343,gains a value
+L-000220,NW Lake Wylie,Mclean-South Shore,Held: 1 Timely,S-45091-00056|NW Lake Wylie|Mclean-South Shore,county,,York,gains a value
+L-000221,NW Lake Wylie,SOUTH SHORE,Held: Address,land:Gaston:306067|NW Lake Wylie,address,,S NEW HOPE RD,gains a value
+L-000221,NW Lake Wylie,SOUTH SHORE,Held: Address,land:Gaston:306067|NW Lake Wylie,lat,,35.1592933,gains a value
+L-000221,NW Lake Wylie,SOUTH SHORE,Held: Address,land:Gaston:306067|NW Lake Wylie,lon,,-81.0473153,gains a value
+L-000223,OAKLAWN PROJECT I LLC,Oaklawn Development,Held: 1 Timely,S-37025-00101|OAKLAWN PROJECT I LLC|Oaklawn Development,county,,Cabarrus,gains a value
+L-000224,Orleans Homes,Boyce Road Subdivision,Held: Address,P-37119-00055|Orleans Homes|Boyce Road Subdivision,filed,,2023-11-06,gains a value
+L-000225,Orleans Homes,Christenbury Commons Townhomes,Held: 1 Timely,S-37025-00151|Orleans Homes|Christenbury Commons Townhomes,county,,Cabarrus,gains a value
+L-000226,Orleans Homes,FOX RUN/BURTONWOOD,Held: Address,land:Mecklenburg:18917106|Orleans Homes,lat,,35.1474949,gains a value
+L-000226,Orleans Homes,FOX RUN/BURTONWOOD,Held: Address,land:Mecklenburg:18917106|Orleans Homes,lon,,-80.7662319,gains a value
+L-000226,Orleans Homes,FOX RUN/BURTONWOOD,Held: Address,land:Mecklenburg:18917106|Orleans Homes,filed,,2025-10-10,gains a value
+L-000227,Orleans Homes,YORK RD / YOUNGBLOOD RD,Held: Address,land:Mecklenburg:21707105|Orleans Homes,address,,YOUNGBLOOD RD UNINC NC,gains a value
+L-000227,Orleans Homes,YORK RD / YOUNGBLOOD RD,Held: Address,land:Mecklenburg:21707105|Orleans Homes,lat,,35.0743422,gains a value
+L-000227,Orleans Homes,YORK RD / YOUNGBLOOD RD,Held: Address,land:Mecklenburg:21707105|Orleans Homes,lon,,-81.0362377,gains a value
+L-000227,Orleans Homes,YORK RD / YOUNGBLOOD RD,Held: Address,land:Mecklenburg:21707105|Orleans Homes,filed,,2026-02-23,gains a value
+L-000228,Orleans Homes,Youngblood South Phase 1,Held: Address,P-37119-00387|Orleans Homes|Youngblood South Phase 1,filed,,2026-09-09,gains a value
+L-000229,P & C Homes LLC,Florida Avenue,Held: 1 Timely,S-37071-00012|P & C Homes LLC|Florida Avenue,county,,Gaston,gains a value
+L-000230,Peachtree Residential,Cumberland,Held: 1 Timely,S-37025-00050|Peachtree Residential|Cumberland,county,,Cabarrus,gains a value
+L-000231,Peachtree Residential,DAVIDSON WOODS,Held: 1 Timely,S-37119-00140|Peachtree Residential|DAVIDSON WOODS,filed,,2025-11-22,gains a value
+L-000233,PoP Homes,Hemlock Avenue,Held: 1 Timely,S-37071-00019|PoP Homes|Hemlock Avenue,county,,Gaston,gains a value
+L-000234,Princeton Homes,Fernleaf,Held: 1 Timely,S-37097-00069|Princeton Homes|Fernleaf,county,,Iredell,gains a value
+L-000235,Profile Homes,Union Road Profile Homes,Held: 1 Timely,S-37071-00127|Profile Homes|Union Road Profile Homes,county,,Gaston,gains a value
+L-000236,PROJECT HOMES LLC,Maybree Meadows,Held: 1 Timely,S-45091-00104|PROJECT HOMES LLC|Maybree Meadows,county,,York,gains a value
+L-000237,Rea Farms Construction,Rea Farms Major Infrastructure,Held: 2 Homebuilder,pi:1650324,address,,no address on record (see source link),gains a value
+L-000239,Red Cedar Homes (Red Cedar Capital Partners),13007-13009 Ethelyn Circle,With a rep before (rep not on record),pi:2715264,address,,"13009 ETHELYN CR HUNTERSVILLE, NC",gains a value
+L-000242,RES NC RESTORATION LLC,Mclain Road,Held: 1 Timely,S-37025-00166|RES NC RESTORATION LLC|Mclain Road,county,,Cabarrus,gains a value
+L-000243,ResiBuilt (ResiCap affiliate),York Road Site,With a rep before (rep not on record),pi:1650481,address,,no address on record (see source link),gains a value
+L-000244,RIVER ROCK CONSTRUCTION LLC,Roberta Crossing,Held: 1 Timely,S-37025-00081|RIVER ROCK CONSTRUCTION LLC|Roberta Crossing,county,,Cabarrus,gains a value
+L-000245,savalex homes,CAMBRIDGE PARK TOWNHOMES,Held: 1 Timely,S-37119-00810|savalex homes|CAMBRIDGE PARK TOWNHOMES,county,,Mecklenburg,gains a value
+L-000246,SPC PHASE TWO LLC,Springs Creek,Held: 1 Timely,S-37071-00072|SPC PHASE TWO LLC|Springs Creek,county,,Gaston,gains a value
+L-000247,JWC MH LLC,Springs Creek,Held: 1 Timely,S-37071-00072|JWC MH LLC|Springs Creek,county,,Gaston,gains a value
+L-000247,JWC MH LLC,Springs Creek,Held: 1 Timely,S-37071-00072|JWC MH LLC|Springs Creek,lots,22,11,changes
+L-000248,Spencer Lane Construction,Plat 11149 (Goodnight),Held: 1 Timely,S-37159-00978|Spencer Lane Construction|Plat 11149 (Goodnight),county,,Rowan,gains a value
+L-000249,Springs at Westport,Springs At Westport Llc Ph 4,Held: 1 Timely,S-37109-00108|Springs at Westport|Springs At Westport Llc Ph 4,county,,Lincoln,gains a value
+L-000250,Steven R. Harper Construction,Hunt Ridge,Held: 1 Timely,S-45057-00058|Steven R. Harper Construction|Hunt Ridge,county,,Lancaster,gains a value
+L-000251,Streetman Homes,MARSH/POINDEXTER,Held: 1 Timely,S-37119-00362|Streetman Homes|MARSH/POINDEXTER,filed,,2026-04-08,gains a value
+L-000252,Terwilliger Pappas,Matthews Gateway Residential - Phase 2,Held: Address,pi:2709521,address,,no address on record (see source link),gains a value
+L-000253,Thomas Construction & Restoration,Cramerton Mills,Held: 1 Timely,S-37071-00074|Thomas Construction & Restoration|Cramerton Mills,county,,Gaston,gains a value
+L-000257,Victory Builders of America,Rural Buford / State Line,Held: 1 Timely,S-37179-00034|Victory Builders of America|Rural Buford / State Line,county,,Union,gains a value
+L-000259,Westwood LLC,THE VINEYARDS AT CHEVAL/SIENA,Held: 1 Timely,S-37119-00076|Westwood LLC|THE VINEYARDS AT CHEVAL/SIENA,address,16809  GRANDE VINEYARDS DR MINT HILL NC,16809 GRANDE VINEYARDS DR MINT HILL NC,same when case and spaces are ignored
+L-000259,Westwood LLC,THE VINEYARDS AT CHEVAL/SIENA,Held: 1 Timely,S-37119-00076|Westwood LLC|THE VINEYARDS AT CHEVAL/SIENA,filed,,2025-05-09,gains a value
+L-000260,Wilson Family Builders,Cramer Woods,Held: 1 Timely,S-37071-00006|Wilson Family Builders|Cramer Woods,county,,Gaston,gains a value
+L-000261,Windstone Crossing Inc,Windstone At Weathers Creek,Held: 1 Timely,S-37097-00097|Windstone Crossing Inc|Windstone At Weathers Creek,county,,Iredell,gains a value
+L-000262,Wjh LLC,Ebenezer Village,Held: 1 Timely,S-45091-00042|Wjh LLC|Ebenezer Village,county,,York,gains a value
+L-000263,,Boone�s Addition No. 2,Held: Company named,pi:6738403,address,,no address on record (see source link),gains a value
+L-000264,,BRAZOS BEND RANCH MODEL PARK AND COLLECTOR ROAD,Held: Company named,pi:6724873,address,"Highway 36, Needville, TX 77461","Highway 36, Needville, TX 77461 (no house number)",changes
+L-000270,518SCR Ltd,Southlake,Held: 1 Timely,S-48157-00203|518SCR Ltd|Southlake,county,,Fort Bend,gains a value
+L-000271,A CARING SAFE PLACE INC,Holleman,Held: 1 Timely,S-48201-00526|A CARING SAFE PLACE INC|Holleman,filed,,2021-07-19,gains a value
+L-000272,A CARING SAFE PLACE INC,Liberty Road Manor,Held: 1 Timely,S-48201-00138|A CARING SAFE PLACE INC|Liberty Road Manor,filed,,2026-03-26,gains a value
+L-000276,"AGD Retirement Homes, LP",Taj Residences,Held: 1 Timely,"S-48157-00263|AGD Retirement Homes, LP|Taj Residences",address,"10302 Grove Row AVE, Richmond, TX  77407","10302 Grove Row AVE, Richmond, TX 77407",same when case and spaces are ignored
+L-000276,"AGD Retirement Homes, LP",Taj Residences,Held: 1 Timely,"S-48157-00263|AGD Retirement Homes, LP|Taj Residences",filed,,2025-08-19,gains a value
+L-000279,Arcada Homes LLC,Old Yale Villas,Held: 1 Timely,S-48201-01143|Arcada Homes LLC|Old Yale Villas,county,,Harris,gains a value
+L-000282,Azul Houses,Azul Homes 2nd,Held: 1 Timely,S-48201-00742|Azul Houses|Azul Homes 2nd,county,,Harris,gains a value
+L-000284,Bayway Homes,Peacock Isles Sub,Held: 1 Timely,S-48167-00138|Bayway Homes|Peacock Isles Sub,county,,Galveston,gains a value
+L-000286,Black Trout Enterprises,Cobblestone,Held: 1 Timely,S-48167-00090|Black Trout Enterprises|Cobblestone,filed,,2026-11-03,gains a value
+L-000287,Black Trout Enterprises,Rosslyn Heights,Held: 1 Timely,S-48201-00408|Black Trout Enterprises|Rosslyn Heights,filed,,2026-06-25,gains a value
+L-000288,Black Trout Enterprises,Woodland Lakes,Held: 1 Timely,S-48201-00224|Black Trout Enterprises|Woodland Lakes,filed,,2022-01-20,gains a value
+L-000290,BRICKLAND HOMES,Chambers Creek,Held: 1 Timely,S-48339-00079|BRICKLAND HOMES|Chambers Creek,county,,Montgomery,gains a value
+L-000291,Bridge Tower (BT Roundhouse Cottages LLC),ROUNDHOUSE COTTAGES,With a rep before (rep not on record),pi:11516745,address,,"3703 LOUETTA RD, SPRING, TX 77388",gains a value
+L-000294,BROWNSTONE LIVING LLC,Houston Heights,Held: 1 Timely,S-48201-00012|BROWNSTONE LIVING LLC|Houston Heights,filed,,2021-06-17,gains a value
+L-000298,Caldwell Homes (Caldwell Companies),Chambers Creek,Held: 1 Timely,S-48339-00079|Caldwell Homes (Caldwell Companies)|Chambers Creek,filed,,2022-04-05,gains a value
+L-000299,Caldwell Homes (Caldwell Companies),The Highlands,Held: 1 Timely,S-48339-00047|Caldwell Homes (Caldwell Companies)|The Highlands,filed,,2021-10-08,gains a value
+L-000300,CamiSull 50 LLC,North Meadows,Held: 1 Timely,S-48339-00316|CamiSull 50 LLC|North Meadows,county,,Montgomery,gains a value
+L-000301,Carothers Executive Homes,Kings Colony,Held: 1 Timely,S-48339-00015|Carothers Executive Homes|Kings Colony,county,,Montgomery,gains a value
+L-000302,CC SCOA III LP,HIGHLANDS PARKWAY NORTH PHASE 2 WS&D,Held: Address,pi:10315729,address,,no address on record (see source link),gains a value
+L-000303,CC SCOA III LP,The Highlands,Held: 1 Timely,S-48339-00047|CC SCOA III LP|The Highlands,county,,Montgomery,gains a value
+L-000306,CHAMBERS TELGE LLC,Chambers Creek,Held: 1 Timely,S-48339-00079|CHAMBERS TELGE LLC|Chambers Creek,filed,,2026-10-08,gains a value
+L-000309,Charleston CMI Ltd,Charleston Heights,Held: 1 Timely,S-48157-00121|Charleston CMI Ltd|Charleston Heights,county,,Fort Bend,gains a value
+L-000309,Charleston CMI Ltd,Charleston Heights,Held: 1 Timely,S-48157-00121|Charleston CMI Ltd|Charleston Heights,address,"5114 1/2 James Michael DR, Rosharon, TX  77583","5114 1/2 James Michael DR, Rosharon, TX 77583",same when case and spaces are ignored
+L-000310,Clarity Homes,Fulshear Lakes Creekside,Held: 1 Timely,S-48157-00235|Clarity Homes|Fulshear Lakes Creekside,county,,Fort Bend,gains a value
+L-000310,Clarity Homes,Fulshear Lakes Creekside,Held: 1 Timely,S-48157-00235|Clarity Homes|Fulshear Lakes Creekside,address,"32330 Slender Spreadwing DR, Fulshear, TX  77441","32330 Slender Spreadwing DR, Fulshear, TX 77441",same when case and spaces are ignored
+L-000311,Clarity Homes,Sunterra,Held: 1 Timely,S-48201-00027|Clarity Homes|Sunterra,filed,,2024-01-23,gains a value
+L-000314,Contempo Builder,Palmi,Held: 1 Timely,S-48201-00673|Contempo Builder|Palmi,county,,Harris,gains a value
+L-000316,CORE BUILDERS LLC,Houston Heights,Held: 1 Timely,S-48201-00012|CORE BUILDERS LLC|Houston Heights,filed,,2024-02-29,gains a value
+L-000317,CORE BUILDERS LLC,Houston Heights Annex,Held: 1 Timely,S-48201-00381|CORE BUILDERS LLC|Houston Heights Annex,filed,,2023-11-22,gains a value
+L-000320,Cozi Homes LLC,"Approve Order Allowing a Partial Lot Conveyance without Replat between Cozi Homes LLC, a Texas limited liability company",Held: Address,pi:10315876,address,,no address on record (see source link),gains a value
+L-000321,Cp Ml 2024-Trm-SFR LLC,Saltgrass Crossing,Held: 1 Timely,S-48167-00047|Cp Ml 2024-Trm-SFR LLC|Saltgrass Crossing,county,,Galveston,gains a value
+L-000323,Crostex Construction,WOODTRACE BOULEVARD PHASE 3,Held: Address,pi:10314757,address,,no address on record (see source link),gains a value
+L-000324,CUNNINGHAM CUSTOM BUILT HOMES,Spring Oaks,Held: 1 Timely,S-48201-00226|CUNNINGHAM CUSTOM BUILT HOMES|Spring Oaks,filed,,2017-08-11,gains a value
+L-000326,CW-Audubon LLC,Creekhaven,Held: 1 Timely,S-48039-00043|CW-Audubon LLC|Creekhaven,county,,Brazoria,gains a value
+L-000329,DAVIS BUILDERS INC; Dunn & Stone Builders; HUNTER JAMES CUSTOM HOMES INC,Partial Replat No. 1 of Crown Ranch Sec 3,Held: Address,pi:10312747,address,,no address on record (see source link),gains a value
+L-000330,Daybreak Custom Homes of Houston LLC,Fulbrook,Held: 1 Timely,S-48157-00006|Daybreak Custom Homes of Houston LLC|Fulbrook,address,"30634 Lower Oxbow TRCE, Fulshear, TX  77441","30634 Lower Oxbow TRCE, Fulshear, TX 77441",same when case and spaces are ignored
+L-000330,Daybreak Custom Homes of Houston LLC,Fulbrook,Held: 1 Timely,S-48157-00006|Daybreak Custom Homes of Houston LLC|Fulbrook,filed,,2025-01-19,gains a value
+L-000331,Design Tech Homes,Republic Grand Ranch,Held: 1 Timely,S-48339-00001|Design Tech Homes|Republic Grand Ranch,filed,,2026-04-25,gains a value
+L-000332,DFC CYPRESS LLC,Cypress Green,Held: 1 Timely,S-48201-00033|DFC CYPRESS LLC|Cypress Green,county,,Harris,gains a value
+L-000333,DISAMA CONSTRUCTION & DEVELOPMENT LLC,Highland Heights Views,Held: 1 Timely,S-48201-01291|DISAMA CONSTRUCTION & DEVELOPMENT LLC|Highland Heights Views,filed,,2020-09-20,gains a value
+L-000334,DSLD Homes,Two Step Farm,Held: 1 Timely,S-48339-00092|DSLD Homes|Two Step Farm,county,,Montgomery,gains a value
+L-000335,Dunhill Builders (DH Homes),High Meadow West,Held: 1 Timely,S-48339-00039|Dunhill Builders (DH Homes)|High Meadow West,county,,Montgomery,gains a value
+L-000337,EHT OF TEXAS,Bridgeland Creekland Village,Held: 1 Timely,S-48201-00459|EHT OF TEXAS|Bridgeland Creekland Village,filed,,2025-01-13,gains a value
+L-000338,EHT OF TEXAS,Dellrose,Held: 1 Timely,S-48201-00053|EHT OF TEXAS|Dellrose,filed,,2016-07-01,gains a value
+L-000339,EHT OF TEXAS,Fulshear Lakes Lakeside Park,Held: 1 Timely,S-48157-00125|EHT OF TEXAS|Fulshear Lakes Lakeside Park,address,"32303 Lakeside Park DR, Fulshear, TX  77441","32303 Lakeside Park DR, Fulshear, TX 77441",same when case and spaces are ignored
+L-000339,EHT OF TEXAS,Fulshear Lakes Lakeside Park,Held: 1 Timely,S-48157-00125|EHT OF TEXAS|Fulshear Lakes Lakeside Park,filed,,2025-03-18,gains a value
+L-000341,Empire  Homes,Dellrose,Held: 1 Timely,S-48201-00053|Empire Homes|Dellrose,filed,,2025-10-16,gains a value
+L-000342,Empire  Homes,Fulshear Lakes Lakeside Park,Held: 1 Timely,S-48157-00125|Empire Homes|Fulshear Lakes Lakeside Park,address,"32302 Emerald Spreadwing PL, Fulshear, TX  77441","32302 Emerald Spreadwing PL, Fulshear, TX 77441",same when case and spaces are ignored
+L-000342,Empire  Homes,Fulshear Lakes Lakeside Park,Held: 1 Timely,S-48157-00125|Empire Homes|Fulshear Lakes Lakeside Park,filed,,2025-07-16,gains a value
+L-000343,EUROPA HOMES,Buckingham Place Estates,Held: 1 Timely,S-48201-01581|EUROPA HOMES|Buckingham Place Estates,county,,Harris,gains a value
+L-000344,EUROPA HOMES,Highland Heights,Held: 1 Timely,S-48201-00139|EUROPA HOMES|Highland Heights,filed,,2026-08-11,gains a value
+L-000345,Fairmont Homes,Fulbrook,Held: 1 Timely,S-48157-00006|Fairmont Homes|Fulbrook,address,"30626 Lower Oxbow TRCE, Fulshear, TX  77441","30626 Lower Oxbow TRCE, Fulshear, TX 77441",same when case and spaces are ignored
+L-000345,Fairmont Homes,Fulbrook,Held: 1 Timely,S-48157-00006|Fairmont Homes|Fulbrook,filed,,2026-09-22,gains a value
+L-000347,First America Homes,Cielo,Held: 1 Timely,S-48339-00160|First America Homes|Cielo,county,,Montgomery,gains a value
+L-000348,First America Homes,Lexington Heights,Held: 1 Timely,S-48339-00162|First America Homes|Lexington Heights,filed,,2023-04-24,gains a value
+L-000349,First America Homes,Magnolia Springs,Held: 1 Timely,S-48339-00106|First America Homes|Magnolia Springs,filed,,2022-02-11,gains a value
+L-000350,First America Homes,Pine Rock Estates,Held: 1 Timely,S-48339-00377|First America Homes|Pine Rock Estates,filed,,2022-08-10,gains a value
+L-000351,First America Homes,Pine Rock Estates Sec 2,With Ben now,pi:10313634,address,,"11155 WHITE ROCK RD, CONROE, TX 77306",gains a value
+L-000352,Frontier Custom Builders,Tealpointe Lake Estates,Held: 1 Timely,S-48201-00275|Frontier Custom Builders|Tealpointe Lake Estates,filed,,2017-09-15,gains a value
+L-000353,FURLONG INC,Lake Conroe Hills,Held: 1 Timely,S-48339-00076|FURLONG INC|Lake Conroe Hills,county,,Montgomery,gains a value
+L-000358,Harrisburg Homes,High Meadow West,Held: 1 Timely,S-48339-00039|Harrisburg Homes|High Meadow West,filed,,2024-08-20,gains a value
+L-000359,Harrisburg Homes,Mostyn Manor,Held: 1 Timely,S-48339-00044|Harrisburg Homes|Mostyn Manor,filed,,2018-07-19,gains a value
+L-000360,HCH SANTA FE LLC,Lexington Heights,Held: 1 Timely,S-48339-00162|HCH SANTA FE LLC|Lexington Heights,filed,,2023-09-18,gains a value
+L-000361,HCH SANTA FE LLC,The Enclave At Spring Branch,Held: 1 Timely,S-48339-00381|HCH SANTA FE LLC|The Enclave At Spring Branch,county,,Montgomery,gains a value
+L-000363,Heritage Homes (Lake Jackson),Heritage Oaks,Held: 1 Timely,S-48039-00032|Heritage Homes (Lake Jackson)|Heritage Oaks,county,,Brazoria,gains a value
+L-000364,highland homes,Artavia,Held: 1 Timely,S-48339-00027|highland homes|Artavia,filed,,2026-09-17,gains a value
+L-000365,highland homes,Bridgeland Central,Held: 1 Timely,S-48201-00174|highland homes|Bridgeland Central,county,,Harris,gains a value
+L-000366,highland homes,Jordan Ranch,Held: 1 Timely,S-48157-00010|highland homes|Jordan Ranch,address,"2203 Umber Oaks LN, Brookshire, TX  77423","2203 Umber Oaks LN, Brookshire, TX 77423",same when case and spaces are ignored
+L-000366,highland homes,Jordan Ranch,Held: 1 Timely,S-48157-00010|highland homes|Jordan Ranch,filed,,2016-08-30,gains a value
+L-000367,highland homes,Jubilee,Held: 1 Timely,S-48201-00119|highland homes|Jubilee,filed,,2026-09-23,gains a value
+L-000368,highland homes,Sienna,Held: 1 Timely,S-48157-00008|highland homes|Sienna,address,"10402 Vineyard Shore DR, Missouri City, TX  77459","10402 Vineyard Shore DR, Missouri City, TX 77459",same when case and spaces are ignored
+L-000368,highland homes,Sienna,Held: 1 Timely,S-48157-00008|highland homes|Sienna,filed,,2023-11-21,gains a value
+L-000369,highland homes,Sunterra,Held: 1 Timely,S-48201-00027|highland homes|Sunterra,filed,,2026-03-19,gains a value
+L-000370,HMH Lifestyles LP,Katy Lakes,Held: 1 Timely,S-48201-00158|HMH Lifestyles LP|Katy Lakes,filed,,2020-07-21,gains a value
+L-000371,HMH Lifestyles LP,Sorella,Held: 1 Timely,S-48201-00129|HMH Lifestyles LP|Sorella,filed,,2023-12-29,gains a value
+L-000372,HMH Lifestyles LP,Sunterra,Held: 1 Timely,S-48201-00027|HMH Lifestyles LP|Sunterra,filed,,2026-08-15,gains a value
+L-000373,HOMES BY ATH LLC,Arrowhead Lakes,Held: 1 Timely,S-48339-00086|HOMES BY ATH LLC|Arrowhead Lakes,county,,Montgomery,gains a value
+L-000374,Houston Business Development Inc,Serenity Palm,Held: 1 Timely,pi:10025376,address,,no address on record (see source link),gains a value
+L-000375,Houston Habitat for Humanity,Anderson Homes,Held: 1 Timely,S-48201-00951|Houston Habitat for Humanity|Anderson Homes,county,,Harris,gains a value
+L-000376,Houston Habitat for Humanity,Liberty Road Manor,Held: 1 Timely,S-48201-00138|Houston Habitat for Humanity|Liberty Road Manor,filed,,2024-12-21,gains a value
+L-000377,Houston Habitat for Humanity,Wilson Wm A,Held: 1 Timely,S-48201-00420|Houston Habitat for Humanity|Wilson Wm A,filed,,2026-11-26,gains a value
+L-000378,HOWARD STREET CONDOS LP,Palm Point Sd,Held: 1 Timely,S-48039-00168|HOWARD STREET CONDOS LP|Palm Point Sd,county,,Brazoria,gains a value
+L-000382,J. Patrick Homes,Artavia,Held: 1 Timely,S-48339-00027|J. Patrick Homes|Artavia,filed,,2019-06-28,gains a value
+L-000383,J. Patrick Homes,Colton,Held: 1 Timely,S-48339-00088|J. Patrick Homes|Colton,filed,,2025-01-23,gains a value
+L-000384,J. Patrick Homes,Jordan Ranch,Held: 1 Timely,S-48157-00010|J. Patrick Homes|Jordan Ranch,address,"2119 Acadian WAY, Brookshire, TX  77423","2119 Acadian WAY, Brookshire, TX 77423",same when case and spaces are ignored
+L-000384,J. Patrick Homes,Jordan Ranch,Held: 1 Timely,S-48157-00010|J. Patrick Homes|Jordan Ranch,filed,,2016-11-21,gains a value
+L-000385,J. Patrick Homes,Jubilee,Held: 1 Timely,S-48201-00119|J. Patrick Homes|Jubilee,filed,,2025-07-22,gains a value
+L-000386,J. Patrick Homes,Redbird Meadows,Held: 1 Timely,S-48339-00232|J. Patrick Homes|Redbird Meadows,county,,Montgomery,gains a value
+L-000387,J. Patrick Homes,Sienna,Held: 1 Timely,S-48157-00008|J. Patrick Homes|Sienna,address,"10102 Mariner Oaks DR, Missouri City, TX  77459","10102 Mariner Oaks DR, Missouri City, TX 77459",same when case and spaces are ignored
+L-000387,J. Patrick Homes,Sienna,Held: 1 Timely,S-48157-00008|J. Patrick Homes|Sienna,filed,,2020-12-15,gains a value
+L-000388,J. Patrick Homes,The Woodlands Hills,Held: 1 Timely,S-48339-00026|J. Patrick Homes|The Woodlands Hills,filed,,2025-01-17,gains a value
+L-000389,Jamestown Estate Homes,Artavia,Held: 1 Timely,S-48339-00027|Jamestown Estate Homes|Artavia,filed,,2023-07-25,gains a value
+L-000390,Jamestown Estate Homes,Chambers Creek,Held: 1 Timely,S-48339-00079|Jamestown Estate Homes|Chambers Creek,filed,,2026-09-26,gains a value
+L-000391,Jamestown Estate Homes,Grand Central Park,Held: 1 Timely,S-48339-00051|Jamestown Estate Homes|Grand Central Park,county,,Montgomery,gains a value
+L-000392,Jamestown Estate Homes,High Meadow West,Held: 1 Timely,S-48339-00039|Jamestown Estate Homes|High Meadow West,filed,,2024-07-23,gains a value
+L-000393,Jamestown Estate Homes,Republic Grand Ranch,Held: 1 Timely,S-48339-00001|Jamestown Estate Homes|Republic Grand Ranch,filed,,2026-01-23,gains a value
+L-000394,Jamestown Estate Homes,Sienna,Held: 1 Timely,S-48157-00008|Jamestown Estate Homes|Sienna,address,"10103 Mariner Oaks DR, Missouri City, TX  77459","10103 Mariner Oaks DR, Missouri City, TX 77459",same when case and spaces are ignored
+L-000394,Jamestown Estate Homes,Sienna,Held: 1 Timely,S-48157-00008|Jamestown Estate Homes|Sienna,filed,,2021-10-05,gains a value
+L-000395,Jamestown Estate Homes,Stallion Lakes,Held: 1 Timely,S-48339-00158|Jamestown Estate Homes|Stallion Lakes,filed,,2022-07-26,gains a value
+L-000396,JCM CUSTOM HOME & CONSTRUCTION LLC,Crockett Martin Estates,Held: 1 Timely,S-48339-00406|JCM CUSTOM HOME & CONSTRUCTION LLC|Crockett Martin Estates,filed,,2025-12-11,gains a value
+L-000398,JOHN MICHAEL LLC,Sunset Heights,Held: 1 Timely,S-48201-00163|JOHN MICHAEL LLC|Sunset Heights,filed,,2026-11-06,gains a value
+L-000403,Kendall Homes,Rose Hill Estates,Held: 1 Timely,S-48339-00099|Kendall Homes|Rose Hill Estates,county,,Montgomery,gains a value
+L-000406,LAMAR HOMES INC,"18500 FM 1484 RD, CONROE TX 77303",Held: Address,land:Montgomery:481361|LAMAR HOMES INC,address,,"18500 FM 1484 RD, CONROE TX 77303",gains a value
+L-000406,LAMAR HOMES INC,"18500 FM 1484 RD, CONROE TX 77303",Held: Address,land:Montgomery:481361|LAMAR HOMES INC,lat,,30.345377,gains a value
+L-000406,LAMAR HOMES INC,"18500 FM 1484 RD, CONROE TX 77303",Held: Address,land:Montgomery:481361|LAMAR HOMES INC,lon,,-95.3396501,gains a value
+L-000406,LAMAR HOMES INC,"18500 FM 1484 RD, CONROE TX 77303",Held: Address,land:Montgomery:481361|LAMAR HOMES INC,filed,,2018-09-06,gains a value
+L-000410,LAWRENCE BUILDERS LLC,Liberty Road Manor,Held: 1 Timely,S-48201-00138|LAWRENCE BUILDERS LLC|Liberty Road Manor,filed,,2026-10-08,gains a value
+L-000411,Legacy At Harvest Green LLC,LEGACY MANOR SUBDIVISION,Held: 2 Homebuilder,pi:6724854,address,"Madden RD, Richmond, TX 77407","Madden RD, Richmond, TX 77407 (no house number)",changes
+L-000412,LEGION CUSTOM HOME BUILDERS LLC,Highland Gardens,Held: 1 Timely,S-48201-00982|LEGION CUSTOM HOME BUILDERS LLC|Highland Gardens,filed,,2026-02-13,gains a value
+L-000413,LEGION CUSTOM HOME BUILDERS LLC,Martin Villas,Held: 1 Timely,S-48201-01183|LEGION CUSTOM HOME BUILDERS LLC|Martin Villas,county,,Harris,gains a value
+L-000414,Liberty Home Builders,Anderson Lake,Held: 1 Timely,S-48201-00402|Liberty Home Builders|Anderson Lake,county,,Harris,gains a value
+L-000415,Lob West Inc,Oakberry Trails,Held: 1 Timely,S-48201-00343|Lob West Inc|Oakberry Trails,county,,Harris,gains a value
+L-000416,LOOMIS HOMES INC,Walden,Held: 1 Timely,S-48339-00016|LOOMIS HOMES INC|Walden,county,,Montgomery,gains a value
+L-000417,GICOR INC,Walden,Held: 1 Timely,S-48339-00016|GICOR INC|Walden,county,,Montgomery,gains a value
+L-000417,GICOR INC,Walden,Held: 1 Timely,S-48339-00016|GICOR INC|Walden,lots,12,11,changes
+L-000417,GICOR INC,Walden,Held: 1 Timely,S-48339-00016|GICOR INC|Walden,filed,2002-09-02,1993-06-22,changes
+L-000418,MADISON BEND LTD,Madison Bend,Held: 1 Timely,S-48339-00230|MADISON BEND LTD|Madison Bend,county,,Montgomery,gains a value
+L-000419,Magnolia Escondido LLC,Escondido,Held: 1 Timely,S-48339-00100|Magnolia Escondido LLC|Escondido,filed,,2026-07-30,gains a value
+L-000421,MAYBERRY HOMES,Southern Palm,Held: 1 Timely,S-48201-00880|MAYBERRY HOMES|Southern Palm,filed,,2026-05-15,gains a value
+L-000422,McVaugh Custom Homes,Royal Oaks Landing,Held: 1 Timely,S-48201-00630|McVaugh Custom Homes|Royal Oaks Landing,county,,Harris,gains a value
+L-000423,Megatel Homes,Saint Tropez,Held: 1 Timely,S-48201-00469|Megatel Homes|Saint Tropez,county,,Harris,gains a value
+L-000424,Mendoza Home Builders,Bluejack National,Held: 1 Timely,S-48339-00198|Mendoza Home Builders|Bluejack National,filed,,2025-08-16,gains a value
+L-000426,MJ AHH LLC,High Meadow West,Held: 1 Timely,S-48339-00039|MJ AHH LLC|High Meadow West,filed,,2026-01-07,gains a value
+L-000428,MTY Builders,Highland Heights Annex,Held: 1 Timely,S-48201-00017|MTY Builders|Highland Heights Annex,filed,,2021-09-16,gains a value
+L-000429,MTY Builders,Paul Quinn Crossing,Held: 1 Timely,S-48201-01518|MTY Builders|Paul Quinn Crossing,county,,Harris,gains a value
+L-000430,Newland Communities,Elyson,Held: 1 Timely,S-48201-00005|Newland Communities|Elyson,county,,Harris,gains a value
+L-000431,Newland Communities,Elyson Cy Fair,Held: 1 Timely,S-48201-00495|Newland Communities|Elyson Cy Fair,filed,,2026-07-07,gains a value
+L-000432,NORTHSTONE BUILDERS LLC,Spring Oaks,Held: 1 Timely,S-48201-00226|NORTHSTONE BUILDERS LLC|Spring Oaks,filed,,2015-08-12,gains a value
+L-000433,Northtex Construction,Granger Pines Way Sec 4B,Held: Address,pi:10315833,address,,no address on record (see source link),gains a value
+L-000434,Nuway Homes Texas LP (affiliate Lexington 26 LP),OAK HILLS MONTGOMERY,Held: 2 Homebuilder,pi:10315699,address,,no address on record (see source link),gains a value
+L-000436,ORACLE TIDWELL ELLA LP,Commons At Ella Forest,Held: 1 Timely,S-48201-00764|ORACLE TIDWELL ELLA LP|Commons At Ella Forest,county,,Harris,gains a value
+L-000438,Pelican Builders,Memorial Green,Held: 1 Timely,S-48201-00665|Pelican Builders|Memorial Green,filed,,2026-07-18,gains a value
+L-000440,Peltier Builders,Woodshore,Held: 1 Timely,S-48039-00051|Peltier Builders|Woodshore,county,,Brazoria,gains a value
+L-000441,PHHOU - SC 103 LLC,Stonecreek Estates,Held: 1 Timely,S-48157-00025|PHHOU - SC 103 LLC|Stonecreek Estates,county,,Fort Bend,gains a value
+L-000441,PHHOU - SC 103 LLC,Stonecreek Estates,Held: 1 Timely,S-48157-00025|PHHOU - SC 103 LLC|Stonecreek Estates,address,"2202 Turtle Duck DR, Rosenberg, TX  77469","2202 Turtle Duck DR, Rosenberg, TX 77469",same when case and spaces are ignored
+L-000443,POMONA HD SPECIALTY LLC,Pomona,Held: 1 Timely,S-48039-00004|POMONA HD SPECIALTY LLC|Pomona,county,,Brazoria,gains a value
+L-000444,Psalms Fine Homes,Monet Estates,Held: 1 Timely,S-48157-00277|Psalms Fine Homes|Monet Estates,county,,Fort Bend,gains a value
+L-000444,Psalms Fine Homes,Monet Estates,Held: 1 Timely,S-48157-00277|Psalms Fine Homes|Monet Estates,address,"4602 Sunset CIR, Sugar Land, TX  77479","4602 Sunset CIR, Sugar Land, TX 77479",same when case and spaces are ignored
+L-000445,Quintessa Homes,Highland Heights Annex,Held: 1 Timely,S-48201-00017|Quintessa Homes|Highland Heights Annex,filed,,2025-04-18,gains a value
+L-000446,Quintessa Homes,Westview Terrace,Held: 1 Timely,S-48201-00183|Quintessa Homes|Westview Terrace,filed,,2026-09-03,gains a value
+L-000447,R & A Custom Builders LLC,Liberty Green,Held: 2 Homebuilder,pi:10025281,address,,no address on record (see source link),gains a value
+L-000448,Ramulus LLC,LOTS ON MOODY,Held: 1 Timely,pi:6733013,address,"Moody RD, Needville, TX 77461","Moody RD, Needville, TX 77461 (no house number)",changes
+L-000449,Ravenna Homes,Artavia,Held: 1 Timely,S-48339-00027|Ravenna Homes|Artavia,filed,,2019-08-20,gains a value
+L-000450,Ravenna Homes,Audubon Heron Run,Held: 1 Timely,S-48339-00089|Ravenna Homes|Audubon Heron Run,county,,Montgomery,gains a value
+L-000451,CW Audubon Two LLC,Audubon Heron Run,Held: 1 Timely,S-48339-00089|CW Audubon Two LLC|Audubon Heron Run,county,,Montgomery,gains a value
+L-000451,CW Audubon Two LLC,Audubon Heron Run,Held: 1 Timely,S-48339-00089|CW Audubon Two LLC|Audubon Heron Run,lots,35,90,changes
+L-000451,CW Audubon Two LLC,Audubon Heron Run,Held: 1 Timely,S-48339-00089|CW Audubon Two LLC|Audubon Heron Run,filed,2025-07-08,2026-01-02,changes
+L-000452,EHT OF TEXAS,Audubon Heron Run,Held: 1 Timely,S-48339-00089|EHT OF TEXAS|Audubon Heron Run,county,,Montgomery,gains a value
+L-000452,EHT OF TEXAS,Audubon Heron Run,Held: 1 Timely,S-48339-00089|EHT OF TEXAS|Audubon Heron Run,lots,35,43,changes
+L-000452,EHT OF TEXAS,Audubon Heron Run,Held: 1 Timely,S-48339-00089|EHT OF TEXAS|Audubon Heron Run,filed,2025-07-08,2025-09-29,changes
+L-000453,Ravenna Homes,Bridgeland Creekland Village,Held: 1 Timely,S-48201-00127|Ravenna Homes|Bridgeland Creekland Village,filed,,2024-03-29,gains a value
+L-000454,Ravenna Homes,Bridgeland Parkland Village,Held: 1 Timely,S-48201-00007|Ravenna Homes|Bridgeland Parkland Village,filed,,2025-12-20,gains a value
+L-000455,Ravenna Homes,Bridgeland Prairieland Village,Held: 1 Timely,S-48201-00011|Ravenna Homes|Bridgeland Prairieland Village,filed,,2021-11-17,gains a value
+L-000456,Ravenna Homes,The Highlands,Held: 1 Timely,S-48339-00047|Ravenna Homes|The Highlands,filed,,2021-08-06,gains a value
+L-000457,Ravenna Homes,The Woodlands Hills,Held: 1 Timely,S-48339-00026|Ravenna Homes|The Woodlands Hills,filed,,2026-10-22,gains a value
+L-000458,RDZ Holdings LLC,Highland Heights Green Partial Replat No 1,With a rep before (rep has left),pi:10010732,address,,"1053 WHEATLEY OAK LN, HOUSTON, TX 77091",gains a value
+L-000459,REVOLUTION HOMES,Lindale Park,Held: 1 Timely,S-48201-00083|REVOLUTION HOMES|Lindale Park,filed,,2024-12-20,gains a value
+L-000461,Royal Texan Homes LLC,Lake Creek Ranch Estates,Held: 1 Timely,S-48339-00171|Royal Texan Homes LLC|Lake Creek Ranch Estates,filed,,2024-09-04,gains a value
+L-000462,Royal Texan Homes LLC,Republic Grand Ranch,Held: 1 Timely,S-48339-00001|Royal Texan Homes LLC|Republic Grand Ranch,filed,,2026-07-11,gains a value
+L-000464,SAM HOUSTON HOMES,Elysium At Paul Quinn,Held: 1 Timely,S-48201-01160|SAM HOUSTON HOMES|Elysium At Paul Quinn,filed,,2021-01-25,gains a value
+L-000465,SAM HOUSTON HOMES,Elysium At West Montgomery,Held: 1 Timely,S-48201-01353|SAM HOUSTON HOMES|Elysium At West Montgomery,filed,,2020-10-19,gains a value
+L-000466,Savannah Plantation Homes,Lincoln Park,Held: 1 Timely,S-48039-00063|Savannah Plantation Homes|Lincoln Park,county,,Brazoria,gains a value
+L-000467,Schenck Builders,April Sound,Held: 1 Timely,S-48339-00033|Schenck Builders|April Sound,county,,Montgomery,gains a value
+L-000469,SG HOMES LLC,Commons Waterway,Held: 1 Timely,S-48201-00105|SG HOMES LLC|Commons Waterway,filed,,2023-03-14,gains a value
+L-000471,Signorelli Company,395164,Held: Address,land:Montgomery:395164|Signorelli Company,filed,,2019-03-30,gains a value
+L-000472,Signorelli Company,405115,Held: Address,land:Montgomery:405115|Signorelli Company,lat,,30.2874621,gains a value
+L-000472,Signorelli Company,405115,Held: Address,land:Montgomery:405115|Signorelli Company,lon,,-95.7612208,gains a value
+L-000472,Signorelli Company,405115,Held: Address,land:Montgomery:405115|Signorelli Company,filed,,2019-03-30,gains a value
+L-000473,Signorelli Company,Caney Mills,Held: 1 Timely,S-48339-00097|Signorelli Company|Caney Mills,filed,,2021-03-23,gains a value
+L-000474,Signorelli Company,Granger Pines,Held: 1 Timely,S-48339-00277|Signorelli Company|Granger Pines,county,,Montgomery,gains a value
+L-000475,Signorelli Company,Magnolia Springs,Held: 1 Timely,S-48339-00106|Signorelli Company|Magnolia Springs,filed,,2021-10-26,gains a value
+L-000476,Sitterle Homes,Fulshear Lakes Lakeside Park,Held: 1 Timely,S-48157-00125|Sitterle Homes|Fulshear Lakes Lakeside Park,address,"32403 Ebony Jewelwing CT, Fulshear, TX  77441","32403 Ebony Jewelwing CT, Fulshear, TX 77441",same when case and spaces are ignored
+L-000476,Sitterle Homes,Fulshear Lakes Lakeside Park,Held: 1 Timely,S-48157-00125|Sitterle Homes|Fulshear Lakes Lakeside Park,filed,,2024-09-09,gains a value
+L-000477,Sitterle Homes,Grand Prairie,Held: 1 Timely,S-48201-00131|Sitterle Homes|Grand Prairie,filed,,2023-09-07,gains a value
+L-000478,SREI LLC,Highland Heights,Held: 1 Timely,S-48201-00139|SREI LLC|Highland Heights,filed,,2026-11-21,gains a value
+L-000479,Sterling Builders,Sterling Creek,Held: 1 Timely,S-48167-00048|Sterling Builders|Sterling Creek,county,,Galveston,gains a value
+L-000480,STOECKER CORP,The Lakes At Crockett Martin,Held: 1 Timely,S-48339-00262|STOECKER CORP|The Lakes At Crockett Martin,county,,Montgomery,gains a value
+L-000481,STONEMANOR HOMES,SUMMER PLACE,Held: Address,pi:10314161,address,,no address on record (see source link),gains a value
+L-000482,STONEMANOR HOMES,Summer Place,Held: 1 Timely,S-48339-00415|STONEMANOR HOMES|Summer Place,filed,,2023-08-08,gains a value
+L-000483,STONEMANOR HOMES,Sur,Held: 1 Timely,S-48201-00509|STONEMANOR HOMES|Sur,county,,Harris,gains a value
+L-000484,Sullivan Brothers Family of Companies,Fulshear Lakes Hillside,Held: 1 Timely,S-48157-00134|Sullivan Brothers Family of Companies|Fulshear Lakes Hillside,county,,Fort Bend,gains a value
+L-000484,Sullivan Brothers Family of Companies,Fulshear Lakes Hillside,Held: 1 Timely,S-48157-00134|Sullivan Brothers Family of Companies|Fulshear Lakes Hillside,address,"32402 Valley Redstem WAY, Fulshear, TX  77441","32402 Valley Redstem WAY, Fulshear, TX 77441",same when case and spaces are ignored
+L-000485,SZQ Properties,Highland Heights Place,Held: 1 Timely,S-48201-00977|SZQ Properties|Highland Heights Place,county,,Harris,gains a value
+L-000486,Terrenos Houston,Deerwood,Held: 1 Timely,S-48339-00077|Terrenos Houston|Deerwood,county,,Montgomery,gains a value
+L-000487,Terrenos Houston,Ridgewood Estates,Held: 1 Timely,S-48157-00082|Terrenos Houston|Ridgewood Estates,address,"506 Mulberry AVE, Fresno, TX  77545","506 Mulberry AVE, Fresno, TX 77545",same when case and spaces are ignored
+L-000487,Terrenos Houston,Ridgewood Estates,Held: 1 Timely,S-48157-00082|Terrenos Houston|Ridgewood Estates,filed,,1965-07-22,gains a value
+L-000488,TIPLER Group,Pine Island At Woodforest,Held: 1 Timely,S-48339-00229|TIPLER Group|Pine Island At Woodforest,county,,Montgomery,gains a value
+L-000489,"Tphtl Rogers, LLC",Pecan Ridge,Held: 1 Timely,"S-48157-00040|Tphtl Rogers, LLC|Pecan Ridge",county,,Fort Bend,gains a value
+L-000489,"Tphtl Rogers, LLC",Pecan Ridge,Held: 1 Timely,"S-48157-00040|Tphtl Rogers, LLC|Pecan Ridge",address,"31603 Hatcher Grove LN, Fulshear, TX  77441","31603 Hatcher Grove LN, Fulshear, TX 77441",same when case and spaces are ignored
+L-000490,TPHTM 529 LLC,Grand Mason,Held: 1 Timely,S-48201-00078|TPHTM 529 LLC|Grand Mason,county,,Harris,gains a value
+L-000491,TRINITY SIGNATURE HOMES,High Meadow West,Held: 1 Timely,S-48339-00039|TRINITY SIGNATURE HOMES|High Meadow West,filed,,2025-12-09,gains a value
+L-000492,"Tshh, LLC",Riviera Pines,Held: 1 Timely,"S-48201-00324|Tshh, LLC|Riviera Pines",filed,,2025-09-11,gains a value
+L-000496,Wan Bridge,BELLAIRE TOWNHOMES,Held: 3 Project,pi:11510688,address,"Mason RD, Richmond, TX 77407","Mason RD, Richmond, TX 77407 (no house number)",changes
+L-000497,Wbwt Balmoral Section 27 LLC,Balmoral,Held: 1 Timely,S-48201-00023|Wbwt Balmoral Section 27 LLC|Balmoral,filed,,2024-02-09,gains a value
+L-000498,WESTWOOD HOMES,Liberty Road Manor,Held: 1 Timely,S-48201-00138|WESTWOOD HOMES|Liberty Road Manor,filed,,2020-05-11,gains a value
+L-000499,WISTERIA INTERESTS LLC,West 99 GP,Held: 2 Homebuilder,pi:10026288,address,,no address on record (see source link),gains a value
+L-000500,WS4 HOMES,Bar X Ranch,Held: 1 Timely,S-48039-00001|WS4 HOMES|Bar X Ranch,county,,Brazoria,gains a value
+L-000502,ZOOM HOMES LLC,Tuskegee Estates,Held: 1 Timely,S-48201-01232|ZOOM HOMES LLC|Tuskegee Estates,county,,Harris,gains a value
+L-000503,ZOOM HOMES LLC,Wheatley Landing,Held: 1 Timely,S-48201-01215|ZOOM HOMES LLC|Wheatley Landing,filed,,2026-03-07,gains a value
+L-000514,,Falls Lake Sanctuary,Held: Company named,pi_raleigh:502508,address,"PURNELL RD, Wake County, NC","PURNELL RD, Wake County, NC (no house number)",changes
+L-000515,,Morgan Meadows: Prelim,Held: Company named,pi_raleigh:24294427,address,"BAPTIST GROVE RD, Harnett County, NC","BAPTIST GROVE RD, Harnett County, NC (no house number)",changes
+L-000519,,Subdivision - Exempt SUB26-0107,Held: Company named,pi_raleigh:19551195,address,,no address on record (see source link),gains a value
+L-000522,,Willow Springs Subdivision Ph 2,Held: Company named,pi_raleigh:508140,address,"OLD STAGE RD, Wake County, NC","OLD STAGE RD, Wake County, NC (no house number)",changes
+L-000527,ALLIED MANAGEMENT GROUP LLC,Plat 213-162 (Kent),Held: 1 Timely,S-37063-10342|ALLIED MANAGEMENT GROUP LLC|Plat 213-162 (Kent),filed,,2026-01-14,gains a value
+L-000529,ARCHER'S PARK LLC,Archer'S Park Ph 1A,Held: 1 Timely,S-37101-10005|ARCHER'S PARK LLC|Archer'S Park Ph 1A,filed,,2026-06-30,gains a value
+L-000530,ARCHER'S PARK LLC,Archer'S Park Ph 1B,Held: 1 Timely,S-37101-10006|ARCHER'S PARK LLC|Archer'S Park Ph 1B,filed,,2026-05-01,gains a value
+L-000532,Barringer Homes,Hinnant Farm East Ph 1,Held: 1 Timely,S-37101-10109|Barringer Homes|Hinnant Farm East Ph 1,county,,Johnston,gains a value
+L-000533,BBNE Development LLC,HERITAGE HOLLOW (PRELIM/A),Held: 2 Homebuilder,pi_raleigh:11270004,address,"CHRISTIAN LIGHT RD FUQUAY-VARINA, NC 27526","CHRISTIAN LIGHT RD FUQUAY-VARINA, NC 27526 (no house number)",changes
+L-000534,Better Construction Llc,Plat 215-197 (C),Held: 1 Timely,S-37063-05209|Better Construction Llc|Plat 215-197 (C),filed,,2025-09-27,gains a value
+L-000535,Blue Heel Homes,Sunset Hills Extended,Held: 1 Timely,S-37183-35059|Blue Heel Homes|Sunset Hills Extended,filed,,2026-07-22,gains a value
+L-000536,BLUE HERON SIGNATURE HOMES LLC,Sanctuary At Falls Lake,Held: 1 Timely,S-37183-35052|BLUE HERON SIGNATURE HOMES LLC|Sanctuary At Falls Lake,county,,Wake,gains a value
+L-000537,"Bost Construction Co., Inc.",Wellington Reserve,Held: 1 Timely,"S-37183-30047|Bost Construction Co., Inc.|Wellington Reserve",filed,,2023-12-18,gains a value
+L-000538,Bounty Construction,Marshall Landing,Held: 1 Timely,S-37069-05006|Bounty Construction|Marshall Landing,county,,Franklin,gains a value
+L-000541,BRANDYWINE HOMES INC,Sanders Grove,Held: 1 Timely,S-37069-00084|BRANDYWINE HOMES INC|Sanders Grove,county,,Franklin,gains a value
+L-000542,Colebrooke Custom Homes,Sanders Grove,Held: 1 Timely,S-37069-00084|Colebrooke Custom Homes|Sanders Grove,county,,Franklin,gains a value
+L-000542,Colebrooke Custom Homes,Sanders Grove,Held: 1 Timely,S-37069-00084|Colebrooke Custom Homes|Sanders Grove,filed,2026-02-26,2025-04-22,changes
+L-000543,Braswell Custom Homes,Sorrell Oaks,Held: 1 Timely,S-37069-00085|Braswell Custom Homes|Sorrell Oaks,county,,Franklin,gains a value
+L-000548,CARROLL CONSTRUCTION HOMES,Graham'S Place Ph 1,Held: 1 Timely,S-37101-10095|CARROLL CONSTRUCTION HOMES|Graham'S Place Ph 1,county,,Johnston,gains a value
+L-000549,CATES BUILDING INC,Anderson Creek,Held: 1 Timely,S-37085-00002|CATES BUILDING INC|Anderson Creek,filed,,2017-05-31,gains a value
+L-000550,CATES BUILDING INC,"Anderson Creek , Anderson Creek Club",Held: 1 Timely,"S-37085-00003|CATES BUILDING INC|Anderson Creek , Anderson Creek Club",filed,,2026-07-17,gains a value
+L-000551,CATES BUILDING INC,Maggie Way Ph 3B,Held: 1 Timely,S-37101-10147|CATES BUILDING INC|Maggie Way Ph 3B,filed,,2025-08-28,gains a value
+L-000553,CATES BUILDING INC,Maggie Way Phase 4A Subdivision ( Lot# 250),Held: 1 Timely,pi_raleigh:2573960,address,"near STOTTS MILL RD, Johnston County, NC","near STOTTS MILL RD, Johnston County, NC (no house number)",changes
+L-000554,CATES BUILDING INC,Shadow Ridge,Held: 1 Timely,S-37183-70058|CATES BUILDING INC|Shadow Ridge,county,,Wake,gains a value
+L-000555,Chamberlain Homes,Old Mill Village - Lot5,Held: 1 Timely,S-37183-15048|Chamberlain Homes|Old Mill Village - Lot5,county,,Wake,gains a value
+L-000556,Chesapeake Homes,Highgate Ph 5,Held: 1 Timely,S-37101-05138|Chesapeake Homes|Highgate Ph 5,county,,Johnston,gains a value
+L-000558,Cimarron Homes,Raven St Utility Flagpole,With Ben now,pi_raleigh:24202826,address,,"1000 A RAVEN ST, Durham County, NC",gains a value
+L-000559,Copper Builders,The Grove At Gordon St/Ph01-04,Held: 1 Timely,S-37063-10013|Copper Builders|The Grove At Gordon St/Ph01-04,county,,Durham,gains a value
+L-000561,"Crosswind Custom Homes, Inc",The Peninsula At Cattail Ph 1,Held: 1 Timely,"S-37101-10209|Crosswind Custom Homes, Inc|The Peninsula At Cattail Ph 1",filed,,2026-05-14,gains a value
+L-000565,Davson Custom Homes Company,Pilot Ridge,Held: 1 Timely,S-37069-00077|Davson Custom Homes Company|Pilot Ridge,county,,Franklin,gains a value
+L-000566,AWB HOMES,Pilot Ridge,Held: 1 Timely,S-37069-00077|AWB HOMES|Pilot Ridge,county,,Franklin,gains a value
+L-000566,AWB HOMES,Pilot Ridge,Held: 1 Timely,S-37069-00077|AWB HOMES|Pilot Ridge,lots,8,14,changes
+L-000566,AWB HOMES,Pilot Ridge,Held: 1 Timely,S-37069-00077|AWB HOMES|Pilot Ridge,filed,2024-03-19,2022-09-28,changes
+L-000572,ExperienceOne Homes,Elizabeth Springs Townhomes,Held: 1 Timely,S-37183-75015|ExperienceOne Homes|Elizabeth Springs Townhomes,filed,,2026-05-19,gains a value
+L-000573,FIDELIS CONSTRUCTION INC,Huntsburg,Held: 1 Timely,S-37069-00050|FIDELIS CONSTRUCTION INC|Huntsburg,county,,Franklin,gains a value
+L-000574,Fitch Creations,Bradford Place,Held: 1 Timely,S-37037-00007|Fitch Creations|Bradford Place,county,,Chatham,gains a value
+L-000574,Fitch Creations,Bradford Place,Held: 1 Timely,S-37037-00007|Fitch Creations|Bradford Place,address,4119  THE KNOLLS CLOSE,4119 THE KNOLLS CLOSE,same when case and spaces are ignored
+L-000576,Fleming Homes,Dogeye Ph 2,Held: 1 Timely,S-37101-00093|Fleming Homes|Dogeye Ph 2,county,,Johnston,gains a value
+L-000578,Future Homes Inc. By Jim Thompson,The Preserve At Holland,Held: 1 Timely,S-37183-05086|Future Homes Inc. By Jim Thompson|The Preserve At Holland,county,,Wake,gains a value
+L-000579,GA 240 LLC,Governors Club,Held: 1 Timely,S-37037-00032|GA 240 LLC|Governors Club,filed,,2019-10-10,gains a value
+L-000580,Gammon Communities,Oak Tree Townhomes,Held: 1 Timely,S-37101-05195|Gammon Communities|Oak Tree Townhomes,county,,Johnston,gains a value
+L-000581,Gammon Communities,Tobacco Road,Held: 1 Timely,S-37085-05094|Gammon Communities|Tobacco Road,filed,,2026-03-07,gains a value
+L-000582,Gander Development (land developer),Stancil Farms - Phase II,Held: 2 Homebuilder,pi_raleigh:988003,address,"STANCIL FARM RD, Wake County, NC","STANCIL FARM RD, Wake County, NC (no house number)",changes
+L-000584,GARMAN HOMES LLC,Ponder,Held: 1 Timely,S-37183-70050|GARMAN HOMES LLC|Ponder,county,,Wake,gains a value
+L-000585,GARMAN HOMES LLC,Tupelo Junction South Ph3,In the Pool,S-37135-00029|GARMAN HOMES LLC|Tupelo Junction South Ph3,filed,,2026-07-21,gains a value
+L-000586,GEMSTONE HOMES LLC,Mclaurin Farm,Held: 1 Timely,S-37183-00054|GEMSTONE HOMES LLC|Mclaurin Farm,county,,Wake,gains a value
+L-000587,GLENWOOD HOMES LLC,Carolina Landing Ph 2 Sec 1,Held: 1 Timely,S-37101-10036|GLENWOOD HOMES LLC|Carolina Landing Ph 2 Sec 1,county,,Johnston,gains a value
+L-000589,Goetze / Deacon Development,Wynstan,Held: 2 Homebuilder,pi_raleigh:1408238,address,"MITCHELL MILL RD, Wake County, NC","MITCHELL MILL RD, Wake County, NC (no house number)",changes
+L-000590,Grand Tradition,Kettle Creek,Held: 1 Timely,S-37069-00052|Grand Tradition|Kettle Creek,county,,Franklin,gains a value
+L-000591,GRAND TRADITION LLC,Pearl Street Twnhms Corr,Held: 1 Timely,S-37183-45019|GRAND TRADITION LLC|Pearl Street Twnhms Corr,county,,Wake,gains a value
+L-000594,Habitech Builders,DSLC  - 3616 LOUISBURY ROAD,Held: 3 Project,pi_raleigh:484100,project,DSLC  - 3616 LOUISBURY ROAD,DSLC - 3616 LOUISBURY ROAD,same when case and spaces are ignored
+L-000597,HHHunt,Summit At Morgan,Held: 1 Timely,S-37037-00067|HHHunt|Summit At Morgan,county,,Chatham,gains a value
+L-000598,J Fuller Homes,Summit At Morgan,Held: 1 Timely,S-37037-00067|J Fuller Homes|Summit At Morgan,county,,Chatham,gains a value
+L-000598,J Fuller Homes,Summit At Morgan,Held: 1 Timely,S-37037-00067|J Fuller Homes|Summit At Morgan,lots,21,9,changes
+L-000598,J Fuller Homes,Summit At Morgan,Held: 1 Timely,S-37037-00067|J Fuller Homes|Summit At Morgan,filed,2025-08-28,2024-05-06,changes
+L-000599,Highlands at Highgrove LLC (David Raynor),Highlands at Highgrove: Preliminary,Held: 2 Homebuilder,pi_raleigh:24292667,address,"ANDOVER WAY SPRING LAKE, NC 28390","ANDOVER WAY SPRING LAKE, NC 28390 (no house number)",changes
+L-000601,"Hoeken Design Build, Llc",FOREST CREEK ESTATES SUBDIVISION,Held: Address,"land:Orange:9877901943|Hoeken Design Build, Llc",lat,,36.1429169,gains a value
+L-000601,"Hoeken Design Build, Llc",FOREST CREEK ESTATES SUBDIVISION,Held: Address,"land:Orange:9877901943|Hoeken Design Build, Llc",lon,,-79.0708021,gains a value
+L-000601,"Hoeken Design Build, Llc",FOREST CREEK ESTATES SUBDIVISION,Held: Address,"land:Orange:9877901943|Hoeken Design Build, Llc",filed,,2026-03-25,gains a value
+L-000604,HOMES BY DICKERSON INC,Parkland Dr,Held: 1 Timely,S-37037-00054|HOMES BY DICKERSON INC|Parkland Dr,county,,Chatham,gains a value
+L-000606,HOMES BY DICKERSON INC,Plat 208-397 (Bivins),Held: 1 Timely,S-37063-10285|HOMES BY DICKERSON INC|Plat 208-397 (Bivins),filed,,2024-01-23,gains a value
+L-000607,HOMES BY DICKERSON INC,The Peninsula At Cattail Ph 1,Held: 1 Timely,S-37101-10209|HOMES BY DICKERSON INC|The Peninsula At Cattail Ph 1,filed,,2026-01-08,gains a value
+L-000609,"ICG Homes, LLC",2301 BALLYWATER LEA WAY WAKE FOREST 27587,With Ben now,pi_raleigh:507923,address,,"2204 BALLYWATER LEA WAY, Wake County, NC",gains a value
+L-000610,"ICG Homes, LLC",7928 WEXFORD WATERS LN WAKE FOREST 27587,With Ben now,pi_raleigh:1408166,address,,"7900 WEXFORD WATERS LN, Wake County, NC",gains a value
+L-000612,"ICG Homes, LLC",Summerlin Estates,Held: 1 Timely,"S-37183-05082|ICG Homes, LLC|Summerlin Estates",county,,Wake,gains a value
+L-000613,Upright Builders,Summerlin Estates,Held: 1 Timely,S-37183-05082|Upright Builders|Summerlin Estates,county,,Wake,gains a value
+L-000613,Upright Builders,Summerlin Estates,Held: 1 Timely,S-37183-05082|Upright Builders|Summerlin Estates,lots,10,8,changes
+L-000613,Upright Builders,Summerlin Estates,Held: 1 Timely,S-37183-05082|Upright Builders|Summerlin Estates,filed,2026-07-24,2026-07-08,changes
+L-000614,"Poythress Construction Co., Inc.",Summerlin Estates,Held: 1 Timely,"S-37183-05082|Poythress Construction Co., Inc.|Summerlin Estates",county,,Wake,gains a value
+L-000614,"Poythress Construction Co., Inc.",Summerlin Estates,Held: 1 Timely,"S-37183-05082|Poythress Construction Co., Inc.|Summerlin Estates",lots,10,9,changes
+L-000614,"Poythress Construction Co., Inc.",Summerlin Estates,Held: 1 Timely,"S-37183-05082|Poythress Construction Co., Inc.|Summerlin Estates",filed,2026-07-24,2026-04-20,changes
+L-000618,"Ken Harvey Homes, L.L.C.",Earp Farm West,Held: 1 Timely,"S-37101-10064|Ken Harvey Homes, L.L.C.|Earp Farm West",county,,Johnston,gains a value
+L-000619,"Ken Harvey Homes, L.L.C.",Extension of Water and Sewer Mains for Single Family Dwelling,With Ben now,pi_raleigh:503893,address,,"100 CHATTERSON DR, Wake County, NC",gains a value
+L-000620,LAWRENCE HOMES,Harvest View Estates,Held: 1 Timely,S-37069-00042|LAWRENCE HOMES|Harvest View Estates,county,,Franklin,gains a value
+L-000622,LEGACY CUSTOM HOMES INC,Grant Avenue Townhomes,Held: 1 Timely,S-37183-35022|LEGACY CUSTOM HOMES INC|Grant Avenue Townhomes,county,,Wake,gains a value
+L-000623,LILIUM HOMES INC,Royale,Held: 1 Timely,S-37069-05013|LILIUM HOMES INC|Royale,county,,Franklin,gains a value
+L-000624,M.T. Murphy Construction,Beulahmoore Subdivision,Held: 2 Homebuilder,pi_raleigh:2574296,address,,"no street address on record; site at 35.59563, -78.18731",gains a value
+L-000628,MAGGIE WAY LLC,Maggie Way Ph 4,Held: 1 Timely,S-37101-10149|MAGGIE WAY LLC|Maggie Way Ph 4,county,,Johnston,gains a value
+L-000629,Mangrum Building Custom Homes,The Nest Townhomes,Held: 3 Project,pi_raleigh:477593,address,"S MAIN ST, Wake County, NC","S MAIN ST, Wake County, NC (no house number)",changes
+L-000630,Marquis Homes & Co,Clemons Falls Subdivision,Held: 2 Homebuilder,pi_raleigh:508144,address,"CREEDMOOR RD, Wake County, NC","CREEDMOOR RD, Wake County, NC (no house number)",changes
+L-000633,McKee Homes,"The Walk @ East Village Ph 4A,4B,4C",Held: 1 Timely,"S-37101-05310|McKee Homes|The Walk @ East Village Ph 4A,4B,4C",county,,Johnston,gains a value
+L-000634,McKinley Homes,Kinsley,Held: 1 Timely,S-37069-00053|McKinley Homes|Kinsley,county,,Franklin,gains a value
+L-000639,National Home Corporation,The Reserve At Four Oaks,Held: 1 Timely,S-37101-05295|National Home Corporation|The Reserve At Four Oaks,county,,Johnston,gains a value
+L-000641,ONE 27 HOMES / RiverWILD (site builders),Deals On Wheels Incorporated,Held: Address,pi_raleigh:2573986,address,,"no street address on record; site at 35.76709, -78.29610",gains a value
+L-000642,PAKT CONSTRUCTION,Preserve West - Phase 1,Held: 3 Project,pi_raleigh:18503586,address,"BRUCE GARNER RD, Granville County, NC","BRUCE GARNER RD, Granville County, NC (no house number)",changes
+L-000643,"Paragon Building Group, Inc",Brixley,Held: 1 Timely,"S-37183-70011|Paragon Building Group, Inc|Brixley",filed,,2024-07-10,gains a value
+L-000644,"Poythress Construction Co., Inc.",Laurel Ridge Estate,Held: 1 Timely,"S-37037-00043|Poythress Construction Co., Inc.|Laurel Ridge Estate",address,115  Blufftonwood Dr,115 Blufftonwood Dr,same when case and spaces are ignored
+L-000644,"Poythress Construction Co., Inc.",Laurel Ridge Estate,Held: 1 Timely,"S-37037-00043|Poythress Construction Co., Inc.|Laurel Ridge Estate",filed,,2025-07-25,gains a value
+L-000645,Prewitt-Douglas Custom Homes,Chapel Ridge,Held: 1 Timely,S-37037-00019|Prewitt-Douglas Custom Homes|Chapel Ridge,county,,Chatham,gains a value
+L-000645,Prewitt-Douglas Custom Homes,Chapel Ridge,Held: 1 Timely,S-37037-00019|Prewitt-Douglas Custom Homes|Chapel Ridge,address,191  Colonial Trail Ct,191 Colonial Trail Ct,same when case and spaces are ignored
+L-000646,Prewitt-Douglas Custom Homes,North Chapel Ridge,Held: 3 Project,S-37037-00053|Prewitt-Douglas Custom Homes|North Chapel Ridge,address,36  Rosefield Ct,36 Rosefield Ct,same when case and spaces are ignored
+L-000646,Prewitt-Douglas Custom Homes,North Chapel Ridge,Held: 3 Project,S-37037-00053|Prewitt-Douglas Custom Homes|North Chapel Ridge,filed,,2026-09-17,gains a value
+L-000647,"RAYNOR BUILDERS, INC",Aunset Hills Extension Lts 1-3,Held: 1 Timely,"S-37183-35105|RAYNOR BUILDERS, INC|Aunset Hills Extension Lts 1-3",filed,,2026-01-06,gains a value
+L-000648,Reese Construction,Cotton Farms,Held: 1 Timely,S-37085-05026|Reese Construction|Cotton Farms,county,,Harnett,gains a value
+L-000651,Sadler Construction Inc,Laurel Ridge Estate,Held: 3 Project,S-37037-00043|Sadler Construction Inc|Laurel Ridge Estate,address,349  Brook Green Ln,349 Brook Green Ln,same when case and spaces are ignored
+L-000651,Sadler Construction Inc,Laurel Ridge Estate,Held: 3 Project,S-37037-00043|Sadler Construction Inc|Laurel Ridge Estate,filed,,2026-09-17,gains a value
+L-000652,Satterwhite Construction,Brannon Manor,Held: 1 Timely,S-37069-00013|Satterwhite Construction|Brannon Manor,county,,Franklin,gains a value
+L-000655,Southview Homes LLC,Talton Pointe,Held: 1 Timely,S-37101-10205|Southview Homes LLC|Talton Pointe,filed,,2022-08-26,gains a value
+L-000658,Stone Street Builders,Winston Pointe Estates Ph 4A,Held: 1 Timely,S-37101-00286|Stone Street Builders|Winston Pointe Estates Ph 4A,filed,,2020-04-28,gains a value
+L-000659,Stone Street Builders,Winston Pointe Estates Ph 4B,Held: 1 Timely,S-37101-00287|Stone Street Builders|Winston Pointe Estates Ph 4B,filed,,2021-04-21,gains a value
+L-000660,"SUPERIOR CUSTOM BUILDERS, INC",Stonegate At St Andrews,Held: 1 Timely,"S-37183-60049|SUPERIOR CUSTOM BUILDERS, INC|Stonegate At St Andrews",county,,Wake,gains a value
+L-000662,Telesis Construction Management LLC,Subdivision - Regulated SUB26-0068,Held: Address,pi_raleigh:19550786,address,,no address on record (see source link),gains a value
+L-000665,The Tuscan Group,Chestnut Creek,Held: 1 Timely,S-37037-00022|The Tuscan Group|Chestnut Creek,county,,Chatham,gains a value
+L-000666,TLE Homes,Riley Glenn,Held: 1 Timely,S-37101-00198|TLE Homes|Riley Glenn,county,,Johnston,gains a value
+L-000670,Tripp Loyd Builders,Shadow Creek Estates Impv,Held: 1 Timely,S-37183-50233|Tripp Loyd Builders|Shadow Creek Estates Impv,filed,,2026-09-15,gains a value
+L-000672,Unknown (possible Caviness family),RYDERBROOK (PRELIM/A),Held: Company named,pi_raleigh:11269607,address,"BAPTIST GROVE RD FUQUAY-VARINA, NC 27526","BAPTIST GROVE RD FUQUAY-VARINA, NC 27526 (no house number)",changes
+L-000675,Upright Builders,Montvale,Held: 1 Timely,S-37183-10063|Upright Builders|Montvale,filed,,2025-05-06,gains a value
+L-000676,Upright Builders,The Vineyards,Held: 1 Timely,S-37037-00075|Upright Builders|The Vineyards,address,102  AUTUMN GATE ST,102 AUTUMN GATE ST,same when case and spaces are ignored
+L-000676,Upright Builders,The Vineyards,Held: 1 Timely,S-37037-00075|Upright Builders|The Vineyards,filed,,2026-08-18,gains a value
+L-000677,"UPTON & CO, INC",Sunset Hills,Held: 1 Timely,"S-37183-35058|UPTON & CO, INC|Sunset Hills",filed,,2024-10-14,gains a value
+L-000678,WAGONER HOMES INC,The Vineyards,Held: 1 Timely,S-37037-00075|WAGONER HOMES INC|The Vineyards,address,142  AUTUMN GATE ST,142 AUTUMN GATE ST,same when case and spaces are ignored
+L-000678,WAGONER HOMES INC,The Vineyards,Held: 1 Timely,S-37037-00075|WAGONER HOMES INC|The Vineyards,filed,,2026-04-15,gains a value
+L-000679,WARDSON CONSTRUCTION INC,Carriage Farm,Held: 1 Timely,S-37183-35011|WARDSON CONSTRUCTION INC|Carriage Farm,county,,Wake,gains a value
+L-000682,West Homes,Oak Park,Held: 1 Timely,S-37069-00065|West Homes|Oak Park,county,,Franklin,gains a value
+L-000684,Williams Realty & Building Co,H J Bryson Property,Held: 1 Timely,S-37183-35267|Williams Realty & Building Co|H J Bryson Property,filed,,2025-11-08,gains a value
+L-000688,Silver Hill Homes,Yellowstone Farm,With a rep before (Ben),S-13117-00159|Silver Hill Homes|Yellowstone Farm,address,"2680 JOSEPH DR, Forsyth County, GA",2605 JOSEPH DR,changes
+L-000688,Silver Hill Homes,Yellowstone Farm,With a rep before (Ben),S-13117-00159|Silver Hill Homes|Yellowstone Farm,filed,2026-08-04,2024-02-14,changes
+L-000689,Giddens Homes,Riverstone,With Mike now,S-48491-00131|Giddens Homes|Riverstone,address,"1100 STORMY DR, GEORGETOWN, TX  78628","1100 STORMY DR, GEORGETOWN, TX 78628",same when case and spaces are ignored
+L-000689,Giddens Homes,Riverstone,With Mike now,S-48491-00131|Giddens Homes|Riverstone,filed,,2024-04-26,gains a value
+L-000690,Giddens Homes,RIVERSTONE PHASE C,With Mike now,pi:7075450,address,,"1100 STORMY DR, GEORGETOWN, TX 78628",gains a value
+L-000691,Giddens Homes,Scofield Farms,With Mike now,S-48491-00191|Giddens Homes|Scofield Farms,county,,Williamson,gains a value
+L-000691,Giddens Homes,Scofield Farms,With Mike now,S-48491-00191|Giddens Homes|Scofield Farms,address,"200 SCOFIELD AVE, GEORGETOWN, TX  78626","200 SCOFIELD AVE, GEORGETOWN, TX 78626",same when case and spaces are ignored
+L-000692,Giddens Homes,Scofield Farms Phase 2,With Mike now,pi:11529258,address,,"near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626",gains a value
+L-000693,Risewell Homes,BRIGGS TRACT,With Ben now,pi:11528834,address,,"CR 110, GEORGETOWN, TX 78626 (no house number)",gains a value
+L-000694,Risewell Homes,Lariat Secs 3 &,With Ben now,S-48491-00255|Risewell Homes|Lariat Secs 3 &,address,"200 LANGHORNE BND, LIBERTY HILL, TX  78642","200 LANGHORNE BND, LIBERTY HILL, TX 78642",same when case and spaces are ignored
+L-000694,Risewell Homes,Lariat Secs 3 &,With Ben now,S-48491-00255|Risewell Homes|Lariat Secs 3 &,filed,,2024-03-15,gains a value
+L-000696,Better Path Homes,Better Path Subdivision (Kerr St NW),With a rep before (Ben),lead:636067c13f,address,,"Kerr St NW (no house number), Concord, NC",gains a value
+L-000697,DESIGNER CONSTRUCTION,GLENWOOD DRIVE SITE,With a rep before (Ben),S-37119-00549|DESIGNER CONSTRUCTION|GLENWOOD DRIVE SITE,county,,Mecklenburg,gains a value
+L-000699,Evans Coghill Homes,The Childers Subdivision,With Ben now,pi:1676325,address,,"13419 HUNTERSVILLE-CONCORD RD, Mecklenburg County, NC",gains a value
+L-000700,Evans Coghill Homes,VINEYARDS,With Ben now,S-37119-00048|Evans Coghill Homes|VINEYARDS,filed,,2025-01-30,gains a value
+L-000701,Exeter Building Company,Davidson Farms (Sub-Infra/BMP),With a rep before (Mike),pi:1674917,address,,no address on record (see source link),gains a value
+L-000702,Four Corners of Charlotte,2100000038 Four Corners - Traylor Road,With Mike now,pi:4934347,address,,"1185 TRAYLOR RD, York County, SC",gains a value
+L-000703,Four Corners of Charlotte,8408 McClure Cir - RTAP #2,With Mike now,pi:1650531,address,,"8408 McClure Cir - RTAP #2, Mecklenburg County, NC",gains a value
+L-000704,Four Corners of Charlotte,Hirva Rose,With Mike now,pi:1650362,address,,no address on record (see source link),gains a value
+L-000705,Four Corners of Charlotte,LONG CREEK,With Mike now,S-37119-00746|Four Corners of Charlotte|LONG CREEK,county,,Mecklenburg,gains a value
+L-000706,Four Corners of Charlotte,Mcalpine,With Mike now,S-37119-02442|Four Corners of Charlotte|Mcalpine,filed,,2026-05-29,gains a value
+L-000707,Four Corners of Charlotte,Sunlit Farms - RTAP,With Mike now,pi:1650056,address,,no address on record (see source link),gains a value
+L-000708,Four Corners of Charlotte,Valleyview Townhomes - RTAP #3,With Mike now,pi:1650092,address,,no address on record (see source link),gains a value
+L-000710,Hopper Communities,"Hopper Communities, Inc",With Ben now,pi:1980338,address,,"2228 SAM NEWELL RD MATTHEWS, NC",gains a value
+L-000711,Hopper Communities,NORMAN PARK,With Ben now,S-37119-00052|Hopper Communities|NORMAN PARK,filed,,2011-08-30,gains a value
+L-000712,Hopper Communities,Sam Newell PCO Concept Plan,With Ben now,P-37119-00420|Hopper Communities|Sam Newell PCO Concept Plan,county,,Mecklenburg,gains a value
+L-000715,JR Homes,McKee Road Subdivision,With a rep before (Ben),P-37119-00120|JR Homes|McKee Road Subdivision,county,,Mecklenburg,gains a value
+L-000716,JR Homes,Rocky River Unplatted,With a rep before (Ben),S-37179-00063|JR Homes|Rocky River Unplatted,filed,,2026-06-25,gains a value
+L-000718,Kinger Development Group (Kinger Homes),Mt Harmony Matthews Subdivision,With a rep before (Mike),pi:2711199,address,,no address on record (see source link),gains a value
+L-000720,Kinger Development Group (Kinger Homes),WILLIAMSON WOODS,With a rep before (Mike),S-37119-00194|Kinger Development Group (Kinger Homes)|WILLIAMSON WOODS,filed,,2025-11-24,gains a value
+L-000722,Kinger Homes,Dogwood Townhomes - RTAP,With a rep before (Mike),pi:1650029,address,,no address on record (see source link),gains a value
+L-000723,Level Up Contracting,82 Sumner Ave Townhomes,With a rep before (Mike),lead:5a43617026,address,82 Sumner Ave Townhomes,"82 Sumner Ave, Concord, NC",changes
+L-000724,Niblock Homes,Cordera,With Ben now,S-37025-00078|Niblock Homes|Cordera,county,,Cabarrus,gains a value
+L-000725,Niblock Homes,Cumberland,With Ben now,S-37025-00050|Niblock Homes|Cumberland,filed,,2021-12-10,gains a value
+L-000727,Niblock Homes,"Niblock site, 3303 NC Hwy 49 N (70 ac)",With Ben now,lead:1c1cff5338,address,,"3303 NC Hwy 49 N, Concord, NC",gains a value
+L-000728,Niblock Homes,Saddlehorn,With Ben now,S-37097-00082|Niblock Homes|Saddlehorn,filed,,2026-09-17,gains a value
+L-000729,Northway Homes,5316 Grand Canyon Rd NW,With a rep before (Mike),lead:a3063eaa95,address,,"5316 Grand Canyon Rd NW, Concord, NC",gains a value
+L-000730,Northway Homes,8988 Robinson Church Rd (annex/CZ),With a rep before (Mike),lead:81e4ff7758,address,,"8988 Robinson Church Rd, Harrisburg, NC",gains a value
+L-000731,Northway Homes,Blacksmith Simple EC plan,With a rep before (Mike),pi:2712501,address,,no address on record (see source link),gains a value
+L-000732,Northway Homes,Mcclure Acres/Mcclure Circle,With a rep before (Mike),S-37119-01224|Northway Homes|Mcclure Acres/Mcclure Circle,filed,,2025-12-31,gains a value
+L-000733,Olympia & Wright (Balogh),OLYMPIA & WRIGHT AT WILLIAM STOWE,With a rep before (Ben),pi:1650096,address,,no address on record (see source link),gains a value
+L-000734,Olympia & Wright Homes (owner-builder),Olympia & Wright at Maiden (440 Maiden Ln SW),With a rep before (Ben),lead:da2547e753,address,,"440 Maiden Ln SW, Concord, NC",gains a value
+L-000735,Pinnacle Homes USA,Bluffton Park,With Ben now,S-37025-00085|Pinnacle Homes USA|Bluffton Park,county,,Cabarrus,gains a value
+L-000737,PINNACLE HOMES USA LLC (owner is the builder),Providence Road Subdivision,With Ben now,lead:a82617dfba,filed,,Land purchase 2/26,gains a value
+L-000738,Prespro Homes,Map Of The L.J. Kluttz Farm,With a rep before (Mike),S-37159-00084|Prespro Homes|Map Of The L.J. Kluttz Farm,county,,Rowan,gains a value
+L-000739,PresPro Homes & Neighborhoods,Castle Heights,With a rep before (Mike),S-45091-00118|PresPro Homes & Neighborhoods|Castle Heights,filed,,2026-09-23,gains a value
+L-000740,PresPro Homes & Neighborhoods,Kasen Bluff,With a rep before (Mike),S-37025-00141|PresPro Homes & Neighborhoods|Kasen Bluff,county,,Cabarrus,gains a value
+L-000742,Sangster Investments,Pine Circle Townhomes (902 Pine Circle Dr NW),With a rep before (Ben),lead:d43e86fc4f,address,,"902 Pine Circle Dr NW, Concord, NC",gains a value
+L-000744,South Creek Homes,Black Farms Rd Subdivision,With Mike now,pi:2716871,address,,"15401 BLACK FARMS RD, Mecklenburg County, NC",gains a value
+L-000745,South Creek Homes,Black Farms Road Farmhouse Cluster (#423643),With Mike now,pi:1675423,address,,"near 14508 BLACK FARMS RD, Mecklenburg County, NC",gains a value
+L-000746,South Creek Homes,The Forest at Bailey's Glen: Clubhouse,With Mike now,pi:1675119,address,,"18375 BARNHARDT RD CORNELIUS, NC",gains a value
+L-000747,SSC LLC (owner-builder; Stancil Services),Roberta Road Townhomes (2615 Roberta Rd),With Mike now,lead:7515358219,address,Roberta Road Townhomes (2615 Roberta Rd),"2615 Roberta Rd, Concord, NC",changes
+L-000748,TruForge Homes (Gaddis Bros Property Holdings),"Gaddis Gardens (N. Main Street Infill, SUB 2025-01), 816 N. Main St",With Ben now,lead:ec528bc339,address,,"816 N. Main St, Mount Pleasant, NC",gains a value
+L-000749,TruForge Homes (Gaddis Bros Property Holdings),Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),With Ben now,lead:51dcc99d71,address,Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),"141 Wilkinson Ct SE, Concord, NC",changes
+L-000750,Veer Homes,Aria Townes (Sardis Road),With Ben now,pi:1650484,address,,no address on record (see source link),gains a value
+L-000751,Adeo Homes LLC,Bennington Square Park,With Ben now,pi:10011668,address,,"5123 E CROSSTIMBERS ST, HOUSTON, TX 77016",gains a value
+L-000753,America Intownhomes,Broad Oaks Reserve,With Mike now,pi:10025421,address,,"51 E BROAD OAKS DR, HOUSTON, TX 77056",gains a value
+L-000754,America Intownhomes,Cottage Grove Lake,With Mike now,S-48201-00518|America Intownhomes|Cottage Grove Lake,filed,,2022-05-27,gains a value
+L-000755,America Intownhomes,FLUOR CENTRAL DEVELOPMENT TRACT,With Mike now,land:Fort Bend:R589239|America Intownhomes,address,,"One Fluor Daniel DR, Sugar Land, TX 77478",gains a value
+L-000755,America Intownhomes,FLUOR CENTRAL DEVELOPMENT TRACT,With Mike now,land:Fort Bend:R589239|America Intownhomes,lat,,29.6075623,gains a value
+L-000755,America Intownhomes,FLUOR CENTRAL DEVELOPMENT TRACT,With Mike now,land:Fort Bend:R589239|America Intownhomes,lon,,-95.6270911,gains a value
+L-000755,America Intownhomes,FLUOR CENTRAL DEVELOPMENT TRACT,With Mike now,land:Fort Bend:R589239|America Intownhomes,filed,,2025-06-25,gains a value
+L-000756,America Intownhomes,Mid Lane Reserve,With Mike now,P-48201-00145|America Intownhomes|Mid Lane Reserve,county,,Harris,gains a value
+L-000757,"Brookfield (Brookfield City Place LLC, master developer)",Gardenlight City Place Sec 2,With a rep before (Ben),pi:10026535; pi:10026498,address,,"near 3402 NUTWOOD LN, SPRING, TX 77389",gains a value
+L-000758,Caruso Homes,Colton,With Mike now,S-48339-00088|Caruso Homes|Colton,filed,,2024-11-19,gains a value
+L-000759,Caruso Homes,Madeley Creek Preserve,With Mike now,S-48339-00364|Caruso Homes|Madeley Creek Preserve,filed,,2024-09-16,gains a value
+L-000760,Caruso Homes,The Highlands,With Mike now,S-48339-00047|Caruso Homes|The Highlands,filed,,2025-01-07,gains a value
+L-000761,City Choice Homes,0482160000022,With a rep before (Ben),land:Harris:0482160000022|City Choice Homes,lat,,29.7903561,gains a value
+L-000761,City Choice Homes,0482160000022,With a rep before (Ben),land:Harris:0482160000022|City Choice Homes,lon,,-95.7888001,gains a value
+L-000761,City Choice Homes,0482160000022,With a rep before (Ben),land:Harris:0482160000022|City Choice Homes,filed,,2023-11-16,gains a value
+L-000762,City Choice Homes,Colonial Heights,With a rep before (Ben),S-48201-00738|City Choice Homes|Colonial Heights,filed,,2024-09-20,gains a value
+L-000763,City Choice Homes,Colonial Heights Annex,With a rep before (Ben),pi:7079546,address,,"24402 COLONIAL COMMONS DR, KATY, TX 77493",gains a value
+L-000764,City Choice Homes,Tanglewood Manor,With a rep before (Ben),P-48201-00141|City Choice Homes|Tanglewood Manor,county,,Harris,gains a value
+L-000765,Cityside Homes LLC (plat owner),Reserve at Spring Branch,With a rep before (Ben),pi:10026296,address,,"1817 LAVERNE ST, HOUSTON, TX 77080",gains a value
+L-000766,CMC Enterprises Inc (Sandy Leonard),Highland Crossing replat no 1,With Mike now,pi:10018407,address,,"5417 SAMROSE DR, HOUSTON, TX 77091",gains a value
+L-000768,Cross Custom Homes,Lago Mar,With Ben now,S-48167-00002|Cross Custom Homes|Lago Mar,filed,,2026-06-18,gains a value
+L-000769,Cross Custom Homes,LONGMIRE CREEK ESTATES,With Ben now,pi:11500627,address,,"9600 LONGMIRE CREEK WAY, CONROE, TX 77304",gains a value
+L-000770,Cross Custom Homes,Summer Place,With Ben now,S-48339-00415|Cross Custom Homes|Summer Place,filed,,2025-08-12,gains a value
+L-000771,Gracepoint Homes,High Meadow West,With Ben now,S-48339-00039|Gracepoint Homes|High Meadow West,filed,,2026-10-07,gains a value
+L-000772,Gracepoint Homes,Kresston,With Ben now,S-48339-00082|Gracepoint Homes|Kresston,filed,,2026-01-05,gains a value
+L-000774,Gracepoint Homes,Woodforest,With Ben now,S-48339-00014|Gracepoint Homes|Woodforest,filed,,2025-01-19,gains a value
+L-000776,Katyland Alliance LLC (plat owner),Spring Branch Complex,With a rep before (Ben),pi:10026501,address,,"9112 SPRING BRANCH DR, HOUSTON, TX 77080",gains a value
+L-000778,Marbella Homes LLC,Marbella At Holman,With Ben now,S-48201-01313|Marbella Homes LLC|Marbella At Holman,county,,Harris,gains a value
+L-000781,Newmark Homes,Bridgeland Parkland Village,With Mike now,S-48201-00007|Newmark Homes|Bridgeland Parkland Village,filed,,2025-11-27,gains a value
+L-000782,Newmark Homes,Bridgeland Prairieland Village,With Mike now,S-48201-00011|Newmark Homes|Bridgeland Prairieland Village,filed,,2021-11-19,gains a value
+L-000783,Newmark Homes,Colton,With Mike now,S-48339-00088|Newmark Homes|Colton,filed,,2025-02-04,gains a value
+L-000784,Newmark Homes,Dunham Pointe,With Mike now,S-48201-00044|Newmark Homes|Dunham Pointe,filed,,2021-12-15,gains a value
+L-000785,Newmark Homes,Elyson,With Mike now,S-48201-00005|Newmark Homes|Elyson,filed,,2023-08-25,gains a value
+L-000786,Newmark Homes,Harvest Green,With Mike now,S-48157-00005|Newmark Homes|Harvest Green,address,"1002 Georgia Blue DR, Richmond, TX  77406","1002 Georgia Blue DR, Richmond, TX 77406",same when case and spaces are ignored
+L-000786,Newmark Homes,Harvest Green,With Mike now,S-48157-00005|Newmark Homes|Harvest Green,filed,,2016-01-04,gains a value
+L-000787,Newmark Homes,Jubilee,With Mike now,S-48201-00119|Newmark Homes|Jubilee,filed,,2023-11-14,gains a value
+L-000788,Newmark Homes,Kresston,With Mike now,S-48339-00082|Newmark Homes|Kresston,county,,Montgomery,gains a value
+L-000789,Sanders Custom Builder,Kresston,Held: 1 Timely,S-48339-00082|Sanders Custom Builder|Kresston,county,,Montgomery,gains a value
+L-000789,Sanders Custom Builder,Kresston,Held: 1 Timely,S-48339-00082|Sanders Custom Builder|Kresston,lots,11,12,changes
+L-000789,Sanders Custom Builder,Kresston,Held: 1 Timely,S-48339-00082|Sanders Custom Builder|Kresston,filed,2026-08-20,2026-04-09,changes
+L-000790,Newmark Homes,Sienna,With Mike now,S-48157-00008|Newmark Homes|Sienna,address,"10003 Crescent Wood DR, Missouri City, TX  77459","10003 Crescent Wood DR, Missouri City, TX 77459",same when case and spaces are ignored
+L-000790,Newmark Homes,Sienna,With Mike now,S-48157-00008|Newmark Homes|Sienna,filed,,2020-10-20,gains a value
+L-000791,Newmark Homes,The Highlands,With Mike now,S-48339-00047|Newmark Homes|The Highlands,filed,,2021-07-22,gains a value
+L-000792,Partners in Building,Benders Grove,With Ben now,pi:10039640,address,,"28019 SUMMERTON DR, SPRING, TX 77386",gains a value
+L-000793,Partners in Building,Bridgeland Parkland Village,With Ben now,S-48201-00007|Partners in Building|Bridgeland Parkland Village,filed,,2025-12-23,gains a value
+L-000794,Partners in Building,Bridgeland Prairieland Village,With Ben now,S-48201-00011|Partners in Building|Bridgeland Prairieland Village,filed,,2024-09-05,gains a value
+L-000795,Partners in Building,Chambers Creek,With Ben now,S-48339-00079|Partners in Building|Chambers Creek,filed,,2022-08-24,gains a value
+L-000796,Partners in Building,Colton,With Ben now,S-48339-00088|Partners in Building|Colton,filed,,2025-02-10,gains a value
+L-000798,Partners in Building,Deer Run Estates,With Ben now,S-48157-00221|Partners in Building|Deer Run Estates,filed,,2025-08-12,gains a value
+L-000799,Partners in Building,Harvest Green,With Ben now,S-48157-00005|Partners in Building|Harvest Green,address,"2503 Clementine Cove CT, Richmond, TX  77406","2503 Clementine Cove CT, Richmond, TX 77406",same when case and spaces are ignored
+L-000799,Partners in Building,Harvest Green,With Ben now,S-48157-00005|Partners in Building|Harvest Green,filed,,2024-09-12,gains a value
+L-000800,Partners in Building,Legacy,With Ben now,S-48167-00029|Partners in Building|Legacy,filed,,2026-02-23,gains a value
+L-000801,Partners in Building,Sienna,With Ben now,S-48157-00008|Partners in Building|Sienna,address,"11002 Stonegate CT, Missouri City, TX  77459","11002 Stonegate CT, Missouri City, TX 77459",same when case and spaces are ignored
+L-000801,Partners in Building,Sienna,With Ben now,S-48157-00008|Partners in Building|Sienna,filed,,2024-01-25,gains a value
+L-000802,Partners in Building,The Highlands,With Ben now,S-48339-00047|Partners in Building|The Highlands,filed,,2022-01-07,gains a value
+L-000803,Partners in Building,Two Step Farm,With Ben now,S-48339-00092|Partners in Building|Two Step Farm,filed,,2025-07-29,gains a value
+L-000804,Risewell Homes,Marvida,With Ben now,S-48201-00021|Risewell Homes|Marvida,filed,,2022-02-09,gains a value
+L-000805,Risewell Homes,Oakberry Trails,With Ben now,S-48201-00343|Risewell Homes|Oakberry Trails,filed,,2025-06-10,gains a value
+L-000806,Risewell Homes,The Canopies,With Ben now,S-48339-00152|Risewell Homes|The Canopies,filed,,2024-10-15,gains a value
+L-000808,Riverway Homes,Cottage Grove,With a rep before (Ben),S-48201-00229|Riverway Homes|Cottage Grove,filed,,2016-01-29,gains a value
+L-000810,Riverway Homes,High Meadow West,With a rep before (Ben),S-48339-00039|Riverway Homes|High Meadow West,filed,,2026-07-10,gains a value
+L-000811,Riverway Homes,High Meadow West Sec Two,With a rep before (Ben),pi:10311573,address,,"23534 CANNONDALE LOOP, MONTGOMERY, TX 77316",gains a value
+L-000812,Riverway Homes,Newport,With a rep before (Ben),S-48201-00003|Riverway Homes|Newport,filed,,2026-03-24,gains a value
+L-000813,Robuck Homes,Gardenlight City Place Sec 2,With a rep before (Ben),P-48201-00253|Robuck Homes|Gardenlight City Place Sec 2,filed,,2026-10-05,gains a value
+L-000814,Robuck Homes,Midline Sec 10,With a rep before (Ben),P-48201-00203|Robuck Homes|Midline Sec 10,filed,,2026-07-24,gains a value
+L-000815,Robuck Homes,Midline Sec 9,With a rep before (Ben),P-48201-00202|Robuck Homes|Midline Sec 9,filed,,2026-07-24,gains a value
+L-000816,SKYLINE HOME BUILDERS LLC,Cottage Grove,With a rep before (Ben),S-48201-00229|SKYLINE HOME BUILDERS LLC|Cottage Grove,filed,,2025-09-15,gains a value
+L-000818,Stoneworks,Walthall Manors,With a rep before (Ben),P-48201-00206|Stoneworks|Walthall Manors,county,,Harris,gains a value
+L-000819,Ascot Homes,"Anderson Creek , Anderson Creek Club",With Mike now,"S-37085-00003|Ascot Homes|Anderson Creek , Anderson Creek Club",filed,,2026-09-01,gains a value
+L-000820,Ascot Homes,The Haven,With Mike now,S-37085-05091|Ascot Homes|The Haven,county,,Harnett,gains a value
+L-000821,Baker Residential,Parc At Bradley Farm,With Mike now,S-37183-15049|Baker Residential|Parc At Bradley Farm,county,,Wake,gains a value
+L-000822,Ben Stout Construction,Ambrosia Farm,With a rep before (Ben),S-37085-00001|Ben Stout Construction|Ambrosia Farm,filed,,2026-03-02,gains a value
+L-000823,Ben Stout Construction,AMBROSIA FARM (FINAL/PH 2 & 3),With a rep before (Ben),pi_raleigh:11269547,address,,"SANDERFER RD BUNNLEVEL, NC 28323 (no house number)",gains a value
+L-000824,Ben Stout Construction,Chantilly Acres,With a rep before (Ben),S-37101-00056|Ben Stout Construction|Chantilly Acres,filed,,2025-12-16,gains a value
+L-000827,Ben Stout Construction,Margot Manor Ph 2,With a rep before (Ben),S-37101-00160|Ben Stout Construction|Margot Manor Ph 2,filed,,2025-11-13,gains a value
+L-000828,Ben Stout Construction,Margot Manor Sec 1,With a rep before (Ben),S-37101-00161|Ben Stout Construction|Margot Manor Sec 1,filed,,2025-12-16,gains a value
+L-000829,Ben Stout Construction,Sandhills Real Estate Development,With a rep before (Ben),P-37085-10040|Ben Stout Construction|Sandhills Real Estate Development,county,,Harnett,gains a value
+L-000830,Ben Stout Construction,Thorntons Creek,With a rep before (Ben),S-37085-00062|Ben Stout Construction|Thorntons Creek,filed,,2026-07-31,gains a value
+L-000831,"BUILD RALEIGH, LLC",DSLC- POWELL COTTAGE COURT,With Mike now,"P-37183-30017|BUILD RALEIGH, LLC|DSLC- POWELL COTTAGE COURT",county,,Wake,gains a value
+L-000834,Caruso Homes (Caruso Builder),Railstone Crossing Subdivision,With Mike now,pi_raleigh:2574062,address,,"no street address on record; site at 35.67384, -78.25142",gains a value
+L-000835,Caruso Homes (carusohomes.com),Windhaven Subdivision,With Mike now,pi_raleigh:24075229,address,,"2512 ELLIS RD, Durham County, NC",gains a value
+L-000837,Concept 8 Llc,Boulevard Park,With a rep before (Ben),S-37183-35136|Concept 8 Llc|Boulevard Park,filed,,2025-10-28,gains a value
+L-000838,Concept 8 Llc,DSLC - 1017 TRAILWOOD SUBDIVISION,With a rep before (Ben),P-37183-30015|Concept 8 Llc|DSLC - 1017 TRAILWOOD SUBDIVISION,county,,Wake,gains a value
+L-000839,Concept 8 Llc,DSLC - CHANEY ROAD TOWNES,With a rep before (Ben),pi_raleigh:483421,address,,"908 METHOD RD, Wake County, NC",gains a value
+L-000840,Concept 8 Llc,DSLC - FAIRBANKS RESERVE,With a rep before (Ben),pi_raleigh:484341,address,,"9308 FAIRBANKS DR, Wake County, NC",gains a value
+L-000841,DURHAM BUILDING CO LLC,1202 Moreland Ave,With Mike now,pi_raleigh:24137020,address,,"1202 A MORELAND AVE, Durham County, NC",gains a value
+L-000842,DURHAM BUILDING CO LLC,1320 Maplewood Drive,With Mike now,pi_raleigh:24202803,address,,"1320 MAPLEWOOD DR, Durham County, NC",gains a value
+L-000843,DURHAM BUILDING CO LLC,Preston Avenue Subdivision,With Mike now,P-37063-10005|DURHAM BUILDING CO LLC|Preston Avenue Subdivision,county,,Durham,gains a value
+L-000844,Exeter Building Company,GOLDEN OAK,With a rep before (Mike),land:Wake:1821854967|Exeter Building Company,address,,0 WONDERLAND DR,gains a value
+L-000844,Exeter Building Company,GOLDEN OAK,With a rep before (Mike),land:Wake:1821854967|Exeter Building Company,lat,,35.9912067,gains a value
+L-000844,Exeter Building Company,GOLDEN OAK,With a rep before (Mike),land:Wake:1821854967|Exeter Building Company,lon,,-78.5657438,gains a value
+L-000844,Exeter Building Company,GOLDEN OAK,With a rep before (Mike),land:Wake:1821854967|Exeter Building Company,filed,,2026-01-05,gains a value
+L-000846,Family Building Company,Subdivision - Regulated SUB26-0062,With Ben now,pi_raleigh:19399255,address,,no address on record (see source link),gains a value
+L-000847,Hopper Communities,1410 SHERRON RD,With Ben now,land:Durham:165213|Hopper Communities,address,,1410 SHERRON RD,gains a value
+L-000847,Hopper Communities,1410 SHERRON RD,With Ben now,land:Durham:165213|Hopper Communities,lat,,35.9593803,gains a value
+L-000847,Hopper Communities,1410 SHERRON RD,With Ben now,land:Durham:165213|Hopper Communities,lon,,-78.8228333,gains a value
+L-000847,Hopper Communities,1410 SHERRON RD,With Ben now,land:Durham:165213|Hopper Communities,filed,,2024-04-17,gains a value
+L-000848,Hopper Communities,1524 PASTURE LN,With Ben now,land:Durham:165207|Hopper Communities,address,,1524 PASTURE LN,gains a value
+L-000848,Hopper Communities,1524 PASTURE LN,With Ben now,land:Durham:165207|Hopper Communities,lat,,35.9610914,gains a value
+L-000848,Hopper Communities,1524 PASTURE LN,With Ben now,land:Durham:165207|Hopper Communities,lon,,-78.8243302,gains a value
+L-000848,Hopper Communities,1524 PASTURE LN,With Ben now,land:Durham:165207|Hopper Communities,filed,,2024-04-17,gains a value
+L-000849,Hopper Communities,1564 PASTURE LN,With Ben now,land:Durham:165208|Hopper Communities,address,,1564 PASTURE LN,gains a value
+L-000849,Hopper Communities,1564 PASTURE LN,With Ben now,land:Durham:165208|Hopper Communities,lat,,35.9609733,gains a value
+L-000849,Hopper Communities,1564 PASTURE LN,With Ben now,land:Durham:165208|Hopper Communities,lon,,-78.8231763,gains a value
+L-000849,Hopper Communities,1564 PASTURE LN,With Ben now,land:Durham:165208|Hopper Communities,filed,,2024-04-17,gains a value
+L-000850,JSJ Builders,Ambrosia Farm,With a rep before (Ben),S-37085-00001|JSJ Builders|Ambrosia Farm,filed,,2026-02-05,gains a value
+L-000851,JSJ Builders,"Anderson Creek , Anderson Creek Club",With a rep before (Ben),"S-37085-00003|JSJ Builders|Anderson Creek , Anderson Creek Club",filed,,2026-09-24,gains a value
+L-000852,JSJ Builders,Earp Farm East,With a rep before (Ben),S-37101-10062|JSJ Builders|Earp Farm East,filed,,2024-09-03,gains a value
+L-000853,JSJ Builders,Earp Farm East Subdivision ( Lots # 1 thru 13 ),With a rep before (Ben),pi_raleigh:2574292,address,,"no street address on record; site at 35.65583, -78.30926",gains a value
+L-000855,JSJ Builders,"Emily Gardens Phase 1, Section 1 (Lots # 61, 62 & 86)",With a rep before (Ben),pi_raleigh:2571977,address,,"no street address on record; site at 35.51532, -78.24999",gains a value
+L-000856,JSJ Builders,Julia Atkinson S/D,With a rep before (Ben),S-37101-10121|JSJ Builders|Julia Atkinson S/D,filed,,2026-01-31,gains a value
+L-000857,JSJ Builders,Lucas Park Ph 2,With a rep before (Ben),S-37101-10136|JSJ Builders|Lucas Park Ph 2,filed,,2026-07-28,gains a value
+L-000859,Mangum Design-Build,800 STRADELLA RD RALEIGH 27614,With Ben now,pi_raleigh:987975,address,,"5901 TOWER GROVE DR, Wake County, NC",gains a value
+L-000861,Massengill Design-Build,Carriage Farm,With a rep before (Mike),S-37183-35011|Massengill Design-Build|Carriage Farm,filed,,2021-09-23,gains a value
+L-000862,Massengill Design-Build,Holland Bluffs,With a rep before (Mike),S-37183-05033|Massengill Design-Build|Holland Bluffs,county,,Wake,gains a value
+L-000863,Massengill Design-Build,Royal Bluffs Subdivision,With a rep before (Mike),pi_raleigh:831879,address,,"TEN TEN RD, Wake County, NC (no house number)",gains a value
+L-000864,New Home Inc,Partridge Village,With Ben now,S-37085-05064|New Home Inc|Partridge Village,filed,,2023-01-05,gains a value
+L-000865,New Home Inc,Plat 2026-667 (Day),With Ben now,S-37085-05070|New Home Inc|Plat 2026-667 (Day),county,,Harnett,gains a value
+L-000866,NEW HOME INC LLC,BALLARD WOODS (FINAL PH 6/A),With Ben now,pi_raleigh:11268264,address,,"51 CHAFFIN DR FUQUAY-VARINA, NC 27526",gains a value
+L-000867,NEW HOME INC LLC,Eagles Landing Subdivision,With Ben now,pi_raleigh:11269603,address,,"26 ANNA WELLS WAY LILLINGTON, NC 27546",gains a value
+L-000868,NEW HOME INC LLC,Fish Hawk Ranch Ph 3 Lots 71-80 & 90-96,With Ben now,pi_raleigh:502376,address,,"1628 MEADOWFERN PL, Wake County, NC",gains a value
+L-000870,NEW HOME INC LLC,Milton West,With Ben now,S-37085-00039|NEW HOME INC LLC|Milton West,county,,Harnett,gains a value
+L-000873,PRECISION CUSTOM HOMES & RENOVATIONS,Summit Springs,With a rep before (Ben),P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS|Summit Springs,county,,Harnett,gains a value
+L-000875,Raleigh Custom Homes Inc.,FLOOD STUDY,With Ben now,pi_raleigh:15079047,address,,"7404 GRIST MILL RD, Wake County, NC",gains a value
+L-000876,Raleigh Custom Homes Inc.,Wellington Reserve,With Ben now,S-37183-30047|Raleigh Custom Homes Inc.|Wellington Reserve,county,,Wake,gains a value
+L-000877,RiverWILD,166900-76-7649,With Mike now,land:Johnston:166900-76-7649|RiverWILD,lat,,35.6643913,gains a value
+L-000877,RiverWILD,166900-76-7649,With Mike now,land:Johnston:166900-76-7649|RiverWILD,lon,,-78.4347676,gains a value
+L-000877,RiverWILD,166900-76-7649,With Mike now,land:Johnston:166900-76-7649|RiverWILD,filed,,2019-03-28,gains a value
+L-000878,RiverWILD,270300-57-2300,With Mike now,land:Johnston:270300-57-2300|RiverWILD,lat,,35.7726547,gains a value
+L-000878,RiverWILD,270300-57-2300,With Mike now,land:Johnston:270300-57-2300|RiverWILD,lon,,-78.3028528,gains a value
+L-000878,RiverWILD,270300-57-2300,With Mike now,land:Johnston:270300-57-2300|RiverWILD,filed,,2021-12-15,gains a value
+L-000879,RiverWILD,Academy Pointe Ph 2,With Mike now,S-37101-05002|RiverWILD|Academy Pointe Ph 2,filed,,2021-07-29,gains a value
+L-000880,RiverWILD,Archers Park Phase 2 - 5 Lots,With Mike now,pi_raleigh:2574048,address,,"no street address on record; site at 35.73466, -78.23708",gains a value
+L-000881,RiverWILD,Ashcroft Ph 2,With Mike now,S-37101-05005|RiverWILD|Ashcroft Ph 2,filed,,2017-12-08,gains a value
+L-000882,RiverWILD,Ashcroft Sec 2 Ph 1A,With Mike now,S-37101-05011|RiverWILD|Ashcroft Sec 2 Ph 1A,filed,,2023-04-26,gains a value
+L-000883,RiverWILD,Ashcroft Section 2 Clubhouse,With Mike now,pi_raleigh:2538778,address,,"no street address on record; site at 35.66675, -78.43664",gains a value
+L-000884,RiverWILD,Country Store Meadows Subdivision,With Mike now,pi_raleigh:2574254,address,,"no street address on record; site at 35.50353, -78.23412",gains a value
+L-000885,RiverWILD,Longleaf Village,With Mike now,S-37101-10133|RiverWILD|Longleaf Village,filed,,2025-08-21,gains a value
+L-000886,RiverWILD,Maggie Way Ph 3A,With Mike now,S-37101-10146|RiverWILD|Maggie Way Ph 3A,filed,,2026-06-13,gains a value
+L-000888,RiverWILD,Riverside Ph 2,With Mike now,S-37101-10191|RiverWILD|Riverside Ph 2,filed,,2026-10-08,gains a value
+L-000889,RiverWILD,Riverwood Athletic Club Alpine Valley Ph 6A3,With Mike now,S-37101-10192|RiverWILD|Riverwood Athletic Club Alpine Valley Ph 6A3,filed,,2017-03-08,gains a value
+L-000890,RiverWILD,Sawyer Ridge,With Mike now,pi_raleigh:11437955,address,,"59 LONGFIELD CT DUNN, NC 28334",gains a value
+L-000891,RiverWILD Homes,SILVERSTONE FARMS (FINAL/A),With Mike now,pi_raleigh:11269817,address,,"STOCKYARD RD, Harnett County, NC (no house number)",gains a value
+L-000892,Robuck Homes,1231 MAGPIE LN HILLSBOROUGH NC 27278,With a rep before (Ben),pi_raleigh:19550052,address,,"1231 MAGPIE LN, Orange County, NC",gains a value
+L-000894,Scott Lee Homes,Big Pine 2,With Mike now,pi_raleigh:2502283,address,,"no street address on record; site at 35.59596, -78.48801",gains a value
+L-000895,SHAIL CONSTRUCTION LLC,6348 TRYON RD,With Mike now,land:Wake:0772164343|SHAIL CONSTRUCTION LLC,address,,6348 TRYON RD,gains a value
+L-000895,SHAIL CONSTRUCTION LLC,6348 TRYON RD,With Mike now,land:Wake:0772164343|SHAIL CONSTRUCTION LLC,lat,,35.7454257,gains a value
+L-000895,SHAIL CONSTRUCTION LLC,6348 TRYON RD,With Mike now,land:Wake:0772164343|SHAIL CONSTRUCTION LLC,lon,,-78.7592955,gains a value
+L-000895,SHAIL CONSTRUCTION LLC,6348 TRYON RD,With Mike now,land:Wake:0772164343|SHAIL CONSTRUCTION LLC,filed,,2023-08-08,gains a value
+L-000899,Stout (Benjamin Stout),SUSAN TART TOWNHOMES (FINAL/A),With a rep before (Ben),pi_raleigh:11438072,address,,"18 ODESSA DR DUNN, NC 28334",gains a value
+L-000900,Tiara Homes,Hickory Mountain Reserve First Plat 7-27-2026,With a rep before (Mike),pi_raleigh:10699066,address,"Pleasant Hill Church Rd, Chatham County, NC","Pleasant Hill Church Rd, Chatham County, NC (no house number)",changes
+L-000902,TRIPLE A HOMES INC,Laurel Ridge Estate,With Ben now,S-37037-00043|TRIPLE A HOMES INC|Laurel Ridge Estate,address,213  Brook Green Ln,213 Brook Green Ln,same when case and spaces are ignored
+L-000902,TRIPLE A HOMES INC,Laurel Ridge Estate,With Ben now,S-37037-00043|TRIPLE A HOMES INC|Laurel Ridge Estate,filed,,2026-09-17,gains a value
+L-000903,TRIPLE A HOMES INC,Summit Terrace,With Ben now,S-37037-00068|TRIPLE A HOMES INC|Summit Terrace,county,,Chatham,gains a value
+L-000904,TRIPLE A HOMES INC,Wolf Creek,With Ben now,S-37037-00085|TRIPLE A HOMES INC|Wolf Creek,filed,,2024-12-23,gains a value
+L-000905,WEAVER HOMES,Everette Landing,With Mike now,S-37101-10293|WEAVER HOMES|Everette Landing,filed,,2025-09-12,gains a value
+L-000906,WEAVER HOMES,"Sandhills Real Estate Development, LLC",With Mike now,"P-37085-00071|WEAVER HOMES|Sandhills Real Estate Development, LLC",county,,Harnett,gains a value

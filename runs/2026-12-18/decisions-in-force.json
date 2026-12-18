@@ -425,6 +425,10 @@
   {
    "id": "D-078",
    "line": "When Ryan says \"format\", the main trunk thread runs the Format publish runbook itself (same run-queue lock, data-match proof, freshness limit and publish log as D-077); the one exception to 'only scheduled runs publish'. Data or rule changes always take a full Data refresh. Rep-facing changes still follow D-062 unless Ryan says otherwise (D-078)"
+  },
+  {
+   "id": "D-079",
+   "line": "A format publish has no data-age limit within the day: the data proof (the rebuilt page's data equals the live page's) is the guard. tool_guard lets an app through D-036's 2 h limit only when format_publish --check recorded data_match_live for that exact file. Data publishes keep D-036's 2 h limit (D-079)"
   }
  ]
 }

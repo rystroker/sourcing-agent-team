@@ -44,6 +44,30 @@ BUILDING_SHARE = F.building_share()   # one home: facts.building_share (the Buil
 PERMITS = re.compile(r"(\d+) of (\d+) lots permitted or sold")
 
 
+def building_check(reason, lots):
+    """The "already building" check from the permit count Keenan's row states, or "". The share is of the lead's OWN lot
+    count (facts.building_share: permitted or sold over the project's lots); Keenan's own denominator ("6 of 6") is the lots
+    his permit match found on the site, not this filing's lots, and is read only when the lead has no lot count on record
+    (bug fixed 2026-12-18: Reverdy Lane, 36 lots, was held on "6 of 6")."""
+    m_ = PERMITS.search(reason or "")
+    if not m_ or BUILDING_SHARE is None:
+        return ""
+    n, den = int(m_.group(1)), (lots if lots else int(m_.group(2)))
+    if den > 0 and n >= BUILDING_SHARE * den:
+        return f"already building: {n} of {den} lots permitted or sold (Keenan's tab)"
+    return ""
+
+
+def self_test():
+    r = "site nearly built out (6 of 6 lots permitted or sold): likely a replat, not new lots"
+    assert building_check(r, 36) == "", "Reverdy Lane: 6 permits on a 36-lot filing is not already building"
+    assert building_check(r, 8) == "already building: 6 of 8 lots permitted or sold (Keenan's tab)"
+    assert building_check(r, 1) == "already building: 6 of 1 lots permitted or sold (Keenan's tab)", "more permits than lots holds"
+    assert building_check(r, None) == "already building: 6 of 6 lots permitted or sold (Keenan's tab)", "no lot count: Keenan's figure"
+    assert building_check("no permits here", 10) == "" and building_check("", None) == ""
+    print("lead_triage self-test: ok")
+
+
 TAB_FILE = {"new-leads": "tab-just-new-project-leads.json", "held-leads": "tab-held-leads.json"}   # the whole tab, as pulled
 
 
@@ -226,9 +250,9 @@ def triage_row(l, tab, today, held, rough):
         # Ryan, 2026-12-16: "yes, drop those Forsyth permit types at intake" (business location verification, variance,
         # model elevations are home businesses and single-house items, not development filings)
         checks.append(f"not a development filing (Forsyth case type {ct})")
-    m_ = PERMITS.search(l.get("lead_grade_reason") or "")
-    if m_ and int(m_.group(2)) > 0 and BUILDING_SHARE is not None and int(m_.group(1)) >= BUILDING_SHARE * int(m_.group(2)):
-        checks.append(f"already building: {m_.group(1)} of {m_.group(2)} lots permitted or sold (Keenan's tab)")
+    bc = building_check(l.get("lead_grade_reason"), lots)
+    if bc:
+        checks.append(bc)
     grade = (l.get("lead_grade") or "").strip()   # shown on the row, never an input
     blocking = [c for c in checks if c not in TRI["non_blocking_checks"]]
     sug = "Hold" if blocking else "Verify"
@@ -249,6 +273,8 @@ def triage_row(l, tab, today, held, rough):
 
 
 def main():
+    if "--test" in sys.argv:
+        return self_test()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--snap", required=True, help="the sheet snapshot date (data/sheet-<snap>/raw)")
     ap.add_argument("--date", required=True, help="the run date (runs/<date>/)")

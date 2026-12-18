@@ -56,11 +56,11 @@ Every publish now records `data_sha256` in `data/publish-ledger.csv`.
 
 ## 2. Build and check (no connector call)
 `python3 -I scripts/format_publish.py --build --date <today>` must end `BUILT`. It refuses, in order: a checkout behind
-origin/main; a last full refresh (data-health HubSpot time) from another day or older than **2.5 hours**; uncommitted files
+origin/main; a last full refresh (data-health HubSpot time) from another day (no age limit within the day: D-079, Ryan 2026-12-18, "change the 2 hours old restraint"; the data proof is the guard); uncommitted files
 under `runs/` or `data/`; a page builder that fails (Lead gates with no "compared_to": needs a full refresh); a build that
 changed a data file; `check_run.py --refresh` (no new blocking finding against the live build's), `check_picks.py`, the
 Rough built on older activity (rough_stale), Lead gates' counts not the ledger's (views_agree). Any `FORMAT NOT PUBLISHED`
-line = stop with that line. If it notes the apps are over D-036's 2 h, only Lead gates can publish (tool_guard refuses the apps).
+line = stop with that line. D-036's 2 h limit does not apply: tool_guard lets a page through when this run's --check proved its exact file carries the live data (D-079).
 
 ## 3. Live reads and the proof
 1. `Artifact` `read` each page (GTM, Reps, Lead gates urls above) and note where each saved file is.
@@ -71,7 +71,7 @@ line = stop with that line. If it notes the apps are over D-036's 2 h, only Lead
    - `PUBLISH <key>: Artifact publish file_path=<file> url=<url> ...`: publish it in step 4.
    - `SKIP <key>`: the rebuilt page is the live page; nothing to do.
    - `HOLD reps`: a rep-facing file changed since the Reps app's last publish (D-062: rep screens change with the morning run)
-     or `HOLD gtm|reps`: over D-036's 2 h. Not published; name it in the final line.
+     or `HOLD reps`: a rep-facing change (D-062). Not published; name it in the final line.
 
 ## 4. Publish, record, push
 1. **In one response**, one `Artifact` call per `PUBLISH` line: `action` publish, `file_path` and `url` exactly as printed,
@@ -105,5 +105,5 @@ Name "Format publish"; fresh session per fire; no connectors needed. Fired with 
 "Format publish — fired by <thread>: <what changed>". Stored prompt:
 
 ```
-You are the "Format publish" run, on demand. Ryan said "format": a layout or wording change is on main and goes live on the last Data refresh's data. Work in the repo rystroker/sourcing-agent-team. Follow .claude/skills/daily/format-publish.md exactly, top to bottom: run queue lock (kind format), set up on origin/main, scripts/format_publish.py --build, Artifact read GTM, Reps and Lead gates, format_publish.py --check, publish each PUBLISH line in one response, record each with publish_ledger.py --record --thread "Format publish", commit and push the run files to main, message the main trunk, release the queue. Make no HubSpot, Elementix or Sheets call, not even a read; never --ack; never contact anyone. If any step refuses (data differs, refresh older than 2.5 hours or from another day, an outside publish live), publish nothing and end with "FORMAT NOT PUBLISHED: <reason>"; the main trunk asks Ryan whether to fire the Data refresh. Otherwise end with the one line from format_publish.py --final: "FORMAT PUBLISHED: GTM vN / Reps vM / Lead gates vK".
+You are the "Format publish" run, on demand. Ryan said "format": a layout or wording change is on main and goes live on the last Data refresh's data. Work in the repo rystroker/sourcing-agent-team. Follow .claude/skills/daily/format-publish.md exactly, top to bottom: run queue lock (kind format), set up on origin/main, scripts/format_publish.py --build, Artifact read GTM, Reps and Lead gates, format_publish.py --check, publish each PUBLISH line in one response, record each with publish_ledger.py --record --thread "Format publish", commit and push the run files to main, message the main trunk, release the queue. Make no HubSpot, Elementix or Sheets call, not even a read; never --ack; never contact anyone. If any step refuses (data differs, refresh from another day, an outside publish live), publish nothing and end with "FORMAT NOT PUBLISHED: <reason>"; the main trunk asks Ryan whether to fire the Data refresh. Otherwise end with the one line from format_publish.py --final: "FORMAT PUBLISHED: GTM vN / Reps vM / Lead gates vK".
 ```

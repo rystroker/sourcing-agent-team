@@ -1437,19 +1437,47 @@ def check_views_agree(run, root):
     return LV.check(os.path.basename(run.rstrip("/")), run, path=VIEWS_HOME["log"] or ONE_HOME["funnel"] or None)
 
 
+def _entry_company(events):
+    """{(rep, builder, entered): the HubSpot company the resolver gave at entry}, from the earliest slot event on the Project
+    Ledger that carries entry_offer.company_id (pool.entry_offer; 2026-12-18: pool.json is rewritten by later same-day runs)."""
+    got = {}
+    for e in events:
+        if e.get("stage") != "rough_record":
+            continue
+        d = _slot_detail(e)
+        rec = d.get("rec") or {}
+        cid = str((rec.get("entry_offer") or {}).get("company_id") or "")
+        if d.get("kind") != "slot" or not cid or not rec.get("entered") or not rec.get("builder") \
+                or not any(w in (e.get("source_ref") or e.get("src") or "") for w in SLOT_WRITERS):
+            continue
+        k, t = (e.get("rep") or "", rec["builder"], rec["entered"]), e.get("recorded_time") or ""
+        if k not in got or (t and t < got[k][0]):
+            got[k] = (t, cid)
+    return {k: v[1] for k, v in got.items()}
+
+
 def check_one_resolver(run, root):
-    """One resolver (SE): each slot entered on or after the cutover holds the HubSpot company pool.json gave its builder."""
+    """One resolver (SE): each slot entered on or after the cutover holds the HubSpot company the resolver gave its builder at
+    entry. That company is read from the Project Ledger (the slot's own entry event carries entry_offer.company_id; D-056/D-067),
+    not from the entry day's pool.json, which later same-day refreshes rewrite (9 times on 2026-12-17). Only a slot entered
+    before the writers recorded company_id has no ledger value; for those alone the check falls back to pool.json."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import pool as PO
     bad, frm = [], ONE_HOME["from"]
+    fp = ONE_HOME["funnel"] or os.path.join(ROOT, "data", "events", "funnel.csv")
+    events = list(csv.DictReader(open(fp, encoding="utf-8"))) if os.path.exists(fp) else []
+    given = _entry_company(events)
     st = rough_state(run) or {}
     for tag, rep in (st.get("reps") or {}).items():
         for s in rep.get("slots") or []:
             if s.get("status") != "filled" or str(s.get("entered") or "") < frm:
                 continue
-            off = next((r for r in (_pool_for(s["entered"]) or []) if r.get("offer") == "yes" and r.get("builder_id") == PO.bid(s["builder"])), None)
-            if off and off.get("company_id") and str(off["company_id"]) != str(s.get("company_id") or ""):
-                bad.append(f"{tag}: {s['builder']} holds HubSpot {s.get('company_id') or 'none'}; pool.json gives {off['company_id']}")
+            cid, src = given.get((tag, s["builder"], s["entered"]), ""), "the Project Ledger"
+            if not cid:
+                off = next((r for r in (_pool_for(s["entered"]) or []) if r.get("offer") == "yes" and r.get("builder_id") == PO.bid(s["builder"])), None)
+                cid, src = str((off or {}).get("company_id") or ""), "pool.json (no company on the ledger for this entry)"
+            if cid and cid != str(s.get("company_id") or ""):
+                bad.append(f"{tag}: {s['builder']} holds HubSpot {s.get('company_id') or 'none'}; {src} gives {cid}")
     return bad
 
 
@@ -1499,7 +1527,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("ack_ryan", "Overrides: a build past due fixes carries Ryan's words", check_ack_ryan_yes),
           ("blockers", "Publish blockers: each typed, and each blocking one cleared by a Data refresh step", check_publish_blockers),
           ("one_door", "One door: every Rough slot and callable Pool row comes through the gate engine (pool.json)", check_one_door),
-          ("one_resolver", "One resolver: each slot holds the HubSpot company pool.json gives its builder", check_one_resolver),
+          ("one_resolver", "One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry", check_one_resolver),
           ("ledger_table", "Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger", check_ledger_table),
           ("views_agree", "Ledger views: every view's totals equal the Project Ledger's (D-067)", check_views_agree)]
 
@@ -1773,6 +1801,15 @@ def self_test():
     _rk = sorted(_st["reps"])[0]
     for _i, _n in enumerate(("Planted Rewritten Builder", "Planted Entry Builder", "Planted Late Builder", "Planted Bare Builder")):
         _r0["slots"].append({"slot": 90 - _i, "status": "filled", "builder": _n, "entered": "2099-01-04", "arm": "loop"})
+    # plants (2026-12-18, one_resolver reads the ledger): entry day 2099-01-05's pool.json was rewritten later and now gives every
+    # builder company 9. Ledger Ok: slot holds 5, the ledger's entry event says 5 -> passes. Ledger Bad: slot holds 7, ledger says 6
+    # (pool.json says 7) -> fails, the ledger wins
+    os.makedirs(os.path.join(_od, "2099-01-05"), exist_ok=True)
+    json.dump({"rows": [{"builder": n, "builder_id": PO_BID(n), "offer": "yes", "company_id": "9"}
+                        for n in ("Planted Ledger Ok Builder", "Planted Ledger Bad Builder")]},
+              open(os.path.join(_od, "2099-01-05", "pool.json"), "w"))
+    for _i, (_n, _c) in enumerate((("Planted Ledger Ok Builder", "5"), ("Planted Ledger Bad Builder", "7"))):
+        _r0["slots"].append({"slot": 80 - _i, "status": "filled", "builder": _n, "entered": "2099-01-05", "arm": "loop", "company_id": _c})
     json.dump(_st, open(_ps, "w"))
     os.makedirs(os.path.join(tmp, "launch"), exist_ok=True)
     json.dump([{"builder": "Planted Callable Builder", "pool_key": ""}], open(os.path.join(tmp, "launch", "board-callable.json"), "w"))
@@ -1789,6 +1826,11 @@ def self_test():
         for _n, _t in (("Planted Rewritten Builder", "2099-01-04T14:00:00Z"), ("Planted Late Builder", "2099-01-04T16:00:00Z")):
             _w.writerow({"ts": "2099-01-04", "stage": "qualified", "builder": _n, "builder_id": "Bp" + _n.split()[1], "source_ref": "runs/2099-01-04/gates.json",
                          "recorded_time": _t, "detail": json.dumps({"engine": {"id": "pi:" + _n, "step": "Pool"}})})
+        for _n, _c in (("Planted Ledger Ok Builder", "5"), ("Planted Ledger Bad Builder", "6")):
+            _rec = {"builder": _n, "entered": "2099-01-05", "entry_offer": {"offer": "yes", "company_id": _c}}
+            _w.writerow({"ts": "2099-01-05", "stage": "rough_record", "builder": _n, "builder_id": "Bp" + _n.split()[2], "rep": _rk,
+                         "source_ref": "runs/2099-01-05/rough-state.json (rough.py)", "recorded_time": "2099-01-05T15:00:00Z",
+                         "detail": json.dumps({"kind": "slot", "i": 2, "rec": _rec}, separators=(",", ":"))})
     ONE_HOME["funnel"] = _ff
     _sx = os.path.join(tmp, "signal-explorer.csv")   # plant: a table row with no ledger event
     _sxr = list(csv.DictReader(open(_sx, encoding="utf-8"))) if os.path.exists(_sx) else []
@@ -1926,6 +1968,12 @@ def self_test():
     if "Planted Late Builder" not in _od_f or "Planted Bare Builder" not in _od_f or "Planted Door Builder" not in _od_f:
         print("FAIL one_door: a slot with no offer on the ledger at its entry passed"); return 1
     print("  One door: a rewritten pool.json with the ledger's offer at entry passed; no offer at entry (late, bare, none) failed")
+    _or_f = " ".join(after.get("one_resolver", []))
+    if "Planted Ledger Ok Builder" in _or_f:
+        print("FAIL one_resolver: a slot matching the ledger's company at entry failed because pool.json was rewritten later"); return 1
+    if "Planted Ledger Bad Builder" not in _or_f or "Planted Resolver Builder" not in _or_f:
+        print("FAIL one_resolver: a slot holding a company other than the ledger's at entry passed (or the pool.json fallback was lost)"); return 1
+    print("  One resolver: a rewritten pool.json did not fail a slot the ledger shows right; a slot off the ledger's company failed")
     if not any(x.startswith(os.path.join("call-sheets", "planted.html")) for x in after["card_link"]):
         print("FAIL card_link: a call sheet on a merged-away id was not caught"); return 1
     tracked = _tr

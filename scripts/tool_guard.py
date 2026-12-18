@@ -95,6 +95,16 @@ def publish_gate(ti, spec, now=None):
         return True, f"Publish refused: HubSpot has no pull time today ({h.get('headline', 'not on record')}). Fire the Data refresh run. {why}"
     now = now or datetime.datetime.now(datetime.timezone.utc)
     age = (now - at).total_seconds() / 3600
+    # D-079 (Ryan, 2026-12-18, "change the 2 hours old restraint"): a format publish whose check proved this exact file
+    # carries the live page's own data passes the age limit (format_publish.py --check writes data_match_live)
+    try:
+        fp_ = json.load(open(os.path.join(run, "launch", "format-publish.json"), encoding="utf-8"))
+        dig = hashlib.sha256(body).hexdigest()
+        if h.get("status") != "fail" and any(pg.get("data_match_live") and pg.get("file_sha256") == dig
+                                             for pg in (fp_.get("pages") or {}).values()):
+            return False, ""
+    except (OSError, ValueError):
+        pass
     if h.get("status") == "fail" or age > float(spec.get("max_age_hours", 2)):
         return True, (f"Publish refused: the oldest HubSpot pull is {age:.1f} h old (limit {spec.get('max_age_hours', 2)} h; "
                       f"{h.get('headline', '')}). Fire the \"Data refresh\" run instead. {why}")

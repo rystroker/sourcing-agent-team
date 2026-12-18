@@ -1,0 +1,833 @@
+{
+ "table": "data/market-data/market.csv",
+ "key": "market_id",
+ "note": "Keenan's workbook, cleaned: one record per project, land parcel or lead filing. Contacts and site outlines are never kept. A date or number column can hold Keenan's own words on a lead filing (\"not yet\", \"unknown\"); they are kept as written.",
+ "columns": [
+  {
+   "name": "market_id",
+   "from_tab": "this table (derived)",
+   "keenan_column": "the record's id: site code + builder + project, a land parcel's county + parcel number, or Keenan's lead_id",
+   "type": "text"
+  },
+  {
+   "name": "record_type",
+   "from_tab": "this table (derived)",
+   "keenan_column": "Project, Land or Lead filing",
+   "type": "text"
+  },
+  {
+   "name": "source_tab",
+   "from_tab": "this table (derived)",
+   "keenan_column": "the tab(s) of Keenan's workbook the record came from",
+   "type": "text"
+  },
+  {
+   "name": "metro",
+   "from_tab": "this table (derived)",
+   "keenan_column": "Keenan's metro; for a lead filing, the metro of its county",
+   "type": "text"
+  },
+  {
+   "name": "county",
+   "from_tab": "Projects & land / lead tabs",
+   "keenan_column": "county",
+   "type": "text"
+  },
+  {
+   "name": "jurisdiction",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "jurisdiction",
+   "type": "text"
+  },
+  {
+   "name": "project",
+   "from_tab": "Projects & land / lead tabs",
+   "keenan_column": "project",
+   "type": "text"
+  },
+  {
+   "name": "builder",
+   "from_tab": "Projects & land / lead tabs",
+   "keenan_column": "builder",
+   "type": "text"
+  },
+  {
+   "name": "builder_entity",
+   "from_tab": "Projects & land",
+   "keenan_column": "builder_entity",
+   "type": "text"
+  },
+  {
+   "name": "builder_type",
+   "from_tab": "Builders",
+   "keenan_column": "builder_type",
+   "type": "text"
+  },
+  {
+   "name": "builder_excluded",
+   "from_tab": "Builders",
+   "keenan_column": "excluded",
+   "type": "text"
+  },
+  {
+   "name": "builder_confidence",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "builder_confidence",
+   "type": "text"
+  },
+  {
+   "name": "builder_basis",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "builder_basis",
+   "type": "text"
+  },
+  {
+   "name": "target_fit",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "target_fit",
+   "type": "text"
+  },
+  {
+   "name": "stage",
+   "from_tab": "this table (derived)",
+   "keenan_column": "Keenan's stage and dated filings, in the 8 stage words",
+   "type": "text",
+   "allowed": [
+    "Land",
+    "Plan filed",
+    "Plan approved",
+    "Plat in review",
+    "Plat recorded",
+    "Building",
+    "Stalled",
+    "Sold / built out"
+   ]
+  },
+  {
+   "name": "stage_on_source",
+   "from_tab": "this table (derived)",
+   "keenan_column": "Keenan's own stage wording",
+   "type": "text"
+  },
+  {
+   "name": "stage_date",
+   "from_tab": "this table (derived)",
+   "keenan_column": "entered_stage_on (Projects & land) or signal_date (lead tabs)",
+   "type": "date"
+  },
+  {
+   "name": "stage_date_basis",
+   "from_tab": "this table (derived)",
+   "keenan_column": "which of the two, or Keenan's signal_date_basis",
+   "type": "text"
+  },
+  {
+   "name": "first_filed",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "first_filed",
+   "type": "text"
+  },
+  {
+   "name": "plan_filed_on",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "plan_filed_on",
+   "type": "date"
+  },
+  {
+   "name": "plan_approved_on",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "plan_approved_on",
+   "type": "date"
+  },
+  {
+   "name": "plat_review_on",
+   "from_tab": "Projects & land / lead tabs",
+   "keenan_column": "plat_review_on",
+   "type": "date"
+  },
+  {
+   "name": "bond_on",
+   "from_tab": "Projects & land",
+   "keenan_column": "bond_on",
+   "type": "date"
+  },
+  {
+   "name": "plat_recorded_on",
+   "from_tab": "Projects & land / lead tabs",
+   "keenan_column": "plat_recorded_on",
+   "type": "date"
+  },
+  {
+   "name": "first_lot_deed_on",
+   "from_tab": "Projects & land",
+   "keenan_column": "first_lot_deed_on",
+   "type": "date"
+  },
+  {
+   "name": "builder_land_date",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "builder_land_date",
+   "type": "text"
+  },
+  {
+   "name": "lots",
+   "from_tab": "Projects & land / lead tabs",
+   "keenan_column": "lots",
+   "type": "number"
+  },
+  {
+   "name": "acres",
+   "from_tab": "Projects & land",
+   "keenan_column": "acres",
+   "type": "number"
+  },
+  {
+   "name": "homes_permitted",
+   "from_tab": "Projects & land",
+   "keenan_column": "homes_permitted",
+   "type": "number"
+  },
+  {
+   "name": "homes_sold",
+   "from_tab": "Projects & land",
+   "keenan_column": "homes_sold",
+   "type": "number"
+  },
+  {
+   "name": "style",
+   "from_tab": "Projects & land",
+   "keenan_column": "style",
+   "type": "text"
+  },
+  {
+   "name": "site_code",
+   "from_tab": "Projects & land",
+   "keenan_column": "site_code",
+   "type": "text"
+  },
+  {
+   "name": "parcel_apn",
+   "from_tab": "Projects & land",
+   "keenan_column": "parcel_apn",
+   "type": "text"
+  },
+  {
+   "name": "address",
+   "from_tab": "Projects & land / lead tabs",
+   "keenan_column": "site_address on a lead tab",
+   "type": "text"
+  },
+  {
+   "name": "lat",
+   "from_tab": "Projects & land",
+   "keenan_column": "lat",
+   "type": "number"
+  },
+  {
+   "name": "lon",
+   "from_tab": "Projects & land",
+   "keenan_column": "lon",
+   "type": "number"
+  },
+  {
+   "name": "land_use",
+   "from_tab": "Projects & land",
+   "keenan_column": "land_use",
+   "type": "text"
+  },
+  {
+   "name": "tract_of_site",
+   "from_tab": "Projects & land",
+   "keenan_column": "tract_of_site",
+   "type": "text"
+  },
+  {
+   "name": "source_record",
+   "from_tab": "this table (derived)",
+   "keenan_column": "Keenan's `source` column on a lead tab",
+   "type": "text"
+  },
+  {
+   "name": "elementix_url",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "elementix_url",
+   "type": "text"
+  },
+  {
+   "name": "note",
+   "from_tab": "Projects & land",
+   "keenan_column": "note",
+   "type": "text"
+  },
+  {
+   "name": "type",
+   "from_tab": "Projects & land",
+   "keenan_column": "type",
+   "type": "text"
+  },
+  {
+   "name": "months_in_stage",
+   "from_tab": "Projects & land",
+   "keenan_column": "months_in_stage",
+   "type": "text"
+  },
+  {
+   "name": "plat_source",
+   "from_tab": "Projects & land",
+   "keenan_column": "plat_source",
+   "type": "text"
+  },
+  {
+   "name": "size_band",
+   "from_tab": "Projects & land",
+   "keenan_column": "size_band",
+   "type": "text"
+  },
+  {
+   "name": "in_10_75_band",
+   "from_tab": "Projects & land",
+   "keenan_column": "in_10_75_band",
+   "type": "text"
+  },
+  {
+   "name": "builder_projects_in_list",
+   "from_tab": "Projects & land",
+   "keenan_column": "builder_projects_in_list",
+   "type": "text"
+  },
+  {
+   "name": "builder_projects_10_75",
+   "from_tab": "Projects & land",
+   "keenan_column": "builder_projects_10_75",
+   "type": "text"
+  },
+  {
+   "name": "new_to_our_list",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "new_to_our_list",
+   "type": "text"
+  },
+  {
+   "name": "call_window",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "call_window",
+   "type": "text"
+  },
+  {
+   "name": "in_hubspot",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "in_hubspot",
+   "type": "text"
+  },
+  {
+   "name": "data_loaded_on",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "data_loaded_on",
+   "type": "date"
+  },
+  {
+   "name": "call_sheet",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "call_sheet",
+   "type": "text"
+  },
+  {
+   "name": "lead_grade",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "lead_grade",
+   "type": "text"
+  },
+  {
+   "name": "lead_grade_reason",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "lead_grade_reason",
+   "type": "text"
+  },
+  {
+   "name": "plan_approved_basis",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "plan_approved_basis",
+   "type": "text"
+  },
+  {
+   "name": "plat_pdf_owner",
+   "from_tab": "held leads / just new project leads",
+   "keenan_column": "plat_pdf_owner",
+   "type": "text"
+  },
+  {
+   "name": "builders_metros",
+   "from_tab": "Builders",
+   "keenan_column": "metros",
+   "type": "text"
+  },
+  {
+   "name": "builders_counties",
+   "from_tab": "Builders",
+   "keenan_column": "counties",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_10_75",
+   "from_tab": "Builders",
+   "keenan_column": "projects_10_75",
+   "type": "text"
+  },
+  {
+   "name": "builders_active_10_75",
+   "from_tab": "Builders",
+   "keenan_column": "active_10_75",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_2_4",
+   "from_tab": "Builders",
+   "keenan_column": "projects_2_4",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_5_9",
+   "from_tab": "Builders",
+   "keenan_column": "projects_5_9",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_76_plus",
+   "from_tab": "Builders",
+   "keenan_column": "projects_76_plus",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_no_lot_count",
+   "from_tab": "Builders",
+   "keenan_column": "projects_no_lot_count",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_in_list",
+   "from_tab": "Builders",
+   "keenan_column": "projects_in_list",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_land",
+   "from_tab": "Builders",
+   "keenan_column": "projects_land",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_lots_planned_platted",
+   "from_tab": "Builders",
+   "keenan_column": "projects_lots_planned_platted",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_building",
+   "from_tab": "Builders",
+   "keenan_column": "projects_building",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_stalled",
+   "from_tab": "Builders",
+   "keenan_column": "projects_stalled",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_sold_out",
+   "from_tab": "Builders",
+   "keenan_column": "projects_sold_out",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_built_out_inactive",
+   "from_tab": "Builders",
+   "keenan_column": "projects_built_out_inactive",
+   "type": "text"
+  },
+  {
+   "name": "builders_homes_land",
+   "from_tab": "Builders",
+   "keenan_column": "homes_land",
+   "type": "text"
+  },
+  {
+   "name": "builders_homes_lots_planned_platted",
+   "from_tab": "Builders",
+   "keenan_column": "homes_lots_planned_platted",
+   "type": "text"
+  },
+  {
+   "name": "builders_homes_building",
+   "from_tab": "Builders",
+   "keenan_column": "homes_building",
+   "type": "text"
+  },
+  {
+   "name": "builders_homes_stalled",
+   "from_tab": "Builders",
+   "keenan_column": "homes_stalled",
+   "type": "text"
+  },
+  {
+   "name": "builders_homes_inventory_total",
+   "from_tab": "Builders",
+   "keenan_column": "homes_inventory_total",
+   "type": "text"
+  },
+  {
+   "name": "builders_pct_land",
+   "from_tab": "Builders",
+   "keenan_column": "pct_land",
+   "type": "text"
+  },
+  {
+   "name": "builders_pct_lots_planned_platted",
+   "from_tab": "Builders",
+   "keenan_column": "pct_lots_planned_platted",
+   "type": "text"
+  },
+  {
+   "name": "builders_pct_building",
+   "from_tab": "Builders",
+   "keenan_column": "pct_building",
+   "type": "text"
+  },
+  {
+   "name": "builders_pct_stalled",
+   "from_tab": "Builders",
+   "keenan_column": "pct_stalled",
+   "type": "text"
+  },
+  {
+   "name": "builders_projects_all",
+   "from_tab": "Builders",
+   "keenan_column": "projects_all",
+   "type": "text"
+  },
+  {
+   "name": "builders_lots_all",
+   "from_tab": "Builders",
+   "keenan_column": "lots_all",
+   "type": "text"
+  },
+  {
+   "name": "builders_first_year",
+   "from_tab": "Builders",
+   "keenan_column": "first_year",
+   "type": "text"
+  },
+  {
+   "name": "builders_last_year",
+   "from_tab": "Builders",
+   "keenan_column": "last_year",
+   "type": "text"
+  },
+  {
+   "name": "on_consolidated",
+   "from_tab": "this table (derived)",
+   "keenan_column": "yes when the consolidated projects list has a row for this record",
+   "type": "text"
+  },
+  {
+   "name": "also_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "also_on",
+   "type": "text"
+  },
+  {
+   "name": "lead_tier",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "lead_tier",
+   "type": "text"
+  },
+  {
+   "name": "loan_check",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_check",
+   "type": "text"
+  },
+  {
+   "name": "loan_check_reason",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_check_reason",
+   "type": "text"
+  },
+  {
+   "name": "research_next",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "research_next",
+   "type": "text"
+  },
+  {
+   "name": "loan_type",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_type",
+   "type": "text"
+  },
+  {
+   "name": "land_dev_loans_found",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "land_dev_loans_found",
+   "type": "text"
+  },
+  {
+   "name": "latest_signal",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "latest_signal",
+   "type": "text"
+  },
+  {
+   "name": "latest_signal_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "latest_signal_on",
+   "type": "date"
+  },
+  {
+   "name": "days_since_signal",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "days_since_signal",
+   "type": "text"
+  },
+  {
+   "name": "signals_last_6mo",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "signals_last_6mo",
+   "type": "text"
+  },
+  {
+   "name": "what_comes_next",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "what_comes_next",
+   "type": "text"
+  },
+  {
+   "name": "new_phase",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "new_phase",
+   "type": "text"
+  },
+  {
+   "name": "already_building",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "already_building",
+   "type": "text"
+  },
+  {
+   "name": "phase_check",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "phase_check",
+   "type": "text"
+  },
+  {
+   "name": "latest_land_deed_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "latest_land_deed_on",
+   "type": "date"
+  },
+  {
+   "name": "land_deed_buyer",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "land_deed_buyer",
+   "type": "text"
+  },
+  {
+   "name": "concept_plan_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "concept_plan_on",
+   "type": "date"
+  },
+  {
+   "name": "plan_filed_source",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "plan_filed_source",
+   "type": "text"
+  },
+  {
+   "name": "plan_approved_source",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "plan_approved_source",
+   "type": "text"
+  },
+  {
+   "name": "construction_plan_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "construction_plan_on",
+   "type": "date"
+  },
+  {
+   "name": "grading_permit_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "grading_permit_on",
+   "type": "date"
+  },
+  {
+   "name": "stormwater_permit_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "stormwater_permit_on",
+   "type": "date"
+  },
+  {
+   "name": "utility_extension_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "utility_extension_on",
+   "type": "date"
+  },
+  {
+   "name": "latest_lot_purchase_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "latest_lot_purchase_on",
+   "type": "date"
+  },
+  {
+   "name": "lots_bought_last_6mo",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "lots_bought_last_6mo",
+   "type": "text"
+  },
+  {
+   "name": "site_first_home_permit_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "site_first_home_permit_on",
+   "type": "date"
+  },
+  {
+   "name": "site_latest_home_permit_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "site_latest_home_permit_on",
+   "type": "date"
+  },
+  {
+   "name": "site_home_permits_last_6mo",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "site_home_permits_last_6mo",
+   "type": "text"
+  },
+  {
+   "name": "site_latest_home_sale_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "site_latest_home_sale_on",
+   "type": "date"
+  },
+  {
+   "name": "site_home_sales_last_6mo",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "site_home_sales_last_6mo",
+   "type": "text"
+  },
+  {
+   "name": "latest_loan_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "latest_loan_on",
+   "type": "date"
+  },
+  {
+   "name": "loan_lender",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_lender",
+   "type": "text"
+  },
+  {
+   "name": "loan_borrower",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_borrower",
+   "type": "text"
+  },
+  {
+   "name": "loans_last_2y",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loans_last_2y",
+   "type": "text"
+  },
+  {
+   "name": "loan_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_on",
+   "type": "date"
+  },
+  {
+   "name": "loan_amount",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_amount",
+   "type": "text"
+  },
+  {
+   "name": "loan_lender_ex",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_lender_ex",
+   "type": "text"
+  },
+  {
+   "name": "loan_borrower_ex",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_borrower_ex",
+   "type": "text"
+  },
+  {
+   "name": "loan_term_months",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_term_months",
+   "type": "text"
+  },
+  {
+   "name": "loan_maturity",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_maturity",
+   "type": "text"
+  },
+  {
+   "name": "loan_url",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "loan_url",
+   "type": "text"
+  },
+  {
+   "name": "builder_loans_in_county_since_2024_06",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "builder_loans_in_county_since_2024_06",
+   "type": "text"
+  },
+  {
+   "name": "latest_filing_on",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "latest_filing_on",
+   "type": "date"
+  },
+  {
+   "name": "latest_filing",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "latest_filing",
+   "type": "text"
+  },
+  {
+   "name": "latest_filing_url",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "latest_filing_url",
+   "type": "text"
+  },
+  {
+   "name": "filing_url",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "filing_url",
+   "type": "text"
+  },
+  {
+   "name": "expected_but_missing",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "expected_but_missing",
+   "type": "text"
+  },
+  {
+   "name": "location_basis",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "location_basis",
+   "type": "text"
+  },
+  {
+   "name": "outline_acres",
+   "from_tab": "consolidated projects list",
+   "keenan_column": "outline_acres",
+   "type": "text"
+  }
+ ]
+}

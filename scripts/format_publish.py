@@ -31,13 +31,13 @@ Builders that are not page builders (pulls, data_health, decisions --render, pro
     python3 -I scripts/format_publish.py --test
 Stdlib only; no connector call; never publishes.
 """
-import argparse, datetime as dt, json, os, re, shutil, subprocess, sys, tempfile
+import hashlib, argparse, datetime as dt, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import publish_ledger as PL  # noqa: E402
 
-FRESH_HOURS = 2.5          # Ryan, 2026-12-18: refuse when the last full refresh is older than 2.5 hours or from another day
+FRESH_HOURS = None         # Ryan, 2026-12-18: "change the 2 hours old restraint" (D-079): no age limit; the data proof (live = rebuilt) is the guard
 THREAD = "Format publish"  # the ledger's thread for this run
 PAGES = ("gtm", "reps", "gates")
 NAMES = {"gtm": "GTM", "reps": "Reps", "gates": "Lead gates"}
@@ -88,10 +88,9 @@ def fresh(date, health, now=None):
         return False, f"the last full refresh is from {et_day(at)}, not today ({et_day(now)}): needs a full refresh", False
     if h.get("status") == "fail":
         return False, "the last full refresh failed (data-health HubSpot fail): needs a full refresh", False
-    if age > FRESH_HOURS:
-        return False, f"the last full refresh is {age:.1f} h old (limit {FRESH_HOURS} h): needs a full refresh", False
-    lim = float((_guard().get("publish_gate") or {}).get("max_age_hours", 2))
-    return True, f"last full refresh {age:.1f} h old", age <= lim
+    # D-079 (Ryan, 2026-12-18, "change the 2 hours old restraint"): a format publish republishes the live page's own data,
+    # so the data's age is not a reason to refuse; the data proof in check() is. D-036's 2 h limit still binds data publishes.
+    return True, f"last full refresh {age:.1f} h old (no age limit for a format publish, D-079)", True
 
 
 def git(*a):
@@ -186,7 +185,8 @@ def build(date, sync=True):
         f = FILES[k].replace("{d}", date)
         t = open(os.path.join(ROOT, f), encoding="utf-8").read()
         p = PL.data_print(t)
-        st["pages"][k] = {"file": f, "sha256": PL.digest(t), "data_sha256": PL.data_digest(printed=p), "print": p}
+        raw = hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest()   # the exact file tool_guard sees (D-079)
+        st["pages"][k] = {"file": f, "sha256": PL.digest(t), "file_sha256": raw, "data_sha256": PL.data_digest(printed=p), "print": p}
     json.dump(st, open(state_path(date), "w", encoding="utf-8"), indent=0)
     out.append(f"BUILT: next, Artifact read {', '.join(PAGES)} (urls in reference/lead-status-pages.json), save each, then "
                f"format_publish.py --check --date {date} --live gtm=<file> --live reps=<file> --live gates=<file>")
@@ -211,8 +211,11 @@ def check(date, lives, st=None, ledger=None):
         diff = PL.data_diff(livep, st["pages"][k]["print"])
         if diff:
             return [f"FORMAT NOT PUBLISHED: needs a full refresh: {NAMES[k]} data differs ({diff})"], []
+        st["pages"][k]["data_match_live"] = True   # tool_guard lets this exact file past D-036's age limit (D-079)
     if st.get("write_status", True):
         PL.write_status(date, results)
+        st["verified_utc"] = _now().strftime("%Y-%m-%dT%H:%M:%SZ")
+        json.dump(st, open(state_path(date), "w", encoding="utf-8"), indent=0)
     for k in PAGES:
         p = st["pages"][k]
         if p["sha256"] == results[k]["live_sha256"]:
@@ -259,11 +262,11 @@ def self_test():
     H = lambda at: {"sources": {"hubspot": {"at": at, "status": "ok"}}}
     ok.append(("refresh 1 h old passes", fresh(D, H("2026-12-18T16:00:00Z"), t(17))[0]))
     r = fresh(D, H("2026-12-18T14:00:00Z"), t(16, 45))
-    ok.append(("stale refresh (2.75 h) refused", not r[0] and "needs a full refresh" in r[1]))
+    ok.append(("2.75 h old still passes: no age limit for a format publish (D-079)", r[0] and r[2]))
     r = fresh(D, H("2026-12-17T21:00:00Z"), t(15))
     ok.append(("refresh from another day refused", not r[0] and "not today" in r[1]))
     r = fresh(D, H("2026-12-18T14:00:00Z"), t(16, 15))
-    ok.append(("2.25 h: Lead gates may go, the apps wait for D-036", r[0] and not r[2]))
+    ok.append(("2.25 h: every page may go; the data proof guards it (D-079)", r[0] and r[2]))
     ok.append(("a page output may change", not moved_inputs([f"runs/{D}/launch/gtm-app.html", f"runs/{D}/lead-gates.html",
                                                              f"runs/{D}/launch/build.json", f"runs/{D}/call-sheets/shared.html"])))
     ok.append(("a data file may not", moved_inputs([f"runs/{D}/rough-state.json", f"runs/{D}/ledger-views.json", "data/publish-ledger.csv"])
