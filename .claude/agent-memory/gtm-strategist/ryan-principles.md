@@ -2531,3 +2531,7 @@ Ryan: "B" (asked: A = a 1-week sweep with 10 platform agents then one daily run;
 Scout, Root-Cause Analyst, Build Doctor, cheaper, fixes the morning publish stop first). Became: a 3-agent pass on the
 morning publish stops (Dec 17 and Dec 18 both "APPS NOT PUBLISHED"); the platform team never changes rules/, targets or
 rep screens; fixes go to a branch for the main trunk to merge (D-060).
+
+## 2026-12-18 — Held at a gate, by gate (branch claude/held-by-gate)
+- Ryan: "The held at gate section is what I want to improve. The held at gate section needs to show me which gate, and then group the specific issues that the gate is blocking leads".
+- Became: the Held view is one block per gate, in run order (Company named → Address → Timely → Homebuilder → Project …; names and plain questions as on the Lead gates page), each with "N leads held here", its share of the held total and a thin bar. Under each gate, its issues by lead count: issue · leads · what would clear it · who can find it, ▸ for its leads (per-lead rows and full record unchanged). Issues no data can qualify fold inside their own gate. Ledger line and source chips kept. Presentation only: held-groups.json and the page's G/X payload unchanged (one small gate-name/question map added).

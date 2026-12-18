@@ -873,21 +873,43 @@ def builders_table(rows):
 
 # Ryan, 2026-12-17: "create a tab in Signal Explorer that triages the leads that did not make it through to the Allocation
 # pool, by grouping similar issues". Third view next to Builders | Projects; data: runs/<d>/held-groups.json (scripts/held_groups.py)
-HX_CSS = ("#sx-held .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-held table.bxg{width:100%;min-width:980px}"
-          "#sx-held tr.hx-gate td{background:var(--raised);font-weight:600;position:static}"
-          "#sx-held tr.hx-g{cursor:pointer}#sx-held tr.hx-g:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}"
-          "#sx-held tr.hx-g td.n{font:600 13px var(--mono)}#sx-held .hx-c{display:inline-block;width:14px;color:var(--muted);transition:transform .15s}"
-          "#sx-held tr.hx-g[aria-expanded=true] .hx-c{transform:rotate(90deg)}#sx-held td.clr{color:var(--muted)}"
-          "#sx-held tr.hx-in>td{padding:0 0 8px 26px;background:var(--surface)}#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
+HX_CSS = (# Ryan, 2026-12-18: "show me which gate, and then group the specific issues that the gate is blocking leads":
+          # one block per gate (run order), its issues under it
+          "#sx-held .hx-gates{display:flex;flex-direction:column;gap:12px;margin:4px 0 16px}"
+          "#sx-held .hx-gb{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;min-width:0}"
+          "#sx-held .hx-gh{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:18px minmax(0,1fr) auto;"
+          "gap:2px 10px;align-items:baseline;padding:12px 14px 10px;background:var(--raised)}"
+          "#sx-held .hx-gh:focus-visible,#sx-held .hx-it:focus-visible,#sx-held .hx-ft:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}"
+          "#sx-held .hx-gt b{font-size:15.5px;color:var(--fg)}#sx-held .hx-q{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-weight:400}"
+          "#sx-held .hx-gn{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}#sx-held .hx-gn b{font:600 15px var(--mono);color:var(--fg)}"
+          "#sx-held .hx-bar{grid-column:2/-1;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:8px}"
+          "#sx-held .hx-bar i{display:block;height:100%;min-width:2px;background:var(--accent);border-radius:2px}"
+          "#sx-held .hx-c{display:inline-block;width:14px;color:var(--muted);transition:transform .15s}"
+          "#sx-held [aria-expanded=true]>.hx-c{transform:rotate(90deg)}"
+          "#sx-held .hx-row{display:grid;grid-template-columns:minmax(0,1.3fr) 56px minmax(0,1.6fr) minmax(0,1.1fr);gap:4px 14px;align-items:start;"
+          "padding:9px 14px;border-top:1px solid var(--line)}"
+          "#sx-held .hx-hd{font-size:12px;color:var(--muted);padding:6px 14px}#sx-held .hx-hd span:nth-child(2),#sx-held .hx-n{text-align:right}"
+          "#sx-held .hx-it{all:unset;cursor:pointer;display:flex;gap:4px;font-size:14px;font-weight:600;color:var(--fg);min-width:0}"
+          "#sx-held .hx-it:hover{color:var(--accent)}#sx-held .hx-n{font:600 14px var(--mono);color:var(--fg)}"
+          "#sx-held .clr{color:var(--muted);font-size:13.5px}#sx-held .hx-w .pill{max-width:none;margin:0 4px 4px 0}"
+          "#sx-held .hx-k{display:none}#sx-held .hx-lw{overflow-x:auto;padding:0 14px 10px 32px}#sx-held .hx-lw table.hx-p{min-width:820px;table-layout:fixed}#sx-held table.hx-p th:nth-child(1){width:24px}#sx-held table.hx-p th:nth-child(2){width:13%}#sx-held table.hx-p th:nth-child(3){width:13%}#sx-held table.hx-p th:nth-child(4){width:7%}#sx-held table.hx-p th:nth-child(5){width:5%}#sx-held table.hx-p th:nth-child(6){width:10%}#sx-held table.hx-p th:nth-child(7){width:7%}#sx-held table.hx-p th:nth-child(8){width:10%}#sx-held table.hx-p td.hx-rf{max-width:none}"
+          "#sx-held .hx-fin{border-top:1px dashed var(--line)}#sx-held .hx-ft{all:unset;cursor:pointer;display:block;padding:9px 14px;color:var(--muted);font-size:13.5px}"
+          "#sx-held .hx-ft:hover{color:var(--fg)}#sx-held .hx-fin .hx-it{color:var(--muted)}"
+          "#sx-held .hx-none{color:var(--muted);padding:16px 0}"
+          "@media (max-width:700px){#sx-held .hx-hd{display:none}#sx-held .hx-row{grid-template-columns:minmax(0,1fr) auto}"
+          "#sx-held .hx-row>.clr,#sx-held .hx-row>.hx-w{grid-column:1/-1}#sx-held .hx-k{display:block;font-size:11.5px;color:var(--muted);margin:4px 0 1px}"
+          "#sx-held .hx-gh{grid-template-columns:18px minmax(0,1fr)}#sx-held .hx-gn{grid-column:2;text-align:left;white-space:normal}#sx-held .hx-lw{padding-left:14px}}"
+          "#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
           "#sx-held table.hx-p th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line);position:static}"
           "#sx-held table.hx-p td{padding:4px 8px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held tr.hx-g>td:last-child{white-space:normal;overflow:visible;text-overflow:clip}#sx-held tr.hx-g>td:last-child .pill{max-width:none;margin:2px 4px 2px 0}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held table.hx-p td.hx-rf{white-space:normal;max-width:420px;font-size:12.5px}#sx-held table.hx-p .clr{color:var(--muted)}#sx-held tr.hx-r{cursor:pointer}#sx-held tr.hx-r:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}#sx-held tr.hx-r .cx{all:unset;cursor:pointer;color:var(--muted);display:inline-block;width:14px;transition:transform .15s}#sx-held tr.hx-r.open .cx{transform:rotate(90deg)}#sx-held tr.hx-sub>td{white-space:normal!important;max-width:none!important;overflow:visible!important;padding:6px 0 12px}#sx-held .hx-led{margin:6px 0 8px;font-size:13px;color:var(--muted)}#sx-held .sx-r{font-weight:600;margin-right:4px}#sx-held .sx-pass{color:var(--accent)}#sx-held .sx-held{color:var(--debt)}#sx-held .sx-flag,#sx-held .sx-unknown{color:var(--warn)}#sx-held .hx-led b{color:var(--fg)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
+          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held table.hx-p td.hx-rf{white-space:normal;max-width:420px;font-size:12.5px}#sx-held table.hx-p .clr{color:var(--muted)}#sx-held tr.hx-r{cursor:pointer}#sx-held tr.hx-r:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}#sx-held tr.hx-r .cx{all:unset;cursor:pointer;color:var(--muted);display:inline-block;width:14px;transition:transform .15s}#sx-held tr.hx-r.open .cx{transform:rotate(90deg)}#sx-held tr.hx-sub>td{white-space:normal!important;max-width:none!important;overflow:visible!important;padding:6px 0 12px}#sx-held .hx-led{margin:6px 0 8px;font-size:13px;color:var(--muted)}#sx-held .sx-r{font-weight:600;margin-right:4px}#sx-held .sx-pass{color:var(--accent)}#sx-held .sx-held{color:var(--debt)}#sx-held .sx-flag,#sx-held .sx-unknown{color:var(--warn)}#sx-held .hx-led b{color:var(--fg)}")
 
 
 def held_table(date, live=None):
     """The Signal Explorer's Held view: every project pushed back at a gate, grouped by the gate and the shared reason, with
     the missing fact that could qualify it and where to find it (scripts/held_groups.py; Ryan, 2026-12-17: "a").
-    Groups no data would qualify fold into one closed row at the bottom (D-047: fix groups, never one builder)."""
+    Ryan, 2026-12-18: one block per gate, in the gates' run order (names and questions as on the Lead gates page), its
+    issues under it by lead count; issues no data would qualify fold inside their own gate (D-047: fix groups, never one builder)."""
     import held_groups as HG
     res = HG.load(date)
     if not res:
@@ -918,40 +940,53 @@ def held_table(date, live=None):
     SL = res.get("source_labels") or HG.SOURCES
     chips = ('<button type="button" class="chip" data-src="" aria-pressed="true">All<span class="n" data-sn=""></span></button>'
              + "".join(f'<button type="button" class="chip" data-src="{k}" aria-pressed="false">{e(v)}<span class="n" data-sn="{k}"></span></button>' for k, v in SL.items()))
-    head = ('<th style="width:30%">Group</th><th class="num" style="width:8%">Projects</th>'
-            '<th style="width:38%">Missing fact that could qualify it</th><th style="width:24%">Could be found by</th>')
-    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project pushed back at a gate, grouped by the gate and the shared reason, with the missing fact that could qualify it. Projects that passed every gate, and projects allocated to a rep (now or before, on the ledger), are left out. Fix a whole group, never one builder.">Held at a gate</h2>'
-            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Could be found by"><span class="hx-lbl">Could be found by:</span>' + chips + '</div>'
-            '<span class="hint">Each chip shows how many held projects that kind of search could qualify (a group can need more than one). Click a group to see its projects; click a project for every field.</span></div>'
-            + led + f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="hx-b"></tbody></table></div></section>'
+    # presentation only, by the section label already in G: [gate name as on the Lead gates page, its plain question, run order]
+    import master_leads as ML, gates_page as GP
+    GQ = {d["id"]: d["q"] for d in GP.gate_docs()}
+    DOC = {"entity_named": "entity", "address": "address", "timely": "timely", "homebuilder": "builder", "project": "lots",
+           "not_financed": "loan", "theirs": "parcel", "contact_on_file": "contact"}
+    RUN = [g for g, _ in ML.GATES]
+    GM = {s["label"]: [ML.GATE_NAME.get(s["gate"], s["label"]), GQ.get(DOC.get(s["gate"]), ""), RUN.index(s["gate"]) if s["gate"] in RUN else 99]
+          for s in res["sections"]}
+    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, by gate" hidden><div class="gtool"><h2 title="Every project pushed back at a gate: one block per gate, in the order the gates run, with the specific issues it holds leads on, what would clear each and who can find it. Projects that passed every gate, and projects allocated to a rep (now or before, on the ledger), are left out. Fix a whole issue, never one builder.">Held at a gate</h2>'
+            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Who can find it"><span class="hx-lbl">Who can find it:</span>' + chips + '</div>'
+            '<span class="hint">Each chip shows how many held leads that kind of search could qualify (an issue can need more than one). Click an issue to see its leads; click a lead for every field.</span></div>'
+            + led + '<div class="hx-gates" id="hx-b"></div></section>'
             '<script>(()=>{const G=' + json.dumps(G, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
             + ';const X=(window.SXX||[]).concat(' + json.dumps(X, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
             + ')'
-            + ';const SL=' + json.dumps(SL) + ';'
+            + ';const SL=' + json.dumps(SL) + ';const GM=' + json.dumps(GM, ensure_ascii=False).replace("</", "<\\/") + ';'
             'const b=document.getElementById("hx-b"),n=document.getElementById("hx-n"),q=document.getElementById("f-q");'
-            'let mk="",src="",fin=false;const open=new Set(),PO=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
+            'let mk="",src="";const open=new Set(),PO=new Set(),SHUT=new Set(),FIN=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
             + SX_DETAIL_JS +
             'function rows(g){const t=(q&&q.value||"").trim().toLowerCase();return g[4].filter(r=>(!mk||r[2]===mk)&&(!t||(r[0]+" "+r[1]).toLowerCase().includes(t)))}'
-            'function grp(x){const g=x.g,o=open.has(x.i);let h=`<tr class="hx-g" data-i="${x.i}" tabindex="0" aria-expanded="${o}"><td><span class="hx-c">▸</span> ${E(g[1])}</td><td class="num n">${x.r.length}</td>'
-            '<td class="clr">${E(g[2]||"Nothing: outside the buy box")}</td><td>${g[3].map(k=>`<span class="pill hs-new">${E(SL[k]||k)}</span>`).join(" ")}</td></tr>`;'
-            'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th class="ctl" aria-label="Every field"></th><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Stage</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}<th>Research found</th></tr></thead><tbody>${'
+            'const sum=a=>a.reduce((s,x)=>s+x.r.length,0),pl=k=>k===1?"lead":"leads";'
+            'function leads(x){return `<div class="hx-lw"><table class="hx-p"><thead><tr><th class="ctl" aria-label="Every field"></th><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Stage</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}<th>Research found</th></tr></thead><tbody>${'
             'x.r.map(r=>{const po=PO.has(r[8]);return `<tr class="hx-r${po?" open":""}" data-x="${r[8]}"><td class="ctl"><button type="button" class="cx" aria-expanded="${po}" aria-label="${po?"Hide":"Show"} every field for ${E(r[1]||r[0])}">▸</button></td><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td title="${E(r[9])}">${E(r[9]||"—")}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}<td class="hx-rf" title="${E(r[7]||"Not searched yet")}">${r[7]?E(r[7]):\'<span class="clr">Not searched yet</span>\'}</td></tr>`'
-            '+(po?`<tr class="sub hx-sub"><td colspan="${x.u?9:10}" data-xd="${r[8]}"></td></tr>`:"")}).join("")}</tbody></table></td></tr>`;return h}'
+            '+(po?`<tr class="sub hx-sub"><td colspan="${x.u?9:10}" data-xd="${r[8]}"></td></tr>`:"")}).join("")}</tbody></table></div>`}'
+            'function issue(x){const g=x.g,o=open.has(x.i);return `<div class="hx-is"><div class="hx-row"><button type="button" class="hx-it" data-i="${x.i}" aria-expanded="${o}"><span class="hx-c" aria-hidden="true">▸</span><span>${E(g[1])}</span></button>'
+            '<span class="hx-n" title="${x.r.length} ${pl(x.r.length)}">${x.r.length}</span><div class="clr"><span class="hx-k">What would clear it</span>${E(g[2]||"Nothing: outside the buy box")}</div>'
+            '<div class="hx-w"><span class="hx-k">Who can find it</span>${g[3].length?g[3].map(k=>`<span class="pill hs-new">${E(SL[k]||k)}</span>`).join(""):\'<span class="clr">No one: it stays held</span>\'}</div></div>${o?leads(x):""}</div>`}'
+            'function gate(k,xs,tot){xs.sort((a,c)=>c.r.length-a.r.length||a.g[1].localeCompare(c.g[1]));const d=xs.filter(x=>x.g[3].length),f=xs.filter(x=>!x.g[3].length);'
+            'const gn=sum(xs),fn=sum(f),pc=tot?gn*100/tot:0,ps=pc>0&&pc<1?"under 1%":Math.round(pc)+"%",m=GM[k]||[k,"",99],sh=SHUT.has(k),fo=FIN.has(k);'
+            'return `<section class="hx-gb" aria-label="${E(m[0])}"><button type="button" class="hx-gh" data-g="${E(k)}" aria-expanded="${!sh}"><span class="hx-c" aria-hidden="true">▸</span>'
+            '<span class="hx-gt"><b>${E(m[0])}</b><span class="hx-q">${E(m[1])}</span></span><span class="hx-gn"><b>${gn}</b> ${pl(gn)} held here · ${ps} of ${src?"these":"held"}</span>'
+            '<span class="hx-bar" aria-hidden="true"><i style="width:${pc.toFixed(1)}%"></i></span></button>'
+            '${sh?"":`<div class="hx-body"><div class="hx-row hx-hd" aria-hidden="true"><span>Issue</span><span>Leads</span><span>What would clear it</span><span>Who can find it</span></div>${d.map(issue).join("")}'
+            '${fn?`<div class="hx-fin"><button type="button" class="hx-ft" data-f="${E(k)}" aria-expanded="${fo}"><span class="hx-c" aria-hidden="true">▸</span> No data can qualify these (outside the buy box) · ${fn} ${pl(fn)}</button>${fo?f.map(issue).join(""):""}</div>`:""}</div>`}</section>`}'
             'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g),u:new Set(g[4].map(y=>y[6])).size===1})).filter(x=>x.r.length);'
-            'const D=V.filter(x=>x.g[3].length),F=V.filter(x=>!x.g[3].length);'
-            'const sn={"":0};D.forEach(x=>{sn[""]+=x.r.length;x.g[3].forEach(k=>sn[k]=(sn[k]||0)+x.r.length)});'
+            'const sn={"":0};V.filter(x=>x.g[3].length).forEach(x=>{sn[""]+=x.r.length;x.g[3].forEach(k=>sn[k]=(sn[k]||0)+x.r.length)});'
             'document.querySelectorAll("#sx-held [data-sn]").forEach(s=>s.textContent=sn[s.dataset.sn]||0);'
-            'const S=D.filter(x=>!src||x.g[3].includes(src));let h="",gate="",tot=0;'
-            'const gt={};S.forEach(x=>gt[x.g[0]]=(gt[x.g[0]]||0)+x.r.length);'
-            'S.forEach(x=>{tot+=x.r.length;if(x.g[0]!==gate){gate=x.g[0];h+=`<tr class="hx-gate"><td colspan="4">${E(gate)} · ${gt[gate]} held</td></tr>`}h+=grp(x)});'
-            'const fn=F.reduce((a,x)=>a+x.r.length,0);'
-            'if(fn&&!src){h+=`<tr class="hx-gate hx-fin" tabindex="0" aria-expanded="${fin}" style="cursor:pointer"><td colspan="4"><span class="hx-c">▸</span> No data would qualify these · ${fn} (outside the buy box)</td></tr>`;if(fin)F.forEach(x=>{h+=grp(x)})}'
-            'n.textContent=tot+" projects more data could qualify · "+S.length+" groups"+(fn&&!src?" · "+fn+" outside the buy box":"");'
-            'b.innerHTML=h||`<tr class="none"><td colspan="4">No held project matches these filters.</td></tr>`;'
+            'const S=V.filter(x=>!src||x.g[3].includes(src)),by=new Map();S.forEach(x=>{by.has(x.g[0])||by.set(x.g[0],[]);by.get(x.g[0]).push(x)});'
+            'const ks=[...by.keys()].sort((a,c)=>(GM[a]||[0,0,99])[2]-(GM[c]||[0,0,99])[2]),tot=sum(S),fn=sum(S.filter(x=>!x.g[3].length));'
+            'n.textContent=tot+" "+pl(tot)+" held"+(src?" that this search could qualify":"")+" · "+ks.length+" gates · "+S.length+" issues"+(fn?" · "+fn+" no data can qualify":"");'
+            'b.innerHTML=ks.length?ks.map(k=>gate(k,by.get(k),tot)).join(""):`<p class="hx-none">No held lead matches these filters.</p>`;'
             'b.querySelectorAll("td[data-xd]").forEach(td=>sxDetail(td,+td.dataset.xd))}'
-            'b.addEventListener("click",ev=>{if(ev.target.closest("a,tr.hx-sub")||String(getSelection()).trim())return;const pr=ev.target.closest("tr.hx-r");if(pr){const k=+pr.dataset.x;PO.has(k)?PO.delete(k):PO.add(k);draw();const c=b.querySelector(`tr.hx-r[data-x="${k}"] .cx`);if(c&&ev.target.closest(".cx"))c.focus();return}'
-            'if(ev.target.closest("tr.hx-fin")){fin=!fin;draw();return}const r=ev.target.closest("tr.hx-g");if(!r)return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);draw()});'
-            'b.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("tr.hx-g,tr.hx-fin")){ev.preventDefault();ev.target.click()}});'
+            'const refocus=s=>{const c=b.querySelector(s);if(c)c.focus()};'
+            'b.addEventListener("click",ev=>{if(ev.target.closest("a,tr.hx-sub")||String(getSelection()).trim())return;const pr=ev.target.closest("tr.hx-r");if(pr){const k=+pr.dataset.x;PO.has(k)?PO.delete(k):PO.add(k);draw();if(ev.target.closest(".cx"))refocus(`tr.hx-r[data-x="${k}"] .cx`);return}'
+            'const gh=ev.target.closest(".hx-gh");if(gh){const k=gh.dataset.g;SHUT.has(k)?SHUT.delete(k):SHUT.add(k);draw();refocus(`.hx-gh[data-g="${CSS.escape(k)}"]`);return}'
+            'const ft=ev.target.closest(".hx-ft");if(ft){const k=ft.dataset.f;FIN.has(k)?FIN.delete(k):FIN.add(k);draw();refocus(`.hx-ft[data-f="${CSS.escape(k)}"]`);return}'
+            'const it=ev.target.closest(".hx-it");if(it){const i=+it.dataset.i;open.has(i)?open.delete(i):open.add(i);draw();refocus(`.hx-it[data-i="${i}"]`)}});'
             'document.querySelectorAll("#sx-held [data-src]").forEach(c=>c.onclick=()=>{src=c.dataset.src;document.querySelectorAll("#sx-held [data-src]").forEach(o=>o.setAttribute("aria-pressed",String(o===c)));draw()});'
             'const M=document.getElementById("metros");if(M)M.addEventListener("click",ev=>{const x=ev.target.closest(".chip");if(x){mk=x.dataset.metro||"";draw()}});'
             'if(q)q.addEventListener("input",draw);const r=document.getElementById("f-reset");if(r)r.addEventListener("click",()=>{mk="";setTimeout(draw)});'
