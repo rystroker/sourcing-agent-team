@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(ROOT, "data", "master-leads")
 COLS = ["lead_id", "source", "source_id", "builder", "builder_id", "project", "site_code", "market", "county", "address",
         "address_note", "lat", "lon", "lots", "stage", "stage_on_source", "filed", "furthest_gate", "status", "held_reason",
-        "held_detail", "rep", "loan_check", "loan_checked_on", "loan_note", "elementix", "web", "hubspot_company_id"]
+        "held_detail", "rep", "loan_check", "loan_source", "loan_checked_on", "loan_note", "elementix", "web", "hubspot_company_id"]
 CHANGE_COLS = ["recorded_at", "date", "lead_id", "field", "old", "new", "by"]
 # the ledger's gates in the order the engine runs them; names as on the Lead gates page, no numbers
 GATES = [("entity_named", "Company named"), ("address", "Address"), ("timely", "Timely"), ("homebuilder", "Homebuilder"),
@@ -195,6 +195,40 @@ def assign_ids(rows, ids):
     return ids
 
 
+def call_list_value(screened, p_financed, basis):
+    """One of LOAN_VALUES for a Call List row's loan screen (loan_screened, p_financed, p_financed_basis)."""
+    if screened == "yes":
+        return "Loan in place" if p_financed >= 0.85 else "Loan intel" if "loans on" in (basis or "") else "Clear"
+    return {"unsure": "Unclear", "no data": "No mortgage records", "no entity": "No data"}.get(screened, "Not run")
+
+
+def call_list_screens(date):
+    """The Call List's loan screens, newest run on or before date: ({(site code, builder): s}, {builder: s}) with
+    s = {value, date, note, project}. The Call List screens a builder on its ranked project, so the first map is that
+    project's own result and the second only says the builder was screened on another project."""
+    by_site, by_builder = {}, {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "call-list.csv"))):
+        d = f.split(os.sep)[-2]
+        if d > date:
+            continue
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            s, basis = (r.get("loan_screened") or "").strip(), (r.get("p_financed_basis") or "").strip()
+            if s in ("", "no"):
+                continue
+            try:
+                pf = float(r.get("p_financed") or 0)
+            except ValueError:
+                pf = 0.0
+            v = call_list_value(s, pf, basis)
+            rec = {"value": v, "date": d, "project": r.get("project", ""),
+                   "note": f"Call List loan screen {d}: {s}" + (f"; p_financed {r.get('p_financed')}" if r.get("p_financed") else "") + (f"; {basis}" if basis else "")}
+            b = (r.get("builder") or "").strip().lower()
+            by_builder[b] = rec
+            if r.get("site_code"):
+                by_site[(r["site_code"], b)] = rec
+    return by_site, by_builder
+
+
 def loan_dates(date):
     """{lead source id or "site|builder": the date its loan check was run}, from the files the checks wrote."""
     out = {}
@@ -229,6 +263,7 @@ def build(date, ids=None):
             break
     res = RV.load(date)
     LD = loan_dates(date)
+    CS, CB = call_list_screens(date)
     rows = []
     for L in leads:
         x = table[L["row"]] if L["row"] is not None else {}
@@ -237,8 +272,17 @@ def build(date, ids=None):
         loan = ((g or {}).get("gates", {}).get("not_financed", {}) or {}).get("why", "")
         reason, detail = held_why(L, g)
         lv = loan_value(loan)
+        src = "Gate run" if lv != "Not run" else ""
+        when = (LD.get(L["id"]) or LD.get(f"{x.get('site_code', '')}|{L['builder']}", "")) if src else ""
+        if not src:   # no result in the gate run: the Call List's screen of this same project, else a note that the builder was screened elsewhere
+            b = (L["builder"] or "").strip().lower()
+            cs = CS.get((x.get("site_code", ""), b)) if x.get("site_code") else None
+            if cs and cs["value"] != "Not run":
+                lv, src, when, loan = cs["value"], "Call List", cs["date"], cs["note"]
+            elif b in CB:
+                loan = (loan + " · " if loan else "") + f"this project not screened; the builder was screened on another project ({CB[b]['project']}): {CB[b]['note']}"
         rows.append({"lead_id": "", "source": x.get("sources", ""), "source_id": L["id"], "_group": L["group"],
-                     "held_reason": reason, "held_detail": detail, "loan_checked_on": "" if lv == "Not run" else (LD.get(L["id"]) or LD.get(f"{x.get('site_code', '')}|{L['builder']}", "")),
+                     "held_reason": reason, "held_detail": detail, "loan_source": src, "loan_checked_on": when,
                      "loan_note": loan, "builder": L["builder"], "builder_id": L["builder_id"], "project": L["project"],
                      "site_code": x.get("site_code", ""), "market": (x.get("metro") or "").split(" / ")[0], "county": x.get("county", ""), "address": addr, "address_note": note, "lat": lat, "lon": lon,
                      "lots": x.get("lots", ""), "stage": stage_word(x.get("stage"), sheet.get(x.get("site_code") or "\0")),
@@ -391,6 +435,10 @@ def self_test():
     assert [r["lead_id"] for r in m] == ["L-000007", "L-000008", "L-000009"] and ids["pi:1"] == "L-000007"
     again = assign_ids([R("pi:3", "", "held", "x"), R("pi:9", "", "held", "x")], ids)   # an id stays; a new lead takes the next number
     assert again["pi:3"] == "L-000009" and again["pi:9"] == "L-000010"
+    ok += 1
+    assert [call_list_value(*a) for a in (("yes", 0.09, "prior 0.3 for plat"), ("yes", 0.9, "site-tied loan"), ("yes", 0.3, "per-lot loans on 2 of 9 lots"),
+                                          ("unsure", 0.6, ""), ("no data", 0.5, ""), ("no entity", 0.5, ""), ("no", 0.5, ""), ("", 0.5, ""))] == \
+        ["Clear", "Loan in place", "Loan intel", "Unclear", "No mortgage records", "No data", "Not run", "Not run"]
     ok += 1
     print(f"master_leads --test: {ok} passed")
     return 0

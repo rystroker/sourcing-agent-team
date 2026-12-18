@@ -5941,3 +5941,648 @@ recorded_at,date,lead_id,field,old,new,by
 2026-12-18T18:32:46Z,2026-12-18,L-000906,loan_check,loan screen: no site-tied loan,Clear,master_leads.py
 2026-12-18T18:32:46Z,2026-12-18,L-000906,loan_checked_on,,2026-12-18,master_leads.py
 2026-12-18T18:32:46Z,2026-12-18,L-000906,loan_note,,loan screen: no site-tied loan,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000001,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000002,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000007,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000008,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000009,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000011,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000012,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000014,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000015,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000016,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000019,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000026,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000030,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000032,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000033,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000035,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000036,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000037,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000039,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000042,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000043,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000044,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000050,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000051,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Lariat Secs): Call List loan screen 2026-12-09: yes; p_financed 0.25; prior 0.15 for plat; +0.10 for 71 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000052,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000053,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000054,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Lariat Secs): Call List loan screen 2026-12-09: yes; p_financed 0.25; prior 0.15 for plat; +0.10 for 71 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000057,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000060,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000062,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000063,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000065,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000066,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000074,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000076,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000078,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000079,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000080,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000081,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000082,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000083,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000084,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000085,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000086,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000087,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000088,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000089,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000091,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000092,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000093,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000094,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000095,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000097,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000099,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000100,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000101,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000102,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000103,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000104,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000105,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000106,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000108,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000109,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000110,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000111,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000112,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000113,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000114,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000115,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000116,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000117,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000118,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000119,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000121,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000123,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000134,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000135,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000136,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000141,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000142,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000152,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000153,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000154,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000156,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000157,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000163,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000164,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000167,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000168,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000169,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000170,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (The Bluffs At Wesley Chapel): Call List loan screen 2026-12-18: yes; p_financed 0.36; per-lot loans on 2 of 16 lots,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000171,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000177,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000178,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000179,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000180,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000184,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000185,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000186,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000190,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000192,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000194,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000195,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000196,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000199,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000202,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000205,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000208,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000209,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000210,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000212,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000213,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000215,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000216,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000217,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000222,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000232,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000237,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000238,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000240,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000241,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000248,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000252,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000254,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000255,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000256,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000257,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000258,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000261,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000263,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000264,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000266,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000267,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000268,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000269,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000272,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000273,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000274,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000275,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000277,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000278,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000280,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000281,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000283,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000285,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000289,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000292,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000293,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000295,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000296,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000297,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000302,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000304,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000305,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000307,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000308,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000312,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000313,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000315,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000318,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000319,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000320,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000322,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000323,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000325,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000326,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000327,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000328,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000329,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000330,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000331,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000334,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Aldeana): Call List loan screen 2026-12-09: yes; p_financed 0.65; prior 0.15 for plat; +0.50 for 524 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000336,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000337,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000340,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000341,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000345,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000346,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000347,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Granger Pines): Call List loan screen 2026-12-09: yes; p_financed 0.65; prior 0.15 for plat; +0.50 for 512 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000348,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Granger Pines): Call List loan screen 2026-12-09: yes; p_financed 0.65; prior 0.15 for plat; +0.50 for 512 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000349,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Granger Pines): Call List loan screen 2026-12-09: yes; p_financed 0.65; prior 0.15 for plat; +0.50 for 512 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000350,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Granger Pines): Call List loan screen 2026-12-09: yes; p_financed 0.65; prior 0.15 for plat; +0.50 for 512 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000351,loan_note,,this project not screened; the builder was screened on another project (Granger Pines): Call List loan screen 2026-12-09: yes; p_financed 0.65; prior 0.15 for plat; +0.50 for 512 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000354,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000355,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000356,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000357,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000360,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (The Enclave At Spring Branch): Call List loan screen 2026-12-18: unsure; p_financed 0.7; prior 0.25 for plat_started; +0.45 for 462 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000361,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000362,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000372,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000374,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000378,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000379,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000380,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000381,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000382,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Redbird Meadows): Call List loan screen 2026-12-18: yes; p_financed 0.54; prior 0.25 for plat_started; +0.29 for 239 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000383,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Redbird Meadows): Call List loan screen 2026-12-18: yes; p_financed 0.54; prior 0.25 for plat_started; +0.29 for 239 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000384,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Redbird Meadows): Call List loan screen 2026-12-18: yes; p_financed 0.54; prior 0.25 for plat_started; +0.29 for 239 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000385,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Redbird Meadows): Call List loan screen 2026-12-18: yes; p_financed 0.54; prior 0.25 for plat_started; +0.29 for 239 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000386,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000387,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Redbird Meadows): Call List loan screen 2026-12-18: yes; p_financed 0.54; prior 0.25 for plat_started; +0.29 for 239 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000388,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Redbird Meadows): Call List loan screen 2026-12-18: yes; p_financed 0.54; prior 0.25 for plat_started; +0.29 for 239 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000390,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000396,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000397,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000398,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000399,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000400,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000401,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000402,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000404,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000405,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000407,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000408,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000409,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000410,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000411,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000419,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000420,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000424,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000425,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000427,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000433,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000434,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000437,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000438,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000439,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000442,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000444,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000445,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000447,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000448,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000449,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Audubon Heron Run): Call List loan screen 2026-12-18: yes; p_financed 0.7; prior 0.25 for plat_started; +0.45 for 528 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000450,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000453,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Audubon Heron Run): Call List loan screen 2026-12-18: yes; p_financed 0.7; prior 0.25 for plat_started; +0.45 for 528 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000454,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000455,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Audubon Heron Run): Call List loan screen 2026-12-18: yes; p_financed 0.7; prior 0.25 for plat_started; +0.45 for 528 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000456,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Audubon Heron Run): Call List loan screen 2026-12-18: yes; p_financed 0.7; prior 0.25 for plat_started; +0.45 for 528 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000457,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000460,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000462,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000463,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000468,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000470,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000473,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000475,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000478,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000481,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000482,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000483,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000493,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000494,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000495,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000496,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000499,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000501,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000504,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000505,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000506,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000507,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000508,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000509,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000510,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000511,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000512,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000513,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000514,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000515,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000516,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000517,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000518,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000519,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000520,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000521,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000522,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000523,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000524,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000525,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000526,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000528,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000533,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000535,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000537,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000539,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000540,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000545,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000546,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000547,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000549,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Shadow Ridge): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000550,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Shadow Ridge): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000551,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Shadow Ridge): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000552,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000553,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000554,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000560,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000562,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000563,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000564,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000567,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000568,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000569,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000570,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000571,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000572,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000575,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000577,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000582,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000583,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000584,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000585,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000588,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000589,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000592,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000593,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000594,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000595,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000596,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000599,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000600,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000602,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000603,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000604,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000605,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000606,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Parkland Dr): Call List loan screen 2026-12-18: unsure; p_financed 0.42; prior 0.25 for plat_started; +0.17 for 141 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000607,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Parkland Dr): Call List loan screen 2026-12-18: unsure; p_financed 0.42; prior 0.25 for plat_started; +0.17 for 141 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000608,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000609,loan_note,,this project not screened; the builder was screened on another project (Summerlin Estates): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000610,loan_note,,this project not screened; the builder was screened on another project (Summerlin Estates): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000611,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Summerlin Estates): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000612,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000613,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000614,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000615,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000616,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000621,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000622,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000624,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000629,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000630,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000631,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000632,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000633,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000635,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000637,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000638,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000640,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000641,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000642,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000643,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000644,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Summerlin Estates): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000647,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000649,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000653,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000654,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000656,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000657,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000661,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000662,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000663,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000664,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000667,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000668,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000669,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000670,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000671,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000672,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000673,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000674,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000675,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000676,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000677,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000678,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000679,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000680,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000681,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000683,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000684,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000685,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Etowah Landing Phase 3): Call List loan screen 2026-12-18: yes; p_financed 0.09; prior 0.05 for plan_review; +0.04 for 115 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000686,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000686,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000686,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000686,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.09; prior 0.05 for plan_review; +0.04 for 115 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000688,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000689,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Scofield Farms Phase 2): Call List loan screen 2026-12-17: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 65 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000690,loan_note,,this project not screened; the builder was screened on another project (Scofield Farms Phase 2): Call List loan screen 2026-12-17: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 65 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000691,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Scofield Farms Phase 2): Call List loan screen 2026-12-17: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 65 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000692,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000692,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000692,loan_checked_on,,2026-12-17,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000692,loan_note,,Call List loan screen 2026-12-17: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 65 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000693,loan_note,,this project not screened; the builder was screened on another project (The Canopies Sec 6): Call List loan screen 2026-12-18: yes; p_financed 0.11; prior 0.1 for plan; +0.01 for 29 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000694,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (The Canopies Sec 6): Call List loan screen 2026-12-18: yes; p_financed 0.11; prior 0.1 for plan; +0.01 for 29 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000696,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000696,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000696,loan_checked_on,,2026-12-10,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000696,loan_note,,Call List loan screen 2026-12-10: yes; p_financed 0.5; prior 0.15 for plat; +0.35 for 255 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000697,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000698,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000699,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000699,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000699,loan_checked_on,,2026-12-11,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000699,loan_note,,Call List loan screen 2026-12-11: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 182 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000700,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (The Childers Subdivision): Call List loan screen 2026-12-11: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 182 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000701,loan_note,,this project not screened; the builder was screened on another project (ROSEWOOD ESTATES): Call List loan screen 2026-12-18: yes; p_financed 0.14; prior 0.1 for plan; +0.04 for 105 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000702,loan_note,,this project not screened; the builder was screened on another project (LONG CREEK): Call List loan screen 2026-12-18: yes; p_financed 0.41; prior 0.25 for plat_started; +0.16 for 128 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000703,loan_note,,this project not screened; the builder was screened on another project (LONG CREEK): Call List loan screen 2026-12-18: yes; p_financed 0.41; prior 0.25 for plat_started; +0.16 for 128 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000704,loan_note,,this project not screened; the builder was screened on another project (LONG CREEK): Call List loan screen 2026-12-18: yes; p_financed 0.41; prior 0.25 for plat_started; +0.16 for 128 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000705,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000706,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (LONG CREEK): Call List loan screen 2026-12-18: yes; p_financed 0.41; prior 0.25 for plat_started; +0.16 for 128 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000707,loan_note,,this project not screened; the builder was screened on another project (LONG CREEK): Call List loan screen 2026-12-18: yes; p_financed 0.41; prior 0.25 for plat_started; +0.16 for 128 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000708,loan_note,,this project not screened; the builder was screened on another project (LONG CREEK): Call List loan screen 2026-12-18: yes; p_financed 0.41; prior 0.25 for plat_started; +0.16 for 128 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000709,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sam Newell PCO Concept Plan): Call List loan screen 2026-12-18: yes; p_financed 0.08; prior 0.05 for plan_review; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000710,loan_note,,this project not screened; the builder was screened on another project (Sam Newell PCO Concept Plan): Call List loan screen 2026-12-18: yes; p_financed 0.08; prior 0.05 for plan_review; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000711,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sam Newell PCO Concept Plan): Call List loan screen 2026-12-18: yes; p_financed 0.08; prior 0.05 for plan_review; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000712,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000713,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sam Newell PCO Concept Plan): Call List loan screen 2026-12-18: yes; p_financed 0.08; prior 0.05 for plan_review; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000714,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000714,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000714,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000714,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.09; prior 0.05 for plan_review; +0.04 for 116 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000715,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000716,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (McKee Road Subdivision): Call List loan screen 2026-12-18: unsure; p_financed 0.35; prior 0.2 for plan_sitework; +0.15 for 303 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000720,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000721,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000721,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000721,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000721,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.08; prior 0.05 for plan_review; +0.03 for 88 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000722,loan_note,,this project not screened; the builder was screened on another project (Dan Hood Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.08; prior 0.05 for plan_review; +0.03 for 88 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000723,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000723,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000723,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000723,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.25; prior 0.1 for plan; +0.15 for 367 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000724,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000725,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Cordera): Call List loan screen 2026-12-18: yes; p_financed 0.64; prior 0.15 for plat; +0.49 for 360 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000726,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000726,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000726,loan_checked_on,,2026-12-10,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000726,loan_note,,Call List loan screen 2026-12-10: yes; p_financed 0.4; prior 0.15 for plat; +0.25 for 185 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000727,loan_note,,this project not screened; the builder was screened on another project (Cordera): Call List loan screen 2026-12-18: yes; p_financed 0.64; prior 0.15 for plat; +0.49 for 360 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000728,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Cordera): Call List loan screen 2026-12-18: yes; p_financed 0.64; prior 0.15 for plat; +0.49 for 360 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000729,loan_note,,this project not screened; the builder was screened on another project (Blacksmith Simple EC plan): Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.04 for 101 days; screen unsure: Radar lead pi:2712501: loan check NO ADDRESS 2026-12-07; cannot test the site; N,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000730,loan_note,,this project not screened; the builder was screened on another project (Blacksmith Simple EC plan): Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.04 for 101 days; screen unsure: Radar lead pi:2712501: loan check NO ADDRESS 2026-12-07; cannot test the site; N,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000731,loan_check,Not run,Unclear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000731,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000731,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000731,loan_note,,Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.04 for 101 days; screen unsure: Radar lead pi:2712501: loan check NO ADDRESS 2026-12-07; cannot test the site; N,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000732,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Blacksmith Simple EC plan): Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.04 for 101 days; screen unsure: Radar lead pi:2712501: loan check NO ADDRESS 2026-12-07; cannot test the site; N,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000738,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000741,loan_check,Not run,Unclear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000741,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000741,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000741,loan_note,,"Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.15 for plat; +0.35 for 256 days; screen unsure: Builders Capital $1.701M business-purpose refinance on 409 Church St N, the proj",master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000742,loan_note,,"this project not screened; the builder was screened on another project (Church Street N Townhomes (unit 5)): Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.15 for plat; +0.35 for 256 days; screen unsure: Builders Capital $1.701M business-purpose refinance on 409 Church St N, the proj",master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000750,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000750,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000750,loan_checked_on,,2026-12-17,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000750,loan_note,,Call List loan screen 2026-12-17: yes; p_financed 0.14; prior 0.1 for plan; +0.04 for 93 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000753,loan_note,,this project not screened; the builder was screened on another project (Mid Lane Reserve): Call List loan screen 2026-12-18: unsure; p_financed 0.28; prior 0.15 for plan_bonding; +0.13 for 245 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000754,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Mid Lane Reserve): Call List loan screen 2026-12-18: unsure; p_financed 0.28; prior 0.15 for plan_bonding; +0.13 for 245 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000755,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Mid Lane Reserve): Call List loan screen 2026-12-18: unsure; p_financed 0.28; prior 0.15 for plan_bonding; +0.13 for 245 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000756,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000758,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Green Drive Development): Call List loan screen 2026-12-18: yes; p_financed 0.07; prior 0.05 for plan_review; +0.02 for 52 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000759,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Green Drive Development): Call List loan screen 2026-12-18: yes; p_financed 0.07; prior 0.05 for plan_review; +0.02 for 52 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000760,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Green Drive Development): Call List loan screen 2026-12-18: yes; p_financed 0.07; prior 0.05 for plan_review; +0.02 for 52 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000761,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Tanglewood Manor): Call List loan screen 2026-12-18: no entity; p_financed 0.5; no Elementix entity for the record name: unknown,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000762,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Tanglewood Manor): Call List loan screen 2026-12-18: no entity; p_financed 0.5; no Elementix entity for the record name: unknown,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000763,loan_note,,this project not screened; the builder was screened on another project (Tanglewood Manor): Call List loan screen 2026-12-18: no entity; p_financed 0.5; no Elementix entity for the record name: unknown,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000764,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000767,loan_check,Not run,Unclear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000767,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000767,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000767,loan_note,,Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.07 for 178 days; screen unsure: Radar lead pi:6724566: loan check UNCLEAR 2026-12-17;,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000768,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (FULSHEAR ROSE ESTATES): Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.07 for 178 days; screen unsure: Radar lead pi:6724566: loan check UNCLEAR 2026-12-17;,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000769,loan_note,,this project not screened; the builder was screened on another project (FULSHEAR ROSE ESTATES): Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.07 for 178 days; screen unsure: Radar lead pi:6724566: loan check UNCLEAR 2026-12-17;,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000770,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (FULSHEAR ROSE ESTATES): Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.07 for 178 days; screen unsure: Radar lead pi:6724566: loan check UNCLEAR 2026-12-17;,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000771,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston Sec 14): Call List loan screen 2026-12-18: yes; p_financed 0.11; prior 0.1 for plan; +0.01 for 29 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000772,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000773,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000773,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000773,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000773,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.11; prior 0.1 for plan; +0.01 for 29 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000774,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston Sec 14): Call List loan screen 2026-12-18: yes; p_financed 0.11; prior 0.1 for plan; +0.01 for 29 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000775,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000777,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000780,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000781,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston): Call List loan screen 2026-12-18: yes; p_financed 0.31; prior 0.15 for plat; +0.16 for 120 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000782,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston): Call List loan screen 2026-12-18: yes; p_financed 0.31; prior 0.15 for plat; +0.16 for 120 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000783,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston): Call List loan screen 2026-12-18: yes; p_financed 0.31; prior 0.15 for plat; +0.16 for 120 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000784,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston): Call List loan screen 2026-12-18: yes; p_financed 0.31; prior 0.15 for plat; +0.16 for 120 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000785,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston): Call List loan screen 2026-12-18: yes; p_financed 0.31; prior 0.15 for plat; +0.16 for 120 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000786,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston): Call List loan screen 2026-12-18: yes; p_financed 0.31; prior 0.15 for plat; +0.16 for 120 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000787,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston): Call List loan screen 2026-12-18: yes; p_financed 0.31; prior 0.15 for plat; +0.16 for 120 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000788,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000789,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000790,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston): Call List loan screen 2026-12-18: yes; p_financed 0.31; prior 0.15 for plat; +0.16 for 120 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000791,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston): Call List loan screen 2026-12-18: yes; p_financed 0.31; prior 0.15 for plat; +0.16 for 120 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000792,loan_note,,this project not screened; the builder was screened on another project (Deer Run Estates): Call List loan screen 2026-12-18: yes; p_financed 0.1; prior 0.05 for plan_review; +0.05 for 148 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000793,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Deer Run Estates): Call List loan screen 2026-12-18: yes; p_financed 0.1; prior 0.05 for plan_review; +0.05 for 148 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000794,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Deer Run Estates): Call List loan screen 2026-12-18: yes; p_financed 0.1; prior 0.05 for plan_review; +0.05 for 148 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000795,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Deer Run Estates): Call List loan screen 2026-12-18: yes; p_financed 0.1; prior 0.05 for plan_review; +0.05 for 148 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000796,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Deer Run Estates): Call List loan screen 2026-12-18: yes; p_financed 0.1; prior 0.05 for plan_review; +0.05 for 148 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000797,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000797,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000797,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000797,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.1; prior 0.05 for plan_review; +0.05 for 148 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000798,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Deer Run Estates): Call List loan screen 2026-12-18: yes; p_financed 0.1; prior 0.05 for plan_review; +0.05 for 148 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000799,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Deer Run Estates): Call List loan screen 2026-12-18: yes; p_financed 0.1; prior 0.05 for plan_review; +0.05 for 148 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000800,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000801,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Deer Run Estates): Call List loan screen 2026-12-18: yes; p_financed 0.1; prior 0.05 for plan_review; +0.05 for 148 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000802,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Deer Run Estates): Call List loan screen 2026-12-18: yes; p_financed 0.1; prior 0.05 for plan_review; +0.05 for 148 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000803,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000804,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (The Canopies Sec 6): Call List loan screen 2026-12-18: yes; p_financed 0.11; prior 0.1 for plan; +0.01 for 29 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000805,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (The Canopies Sec 6): Call List loan screen 2026-12-18: yes; p_financed 0.11; prior 0.1 for plan; +0.01 for 29 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000806,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (The Canopies Sec 6): Call List loan screen 2026-12-18: yes; p_financed 0.11; prior 0.1 for plan; +0.01 for 29 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000807,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000807,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000807,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000807,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.11; prior 0.1 for plan; +0.01 for 29 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000808,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Estates at Knoll Street replat no 1): Call List loan screen 2026-12-18: yes; p_financed 0.26; prior 0.15 for plat; +0.11 for 78 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000809,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000809,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000809,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000809,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.26; prior 0.15 for plat; +0.11 for 78 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000810,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Estates at Knoll Street replat no 1): Call List loan screen 2026-12-18: yes; p_financed 0.26; prior 0.15 for plat; +0.11 for 78 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000811,loan_note,,this project not screened; the builder was screened on another project (Estates at Knoll Street replat no 1): Call List loan screen 2026-12-18: yes; p_financed 0.26; prior 0.15 for plat; +0.11 for 78 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000812,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Estates at Knoll Street replat no 1): Call List loan screen 2026-12-18: yes; p_financed 0.26; prior 0.15 for plat; +0.11 for 78 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000813,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000814,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Summerdale II): Call List loan screen 2026-12-18: yes; p_financed 0.07; prior 0.05 for plan_review; +0.02 for 64 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000815,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Summerdale II): Call List loan screen 2026-12-18: yes; p_financed 0.07; prior 0.05 for plan_review; +0.02 for 64 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000818,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000819,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (The Haven): Call List loan screen 2026-12-18: yes; p_financed 0.35; prior 0.15 for plat; +0.20 for 149 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000820,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000821,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000822,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development): Call List loan screen 2026-12-18: yes; p_financed 0.2; prior 0.15 for plan_bonding; +0.05 for 94 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000823,loan_note,,this project not screened; the builder was screened on another project (Sandhills Real Estate Development): Call List loan screen 2026-12-18: yes; p_financed 0.2; prior 0.15 for plan_bonding; +0.05 for 94 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000824,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development): Call List loan screen 2026-12-18: yes; p_financed 0.2; prior 0.15 for plan_bonding; +0.05 for 94 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000825,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development): Call List loan screen 2026-12-18: yes; p_financed 0.2; prior 0.15 for plan_bonding; +0.05 for 94 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000826,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development): Call List loan screen 2026-12-18: yes; p_financed 0.2; prior 0.15 for plan_bonding; +0.05 for 94 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000827,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development): Call List loan screen 2026-12-18: yes; p_financed 0.2; prior 0.15 for plan_bonding; +0.05 for 94 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000828,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development): Call List loan screen 2026-12-18: yes; p_financed 0.2; prior 0.15 for plan_bonding; +0.05 for 94 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000829,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000830,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development): Call List loan screen 2026-12-18: yes; p_financed 0.2; prior 0.15 for plan_bonding; +0.05 for 94 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000831,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000832,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000832,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000832,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000832,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.07; prior 0.05 for plan_review; +0.02 for 52 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000833,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Green Drive Development): Call List loan screen 2026-12-18: yes; p_financed 0.07; prior 0.05 for plan_review; +0.02 for 52 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000836,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000837,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000838,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000839,loan_note,,this project not screened; the builder was screened on another project (DSLC - 1017 TRAILWOOD SUBDIVISION): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000840,loan_note,,this project not screened; the builder was screened on another project (DSLC - 1017 TRAILWOOD SUBDIVISION): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000841,loan_note,,this project not screened; the builder was screened on another project (Preston Avenue Subdivision): Call List loan screen 2026-12-04: yes; p_financed 0.55; prior 0.15 for plan_bonding; +0.40 for 1061 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000842,loan_note,,this project not screened; the builder was screened on another project (Preston Avenue Subdivision): Call List loan screen 2026-12-04: yes; p_financed 0.55; prior 0.15 for plan_bonding; +0.40 for 1061 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000843,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000843,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000843,loan_checked_on,,2026-12-04,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000843,loan_note,loan screen not run (held until screened; returns when the morning screen runs),Call List loan screen 2026-12-04: yes; p_financed 0.55; prior 0.15 for plan_bonding; +0.40 for 1061 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000844,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000845,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000845,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000845,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000845,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.14; prior 0.1 for plan; +0.04 for 105 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000846,loan_check,Not run,Unclear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000846,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000846,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000846,loan_note,,Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.05 for plan_review; +0.06 for 171 days; screen unsure: Radar lead pi_raleigh:19399255: loan check NO ADDRESS 2026-12-17;,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000847,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sam Newell PCO Concept Plan): Call List loan screen 2026-12-18: yes; p_financed 0.08; prior 0.05 for plan_review; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000848,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sam Newell PCO Concept Plan): Call List loan screen 2026-12-18: yes; p_financed 0.08; prior 0.05 for plan_review; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000849,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sam Newell PCO Concept Plan): Call List loan screen 2026-12-18: yes; p_financed 0.08; prior 0.05 for plan_review; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000850,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Earp Farm East Subdivision ( Lots # 1 thru 13 )): Call List loan screen 2026-12-18: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000851,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000852,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Earp Farm East Subdivision ( Lots # 1 thru 13 )): Call List loan screen 2026-12-18: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000853,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000853,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000853,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000853,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000854,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Earp Farm East Subdivision ( Lots # 1 thru 13 )): Call List loan screen 2026-12-18: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000855,loan_note,,this project not screened; the builder was screened on another project (Earp Farm East Subdivision ( Lots # 1 thru 13 )): Call List loan screen 2026-12-18: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000856,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Earp Farm East Subdivision ( Lots # 1 thru 13 )): Call List loan screen 2026-12-18: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000857,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Earp Farm East Subdivision ( Lots # 1 thru 13 )): Call List loan screen 2026-12-18: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 79 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000858,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000859,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000859,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000859,loan_checked_on,,2026-12-17,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000859,loan_note,,Call List loan screen 2026-12-17: yes; p_financed 0.13; prior 0.1 for plan; +0.03 for 72 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000860,loan_check,Not run,No mortgage records,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000860,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000860,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000860,loan_note,,Call List loan screen 2026-12-18: no data; p_financed 0.6; prior 0.1 for plan; +0.03 for 65 days; screen unsure: Radar lead pi_raleigh:1454113: loan check NO DATA 2026-12-10;,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000861,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000862,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000863,loan_note,,this project not screened; the builder was screened on another project (Holland Bluffs): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000864,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Fish Hawk Ranch- Phase 3, Lots 81-88): Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.08 for 190 days; screen unsure: Radar lead pi_raleigh:2502308: loan check UNCLEAR 2026-12-07; open $10.0M Town B",master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000865,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Fish Hawk Ranch- Phase 3, Lots 81-88): Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.08 for 190 days; screen unsure: Radar lead pi_raleigh:2502308: loan check UNCLEAR 2026-12-07; open $10.0M Town B",master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000866,loan_note,,this project not screened; the builder was screened on another project (Milton West): Call List loan screen 2026-12-18: unsure; p_financed 0.36; prior 0.15 for plat; +0.21 for 155 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000867,loan_note,,this project not screened; the builder was screened on another project (Milton West): Call List loan screen 2026-12-18: unsure; p_financed 0.36; prior 0.15 for plat; +0.21 for 155 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000868,loan_note,,this project not screened; the builder was screened on another project (Milton West): Call List loan screen 2026-12-18: unsure; p_financed 0.36; prior 0.15 for plat; +0.21 for 155 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000869,loan_note,,this project not screened; the builder was screened on another project (Milton West): Call List loan screen 2026-12-18: unsure; p_financed 0.36; prior 0.15 for plat; +0.21 for 155 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000870,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000871,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Milton West): Call List loan screen 2026-12-18: unsure; p_financed 0.36; prior 0.15 for plat; +0.21 for 155 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000872,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000873,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000874,loan_note,,this project not screened; the builder was screened on another project (Wellington Reserve): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000875,loan_note,,this project not screened; the builder was screened on another project (Wellington Reserve): Call List loan screen 2026-12-18: no data; p_financed 0.5; not screened,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000876,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000877,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000878,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000879,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000880,loan_note,,this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000881,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000882,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000883,loan_note,,this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000884,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000884,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000884,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000884,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000885,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000886,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000887,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000888,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000889,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000890,loan_note,,this project not screened; the builder was screened on another project (Country Store Meadows Subdivision): Call List loan screen 2026-12-18: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 169 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000892,loan_note,,this project not screened; the builder was screened on another project (Summerdale II): Call List loan screen 2026-12-18: yes; p_financed 0.07; prior 0.05 for plan_review; +0.02 for 64 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000893,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000893,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000893,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000893,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.07; prior 0.05 for plan_review; +0.02 for 64 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000894,loan_check,Not run,Unclear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000894,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000894,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000894,loan_note,,Call List loan screen 2026-12-18: unsure; p_financed 0.6; prior 0.1 for plan; +0.07 for 178 days; screen unsure: Radar lead pi_raleigh:2502283: loan check UNCLEAR 2026-12-17; United Community B,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000895,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000900,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000901,loan_check,Not run,Clear,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000901,loan_source,,Call List,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000901,loan_checked_on,,2026-12-18,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000901,loan_note,,Call List loan screen 2026-12-18: yes; p_financed 0.12; prior 0.1 for plan; +0.02 for 45 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000902,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Summit Terrace): Call List loan screen 2026-12-18: yes; p_financed 0.49; prior 0.15 for plat; +0.34 for 249 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000903,loan_source,,Gate run,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000904,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Summit Terrace): Call List loan screen 2026-12-18: yes; p_financed 0.49; prior 0.15 for plat; +0.34 for 249 days,master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000905,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development, LLC): Call List loan screen 2026-12-18: yes; p_financed 0.23; prior 0.15 for plan_bonding; +0.08 for 148 days",master_leads.py
+2026-12-18T19:26:03Z,2026-12-18,L-000906,loan_source,,Gate run,master_leads.py
