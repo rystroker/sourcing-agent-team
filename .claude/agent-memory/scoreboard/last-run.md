@@ -36,3 +36,5 @@ Update: 2026-12-16 afternoon refresh (15:07 ET build; requested mid-day re-run, 
 Update: 2026-12-17 data-refresh re-pull (14:24 ET build; requested, not committed). Aggregates and tails from 12-14 re-pulled; B1/B4/ARM in full; all unchanged. Only stamp footers on files actually re-pulled.
 
 Update: 2026-12-17 ~15:41 ET data-refresh re-pull (requested, not committed). Aggregates, tails from 12-14, B1/B4/ARM in full; only E3 Ben week 12-14 changed (40 to 41). Pre-window B2/B3/B5/V2/V5 not re-pulled.
+
+Update: 2026-12-18 ~09:43 ET data-refresh re-pull (requested, not committed). Tails from 12-14/15, B1/B4 footers, ARM tail, X/D/G live; only Ben E2/E3/M1 and Michael E3 tail changed. A >= 12-15 filter returns a partial 12-14 row (tz): keep the existing 12-14 row, drop the live one. Pre-window B/V and engagement not re-pulled beyond RWh/MWf/EM.
