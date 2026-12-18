@@ -489,7 +489,7 @@ def render(M, built_at):
 
 
 def build(date, rebuild=False, fmt=False):
-    """fmt (Format publish, D-NEW-formatpublish; Ryan, 2026-12-18): rebuild the page with the new code on the same data,
+    """fmt (Format publish, D-077; Ryan, 2026-12-18): rebuild the page with the new code on the same data,
     as the last full build made it: its own built_at and the state it compared against (gates-page-state.json
     "compared_to"), and the state file is not rewritten. A state with no "compared_to" (built before 2026-12-18) cannot be
     reproduced: SystemExit, so the Format publish says "needs a full refresh"."""

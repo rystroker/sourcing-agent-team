@@ -16,7 +16,7 @@ import argparse, datetime, glob, json, os, sys
 STALE_MIN = 60     # a lock held this long is dead (same as the three runbooks' 60 minutes)
 LATE_MIN = 30      # health: a running job or a queued job older than this is an alert
 ORDER = {"daily": 0, "merge": 1, "release": 2, "pick": 3, "refresh": 4, "format": 5}   # next when several wait: the morning run first,
-# refresh then format last (a Format publish after a refresh publishes only what is still new; D-NEW-formatpublish, 2026-12-18)
+# refresh then format last (a Format publish after a refresh publishes only what is still new; D-077, 2026-12-18)
 
 
 def iso(t):

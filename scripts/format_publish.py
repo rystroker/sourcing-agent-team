@@ -1,5 +1,5 @@
 #!/usr/bin/env python3 -I
-"""Format publish: a layout or wording change goes live in ~2 minutes on the last Data refresh's data (D-NEW-formatpublish).
+"""Format publish: a layout or wording change goes live in ~2 minutes on the last Data refresh's data (D-077).
 
 Ryan, 2026-12-18 ("a", after "When I adjust a format, I don't need to refresh everything"): no HubSpot, Elementix or
 Sheets call. The pages (GTM, Reps, Lead gates) are rebuilt with main's new code from the files the last full refresh

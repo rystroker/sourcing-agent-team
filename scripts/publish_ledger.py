@@ -52,7 +52,7 @@ def digest(text):
     return hashlib.sha256(body(text).encode("utf-8")).hexdigest()
 
 
-# Data-only fingerprint (Format publish, D-NEW-formatpublish; Ryan, 2026-12-18: "When I adjust a format, I don't need to
+# Data-only fingerprint (Format publish, D-077; Ryan, 2026-12-18: "When I adjust a format, I don't need to
 # refresh everything"). A Format publish rebuilds the pages with new code on the last refresh's data and must prove only
 # presentation changed. Data here = the numbers and the shape; presentation = styles, markup and words:
 #   json    every JSON value of DATA_MIN_CHARS or more embedded in a <script> (the builders emit data with json.dumps):
