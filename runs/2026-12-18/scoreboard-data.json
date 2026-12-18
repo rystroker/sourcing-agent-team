@@ -29,7 +29,7 @@
    "CB1 callbacks: callback_date / call_outcome / cadence_arm not on COMPANY (get_properties 2026-12-18: not found)",
    "ARM-M empty for the 63 arm ids: no meetings yet; ARM-D has 1 New Submission (Kinger_Alderwood_CLT)"
   ],
-  "check": "2026-12-18 data-refresh re-pull (07:4x ET, unattended, no subagents; requested, not committed). Re-ran live: D1-D8, G1, G2, G2d (from 12-01), X1-X7 (X7 both reps, 16+21 rows), tails from 2026-12-14 for E1, E2, E3, C1, C2, M1, K1, K2 both reps, C3 both reps, B1/B4 in full (Michael 86/10, Ben 93/24 equal saved row counts, so no new first-touch ids and no V2/V5 re-run), ARM-E/C/R/M/D with the 63-id list (covers cadence-arms.csv and rough-state ids; rows 65/44/19/0/1 equal footers). CB1 retried: callback_date/call_outcome still absent. Not re-pulled: pre-window B2/B3/B5/V2/V5 and engagement raw (WSTART 2026-10-19 unchanged; saved from the morning). Every re-pulled result equals the morning's saved file; 12-18 day rows are empty so far. Spot checks: Capital Review this month 6 (D1 equals the 6 December-dated rows in D3); Michael's 12-16 sent emails 10 and Ben's week-of-12-14 outbound calls 18 (C2) equal live K1/K2 rows. Builder enforces raw rows = footer counts. Layout unchanged."
+  "check": "2026-12-18 mid-day data-refresh (09:4x ET, unattended, no subagents; requested, not committed). Re-pulled live: D1-D8, G1, G2, G2d, X1-X7, tails from 2026-12-14/15 for E1, E2, E3, C1, C2, M1, K1, K2, C3 both reps, B1/B4 in full (footers 93/86/24/10 equal saved rows, so no V2/V5), ARM-E/C/R/M/D with the 63-id list (covers cadence-arms.csv ids), engagement RWh/MWf and EM Dec (Ben 32, Michael 38). Changes since the morning file: Ben E2 12-18 replies 4, Ben/Michael E3 week of 12-14 now 46/38, Ben M1 meetings 12-17 and 12-18 moved (1 to 0, 2 to 3); all else equal. Pre-window B2/B3/B5/V2/V5 not re-pulled (WSTART unchanged). CB1 still absent (callback_date/call_outcome not on COMPANY). Spot checks: Capital Review this month 6 = D1 = 6 December rows in D3; Ben's sent emails 12-15 12 (E1) equal 12 distinct K1 activity ids; builder enforces raw rows = footer counts. Layout unchanged."
  },
  "queries": {
   "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]",
@@ -92,7 +92,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-18",
- "generated_at": "2026-12-18T07:41:36-05:00",
+ "generated_at": "2026-12-18T09:43:05-05:00",
  "previous_run": "2026-12-17",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -1584,7 +1584,7 @@
     "2026-11-23": 45,
     "2026-11-30": 71,
     "2026-12-07": 47,
-    "2026-12-14": 37
+    "2026-12-14": 38
    },
    "last_14_days": {
     "window": [
@@ -1649,7 +1649,7 @@
      "calls_outbound": 2,
      "calls_inbound": 0,
      "calls_texted": null,
-     "meetings": 1,
+     "meetings": 0,
      "touches": 4,
      "email_replies": 4,
      "call_replies_connected": null,
@@ -1667,7 +1667,7 @@
      "calls_texted": null,
      "meetings": 8,
      "touches": 41,
-     "email_replies": 18,
+     "email_replies": 22,
      "call_replies_connected": null,
      "new_builders": 3,
      "engaged_entered": 4,
@@ -1699,7 +1699,7 @@
      "calls_texted": null,
      "meetings": 14,
      "touches": 108,
-     "email_replies": 35,
+     "email_replies": 39,
      "call_replies_connected": null,
      "new_builders": 12,
      "engaged_entered": 18,
@@ -1728,7 +1728,7 @@
     "date": "2026-12-17",
     "emails_sent": 2,
     "calls_outbound": 2,
-    "meetings": 1,
+    "meetings": 0,
     "touches": 4
    },
    "weeks": [
@@ -1895,7 +1895,7 @@
      "calls_texted": null,
      "meetings": 8,
      "touches": 41,
-     "email_replies": 18,
+     "email_replies": 22,
      "call_replies_connected": null,
      "new_builders": 3,
      "replies": null,
@@ -2720,7 +2720,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 42
+    "2026-12-14": 46
    },
    "last_14_days": {
     "window": [
@@ -2738,7 +2738,7 @@
      "Wrong number": 1
     },
     "emails_sent": 41,
-    "email_replies": 25,
+    "email_replies": 29,
     "sources": {
      "calls": "K2",
      "emails_sent": "E1",
