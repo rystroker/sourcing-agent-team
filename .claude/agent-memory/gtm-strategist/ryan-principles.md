@@ -2507,3 +2507,9 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 - Release of GFO Home (Lariat Secs) and Garman (Tupelo Junction South Ph3) stopped: the Lead plan for Projects & land rows had no filing date and the wrong track. Fixed (hubspot_sync project_filing). Garman's only plat date is an estimate; asked A hold / B write the estimate.
 - Ryan: "a HubSpot lead should be created once the lead becomes an opportunity, when it's released to the Allocation Pool".
 - Became: D-075. The Lead is written at release; an estimated date goes only in filing_to_mention "(est.)", filing_date blank.
+
+## 2026-12-18 — Platform team, start with 3 agents (operations audit thread)
+Ryan: "B" (asked: A = a 1-week sweep with 10 platform agents then one daily run; B = start with 3 agents: Incident
+Scout, Root-Cause Analyst, Build Doctor, cheaper, fixes the morning publish stop first). Became: a 3-agent pass on the
+morning publish stops (Dec 17 and Dec 18 both "APPS NOT PUBLISHED"); the platform team never changes rules/, targets or
+rep screens; fixes go to a branch for the main trunk to merge (D-060).
