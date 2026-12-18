@@ -621,7 +621,7 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-game .g-p table{width:100%;background:#111A33;border:3px solid #2A3A66;border-radius:4px;border-collapse:separate;border-spacing:0;padding:2px 14px}#s-game .g-p.lead table{border-color:#80C0FF}
 #s-game .g-p tr:last-child td{border-bottom:0}
 #s-game .g-tw{font:400 10px "Press Start 2P",monospace;color:#80C0FF;text-transform:uppercase;margin:14px 0 -6px;text-align:left;padding-left:4px}
-#s-game .g-ws span{display:block}
+#s-game .g-ws span{display:block;white-space:nowrap}#s-game .g-ws{margin-top:8px}@media(max-width:760px){#s-game .g-ws span{white-space:normal}}
 #s-game .g-art{display:block;width:100%;max-width:920px;height:auto;margin:18px auto 0;border:3px solid #2A3A66;border-radius:4px;image-rendering:pixelated}
 .dn{color:var(--k-text-2)}.at-tile.t-bad{border-left-color:var(--k-bad)}.at-tile.t-bad b{color:var(--k-bad)}.at-tile.t-warn{border-left-color:var(--k-border-2)}
 .tp-d i{background:#8A91A0!important}.at-bar i.c{background:#8A91A0}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
@@ -647,6 +647,9 @@ table.k-stack td:empty{display:none}}
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
 <div class="mh-r"><div class="k-seg" id="repsw" role="group" aria-label="Who"></div><div class="k-seg" id="vwsw" role="group" aria-label="View"></div></div></header>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>/* Ryan, 2026-12-18: "remove everything below "Cadence: 6 touches in 15 business days, at least 3 calls"; remove "the Rough
+   this week section"; remove "needs attention"". The renderers still run (other code reads their sections); nothing shows */
+#s-att,#s-rough,#s-act,#s-split,#s-src,#persw{display:none!important}</style>
 <section id="s-game" hidden></section>
 <section class="k-card" id="s-top" data-vw="today" hidden></section>
 <section class="k-card" id="s-goal" data-vw="today" hidden></section>
@@ -654,11 +657,11 @@ table.k-stack td:empty{display:none}}
 <section class="k-card" id="s-out" data-vw="pipeline"></section>
 <section class="k-card" id="s-rel" data-vw="relationships"></section>
 <section class="k-card" id="s-kpi" hidden></section>
-<details class="sb-det" id="s-det0" data-vw="today"><summary>Daily effort and the Rough: last 2 weeks by day, slots and late steps</summary>
+<details class="sb-det" id="s-det0" data-vw="today"><summary>Daily effort: last 2 weeks by day</summary>
 <section class="k-card" id="s-cal" hidden></section>
 <section class="k-card" id="s-rough"></section>
 </details>
-<details class="sb-det" id="s-det" data-vw="today"><summary>More detail: engagement rate, cadence, activity logged, split test</summary>
+<details class="sb-det" id="s-det" data-vw="today"><summary>More detail: engagement rate, cadence</summary>
 <div class="k-seg" id="persw" role="group" aria-label="Period for Activity logged"></div>
 <section class="k-card" id="s-eng"></section>
 <section class="k-card" id="s-cad"></section>
@@ -880,7 +883,7 @@ return `<span class="tp-wk">${C.days.map((d,i)=>{const t=wd(d),hol=d in (C.holid
 const rows=S.map(r=>{const x=(D.reps[r].periods||{}).week_to_date||{},L=(LD[r]||{}).week||{},T=(LD[r]||{}).today||{},mn=nx.filter(d=>d.rep===r).length;
 const tone=!L.due?"neutral":L.done>=L.due?"ok":L.done>0?"warn":"bad";
 const todo=[late(r)?`<a href="#at-late_loop">${late(r)} late Loop step${late(r)>1?"s":""}</a>`:"",T.due?`${T.due} Loop step${T.due>1?"s":""} due today`:"",open(r)>0?`fill ${open(r)} Rough slot${open(r)>1?"s":""}`:"",mn?`<a href="#at-no_next_step">next step on ${mn} deal${mn>1?"s":""}</a>`:""].filter(Boolean).join(" · ");
-return `<tr>${rank?`<td class="n"><b>#${rank[r]}</b></td>`:""}<th>${Kit.rep(D.reps[r].short)}</th><td class="n">${L.due?Kit.chip(`${L.done} of ${L.due}`,tone):"–"}</td><td class="n">${x.calls_outbound??0}</td><td class="n">${x.emails_sent??0}</td><td class="n">${x.meetings??0}</td><td>${spark(r)}</td><td>${todo||'<span class="empty">nothing due</span>'}</td></tr>`}).join("");
+return `<tr>${rank?`<td class="n"><b>#${rank[r]}</b></td>`:""}<th>${Kit.rep(D.reps[r].short)}</th><td class="n">${L.due?Kit.chip(`${L.done} of ${L.due}`,tone):"–"}</td><td class="n">${x.calls_outbound??0}</td><td class="n">${x.emails_sent??0}</td><td class="n">${x.meetings??0}</td><td>${spark(r)}</td></tr>`}).join("");   /* Ryan, 2026-12-18: "Remove the "TO DO" section" (its links pointed into the removed Needs attention) */
 const gE=G.goals.engaged*S.length,gS=G.goals.submissions*S.length,fE=S.reduce((a,r)=>{const x=fcast(r).engaged;return a==null||x==null?null:a+x},0),fS=S.reduce((a,r)=>{const x=fcast(r).submissions;return a==null||x==null?null:a+x},0);
 const P0=(G.reps[S[0]].prev||{}),wks=P0.engaged_weeks,eSo=S.reduce((a,r)=>a+((G.reps[r].prev||{}).engaged||0),0);
 const CH=(D.cohort||{}).reps||{},se=S.reduce((a,r)=>a+((CH[r]||{}).submitted||0),0),en=S.reduce((a,r)=>a+((CH[r]||{}).engaged||0),0),spe=en?se/en:null;
@@ -896,7 +899,7 @@ const verdict=true?`<p class="tp-l"><b>Round goal:</b> ${G.goals.engaged} new bu
 :`<p class="tp-l"><b>Verdict: not reachable at today's pace.</b> About ${fE} engaged by ${e(gdt(G.window[1]))} (goal ${gE}) and ${fS} submissions (goal ${gS}). The reps start ${did.toFixed(1)} builders a week; the goal needs ${need}.</p>
 <p class="tp-l"><b>Fix:</b> keep both Roughs full. ${cap} slots × one builder per 2-week Loop = about <b>${capWk} starts a week</b>, enough for the ${need} needed; <b>${empty} slots are empty today</b>. Submissions: most must come from <a href="#rel">existing relationships</a>${top5.length?`; quiet ones with deals: ${top5.map(x=>`${e(x.company)} (${e(D.reps[x.rep].short)}, ${x.deals})`).join(", ")}`:""}.</p>${maths}`;
 el.innerHTML=`<p class="tp-call"><b>This week</b> <span class="k-muted" style="font-weight:400;font-size:13px">${e(gdt(G.week_mon||G.window[0]))} to today</span></p>${ck.length?`<p class="tp-call"><b>Ryan today</b></p><ul class="tp-ck">${ck.map(x=>`<li>☐ ${x}</li>`).join("")}</ul>`:""}
-<div class="k-tw"><table class="k-table tp-t k-stack"><thead><tr>${rank?'<th class="n" title="by Loop steps done of due, last working day; manager view only">Rank</th>':""}<th></th><th class="n">Loop steps this week<small style="display:block;font-weight:400">done of due so far</small></th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th><th>Touches by day, last 2 weeks<small style="display:block;font-weight:400">calls + emails</small></th><th>To do</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="k-tw"><table class="k-table tp-t k-stack"><thead><tr>${rank?'<th class="n" title="by Loop steps done of due, last working day; manager view only">Rank</th>':""}<th></th><th class="n">Loop steps this week<small style="display:block;font-weight:400">done of due so far</small></th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th><th>Touches by day, last 2 weeks<small style="display:block;font-weight:400">calls + emails</small></th></tr></thead><tbody>${rows}</tbody></table></div>
 ${verdict}`}
 /* Ryan, 2026-12-14: the reps' weekly goal. Headline = new builders engaged over 4 weeks; floor = started this week;
    score = Project submissions over the same 4 weeks. Goals: rules/weekly-goals.json. Build 3: forecast chip per rep, a
@@ -915,7 +918,7 @@ ${c(X.engaged,G.goals.engaged*n,`before: ${nv(P.engaged)} in ${P.engaged_weeks||
 ${c(X.started,G.goals.started*n,`before: ${nv(P.started)}${tr(P.started,(P.before||{}).started)}`)}
 ${c(X.submissions,LOCK?null:G.goals.submissions*n,`before: ${nv(P.submissions)}${tr(P.submissions,(P.before||{}).submissions)}`)}
 ${c(X.capital_review,null,`before: ${nv(P.capital_review)}${tr(P.capital_review,(P.before||{}).capital_review)}`)}
-<td class="n gl-c">${late?`<a href="#at-late_loop">${Kit.chip(late+" late","bad")}</a>`:'<span class="empty">none</span>'}</td>
+<td class="n gl-c">${late?Kit.chip(late+" late","bad"):'<span class="empty">none</span>'}</td>
 <td class="n gl-c">${open>5?Kit.chip(open+" open","warn"):`<b>${open}</b> open`}<span class="gl-sub">of ${cap} slots</span></td></tr>`};
 const per=S.map(r=>{const R=G.reps[r],K=D.reps[r].rough||{};return {r,X:{engaged:R.engaged,started:R.started_this_week,submissions:R.submissions,capital_review:R.capital_review},P:R.prev||{},late:(K.late||[]).length,open:(K.cap||0)-(K.slots||0),cap:K.cap||0}});
 const sumK=(k,o)=>per.reduce((a,x)=>add(a,x[o][k]),0),sumB=k=>per.reduce((a,x)=>add(a,(x.P.before||{})[k]),0);
@@ -1003,7 +1006,7 @@ const card=(r,i)=>`<div class="g-p${i===0&&lead>0?" lead":""}">${BOX[r.tag]?`<im
 const WK1=Date.parse("2026-11-30T12:00:00"),wkn=d=>Math.round((Date.parse(d+"T12:00:00")-WK1)/(7*864e5))+1;
 /* Ryan, 2026-12-17: "Remove the Nov 23-29 box, start with the Nov 30 to Dec 6 as the Week 1. each box should represent a week" */
 const WKS=Gm.weeks.filter(w=>wkn(w.week[0])>=1);
-const tile=w=>{const nm=`Week ${wkn(w.week[0])}`,win=w.winner,sc=w.reps.map(x=>`<span>${e(x.name)}: ${x.counts.engaged} engaged · ${x.counts.submissions} submission${x.counts.submissions===1?"":"s"}</span>`).join("");   /* Ryan, 2026-12-18: "don't show the total points inside each box, show the engagements and submission totals" */
+const tile=w=>{const nm=`Week ${wkn(w.week[0])}`,win=w.winner,sc=(w.reps||[]).length?["engaged","submissions"].map(k=>`<span>${k==="engaged"?"Engaged":"Projects"}: ${w.reps.map(x=>`${e(x.name)} ${x.counts[k]}`).join(" · ")}</span>`).join(""):"";   /* Ryan, 2026-12-18: "too much copy in this small box. just show Engaged: "X" Projects: "X" - one on each line under a space below the Weekly Coin winner" */   /* Ryan, 2026-12-18: "don't show the total points inside each box, show the engagements and submission totals" */
 return `<div class="g-w ${w.status}${w.kind==="past"?" past":""}"><div class="g-wl">${nm}</div><div class="g-wd">${wd(w.week[0])} to ${wd(w.week[1])}</div>
 <div class="g-ww">${w.status==="future"?"Ready?":win==null?"no points":win==="tie"?"Tie":(w.status==="live"?"week leader: "+e(win):COIN+e(win))}</div><div class="g-ws">${w.status==="future"?"":sc}</div></div>`};
 /* Ryan, 2026-12-15: "Remove Capital Review and LOI as a counted stage for points - this is a top of funnel focus" */
