@@ -1,7 +1,7 @@
 {
  "date": "2026-12-18",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-18T10:45:34Z",
+ "as_of": "2026-12-18T12:41:30Z",
  "rules_hash": "e02c41d75028",
  "steps": {
   "held: homebuilder": 134,
@@ -14,8 +14,7 @@
   "waiting on theirs": 1,
   "Needs HubSpot": 2,
   "your approval": 2,
-  "held: allocated": 8,
-  "paid lookup": 1
+  "held: allocated": 9
  },
  "gates_rows": 799,
  "not_in_pool": 660,

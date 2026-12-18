@@ -4,9 +4,7 @@
   "ack_ryan": [],
   "blockers": [],
   "briefs": [],
-  "build": [
-   "gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py"
-  ],
+  "build": [],
   "call_list": [],
   "card_link": [],
   "contact_record": [],
@@ -29,22 +27,13 @@
   "hubspot_link": [],
   "lead_door": [],
   "leads": [],
-  "ledger_table": [
-   "Ledger: 1 gate result(s) today are not the newest on the Project Ledger (run funnel.py --sync after gates.py), e.g. cl:S-37119-00549|DESIGNER CONSTRUCTION (held: allocated)"
-  ],
+  "ledger_table": [],
   "loop": [],
   "meter": [],
   "not_theirs": [],
   "note": [],
   "old_run_write": [],
-  "one_door": [
-   "ben: Adeo Homes entered 2026-12-17 but the gate engine did not offer it",
-   "ben: Gracepoint Homes entered 2026-12-17 but the gate engine did not offer it",
-   "ben: Marbella Homes entered 2026-12-17 but the gate engine did not offer it",
-   "ben: Risewell Homes entered 2026-12-17 but the gate engine did not offer it",
-   "ben: Rockhaven Homes entered 2026-12-17 but the gate engine did not offer it",
-   "mike: Marquis Homes / Snyder Hankins Custom Homes entered 2026-12-17 but the gate engine did not offer it"
-  ],
+  "one_door": [],
   "one_resolver": [],
   "one_row": [],
   "pii_tracked": [],

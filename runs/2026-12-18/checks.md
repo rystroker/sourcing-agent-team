@@ -25,7 +25,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Rules schema: types, required keys, ranges | pass | 0 |
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
-| One build: published apps match a fresh build | FAIL | 1 |
+| One build: published apps match a fresh build | pass | 0 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
 | Leads: every lead has its website fact | pass | 0 |
 | Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
@@ -49,9 +49,9 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Morning run: run-status says whether the apps were published | pass | 0 |
 | Overrides: a build past due fixes carries Ryan's words | pass | 0 |
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
-| One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | FAIL | 6 |
+| One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
-| Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | FAIL | 1 |
+| Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
 | Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
 
 ## Priority dates: every Priority project dated
@@ -59,31 +59,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - Priority project with no date: Giddens Homes · Scofield Farms Phase 2 (group 1)
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
-## One build: published apps match a fresh build
-
-- gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
-
-## One door: every Rough slot and callable Pool row comes through the gate engine (pool.json)
-
-- ben: Adeo Homes entered 2026-12-17 but the gate engine did not offer it
-- ben: Gracepoint Homes entered 2026-12-17 but the gate engine did not offer it
-- ben: Marbella Homes entered 2026-12-17 but the gate engine did not offer it
-- ben: Risewell Homes entered 2026-12-17 but the gate engine did not offer it
-- ben: Rockhaven Homes entered 2026-12-17 but the gate engine did not offer it
-- mike: Marquis Homes / Snyder Hankins Custom Homes entered 2026-12-17 but the gate engine did not offer it
-
-## Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger
-
-- Ledger: 1 gate result(s) today are not the newest on the Project Ledger (run funnel.py --sync after gates.py), e.g. cl:S-37119-00549|DESIGNER CONSTRUCTION (held: allocated)
-
 ## Ledger views: every view's totals equal the Project Ledger's (D-067)
 
 - Lead gates: not built from today's ledger (Lead gates page not recorded); run python3 -I scripts/gates_page.py --date 2026-12-18 and publish runs/2026-12-18/lead-gates.html to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc
 
 ## Publish gate
 
-Rule: no_regression; flags never block (county, dates, hubspot_link, touches, views_agree).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, views_agree, web, web_hold).
 
-- BLOCKS: build: 1 new finding(s), e.g. gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
-- BLOCKS: one_door: 6 new finding(s), e.g. ben: Adeo Homes entered 2026-12-17 but the gate engine did not offer it
-- BLOCKS: ledger_table: 1 new finding(s), e.g. Ledger: 1 gate result(s) today are not the newest on the Project Ledger (run funnel.py --sync after gates.py), e.g. cl:S-37119-00549|DESIGNER CONSTRUCTION (held
+- Nothing blocks the publish.

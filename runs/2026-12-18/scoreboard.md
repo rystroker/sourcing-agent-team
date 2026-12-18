@@ -1,7 +1,7 @@
 # Sourcing Scoreboard — 2026-12-18            (previous: 2026-12-17)
 
 ## Blocked / flagged
-Loop follow-up calls and status fields remain the gaps (HubSpot pulls 2026-12-18 morning; Loop lateness recomputed from rough-state 2026-12-18). Three biggest logging gaps: (1) Calls vs emails this month: Michael 11 calls against 95 emails, Ben 36 calls against 72 emails; Michael logged 1 call on 12-16 and 0 on 12-17 against 10 and 7 emails; Ben 5 calls on 12-16 and 2 on 12-17 against 6 and 2 emails (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 18, Ben 21 of 33 (15 and 20 with no engaged_date; Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps (2+ business days, missing log counts as not done, 2026-12-18): Michael RiverWILD 9 bd, Ascot Homes 6, Caruso Homes 6, BUILD RALEIGH 5, America Intownhomes 5, South Creek Construction 4; Ben NEW HOME INC LLC 8, TruForge Homes 2. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; retried 2026-12-18); meeting outcome is blank for Michael. Decision for Ryan: none.
+Loop follow-up calls and status fields remain the gaps (HubSpot re-pulled live 2026-12-18 07:4x ET; Loop lateness from runs/2026-12-18/overdue-flags.md). Three biggest logging gaps: (1) Calls vs emails this month: Michael 11 calls against 95 emails, Ben 36 calls against 72 emails; Michael logged 1 call on 12-16 and 0 on 12-17 against 10 and 7 emails; Ben 5 calls on 12-16 and 2 on 12-17 against 6 and 2 emails (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 18, Ben 21 of 33 (15 and 20 with no engaged_date; Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps (2+ business days, missing log counts as not done, 12-18 file): Michael RiverWILD 9 bd, Ascot Homes 6, Caruso Homes 6, BUILD RALEIGH 5, America Intownhomes 5, South Creek Construction 4; Ben NEW HOME INC LLC 8, TruForge Homes 2. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; retried 2026-12-18); meeting outcome is blank for Michael. Decision for Ryan: none.
 
 **Data gaps found by the pull (generated):**
 - Michael Lipman: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
@@ -73,7 +73,7 @@ Fell behind yesterday: none whose 15-business-day window closed yesterday (the e
 - **Ben Conte**: Callbacks: not on record (property not created yet, or CB1 not pulled) (Ben).
 
 **Split test: cadence loop vs control** (approved by Ryan 2026-11-28, dashboard row B2; queries ARM-E, ARM-C, ARM-R, ARM-M, ARM-D)
-Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned 2026-11-30); 58 builders matched to HubSpot, 25 row(s) not in HubSpot and left out.
+Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned 2026-11-30); 58 builders matched to HubSpot, 26 row(s) not in HubSpot and left out.
 | Arm | builders | touches | logged calls | replied | met | replied or met | Project submissions |
 |---|---|---|---|---|---|---|---|
 | Loop | 29 | 60 | 25 | 4 | 0 | 4 | 1 |
@@ -93,25 +93,25 @@ Unlogged-activity flags:
 - Michael Lipman: 16 of 18 Engaged builders have no outreach-attempted date, 15 have no Engaged date, 0 have nothing logged at all (X4, X5, X6). Names: Roofstock, Google, Maymont Homes, Zenodro Homes, Roots Real Estate, Option One, River North Real Estate Partners, Celestial Fund, Viera Builders, Flint Development, GEM Venture Partners, Merino & Associates, BUILDI, BBE Law, Exeter Building Company, Giddens Homes
 - Ben Conte: outreach-attempted date set on 294 companies, latest date **2026-11-04** (property is not being kept current; X2, X3); 0 of them have no call, email or meeting logged on the company (X1).
 - Ben Conte: 21 of 33 Engaged builders have no outreach-attempted date, 20 have no Engaged date, 1 have nothing logged at all (X4, X5, X6). Names: Mandrake Capital Partners, LLC, RCM, Precision Custom Homes, MMG Real Estate Advisors, Davis Homes, JR Homes of Alabama LLC, Sangster Investments, LLC, Skyline Homes, Widewaters, Your Business, Oakwood Strategic Capital LLC, Broadtail Homes, The Beach Company, Centennial Homes, Equilibrium Advisory Partners, LLC, ARK Homes, (no name), Brookridge Capital, cmllcs.com, Axhoj Enterprises, Level Up Contracting
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Ben Conte: NEW HOME INC LLC, Day 5 follow-up call, 8 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Ben Conte: NEW HOME INC LLC, Day 6 Email 2, 7 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Ben Conte: NEW HOME INC LLC, Day 8 follow-up call, 5 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Ben Conte: NEW HOME INC LLC, Day 10 Email 3, 3 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Ben Conte: TruForge Homes, Day 8 follow-up call, 2 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: RiverWILD, Day 5 follow-up call, 9 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: RiverWILD, Day 8 follow-up call, 6 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: RiverWILD, Day 10 Email 3, 4 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: Ascot Homes, Day 8 follow-up call, 6 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: Ascot Homes, Day 10 Email 3, 4 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: Caruso Homes, Day 8 follow-up call, 6 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: Caruso Homes, Day 10 Email 3, 4 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: BUILD RALEIGH, LLC, Day 5 follow-up call, 5 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: BUILD RALEIGH, LLC, Day 6 Email 2, 4 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: BUILD RALEIGH, LLC, Day 8 follow-up call, 2 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: America Intownhomes, Day 5 follow-up call, 5 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: America Intownhomes, Day 6 Email 2, 4 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: America Intownhomes, Day 8 follow-up call, 2 bd late
-- Loop touch overdue 2+ business days (rough-state 2026-12-18; missing log = not done): Michael Lipman: South Creek Construction, Day 5 follow-up call, 4 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Ben Conte: NEW HOME INC LLC, Day 5 follow-up call, 8 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Ben Conte: NEW HOME INC LLC, Day 6 Email 2, 7 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Ben Conte: NEW HOME INC LLC, Day 8 follow-up call, 5 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Ben Conte: NEW HOME INC LLC, Day 10 Email 3, 3 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Ben Conte: TruForge Homes, Day 8 follow-up call, 2 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: RiverWILD, Day 5 follow-up call, 9 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: RiverWILD, Day 8 follow-up call, 6 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: RiverWILD, Day 10 Email 3, 4 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: Ascot Homes, Day 8 follow-up call, 6 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: Ascot Homes, Day 10 Email 3, 4 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: Caruso Homes, Day 8 follow-up call, 6 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: Caruso Homes, Day 10 Email 3, 4 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: BUILD RALEIGH, LLC, Day 5 follow-up call, 5 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: BUILD RALEIGH, LLC, Day 6 Email 2, 4 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: BUILD RALEIGH, LLC, Day 8 follow-up call, 2 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: America Intownhomes, Day 5 follow-up call, 5 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: America Intownhomes, Day 6 Email 2, 4 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: America Intownhomes, Day 8 follow-up call, 2 bd late
+- Loop touch overdue 2+ business days (runs/2026-12-18/overdue-flags.md, rough-state 2026-12-18, activity through 12-17): Michael Lipman: South Creek Construction, Day 5 follow-up call, 4 bd late
 - Engaged with no outreach-attempted date, 2026-12-18 (X4/X5/X6): Michael Lipman 16 of 18 (15 with no engaged_date), Ben Conte 21 of 33 (20 with no engaged_date); Ben: Broadtail Homes has nothing logged (unchanged from 2026-12-17).
 - HDI_VCI_KNX (Michael Lipman): New Submission date 2026-12-16 but Capital Review date 2026-12-11 (stage moved back). December submissions 7 and Capital Review 6 (Banner_Ridgeville_CHS and TSGResidential_DavidsonCarwash_CLT, Ben Conte, entered 2026-12-17). Check with Ron whether intended.
 - Deals with no company link (DalamarHomes_BorrowingBase) are in D1/D2 counts but not D3/D4/D8 rows, so per-rep month-to-date submissions undercount.
@@ -134,7 +134,6 @@ Unlogged-activity flags:
 - Engaged list contains non-builders (Google, BBE Law, Roofstock, Asteris Lending and others sit at lifecycle Engaged under the reps' ownership); the Engaged counts include them (X7).
 - CB1 callbacks: callback_date / call_outcome / cadence_arm not on COMPANY (get_properties 2026-12-18: not found)
 - ARM-M empty for the 63 arm ids: no meetings yet; ARM-D has 1 New Submission (Kinger_Alderwood_CLT)
-- Loop lateness lines are carried from the 2026-12-17 file: no 2026-12-18 rough-state.json or overdue-flags.md existed at build time
 
 ## Queries
 Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw results are in `runs/2026-12-18/scoreboard-raw/<ID>[_mike|_ben].tsv`; the first two lines of every raw file hold the exact SQL that ran and HubSpot's row footer.
@@ -200,7 +199,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-2026-12-18 morning run (unattended cloud, no subagents): raw dir copied from 2026-12-17, then re-run live against queries in scoreboard-queries.md. Full re-pull: D1-D8, G1, G2, G2d tail, X1-X7 (X1 empty, X7 same 37 rows), C3 both reps, ARM-E/C/R/M/D with the same 63-id list (all ids in 12-17 cadence-arms.csv and current Rough slots; rows 65/44/19/0/1 equal footers and the saved files). Tails from 2026-12-14/16: E1, E2, E3, C1, C2, M1, K1, K2 both reps (K1/K2 identical rows to saved). B1/B4 live LIMIT 1 footers (Michael 86/10, Ben 93/24) equal saved row counts, so no new first-touch ids and no V2/V5 re-run; pre-window B2/B3/B5 not re-pulled (WSTART 2026-10-19 unchanged). Engagement RWh footer 34 unchanged, MWf 6 to 7 (Ben meeting dated 2026-12-18), EM December Michael 38, Ben 32 unchanged. Changes vs 2026-12-17: E3 Michael week 12-14 36 to 37 (live), nothing else in the aggregates; 12-18 day rows are empty so far. Spot checks: Capital Review this month 6 (D1 live equals the 6 December-dated rows in D3) and Michael's 12-16 sent emails 10 and Ben's week-of-12-14 outbound calls 18 (C2 live) equal the 18 K2 rows. Builder enforces raw rows = footer counts. Layout unchanged.
+2026-12-18 data-refresh re-pull (07:4x ET, unattended, no subagents; requested, not committed). Re-ran live: D1-D8, G1, G2, G2d (from 12-01), X1-X7 (X7 both reps, 16+21 rows), tails from 2026-12-14 for E1, E2, E3, C1, C2, M1, K1, K2 both reps, C3 both reps, B1/B4 in full (Michael 86/10, Ben 93/24 equal saved row counts, so no new first-touch ids and no V2/V5 re-run), ARM-E/C/R/M/D with the 63-id list (covers cadence-arms.csv and rough-state ids; rows 65/44/19/0/1 equal footers). CB1 retried: callback_date/call_outcome still absent. Not re-pulled: pre-window B2/B3/B5/V2/V5 and engagement raw (WSTART 2026-10-19 unchanged; saved from the morning). Every re-pulled result equals the morning's saved file; 12-18 day rows are empty so far. Spot checks: Capital Review this month 6 (D1 equals the 6 December-dated rows in D3); Michael's 12-16 sent emails 10 and Ben's week-of-12-14 outbound calls 18 (C2) equal live K1/K2 rows. Builder enforces raw rows = footer counts. Layout unchanged.
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-19.
@@ -237,4 +236,4 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 7 (D2).
 
-_Generated 2026-12-18T05:40:21-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-18T07:41:36-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._

@@ -1,6 +1,6 @@
 {
  "GTM gate feedback": {
-  "as_of": "2026-12-18T10:45:34Z",
+  "as_of": "2026-12-18T12:41:30Z",
   "by_gate": {
    "timely": {
     "held": 533,
@@ -11,26 +11,85 @@
   "rules_hash": "e02c41d75028"
  },
  "Held view": {
-  "as_of": "2026-12-18T10:45:34Z",
+  "as_of": "2026-12-18T12:41:30Z",
   "projects": 799,
   "rules_hash": "e02c41d75028",
   "steps": {
    "Needs HubSpot": 2,
    "held: address": 55,
-   "held: allocated": 8,
+   "held: allocated": 9,
    "held: entity_named": 58,
    "held: homebuilder": 134,
    "held: project": 30,
    "held: timely": 502,
-   "paid lookup": 1,
    "waiting on homebuilder": 2,
    "waiting on homebuilder, theirs": 4,
    "waiting on theirs": 1,
    "your approval": 2
   }
  },
+ "Lead gates page": {
+  "after": 2,
+  "as_of": "2026-12-18T12:41:30Z",
+  "by_gate": {
+   "address": {
+    "held": 68,
+    "pass": 731
+   },
+   "allocated": {
+    "held": 9
+   },
+   "approval": {
+    "pass": 3
+   },
+   "contact_on_file": {
+    "flag": 445,
+    "pass": 354
+   },
+   "enrolled": {},
+   "entity_named": {
+    "held": 58,
+    "pass": 741
+   },
+   "homebuilder": {
+    "flag": 170,
+    "held": 263,
+    "pass": 366
+   },
+   "hubspot": {
+    "flag": 3
+   },
+   "not_financed": {
+    "flag": 33,
+    "held": 399,
+    "pass": 367
+   },
+   "owner_set": {},
+   "paid_lookup": {
+    "pass": 1
+   },
+   "project": {
+    "flag": 12,
+    "held": 211,
+    "pass": 576
+   },
+   "theirs": {
+    "flag": 252,
+    "held": 3,
+    "pass": 544
+   },
+   "timely": {
+    "held": 533,
+    "pass": 266
+   }
+  },
+  "passed": 9,
+  "projects": 799,
+  "ready": 2,
+  "rules_hash": "e02c41d75028"
+ },
  "Signal Radar": {
-  "as_of": "2026-12-18T10:45:34Z",
+  "as_of": "2026-12-18T12:41:30Z",
   "ready": 2,
   "rules_hash": "e02c41d75028",
   "step_mismatch": 0
