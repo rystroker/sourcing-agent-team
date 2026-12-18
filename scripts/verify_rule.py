@@ -165,7 +165,7 @@ def _keenan(row, tab):
     return ((tab or {}).get("builder_confidence") or row.get("builder_confidence") or "").strip().lower()
 
 
-def builder_verdict(row, facts, tab=None, builders_row=None, web=None):
+def builder_verdict(row, facts, tab=None, builders_row=None, web=None, lookup_builder=""):
     """-> (verdict homebuilder / not / unknown, [evidence], agrees with Keenan: True / False / None).
     Our signals, each independent: Claude's role research (Verify facts), the web lookup, the Builders tab (a builder type
     and homes on record), Keenan's own status only when it is in intake.builder_evidence.keenan_signal. Keenan's status is
@@ -190,6 +190,12 @@ def builder_verdict(row, facts, tab=None, builders_row=None, web=None):
             yes += 1; ev.append("web: " + (w[1] or "a homebuilder site"))
         elif w[0] == "no" and "not a homebuilder" in (w[1] or ""):
             ev.append("not: web lookup says not a homebuilder")
+        if (lookup_builder or "").lower() == "yes" and not (w[0] == "yes" and w[1] == "web lookup"):
+            # the web lookup's own answer to "does it build homes" (intake.builder_evidence: the web lookup is a signal).
+            # facts.web_status reads it only when the lookup also settled the website, so a "builds homes" with the site
+            # unconfirmed was dropped while web presence (a HubSpot domain) filled the web slot (bug fixed 2026-12-18:
+            # Alan Simonini Homes / Thomas Pool). A full lookup pass ("web lookup") is the same source: counted once
+            yes += 1; ev.append("web lookup: builds homes")
         b = builders_row or {}
         homes = sum(int(float(b.get(k) or 0)) for k in ("homes_building", "homes_lots_planned_platted", "homes_inventory_total"))
         if (b.get("builder_type") or "").lower() in BE.get("builders_tab_types", []) and homes >= BE.get("builders_tab_min_homes", 1):
@@ -223,7 +229,11 @@ def verdict_for(row, facts, date=None):
         web = (v, why)
     except Exception:
         web = ("", "")
-    return builder_verdict(row, facts, tab, br, web)
+    try:
+        lb = (F.web_lookups().get(F.bkey(b)) or {}).get("is_builder", "")
+    except Exception:
+        lb = ""
+    return builder_verdict(row, facts, tab, br, web, lb)
 
 
 # ------------------------------------------------------------------ the one engine: the 6 gates (PLAN.md section 11)
@@ -423,6 +433,12 @@ def _test_one_funnel():
     assert v[0] == "homebuilder" and v[2] is True, v
     v = builder_verdict({"builder": "Acme Homes"}, {}, {"builder_confidence": "unclear"}, {"builder_type": "regional", "homes_building": "12"}, ("yes", "web lookup"))
     assert v[0] == "homebuilder" and v[2] is False, "we confirm what Keenan left unclear"
+    # Thomas Pool: a HubSpot domain plus a lookup that says "builds homes" (site unconfirmed) = 2 independent signals
+    v = builder_verdict({"builder": "Acme Homes"}, {"builder_role": "unknown"}, {"builder_confidence": "unclear"}, {}, ("yes", "hubspot domain"), "yes")
+    assert v[0] == "homebuilder" and "web lookup: builds homes" in v[1], v
+    assert builder_verdict({"builder": "Acme Homes"}, {}, {}, {}, ("yes", "hubspot domain"), "")[0] == "unknown", "one signal stays unknown"
+    assert builder_verdict({"builder": "Acme Homes"}, {}, {}, {}, ("yes", "web lookup"), "yes")[0] == "unknown", "a full lookup pass counts once"
+    assert builder_verdict({"builder": "Acme Homes"}, {}, {}, {}, ("no", "web lookup: not a homebuilder"), "yes")[0] == "not"
     v = builder_verdict({"builder": "Acme Homes"}, {"builder_role": "developer"}, {"builder_confidence": "confirmed"}, {}, ("yes", "web lookup"))
     assert v[0] == ("developer" if BE.get("developers_pass") else "not"), "a land developer: labeled Developer (Ryan 2026-12-16) or held"
     v = builder_verdict({"builder": "Acme Homes"}, {}, {"builder_confidence": "confirmed"}, {}, ("yes", "web lookup"))
