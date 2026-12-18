@@ -113,7 +113,7 @@ def main():
             print(f"STOPPED before building: {why}. Nothing built; see reference/app-threads.md.")
             return 1
     failed = []
-    live = os.path.join(ROOT, "runs", a.date, "launch", "build-checks.json")   # as committed with the last publish
+    live = os.path.join(ROOT, "runs", a.date, "launch", "build-checks.json")   # as committed with the last publish; check_run falls back to the newest earlier published build when this is missing
     if not a.dry_run and os.path.exists(live):
         import shutil
         shutil.copyfile(live, live.replace("build-checks.json", "build-checks.live.json"))

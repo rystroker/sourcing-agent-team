@@ -1552,6 +1552,59 @@ def gate(results, flags, baseline, rule="no_regression"):
     return blocking, flagged
 
 
+def live_baseline(date, root=None):
+    """(path, why) of the newest runs/<d>/launch/build-checks.json with d < date from a build that was published, or
+    (None, why). Published = data/publish-ledger.csv has a gtm/reps row stamped that day or the next (UTC, so an evening
+    ET publish counts); the ledger's commit column is a code commit, not the run's, so the date is the cross-check. When
+    the ledger is unreadable or matches no day, the newest earlier file is used and the reason says so. Used when the
+    baseline is missing, e.g. the 5:30 AM run: today's build-checks.json does not exist yet (Ryan: flags never block,
+    only new findings block)."""
+    import datetime as _dt
+    root = root or ROOT
+    runs = os.path.join(root, "runs")
+    try:
+        days = sorted(d for d in os.listdir(runs) if d < date and re.fullmatch(r"\d{4}-\d\d-\d\d", d)
+                      and os.path.exists(os.path.join(runs, d, "launch", "build-checks.json")))
+    except OSError:
+        days = []
+    pub = None
+    try:
+        pub = set()
+        for r in csv.DictReader(open(os.path.join(root, "data", "publish-ledger.csv"), encoding="utf-8")):
+            if r.get("app") in ("gtm", "reps") and r.get("time_utc"):
+                d0 = _dt.date.fromisoformat(r["time_utc"][:10])
+                pub |= {d0.isoformat(), (d0 - _dt.timedelta(days=1)).isoformat()}
+    except (OSError, ValueError, KeyError):
+        pub = None
+    for d in reversed(days):
+        if pub is not None and d in pub:
+            return os.path.join(runs, d, "launch", "build-checks.json"), f"{d} (a build published that day, per the ledger)"
+    if days:
+        return (os.path.join(runs, days[-1], "launch", "build-checks.json"),
+                f"{days[-1]} (newest earlier build; the ledger shows no publish that day)")
+    return None, "none found (no earlier build-checks.json): every finding blocks"
+
+
+def resolve_baseline(date, explicit, root=None):
+    """-> (findings dict or None, label). The explicit file when it exists; else the newest published earlier build."""
+    path, why = (explicit, "given") if explicit and os.path.exists(explicit) else live_baseline(date, root)
+    if path:
+        try:
+            return json.load(open(path, encoding="utf-8")).get("findings"), (why if path != explicit else explicit)
+        except (OSError, ValueError):
+            pass
+    return None, "none (unreadable): every finding blocks"
+
+
+def morning_preview(results, base, rule, root=None):
+    """Pure. The findings the full 5:30 AM gate (every non-flag check, the baseline rule) would block on:
+    [{check, count, first}]."""
+    flags, _, _ = severity(root)
+    flags = flags | lead_checks(root)
+    blocking, _ = gate(results, flags, base, rule)
+    return [{"check": k, "count": len(n), "first": n[0][:200]} for k, n in blocking]
+
+
 def flags_to_open_items(date, flagged, results, days, root=None):
     """Each flag is an open item (data/open-items.csv, owner REPS, id FLAG-<check>): opened the first day it fails, done
     the day it passes; past `days` it says so, for Ron's list or Ryan."""
@@ -1892,6 +1945,26 @@ def self_test():
     gok &= "views_agree" in lead_checks() and "views_agree" not in refresh_blocks()   # D-067: a warning, never a stop
     print(f"  Publish gate: {'flags never block; only new findings block' if gok else 'WRONG'}")
     ok &= gok
+    # no same-day baseline: yesterday's published build is the baseline (the 5:30 AM run; 12-18 One door replay)
+    _bt = tempfile.mkdtemp()
+    try:
+        for _d, _f in (("2026-12-16", {"one_door": ["old-stale"]}), ("2026-12-17", {"one_door": ["a", "b"], "funnel": ["f"]})):
+            os.makedirs(os.path.join(_bt, "runs", _d, "launch")); json.dump({"findings": _f}, open(os.path.join(_bt, "runs", _d, "launch", "build-checks.json"), "w"))
+        os.makedirs(os.path.join(_bt, "data"))
+        open(os.path.join(_bt, "data", "publish-ledger.csv"), "w").write(
+            "time_utc,app,version,artifact_version,sha256,commit,thread\n2026-12-17T23:06:00Z,gtm,v1,x,y,abc,t\n")
+        _R = [("one_door", "O", ["a", "b"]), ("funnel", "F", ["f"])]
+        _b, _w = resolve_baseline("2026-12-18", os.path.join(_bt, "runs", "2026-12-18", "launch", "build-checks.json"), _bt)
+        _n = gate(_R, set(), _b)[0]
+        _n3 = gate([("one_door", "O", ["a", "b", "NEW"])], set(), _b)[0]
+        _pv = morning_preview([("one_door", "O", ["x1"]), ("funnel", "F", ["f"])], _b, "no_regression")
+        fok = (_n == [] and _w.startswith("2026-12-17") and _n3 == [("one_door", ["NEW"])]
+               and [p["check"] for p in _pv] == ["one_door"] and resolve_baseline("2026-12-17", None, _bt)[0] == {"one_door": ["old-stale"]}
+               and gate(_R, set(), None)[0] != [])
+        print(f"  Baseline fallback: {'no same-day baseline -> yesterday published build: same findings pass, a new one blocks; the preview lists a full-gate blocker' if fok else 'WRONG'}")
+        ok &= fok
+    finally:
+        shutil.rmtree(_bt, ignore_errors=True)
     print("self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -1915,14 +1988,10 @@ def main():
     flags |= lead_checks()   # check_run keys typed "lead" in reference/publish-blockers.json warn, never block (views_agree, D-067)
     if a.refresh:   # the refresh's own short list: only the 3 dangers stop it (bad data, contact leak, overwrite)
         flags = flags | (set(k for k, _, _ in CHECKS) - refresh_blocks())
-    base = None
-    if a.baseline and os.path.exists(a.baseline):
-        try:
-            base = json.load(open(a.baseline, encoding="utf-8")).get("findings")
-        except (OSError, ValueError):
-            base = None
+    base, base_why = resolve_baseline(a.date, a.baseline, ROOT)
     blocking, flagged = gate(results, flags, base, rule)
-    text += "\n## Publish gate\n\n" + (f"Rule: {rule}; flags never block ({', '.join(sorted(flags))}).\n\n") + (
+    preview = morning_preview(results, base, rule) if a.refresh else None
+    text += "\n## Publish gate\n\n" + f"Baseline: {base_why}.\n\n" + (f"Rule: {rule}; flags never block ({', '.join(sorted(flags))}).\n\n") + (
         "\n".join(f"- BLOCKS: {k}: {len(n)} new finding(s), e.g. {n[0][:160]}" for k, n in blocking) or "- Nothing blocks the publish.") + "\n"
     if not a.no_write:
         open(os.path.join(run, "checks.md"), "w", encoding="utf-8").write(text)
@@ -1930,6 +1999,11 @@ def main():
         json.dump({"date": a.date, "findings": {k: f for k, _, f in results}}, open(os.path.join(run, "launch", "build-checks.json"), "w",
                   encoding="utf-8"), indent=1, sort_keys=True)
         flags_to_open_items(a.date, flagged, results, days)
+        if preview is not None:   # what the 5:30 AM gate would stop on; health.md section 3 alerts on a non-empty list
+            json.dump({"date": a.date, "baseline": base_why, "would_block": preview}, open(os.path.join(run, "launch", "morning-preview.json"),
+                      "w", encoding="utf-8"), indent=1)
+    if preview:
+        text += "\n## WILL BLOCK AT 5:30\n\n" + "\n".join(f"- {p['check']}: {p['count']}, e.g. {p['first'][:160]}" for p in preview) + "\n"
     print(text)
     sys.exit(1 if blocking else 0)
 

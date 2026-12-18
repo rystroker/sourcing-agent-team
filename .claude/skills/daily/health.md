@@ -25,6 +25,11 @@ ALERT lines: a lock held 30+ minutes, a job queued 30+ minutes, a job blocked to
   "APPS NOT PUBLISHED: <reason>"); `Artifact read` both apps and `python3 -I scripts/publish_ledger.py --check --app gtm|reps
   --live <saved read file> --date <today>`. A BLOCK = someone changed a live page outside git.
 
+- **Morning preview** (every check, 7:06 on): read the newest `runs/<date>/launch/morning-preview.json` on main
+  (`check_run.py --refresh` writes it: the findings the full 5:30 AM gate would block on, baseline rule applied). A
+  non-empty `would_block` = ALERT "Will block the 5:30 AM publish: <checks>" so the main trunk fixes it the evening
+  before. Without today's baseline the 5:30 run uses the newest earlier published build's `build-checks.json`.
+
 ## 4. App comments (was the hourly sweep; Ryan, 2026-12-16, "c")
 `ArtifactComments` read on both apps. For each comment by Ryan newer than the last check that no Claude reply answers:
 make the change in code on a branch, run the checks, and merge it in the next merge window (D-060; rep-facing files after
