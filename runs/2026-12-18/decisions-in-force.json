@@ -423,6 +423,10 @@
    "line": "A layout or wording change goes live through the on-demand Format publish (~1-2 min), not a full Data refresh: same run_queue lock (kind format), no HubSpot, Elementix or Sheets call; it rebuilds GTM, Reps and every lead-status page with main's new code from the files the last full refresh committed for today (scripts/format_publish.py) and publishes only when each page's data print (embedded data's numbers and shape, numbers shown) equals the live page's and no data file moved; any difference stops it: 'needs a full refresh: <page> data differs'. Refused when the last full refresh is older than 2.5 hours or from another day (the apps also keep D-036's 2 h). Same checks as a refresh (publish_ledger --check, views_agree, check_run --refresh, check_picks, rough_stale); each publish recorded as 'Format publish'. Ryan says 'format' and/or 'data': format = Format publish; data or both = full Data refresh; neither = the main trunk asks him; a 'format' request whose data differs is refused and the trunk asks (D-077)"
   },
   {
+   "id": "D-078",
+   "line": "When Ryan says \"format\", the main trunk thread runs the Format publish runbook itself (same run-queue lock, data-match proof, freshness limit and publish log as D-077); the one exception to 'only scheduled runs publish'. Data or rule changes always take a full Data refresh. Rep-facing changes still follow D-062 unless Ryan says otherwise (D-078)"
+  },
+  {
    "id": "D-NEW-masterleads",
    "line": "The Master Leads table (data/master-leads/leads.csv) holds one lead per site code + builder: rows that share both are folded into one (the row that got furthest is kept; both source ids are kept), so its count is the Project Ledger's lead count less the rows folded. Each lead has one id (L-000001…) from data/master-leads/ids.csv, given once and never reused; the source's own id sits in source_id. loan_check is one of a fixed list (Clear, Loan intel, Unclear, Loan in place, No address, No data, No mortgage records, Not run) with the date checked; a held lead carries a reason code and the gate's words. (D-NEW-masterleads)"
   }
