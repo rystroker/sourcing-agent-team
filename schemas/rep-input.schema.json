@@ -1,5 +1,5 @@
 {
- "$comment": "One rep-input record (Ryan, 2026-12-10, systems-engineer changes S1, S7, S9: 'A'). Every row a rep writes from the app lives in the app db collection engage_checks, one shape, keyed and idempotent. kind: check = the Quick check (rows written before 2026-12-10 carry no kind and are read as check); call = one phone call outcome (phone calls only: 'HubSpot will automatically track the replies'); not_theirs = the listed project is not this builder's. Reader and validator: scripts/rep_inputs.py. v2 (Ryan, 2026-12-11): a call row is also the receipt of the HubSpot call the rep logged from the app: hs_status (logged / sending / sent / not linked / other list / no hubspot / failed <why>), hs_call_id, contact (name only), note (the rep's notes, phone numbers and emails removed). v3 (Ryan, 2026-12-11): a Quick check belongs to one project, not a company (\"A company can have many projects. this Is aligned w how HubSpot also records\"): key chk_<company>_<project>; history keeps every earlier answer.",
+ "$comment": "One rep-input record (Ryan, 2026-12-10, systems-engineer changes S1, S7, S9: 'A'). Every row a rep writes from the app lives in the app db collection engage_checks, one shape, keyed and idempotent. kind: check = the Quick check (rows written before 2026-12-10 carry no kind and are read as check); call = one phone call outcome (phone calls only: 'HubSpot will automatically track the replies'); not_theirs = the listed project is not this builder's. Reader and validator: scripts/rep_inputs.py. v2 (Ryan, 2026-12-11): a call row is also the receipt of the HubSpot call the rep logged from the app: hs_status (logged / sending / sent / not linked / other list / no hubspot / failed <why>), hs_call_id, contact (name only), note (the rep's notes, phone numbers and emails removed). v3 (Ryan, 2026-12-11): a Quick check belongs to one project, not a company (\"A company can have many projects. this Is aligned w how HubSpot also records\"): key chk_<company>_<project>; history keeps every earlier answer. v4 (Ryan, 2026-12-18 sales call and \"add a bad lead button just to the left of the HubSpot button\"): bad_lead = the rep sends a builder back to Ryan with one reason and an optional note; key bad_<rep>_<company>_<project>; undone true withdraws it.",
  "type": "object",
  "required": [
   "kind",
@@ -12,7 +12,8 @@
    "enum": [
     "check",
     "call",
-    "not_theirs"
+    "not_theirs",
+    "bad_lead"
    ]
   },
   "key": {
@@ -123,6 +124,18 @@
     "type": "object"
    },
    "description": "Earlier answers to this project's Quick check, newest first (Ryan, 2026-12-11: always keep the saved answers for each specific project)"
+  },
+  "reason": {
+   "enum": [
+    "Too late",
+    "No address",
+    "No date",
+    "No contact",
+    "Wrong company",
+    "Not a builder",
+    "Too large",
+    "Other"
+   ]
   }
  },
  "additionalProperties": false

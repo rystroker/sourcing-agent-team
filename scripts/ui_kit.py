@@ -317,7 +317,7 @@ function bh(r,o){o=o||{};const sc=splitChart(r.chart);
   :`<div class="k-hl"><div>${e(r.h1)}</div>${!r.h2||/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}${r.ask?`<small>Topic: ${e(r.ask)}</small>`:""}</div>`;
  const chips=o.chips||"";   /* the call-window chip is gone: the timeline under the header shows it (Ryan, 2026-12-06) */
  const why=sc.chart&&sc.chart.trim()?`<div class="k-sec k-sec-gap" aria-hidden="true"></div>${sc.chart}`:"";   /* Ryan, 2026-12-06: no "Why now" words, keep the row */   /* Ryan, 2026-12-06: Why now right after the project box */
- return {html:`<header class="k-bh"><div class="k-bh-top"><h2>${o.rank!=null?`<span class="k-rank">${o.rank}.</span>`:""}${e(r.builder)}</h2>${r.hs?btn("HubSpot ↗",{href:r.hs,sm:true}):""}</div>
+ return {html:`<header class="k-bh"><div class="k-bh-top"><h2>${o.rank!=null?`<span class="k-rank">${o.rank}.</span>`:""}${e(r.builder)}</h2>${o.pre||""}${r.hs?btn("HubSpot ↗",{href:r.hs,sm:true}):""}</div>
 ${r.hl4&&hlx(r)?"":`<div class="k-bh-sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>`}${chips?`<div class="k-bh-chips">${chips}</div>`:""}${hl}</header>`,chart:why}}
 function datesIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/\b\d{4}-\d{2}-\d{2}\b/.test(n.nodeValue))n.nodeValue=dates(n.nodeValue)}
 function tel(p){const m=String(p||"").match(/\+?\(?\d[\d\s().-]{6,}\d/);if(!m)return "";let d=m[0].replace(/[^\d+]/g,"");if(!d.startsWith("+"))d=(d.length===10?"+1":"+")+d;return d}
