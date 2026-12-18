@@ -2525,3 +2525,9 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 - Became: every All Leads column sorts; default Filed newest first, est. dates by their estimate, "not on record" last (research/all-leads-design/design.md section 6).
 - 2026-12-18, same thread. Ryan: "In the ALL LEADS TAB, one column should be the furthest gate that was reached." Became: a "Furthest gate" column (gate name + result, sorts by run order, from the ledger's gate path); the per-gate dot strip moves into the expanded record.
 - 2026-12-18, same thread. Ryan: "I'm trying to create a master leads data table that Is the source of truth across all sources of market data as well as operational data. This table will keep the history of how the data has changed or moved for the sake of audit." ... "I need to define the MVP and deliver only to It - I cannot drift or add on functionality." ... "similar functionality that a google sheet does In terms of formatting, sorting and filtering". Became: research/all-leads-design/mvp.md (proposed; waiting on his yes).
+
+## 2026-12-18 — Platform team, start with 3 agents (operations audit thread)
+Ryan: "B" (asked: A = a 1-week sweep with 10 platform agents then one daily run; B = start with 3 agents: Incident
+Scout, Root-Cause Analyst, Build Doctor, cheaper, fixes the morning publish stop first). Became: a 3-agent pass on the
+morning publish stops (Dec 17 and Dec 18 both "APPS NOT PUBLISHED"); the platform team never changes rules/, targets or
+rep screens; fixes go to a branch for the main trunk to merge (D-060).
