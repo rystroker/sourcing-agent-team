@@ -2499,3 +2499,7 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 - Ryan: "since when does 'Timeline' represent 'recent activity' unrelated to a deed, plan or plat filing?" Options A keep D-065 / B undo / C deeds only. Ryan: "b".
 - Became: D-073 (supersedes D-065). Timely reads only filing dates; rules timely_activity.fields emptied. UNCLEAR loan "B" became D-072.
 - Ryan: "The ledger should update all related lead status artifacts" → D-074. reference/lead-status-pages.json lists GTM, Reps, Lead gates; the Data refresh rebuilds and publishes all of them from the same ledger (data-refresh.md 6.2b); Pick release republishes Lead gates. Gate Tuning is labeled a dated research snapshot.
+
+## 2026-12-17: Signal Explorer reads today's data and shows the research (held-triage thread)
+- Ryan: "but the Signal Explorer has not updated". Options A rebuild header + All Builders from today's sheet / B show the research on each row / C both. Ryan: "C".
+- Became: the Explorer's header and All Builders read the newest copy of Keenan's sheet (data/sheet-<d>/projects.csv, builders.csv; subdivided projects only inside rules lot_band), labelled with the sheet's last edit date, not the 24 Nov export. Held rows show a "Research found" column and the All Leads record a "Research found" line (scripts/research_view.py: Elementix results + web lookups, read only). Presentation only; no gate or rule changed.

@@ -671,6 +671,8 @@ def explorer_details(date, rows, live):
         P[(r.get("site_code", ""), PL.bid(r.get("builder", "")))].append(r)
         P[(r.get("site_code", ""), "")].append(r)
     ALLOC = {"current": "Now", "past": "Before", "none": "Not with a rep"}
+    import research_view as RV   # Ryan, 2026-12-17 ("C"): what the Elementix and web research found
+    rv = RV.load(date)
     out = []
     for x in rows:
         b, s, ids = x.get("builder_id") or PL.bid(x["builder"]), x.get("site_code", ""), list(dict.fromkeys(split(x.get("lead_ids")) + split(x.get("approve_id"))))
@@ -689,7 +691,7 @@ def explorer_details(date, rows, live):
                  ("Rep", (x.get("rep") or "").title()), ("Allocated on", x.get("allocated_on")), ("Rep status", rep.strip(" ·")),
                  ("Sources", x.get("sources")), ("Call List rank", x.get("rank")), ("Prioritizer", x.get("prioritizer")),
                  ("Market", x.get("metro")), ("County", x.get("county")), ("Site code", s), ("Lead ids", " ".join(ids)),
-                 ("HubSpot company", x.get("company_id"))] if v and v != "—"]
+                 ("HubSpot company", x.get("company_id")), ("Research found", RV.line(rv, ids, b))] if v and v != "—"]
         src = []
         if not rid:
             pr = P.get((s, b)) or (P.get((s, "")) if len(P.get((s, ""), [])) == 1 else None)
@@ -767,7 +769,7 @@ HX_CSS = ("#sx-held .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-held tab
           "#sx-held tr.hx-in>td{padding:0 0 8px 26px;background:var(--surface)}#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
           "#sx-held table.hx-p th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line);position:static}"
           "#sx-held table.hx-p td{padding:4px 8px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held tr.hx-g>td:last-child{white-space:normal;overflow:visible;text-overflow:clip}#sx-held tr.hx-g>td:last-child .pill{max-width:none;margin:2px 4px 2px 0}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
+          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held tr.hx-g>td:last-child{white-space:normal;overflow:visible;text-overflow:clip}#sx-held tr.hx-g>td:last-child .pill{max-width:none;margin:2px 4px 2px 0}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held table.hx-p td.hx-rf{white-space:normal;max-width:420px;font-size:12.5px}#sx-held table.hx-p .clr{color:var(--muted)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
 
 
 def held_table(date):
@@ -780,7 +782,7 @@ def held_table(date):
         return ""
     e = html.escape
     G = [[s["label"], x["label"], x.get("missing", ""), x.get("sources", []),
-          [[y["builder"], y["project"], y["market"], y["lots"], y["filed"], y["rep"], y["why"]] for y in x["rows"]]]
+          [[y["builder"], y["project"], y["market"], y["lots"], y["filed"], y["rep"], y["why"], y.get("research", "")] for y in x["rows"]]]
          for s in res["sections"] for x in s["groups"]]
     SL = res.get("source_labels") or HG.SOURCES
     chips = ('<button type="button" class="chip" data-src="" aria-pressed="true">All<span class="n" data-sn=""></span></button>'
@@ -798,8 +800,8 @@ def held_table(date):
             'function rows(g){const t=(q&&q.value||"").trim().toLowerCase();return g[4].filter(r=>(!mk||r[2]===mk)&&(!t||(r[0]+" "+r[1]).toLowerCase().includes(t)))}'
             'function grp(x){const g=x.g,o=open.has(x.i);let h=`<tr class="hx-g" data-i="${x.i}" tabindex="0" aria-expanded="${o}"><td><span class="hx-c">▸</span> ${E(g[1])}</td><td class="num n">${x.r.length}</td>'
             '<td class="clr">${E(g[2]||"Nothing: outside the buy box")}</td><td>${g[3].map(k=>`<span class="pill hs-new">${E(SL[k]||k)}</span>`).join(" ")}</td></tr>`;'
-            'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}</tr></thead><tbody>${'
-            'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}</tr>`).join("")}</tbody></table></td></tr>`;return h}'
+            'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}<th>Research found</th></tr></thead><tbody>${'
+            'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}<td class="hx-rf" title="${E(r[7]||"Not searched yet")}">${r[7]?E(r[7]):\'<span class="clr">Not searched yet</span>\'}</td></tr>`).join("")}</tbody></table></td></tr>`;return h}'
             'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g),u:new Set(g[4].map(y=>y[6])).size===1})).filter(x=>x.r.length);'
             'const D=V.filter(x=>x.g[3].length),F=V.filter(x=>!x.g[3].length);'
             'const sn={"":0};D.forEach(x=>{sn[""]+=x.r.length;x.g[3].forEach(k=>sn[k]=(sn[k]||0)+x.r.length)});'
@@ -827,6 +829,59 @@ HX_PATCH = [("r.classList.toggle('v-p', v === 'p')", "r.classList.toggle('v-p', 
             ("if (BX.view !== 'p') paneChrome();", "if (BX.view === 'b') paneChrome();")]
 
 
+RADAR_INT = {"sheet_row", "lots", "homes_permitted", "homes_sold", "builder_projects_in_list", "first_year", "last_year"}
+RADAR_FLOAT = {"acres", "lat", "lon", "months_in_stage"}
+
+
+def radar_sheet(date, keys):
+    """Ryan, 2026-12-17 ("C"): the Explorer's header and All Builders read the newest copy of Keenan's sheet on or before
+    the run date (data/sheet-<d>/projects.csv, builders.csv), not the 24 Nov export in radar/data. Same columns as that
+    export; sheet_row = the row in the sheet (CSV row + 1). Subdivided projects: the buy box only (rules lot_band). Returns (projects, builders, as_of label) or None when no copy has both files."""
+    import csv, glob
+    snaps = sorted(d for d in glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??"))
+                   if os.path.basename(d)[6:] <= (date or "9999") and all(os.path.exists(os.path.join(d, f)) for f in ("projects.csv", "builders.csv")))
+    if not snaps:
+        return None
+
+    def typed(r, cols, i):
+        out = {"sheet_row": i + 2}
+        for k in cols:
+            if k == "sheet_row":
+                continue
+            v = (r.get(k) or "").strip()
+            if not v:
+                out[k] = None
+            elif k in RADAR_FLOAT:
+                try:
+                    out[k] = float(v.replace(",", ""))
+                except ValueError:
+                    out[k] = v
+            elif k in RADAR_INT or (k.startswith(("projects_", "homes_", "pct_", "active_", "lots_"))):
+                try:
+                    f = float(v.replace(",", ""))
+                    out[k] = int(f) if f.is_integer() else f
+                except ValueError:
+                    out[k] = v
+            else:
+                out[k] = v
+        return out
+
+    s = snaps[-1]
+    P = [typed(r, keys["projects"], i) for i, r in enumerate(csv.DictReader(open(os.path.join(s, "projects.csv"), encoding="utf-8")))]
+    # land and plan rows stay; a subdivided project must sit in the buy box (rules lot_band: min lots, blank in or out)
+    lb = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["lot_band"]
+    inbox = lambda n: (not lb.get("blank_is_outside")) if not isinstance(n, (int, float)) else (n >= lb["min"] and (lb.get("max") is None or n <= lb["max"]))
+    P = [p for p in P if p.get("type") != "Project (subdivided)" or inbox(p.get("lots"))]
+    B = [typed(r, keys["builders"], i) for i, r in enumerate(csv.DictReader(open(os.path.join(s, "builders.csv"), encoding="utf-8")))]
+    try:   # the sheet's own last edit (Drive modifiedTime), else the copy's date
+        mt = json.load(open(os.path.join(s, "raw", "meta.json"), encoding="utf-8")).get("modifiedTime", "")[:10]
+    except (OSError, ValueError):
+        mt = ""
+    import datetime as dt
+    d = dt.date.fromisoformat(mt or os.path.basename(s)[6:])
+    return P, B, f"{d.day} {d:%b %Y}"
+
+
 def radar_page(date=None):
     idx = open(os.path.join(RADAR, "index.html"), encoding="utf-8").read()
     idx = re.sub(r'<meta[^>]*>|<link[^>]*href="bx\.css"[^>]*>|<script src="[^"]*"></script>', "", idx)
@@ -835,6 +890,14 @@ def radar_page(date=None):
     for k in ("projects", "builders", "hubspot_matches"):
         d = json.load(open(os.path.join(RADAR, "data", k + ".json"), encoding="utf-8"))
         data[k] = d["rows"] if isinstance(d, dict) else d
+    fresh = radar_sheet(date, {k: list(data[k][0].keys()) for k in ("projects", "builders")}) if date else None
+    if fresh:
+        data["projects"], data["builders"], asof = fresh
+        lbmin = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["lot_band"]["min"]
+        old = ("<span>Data as of 24 Nov 2026</span>", "“builders and projects for Elington”, as of 24 Nov 2026.")
+        assert all(idx.count(o) == 1 for o in old), "Signal Explorer: the 'Data as of' labels moved; the sheet date cannot be set"
+        idx = idx.replace(old[0], f"<span>Keenan's sheet as of {asof}</span>").replace(
+            old[1], f"“builders and projects for Elington”, as of {asof} (projects in the buy box: {lbmin}+ lots).")
     data["hubspot_matches"] = REG.drop_wrong_matches(data["hubspot_matches"])   # a person's "different" verdict is final
     live, data["projects_live_meta"] = live_projects(date)
     data["projects_live"] = "__LIVE__"   # sent column by column, unpacked on load (pack_columns)

@@ -143,6 +143,9 @@ def build(date, gates, table, pool):
                 P.setdefault(k, r)
     out = {g: collections.OrderedDict() for g, _ in GATE}
     skipped = collections.Counter()
+    import research_view as RV   # Ryan, 2026-12-17 ("C"): what the research found, on each held row
+    rv = RV.load(date) if date else {"by_id": {}, "by_builder": {}}
+    import pool as PL
     for r in gates.get("rows", []):
         step = r.get("step") or ""
         t, p = T.get(r["id"]) or {}, P.get(r["id"]) or {}
@@ -159,7 +162,8 @@ def build(date, gates, table, pool):
             lab, clears, who = classify(g, why)
             miss, src = DATA.get(lab, ("Read the reasons in the group", ["web"]))
             grp = out.setdefault(g, collections.OrderedDict()).setdefault(lab, {"label": lab, "clears": clears, "who": who, "missing": miss, "sources": src, "rows": []})
-            grp["rows"].append(dict(row, why=why))
+            found = RV.line(rv, [r["id"]], t.get("builder_id") or (PL.bid(row["builder"]) if rv["by_builder"] else ""))
+            grp["rows"].append(dict(row, why=why, research=found))
         elif step == "your approval":   # passed every gate: not pushed back, so not in this view (Ryan, 2026-12-17)
             skipped["passed"] += 1
     gl = dict(GATE)
@@ -214,6 +218,10 @@ def load(date):
     ins = [os.path.join(d, f) for f in ("gates.json", "signal-explorer.csv", "pool.json") if os.path.exists(os.path.join(d, f))]
     led = os.path.join(ROOT, "data", "events", "funnel.csv")   # the ledger the verdicts come from (D-067)
     ins += [led] if ins and os.path.exists(led) else []
+    import glob   # and the research shown on each row (research_view)
+    ins += glob.glob(os.path.join(ROOT, "runs", "*", "dryruns", "held-research", "elementix-*-results.csv")) if ins else []
+    wl = os.path.join(ROOT, "data", "registry", "web-lookups.csv")
+    ins += [wl] if ins and os.path.exists(wl) else []
     if ins and (not os.path.exists(p) or max(os.path.getmtime(x) for x in ins) > os.path.getmtime(p)):
         return write(date)
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
