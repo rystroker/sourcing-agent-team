@@ -1386,7 +1386,7 @@ def build(date, out_dir=None):
             '<a class="gtmbtn stg" href="#gtm" data-m="gtm"><span class="sl">GTM Strategist<small>RevOps</small></span></a></header>\n' + "\n".join(mods) +
             "\n<script>\n" + A.UI.KIT_JS + "\n" + A.HEALTH_JS.replace("__HEALTH__", A._health(run)) + "\n" +
             A.SHELL_JS.replace("__IDS__", json.dumps(ids)).replace("try{localStorage.setItem(\"app-module\",id)}catch(_){}", "") +
-            "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
+            "\n" + A.BAND_JS + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(out_dir or os.path.join(run, "launch"), "gtm-app.html")
     open(out, "w", encoding="utf-8").write(page)
     return out

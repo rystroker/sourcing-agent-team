@@ -37,6 +37,29 @@ NAV_CSS = """
 """
 
 
+# Ryan, 2026-12-18: "put a yellow section right below the header section ... 1/3 the height of the header. The yellow
+# section simplifies the function name of each tab": one plain name under each tab (tabs with none stay blank)
+TAB_BAND = {"explorer": "Raw Leads", "radar": "FILTERS", "allocation": "Qualified Leads", "call-sheets": "Working Lists"}
+NAV_CSS += """
+.appbar:has(.ybar){row-gap:0}
+.appbar .ybar{flex:0 0 auto;width:calc(100% + max(24px,env(safe-area-inset-left,0px)) + max(24px,env(safe-area-inset-right,0px)));
+ margin:0 calc(-1 * max(24px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(24px,env(safe-area-inset-left,0px)));
+ position:relative;background:#FFD84D;height:20px;order:99;overflow:hidden}
+.appbar .ybar span{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+ font:700 12px/1 Inter,system-ui,sans-serif;color:#1A1A1A;letter-spacing:.02em}
+"""
+BAND_JS = """
+(()=>{const h=document.querySelector(".appbar");if(!h)return;const B=__BAND__;
+const y=document.createElement("div");y.className="ybar";h.appendChild(y);
+const nav=h.querySelector("nav");const sp={};
+for(const k in B){const a=h.querySelector('nav a[data-m="'+k+'"]');if(!a)continue;const s=document.createElement("span");s.textContent=B[k];y.appendChild(s);sp[k]=[a,s]}
+const fit=()=>{y.style.height="0px";const H=h.getBoundingClientRect().height;y.style.height=Math.max(14,Math.min(24,Math.round(H/3)))+"px";
+const o=y.getBoundingClientRect().left;for(const k in sp){const r=sp[k][0].getBoundingClientRect();sp[k][1].style.left=(r.left-o)+"px";sp[k][1].style.width=r.width+"px"}};
+fit();addEventListener("resize",fit);if(nav)nav.addEventListener("scroll",fit,{passive:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+""".replace("__BAND__", __import__("json").dumps(TAB_BAND))
+
+
 def nav_link(m, label):
     n, stage = STAGES.get(m, (None, ""))
     num = f'<span class="sn">{n}</span>' if n else ""
@@ -401,7 +424,7 @@ def build(date, out_dir=None):
             f'<span class="prod">Builder Coverage</span><nav aria-label="Modules">{nav}</nav>'
             f'<div class="dh"><button type="button" class="dhchip" id="dhchip" aria-expanded="false" aria-controls="dhpanel"><span class="dhi" aria-hidden="true"></span><span class="dht">Data health</span></button>'
             f'<div class="dhpanel" id="dhpanel" role="dialog" aria-label="Data health" hidden></div></div></header>\n' + "\n".join(mods) +
-            "\n<script>\n" + UI.KIT_JS + "\n" + HEALTH_JS.replace("__HEALTH__", _health(run)) + "\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
+            "\n<script>\n" + UI.KIT_JS + "\n" + HEALTH_JS.replace("__HEALTH__", _health(run)) + "\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + BAND_JS + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(out_dir or os.path.join(run, "launch"), "app.html")
     open(out, "w", encoding="utf-8").write(page)
     return out
