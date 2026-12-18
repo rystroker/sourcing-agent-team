@@ -176,7 +176,7 @@
     }
   ],
   "main_writers": {
-    "rule": "Ryan, 2026-12-17 (D-060): one merger. Only the main trunk thread merges and pushes to main; the Daily run, Data refresh, Format publish (D-NEW-formatpublish), Pick release and Radar release (D-066) push their own run files. Every other thread pushes a branch and sends the main trunk one line: branch, what, Ryan's words.",
+    "rule": "Ryan, 2026-12-17 (D-060): one merger. Only the main trunk thread merges and pushes to main; the Daily run, Data refresh, Format publish (D-077), Pick release and Radar release (D-066) push their own run files. Every other thread pushes a branch and sends the main trunk one line: branch, what, Ryan's words.",
     "sessions": [
       "session_0126ACQhn3PHD5szN9Ce9TQH"
     ],

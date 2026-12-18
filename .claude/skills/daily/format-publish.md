@@ -1,6 +1,6 @@
 # Format publish (on demand only: a layout or wording change, live in ~2 minutes, no data pulls)
 
-D-NEW-formatpublish (Ryan, 2026-12-18: "When I adjust a format, I don't need to refresh everything"; "a" to "Should I add a
+D-077 (Ryan, 2026-12-18: "When I adjust a format, I don't need to refresh everything"; "a" to "Should I add a
 format publish for layout-only changes?"). The Data refresh (`data-refresh.md`) takes ~9 minutes because it re-pulls
 HubSpot. A change that only moves pixels or words does not need that: this run rebuilds GTM, Reps and every lead-status
 page with main's new code **on the data the last full refresh committed for today**, proves only presentation changed,

@@ -417,6 +417,10 @@
   {
    "id": "D-076",
    "line": "Every morning, each held project not yet researched gets the Elementix search for its group (up to 100 projects) and its builder the web check (up to 50 builders), newest filing first; read only, no contact tools; results merge through scripts/held_research_merge.py, the gates re-run, and the Held view shows what was found (D-076)"
+  },
+  {
+   "id": "D-077",
+   "line": "A layout or wording change goes live through the on-demand Format publish (~1-2 min), not a full Data refresh: same run_queue lock (kind format), no HubSpot, Elementix or Sheets call; it rebuilds GTM, Reps and every lead-status page with main's new code from the files the last full refresh committed for today (scripts/format_publish.py) and publishes only when each page's data print (embedded data's numbers and shape, numbers shown) equals the live page's and no data file moved; any difference stops it: 'needs a full refresh: <page> data differs'. Refused when the last full refresh is older than 2.5 hours or from another day (the apps also keep D-036's 2 h). Same checks as a refresh (publish_ledger --check, views_agree, check_run --refresh, check_picks, rough_stale); each publish recorded as 'Format publish'. Ryan says 'format' and/or 'data': format = Format publish; data or both = full Data refresh; neither = the main trunk asks him; a 'format' request whose data differs is refused and the trunk asks (D-077)"
   }
  ]
 }

@@ -18,7 +18,7 @@ One protocol, for every thread (since 2026-12-17 steps 3 to 8 belong to the main
 3 merge  your change to main and push it BEFORE you publish
 4 pull   oldest HubSpot pull over 2 hours old (D-036)? fire the "Data refresh" run (fire_trigger, reference/data-refresh-task.json)
          and let it publish; it also runs on a schedule. Inside 2 hours, a layout or wording change goes out by the
-         on-demand "Format publish" (.claude/skills/daily/format-publish.md, D-NEW-formatpublish): no pulls, same data,
+         on-demand "Format publish" (.claude/skills/daily/format-publish.md, D-077): no pulls, same data,
          refused when any page's data differs. Ryan says "format" (Format publish) or "data" (Data refresh); neither = ask him
 5 build  python3 -I scripts/refresh_today.py --date <d>   (refuses to build when behind origin/main)
 5a fix   run every fix the build prints under "BEFORE YOU PUBLISH" (e.g. due Elementix re-checks, runs/<d>/loan-refresh-queue.csv),
