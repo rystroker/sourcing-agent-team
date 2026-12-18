@@ -1199,10 +1199,10 @@ def feedback_section(date):
     m = GF.load(date)
     G = m.get("gate_rows") or []   # the Project Ledger's verdicts (D-067), the rows the feedback was graded against
     codes = [GP._code("timely", (g.get("gates") or {}).get("timely") or {}) for g in G]
-    if G:   # what Gate Tuning shows, for check_run views_agree; its settings stay a sandbox (a change goes live only on Ryan's yes, rules_log.py)
+    if G:   # what this panel shows, for check_run views_agree; its settings stay a sandbox (a change goes live only on Ryan's yes, rules_log.py)
         tc = collections.Counter(((g.get("gates") or {}).get("timely") or {}).get("result", "") for g in G)
-        as_of, rh = LV.stamp(date)
-        LV.record(date, "Gate Tuning", {"projects": len(G), "by_gate": {"timely": {k: tc[k] for k in ("held", "flag", "pass") if tc[k]}},
+        as_of, rh = LV.stamp(date)   # recorded as "GTM gate feedback" (was "Gate Tuning": that name is the research snapshot page)
+        LV.record(date, "GTM gate feedback", {"projects": len(G), "by_gate": {"timely": {k: tc[k] for k in ("held", "flag", "pass") if tc[k]}},
                                         "rules_hash": rh, "as_of": as_of})
     for s_ in m["settings"]:
         s_["pass_n"] = sum(1 for c in codes if c not in s_["holds"])

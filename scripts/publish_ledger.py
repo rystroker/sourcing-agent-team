@@ -6,6 +6,7 @@ republishes the live page and never reaches git. Nothing recorded what we publis
 had changed. The ledger holds one row per publish (app, version, sha256 of the page body, commit, thread); before a
 publish, the live page is read and checked against the newest row.
 
+  --app is a key in reference/lead-status-pages.json: gtm, reps, gates (Lead gates), tuning (Gate Tuning snapshot).
   --record --app gtm|reps --file <published html> --version v129 --thread "<name>" [--artifact-version <id>]
         after a publish: append a row (the hash is of the file that was published)
   --check --app gtm|reps --live <saved Artifact read file> --date <d>
@@ -22,7 +23,19 @@ import argparse, csv, datetime as dt, hashlib, json, os, subprocess, sys, tempfi
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER = os.path.join(ROOT, "data", "publish-ledger.csv")
 COLS = ["time_utc", "app", "version", "artifact_version", "sha256", "commit", "thread"]
-APPS = {"gtm": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S", "reps": "https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz"}
+PAGES_FILE = os.path.join(ROOT, "reference", "lead-status-pages.json")
+
+
+def _pages():
+    """Every page the ledger tracks (reference/lead-status-pages.json; D-NEW-ledgerfanout): the two apps, Lead gates and
+    the Gate Tuning snapshot. {key: url}."""
+    try:
+        return {p["key"]: p["url"] for p in json.load(open(PAGES_FILE, encoding="utf-8"))["pages"]}
+    except (OSError, ValueError, KeyError):
+        return {"gtm": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S", "reps": "https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz"}
+
+
+APPS = _pages()
 
 
 def body(text):
@@ -113,6 +126,9 @@ def selftest():
         record("gtm", live, "v2", "test", path=led, commit="abd")
         cases.append(("newest row is the reference", check("gtm", live, led)[0] == "pass"))
         cases.append(("body() of a bare page is the page", body(" <p>x</p>\n") == "<p>x</p>"))
+        cases.append(("every lead-status page is a ledger app", {"gtm", "reps", "gates", "tuning"} <= set(APPS)))
+        record("gates", page, "v1", "test", path=led, commit="abe")
+        cases.append(("a page keeps its own rows", check("gates", live, led)[0] == "block" and last("gates", led)["version"] == "v1"))
         for name, good in cases:
             print(("PASS " if good else "FAIL ") + name)
             ok &= good

@@ -194,7 +194,8 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    Implementation list for Ron with status To do / Done / Blocked, each item checked read-only in HubSpot first (already
    true = Done or off; Done items drop the following Friday). Every time app.html is published to the board's URL,
    publish gtm-app.html to https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S in the same response (omit `capabilities`),
-   and never one without the other. It is private to Ryan: never share it or send its link to a rep. The old call sheet links (https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi and
+   and never one without the other. Then every lead-status page from the same ledger state (Lead gates; D-NEW-ledgerfanout:
+   `.claude/skills/daily/data-refresh.md` step 6.2b, `scripts/lead_pages.py`); never by hand. The GTM app is private to Ryan: never share it or send its link to a rep. The old call sheet links (https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi and
    Ben's https://claude.ai/artifact/4Rvzwa6wTPMvf29goBZKDb) are pointer pages to the app's #call-sheets since 2026-12-03
    (Ryan: "yes, point the old link to the app"): never publish a call sheet to them again.
 1a3. **Fridays: the flow table (PLAN.md section 4; Ryan, 2026-12-03: "yes, build it for tomorrow").** After the Scoreboard
