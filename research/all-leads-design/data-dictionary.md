@@ -1,42 +1,119 @@
-# All Leads: data dictionary (proposal, 2026-12-18)
+# All Leads: data dictionary, by column (proposal, 2026-12-18)
 
-One row = one lead on the Project Ledger (`data/events/funnel.csv`, D-067). Blank is never shown: "not on record" / "not run" (ground rule 4).
+One row = one lead on the Project Ledger (D-067). Every column sorts; default **Filed, newest first** (Ryan, 2026-12-18).
+Counts are today's: Status and Source from the ledger list (909 leads); Stage, Market, Lots, Filed from the Signal Explorer
+file (894 rows); Furthest gate from the gate run (799 leads). The build makes all of them read the same 909.
 
-## Row columns
+---
 
-| Column | Means | Values | Source |
-|---|---|---|---|
-| Builder | who builds the project | name on Keenan's sheet or the lead tab | ledger lead (builder, builder_id) |
-| Project | the project = site code + builder | name | ledger lead; Keenan's sheet |
-| Market | metro | Houston, Charlotte, Raleigh, Austin, Atlanta… | Signal Explorer file (metro) |
-| Lots | home lots on the plan or plat | number · "not on record" | Keenan's sheet / plat |
-| Stage | where the land is | Land · Plan filed · Plan approved · Plat in review · Plat recorded · Building · Stalled · Sold/built out | Keenan's stage + plat date, mapped (design §3) |
-| Filed | date the project reached its stage | date · "date (est.)" · "not on record" | Keenan's sheet; est. = first filing + county median |
-| Furthest gate | last step reached + result | Company named · Address · Timely · Homebuilder · Project · Not financed · Owns the land · Contact on file · Paid lookup · Your approval · HubSpot · Pool · Rep (name); each "· held / flagged / waiting" | ledger gate path (gates.json) |
-| Status | where it stands today | Held: <gate> · Waiting on data · Ready for your approval · Needs contact · Needs HubSpot · In the Pool · With <rep> now · With a rep before (<rep>) | `ledger_view.lead_status` |
+## 1. Builder
+**Output:** the builder's name, e.g. `CEDA Investments LLC`. **Source:** the Project Ledger (Keenan's builder column).
+Sorts A→Z.
 
-Every column sorts. Default: Filed, newest first; est. by its estimate; "not on record" last (Ryan, 2026-12-18).
+## 2. Project
+**Output:** the project name, e.g. `White Oak Terrace Estates replat no 1`. **Source:** the Project Ledger / Keenan's sheet.
+Sorts A→Z.
 
-## Record fields (open under the row; each line = fact · source · date)
+## 3. Market
+**Options (5):**
 
-| Group | Fields | Source |
+| Market | Leads |
+|---|---|
+| Houston | 305 |
+| Raleigh | 264 |
+| Charlotte | 238 |
+| Atlanta | 45 |
+| Austin | 42 |
+
+## 4. Lots
+**Output:** a number, e.g. `42`, or `not on record` (141 today). **Source:** Keenan's sheet / the plat. Sorts high→low; "not on record" last.
+
+## 5. Stage
+**Options (8, in order of the land's progress):**
+
+| Stage | Loan it points to (tooltip) | Leads |
 |---|---|---|
-| Where it stands | status, next step + who, the one fix that moves it | ledger, gates.json |
-| Gate path | each gate: ✓ pass / ⚑ flag / ✕ held / ○ not run + why | gates.json |
-| Project | site code, stage + date (est. basis), lots, acres, plat review / bond / plat recorded / first lot deed dates, land use | Keenan's sheet snapshot |
-| Builder | entity, homebuilder evidence (homes sold, lots bought), website, other qualifying projects, Call List rank | Elementix results, web-lookups.csv, master-ranking |
-| Land / parcel | address or "coordinates only", APN, parcel owner + since, tie to builder | Elementix parcel, data/verify/facts.csv |
-| Financing intel | loan check (CLEAR / UNCLEAR / LOAN IN PLACE / LOAN INTEL / not run), lender, kind, date, p_financed | decisions-loan.csv, loan-out (D-032: never ranks, never an opener) |
-| Contact readiness | on file (HubSpot) · lookup found · lookup found no one · none; confidence; HubSpot company id | HubSpot pull, unlock log. **No phone or email** |
-| Rep & HubSpot | rep, allocated on, rep status, Quick check answers | HubSpot, engage_checks |
-| Research history | each Elementix / web / loan run: date, asked, found | research files |
-| Ledger history | every event: date, step change, actor, rules hash | funnel.csv |
-| Provenance | Source (Radar · Projects & land · Call List · Radar + Call List), lead ids | Signal Explorer file |
+| Land | none yet | 22 |
+| Plan filed | land development loan coming | 222 |
+| Plan approved | AD&C loan now | 127 |
+| Plat in review | construction loan next | 39 |
+| Plat recorded | construction loan now | 303 |
+| Building | — (Timely holds it) | 131 |
+| Stalled | — | 29 |
+| Sold / built out | — | 21 |
 
-## Filters
+Replaces 12 mixed labels today ("plat recorded", "Plat recorded, in the window: …", "Project (subdivided)" …).
+Sorts by the order above.
 
-Status group · Furthest gate · Stage · Market · Source · Intel (loan / Elementix / web / rep check / none) · search.
+## 6. Filed
+**Output (3 forms):**
 
-## Ties to the ledger
+| Form | Example | Leads |
+|---|---|---|
+| a date on record | `2026-10-14` | 626 with a date |
+| an estimate | `2026-10-14 est.` (grey; hover shows the basis) | (inside the 626) |
+| none | `not on record` | 268 |
 
-Header: "N leads = Project Ledger N · as of <time> · rules <hash>". check_run `views_agree` compares each Status group with the ledger; a mismatch shows a red line on the tab (D-067: warns, never blocks).
+**Default sort:** newest first; an estimate sorts by its date; "not on record" last.
+
+## 7. Furthest gate
+**Output:** `<step> · <result>`: the last step the lead reached (Ryan, 2026-12-18).
+
+| Group | Options | Leads |
+|---|---|---|
+| Free gates (run order) | Company named · held | 58 |
+| | Address · held | 55 |
+| | Timely · held | 502 |
+| | Homebuilder · held | 134 |
+| | Project · held | 30 |
+| | Not financed · held / flagged | 0 held |
+| | Owns the land · held / flagged | 0 held |
+| Waiting on data | `<gate> · waiting` (a check not run yet) | 7 |
+| After the gates | Contact on file · needed | 0 |
+| | Paid lookup · found / none | 0 |
+| | Your approval · waiting | 0 |
+| | HubSpot · needed | 2 |
+| | Pool | 2 |
+| With a rep | Rep (Ben) / Rep (Mike) | 9 in the gate run; 110 rep rows join at build |
+
+Sorts by run order (Company named first, Rep last).
+
+## 8. Status
+**Options (where it stands today; words from the ledger):**
+
+| Group | Status | Leads |
+|---|---|---|
+| Held | Held: Timely | 413 |
+| | Held: Homebuilder | 128 |
+| | Held: Company named | 58 |
+| | Held: Address | 31 |
+| | Held: Project | 28 |
+| Waiting | Waiting on data | 7 |
+| Next steps | Ready for your approval | 0 |
+| | Needs contact | 0 |
+| | Needs HubSpot | 2 |
+| | In the Pool | 2 |
+| With a rep now | With Ben now | 80 |
+| | With Mike now | 71 |
+| With a rep before | With a rep before (Ben) | 58 |
+| | With a rep before (Mike) | 24 |
+| | With a rep before (rep not on record) | 5 |
+| | With a rep before (rep has left) | 2 |
+| **Total** | | **909** |
+
+Gate names shown without numbers if Ryan picks Q2 = A.
+
+---
+
+## Filter only (not a column)
+
+| Filter | Options |
+|---|---|
+| Source | Radar 381 · Projects & land 267 · Call List 223 · Radar + Call List 38 |
+| Intel | has loan check · has Elementix result · has web lookup · has rep Quick check · none |
+| Search | builder, project, site code |
+
+## Under each row (opens with ▸)
+
+Where it stands · Gate path · Project · Builder · Land/parcel · Financing intel (D-032) · Contact readiness (no phone or
+email) · Rep & HubSpot · Research history · Ledger history. Every line = fact · source · date.
