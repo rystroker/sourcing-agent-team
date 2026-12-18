@@ -649,10 +649,44 @@ table.k-stack td:empty{display:none}}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
 <style>/* Ryan, 2026-12-18: "remove everything below "Cadence: 6 touches in 15 business days, at least 3 calls"; remove "the Rough
    this week section"; remove "needs attention"". The renderers still run (other code reads their sections); nothing shows */
-#s-att,#s-rough,#s-act,#s-split,#s-src,#persw{display:none!important}</style>
+#s-att,#s-rough,#s-act,#s-split,#s-src,#persw{display:none!important}
+/* Ryan, 2026-12-18: This week and the 2027 Q1 goals in the game's arcade style; the 4-week round card sits in a fold below them */
+#s-top,#s-q1{font-family:Montserrat,var(--k-f-body);background:#0B1020;color:#E6EDF7;border:4px solid #004080;border-radius:6px;box-shadow:inset 0 0 60px rgba(0,115,230,.35);padding:18px 16px;margin:0 0 var(--k-sp-4)}
+#s-top .aw-h,#s-q1 .aw-h{font:400 14px/1.3 "Press Start 2P",monospace;color:#80C0FF;text-transform:uppercase;text-align:center;margin:0 0 8px}
+#s-top .aw-sub,#s-q1 .aw-sub{text-align:center;color:#C9D6EA;font-size:13px;margin:0 0 16px}
+#s-top .aw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:920px;margin:0 auto}#s-top .aw-two.one{grid-template-columns:minmax(0,1fr);max-width:460px}
+#s-top .aw-rep,#s-q1 .q-mo,#s-q1 .q-m,#s-q1 .q-tg>div{background:#111A33;border:3px solid #2A3A66;border-radius:4px;padding:12px 14px;min-width:0}
+#s-top .aw-nm,#s-q1 .q-mt{font:400 12px/1.3 "Press Start 2P",monospace;color:#80C0FF;text-transform:uppercase;margin-bottom:12px}
+#s-top .aw-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+#s-top .aw-stats b{display:block;font:400 20px/1 "Press Start 2P",monospace;color:#FFFFFF;text-shadow:0 0 8px #0073E6;margin-bottom:8px}
+#s-top .aw-stats span,#s-top .aw-cap{font-size:12px;color:#C9D6EA}
+#s-top .aw-gl{margin-top:10px;padding-top:10px;border-top:1px solid #2A3A66;font-size:13px;color:#C9D6EA}#s-top .aw-gl b{color:#FFE666}
+#s-top .aw-sp{margin-top:14px}#s-top .tp-wk{display:flex;width:100%}#s-top .tp-d{flex:1;width:auto}#s-top .tp-d.tp-mon{margin-left:14px}
+#s-top .tp-d i{width:70%;background:#2F7FD8!important}#s-top .tp-d b,#s-top .tp-d .tp-v,#s-top .tp-tot{color:#C9D6EA!important}
+#s-top .tp-l{color:#E6EDF7;text-align:center;margin-top:14px}
+#s-q1 .q-tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1100px;margin:0 auto 14px}#s-q1 .q-tg>div{text-align:center}
+#s-q1 .q-nt{font-size:12px;color:#C9D6EA;margin:8px 0 0}
+#s-q1 .q-tg em{font:400 12px/1.4 "Press Start 2P",monospace;color:#80C0FF;font-style:normal;text-transform:uppercase}
+#s-q1 .q-tg b{display:block;font:400 22px/1 "Press Start 2P",monospace;color:#FFFFFF;text-shadow:0 0 8px #0073E6;margin:10px 0 8px}#s-q1 .q-tg span{font-size:12px;color:#C9D6EA}
+#s-q1 .q-ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1100px;margin:0 auto}
+#s-q1 .q-mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}#s-q1 .q-mh b{font:400 13px "Press Start 2P",monospace;color:#FFE666;text-transform:uppercase}#s-q1 .q-mh span{font-size:12px;color:#C9D6EA}
+#s-q1 .q-mo table{width:100%;border-collapse:collapse;font-size:13px}
+#s-q1 .q-mo th{font:600 12px/1.25 var(--k-f-body);color:#80C0FF;text-align:center;padding:4px 2px;border-bottom:1px solid #2A3A66}
+#s-q1 .q-mo td{padding:6px 2px;text-align:center;border-bottom:1px solid #1B2A55;color:#FFFFFF;font-variant-numeric:tabular-nums}
+#s-q1 .q-mo th:first-child,#s-q1 .q-mo td:first-child{text-align:left}#s-q1 .q-mo td:first-child{color:#C9D6EA}
+#s-q1 .q-mo tr.q-tot td{border-top:2px solid #2A3A66;border-bottom:0;font-weight:700;color:#FFE666}#s-q1 .q-a{color:#75E0A7}
+#s-q1 .q-now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1100px;margin:14px auto 0}
+#s-q1 .q-r{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:8px;align-items:center;margin:6px 0;font-size:13px;color:#C9D6EA}
+#s-q1 .q-t{height:14px;background:#1B2A55;border-radius:2px;overflow:hidden}#s-q1 .q-t i{display:block;height:100%;background:#2F7FD8}#s-q1 .q-t i.g{background:#FFE666}
+#s-q1 .q-r b{color:#FFFFFF;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#s-top .aw-src,#s-q1 .aw-src{margin-top:12px;font-size:12px;color:#C9D6EA;text-align:center}
+@media(max-width:760px){#s-top .aw-two,#s-q1 .q-ms,#s-q1 .q-now{grid-template-columns:minmax(0,1fr)}#s-q1 .q-tg{grid-template-columns:repeat(2,minmax(0,1fr))}#s-top .aw-stats b{font-size:15px}#s-q1 .q-tg b{font-size:18px}}</style>
 <section id="s-game" hidden></section>
 <section class="k-card" id="s-top" data-vw="today" hidden></section>
-<section class="k-card" id="s-goal" data-vw="today" hidden></section>
+<section id="s-q1" data-vw="today" hidden></section>
+<details class="sb-det" id="s-detg" data-vw="today"><summary>This round in detail: engaged builders by name, by week, how it is counted</summary>
+<section class="k-card" id="s-goal" hidden></section>
+</details>
 <section class="k-card" id="s-att" data-vw="today" hidden></section>
 <section class="k-card" id="s-out" data-vw="pipeline"></section>
 <section class="k-card" id="s-rel" data-vw="relationships"></section>
@@ -898,8 +932,12 @@ const maths=`<details class="at-fold"><summary>The maths</summary><ul class="gl-
 const verdict=true?`<p class="tp-l"><b>Round goal:</b> ${G.goals.engaged} new builders engaged each by ${e(gdt(G.window[1]))}.</p>${S.length>1?"":`<p class="tp-l"><b>Next:</b> ${late(S[0])?`do your ${late(S[0])} late Loop step${late(S[0])>1?"s":""}, then `:""}${open(S[0])>0?`fill your ${open(S[0])} open Rough slot${open(S[0])>1?"s":""}: each one is a builder you are not working yet.`:"work today's Loop steps."}</p>`}`
 :`<p class="tp-l"><b>Verdict: not reachable at today's pace.</b> About ${fE} engaged by ${e(gdt(G.window[1]))} (goal ${gE}) and ${fS} submissions (goal ${gS}). The reps start ${did.toFixed(1)} builders a week; the goal needs ${need}.</p>
 <p class="tp-l"><b>Fix:</b> keep both Roughs full. ${cap} slots × one builder per 2-week Loop = about <b>${capWk} starts a week</b>, enough for the ${need} needed; <b>${empty} slots are empty today</b>. Submissions: most must come from <a href="#rel">existing relationships</a>${top5.length?`; quiet ones with deals: ${top5.map(x=>`${e(x.company)} (${e(D.reps[x.rep].short)}, ${x.deals})`).join(", ")}`:""}.</p>${maths}`;
-el.innerHTML=`<p class="tp-call"><b>This week</b> <span class="k-muted" style="font-weight:400;font-size:13px">${e(gdt(G.week_mon||G.window[0]))} to today</span></p>${ck.length?`<p class="tp-call"><b>Ryan today</b></p><ul class="tp-ck">${ck.map(x=>`<li>☐ ${x}</li>`).join("")}</ul>`:""}
-<div class="k-tw"><table class="k-table tp-t k-stack"><thead><tr>${rank?'<th class="n" title="by Loop steps done of due, last working day; manager view only">Rank</th>':""}<th></th><th class="n">Loop steps this week<small style="display:block;font-weight:400">done of due so far</small></th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th><th>Touches by day, last 2 weeks<small style="display:block;font-weight:400">calls + emails</small></th></tr></thead><tbody>${rows}</tbody></table></div>
+/* Ryan, 2026-12-18: "review the rest of the scoreboard "This Week" etc. I want you re-format into the style used above it.
+   Remove the "TO DO" section": one arcade card per rep, the same numbers as the table it replaces */
+const P12=[...S].sort((x,y)=>String(D.reps[x].short).localeCompare(String(D.reps[y].short)));
+const cards=S.map(r=>{const x=(D.reps[r].periods||{}).week_to_date||{},L=(LD[r]||{}).week||{};
+return `<div class="aw-rep"><div class="aw-nm">${S.length>1?(P12.indexOf(r)===0?"1P ":"2P "):""}${e(D.reps[r].short)}</div><div class="aw-stats"><div><b>${L.due?`${L.done}/${L.due}`:"–"}</b><span>Loop steps done of due</span></div><div><b>${x.calls_outbound??0}</b><span>Calls</span></div><div><b>${x.emails_sent??0}</b><span>Emails</span></div><div><b>${x.meetings??0}</b><span>Meetings</span></div></div><div class="aw-sp">${spark(r)}</div><div class="aw-cap">Touches by day, last 2 weeks (calls + emails)</div><div class="aw-gl">This round, to ${e(gdt(G.window[1]))}: <b>${(G.reps[r]||{}).engaged??"–"} of ${G.goals.engaged}</b> engaged · <b>${(G.reps[r]||{}).submissions??"–"}${LOCK?"":" of "+G.goals.submissions}</b> project submissions</div></div>`}).join("");
+el.innerHTML=`<div class="aw-h" role="heading" aria-level="2">This week</div><p class="aw-sub">${e(gdt(G.week_mon||G.window[0]))} to today · calls, emails and meetings logged in HubSpot</p><div class="aw-two${S.length>1?"":" one"}">${cards}</div>
 ${verdict}`}
 /* Ryan, 2026-12-14: the reps' weekly goal. Headline = new builders engaged over 4 weeks; floor = started this week;
    score = Project submissions over the same 4 weeks. Goals: rules/weekly-goals.json. Build 3: forecast chip per rep, a
@@ -1020,11 +1058,47 @@ ${L?`<div class="g-vs">${card(R[0],0)}<div class="g-v"><span>VS</span>${BOX.refe
 ${BOX.training?`<img class="g-art" src="${BOX.training}" alt="Pixel-art training run along the river: every count is from HubSpot" title="Every count from HubSpot. Points: +100,000 a new builder engaged, +300,000 a project submission; calls, emails, Capital Review and Deals score nothing; each week's winner earns a coin."><div class="g-ft">Every count from HubSpot · +100,000 a new builder engaged · +300,000 a project submission · calls, emails, Capital Review and Deals score 0 · each week's winner earns a coin</div>`:`<div class="g-ft">Every count from HubSpot.</div>`}`}   /* Ryan, 2026-12-18: "Instead of the bottom section ... use this picture" (the points legend and footer; the rules are on the picture's hover) */
 /* phone: the calendar keeps the last 5 working days (UX Lead gate, 2026-12-15) */
 function calPhone(){document.querySelectorAll(".cl tr").forEach(tr=>{[...tr.children].filter(c=>c.matches(".cl-c,.cl-e0,.cl-e1,.cl-dh")).slice(0,5).forEach(c=>c.classList.add("cl-old"))})}
-function draw(){head();gamecard();topcard();goal();cal();flag();kpi();outcomes();relv();stack();calPhone();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
+/* Ryan, 2026-12-18: "Under the Goal section, that's where we need to re-think. This needs align with Justin's 2027 Goals. Each
+   week needs to have a GOAL for both New Engagements and Project Submissions. And we need to see through the first quarter
+   what our numbers need to be. So show Jan, Feb and March"; then "we need to stick with A". The goals are the rule
+   rules/weekly-goals.json q1_2027 (recorded by the trunk), outside D; the counts are the game's own weeks (HubSpot). */
+const Q1=__Q1__;
+function q1card(){const el=document.getElementById("s-q1"),dg=document.getElementById("s-detg");if(!Q1){el.hidden=true;if(dg)dg.open=true;return}el.hidden=false;
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],n=Math.round(Q1.team_per_month.submissions/Q1.submissions_per_rep_per_month)||2;
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const mondays=ym=>{const [y,m]=ym.split("-").map(Number),o=[];for(let d=new Date(y,m-1,1,12);d.getMonth()===m-1;d.setDate(d.getDate()+1))if(d.getDay()===1)o.push(iso(d));return o};
+const GW={};((D.game&&D.game.weeks)||[]).forEach(w=>{if(w.reps&&w.status!=="future")GW[w.week[0]]=w});
+const act=(wk,k)=>wk&&GW[wk]?GW[wk].reps.reduce((a,x)=>a+(x.counts[k]||0),0):null;
+const months=Object.keys(Q1.submissions_per_rep_per_week).sort().map(ym=>{const subs=Q1.submissions_per_rep_per_week[ym],eg=Q1.engaged_per_rep_per_week[ym],M=mondays(ym),W=subs.map((sv,i)=>({wk:M.length===subs.length?M[i]:null,i,e:eg,s:sv}));
+return {name:MN[+ym.slice(5)-1],W,te:W.reduce((a,w)=>a+w.e,0),ts:W.reduce((a,w)=>a+w.s,0)}});
+const cell=(a,g)=>a==null?g:`<b class="q-a">${a}</b> / ${g}`;
+const mo=m=>`<div class="q-mo"><div class="q-mh"><b>${m.name}</b><span>${m.W.length} weeks</span></div><table><thead><tr><th>Week of</th><th>Engaged<br>each</th><th>Projects<br>each</th><th>Engaged<br>team</th><th>Projects<br>team</th></tr></thead><tbody>${m.W.map(w=>`<tr><td>${w.wk?e(gdt(w.wk)):"Week "+(w.i+1)}</td><td>${w.e}</td><td>${w.s}</td><td>${cell(act(w.wk,"engaged"),w.e*n)}</td><td>${cell(act(w.wk,"submissions"),w.s*n)}</td></tr>`).join("")}<tr class="q-tot"><td>${m.name}</td><td>${m.te}</td><td>${m.ts}</td><td>${m.te*n}</td><td>${m.ts*n}</td></tr></tbody></table></div>`;
+const names=months.map(m=>m.name).join(" + ");
+const T=[["Projects a month",Q1.team_per_month.submissions,`team · ${Q1.submissions_per_rep_per_month} per rep`],["Engaged a month",Q1.team_per_month.engaged,`team · ${Q1.engaged_per_rep_per_month} per rep`],["Projects in Q1",Q1.team_q1.submissions,names],["Engaged in Q1",Q1.team_q1.engaged,names]];
+const L=D.game&&D.game.level,all=months.flatMap(m=>m.W),cur=L?all.find(w=>w.wk===L.week[0]):null,gw=cur||all[0];
+const q1d=all[0]&&all[0].wk?gdt(all[0].wk):"the first week";
+const lab=cur?"This week vs goal":"Today's pace vs Q1 goal",note=cur?"":`Counts: this week so far. Goal: the week of ${q1d}, when Q1 starts.`;
+const row=(l,a,g,c)=>`<div class="q-r"><span>${e(l)}</span><div class="q-t" role="img" aria-label="${e(l)}: ${a} of ${g}"><i class="${c}" style="width:${Math.min(100,Math.round(100*a/g))}%"></i></div><b>${a} / ${g}</b></div>`;
+const RR=L?[...L.reps].sort((x,y)=>x.name.localeCompare(y.name)):[],mine=RR.filter(r=>rep==="team"||r.tag===rep);
+const per=mine.flatMap(r=>[row(r.name+" engaged",r.counts.engaged,gw.e,""),row(r.name+" projects",r.counts.submissions,gw.s,"g")]).join("");
+const team=row("Engaged",RR.reduce((a,r)=>a+r.counts.engaged,0),gw.e*n,"")+row("Projects",RR.reduce((a,r)=>a+r.counts.submissions,0),gw.s*n,"g");
+el.innerHTML=`<div class="aw-h" role="heading" aria-level="2">2027 Q1 goals</div><p class="aw-sub">${cur?"":`Starts ${e(q1d)}; until then the round goal above applies. `}Justin's 2027 model: ${Q1.team_per_month.submissions} project submissions a month for the team, ${Q1.submissions_per_rep_per_month} per rep.<br>Engaged = a builder from your Rough replies, has a connected call, or meets you. About 1 in ${Math.round(1/Q1.engaged_to_submission_rate)} engaged builders submits a project (${(100*Q1.engaged_to_submission_rate).toFixed(1)}%, measured in HubSpot), so ${Q1.submissions_per_rep_per_month} submissions a month needs ${Q1.engaged_per_rep_per_month} engaged.</p>
+<div class="q-tg">${T.map(([l,v,t])=>`<div><em>${e(l)}</em><b>${v}</b><span>${e(t)}</span></div>`).join("")}</div>
+<div class="q-ms">${months.map(mo).join("")}</div>
+${L&&gw?`<div class="q-now"><div class="q-m"><div class="q-mt">${e(lab)}</div>${per}${note?`<p class="q-nt">${e(note)}</p>`:""}</div><div class="q-m"><div class="q-mt">Team this week</div>${team}</div></div>`:""}
+<div class="aw-src">Goals: ${e(Q1.source)}. Counts: HubSpot. Projects = project submissions.</div>`}
+function draw(){head();gamecard();topcard();q1card();goal();cal();flag();kpi();outcomes();relv();stack();calPhone();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
 draw();
 }
 </script>
 """
+
+
+def q1_goals():
+    """Ryan, 2026-12-18 ("then we need to stick with A"): the Q1 2027 weekly goals, from rules/weekly-goals.json key q1_2027
+    (Justin's 2027 model; recorded by the trunk). None when the key is absent: the page then keeps the 4-week goal card."""
+    p = os.path.join(ROOT, "rules", "weekly-goals.json")
+    return (json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}).get("q1_2027")
 
 
 def boxers():
@@ -1056,7 +1130,7 @@ def main():
     for hs, dn in SHOW.items():
         js = js.replace(f'"name": "{hs}"', f'"name": "{dn}"')
     js = js.replace(" and ".join(n.split()[0] for _, n, _ in REPS), " and ".join(f for _, _, f in REPS))   # "Ben and Michael" -> "Ben and Mike"
-    open(out, "w", encoding="utf-8").write(PAGE.replace("__DATA__", js.replace("<", "\\u003c")).replace("__BOXERS__", json.dumps(boxers())))
+    open(out, "w", encoding="utf-8").write(PAGE.replace("__DATA__", js.replace("<", "\\u003c")).replace("__BOXERS__", json.dumps(boxers())).replace("__Q1__", json.dumps(q1_goals())))
     print(out)
     return 0
 
