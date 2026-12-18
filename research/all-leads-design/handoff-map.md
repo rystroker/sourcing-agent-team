@@ -4,65 +4,60 @@ For Matt, Keenan and Trevor, who are taking the lead data effort over (Ryan, 202
 Every file below is in the private repo `rystroker/sourcing-agent-team`, branch `main`.
 Link base: `https://github.com/rystroker/sourcing-agent-team/blob/main/`
 
-## The map, as it runs today
+## The map
 
 ```
-            SOURCES
-┌────────────────────────────────┐
-│ Scraped county filing records  │
-│ HubSpot                        │
-│ Elementix                      │
-│ Web lookups                    │
-└───────────────┬────────────────┘
-                ▼
-          STORED DATA
-┌────────────────────────────────┐
-│ Market data copy               │
-│ Signal Explorer file           │
-│ Call List                      │
-│ Loan checks and research       │
-└───────┬─────────────────┬──────┘
-        │                 ▼
-        │            THE CHECK
-        │      ┌────────────────────┐
-        │      │ Gate run           │
-        │      │ tests each lead    │
-        │      │ against 7 gates    │
-        │      └─────────┬──────────┘
-        │                ▼
-        │      ┌────────────────────┐
-        │      │ LEAD LEDGER        │
-        │      │ the log of every   │
-        │      │ gate result, move  │
-        │      │ and rep hand-off   │
-        │      └─────────┬──────────┘
-        ▼                │
-┌──────────────────┐     │
-│ MARKET DATA      │     │
-│ TABLE            │     │
-│ 8,325 records    │     │
-│ 144 columns      │     │
-└───────┬──────────┘     │
-        ▼                ▼
-┌────────────────────────────────┐
-│ MASTER LEADS TABLE             │
-│ 906 leads, 39 columns          │
-└───────────────┬────────────────┘
-                ▼
-┌────────────────────────────────┐
-│ All Leads tab                  │
-│ (Signal Explorer, GTM app)     │
-└────────────────────────────────┘
+              SOURCE
+┌──────────────────────────────────┐
+│ Scraped county filing records    │
+└────────────────┬─────────────────┘
+                 ▼
+┌──────────────────────────────────┐
+│ MARKET DATA COPY                 │
+│ raw, as received (6 lists)       │
+└────────────────┬─────────────────┘
+                 ▼
+┌──────────────────────────────────┐
+│ MARKET DATA TABLE                │
+│ cleaned: 8,325 records           │
+└────────────────┬─────────────────┘
+                 ▼
+┌──────────────────────────────────┐      OTHER SOURCES
+│ GATE RUN (the check)             │   ┌────────────────┐
+│ tests each lead against 7 gates  │◄──│ Elementix      │
+└────────────────┬─────────────────┘   │ Web lookups    │
+                 ▼                     │ HubSpot        │
+┌──────────────────────────────────┐   └───────┬────────┘
+│ LEAD LEDGER                      │           │
+│ logs every gate result, move     │           │
+│ and rep hand-off                 │           │
+└────────────────┬─────────────────┘           │
+                 ▼                             │
+┌──────────────────────────────────┐           │
+│ MASTER LEADS TABLE               │◄──────────┘
+│ 906 leads, 39 columns            │
+└────────────────┬─────────────────┘
+                 ▼
+┌──────────────────────────────────┐
+│ All Leads tab                    │
+│ (Signal Explorer, GTM app)       │
+└──────────────────────────────────┘
 ```
 
-## Where it is heading (built, not switched on)
+| Step | What happens | Reads |
+|---|---|---|
+| Market data copy | The scraped filings, stored exactly as received | the source |
+| Market Data table | Cleans the copy: one record per project, land parcel or lead filing | the copy |
+| Gate run | Tests each lead. Adds no data of its own | the Market Data build, plus loan checks (Elementix), web lookups and HubSpot |
+| Lead Ledger | Records what the gate run found, and every move after it | the gate run |
+| Master Leads table | One row per lead: market facts + ledger status + research | the Market Data table, the ledger, the research files |
+| All Leads tab | Shows the Master Leads table | the Master Leads table |
 
-```
-Market data copy ─► MARKET DATA TABLE ─► Gate run ─► LEAD LEDGER ─► MASTER LEADS TABLE ─► All Leads tab
-```
-
-Today the gate run still reads an older stored folder (`data/sheet-<date>/`), not the Market Data build.
-The adapter that closes this gap is built; the switch waits on a side-by-side gate run. See "The gates plan" below.
+**Status of the gate-run step (2026-12-18, evening).** The gate run reads a folder (`data/sheet-<date>/`). Until now that
+folder came from earlier pulls. `market_data.py --emit-sheet` now writes it from the Market Data build. Run both ways on
+2026-12-18, the gate results were identical for all 799 leads, so the switch changes nothing but the route. It goes live when
+the main trunk merges it into the morning run. Two older stored files also still feed the gate run and the Master Leads
+table and are not drawn above: the Signal Explorer file and the Call List (both built from the same market data).
 
 ## Decisions that shape this (in `data/decisions.csv`)
 
