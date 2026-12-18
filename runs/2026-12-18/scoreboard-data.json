@@ -92,7 +92,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-18",
- "generated_at": "2026-12-18T16:53:29-05:00",
+ "generated_at": "2026-12-18T17:44:14-05:00",
  "previous_run": "2026-12-17",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -2735,7 +2735,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 58
+    "2026-12-14": 64
    },
    "last_14_days": {
     "window": [

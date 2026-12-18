@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 13 of 13 total results. [2026-12-17 18:5x ET data-refresh step 3: live footer total re-read (total 13); tail ids from 2026-12-10 verified present, unchanged] [2026-12-18 ~11:45 ET mid-day refresh: pre-window sets: live LIMIT 1 footer totals re-read (B2 131/421, B3 528/446, B5 13/393), unchanged; no new candidate ids since last V2/V5]
+# footer: Showing 13 of 13 total results. [2026-12-17 18:5x ET data-refresh step 3: live footer total re-read (total 13); tail ids from 2026-12-10 verified present, unchanged] [2026-12-18 ~11:45 ET mid-day refresh: pre-window sets: live LIMIT 1 footer totals re-read (B2 131/421, B3 528/446, B5 13/393), unchanged; no new candidate ids since last V2/V5] [2026-12-18 ~17:5x ET: live footer total 13]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2025-08-28T13:30:00Z	Unassigned
 bridgenorth homes	2026-03-13T20:07:36.642Z	19400164942
