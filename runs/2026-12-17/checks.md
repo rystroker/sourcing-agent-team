@@ -52,7 +52,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | FAIL | 6 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 4 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
 
 ## Priority dates: every Priority project dated
 
@@ -84,10 +84,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Ledger views: every view's totals equal the Project Ledger's (D-067)
 
-- Lead gates page: passed 17 vs ledger 9
-- Lead gates page: ready 19 vs ledger 2
-- Lead gates page: by_gate {"address": {"held": 68, "pass": 731}, "allocated": {"held": 11}, "approval": {"pass": 3}, "contact_on_file": {"flag": 449, "pass": 350}, "enrolled": {}, "entit vs ledger {"address": {"held": 68, "pass": 731}, "allocated": {"held": 9}, "approval": {"pass": 3}, "contact_on_file": {"flag": 445, "pass": 354}, "enrolled": {}, "entity
-- Lead gates page: rules 7c9c0534394d vs ledger e02c41d75028
+- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-17T23:24:51Z; the ledger is at 2026-12-17T23:54:29Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Publish gate
 

@@ -66,10 +66,7 @@
   ],
   "triage": [],
   "views_agree": [
-   "Lead gates page: passed 17 vs ledger 9",
-   "Lead gates page: ready 19 vs ledger 2",
-   "Lead gates page: by_gate {\"address\": {\"held\": 68, \"pass\": 731}, \"allocated\": {\"held\": 11}, \"approval\": {\"pass\": 3}, \"contact_on_file\": {\"flag\": 449, \"pass\": 350}, \"enrolled\": {}, \"entit vs ledger {\"address\": {\"held\": 68, \"pass\": 731}, \"allocated\": {\"held\": 9}, \"approval\": {\"pass\": 3}, \"contact_on_file\": {\"flag\": 445, \"pass\": 354}, \"enrolled\": {}, \"entity",
-   "Lead gates page: rules 7c9c0534394d vs ledger e02c41d75028"
+   "Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-17T23:24:51Z; the ledger is at 2026-12-17T23:54:29Z. Rebuild and republish it in the same run (scripts/lead_pages.py)"
   ],
   "web": [],
   "web_hold": []

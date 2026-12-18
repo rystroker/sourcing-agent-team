@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled]
-# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (34 rows); earlier rows carried [4th 2026-12-11 refresh: tail from 2026-12-08 re-pulled, identical] [2026-12-14: tail from 2026-12-07 re-pulled] [2026-12-14 afternoon refresh: tail from 2026-12-08 re-pulled, 41 rows] [2026-12-14 second afternoon refresh 14:55 ET: tail re-pulled] [2026-12-14 third refresh 17:07 ET: re-pulled live] [2026-12-14 fourth refresh 18:16 ET: tail from 2026-12-07 re-pulled live] [2026-12-15 morning run 05:5x ET: tail from 2026-12-14 re-pulled live, 14 rows] [2026-12-15 mid-day refresh 11:3x ET: tail from 2026-12-10 re-pulled live (23 rows)] [2026-12-15 13:1x ET refresh: tail re-pulled live] [2026-12-15 13:4x ET refresh: tail re-pulled live] [2026-12-15 15:5x ET refresh: tail re-pulled live] [2026-12-15 17:2x ET refresh: tail from 2026-12-12 re-pulled live] [2026-12-15 17:4x ET refresh: tail re-pulled live] [2026-12-16 morning run: tail from 2026-12-11 re-pulled live] [2026-12-16 midday refresh ~11:55 ET: tail from 2026-12-14 re-pulled live] [2026-12-16 13:3x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 14:1x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 15:0x ET mid-day refresh: re-pulled live] [2026-12-16 15:4x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 ~21:0x UTC (16:0x ET) refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 ~22:5x UTC (17:5x ET) refresh: tail from 2026-12-14 re-pulled live] [2026-12-17 morning run: tail from 2026-12-14 re-pulled live] [2026-12-17 ~07:4x ET refresh: tail from 2026-12-16 / live total re-read, unchanged] [2026-12-17 data-refresh run: tail from 2026-12-14 re-pulled live] [2026-12-17 ~11:4x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-17 ~13:4x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-17 ~14:0x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-17 ~14:2x ET data-refresh re-pull: tail re-pulled live] [2026-12-17 ~15:0x ET data-refresh re-pull: tail from 2026-12-13 re-pulled live] [2026-12-17 ~15:4x ET data-refresh re-pull: re-read live, unchanged] [2026-12-17 17:42 ET final data-refresh: full re-pulled, CHANGED] [2026-12-17 18:0x ET data-refresh: re-read live, unchanged] [2026-12-17 18:5x ET data-refresh step 3: tail from 2026-12-14 re-pulled live, unchanged]
+# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (34 rows); earlier rows carried [4th 2026-12-11 refresh: tail from 2026-12-08 re-pulled, identical] [2026-12-14: tail from 2026-12-07 re-pulled] [2026-12-14 afternoon refresh: tail from 2026-12-08 re-pulled, 41 rows] [2026-12-14 second afternoon refresh 14:55 ET: tail re-pulled] [2026-12-14 third refresh 17:07 ET: re-pulled live] [2026-12-14 fourth refresh 18:16 ET: tail from 2026-12-07 re-pulled live] [2026-12-15 morning run 05:5x ET: tail from 2026-12-14 re-pulled live, 14 rows] [2026-12-15 mid-day refresh 11:3x ET: tail from 2026-12-10 re-pulled live (23 rows)] [2026-12-15 13:1x ET refresh: tail re-pulled live] [2026-12-15 13:4x ET refresh: tail re-pulled live] [2026-12-15 15:5x ET refresh: tail re-pulled live] [2026-12-15 17:2x ET refresh: tail from 2026-12-12 re-pulled live] [2026-12-15 17:4x ET refresh: tail re-pulled live] [2026-12-16 morning run: tail from 2026-12-11 re-pulled live] [2026-12-16 midday refresh ~11:55 ET: tail from 2026-12-14 re-pulled live] [2026-12-16 13:3x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 14:1x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 15:0x ET mid-day refresh: re-pulled live] [2026-12-16 15:4x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 ~21:0x UTC (16:0x ET) refresh: tail from 2026-12-14 re-pulled live] [2026-12-16 ~22:5x UTC (17:5x ET) refresh: tail from 2026-12-14 re-pulled live] [2026-12-17 morning run: tail from 2026-12-14 re-pulled live] [2026-12-17 ~07:4x ET refresh: tail from 2026-12-16 / live total re-read, unchanged] [2026-12-17 data-refresh run: tail from 2026-12-14 re-pulled live] [2026-12-17 ~11:4x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-17 ~13:4x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-17 ~14:0x ET refresh: tail from 2026-12-14 re-pulled live] [2026-12-17 ~14:2x ET data-refresh re-pull: tail re-pulled live] [2026-12-17 ~15:0x ET data-refresh re-pull: tail from 2026-12-13 re-pulled live] [2026-12-17 ~15:4x ET data-refresh re-pull: re-read live, unchanged] [2026-12-17 17:42 ET final data-refresh: full re-pulled, CHANGED] [2026-12-17 18:0x ET data-refresh: re-read live, unchanged] [2026-12-17 18:5x ET data-refresh step 3: tail from 2026-12-14 re-pulled live, unchanged] [2026-12-17 19:0x ET scoreboard agent data-refresh step 3: tail from 2026-12-14 re-pulled live]
 Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
 Unassigned	121993711109	2026-11-24	Unassigned
 Unassigned	122002812544	2026-11-24	Unassigned
@@ -182,9 +182,11 @@ Sylvan Road	123134183066	2026-12-10	57101812655
 Flintrock Builders	123267804685	2026-12-11	31379989834
 Unassigned	123498073010	2026-12-14	Unassigned
 Unassigned	123836557483	2026-12-16	Unassigned
+Unassigned	123893124370	2026-12-17	Unassigned
 Anchor Loans	123447713069	2026-12-14	17682212985
 Anchor Loans	123613740206	2026-12-15	17682212985
 Anchor Loans	123761378374	2026-12-16	17682212985
+Anchor Loans	123889260349	2026-12-17	17682212985
 KINGER DEVELOPMENT & INVESTMENTS LLC	123523266452	2026-12-14	20360324871
 KINGER DEVELOPMENT & INVESTMENTS LLC	123596121408	2026-12-14	20360324871
 KINGER DEVELOPMENT & INVESTMENTS LLC	123633688640	2026-12-15	20360324871
@@ -193,12 +195,14 @@ Material Capital Partners	123806680955	2026-12-16	20621951355
 CMC Homes	123468622670	2026-12-14	20622672555
 Saussy Burbank	123808230702	2026-12-16	22270950982
 Northway Homes	123807983995	2026-12-16	29285186464
+Lock 7 Development	123888497932	2026-12-17	29862442061
 Sutton Capital LLC	123819730245	2026-12-16	29955999753
 Wickenden Partners	123807983995	2026-12-16	30627231373
 Ascot Homes	123746957669	2026-12-16	33759721627
 Woodland Homes	123757760005	2026-12-16	35655355152
 SOUTHERN IMPRESSION HOMES	123737712233	2026-12-15	35907423085
 SOUTHERN IMPRESSION HOMES	123821063082	2026-12-17	35907423085
+Judd Builders	123889307038	2026-12-17	42501060609
 JK Equities	123737712233	2026-12-15	44395542278
 JK Equities	123821063082	2026-12-17	44395542278
 The Cape Companies	123737712233	2026-12-15	44398484906
@@ -207,6 +211,7 @@ HDI	123731520319	2026-12-15	50113555871
 Executive Construction Homes	123447713069	2026-12-14	53509263397
 Executive Construction Homes	123604338562	2026-12-14	53509263397
 Executive Construction Homes	123761378374	2026-12-16	53509263397
+Executive Construction Homes	123889260349	2026-12-17	53509263397
 Option One	123823643420	2026-12-16	53941782843
 River North Real Estate Partners	123602850996	2026-12-14	54348801352
 GEM Venture Partners	123823643420	2026-12-16	57026417563
@@ -221,6 +226,7 @@ Avenue One	123819730245	2026-12-16	60370376830
 Executive Construction Homes	123447713069	2026-12-14	60790990962
 Executive Construction Homes	123604338562	2026-12-14	60790990962
 Executive Construction Homes	123761378374	2026-12-16	60790990962
+Executive Construction Homes	123889260349	2026-12-17	60790990962
 BBE Law	123823643420	2026-12-16	60944228676
 South Creek Construction	123807790507	2026-12-16	62247134311
 SHAIL CONSTRUCTION LLC	123444080166	2026-12-14	62356544840
@@ -228,9 +234,3 @@ Exeter Building Company	123441511855	2026-12-14	62356547696
 Giddens Homes	123682697903	2026-12-15	62640898333
 Giddens Homes	123831097225	2026-12-17	62640898333
 Giddens Homes	123832748716	2026-12-17	62640898333
-Unassigned	123893124370	2026-12-17	Unassigned
-Anchor Loans	123889260349	2026-12-17	17682212985
-Lock 7 Development	123888497932	2026-12-17	29862442061
-Judd Builders	123889307038	2026-12-17	42501060609
-Executive Construction Homes	123889260349	2026-12-17	53509263397
-Executive Construction Homes	123889260349	2026-12-17	60790990962

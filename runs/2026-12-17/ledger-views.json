@@ -1,4 +1,15 @@
 {
+ "GTM gate feedback": {
+  "as_of": "2026-12-17T23:54:29Z",
+  "by_gate": {
+   "timely": {
+    "held": 533,
+    "pass": 266
+   }
+  },
+  "projects": 799,
+  "rules_hash": "e02c41d75028"
+ },
  "Gate Tuning": {
   "as_of": "2026-12-17T23:54:29Z",
   "by_gate": {
@@ -30,21 +41,21 @@
  },
  "Lead gates page": {
   "after": 2,
-  "as_of": "2026-12-17T23:24:51Z",
+  "as_of": "2026-12-17T23:54:29Z",
   "by_gate": {
    "address": {
     "held": 68,
     "pass": 731
    },
    "allocated": {
-    "held": 11
+    "held": 9
    },
    "approval": {
     "pass": 3
    },
    "contact_on_file": {
-    "flag": 449,
-    "pass": 350
+    "flag": 445,
+    "pass": 354
    },
    "enrolled": {},
    "entity_named": {
@@ -60,14 +71,13 @@
     "flag": 3
    },
    "not_financed": {
-    "flag": 90,
+    "flag": 33,
     "held": 399,
-    "pass": 310
+    "pass": 367
    },
    "owner_set": {},
    "paid_lookup": {
-    "flag": 1,
-    "pass": 4
+    "pass": 1
    },
    "project": {
     "flag": 12,
@@ -80,14 +90,14 @@
     "pass": 542
    },
    "timely": {
-    "held": 442,
-    "pass": 357
+    "held": 533,
+    "pass": 266
    }
   },
-  "passed": 17,
+  "passed": 9,
   "projects": 799,
-  "ready": 19,
-  "rules_hash": "7c9c0534394d"
+  "ready": 2,
+  "rules_hash": "e02c41d75028"
  },
  "Signal Radar": {
   "as_of": "2026-12-17T23:54:29Z",

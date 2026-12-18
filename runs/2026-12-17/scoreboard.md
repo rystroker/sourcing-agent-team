@@ -1,7 +1,7 @@
 # Sourcing Scoreboard — 2026-12-17            (previous: 2026-12-16)
 
 ## Blocked / flagged
-Loop follow-up calls and status fields remain the gaps (HubSpot pulls 2026-12-17 data-refresh step 3, 18:5x ET; Loop lateness from runs/2026-12-17/overdue-flags.md). Three biggest logging gaps: (1) Calls vs emails this month: see Activity logged; Michael logged 1 call on 12-15 and 1 on 12-16 against 6 and 10 emails (12-17 so far: 0 calls, 7 emails); Ben 11 calls on 12-15, 5 on 12-16 and 2 on 12-17 against 12, 6 and 2 emails (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 18, Ben 21 of 33 (15 and 20 with no engaged_date; Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps (2+ business days, missing log counts as not done): Michael RiverWILD 8 bd, Ascot Homes 5, Caruso Homes 5, BUILD RALEIGH 4, America Intownhomes 4, South Creek Construction 3; Ben NEW HOME INC LLC 7. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; CB1 retried); meeting outcome blank for Michael. Decision for Ryan: none.
+Loop follow-up calls and status fields remain the gaps (HubSpot pulls 2026-12-17 data-refresh step 3, 19:0x ET; Loop lateness from runs/2026-12-17/overdue-flags.md). Three biggest logging gaps: (1) Calls vs emails this month: see Activity logged; Michael logged 1 call on 12-15 and 1 on 12-16 against 6 and 10 emails (12-17 so far: 0 calls, 7 emails); Ben 11 calls on 12-15, 5 on 12-16 and 2 on 12-17 against 12, 6 and 2 emails (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 18, Ben 21 of 33 (15 and 20 with no engaged_date; Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps (2+ business days, missing log counts as not done): Michael RiverWILD 8 bd, Ascot Homes 5, Caruso Homes 5, BUILD RALEIGH 4, America Intownhomes 4, South Creek Construction 3; Ben NEW HOME INC LLC 7. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; CB1 retried); meeting outcome blank for Michael. Decision for Ryan: none.
 
 **Data gaps found by the pull (generated):**
 - Michael Lipman: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
@@ -73,14 +73,14 @@ Fell behind yesterday: none whose 15-business-day window closed yesterday (the e
 - **Ben Conte**: Callbacks: not on record (property not created yet, or CB1 not pulled) (Ben).
 
 **Split test: cadence loop vs control** (approved by Ryan 2026-11-28, dashboard row B2; queries ARM-E, ARM-C, ARM-R, ARM-M, ARM-D)
-Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned 2026-11-30); 52 builders matched to HubSpot, 25 row(s) not in HubSpot and left out.
+Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned 2026-11-30); 58 builders matched to HubSpot, 25 row(s) not in HubSpot and left out.
 | Arm | builders | touches | logged calls | replied | met | replied or met | Project submissions |
 |---|---|---|---|---|---|---|---|
-| Loop | 25 | 57 | 23 | 4 | 0 | 4 | 1 |
-| Control | 27 | 46 | 19 | 3 | 0 | 3 | 0 |
-Loop adherence: 1 of 25 loop builders have had 6 touches including 3 logged calls inside 15 business days; 25 of them are still inside their 15 business days.
-Call exit condition (logged calls connect below 1 in 20): loop calls spoken 5 of 23 logged = 21.7%, above the exit line.
-**Arm difference: too early to compare: loop 25, control 27 builders; needs 120 in each arm.** Counts only; nothing is concluded from them.
+| Loop | 29 | 60 | 25 | 4 | 0 | 4 | 1 |
+| Control | 29 | 46 | 19 | 3 | 0 | 3 | 0 |
+Loop adherence: 1 of 29 loop builders have had 6 touches including 3 logged calls inside 15 business days; 29 of them are still inside their 15 business days.
+Call exit condition (logged calls connect below 1 in 20): loop calls spoken 5 of 25 logged = 20.0%, above the exit line.
+**Arm difference: too early to compare: loop 29, control 29 builders; needs 120 in each arm.** Counts only; nothing is concluded from them.
 
 ## Activity logged
 | Rep | calls yesterday | emails yesterday | meetings yesterday | flag |
@@ -130,7 +130,7 @@ Unlogged-activity flags:
 - Capital Review: HubSpot shows 0 deals entering Capital Review in 2026-01, 2026-02, 2026-05 (D1); whether that is true or an unlogged stage is for Gavin O'Hara's team to confirm.
 - Engaged list contains non-builders (Google, BBE Law, Roofstock, Asteris Lending and others sit at lifecycle Engaged under the reps' ownership); the Engaged counts include them (X7).
 - CB1 callbacks: callback_date / call_outcome not on COMPANY (error re-confirmed 2026-12-17)
-- ARM-M empty for the 57 arm ids: no meetings yet; ARM-D has 1 New Submission (Kinger_Alderwood_CLT)
+- ARM-M empty for the 63 arm ids: no meetings yet; ARM-D has 1 New Submission (Kinger_Alderwood_CLT)
 
 ## Queries
 Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw results are in `runs/2026-12-17/scoreboard-raw/<ID>[_mike|_ben].tsv`; the first two lines of every raw file hold the exact SQL that ran and HubSpot's row footer.
@@ -196,7 +196,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-2026-12-17 18:5x ET data-refresh step 3 (build 18:54 ET): every query in scoreboard-queries.md re-run live and compared with the saved files. Full re-pull: D1-D8, G1, G2, X1-X6 (X7 by its 37 rows, unchanged), ARM-E/C/R/M/D with the 60-id list (row counts 65/44/19/0/1 equal, tail ids present). Tails from 2026-12-14: E1, E2, E3, C1, C2, C3, M1, K1, K2 (both reps), G2d from 12-07; B1/B4 tails from 12-10 with all company ids already in the saved sets. Pre-window B2/B3/B5 sets verified by HubSpot's live totals (Ben B2 421, B3 446, B5a 382, B5b 37; Michael B2 131, B3a 206, B3b 412, B5 13), not re-copied row by row; B3c/B3d/B5c/B5d/V2/V5 not re-pulled (window-pinned, WSTART unchanged, candidate set unchanged). Changes found vs the 18:0x refresh: Michael E3 week 12-14 incoming emails 34 to 36; Michael M1 future-dated meetings moved (12-18 had 2, now 0; 12-22, 2027-01-08 and 2027-01-15 now 1 each); D4 TSG row unchanged in content. Everything else identical (D3 Capital Review 12-17: Banner_Ridgeville_CHS and TSGResidential_DavidsonCarwash_CLT). Spot checks: Capital Review this month 6 (D1 live = D3 rows dated 2026-12) and Michael's 12-16 sent emails 10 / Ben's 12-15 calls 11 (E1/C1 live = screen). Builder enforces raw rows = footer counts. CB1: callback_date, call_outcome and cadence_arm still do not exist on COMPANY (HubSpot error re-confirmed; saved as not on record). Layout unchanged.
+2026-12-17 19:0x ET data-refresh step 3 (scoreboard agent): queries in scoreboard-queries.md re-run live and compared with the saved files. Full re-pull: D1-D8, G1, G2, X1-X7, C3 (both reps), CB1, and ARM-E/C/R/M/D with the 63-id list (3 arm ids added from the 12-17 cadence-arms.csv: 62906387557, 35140590456, 62907190587; rows 65/44/19/0/1, activity ids identical to the earlier pull). Tails from 2026-12-14: E1, E2, E3, C1, C2, M1, K1, K2 (both reps), G2d checked against live; B1 live LIMIT 1 footer totals (Michael 86, Ben 93) and B4 full pull (10 and 24 ids) identical to saved; engagement RWh/MWf footers (34, 6) unchanged, EM December re-read live (Michael 36 to 38, Ben 31 to 32). Pre-window B2/B3/B5 and V2/V5 not re-pulled (window-pinned, WSTART unchanged, candidate set unchanged). Changes found vs the 18:5x ET refresh: only EM December and the future-dated M1 rows; every other number is identical. Spot checks: Capital Review this month 6 (D1 live equals D3 rows dated 2026-12) and Michael's 12-16 sent emails 10, Ben's 12-15 calls 11 (E1/C1 live equal the screen). Builder enforces raw rows = footer counts. CB1: callback_date, call_outcome and cadence_arm still do not exist on COMPANY (HubSpot error; saved as not on record). Layout unchanged.
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-19.
@@ -233,4 +233,4 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 7 (D2).
 
-_Generated 2026-12-17T18:54:46-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-17T19:09:07-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
