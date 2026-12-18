@@ -20,5 +20,50 @@
   "submissions": 3,
   "guard": "a submission scores when it enters New Submission; it drops if the deal goes Lost/Dead or HOLD before it reaches Capital Review",
   "approved": "Ryan, 2026-12-14: \"think of this as a video game scoreboard, Incentivizing each rep to out do the other\"; after the 12-persona panel (median 1/3/3/6, 10 of 12 asked for the Capital Review guard), Ryan picked \"e\"; Ryan, 2026-12-15: \"Remove Capital Review and LOI as a counted stage for points - this is a top of funnel focus\""
+ },
+ "q1_2027": {
+  "source": "Justin's 2027 budget model, Sourcing and Funnel tabs, Q1-27 (20 deals sourced a month)",
+  "submissions_per_rep_per_month": 10,
+  "submissions_per_rep_per_week": {
+   "2027-01": [
+    3,
+    3,
+    2,
+    2
+   ],
+   "2027-02": [
+    3,
+    3,
+    2,
+    2
+   ],
+   "2027-03": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "engaged_per_rep_per_week": {
+   "2027-01": 15,
+   "2027-02": 15,
+   "2027-03": 12
+  },
+  "engaged_per_rep_per_month": 60,
+  "engaged_to_submission_rate": 0.168,
+  "team_per_month": {
+   "engaged": 120,
+   "submissions": 20
+  },
+  "team_q1": {
+   "engaged": 360,
+   "submissions": 60
+  },
+  "callable_leads_needed_per_month": {
+   "at_20.9pct_engagement": 574,
+   "at_33pct_engagement": 364
+  },
+  "approved": "Ryan, 2026-12-18: \"then we need to stick with A - and that needs to be clear to Trevor and Keenan how many leads we need\" (A = Justin's model, 10 submissions a month per rep)"
  }
 }
