@@ -1,0 +1,64 @@
+diff --git a/scripts/make_app.py b/scripts/make_app.py
+index fb4aed0c..7a586ac4 100644
+--- a/scripts/make_app.py
++++ b/scripts/make_app.py
+@@ -180,8 +180,8 @@ document.addEventListener("click",ev=>{const a=ev.target.closest(".appbar nav a"
+ /* Ryan, 2026-12-06: "I want the top section to be the same size for both tabs so that when I toggle, the grey section below
+    starts at the same place, no matter the size of the window". Allocation and Call Sheets headers take the taller natural
+    height of the two, re-measured on resize, on a tab switch and whenever a header's content changes. */
+-const HEADS=(()=>{const ids=["allocation"];/* 2026-12-18 (Ryan): Call Sheets keeps its own one-row band; only Allocation is measured */let busy=false,t=0;
+-function measure(){if(busy)return;busy=true;const H=ids.map(k=>document.querySelector("#m-"+k+" .mhead")).filter(Boolean);if(H.length<1){busy=false;return}
++const HEADS=(()=>{const ids=["allocation","call-sheets"];let busy=false,t=0;
++function measure(){if(busy)return;busy=true;const H=ids.map(k=>document.querySelector("#m-"+k+" .mhead")).filter(Boolean);if(H.length<2){busy=false;return}
+ const vis=document.querySelector(".module:not([hidden])"),w=vis?vis.getBoundingClientRect().width:innerWidth;
+ const hs=H.map(h=>{const m=h.closest(".module"),was=m.hidden;if(was){m.hidden=false;m.style.cssText+=";position:absolute;visibility:hidden;left:0;top:0;box-sizing:border-box;width:"+w+"px"}
+ h.style.minHeight="";const v=h.getBoundingClientRect().height;if(was){m.hidden=true;m.style.position=m.style.visibility=m.style.left=m.style.top=m.style.width=m.style.boxSizing=""}return v});
+@@ -286,6 +286,13 @@ CS_CSS = """
+ #m-call-sheets .mhead .rs-num{flex-direction:row!important;align-items:baseline;gap:8px}#m-call-sheets .mhead .rs-num .rs-n b{font-size:20px}#m-call-sheets .mhead .rs-num .rs-l,#m-call-sheets .mhead .rs-num .rs-lt{font-size:13px}
+ @media (max-width:900px){#m-call-sheets .mhead{flex-wrap:wrap}#m-call-sheets .mhead:has(.ltl-key) .mh-l{margin-left:0}#m-call-sheets .mhead .mh-rc{flex-wrap:wrap}#m-call-sheets .mhead .mh-r .meter{order:2}#m-call-sheets .mhead:has(.ltl-key) .mh-l{order:3}
+ #m-call-sheets .mhead .swb,#m-call-sheets .mhead .mh-r .rfb{min-height:44px}#m-call-sheets .mhead .mh-r .fresh .rf-msg{white-space:normal}}#m-call-sheets .swb{background:none;cursor:pointer}#m-call-sheets .sw{display:inline-flex}
++/* Ryan, 2026-12-18 ("a"): Allocation's band is one row too, the same height as Call Sheets, so the grey area starts at the same y on both tabs: [date · HubSpot as of] ... [Key] [Ben n of 25 · late] [Mike ...] */
++#m-allocation .mhead.mh-al{flex-wrap:nowrap;align-items:center;gap:8px 14px;padding-top:5px;padding-bottom:5px;margin-bottom:12px}
++#m-allocation .mh-al .mh-l{flex:1 1 auto;min-width:0}#m-allocation .mh-al .mh-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++#m-allocation .mh-al .mh-r{margin-left:auto;flex:0 0 auto;flex-wrap:nowrap}#m-allocation .mhead.mh-al .mh-r .bar{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 14px}
++#m-allocation .mh-al .bar .rs{gap:18px;align-items:center}#m-allocation .mh-al .rs-big{flex-direction:row;align-items:baseline;gap:8px}
++#m-allocation .mh-al .rs-num .rs-n b{font-size:20px}#m-allocation .mh-al .rs-num .rs-n{font-size:14px}#m-allocation .mh-al .rs-num .rs-sub{min-height:0;font-size:13px}#m-allocation .mh-al .rs-sub:empty{display:none}
++@media (max-width:900px){#m-allocation .mhead.mh-al{flex-wrap:wrap}#m-allocation .mh-al .mh-l{flex:1 0 100%}#m-allocation .mh-al .mh-sub{white-space:normal}#m-allocation .mh-al .mh-r{margin-left:0;flex-wrap:wrap;justify-content:flex-start}#m-allocation .mhead.mh-al .mh-r,#m-allocation .mhead.mh-al .mh-r .bar{max-width:100%;min-width:0}#m-allocation .mhead.mh-al .bar .rs{gap:8px 16px;flex:1 0 100%;flex-wrap:wrap;min-width:0}}
+ """
+ 
+ AL_CSS = """
+diff --git a/scripts/make_launch_sheets.py b/scripts/make_launch_sheets.py
+index 6332e5be..f052e9bf 100644
+--- a/scripts/make_launch_sheets.py
++++ b/scripts/make_launch_sheets.py
+@@ -754,6 +754,13 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call
+ .rs-num{display:flex!important;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}.rs-num .rs-n{font:400 16px var(--k-f-body);color:var(--k-text-2)}
+ .rs-num .rs-n b{font:700 28px/1.1 var(--k-f-num);color:var(--k-text)}.rs-num .rs-sub{font:600 13px var(--k-f-body);color:var(--k-text-2);min-height:1.3em}.rs-num .rs-lt{color:#C0392B}
+ @media (prefers-color-scheme:dark){.rs-num .rs-lt{color:var(--k-bad)}}
++/* Ryan, 2026-12-18 ("a"): the band is one row, as on Call Sheets: the per-rep breakdown moves behind a "Key" button (popover), the same look and behavior as the Call Sheets Key */
++.ky-wrap{position:relative;display:block}.kybtn{font:600 13px var(--k-f-body);color:var(--k-action,#0062C4);background:var(--k-surface,#fff);border:1px solid var(--k-border-2,#C4C9D2);border-radius:var(--k-r-md,8px);min-height:30px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
++.kybtn:hover,.kybtn[aria-expanded="true"]{background:var(--k-surface-2,#F2F4F7)}.kybtn:focus-visible{outline:2px solid var(--accent,#0062C4);outline-offset:2px}
++.kybtn i{width:9px;height:9px;border-radius:50%;box-sizing:border-box;background:#A6DCC0;border:1.5px solid #2E8B5E}
++.ky-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:max-content;max-width:min(360px,92vw);background:var(--k-surface,#fff);border:1px solid var(--k-border-2,#C4C9D2);border-radius:var(--k-r-md,8px);box-shadow:0 8px 24px rgba(17,19,23,.16);padding:12px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;font:400 13px var(--k-f-body);color:var(--k-text-2,#475467)}
++.ky-pop[hidden]{display:none}.ky-pop span{white-space:normal}
++@media (max-width:700px){.kybtn{min-height:44px}.ky-wrap{position:static}.mhead:has(.ky-pop){position:relative}.ky-wrap>.ky-pop{left:12px;right:12px;width:auto;max-width:none;top:calc(100% - 6px)}}
+ .k-chip[data-tone=ok],.k-chip[data-tone=warn]{background:var(--k-neutral-soft);color:var(--k-neutral)}.k-chip[data-tone=ok]::before,.k-chip[data-tone=warn]::before{display:none}
+ .k-sb1{background:#8A91A0}.k-sb2{background:#7A8191}.k-sb3{background:#6A7182}.k-sb4{background:#5E6575}.k-sb5{background:#3B4150}
+ .k-hl{border-left-color:var(--k-border);color:var(--k-text)}.k-hl .k-hlbig .k-hlu{background:var(--k-neutral);color:var(--k-surface)}
+@@ -918,8 +925,14 @@ const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?
+ const tip=`${w}: ${inR} in the Rough${late?` (${late} late)`:""}, ${add} just allocated, ${lk} waiting on a check, ${open} open${sug?` (${sug} suggested, not yet picked)`:""}, ${eng} engaged this week`;
+ /* 4-color palette (Ryan, 2026-12-15, "a" on the Allocation mock): the dots become numbers, as on the Call Sheets; red only for late */
+ const sub=[late?`<b class="rs-lt">${late} late</b>`:"",sug?`${sug} suggested`:"",lk?`${lk} waiting on a check`:""].filter(Boolean).join(" · ");
+-return `<div class="rs-big rs-num" role="img" aria-label="${tip}" title="${tip}">${Kit.rep(w)}<span class="rs-n"><b>${used}</b> of ${CAP}</span><span class="rs-sub">${sub}</span></div>`}
+-function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>`;   /* the refill pause is on the GTM Strategist tab (Ryan, 2026-12-06) */
++KEYTIP[w]=tip;return `<div class="rs-big rs-num" role="img" aria-label="${tip}" title="${tip}">${Kit.rep(w)}<span class="rs-n"><b>${used}</b> of ${CAP}</span><span class="rs-sub">${late?`<b class="rs-lt">${late} late</b>`:""}</span></div>`}
++const KEYTIP={};let keyOpen=false;
++/* Ryan, 2026-12-18: one-row band. The breakdown per rep (the same sentence the meter always carried on hover) sits behind "Key"; Enter/Esc/outside click as on Call Sheets */
++function bar(){const B=document.getElementById("bar"),rs=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>`;
++B.innerHTML=`<div class="ky-wrap"><button type="button" class="kybtn" id="ky-btn" aria-expanded="${keyOpen}" aria-controls="ky-pop" title="What the counts mean"><i></i>Key</button><div class="ky-pop" id="ky-pop" aria-label="Rough counts key"${keyOpen?"":" hidden"}>${["Ben","Mike"].map(w=>`<span>${e(KEYTIP[w])}</span>`).join("")}</div></div>${rs}`;
++const kb=document.getElementById("ky-btn"),kp=document.getElementById("ky-pop");kb.onclick=()=>{keyOpen=kp.hidden;kp.hidden=!keyOpen;kb.setAttribute("aria-expanded",String(keyOpen))};
++if(!window.__kyWired){window.__kyWired=1;const shut=back=>{keyOpen=false;const p=document.getElementById("ky-pop"),b=document.getElementById("ky-btn");if(p)p.hidden=true;if(b){b.setAttribute("aria-expanded","false");if(back)b.focus()}};
++document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&keyOpen)shut(true)});document.addEventListener("click",ev=>{const w=document.querySelector(".ky-wrap");if(keyOpen&&w&&!w.contains(ev.target))shut(false)})}   /* the refill pause is on the GTM Strategist tab (Ryan, 2026-12-06) */
+ const c2=document.getElementById("clear2");if(c2){c2.textContent=armed?"Click again to clear":"Clear all choices";c2.onclick=clearAll}
+ 
+ (document.getElementById("out")||{}).value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
