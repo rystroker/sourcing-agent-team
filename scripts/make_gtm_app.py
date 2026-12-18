@@ -777,7 +777,7 @@ def asof_label(ts):
 ML_LABEL = {"lead_id": "Lead ID", "source": "Source", "source_id": "Source ID", "market_id": "Market record ID", "builder": "Builder", "builder_id": "Builder ID",
             "project": "Project", "site_code": "Site code", "market": "Market", "county": "County", "address": "Address",
             "address_note": "Address note", "lat": "Lat", "lon": "Lon", "lots": "Lots", "stage": "Stage",
-            "stage_on_source": "Stage (source wording)", "filed": "Filed", "furthest_gate": "Furthest gate", "status": "Status",
+            "stage_on_source": "Stage (source wording)", "market_stage": "Keenan's stage", "filed": "Filed", "furthest_gate": "Furthest gate", "status": "Status",
             "held_reason": "Why held", "held_detail": "Why held (gate's words)", "rep": "Rep", "loan_check": "Loan check",
             "loan_source": "Loan check source", "loan_checked_on": "Loan checked on", "loan_note": "Loan note",
             "elementix": "Elementix research", "web": "Web research", "hubspot_company_id": "HubSpot company ID"}

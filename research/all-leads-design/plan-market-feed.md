@@ -38,3 +38,18 @@ Elementix, web ────► research files ───────────�
 
 Out of scope (unchanged): gate rules; the Call List and gate engine keep their current inputs; a database; Keenan's direct feed.
 Watch item: files in git are fine at 8,324 records; revisit a database when the audit logs pass about 50 MB.
+
+## Status, 2026-12-18 (after Ryan's "go", then "a" on the switch)
+
+| # | Chunk | Status |
+|---|---|---|
+| 1 | Column owners + schema files | Done: `schemas/master_leads.schema.json` (one owner per column), `schemas/market_data.schema.json`; both `--check` commands read them |
+| 2 | Fresh pull with door checks | Done: `scripts/pull_workbook.py` -> `data/workbook/2026-12-18/`; equals the live tabs |
+| 3 | Finish Market Data | Done: 8,325 records, 136 columns, built from the stored copy; cause on every audit row |
+| 4 | Link + exceptions | Done: `market-links.csv` (906 of 906), `exceptions.csv` (3 land leads, each linked to the newest of 2-4 parcels) |
+| 5 | Shadow run | Done: `shadow-diff.csv`. Ryan chose A: plain facts from Market Data; our Stage and Site code kept; Keenan's stage added beside ours |
+| 6 | Switch | Done: `data/master-leads/settings.json` market_columns_from = market-data. Rule: Market Data's value when it has one, else ours (nothing lost). Guard: refuses a Market Data table older than the workbook copy |
+| 7 | Generated dictionaries | Done: `data-dictionary.md` (Master Leads), `market-data-dictionary.md` |
+| 8 | Refresh wiring | With the main trunk: pull_workbook (when the workbook changed) -> market_data.py -> master_leads.py -> make_app |
+
+Deviation from the plan: the link is stored in its own file (`market-links.csv`), not as a column of `ids.csv`.

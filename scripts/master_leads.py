@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(ROOT, "data", "master-leads")
 COLS = ["lead_id", "source", "source_id", "market_id", "builder", "builder_id", "project", "site_code", "market", "county", "address",
-        "address_note", "lat", "lon", "lots", "stage", "stage_on_source", "filed", "furthest_gate", "status", "held_reason",
+        "address_note", "lat", "lon", "lots", "stage", "stage_on_source", "market_stage", "filed", "furthest_gate", "status", "held_reason",
         "held_detail", "rep", "loan_check", "loan_source", "loan_checked_on", "loan_note", "elementix", "web", "hubspot_company_id"]
 CHANGE_COLS = ["recorded_at", "date", "lead_id", "field", "old", "new", "by", "cause"]
 # the ledger's gates in the order the engine runs them; names as on the Lead gates page, no numbers
@@ -166,6 +166,7 @@ def merge_same_site(rows):
         for c, v in lose.items():
             if not m.get(c):
                 m[c] = v
+        m["_primary"] = win.get("_primary") or win["source_id"]   # the row that was kept: its filing is the lead's market record
         m["source_id"] = "; ".join(dict.fromkeys(a["source_id"].split("; ") + r["source_id"].split("; ")))
         m["source"] = " + ".join(dict.fromkeys(p for s in (a["source"], r["source"]) for p in s.split(" + ") if p))
         out[at[k]] = m
@@ -198,8 +199,10 @@ def assign_ids(rows, ids):
 # Market columns: what the project is. Owned by the Market Data table (data/market-data/market.csv); everything else on a
 # lead (is it a lead, where it stands, what we learned) is owned by the Lead Ledger, the gate run, HubSpot and the research
 # files. Master Leads column -> Market Data column.
-MARKET_COLS = {"project": "project", "site_code": "site_code", "market": "metro", "county": "county", "address": "address",
-               "lat": "lat", "lon": "lon", "lots": "lots", "stage": "stage", "stage_on_source": "stage_on_source", "filed": "stage_date"}
+# Ryan, 2026-12-18 ("a"): the plain facts come from Market Data; Stage and Site code stay ours (our own reading and our own
+# codes), with Keenan's stage beside ours as market_stage.
+MARKET_COLS = {"project": "project", "market": "metro", "county": "county", "address": "address", "lat": "lat", "lon": "lon",
+               "lots": "lots", "filed": "stage_date"}
 ROUTES = ("signal-explorer", "market-data")
 
 
@@ -231,6 +234,12 @@ def link_market(rows, market, stored, date):
                             "kind": "several parcels share this name", "detail": old["how"] + ": " + old["market_id"]})
             continue
         m, how = found.get(i, ""), "matched by id or site + builder"
+        parts = [s for s in r["source_id"].split("; ") if s]
+        if len(parts) > 1:   # two source rows folded into one lead: the record of the row that was kept (the filing that makes it a lead)
+            first = [s for s in (r.get("_primary") or "").split("; ") if s] + parts
+            c = [x for x in (MD.coverage(market, [dict(r, source_id=s)]).get(i, "") for s in dict.fromkeys(first)) if x]
+            if c:
+                m = c[0]
         if not m:
             c = by_bp.get(((r["builder"] or "").strip().lower(), MD.slug(r["project"])), [])
             if len(c) > 1:   # several land parcels under one name: the newest deed stands for the lead; all are named
@@ -247,16 +256,19 @@ def link_market(rows, market, stored, date):
 
 
 def apply_market(rows, links, market):
-    """Overwrite each linked lead's market columns with its Market Data record's values. An unlinked lead keeps the name the
-    ledger gives it and has no other market value."""
+    """Set each linked lead's market columns from its Market Data record: the record's value when it has one, else the
+    value we already hold (a lot count or location our own research found is never lost). market_stage = Keenan's stage."""
     M = {r["market_id"]: r for r in market}
     for r in rows:
-        m = M.get((links.get(r["lead_id"]) or {}).get("market_id", ""))
+        m = M.get((links.get(r["lead_id"]) or {}).get("market_id", "")) or {}
         for k, mk in MARKET_COLS.items():
-            if m is not None:
-                r[k] = m.get(mk, "") or (r[k] if k == "project" else "")
-            elif k != "project":
-                r[k] = ""
+            v = m.get(mk, "")
+            if k == "filed" and not re.match(r"\d{4}-\d{2}(-\d{2})?$", v):   # Keenan sometimes writes words here ("Land purchase 2/26"): not a date
+                v = ""
+            if k in ("lots", "lat", "lon") and not re.match(r"-?\d+(\.\d+)?$", v):
+                v = ""
+            r[k] = v or r.get(k, "")
+        r["market_stage"] = m.get("stage", "")
     return rows
 
 
@@ -396,6 +408,11 @@ def build(date, ids=None, route=None, home=None):
     else:
         for r in rows:
             r["market_id"] = ""
+    M = {r["market_id"]: r for r in market}
+    for r in rows:
+        r.pop("_primary", None)
+    for r in rows:   # Keenan's stage beside ours, whichever route the plain facts take
+        r["market_stage"] = (M.get(r.get("market_id", "")) or {}).get("stage", "")
     meta["market_columns_from"] = route
     return rows, meta
 
@@ -513,14 +530,75 @@ def check(date, home=HOME):
     sb = [(r["site_code"], r["builder_id"] or r["builder"].lower()) for r in stored if r["site_code"] and (r["builder_id"] or r["builder"])]
     if len(set(sb)) != len(sb):
         bad.append("two leads share a site code + builder")
-    if any(r["loan_check"] not in LOAN_VALUES for r in stored):
-        bad.append("a loan_check value is not on the list")
+    bad += schema_problems(stored)
     if len(stored) + meta["merged_same_site"] != meta["ledger_leads"]:
         bad.append(f"leads.csv has {len(stored)} leads + {meta['merged_same_site']} folded, the Project Ledger {meta['ledger_leads']}")
     n = len([c for c in diff(stored, rows, date, "")])
     if n:
         bad.append(f"leads.csv is behind the files it is built from: {n} differences (run master_leads.py --date {date})")
     return bad
+
+
+SCHEMA = os.path.join(ROOT, "schemas", "master_leads.schema.json")
+
+
+def schema_problems(rows, schema=None):
+    """Problems against schemas/master_leads.schema.json: a column the schema lacks or the table lacks, a value off a
+    column's list, a date or number that is not one."""
+    S = schema or json.load(open(SCHEMA, encoding="utf-8"))
+    names = [c["name"] for c in S["columns"]]
+    bad = []
+    if names != COLS:
+        bad.append("schema columns differ from the table's: " + ", ".join(sorted(set(names) ^ set(COLS)) or ["order"]))
+    for c in S["columns"]:
+        vals = [r.get(c["name"], "") for r in rows if r.get(c["name"], "") != ""]
+        if not c.get("owner"):
+            bad.append(f"{c['name']}: no owner")
+        if c.get("allowed"):
+            off = sorted({v for v in vals if v not in c["allowed"]})
+            if off:
+                bad.append(f"{c['name']}: value not on the list: {off[0]!r}" + (f" (+{len(off) - 1} more)" if len(off) > 1 else ""))
+        if c["type"] == "date":
+            off = [v for v in vals if not re.match(r"\d{4}-\d{2}(-\d{2})?$", v)]
+            if off:
+                bad.append(f"{c['name']}: {len(off)} values are not dates (e.g. {off[0]!r})")
+        if c["type"] == "number":
+            off = [v for v in vals if not re.match(r"-?\d+(\.\d+)?$", v)]
+            if off:
+                bad.append(f"{c['name']}: {len(off)} values are not numbers (e.g. {off[0]!r})")
+    return bad
+
+
+def dictionary(home=HOME, out=None):
+    """Write the data dictionary from the schema and the stored table: per column its owner, source, fill count and options."""
+    import collections
+    S = json.load(open(SCHEMA, encoding="utf-8"))
+    rows = _read(os.path.join(home, "leads.csv"))
+    meta = json.load(open(os.path.join(home, "meta.json"), encoding="utf-8"))
+    n = len(rows)
+    L = lambda i: (chr(65 + i) if i < 26 else "A" + chr(65 + i - 26))
+    o = ["# Master Leads table: data dictionary\n\n",
+         f"Generated by `scripts/master_leads.py --dictionary` from `schemas/master_leads.schema.json` and `data/master-leads/leads.csv`: "
+         f"**{n} leads, {len(S['columns'])} columns**, key `lead_id`. Blank = not on record / not run.\n\n",
+         f"Ledger as of {meta.get('ledger_as_of')} · rules {meta.get('rules_hash')} · market columns from {meta.get('market_columns_from')} "
+         f"(Keenan's workbook as of {meta.get('market_workbook_edit')}) · {meta.get('ledger_leads')} ledger rows, {meta.get('merged_same_site')} folded.\n\n",
+         "| Col | Column | Owner | Filled |\n|---|---|---|---|\n"]
+    fill = lambda c: sum(1 for r in rows if r.get(c))
+    for i, c in enumerate(S["columns"]):
+        o.append(f"| {L(i)} | {c['label']} (`{c['name']}`) | {c['owner']} | {fill(c['name'])} |\n")
+    o.append("\n---\n\n")
+    for i, c in enumerate(S["columns"]):
+        k = collections.Counter(r.get(c["name"], "") or "(blank)" for r in rows)
+        o.append(f"## {L(i)}. {c['label']} (`{c['name']}`)\n**Owner:** {c['owner']}\n\n**Source:** {c['source']}\n\n**Filled:** {fill(c['name'])} of {n}\n\n")
+        if c.get("allowed") or len(k) <= 20:
+            order = (c.get("allowed") or []) + [v for v, _ in k.most_common() if v not in (c.get("allowed") or [])]
+            o.append("| Option | Leads |\n|---|---|\n" + "".join(f"| {v} | {k[v]} |\n" for v in order if k[v]) + "\n")
+        else:
+            ex = next((r[c["name"]] for r in rows if r.get(c["name"])), "")
+            o.append(f"**Example:** `{ex[:110]}`\n\n")
+    out = out or os.path.join(ROOT, "research", "all-leads-design", "data-dictionary.md")
+    open(out, "w", encoding="utf-8").write("".join(o))
+    return out
 
 
 def shadow(date, home=HOME):
@@ -608,6 +686,24 @@ def self_test():
                                           ("unsure", 0.6, ""), ("no data", 0.5, ""), ("no entity", 0.5, ""), ("no", 0.5, ""), ("", 0.5, ""))] == \
         ["Clear", "Loan in place", "Loan intel", "Unclear", "No mortgage records", "No data", "Not run", "Not run"]
     ok += 1
+    mk = [{"market_id": "S-1|Acme|Oak", "record_type": "Project", "project": "Oak Hill", "metro": "Raleigh", "county": "Wake", "address": "", "lat": "35.1", "lon": "-78.6",
+           "lots": "40", "stage": "Building", "stage_date": "2026-03-01", "builder": "Acme", "site_code": "S-1"}]
+    rows = [{"lead_id": "L-000001", "project": "OAK HILL", "market": "Raleigh", "county": "", "address": "12 Oak St", "lat": "", "lon": "", "lots": "38", "filed": "",
+             "stage": "Plat recorded", "site_code": "NL-1"},
+            {"lead_id": "L-000002", "project": "Pine", "market": "", "county": "", "address": "", "lat": "", "lon": "", "lots": "7", "filed": "", "stage": "Plan filed", "site_code": ""}]
+    apply_market(rows, {"L-000001": {"market_id": "S-1|Acme|Oak"}}, mk)
+    a, b = rows
+    assert (a["project"], a["county"], a["lots"], a["filed"], a["lat"]) == ("Oak Hill", "Wake", "40", "2026-03-01", "35.1")   # Market Data's value where it has one
+    assert a["address"] == "12 Oak St" and a["stage"] == "Plat recorded" and a["site_code"] == "NL-1" and a["market_stage"] == "Building"   # ours kept; Keenan's stage beside it
+    assert b["lots"] == "7" and b["project"] == "Pine" and b["market_stage"] == ""   # no record: nothing lost, nothing invented
+    ok += 1
+    S = {"columns": [{"name": c, "label": c, "owner": "x", "source": "", "type": "date" if c == "filed" else "text",
+                      **({"allowed": LOAN_VALUES} if c == "loan_check" else {})} for c in COLS]}
+    assert schema_problems([{"lead_id": "L-000001", "filed": "2026-03-01", "loan_check": "Clear"}], S) == []
+    sp = schema_problems([{"lead_id": "L-000001", "filed": "next spring", "loan_check": "fine"}], dict(S, columns=S["columns"][:-1]))
+    assert any("schema columns differ" in m for m in sp) and any("not dates" in m for m in sp) and any("not on the list" in m for m in sp), sp
+    assert schema_problems(_read(os.path.join(HOME, "leads.csv"))[:0]) == [], "the schema file and COLS agree"
+    ok += 1
     print(f"master_leads --test: {ok} passed")
     return 0
 
@@ -618,9 +714,13 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--shadow", action="store_true", help="list what the switch to the Market Data table would change; write nothing else")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--dictionary", action="store_true", help="write the data dictionary from the schema and the stored table")
     a = ap.parse_args()
     if a.test:
         return self_test()
+    if a.dictionary:
+        print("master_leads --dictionary: " + os.path.relpath(dictionary(), ROOT))
+        return 0
     if a.shadow:
         import collections
         out, n = shadow(a.date)

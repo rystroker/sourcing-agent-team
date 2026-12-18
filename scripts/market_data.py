@@ -338,6 +338,10 @@ def check(date, home=HOME):
     want = meta["tab_rows"]["Projects & land"]
     got = sum(1 for r in stored if r["source_tab"] == "Projects & land")
     cols = set(stored[0]) if stored else set()
+    if os.path.exists(SCHEMA) and [c["name"] for c in json.load(open(SCHEMA, encoding="utf-8"))["columns"]] != COLS:
+        bad.append("schemas/market_data.schema.json is behind the table's columns (run market_data.py --dictionary)")
+    if stored and any(r["stage"] and r["stage"] not in ML.STAGES for r in stored):
+        bad.append("a stage value is not one of the 8 stage words")
     for name, have in (("Projects & land", set(I["P"][0]) if I["P"] else set()),):
         gone = sorted(c for c in have if c not in cols and c not in ("stage", "entered_stage_on", "builder_type", "excluded"))
         if gone:
@@ -348,8 +352,85 @@ def check(date, home=HOME):
     if n:
         bad.append(f"market.csv is behind the workbook copy: {n} differences (run market_data.py --date {date})")
     leads = _read(os.path.join(ML.HOME, "leads.csv"))
-    miss = [i for i, m in coverage(stored, leads).items() if not m]
+    have = {r["market_id"] for r in stored}
+    if leads and "market_id" in leads[0]:   # the link Master Leads stored, not a fresh match by name
+        miss = [l["lead_id"] for l in leads if l["market_id"] not in have]
+        if miss:
+            bad.append(f"{len(miss)} Master Leads rows point at a market_id that is not in market.csv")
+    else:
+        miss = [i for i, m in coverage(stored, leads).items() if not m]
     return bad, {"records": len(stored), "leads": len(leads), "leads_found": len(leads) - len(miss), "leads_not_found": miss}
+
+
+SCHEMA = os.path.join(ROOT, "schemas", "market_data.schema.json")
+OURS = {"market_id": "the record's id: site code + builder + project, a land parcel's county + parcel number, or Keenan's lead_id",
+        "record_type": "Project, Land or Lead filing", "source_tab": "the tab(s) of Keenan's workbook the record came from",
+        "stage": "Keenan's stage and dated filings, in the 8 stage words", "stage_on_source": "Keenan's own stage wording",
+        "stage_date": "entered_stage_on (Projects & land) or signal_date (lead tabs)", "stage_date_basis": "which of the two, or Keenan's signal_date_basis",
+        "metro": "Keenan's metro; for a lead filing, the metro of its county", "source_record": "Keenan's `source` column on a lead tab",
+        "on_consolidated": "yes when the consolidated projects list has a row for this record"}
+
+
+def column_origin(c):
+    """Where a market.csv column comes from: (tab(s) of Keenan's workbook or 'this table', Keenan's column name)."""
+    if c in OURS:
+        return "this table (derived)", OURS[c]
+    if c.startswith("builders_"):
+        return "Builders", c[len("builders_"):]
+    if c in ("builder_type", "builder_excluded"):
+        return "Builders", {"builder_excluded": "excluded"}.get(c, c)
+    if c in CONS_COLS:
+        return "consolidated projects list", c
+    if c in LEAD_EXTRA or c in ("jurisdiction", "builder_confidence", "builder_basis", "target_fit", "first_filed", "plan_filed_on", "plan_approved_on",
+                                "builder_land_date", "elementix_url"):
+        return "held leads / just new project leads", c
+    if c in ("plat_review_on", "plat_recorded_on", "lots", "address", "county", "project", "builder"):
+        return "Projects & land / lead tabs", "site_address on a lead tab" if c == "address" else c
+    return "Projects & land", c
+
+
+def schema():
+    """The table's schema as data: one entry per column with its origin. Written to schemas/market_data.schema.json."""
+    kind = lambda c: "date" if re.search(r"(_on|_date)$", c) and c not in ("also_on", "builder_land_date") else \
+        "number" if c in ("lat", "lon", "acres", "lots", "homes_permitted", "homes_sold") else "text"
+    return {"table": "data/market-data/market.csv", "key": "market_id",
+            "note": "Keenan's workbook, cleaned: one record per project, land parcel or lead filing. Contacts and site outlines are never kept. "
+                    "A date or number column can hold Keenan's own words on a lead filing (\"not yet\", \"unknown\"); they are kept as written.",
+            "columns": [{"name": c, "from_tab": column_origin(c)[0], "keenan_column": column_origin(c)[1], "type": kind(c),
+                         **({"allowed": ML.STAGES} if c == "stage" else {})} for c in COLS]}
+
+
+def dictionary(home=HOME, out=None):
+    """Write the Market Data dictionary from the schema, the stored table and Keenan's own Definitions tab."""
+    import collections
+    S = json.load(open(SCHEMA, encoding="utf-8"))
+    rows, meta = _read(os.path.join(home, "market.csv")), json.load(open(os.path.join(home, "meta.json"), encoding="utf-8"))
+    defs = {}
+    for r in _read(os.path.join(home, "definitions.csv")):
+        if r.get("a") and r.get("b") and re.match(r"[a-z0-9_]+$", r["a"]):
+            defs.setdefault(r["a"], r["b"] + (" " + r["c"] if r.get("c") else ""))
+    n = len(rows)
+    fill = lambda c: sum(1 for r in rows if r.get(c))
+    o = ["# Market Data table: data dictionary\n\n",
+         f"Generated by `scripts/market_data.py --dictionary` from `schemas/market_data.schema.json`, `data/market-data/market.csv` and Keenan's Definitions tab: "
+         f"**{n:,} records, {len(S['columns'])} columns**, key `market_id`.\n\n",
+         f"Workbook copy `{meta.get('workbook_copy')}`, last edited by Keenan {meta.get('workbook_last_edit')}. Rows per tab: "
+         + "; ".join(f"{k} {v}" for k, v in meta.get("tab_rows", {}).items()) + ".\n\n",
+         "Record types: " + "; ".join(f"{k} {v:,}" for k, v in collections.Counter(r["record_type"] for r in rows).most_common()) + ".\n\n"]
+    by = collections.OrderedDict()
+    for c in S["columns"]:
+        by.setdefault(c["from_tab"], []).append(c)
+    for tab, cs in by.items():
+        o.append(f"## From: {tab} ({len(cs)} columns)\n\n| Column | Keenan's column | What it means | Filled |\n|---|---|---|---|\n")
+        for c in cs:
+            what = defs.get(c["keenan_column"], "") if tab != "this table (derived)" else c["keenan_column"]
+            o.append(f"| `{c['name']}` | {'' if tab == 'this table (derived)' else '`' + c['keenan_column'] + '`'} | {what.replace('|', '/')[:220]} | {fill(c['name']):,} |\n")
+        o.append("\n")
+    k = collections.Counter(r["stage"] or "(none)" for r in rows)
+    o.append("## Stage values\n\n| Stage | Records |\n|---|---|\n" + "".join(f"| {s} | {k[s]:,} |\n" for s in ML.STAGES + ["(none)"] if k[s]) + "\n")
+    out = out or os.path.join(ROOT, "research", "all-leads-design", "market-data-dictionary.md")
+    open(out, "w", encoding="utf-8").write("".join(o))
+    return out
 
 
 def self_test():
@@ -409,6 +490,11 @@ def self_test():
         assert cov == {"pi:9": "pi:9", "pl:S-1|Acme": "S-1|Acme|Oak", "cl:S-7|Nobody": ""}, cov
         assert coverage(rows, [{"lead_id": "pl:land:12-elm|Acme", "builder": "Acme", "project": "12 Elm"}]) == {"pl:land:12-elm|Acme": "land:Wake:99|Acme"}
         ok += 1
+    assert column_origin("builders_metros") == ("Builders", "metros") and column_origin("loan_lender")[0] == "consolidated projects list"
+    assert column_origin("homes_sold") == ("Projects & land", "homes_sold") and column_origin("market_id")[0] == "this table (derived)"
+    S = schema()
+    assert [c["name"] for c in S["columns"]] == COLS and all(c["from_tab"] for c in S["columns"])
+    ok += 1
     print(f"market_data --test: {ok} passed")
     return 0
 
@@ -418,9 +504,14 @@ def main():
     ap.add_argument("--date")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--dictionary", action="store_true", help="write the schema file and the data dictionary")
     a = ap.parse_args()
     if a.test:
         return self_test()
+    if a.dictionary:
+        json.dump(schema(), open(SCHEMA, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        print("market_data --dictionary: schemas/market_data.schema.json, " + os.path.relpath(dictionary(), ROOT))
+        return 0
     if a.check:
         bad, cov = check(a.date)
         print(f"market_data --check: {cov['records']} records; {cov['leads_found']} of {cov['leads']} Master Leads rows found in the Market Data table"

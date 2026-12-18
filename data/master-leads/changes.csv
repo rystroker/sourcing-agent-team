@@ -6614,3 +6614,771 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-18T19:33:30Z,2026-12-18,L-000666,filed,not on record,,master_leads.py,
 2026-12-18T19:33:30Z,2026-12-18,L-000865,filed,not on record,,master_leads.py,
 2026-12-18T19:59:18Z,2026-12-18,*,market_id,,(column added; filled on 906 of 906),master_leads.py,column added
+2026-12-18T20:04:10Z,2026-12-18,*,market_stage,,(column added; filled on 897 of 906),master_leads.py,column added
+2026-12-18T20:04:10Z,2026-12-18,L-000001,market_id,pi:1451101,S-13117-00016|Almont Homes|Sierra Lake,master_leads.py,table rebuilt
+2026-12-18T20:04:10Z,2026-12-18,L-000019,market_id,pi:1452587,S-13117-00206|JW Collection|Laurel View,master_leads.py,table rebuilt
+2026-12-18T20:04:10Z,2026-12-18,L-000688,market_id,pi:1451165,S-13117-00159|Silver Hill Homes|Yellowstone Farm,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000001,address,"4095 MAYHILL CIR, Forsyth County, GA",3710 RENWOOD CT,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000001,filed,2026-09-01,2018-03-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000003,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000004,filed,,2025-10-02,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000005,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000010,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000018,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000019,address,"MATHIS AIRPORT PKWY, Forsyth County, GA",3415 VERMILLION VIEW,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000019,filed,2026-08-13,2025-01-28,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000020,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000021,address,,"8930 CYPRESS OAKS PL, Forsyth County, GA",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000022,address,,"5150 STATEN LN, Forsyth County, GA",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000023,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000024,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000028,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000029,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000033,address,"HUBERT MARTIN RD, Forsyth County, GA","HUBERT MARTIN RD, Forsyth County, GA (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000033,filed,2026-11-10,2026-09-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000034,filed,2026-11-10,2026-07-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000035,filed,,2025-05-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000038,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000039,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000040,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000041,county,,Forsyth,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000043,filed,,2025-05-30,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000045,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000045,address,"150 OAK GROVE CV, GEORGETOWN, TX  78628","150 OAK GROVE CV, GEORGETOWN, TX 78628",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000046,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000046,address,"5900 WHISPER CREEK DR, UNIT #1, GEORGETOWN, TX  78628","5900 WHISPER CREEK DR, UNIT #1, GEORGETOWN, TX 78628",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000047,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000047,address,"104 HAMILTON BR, LIBERTY HILL, TX  78642","104 HAMILTON BR, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000048,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000048,address,"5301 OVILE ST, ROUND ROCK, TX  78665","5301 OVILE ST, ROUND ROCK, TX 78665",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000049,address,"100 CHARRO CT, GEORGETOWN, TX  78633","100 CHARRO CT, GEORGETOWN, TX 78633",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000049,filed,,2022-10-28,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000050,address,"100 LOTTI LN, LIBERTY HILL, TX  78642","100 LOTTI LN, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000050,filed,,2024-12-06,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000051,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000051,address,"1101 DOELLING DR, FLORENCE, TX  76527","1101 DOELLING DR, FLORENCE, TX 76527",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000052,address,"104 JACKSON RD, LIBERTY HILL, TX  78642","104 JACKSON RD, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000052,filed,,2025-02-11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000053,address,"108 UPHILL DR, LIBERTY HILL, TX  78642","108 UPHILL DR, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000053,filed,,2026-09-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000054,address,"100 LILLY WAY, LIBERTY HILL, TX  78642","100 LILLY WAY, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000054,filed,,2024-03-21,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000055,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000055,address,"100 SANDIA TRL, GEORGETOWN, TX  78633","100 SANDIA TRL, GEORGETOWN, TX 78633",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000056,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000056,address,"105 DIAMANTES DR, LIBERTY HILL, TX  78642","105 DIAMANTES DR, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000058,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000058,address,"1024 SONATA PL, ROUND ROCK, TX  78681","1024 SONATA PL, ROUND ROCK, TX 78681",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000059,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000059,address,"100 FURLONG DR, GEORGETOWN, TX  78626","100 FURLONG DR, GEORGETOWN, TX 78626",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000061,address,"100 ENSBERG LN, LIBERTY HILL, TX  78642","100 ENSBERG LN, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000061,filed,,2025-07-16,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000063,address,"COUNTY ROAD 330, GRANGER, TX 76530","COUNTY ROAD 330, GRANGER, TX 76530 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000064,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000064,address,"128 LAZY CREEK DR, GEORGETOWN, TX  78628","128 LAZY CREEK DR, GEORGETOWN, TX 78628",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000065,address,"100 REATA RIDGE LOOP, LIBERTY HILL, TX  78642","100 REATA RIDGE LOOP, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000065,filed,,2025-07-01,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000067,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000067,address,"100 CARLSBAD CT, GEORGETOWN, TX  78626","100 CARLSBAD CT, GEORGETOWN, TX 78626",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000068,address,"1000 BREEZY LEAF WAY, GEROGETOWN, TX  78628","1000 BREEZY LEAF WAY, GEROGETOWN, TX 78628",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000068,filed,,2024-04-18,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000069,address,"100 ALICANTE LN, LIBERTY HILL, TX  78642","100 ALICANTE LN, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000069,filed,,2015-03-11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000070,project,CIMARRON HILLS,Cimarron Hills,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000070,address,,"101 GRAND OAKS LN, GEORGETOWN, TX 78628",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000070,lat,,30.6409171,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000070,lon,,-97.7903758,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000070,lots,,75,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000070,filed,,2025-12-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000071,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000071,address,"100 COTTAGE TRAIL DR, UNIT #76, GEORGETOWN, TX  78628","100 COTTAGE TRAIL DR, UNIT #76, GEORGETOWN, TX 78628",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000072,address,"100 OLD EAGLE RD, GEORGETOWN, TX  78633","100 OLD EAGLE RD, GEORGETOWN, TX 78633",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000072,filed,,2022-07-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000073,address,"100 CIVITA RD, LIBERTY HILL, TX  78642","100 CIVITA RD, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000073,filed,,2018-09-21,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000074,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000074,address,"101 HECTOR LOOP, GEORGETOWN, TX  78626","101 HECTOR LOOP, GEORGETOWN, TX 78626",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000075,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000075,address,"100 DIVISADERO DR, HUTTO, TX  78634","100 DIVISADERO DR, HUTTO, TX 78634",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000076,address,"MAGER LN, HUTTO, TX 78634","MAGER LN, HUTTO, TX 78634 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000077,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000077,address,"1116 MOUNTAIN POND RD, GEORGETOWN, TX  78633","1116 MOUNTAIN POND RD, GEORGETOWN, TX 78633",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000079,address,"near N IH 35, GEORGETOWN, TX 78626","near N IH 35, GEORGETOWN, TX 78626 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000083,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000084,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000085,address,"CHURCH ST, Mecklenburg County, NC","CHURCH ST, Mecklenburg County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000087,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000088,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000095,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000100,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000102,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000103,address,"OLD MOORES CHAPEL RD CHARLOTTE, NC","OLD MOORES CHAPEL RD CHARLOTTE, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000105,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000112,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000113,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000117,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000120,lat,,35.1022396,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000120,lon,,-80.7570687,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000120,filed,,2025-05-09,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000122,county,,York,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000124,county,,Union,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000125,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000126,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000127,county,,York,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000128,filed,,2025-12-20,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000129,address,,"near 11601 HAMBRIGHT RD HUNTERSVILLE, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000130,address,,"19335 S MAIN ST CORNELIUS, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000131,address,,"near 16408 LEAVITT LN DAVIDSON, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000132,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000133,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000135,county,,York,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000138,address,,LABORATORY RD,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000138,lat,,35.4577056,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000138,lon,,-81.2542664,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000138,filed,,2024-07-24,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000140,address,,2430 PUETTS CHAPEL RD,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000140,lat,,35.3280639,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000140,lon,,-81.2481765,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000143,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000144,filed,,2026-02-11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000145,filed,,2026-01-24,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000146,address,,"1202 GREAT EGRET DR, York County, SC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000147,filed,,2025-09-30,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000149,filed,,2025-08-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000150,address,,"near 2031 LYNNWOOD DR CHARLOTTE, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000151,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000155,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000157,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000159,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000160,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000161,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000162,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000165,county,,York,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000166,filed,,2026-06-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000169,address,"REID RD, York County, SC","REID RD, York County, SC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000170,address,,273 OSBORNE FARM RD,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000170,lat,,35.0554387,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000170,lon,,-80.9228212,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000170,filed,,2022-05-04,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000171,county,,Union,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000172,address,,"3004 MAPLE WAY DR, Mecklenburg County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000173,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000174,county,,Iredell,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000175,filed,,2023-01-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000176,county,,Union,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000178,address,"SIERRA RD, York County, SC","SIERRA RD, York County, SC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000179,county,,York,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000181,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000182,county,,Iredell,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000183,county,,Union,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000187,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000188,county,,Iredell,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000189,county,,Lincoln,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000190,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000191,address,,"near 17019 BELLE ISLE DR CORNELIUS, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000192,filed,,2026-07-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000193,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000196,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000197,filed,,2026-09-28,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000198,county,,Union,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000200,county,,York,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000201,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000203,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000204,county,,Iredell,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000205,address,"SAM WILSON RD, Mecklenburg County, NC","SAM WILSON RD, Mecklenburg County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000206,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000207,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000208,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000209,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000210,filed,,2026-02-18,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000211,county,,Iredell,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000214,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000216,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000217,county,,Iredell,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000218,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000219,address,,ARMSTRONG RD,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000219,lat,,35.1592114,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000219,lon,,-81.0421343,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000220,county,,York,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000221,address,,S NEW HOPE RD,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000221,lat,,35.1592933,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000221,lon,,-81.0473153,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000223,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000224,filed,,2023-11-06,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000225,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000226,lat,,35.1474949,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000226,lon,,-80.7662319,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000226,filed,,2025-10-10,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000227,address,,YOUNGBLOOD RD UNINC NC,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000227,lat,,35.0743422,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000227,lon,,-81.0362377,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000227,filed,,2026-02-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000228,filed,,2026-09-09,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000229,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000230,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000231,filed,,2025-11-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000233,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000234,county,,Iredell,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000235,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000236,county,,York,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000237,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000239,address,,"13009 ETHELYN CR HUNTERSVILLE, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000242,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000243,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000244,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000245,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000246,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000247,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000247,lots,22,11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000248,county,,Rowan,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000249,county,,Lincoln,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000250,county,,Lancaster,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000251,filed,,2026-04-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000252,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000253,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000257,county,,Union,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000259,address,16809  GRANDE VINEYARDS DR MINT HILL NC,16809 GRANDE VINEYARDS DR MINT HILL NC,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000259,filed,,2025-05-09,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000260,county,,Gaston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000261,county,,Iredell,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000262,county,,York,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000263,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000264,address,"Highway 36, Needville, TX 77461","Highway 36, Needville, TX 77461 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000270,county,,Fort Bend,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000271,filed,,2021-07-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000272,filed,,2026-03-26,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000276,address,"10302 Grove Row AVE, Richmond, TX  77407","10302 Grove Row AVE, Richmond, TX 77407",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000276,filed,,2025-08-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000279,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000282,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000284,county,,Galveston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000286,filed,,2026-11-03,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000287,filed,,2026-06-25,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000288,filed,,2022-01-20,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000290,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000291,address,,"3703 LOUETTA RD, SPRING, TX 77388",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000294,filed,,2021-06-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000298,filed,,2022-04-05,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000299,filed,,2021-10-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000300,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000301,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000302,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000303,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000306,filed,,2026-10-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000309,county,,Fort Bend,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000309,address,"5114 1/2 James Michael DR, Rosharon, TX  77583","5114 1/2 James Michael DR, Rosharon, TX 77583",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000310,county,,Fort Bend,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000310,address,"32330 Slender Spreadwing DR, Fulshear, TX  77441","32330 Slender Spreadwing DR, Fulshear, TX 77441",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000311,filed,,2024-01-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000314,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000316,filed,,2024-02-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000317,filed,,2023-11-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000320,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000321,county,,Galveston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000323,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000324,filed,,2017-08-11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000326,county,,Brazoria,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000329,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000330,address,"30634 Lower Oxbow TRCE, Fulshear, TX  77441","30634 Lower Oxbow TRCE, Fulshear, TX 77441",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000330,filed,,2025-01-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000331,filed,,2026-04-25,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000332,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000333,filed,,2020-09-20,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000334,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000335,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000337,filed,,2025-01-13,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000338,filed,,2016-07-01,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000339,address,"32303 Lakeside Park DR, Fulshear, TX  77441","32303 Lakeside Park DR, Fulshear, TX 77441",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000339,filed,,2025-03-18,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000341,filed,,2025-10-16,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000342,address,"32302 Emerald Spreadwing PL, Fulshear, TX  77441","32302 Emerald Spreadwing PL, Fulshear, TX 77441",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000342,filed,,2025-07-16,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000343,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000344,filed,,2026-08-11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000345,address,"30626 Lower Oxbow TRCE, Fulshear, TX  77441","30626 Lower Oxbow TRCE, Fulshear, TX 77441",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000345,filed,,2026-09-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000347,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000348,filed,,2023-04-24,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000349,filed,,2022-02-11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000350,filed,,2022-08-10,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000351,address,,"11155 WHITE ROCK RD, CONROE, TX 77306",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000352,filed,,2017-09-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000353,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000358,filed,,2024-08-20,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000359,filed,,2018-07-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000360,filed,,2023-09-18,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000361,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000363,county,,Brazoria,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000364,filed,,2026-09-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000365,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000366,address,"2203 Umber Oaks LN, Brookshire, TX  77423","2203 Umber Oaks LN, Brookshire, TX 77423",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000366,filed,,2016-08-30,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000367,filed,,2026-09-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000368,address,"10402 Vineyard Shore DR, Missouri City, TX  77459","10402 Vineyard Shore DR, Missouri City, TX 77459",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000368,filed,,2023-11-21,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000369,filed,,2026-03-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000370,filed,,2020-07-21,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000371,filed,,2023-12-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000372,filed,,2026-08-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000373,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000374,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000375,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000376,filed,,2024-12-21,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000377,filed,,2026-11-26,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000378,county,,Brazoria,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000382,filed,,2019-06-28,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000383,filed,,2025-01-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000384,address,"2119 Acadian WAY, Brookshire, TX  77423","2119 Acadian WAY, Brookshire, TX 77423",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000384,filed,,2016-11-21,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000385,filed,,2025-07-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000386,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000387,address,"10102 Mariner Oaks DR, Missouri City, TX  77459","10102 Mariner Oaks DR, Missouri City, TX 77459",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000387,filed,,2020-12-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000388,filed,,2025-01-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000389,filed,,2023-07-25,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000390,filed,,2026-09-26,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000391,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000392,filed,,2024-07-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000393,filed,,2026-01-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000394,address,"10103 Mariner Oaks DR, Missouri City, TX  77459","10103 Mariner Oaks DR, Missouri City, TX 77459",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000394,filed,,2021-10-05,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000395,filed,,2022-07-26,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000396,filed,,2025-12-11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000398,filed,,2026-11-06,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000403,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000406,address,,"18500 FM 1484 RD, CONROE TX 77303",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000406,lat,,30.345377,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000406,lon,,-95.3396501,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000406,filed,,2018-09-06,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000410,filed,,2026-10-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000411,address,"Madden RD, Richmond, TX 77407","Madden RD, Richmond, TX 77407 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000412,filed,,2026-02-13,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000413,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000414,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000415,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000416,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000417,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000417,lots,12,11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000417,filed,2002-09-02,1993-06-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000418,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000419,filed,,2026-07-30,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000421,filed,,2026-05-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000422,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000423,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000424,filed,,2025-08-16,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000426,filed,,2026-01-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000428,filed,,2021-09-16,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000429,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000430,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000431,filed,,2026-07-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000432,filed,,2015-08-12,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000433,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000434,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000436,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000438,filed,,2026-07-18,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000440,county,,Brazoria,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000441,county,,Fort Bend,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000441,address,"2202 Turtle Duck DR, Rosenberg, TX  77469","2202 Turtle Duck DR, Rosenberg, TX 77469",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000443,county,,Brazoria,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000444,county,,Fort Bend,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000444,address,"4602 Sunset CIR, Sugar Land, TX  77479","4602 Sunset CIR, Sugar Land, TX 77479",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000445,filed,,2025-04-18,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000446,filed,,2026-09-03,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000447,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000448,address,"Moody RD, Needville, TX 77461","Moody RD, Needville, TX 77461 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000449,filed,,2019-08-20,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000450,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000451,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000451,lots,35,90,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000451,filed,2025-07-08,2026-01-02,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000452,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000452,lots,35,43,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000452,filed,2025-07-08,2025-09-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000453,filed,,2024-03-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000454,filed,,2025-12-20,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000455,filed,,2021-11-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000456,filed,,2021-08-06,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000457,filed,,2026-10-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000458,address,,"1053 WHEATLEY OAK LN, HOUSTON, TX 77091",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000459,filed,,2024-12-20,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000461,filed,,2024-09-04,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000462,filed,,2026-07-11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000464,filed,,2021-01-25,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000465,filed,,2020-10-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000466,county,,Brazoria,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000467,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000469,filed,,2023-03-14,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000471,filed,,2019-03-30,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000472,lat,,30.2874621,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000472,lon,,-95.7612208,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000472,filed,,2019-03-30,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000473,filed,,2021-03-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000474,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000475,filed,,2021-10-26,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000476,address,"32403 Ebony Jewelwing CT, Fulshear, TX  77441","32403 Ebony Jewelwing CT, Fulshear, TX 77441",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000476,filed,,2024-09-09,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000477,filed,,2023-09-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000478,filed,,2026-11-21,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000479,county,,Galveston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000480,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000481,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000482,filed,,2023-08-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000483,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000484,county,,Fort Bend,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000484,address,"32402 Valley Redstem WAY, Fulshear, TX  77441","32402 Valley Redstem WAY, Fulshear, TX 77441",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000485,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000486,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000487,address,"506 Mulberry AVE, Fresno, TX  77545","506 Mulberry AVE, Fresno, TX 77545",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000487,filed,,1965-07-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000488,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000489,county,,Fort Bend,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000489,address,"31603 Hatcher Grove LN, Fulshear, TX  77441","31603 Hatcher Grove LN, Fulshear, TX 77441",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000490,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000491,filed,,2025-12-09,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000492,filed,,2025-09-11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000496,address,"Mason RD, Richmond, TX 77407","Mason RD, Richmond, TX 77407 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000497,filed,,2024-02-09,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000498,filed,,2020-05-11,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000499,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000500,county,,Brazoria,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000502,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000503,filed,,2026-03-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000514,address,"PURNELL RD, Wake County, NC","PURNELL RD, Wake County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000515,address,"BAPTIST GROVE RD, Harnett County, NC","BAPTIST GROVE RD, Harnett County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000519,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000522,address,"OLD STAGE RD, Wake County, NC","OLD STAGE RD, Wake County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000527,filed,,2026-01-14,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000529,filed,,2026-06-30,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000530,filed,,2026-05-01,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000532,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000533,address,"CHRISTIAN LIGHT RD FUQUAY-VARINA, NC 27526","CHRISTIAN LIGHT RD FUQUAY-VARINA, NC 27526 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000534,filed,,2025-09-27,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000535,filed,,2026-07-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000536,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000537,filed,,2023-12-18,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000538,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000541,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000542,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000542,filed,2026-02-26,2025-04-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000543,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000548,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000549,filed,,2017-05-31,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000550,filed,,2026-07-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000551,filed,,2025-08-28,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000553,address,"near STOTTS MILL RD, Johnston County, NC","near STOTTS MILL RD, Johnston County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000554,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000555,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000556,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000558,address,,"1000 A RAVEN ST, Durham County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000559,county,,Durham,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000561,filed,,2026-05-14,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000565,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000566,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000566,lots,8,14,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000566,filed,2024-03-19,2022-09-28,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000572,filed,,2026-05-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000573,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000574,county,,Chatham,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000574,address,4119  THE KNOLLS CLOSE,4119 THE KNOLLS CLOSE,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000576,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000578,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000579,filed,,2019-10-10,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000580,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000581,filed,,2026-03-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000582,address,"STANCIL FARM RD, Wake County, NC","STANCIL FARM RD, Wake County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000584,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000585,filed,,2026-07-21,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000586,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000587,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000589,address,"MITCHELL MILL RD, Wake County, NC","MITCHELL MILL RD, Wake County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000590,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000591,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000594,project,DSLC  - 3616 LOUISBURY ROAD,DSLC - 3616 LOUISBURY ROAD,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000597,county,,Chatham,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000598,county,,Chatham,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000598,lots,21,9,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000598,filed,2025-08-28,2024-05-06,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000599,address,"ANDOVER WAY SPRING LAKE, NC 28390","ANDOVER WAY SPRING LAKE, NC 28390 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000601,lat,,36.1429169,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000601,lon,,-79.0708021,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000601,filed,,2026-03-25,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000604,county,,Chatham,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000606,filed,,2024-01-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000607,filed,,2026-01-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000609,address,,"2204 BALLYWATER LEA WAY, Wake County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000610,address,,"7900 WEXFORD WATERS LN, Wake County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000612,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000613,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000613,lots,10,8,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000613,filed,2026-07-24,2026-07-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000614,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000614,lots,10,9,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000614,filed,2026-07-24,2026-04-20,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000618,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000619,address,,"100 CHATTERSON DR, Wake County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000620,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000622,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000623,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000624,address,,"no street address on record; site at 35.59563, -78.18731",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000628,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000629,address,"S MAIN ST, Wake County, NC","S MAIN ST, Wake County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000630,address,"CREEDMOOR RD, Wake County, NC","CREEDMOOR RD, Wake County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000633,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000634,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000639,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000641,address,,"no street address on record; site at 35.76709, -78.29610",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000642,address,"BRUCE GARNER RD, Granville County, NC","BRUCE GARNER RD, Granville County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000643,filed,,2024-07-10,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000644,address,115  Blufftonwood Dr,115 Blufftonwood Dr,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000644,filed,,2025-07-25,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000645,county,,Chatham,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000645,address,191  Colonial Trail Ct,191 Colonial Trail Ct,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000646,address,36  Rosefield Ct,36 Rosefield Ct,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000646,filed,,2026-09-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000647,filed,,2026-01-06,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000648,county,,Harnett,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000651,address,349  Brook Green Ln,349 Brook Green Ln,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000651,filed,,2026-09-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000652,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000655,filed,,2022-08-26,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000658,filed,,2020-04-28,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000659,filed,,2021-04-21,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000660,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000662,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000665,county,,Chatham,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000666,county,,Johnston,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000670,filed,,2026-09-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000672,address,"BAPTIST GROVE RD FUQUAY-VARINA, NC 27526","BAPTIST GROVE RD FUQUAY-VARINA, NC 27526 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000675,filed,,2025-05-06,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000676,address,102  AUTUMN GATE ST,102 AUTUMN GATE ST,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000676,filed,,2026-08-18,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000677,filed,,2024-10-14,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000678,address,142  AUTUMN GATE ST,142 AUTUMN GATE ST,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000678,filed,,2026-04-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000679,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000682,county,,Franklin,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000684,filed,,2025-11-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000688,address,"2680 JOSEPH DR, Forsyth County, GA",2605 JOSEPH DR,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000688,filed,2026-08-04,2024-02-14,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000689,address,"1100 STORMY DR, GEORGETOWN, TX  78628","1100 STORMY DR, GEORGETOWN, TX 78628",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000689,filed,,2024-04-26,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000690,address,,"1100 STORMY DR, GEORGETOWN, TX 78628",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000691,county,,Williamson,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000691,address,"200 SCOFIELD AVE, GEORGETOWN, TX  78626","200 SCOFIELD AVE, GEORGETOWN, TX 78626",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000692,address,,"near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000693,address,,"CR 110, GEORGETOWN, TX 78626 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000694,address,"200 LANGHORNE BND, LIBERTY HILL, TX  78642","200 LANGHORNE BND, LIBERTY HILL, TX 78642",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000694,filed,,2024-03-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000696,address,,"Kerr St NW (no house number), Concord, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000697,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000699,address,,"13419 HUNTERSVILLE-CONCORD RD, Mecklenburg County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000700,filed,,2025-01-30,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000701,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000702,address,,"1185 TRAYLOR RD, York County, SC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000703,address,,"8408 McClure Cir - RTAP #2, Mecklenburg County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000704,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000705,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000706,filed,,2026-05-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000707,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000708,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000710,address,,"2228 SAM NEWELL RD MATTHEWS, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000711,filed,,2011-08-30,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000712,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000715,county,,Mecklenburg,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000716,filed,,2026-06-25,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000718,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000720,filed,,2025-11-24,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000722,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000723,address,82 Sumner Ave Townhomes,"82 Sumner Ave, Concord, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000724,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000725,filed,,2021-12-10,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000727,address,,"3303 NC Hwy 49 N, Concord, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000728,filed,,2026-09-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000729,address,,"5316 Grand Canyon Rd NW, Concord, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000730,address,,"8988 Robinson Church Rd, Harrisburg, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000731,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000732,filed,,2025-12-31,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000733,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000734,address,,"440 Maiden Ln SW, Concord, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000735,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000737,filed,,Land purchase 2/26,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000738,county,,Rowan,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000739,filed,,2026-09-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000740,county,,Cabarrus,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000742,address,,"902 Pine Circle Dr NW, Concord, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000744,address,,"15401 BLACK FARMS RD, Mecklenburg County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000745,address,,"near 14508 BLACK FARMS RD, Mecklenburg County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000746,address,,"18375 BARNHARDT RD CORNELIUS, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000747,address,Roberta Road Townhomes (2615 Roberta Rd),"2615 Roberta Rd, Concord, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000748,address,,"816 N. Main St, Mount Pleasant, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000749,address,Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),"141 Wilkinson Ct SE, Concord, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000750,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000751,address,,"5123 E CROSSTIMBERS ST, HOUSTON, TX 77016",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000753,address,,"51 E BROAD OAKS DR, HOUSTON, TX 77056",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000754,filed,,2022-05-27,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000755,address,,"One Fluor Daniel DR, Sugar Land, TX 77478",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000755,lat,,29.6075623,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000755,lon,,-95.6270911,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000755,filed,,2025-06-25,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000756,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000757,address,,"near 3402 NUTWOOD LN, SPRING, TX 77389",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000758,filed,,2024-11-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000759,filed,,2024-09-16,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000760,filed,,2025-01-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000761,lat,,29.7903561,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000761,lon,,-95.7888001,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000761,filed,,2023-11-16,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000762,filed,,2024-09-20,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000763,address,,"24402 COLONIAL COMMONS DR, KATY, TX 77493",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000764,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000765,address,,"1817 LAVERNE ST, HOUSTON, TX 77080",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000766,address,,"5417 SAMROSE DR, HOUSTON, TX 77091",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000768,filed,,2026-06-18,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000769,address,,"9600 LONGMIRE CREEK WAY, CONROE, TX 77304",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000770,filed,,2025-08-12,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000771,filed,,2026-10-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000772,filed,,2026-01-05,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000774,filed,,2025-01-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000776,address,,"9112 SPRING BRANCH DR, HOUSTON, TX 77080",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000778,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000781,filed,,2025-11-27,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000782,filed,,2021-11-19,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000783,filed,,2025-02-04,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000784,filed,,2021-12-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000785,filed,,2023-08-25,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000786,address,"1002 Georgia Blue DR, Richmond, TX  77406","1002 Georgia Blue DR, Richmond, TX 77406",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000786,filed,,2016-01-04,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000787,filed,,2023-11-14,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000788,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000789,county,,Montgomery,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000789,lots,11,12,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000789,filed,2026-08-20,2026-04-09,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000790,address,"10003 Crescent Wood DR, Missouri City, TX  77459","10003 Crescent Wood DR, Missouri City, TX 77459",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000790,filed,,2020-10-20,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000791,filed,,2021-07-22,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000792,address,,"28019 SUMMERTON DR, SPRING, TX 77386",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000793,filed,,2025-12-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000794,filed,,2024-09-05,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000795,filed,,2022-08-24,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000796,filed,,2025-02-10,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000798,filed,,2025-08-12,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000799,address,"2503 Clementine Cove CT, Richmond, TX  77406","2503 Clementine Cove CT, Richmond, TX 77406",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000799,filed,,2024-09-12,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000800,filed,,2026-02-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000801,address,"11002 Stonegate CT, Missouri City, TX  77459","11002 Stonegate CT, Missouri City, TX 77459",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000801,filed,,2024-01-25,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000802,filed,,2022-01-07,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000803,filed,,2025-07-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000804,filed,,2022-02-09,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000805,filed,,2025-06-10,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000806,filed,,2024-10-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000808,filed,,2016-01-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000810,filed,,2026-07-10,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000811,address,,"23534 CANNONDALE LOOP, MONTGOMERY, TX 77316",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000812,filed,,2026-03-24,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000813,filed,,2026-10-05,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000814,filed,,2026-07-24,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000815,filed,,2026-07-24,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000816,filed,,2025-09-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000818,county,,Harris,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000819,filed,,2026-09-01,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000820,county,,Harnett,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000821,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000822,filed,,2026-03-02,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000823,address,,"SANDERFER RD BUNNLEVEL, NC 28323 (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000824,filed,,2025-12-16,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000827,filed,,2025-11-13,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000828,filed,,2025-12-16,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000829,county,,Harnett,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000830,filed,,2026-07-31,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000831,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000834,address,,"no street address on record; site at 35.67384, -78.25142",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000835,address,,"2512 ELLIS RD, Durham County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000837,filed,,2025-10-28,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000838,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000839,address,,"908 METHOD RD, Wake County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000840,address,,"9308 FAIRBANKS DR, Wake County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000841,address,,"1202 A MORELAND AVE, Durham County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000842,address,,"1320 MAPLEWOOD DR, Durham County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000843,county,,Durham,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000844,address,,0 WONDERLAND DR,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000844,lat,,35.9912067,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000844,lon,,-78.5657438,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000844,filed,,2026-01-05,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000846,address,,no address on record (see source link),master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000847,address,,1410 SHERRON RD,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000847,lat,,35.9593803,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000847,lon,,-78.8228333,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000847,filed,,2024-04-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000848,address,,1524 PASTURE LN,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000848,lat,,35.9610914,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000848,lon,,-78.8243302,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000848,filed,,2024-04-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000849,address,,1564 PASTURE LN,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000849,lat,,35.9609733,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000849,lon,,-78.8231763,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000849,filed,,2024-04-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000850,filed,,2026-02-05,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000851,filed,,2026-09-24,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000852,filed,,2024-09-03,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000853,address,,"no street address on record; site at 35.65583, -78.30926",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000855,address,,"no street address on record; site at 35.51532, -78.24999",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000856,filed,,2026-01-31,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000857,filed,,2026-07-28,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000859,address,,"5901 TOWER GROVE DR, Wake County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000861,filed,,2021-09-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000862,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000863,address,,"TEN TEN RD, Wake County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000864,filed,,2023-01-05,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000865,county,,Harnett,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000866,address,,"51 CHAFFIN DR FUQUAY-VARINA, NC 27526",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000867,address,,"26 ANNA WELLS WAY LILLINGTON, NC 27546",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000868,address,,"1628 MEADOWFERN PL, Wake County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000870,county,,Harnett,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000873,county,,Harnett,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000875,address,,"7404 GRIST MILL RD, Wake County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000876,county,,Wake,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000877,lat,,35.6643913,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000877,lon,,-78.4347676,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000877,filed,,2019-03-28,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000878,lat,,35.7726547,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000878,lon,,-78.3028528,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000878,filed,,2021-12-15,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000879,filed,,2021-07-29,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000880,address,,"no street address on record; site at 35.73466, -78.23708",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000881,filed,,2017-12-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000882,filed,,2023-04-26,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000883,address,,"no street address on record; site at 35.66675, -78.43664",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000884,address,,"no street address on record; site at 35.50353, -78.23412",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000885,filed,,2025-08-21,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000886,filed,,2026-06-13,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000888,filed,,2026-10-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000889,filed,,2017-03-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000890,address,,"59 LONGFIELD CT DUNN, NC 28334",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000891,address,,"STOCKYARD RD, Harnett County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000892,address,,"1231 MAGPIE LN, Orange County, NC",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000894,address,,"no street address on record; site at 35.59596, -78.48801",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000895,address,,6348 TRYON RD,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000895,lat,,35.7454257,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000895,lon,,-78.7592955,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000895,filed,,2023-08-08,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000899,address,,"18 ODESSA DR DUNN, NC 28334",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000900,address,"Pleasant Hill Church Rd, Chatham County, NC","Pleasant Hill Church Rd, Chatham County, NC (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000902,address,213  Brook Green Ln,213 Brook Green Ln,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000902,filed,,2026-09-17,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000903,county,,Chatham,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000904,filed,,2024-12-23,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000905,filed,,2025-09-12,master_leads.py,table rebuilt
+2026-12-18T20:04:24Z,2026-12-18,L-000906,county,,Harnett,master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000001,market_id,S-13117-00016|Almont Homes|Sierra Lake,pi:1451101,master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000001,address,3710 RENWOOD CT,"4095 MAYHILL CIR, Forsyth County, GA",master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000001,market_stage,Building,Plat recorded,master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000001,filed,2018-03-29,2026-09-01,master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000019,market_id,S-13117-00206|JW Collection|Laurel View,pi:1452587,master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000019,address,3415 VERMILLION VIEW,"MATHIS AIRPORT PKWY, Forsyth County, GA (no house number)",master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000019,filed,2025-01-28,2026-08-13,master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000688,market_id,S-13117-00159|Silver Hill Homes|Yellowstone Farm,pi:1451165,master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000688,address,2605 JOSEPH DR,"2680 JOSEPH DR, Forsyth County, GA",master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000688,market_stage,Building,Plat recorded,master_leads.py,table rebuilt
+2026-12-18T20:04:44Z,2026-12-18,L-000688,filed,2024-02-14,2026-08-04,master_leads.py,table rebuilt
+2026-12-18T20:05:32Z,2026-12-18,L-000737,filed,Land purchase 2/26,,master_leads.py,table rebuilt
