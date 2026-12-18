@@ -8,7 +8,7 @@
   {"key": "gtm", "name": "GTM app", "kind": "app", "live": true,
    "url": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S",
    "build": "python3 -I scripts/refresh_today.py --date <d>",
-   "file": "runs/<d>/launch/gtm-app.html", "views": ["Signal Radar", "Held view", "GTM gate feedback"]},
+   "file": "runs/<d>/launch/gtm-app.html", "views": ["Signal Radar", "Held view", "GTM gate feedback", "Signal Explorer tabs"]},
   {"key": "gates", "name": "Lead gates", "kind": "page", "live": true,
    "url": "https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc",
    "build": "python3 -I scripts/gates_page.py --date <d>",

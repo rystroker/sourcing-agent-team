@@ -2507,6 +2507,18 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 - Release of GFO Home (Lariat Secs) and Garman (Tupelo Junction South Ph3) stopped: the Lead plan for Projects & land rows had no filing date and the wrong track. Fixed (hubspot_sync project_filing). Garman's only plat date is an estimate; asked A hold / B write the estimate.
 - Ryan: "a HubSpot lead should be created once the lead becomes an opportunity, when it's released to the Allocation Pool".
 - Became: D-075. The Lead is written at release; an estimated date goes only in filing_to_mention "(est.)", filing_date blank.
+## 2026-12-18 — All Leads shows every lead, with a rep included (branch claude/switch-counts)
+- Ryan: "then show all leads, including those sent to the reps. and show that status in the ALL LEADS tab".
+- Became: All Leads (909 on 2026-12-18 data) = every lead on the Project Ledger, one row per project: the gate run's 799 plus the 110 ledger leads with a rep (92 allocated, 18 under a builder already with a rep). New Status column, one value per row from the ledger (ledger_view.lead_status): "Held: <gate>", "Waiting on data", "Ready for your approval", "Needs contact", "Needs HubSpot", "In the Pool", "With <Rep> now", "With a rep before (<Rep>)"; filter by group or exact status. ledger_view.leads/lead_totals/all_totals give the ledger total and breakdown (held 658, waiting 7, ready 0, needs 2, pool 2, with a rep now 151, with a rep before 89); views_agree compares the tab against it. All Builders 514. Held at a gate unchanged (658, Dec 17 rule).
+
+## 2026-12-18: Held research runs every morning; every field on each held row, tied to the ledger (held-triage thread)
+- Asked: A daily research step / B Timely sweep (198 outside window or infill) / C both. Ryan: "a - and show every single column and field for each lead in the ALL HELD tab. Make sure it aligns with the Ledger".
+- Became: D-076. rules intake.held_research (Elementix up to 100 projects, web up to 50 builders a day, newest filing first); scripts/held_research_queue.py writes the batches, reference/held-research-brief.md is the brief, held_research_merge.py records, gates re-run (daily SKILL.md). First daily run 2026-12-18: 58 projects, 30 found, no gate result changed.
+- Held view: each project opens to its full record (the ledger's gate path, a Project Ledger section, every column of the one project table, Keenan's record, the research), and a line shows how the view adds up to the ledger (799 = 788 held + 11 not held; 788 = 658 shown + 130 with a rep).
+- Ryan (2026-12-18): "put a yellow section right below the header section ... 1/3 the height of the header. The yellow section simplifies the function name of each tab. Under Signal Explorer, 'Raw Leads', under Signal Radar 'FILTERS', under Allocation Pool 'Qualified Leads', Under Call Sheets 'Working Lists'" → make_app.TAB_BAND + BAND_JS, both apps (branch claude/tab-band).
+- Ryan (2026-12-18): "show a hairline vertical line between each tab through the yellow row. Change FILTERS to Filters. Last Add KPIs under Scoreboard" → done on claude/tab-band.
+- Ryan (2026-12-18): "the yellow line looks awful when the desktop view is resized" → the band is its own row under the header (not a header flex item); labels clipped to the visible tab strip.
+
 
 ## 2026-12-18 — All Leads sort (All Leads design thread)
 - Asked: default sort of All Leads (A closest to a rep first / B urgency rank / C newest filing). Ryan: "give me sort functionality across all columns - default to the most recent filing date".

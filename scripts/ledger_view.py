@@ -6,7 +6,9 @@ The ledger (data/events/funnel.csv) holds one "qualified" event per project per 
 gate engine's step, full gate signature, held/flag evidence, as_of and rules hash). This module is the one definition of
   current(date)   per project (the engine id: lead id, cl:..., pl:...), its newest qualified event on or before date: step,
                   gate results, origin, as_of, rules hash. A project whose newest event records a leave is not current.
-  totals(cur)     projects, steps, per-gate held / flag / pass, passed (every free gate passes), ready (your approval),
+  leads(date, t)  every lead on the ledger, once: the gate run's projects plus the leads with a rep (Signal Explorer table
+                  t says which), each with one plain-words status (lead_status); lead_totals() counts them by group
+  totals(cur)     projects, builders (distinct named builders: builder_id, never a no-builder "nb:" id), steps, per-gate held / flag / pass, passed (every free gate passes), ready (your approval),
                   approved (approval gate passes), pool, needs_hubspot, after (Pool + Needs HubSpot), held, as_of, rules_hash
   rows(date)      gates.json-shaped rows whose verdict (step, sig, every gate's result) is the ledger's; text the ledger does
                   not keep (a passing gate's "why", metro, site code, company) is filled from that day's gates.json
@@ -29,7 +31,7 @@ SYM = {"+": "pass", "?": "flag", "x": "held", "-": "n/a", ".": "wait"}
 VIEWS_FILE = "ledger-views.json"   # runs/<d>/: what each view showed, as it was built
 PAGES_FILE = os.path.join(ROOT, "reference", "lead-status-pages.json")
 FANOUT_FROM = "2026-12-17"   # D-074: from this run date every live page must have recorded its view
-COMPARE = ("projects", "passed", "ready", "approved", "pool", "needs_hubspot", "after", "held", "steps", "by_gate", "step_mismatch")
+COMPARE = ("projects", "builders", "leads", "lead_builders", "lead_status", "passed", "ready", "approved", "pool", "needs_hubspot", "after", "held", "steps", "by_gate", "step_mismatch")
 
 
 def pre_gates():
@@ -92,6 +94,7 @@ def totals(cur, pre=None):
     asof = max((x.get("as_of", "") for x in xs), default="")
     rh = max(((x.get("as_of", ""), x.get("rules_hash", "")) for x in xs if x.get("rules_hash")), default=("", ""))[1]
     return {"projects": len(xs), "steps": dict(sorted(steps.items())),
+            "builders": len({x.get("builder_id") for x in xs if x.get("builder_id") and not str(x["builder_id"]).startswith("nb:") and x.get("builder")}),
             "by_gate": {k: {r: c[r] for r in ("held", "flag", "pass") if c[r]} for k, c in sorted(by.items())},
             "passed": sum(all(((x.get("gates") or {}).get(k) or {"result": "pass"})["result"] == "pass" for k in pre) for x in xs),
             "ready": steps["your approval"], "approved": by["approval"]["pass"], "pool": steps["Pool"],
@@ -161,6 +164,111 @@ def compare(view_totals, ledger_totals):
     return out
 
 
+# Ryan, 2026-12-18: "then show all leads, including those sent to the reps. and show that status in the ALL LEADS tab".
+# Every lead on the ledger = every gate-run project (current) + every ledger lead with a rep (allocated to a rep now or
+# before, or worked under a builder already with a rep), which never enters the gate run. One status per lead, one group.
+LEAD_GROUPS = ("held", "waiting", "ready", "needs", "pool", "with a rep now", "with a rep before")
+HELD_NAME = {"entity_named": "Company named", "address": "Address", "timely": "1 Timely", "homebuilder": "2 Homebuilder",
+             "project": "3 Project", "not_financed": "4 Not financed", "theirs": "5 Owns the land", "contact_on_file": "Contact on file",
+             "paid_lookup": "Paid contact lookup", "approval": "Your approval", "allocated": "Already allocated"}
+
+
+def lead_status(step, alloc="none", rep="", why=""):
+    """(group, plain-words status) for one lead. alloc: current / past / worked / none (worked = attached under a builder
+    already with a rep: rep is that rep's first name when its HubSpot owner is one, else ""; why = the ledger's pattern)."""
+    if alloc == "current" or (alloc == "worked" and rep):
+        return "with a rep now", f"With {rep or 'a rep'} now"
+    if alloc in ("past", "worked"):
+        return "with a rep before", f"With a rep before ({rep or ('rep has left' if 'left' in (why or '') else 'rep not on record')})"
+    st = step or ""
+    if st.startswith("held"):
+        g = st.split(":", 1)[1].strip() if ":" in st else ""
+        return "held", "Held: " + HELD_NAME.get(g, g.replace("_", " ").capitalize() or "a gate")
+    if st == "your approval":
+        return "ready", "Ready for your approval"
+    if st == "Pool":
+        return "pool", "In the Pool"
+    if st in ("Needs contact", "Needs HubSpot"):
+        return "needs", st
+    return "waiting", "Waiting on data"
+
+
+def _row_rep(r):
+    """A Signal Explorer row's rep tie: (alloc, rep first name). worked = a Radar lead attached under a builder with a rep."""
+    import team as TM
+    first = {x["tag"]: x["first"] for x in TM.reps()}
+    a = r.get("allocated") or "none"
+    if a in ("current", "past"):
+        return a, first.get(r.get("rep") or "", (r.get("rep") or "").title())
+    if (r.get("status") or "").startswith("worked"):
+        m = re.match(r"HubSpot owner (.+)", r.get("rep_status_basis") or "")
+        by = {x["hubspot_name"]: x["first"] for x in TM.reps()}
+        return "worked", by.get(m.group(1).strip(), "") if m else ""
+    return "none", ""
+
+
+def _ids(r):
+    return [i for i in dict.fromkeys([r.get("approve_id") or ""] + (r.get("lead_ids") or "").split() + (r.get("engine_ids") or "").split(";")) if i]
+
+
+def leads(date, table, events=None, path=None):
+    """Every lead on the Project Ledger, once: [{id, row (table index or None), split, builder, builder_id, project, step,
+    alloc, rep, group, status}] in the Signal Explorer table's order. A table row folding several ledger leads gives one entry
+    each (split). A lead not in the gate run counts only when the ledger holds a "qualified" event for it and its row is
+    with a rep; a ledger project no table row carries gets an entry of its own (row None)."""
+    import funnel as FN
+    ev = _load(path or LOG) if events is None else events
+    cur = current(date, ev)
+    newest = {}
+    for e in ev:
+        q = FN.qid(e)
+        if q and (not date or (e.get("ts") or "") <= date) and (e.get("ts", "") >= newest.get(q, {}).get("ts", "")):
+            newest[q] = e
+    out, seen = [], set()
+    for n, r in enumerate(table):
+        a, rep = _row_rep(r)
+        ids = [i for i in _ids(r) if i not in seen and (i in cur or (a != "none" and i in newest))]
+        for i in ids:
+            seen.add(i)
+            L = cur.get(i)
+            e = newest.get(i, {})
+            try:
+                why = json.loads(e.get("detail") or "{}").get("pattern", "")
+            except ValueError:
+                why = ""
+            b, bid = (L["builder"], L["builder_id"]) if L else (e.get("builder", "") or r.get("builder", ""), e.get("builder_id", ""))
+            # a rep is matched by builder: in a row folding two builders on one site, the other builder's lead is not that rep's
+            other = len(ids) > 1 and b and bid != r.get("builder_id") and b.strip().lower() != (r.get("builder") or "").strip().lower()
+            ai, ri = ("none", "") if other and L else (a, rep)
+            g, s = lead_status(L["step"] if L else "", ai, ri, why)
+            out.append({"id": i, "row": n, "split": len(ids) > 1, "builder": b, "builder_id": bid if b else "",
+                        "project": (L or e).get("project", "") or r.get("project", ""), "step": L["step"] if L else "",
+                        "alloc": ai, "rep": ri, "group": g, "status": s, "in_gate_run": bool(L)})
+    for i in sorted(set(cur) - seen):
+        L = cur[i]
+        g, s = lead_status(L["step"])
+        out.append({"id": i, "row": None, "split": False, "builder": L["builder"], "builder_id": L["builder_id"] if L["builder"] else "",
+                    "project": L["project"], "step": L["step"], "alloc": "none", "rep": "", "group": g, "status": s, "in_gate_run": True})
+    return out
+
+
+def lead_totals(ls):
+    """The All Leads counts: leads, lead_builders (distinct named builders), lead_status (per group), with_rep (not in the gate run)."""
+    c = collections.Counter(x["group"] for x in ls)
+    return {"leads": len(ls), "lead_builders": len({x["builder_id"] for x in ls if x["builder_id"] and not str(x["builder_id"]).startswith("nb:")}),
+            "lead_status": {k: c[k] for k in LEAD_GROUPS}, "with_rep_not_run": sum(1 for x in ls if not x["in_gate_run"])}
+
+
+def all_totals(date, run_dir=None, events=None, path=None):
+    """totals() of the gate run plus lead_totals() of every lead (the day's Signal Explorer table says which are with a rep;
+    with no table, the gate run's projects only): what every view is compared with."""
+    ev = _load(path or LOG) if events is None else events
+    tp = os.path.join(run_dir or os.path.join(ROOT, "runs", date), "signal-explorer.csv")
+    T = totals(current(date, ev))
+    T.update(lead_totals(leads(date, _load(tp), ev)))
+    return T
+
+
 def explorer_totals(table, cur):
     """The Signal Explorer's own counts: the engine ids its rows carry, and rows whose step is not the ledger's."""
     ids, off = set(), 0
@@ -187,8 +295,9 @@ def check(date, run_dir=None, events=None, path=None, pages_path=None):
     """check_run "views_agree": one line per view count that differs from the ledger's, per view built from an older
     ledger state (as_of), and per live lead-status page with no view recorded for the day."""
     d = run_dir or os.path.join(ROOT, "runs", date)
-    cur = current(date, events, path)
-    T = totals(cur)
+    ev = _load(path or LOG) if events is None else events
+    cur = current(date, ev)
+    T = all_totals(date, d, ev)   # every lead, with a rep included (Ryan, 2026-12-18)
     bad = []
     PG, retired = pages(pages_path)
     page_of = {v: p for p in PG for v in p.get("views") or []}
@@ -221,7 +330,7 @@ def self_test():
     import tempfile
     sig = "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-"
     assert parse_sig(sig)["approval"] == "wait" and parse_sig(sig)["theirs"] == "flag" and len(parse_sig(sig)) == 13
-    E = lambda ts, i, step, s=sig, n="", ev=None: {"ts": ts, "stage": "qualified", "builder": "B", "project": "P", "rule_version": "h" + ts[-1],
+    E = lambda ts, i, step, s=sig, n="", ev=None: {"ts": ts, "stage": "qualified", "builder": "B", "builder_id": "BB", "project": "P", "rule_version": "h" + ts[-1],
                                                      "event_id": f"qualified:{i}:{ts}:e00000000{n}",
                                                      "detail": json.dumps({"engine": {"id": i, "step": step, "sig": s, "evidence": ev or {}}, "as_of": ts + "T10:00:00Z"})}
     held = sig.replace("timely+", "timelyx")
@@ -235,11 +344,28 @@ def self_test():
     t = totals(c15)
     assert (t["projects"], t["passed"], t["ready"], t["pool"], t["after"]) == (2, 0, 1, 1, 1), t  # theirs is a flag: not every free gate passes
     t16 = totals(c16)
+    assert t["builders"] == 1, "two projects of one builder are one builder"
     assert t16["held"] == 1 and t16["by_gate"]["timely"] == {"held": 1} and t16["as_of"] == "2026-12-16T10:00:00Z" and t16["rules_hash"] == "h6"
     R = rows("2026-12-16", [{"id": "L1", "metro": "Houston", "step": "Pool", "gates": {"timely": {"result": "pass", "why": "in window"}}},
                             {"id": "X", "step": "Pool", "gates": {}}], events=ev)
     assert [r["id"] for r in R] == ["L1"] and R[0]["step"] == "held: timely" and R[0]["metro"] == "Houston"
     assert R[0]["gates"]["timely"]["why"] == "past the window", "a result the ledger changed keeps the ledger's why"
+    # every lead (Ryan, 2026-12-18): the gate run's projects plus ledger leads with a rep; one status each; a lead with a rep
+    # but no ledger event, and a left project not with a rep, are not leads; in a row folding two builders, the rep is one builder's
+    l2 = dict(E("2026-12-16", "L2", "your approval"), builder="Z", builder_id="ZZ")
+    ev2 = ev + [l2]
+    tb = [{"approve_id": "L1", "engine_ids": "L1;L2", "builder": "Z", "builder_id": "ZZ", "allocated": "current", "rep": "mike"},
+          {"approve_id": "L9", "builder": "C", "allocated": "past", "rep": "ben"}, {"approve_id": "LX", "allocated": "current", "rep": "mike"},
+          {"approve_id": "cl:S|B", "allocated": "none"}]
+    LS = leads("2026-12-16", tb, ev2)
+    assert [(x["id"], x["status"]) for x in LS] == [("L1", "Held: 1 Timely"), ("L2", "With Mike now"), ("L9", "With a rep before (Ben)")], LS
+    lt = lead_totals(LS)
+    assert lt["leads"] == 3 and lt["lead_builders"] == 2 and lt["with_rep_not_run"] == 1 and lt["lead_status"]["held"] == 1, lt
+    tb[1] = {"approve_id": "L9", "builder": "C", "allocated": "none", "status": "worked (attached to a builder already with a rep)",
+             "rep_status_basis": "HubSpot owner Ben Conte"}
+    assert leads("2026-12-16", tb, ev2)[2]["status"] == "With Ben now", "worked under Ben's builder: with Ben now"
+    assert lead_status("Pool") == ("pool", "In the Pool") and lead_status("Needs contact")[0] == "needs" and lead_status("waiting on theirs")[0] == "waiting"
+    assert lead_status("", "worked", "", "HubSpot owner has left")[1] == "With a rep before (rep has left)"
     # views_agree: a view that shows what the ledger holds passes; a planted mismatch is caught
     d = tempfile.mkdtemp()
     record("2026-12-16", "Lead gates page", {"projects": 1, "held": 1, "ready": 0, "by_gate": {"timely": {"held": 1}}}, d)
@@ -267,7 +393,7 @@ def self_test():
     assert any(b.startswith("Never built: not built") for b in bad) and not any("GTM app: not built" in b for b in bad), bad
     assert not any("Tuning" in b or "Old name" in b for b in bad), bad
     assert len(bad) == 2, bad
-    print("ledger_view self-test: 9 passed")
+    print("ledger_view self-test: 14 passed")
 
 
 def main():
@@ -278,6 +404,8 @@ def main():
         return self_test()
     T = totals(current(a.date))
     print(json.dumps({k: T[k] for k in ("projects", "passed", "ready", "approved", "pool", "needs_hubspot", "held", "as_of", "rules_hash")}))
+    A = all_totals(a.date)
+    print("every lead:", json.dumps({k: A[k] for k in ("leads", "lead_builders", "lead_status", "with_rep_not_run")}))
     p = os.path.join(ROOT, "runs", a.date, VIEWS_FILE)
     for v, vt in (json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}).items():
         print(v, json.dumps({k: vt[k] for k in ("projects", "passed", "ready", "after", "held", "step_mismatch") if k in vt}))

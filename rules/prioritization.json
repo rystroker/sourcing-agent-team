@@ -1187,6 +1187,19 @@
    ],
    "builders_tab_min_homes": 1,
    "developers_pass": true
+  },
+  "held_research": {
+   "daily": true,
+   "elementix_daily_cap": 100,
+   "web_daily_cap": 50,
+   "batch_size": 25,
+   "calls_per_project": 3,
+   "order": "newest_filed_first",
+   "brief": "reference/held-research-brief.md",
+   "sources_run": [
+    "elementix",
+    "web"
+   ]
   }
  },
  "geography": {

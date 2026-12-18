@@ -413,6 +413,10 @@
   {
    "id": "D-075",
    "line": "Every project released to the Allocation Pool gets its HubSpot Lead at release (D-002), even when its filing date is missing or only estimated: filing_date is then left blank (the field carries no label) and filing_to_mention says 'plat recorded around <Month YYYY> (est.)' or 'filing date not on record' (ground rule 4). Only a project with no stage (no track) or already building gets no Lead (D-075)"
+  },
+  {
+   "id": "D-076",
+   "line": "Every morning, each held project not yet researched gets the Elementix search for its group (up to 100 projects) and its builder the web check (up to 50 builders), newest filing first; read only, no contact tools; results merge through scripts/held_research_merge.py, the gates re-run, and the Held view shows what was found (D-076)"
   }
  ]
 }

@@ -604,21 +604,30 @@ SX_CSS = ("#sx-one .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-one table
           "#sx-one .bxg th[data-k]:after{content:attr(data-o);color:var(--accent);margin-left:4px}"
           "#radar.v-p #f-age,#radar.v-p #f-stage,#radar.v-p .tog:has(#f-sold),#radar.v-p .chip[data-metro=Dallas],#radar.v-p #metros .chip .n{display:none!important}"
           "@media(max-width:700px){#sx-one table.bxg{min-width:900px}}"
+          "#sx-bld .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-bld table.bxg{width:100%;min-width:760px}"
+          "#sx-bld .bxg tbody tr[data-b]:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}"
+          "#sx-bld .bxg th[data-k]{cursor:pointer}#sx-bld .bxg th[data-k]:after{content:attr(data-o);color:var(--accent);margin-left:4px}"
+          "#radar.v-lb #f-hs,#radar.v-lb #f-owner,#radar.v-lb #f-conf,#radar.v-lb .tog:has(#f-inv),#radar.v-lb .tog:has(#f-excl){display:none!important}"
           "#sx-one .bxg tbody tr[data-i]{cursor:pointer}#sx-one .sx-r{font-weight:600;margin-right:4px}"
           "#sx-one .sx-pass{color:var(--accent)}#sx-one .sx-held{color:var(--debt)}#sx-one .sx-flag,#sx-one .sx-unknown{color:var(--warn)}")
 # The one list's expanded row (Keenan, 2026-12-17): the old Projects grid's full record (app.js liveDetail, via window.BXLive)
 # under the one file's own facts and the gate path; D-053's status replaces the record's older Status section
 SX_DETAIL_JS = ("const RES={pass:'Pass',held:'Held',flag:'Check this',unknown:'Not on record'};"
-                "function sxDetail(td,i){const [rid,path,facts,src]=X[i]||[0,[],[],[]],L=window.BXLive;let p=null;"
+                "function sxDetail(td,i){const [rid,path,facts,src,more]=X[i]||[0,[],[],[],[]],L=window.BXLive;let p=null;"
                 "if(rid&&L){const m=L.model();if(m.status==='ok')p=m.projects.find(r=>r.row_id===rid)||null}"
                 "if(p){L.detail(p,td);td.querySelectorAll('.pd-sec h4').forEach(h=>{if(h.textContent==='Status')h.parentNode.remove()})}"
                 "else td.innerHTML='<div class=\"pd\"><div class=\"pd-grid\"></div></div>';"
                 "const sec=(t,it)=>it.length?`<div class=\"pd-sec\"><h4>${E(t)}</h4><dl>${it.map(([a,v])=>`<dt>${E(a)}</dt><dd>${v}</dd>`).join('')}</dl></div>`:'';"
                 "let h=sec('Where it stands',facts.map(([a,v])=>[a,E(v)]))+sec('Path to the Pool',path.map(([l,r,w])=>[l,`<span class=\"sx-r sx-${E(r)}\">${E(RES[r]||r)}</span>${E(w)}`]));"
-                "if(src.length)h+=sec('From '+src[0],src[1].map(([a,v])=>[a,E(v)]));"
+                "if(src.length)h+=sec('From '+src[0],src[1].map(([a,v])=>[a,E(v)]));(more||[]).forEach(([t,it])=>{h+=sec(t,it.map(([a,v])=>[a,E(v)]))});"
                 "const lc=path.some(r=>r[0]==='4 Not financed'&&!/not run|not checked|NO ADDRESS/.test(r[2]));"   # 53 of these carry the gates' own loan check
                 "if(!p)h=`<p class=\"muted pd-nol\">${lc?'No full date history':'No loan check or full date history'}: this project is not on Keenan's consolidated projects tab${src.length?'. Its record from '+E(src[0])+' is below':''}${lc?'. Its loan check is under Path to the Pool':''}.</p>`+h;"
                 "td.querySelector('.pd-grid').insertAdjacentHTML('afterbegin',h)}")
+
+
+# ledger_view.lead_status groups, as the All Leads filter and All Builders columns name them (Ryan, 2026-12-18)
+LEAD_GROUP = {"held": "Held at a gate", "waiting": "Waiting on data", "ready": "Ready for your approval", "needs": "Needs contact or HubSpot",
+              "pool": "In the Pool", "with a rep now": "With a rep now", "with a rep before": "With a rep before"}
 
 
 def status_group(x):
@@ -662,6 +671,8 @@ def explorer_details(date, rows, live):
     gp = os.path.join(rd, "gates.json")
     import ledger_view as LV   # D-067: each gate's result is the Project Ledger's
     G = {g["id"]: g for g in LV.rows(date, json.load(open(gp, encoding="utf-8")).get("rows", []))} if os.path.exists(gp) else {}
+    stamp = LV.stamp(date)
+    TABLE_COLS = list(rows[0].keys()) if rows else []
     lp = os.path.join(rd, "leads.json")
     L = {l["id"]: l for l in json.load(open(lp, encoding="utf-8")).get("leads", [])} if os.path.exists(lp) else {}
     snaps = sorted(d for d in glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??")) if os.path.basename(d)[6:] <= date)
@@ -686,7 +697,7 @@ def explorer_details(date, rows, live):
         path = [[lab, g["gates"][k].get("result", ""), g["gates"][k].get("why", "")] for k, lab in GATE_NAMES
                 if g and k in g.get("gates", {}) and g["gates"][k].get("result") != "n/a"]
         rep = (x.get("rep_status") or "") + (f" · {x['rep_status_basis']}" if x.get("rep_status_basis") else "")
-        facts = [[a, v] for a, v in [("Status", x.get("status")), ("Why held", x.get("hold") if x.get("hold") != x.get("status") else ""),
+        facts = [[a, v] for a, v in [("Status", x.get("lstatus") or x.get("status")), ("Why held", "" if x.get("hold") == x.get("status") or (x.get("lstatus") or "").startswith("Held:") else x.get("hold")),
                  ("Approved", x.get("approved_at")), ("With a rep", ALLOC.get(x.get("allocated") or "none", x.get("allocated"))),
                  ("Rep", (x.get("rep") or "").title()), ("Allocated on", x.get("allocated_on")), ("Rep status", rep.strip(" ·")),
                  ("Sources", x.get("sources")), ("Call List rank", x.get("rank")), ("Prioritizer", x.get("prioritizer")),
@@ -702,45 +713,101 @@ def explorer_details(date, rows, live):
                 if ld:
                     src = ["the Radar lead " + ld["id"], [[lab, str(ld[k])] for k, lab in LEAD_FIELDS if ld.get(k) not in ("", None)]
                            + ([["Loan check", ld["was"]["loan"]]] if (ld.get("was") or {}).get("loan") else [])]
-        out.append([rid, path, facts, src])
+        # Ryan, 2026-12-18 ("show every single column and field for each lead ... Make sure it aligns with the Ledger"): the
+        # Project Ledger's own record of this project, then every column of the one project table, blanks shown as "—"
+        led = [["Step (ledger)", g.get("step", "")], ["Origin", g.get("origin", "")], ["Gate signature", (g.get("sig") or "") + ("  (+ pass · x held · ? check · . waiting · - not reached)" if g.get("sig") else "")],
+               ["Engine id", g.get("id", "")], ["Ledger as of", stamp[0]], ["Rules hash", stamp[1]]] if g else [["Ledger", "no qualified event for this project"]]
+        led += [[f"Evidence: {k.replace('_', ' ')}", v] for k, v in (g or {}).get("evidence", {}).items() if v]
+        cols = [[k, str(x.get(k)) if x.get(k) not in (None, "") else "—"] for k in TABLE_COLS]
+        out.append([rid, path, facts, src, [["Project Ledger", [[a, str(v)] for a, v in led if v != ""]], ["Every field (one project table)", cols]]])
     return out
 
 
-def explorer_table(date, live=None):
+def ledger_leads(date, table):
+    """Ryan, 2026-12-18 ("Does this artifact align with the Lead Ledger? (it should)"; D-067, D-074; then "show all leads,
+    including those sent to the reps. and show that status in the ALL LEADS tab"): All Leads is every lead on the Project
+    Ledger for the run date (ledger_view.leads: the gate run's projects plus the leads with a rep), one row each, in the
+    Signal Explorer table's order, each with its one plain-words status (lstatus) and group (lgroup). A table row folding
+    several ledger leads (two builders on one site, phases with no name) is split into one row per lead, each with the
+    ledger's builder and step. A ledger project no table row carries gets a row of its own. Returns (rows, info)."""
+    import ledger_view as LV, pool as PL
+    ls = LV.leads(date, table)
+    out = []
+    for L in ls:
+        i = L["id"]
+        x = table[L["row"]] if L["row"] is not None else {"sources": "Project Ledger", "allocated": "none"}
+        y = dict(x)
+        if L["split"] or L["row"] is None:
+            y.update(builder=L["builder"] or x.get("builder", ""), project=L["project"] or x.get("project", ""), approve_id=i,
+                     lead_ids=i if i in (x.get("lead_ids") or "").split() else "", engine_ids=i if L["in_gate_run"] else "",
+                     builder_id=PL.bid(L["builder"]) if L["builder"] else "")
+        if L["alloc"] == "none" and (y.get("allocated") or "none") != "none":
+            y.update(allocated="none", rep="")   # the other builder on a shared site: not that rep's
+        y["step"], y["ledger_id"], y["ledger_builder_id"] = L["step"], i, L["builder_id"]
+        y["lstatus"], y["lgroup"] = L["status"], L["group"]
+        if L["in_gate_run"] and (y.get("allocated") or "none") == "none":
+            y["status"], y["hold"] = L["step"], "" if L["step"] == "Pool" else L["step"]
+        out.append(y)
+    T = LV.totals(LV.current(date))
+    lt = LV.lead_totals(ls)
+    return out, dict(lt, as_of=T["as_of"], projects=T["projects"], held=T["held"], table_rows=len(table),
+                     with_rep=lt["lead_status"]["with a rep now"] + lt["lead_status"]["with a rep before"])
+
+
+def asof_label(ts):
+    """'2026-12-18T14:59:05Z' -> '18 Dec 2026, 9:59 AM ET' (the ledger's newest gate result, Eastern)."""
+    import datetime as dt
+    try:
+        t = dt.datetime.fromisoformat((ts or "").replace("Z", "+00:00"))
+    except ValueError:
+        return ts or "not on record"
+    if t.tzinfo:   # US Eastern without zoneinfo: EDT from the second Sunday of March to the first Sunday of November
+        y = t.year
+        start = dt.datetime(y, 3, 8 + (6 - dt.date(y, 3, 8).weekday()) % 7, 7, tzinfo=dt.timezone.utc)
+        end = dt.datetime(y, 11, 1 + (6 - dt.date(y, 11, 1).weekday()) % 7, 6, tzinfo=dt.timezone.utc)
+        t = t + dt.timedelta(hours=-4 if start <= t < end else -5)
+    return f"{t.day} {t:%b %Y}, {t:%I:%M %p}".replace(", 0", ", ") + " ET"
+
+
+def explorer_table(date, live=None, rows=None):
     """Ryan, 2026-12-16: "then create a single file that combines all together into 1 - and that lives in the Signal
     Explorer". The one table: data/signal-explorer/projects.csv (scripts/signal_explorer.py), filtered by market and status.
     Each row expands in place to the project's full record (explorer_details; Keenan, 2026-12-17)."""
     import signal_explorer as SE
-    rows = SE.load(date)
+    rows = SE.load(date) if rows is None else rows
     if not rows:
         return '<p class="note">No Signal Explorer project file for this run yet (scripts/signal_explorer.py).</p>'
     X = explorer_details(date, rows, live or [])
     e = html.escape
+    # Ryan, 2026-12-18 ("show that status in the ALL LEADS tab"): Status = the ledger's one plain-words status per lead
+    # (ledger_view.lead_status, carried as lstatus / lgroup by ledger_leads); the filter offers its groups and each status
     data = [[x["builder"], x.get("project", ""), (x.get("metro") or "").split(" / ")[0], x.get("lots", ""), x.get("stage", ""),
-             x.get("filed", ""), x.get("sources", ""), status_group(x),
-             x.get("status", "") + (f" · {x['hold']}" if x.get("hold") and x.get("allocated") == "none" and x.get("hold") != x.get("status") else ""),
+             x.get("filed", ""), x.get("sources", ""), LEAD_GROUP.get(x.get("lgroup"), status_group(x)),
+             x.get("lstatus") or (x.get("status", "") + (f" · {x['hold']}" if x.get("hold") and x.get("allocated") == "none" and x.get("hold") != x.get("status") else "")),
              x.get("rep", "").title(), i] for i, x in enumerate(rows)]
     mk = sorted({d[2] for d in data if d[2]})
-    sg = ["Ready for your approval", "Waiting on data", "Needs contact", "Held at a gate", "Approved: HubSpot next", "In the Pool", "With a rep now", "With a rep before", "Not scored"]
-    cnt = collections.Counter(d[7] for d in data)
+    sg = list(LEAD_GROUP.values()) + ["Ready for your approval", "Waiting on data", "Needs contact", "Held at a gate", "Approved: HubSpot next", "In the Pool", "With a rep now", "With a rep before", "Not scored"]
+    sg = list(dict.fromkeys(sg))
+    cnt, sc = collections.Counter(d[7] for d in data), collections.Counter(d[8] for d in data)
     th = lambda k, lab, w, num=False: f'<th data-k="{k}" style="width:{w}"{" class=num" if num else ""}>{lab}</th>'
     head = ('<th class="ctl" style="width:30px" aria-label="Full record"></th>' + th(0, "Builder", "18%") + th(1, "Project", "15%") + th(2, "Market", "8%") + th(3, "Lots", "5%", True)
             + th(4, "Stage", "21%") + th(5, "Filed", "8%") + th(6, "Source", "9%") + th(8, "Status", "16%"))
-    opt = "".join(f'<option value="{e(k)}">{e(k)} ({cnt[k]})</option>' for k in sg if cnt[k])
-    return ('<section class="gsec" id="sx-one" aria-label="Every project, one list" hidden><div class="gtool"><h2>Projects</h2>'
+    opt = ('<optgroup label="Where it stands">' + "".join(f'<option value="g|{e(k)}">{e(k)} ({cnt[k]})</option>' for k in sg if cnt[k]) + "</optgroup>"
+           + '<optgroup label="Status">' + "".join(f'<option value="s|{e(k)}">{e(k)} ({sc[k]})</option>' for k in sorted(sc, key=lambda k: (-sc[k], k))) + "</optgroup>")
+    return ('<section class="gsec" id="sx-one" aria-label="Every lead, one list" hidden><div class="gtool"><h2>All Leads</h2>'
             '<span class="cnt" id="sx-n"></span>'
             f'<select class="bx-sel" id="sx-s" aria-label="Status"><option value="">Status: any</option>{opt}</select>'
-            '<span class="hint">One list: Keenan\'s lead tabs (the Radar) and the Call List, each project once. Never with a rep: '
-            'the gates, then your approval on the Signal Radar, then the Pool · Click a row for its full record · click a header to sort · With a rep, now or before: shown only here</span></div>'
+            '<span class="hint">Every lead on the Project Ledger, one row each, including those with a rep: Keenan\'s lead tabs (the Radar), the Call List and Projects &amp; land. '
+            'Never with a rep: the gates, then your approval on the Signal Radar, then the Pool · Status says where each stands · Click a row for its full record · click a header to sort</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="sx-b"></tbody></table></div></section>'
             '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'   # Keenan's lost characters, escaped as on the Radar
-            'const X=' + json.dumps(X, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';const O=new Set();'
+            'const X=' + json.dumps(X, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';window.SXX=X;const O=new Set();'
             + SX_DETAIL_JS +
             'const s=document.getElementById("sx-s"),b=document.getElementById("sx-b"),n=document.getElementById("sx-n"),q=document.getElementById("f-q");'
             'let mk="",sk=-1,sd=1;const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
             'const stc=t=>{t=t.toLowerCase();return t.includes("stall")?"st-stalled":t.includes("build")?"st-building":t.includes("plat")||t.includes("lots")||t.includes("subdivided")?"st-lots-ready":t?"st-land":""};'
-            'const sgc=g=>g==="Ready for your approval"?"age-3":g==="With a rep now"?"hs-hot":g==="In the Pool"||g==="Approved: HubSpot next"?"hs-new":g==="With a rep before"?"hs-open":g==="Held at a gate"?"":"hs-unc";'
-            'function draw(){const t=(q&&q.value||"").trim().toLowerCase();let R=D.filter(d=>(!mk||d[2]===mk)&&(!s.value||d[7]===s.value)&&(!t||(d[0]+" "+d[1]).toLowerCase().includes(t)));'
+            'const sgc=g=>g==="Ready for your approval"?"age-3":g==="With a rep now"?"hs-hot":g==="In the Pool"||g==="Approved: HubSpot next"||g==="Needs contact or HubSpot"?"hs-new":g==="With a rep before"?"hs-open":g==="Held at a gate"?"":"hs-unc";'
+            'function draw(){const t=(q&&q.value||"").trim().toLowerCase();let R=D.filter(d=>(!mk||d[2]===mk)&&(!s.value||(s.value[0]==="g"?d[7]:d[8])===s.value.slice(2))&&(!t||(d[0]+" "+d[1]).toLowerCase().includes(t)));'
             'if(sk>=0)R=R.slice().sort((x,y)=>{const a=x[sk],c=y[sk];if(sk===3)return((+a||-1)-(+c||-1))*sd;return String(a).localeCompare(String(c))*sd});'
             'n.textContent=R.length+" / "+D.length;'
             'const gb=b.closest(".gbox");if(gb)gb.style.setProperty("--gw",gb.clientWidth+"px");'
@@ -759,6 +826,51 @@ def explorer_table(date, live=None):
             's.onchange=draw;draw()})();</script>')
 
 
+def builders_table(rows):
+    """All Builders (Ryan, 2026-12-18: align with the Lead Ledger): one row per distinct named builder among All Leads'
+    rows (the ledger's builder_id), with its leads by where they stand. Keenan's own Builders grid (every builder on his
+    sheet, most with no ledger project) stays in the page, never shown, as his projects grid does. A lead whose filing names
+    no builder is in All Leads only. Click a builder to list its leads in All Leads. Returns (html, builder count)."""
+    B = collections.OrderedDict()
+    for x in rows:
+        k = x.get("ledger_builder_id")
+        if not k or str(k).startswith("nb:"):
+            continue
+        b = B.setdefault(k, {"n": collections.Counter(), "m": set(), "f": "", "leads": 0, "held": 0, "rep": 0, "on": 0})
+        b["n"][x["builder"]] += 1
+        b["m"].add((x.get("metro") or "").split(" / ")[0])
+        b["f"] = max(b["f"], x.get("filed") or "")
+        g = LEAD_GROUP.get(x.get("lgroup"), status_group(x))
+        b["leads"] += 1
+        b["held"] += g == "Held at a gate"
+        b["rep"] += g in ("With a rep now", "With a rep before")
+    data = sorted([[b["n"].most_common(1)[0][0], " · ".join(sorted(m for m in b["m"] if m)), b["leads"], b["held"], b["leads"] - b["held"] - b["rep"],
+                    b["rep"], b["f"], sorted(m for m in b["m"] if m)] for b in B.values()], key=lambda d: d[0].lower())
+    nob = sum(1 for x in rows if not x.get("ledger_builder_id") or str(x["ledger_builder_id"]).startswith("nb:"))
+    th = lambda k, lab, w, num=False, t="": f'<th data-k="{k}" style="width:{w}"{" class=num" if num else ""}{f" title={chr(34)}{html.escape(t)}{chr(34)}" if t else ""}>{lab}</th>'
+    head = (th(0, "Builder", "30%") + th(1, "Market", "16%") + th(2, "Leads", "9%", True, "Its projects on the Project Ledger")
+            + th(3, "Held at a gate", "12%", True, "Held at gates 1-5, never with a rep") + th(4, "Waiting or further", "13%", True, "Waiting on data, ready for your approval, needs contact or HubSpot, or in the Pool")
+            + th(5, "With a rep", "10%", True, "Allocated to a rep, now or before") + th(6, "Newest filing", "10%"))
+    return ('<section class="gsec" id="sx-bld" aria-label="Every builder with a lead on the Project Ledger" hidden><div class="gtool"><h2>All Builders</h2>'
+            '<span class="cnt" id="lb-n"></span>'
+            f'<span class="hint">Every builder with a lead on the Project Ledger (with a rep included), once ({nob} leads name no builder: in All Leads only) · click a builder to list its leads · click a header to sort</span></div>'
+            f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="lb-b"></tbody></table></div></section>'
+            '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'
+            'const b=document.getElementById("lb-b"),n=document.getElementById("lb-n"),q=document.getElementById("f-q");let mk="",sk=-1,sd=1;'
+            'const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
+            'function draw(){const t=(q&&q.value||"").trim().toLowerCase();let R=D.filter(d=>(!mk||d[7].includes(mk))&&(!t||d[0].toLowerCase().includes(t)));'
+            'if(sk>=0)R=R.slice().sort((x,y)=>{const a=x[sk],c=y[sk];return(typeof a==="number"?a-c:String(a).localeCompare(String(c)))*sd});'
+            'n.textContent=R.length+" / "+D.length;'
+            'b.innerHTML=R.length?R.map(d=>`<tr data-b="${E(d[0])}" tabindex="0" style="cursor:pointer"><td class="nm" title="${E(d[0])}">${E(d[0])}</td><td>${E(d[1])}</td><td class="num">${d[2]}</td><td class="num">${d[3]}</td><td class="num">${d[4]}</td><td class="num">${d[5]}</td><td class="num" style="text-align:left">${E(d[6])}</td></tr>`).join(""):`<tr class="none"><td colspan="7">No builder matches these filters.</td></tr>`}'
+            # a builder's row lists its leads in All Leads (the search box carries its name)
+            'b.addEventListener("click",ev=>{const tr=ev.target.closest("tr[data-b]");if(!tr||!q)return;q.value=tr.dataset.b;q.dispatchEvent(new Event("input",{bubbles:true}));const p=document.querySelector(\'#vsw .tab[data-view=p]\');if(p)p.click()});'
+            'b.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.matches("tr[data-b]"))ev.target.click()});'
+            'const M=document.getElementById("metros");if(M)M.addEventListener("click",ev=>{const x=ev.target.closest(".chip");if(x){mk=x.dataset.metro||"";draw()}});'
+            'if(q)q.addEventListener("input",draw);const r=document.getElementById("f-reset");if(r)r.addEventListener("click",()=>{mk="";setTimeout(draw)});'
+            'document.querySelectorAll("#sx-bld th[data-k]").forEach(h=>h.onclick=()=>{const k=+h.dataset.k;sd=sk===k?-sd:(k>=2&&k<=5?-1:1);sk=k;'
+            'document.querySelectorAll("#sx-bld th[data-k]").forEach(o=>o.dataset.o=o===h?(sd>0?"▲":"▼"):"");draw()});draw()})();</script>'), len(data)
+
+
 # Ryan, 2026-12-17: "create a tab in Signal Explorer that triages the leads that did not make it through to the Allocation
 # pool, by grouping similar issues". Third view next to Builders | Projects; data: runs/<d>/held-groups.json (scripts/held_groups.py)
 HX_CSS = ("#sx-held .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-held table.bxg{width:100%;min-width:980px}"
@@ -769,10 +881,10 @@ HX_CSS = ("#sx-held .gbox{max-height:max(560px,calc(100vh - 300px))}#sx-held tab
           "#sx-held tr.hx-in>td{padding:0 0 8px 26px;background:var(--surface)}#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
           "#sx-held table.hx-p th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line);position:static}"
           "#sx-held table.hx-p td{padding:4px 8px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held tr.hx-g>td:last-child{white-space:normal;overflow:visible;text-overflow:clip}#sx-held tr.hx-g>td:last-child .pill{max-width:none;margin:2px 4px 2px 0}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held table.hx-p td.hx-rf{white-space:normal;max-width:420px;font-size:12.5px}#sx-held table.hx-p .clr{color:var(--muted)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
+          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held tr.hx-g>td:last-child{white-space:normal;overflow:visible;text-overflow:clip}#sx-held tr.hx-g>td:last-child .pill{max-width:none;margin:2px 4px 2px 0}#sx-held tr.hx-fin td{color:var(--muted)}#sx-held table.hx-p td.hx-rf{white-space:normal;max-width:420px;font-size:12.5px}#sx-held table.hx-p .clr{color:var(--muted)}#sx-held tr.hx-r{cursor:pointer}#sx-held tr.hx-r:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}#sx-held tr.hx-r .cx{all:unset;cursor:pointer;color:var(--muted);display:inline-block;width:14px;transition:transform .15s}#sx-held tr.hx-r.open .cx{transform:rotate(90deg)}#sx-held tr.hx-sub>td{white-space:normal!important;max-width:none!important;overflow:visible!important;padding:6px 0 12px}#sx-held .hx-led{margin:6px 0 8px;font-size:13px;color:var(--muted)}#sx-held .sx-r{font-weight:600;margin-right:4px}#sx-held .sx-pass{color:var(--accent)}#sx-held .sx-held{color:var(--debt)}#sx-held .sx-flag,#sx-held .sx-unknown{color:var(--warn)}#sx-held .hx-led b{color:var(--fg)}#sx-held tr.hx-fin[aria-expanded=true] .hx-c{transform:rotate(90deg)}")
 
 
-def held_table(date):
+def held_table(date, live=None):
     """The Signal Explorer's Held view: every project pushed back at a gate, grouped by the gate and the shared reason, with
     the missing fact that could qualify it and where to find it (scripts/held_groups.py; Ryan, 2026-12-17: "a").
     Groups no data would qualify fold into one closed row at the bottom (D-047: fix groups, never one builder)."""
@@ -781,9 +893,28 @@ def held_table(date):
     if not res:
         return ""
     e = html.escape
+    # each held row opens to the same full record as All Leads (explorer_details: the ledger's gate path, the Project Ledger
+    # section, every column of the one project table, Keenan's record, the research); Ryan, 2026-12-18
+    import signal_explorer as SE
+    # a row also in the one table reuses All Leads' record (window.SXX, same index); only the rest are built here, after it
+    tab = SE.load(date)
+    T = {r.get("approve_id"): i for i, r in enumerate(tab) if r.get("approve_id")}
+    flat = [y for s in res["sections"] for x in s["groups"] for y in x["rows"]]
+    extra = [y for y in flat if y["id"] not in T]
+    X = explorer_details(date, [{"builder": y["builder"], "project": y["project"], "approve_id": y["id"], "lead_ids": y["id"], "metro": y["market"],
+                                 "lots": y["lots"], "filed": y["filed"]} for y in extra], live or []) if extra else []
+    ex = {id(y): len(tab) + k for k, y in enumerate(extra)}
+    xi = {id(y): T[y["id"]] if y["id"] in T else ex[id(y)] for y in flat}
     G = [[s["label"], x["label"], x.get("missing", ""), x.get("sources", []),
-          [[y["builder"], y["project"], y["market"], y["lots"], y["filed"], y["rep"], y["why"], y.get("research", "")] for y in x["rows"]]]
+          [[y["builder"], y["project"], y["market"], y["lots"], y["filed"], y["rep"], y["why"], y.get("research", ""), xi[id(y)], y.get("stage", "")] for y in x["rows"]]]
          for s in res["sections"] for x in s["groups"]]
+    L = res.get("ledger") or {}
+    nh = sum((L.get("not_held") or {}).values()) + L.get("passed", 0) + L.get("not_held_with_rep", 0)
+    ok = L and L.get("held", -1) - L.get("held_with_rep", 0) == L.get("shown") and L.get("projects", -1) - L.get("held", 0) == nh
+    import ledger_view as LV
+    led = (f'<p class="hx-led" id="hx-led">Project Ledger, as of {e(LV.stamp(date)[0])}: <b>{L.get("projects", 0)}</b> projects = '
+           f'<b>{L.get("held", 0)}</b> held + <b>{nh}</b> not held. Held = <b>{L.get("shown", 0)}</b> here + <b>{L.get("held_with_rep", 0)}</b> with a rep '
+           f'(now or before; left out). {"Matches the ledger." if ok else "<b>Does not match the ledger: tell the trunk.</b>"}</p>') if L else ""
     SL = res.get("source_labels") or HG.SOURCES
     chips = ('<button type="button" class="chip" data-src="" aria-pressed="true">All<span class="n" data-sn=""></span></button>'
              + "".join(f'<button type="button" class="chip" data-src="{k}" aria-pressed="false">{e(v)}<span class="n" data-sn="{k}"></span></button>' for k, v in SL.items()))
@@ -791,17 +922,21 @@ def held_table(date):
             '<th style="width:38%">Missing fact that could qualify it</th><th style="width:24%">Could be found by</th>')
     return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, grouped" hidden><div class="gtool"><h2 title="Every project pushed back at a gate, grouped by the gate and the shared reason, with the missing fact that could qualify it. Projects that passed every gate, and projects allocated to a rep (now or before, on the ledger), are left out. Fix a whole group, never one builder.">Held at a gate</h2>'
             '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Could be found by"><span class="hx-lbl">Could be found by:</span>' + chips + '</div>'
-            '<span class="hint">Each chip shows how many held projects that kind of search could qualify (a group can need more than one). Click a group to see its projects.</span></div>'
-            f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="hx-b"></tbody></table></div></section>'
+            '<span class="hint">Each chip shows how many held projects that kind of search could qualify (a group can need more than one). Click a group to see its projects; click a project for every field.</span></div>'
+            + led + f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="hx-b"></tbody></table></div></section>'
             '<script>(()=>{const G=' + json.dumps(G, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
+            + ';const X=(window.SXX||[]).concat(' + json.dumps(X, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
+            + ')'
             + ';const SL=' + json.dumps(SL) + ';'
             'const b=document.getElementById("hx-b"),n=document.getElementById("hx-n"),q=document.getElementById("f-q");'
-            'let mk="",src="",fin=false;const open=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
+            'let mk="",src="",fin=false;const open=new Set(),PO=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
+            + SX_DETAIL_JS +
             'function rows(g){const t=(q&&q.value||"").trim().toLowerCase();return g[4].filter(r=>(!mk||r[2]===mk)&&(!t||(r[0]+" "+r[1]).toLowerCase().includes(t)))}'
             'function grp(x){const g=x.g,o=open.has(x.i);let h=`<tr class="hx-g" data-i="${x.i}" tabindex="0" aria-expanded="${o}"><td><span class="hx-c">▸</span> ${E(g[1])}</td><td class="num n">${x.r.length}</td>'
             '<td class="clr">${E(g[2]||"Nothing: outside the buy box")}</td><td>${g[3].map(k=>`<span class="pill hs-new">${E(SL[k]||k)}</span>`).join(" ")}</td></tr>`;'
-            'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}<th>Research found</th></tr></thead><tbody>${'
-            'x.r.map(r=>`<tr><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}<td class="hx-rf" title="${E(r[7]||"Not searched yet")}">${r[7]?E(r[7]):\'<span class="clr">Not searched yet</span>\'}</td></tr>`).join("")}</tbody></table></td></tr>`;return h}'
+            'if(o)h+=`<tr class="hx-in"><td colspan="4"><table class="hx-p"><thead><tr><th class="ctl" aria-label="Every field"></th><th>Builder</th><th>Project</th><th>Market</th><th>Lots</th><th>Stage</th><th>Filed</th><th>Rep status</th>${x.u?"":"<th>Why held</th>"}<th>Research found</th></tr></thead><tbody>${'
+            'x.r.map(r=>{const po=PO.has(r[8]);return `<tr class="hx-r${po?" open":""}" data-x="${r[8]}"><td class="ctl"><button type="button" class="cx" aria-expanded="${po}" aria-label="${po?"Hide":"Show"} every field for ${E(r[1]||r[0])}">▸</button></td><td title="${E(r[0])}">${E(r[0])}</td><td title="${E(r[1])}">${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td><td title="${E(r[9])}">${E(r[9]||"—")}</td><td>${E(r[4]||"—")}</td><td>${E(r[5]||"Never with a rep")}</td>${x.u?"":`<td title="${E(r[6])}">${E(r[6])}</td>`}<td class="hx-rf" title="${E(r[7]||"Not searched yet")}">${r[7]?E(r[7]):\'<span class="clr">Not searched yet</span>\'}</td></tr>`'
+            '+(po?`<tr class="sub hx-sub"><td colspan="${x.u?9:10}" data-xd="${r[8]}"></td></tr>`:"")}).join("")}</tbody></table></td></tr>`;return h}'
             'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g),u:new Set(g[4].map(y=>y[6])).size===1})).filter(x=>x.r.length);'
             'const D=V.filter(x=>x.g[3].length),F=V.filter(x=>!x.g[3].length);'
             'const sn={"":0};D.forEach(x=>{sn[""]+=x.r.length;x.g[3].forEach(k=>sn[k]=(sn[k]||0)+x.r.length)});'
@@ -812,8 +947,10 @@ def held_table(date):
             'const fn=F.reduce((a,x)=>a+x.r.length,0);'
             'if(fn&&!src){h+=`<tr class="hx-gate hx-fin" tabindex="0" aria-expanded="${fin}" style="cursor:pointer"><td colspan="4"><span class="hx-c">▸</span> No data would qualify these · ${fn} (outside the buy box)</td></tr>`;if(fin)F.forEach(x=>{h+=grp(x)})}'
             'n.textContent=tot+" projects more data could qualify · "+S.length+" groups"+(fn&&!src?" · "+fn+" outside the buy box":"");'
-            'b.innerHTML=h||`<tr class="none"><td colspan="4">No held project matches these filters.</td></tr>`}'
-            'b.addEventListener("click",ev=>{if(ev.target.closest("tr.hx-fin")){fin=!fin;draw();return}const r=ev.target.closest("tr.hx-g");if(!r)return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);draw()});'
+            'b.innerHTML=h||`<tr class="none"><td colspan="4">No held project matches these filters.</td></tr>`;'
+            'b.querySelectorAll("td[data-xd]").forEach(td=>sxDetail(td,+td.dataset.xd))}'
+            'b.addEventListener("click",ev=>{if(ev.target.closest("a,tr.hx-sub")||String(getSelection()).trim())return;const pr=ev.target.closest("tr.hx-r");if(pr){const k=+pr.dataset.x;PO.has(k)?PO.delete(k):PO.add(k);draw();const c=b.querySelector(`tr.hx-r[data-x="${k}"] .cx`);if(c&&ev.target.closest(".cx"))c.focus();return}'
+            'if(ev.target.closest("tr.hx-fin")){fin=!fin;draw();return}const r=ev.target.closest("tr.hx-g");if(!r)return;const i=+r.dataset.i;open.has(i)?open.delete(i):open.add(i);draw()});'
             'b.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("tr.hx-g,tr.hx-fin")){ev.preventDefault();ev.target.click()}});'
             'document.querySelectorAll("#sx-held [data-src]").forEach(c=>c.onclick=()=>{src=c.dataset.src;document.querySelectorAll("#sx-held [data-src]").forEach(o=>o.setAttribute("aria-pressed",String(o===c)));draw()});'
             'const M=document.getElementById("metros");if(M)M.addEventListener("click",ev=>{const x=ev.target.closest(".chip");if(x){mk=x.dataset.metro||"";draw()}});'
@@ -822,11 +959,13 @@ def held_table(date):
 
 
 # setView in Keenan's app.js knows two views (b, p); the Held view (h) hides what Projects hides. Each patch must apply once.
-HX_PATCH = [("r.classList.toggle('v-p', v === 'p')", "r.classList.toggle('v-p', v !== 'b')"),
-            ("setHidden('#builders, #projects', v === 'p')", "setHidden('#builders, #projects', v !== 'b')"),
+# Ryan, 2026-12-18 (align with the Lead Ledger): the b view shows All Builders (#sx-bld, the ledger's builders); Keenan's
+# Builders grid and its project pane stay in the page, never shown, as his projects grid does
+HX_PATCH = [("r.classList.toggle('v-p', v === 'p')", "(r.classList.toggle('v-p', true), r.classList.toggle('v-lb', v === 'b'))"),
+            ("setHidden('#builders, #projects', v === 'p')", "setHidden('#builders, #projects', true);setHidden('#sx-bld', v !== 'b')"),
             ("setHidden('#sx-one', v !== 'p')", "setHidden('#sx-one', v !== 'p');setHidden('#sx-held', v !== 'h')"),
-            ("if (v === 'p') setHidden('#split', true); else paneChrome();", "if (v !== 'b') setHidden('#split', true); else paneChrome();"),
-            ("if (BX.view !== 'p') paneChrome();", "if (BX.view === 'b') paneChrome();")]
+            ("if (v === 'p') setHidden('#split', true); else paneChrome();", "setHidden('#split', true);"),
+            ("if (BX.view !== 'p') paneChrome();", "")]
 
 
 RADAR_INT = {"sheet_row", "lots", "homes_permitted", "homes_sold", "builder_projects_in_list", "first_year", "last_year"}
@@ -907,26 +1046,52 @@ def radar_page(date=None):
     # Ryan, 2026-12-07: "move the Builder Stage Radar section to a new tab called Signal Explorer, Next to the Signal Radar"
     # Ryan, 2026-12-16 ("combines all together into 1"): the one project table leads the tab; Keenan's source views
     # (his consolidated tab, builders, HubSpot matches) stay below, folded, for reference only
-    one = explorer_table(date, live) if date else ""
+    import signal_explorer as SE
+    leads, li = ledger_leads(date, SE.load(date)) if date else ([], {})
+    one = explorer_table(date, live, leads) if date and leads else ""
     if one:   # the Projects view shows the one list; Keenan's own projects grid stays in the page, never shown (its draws still run)
         sec, scr = one.split("<script>", 1)
         idx = idx.replace('<section class="gsec" id="plive" aria-label="Projects" hidden>', sec + '<section class="gsec" id="plive-keenan" aria-label="Projects" hidden>', 1)
         idx = idx.replace("setHidden('#plive'", "setHidden('#sx-one'")
         code = code.replace("setHidden('#plive', v !== 'p')", "setHidden('#sx-one', v !== 'p')")
         tail = "\n<script>" + scr
-        held = held_table(date)
+        held = held_table(date, live)
         if held:   # the Held view: a third tab after Builders | Projects (Ryan, 2026-12-17)
             hsec, hscr = held.split("<script>", 1)
             idx = idx.replace('<section class="gsec" id="plive-keenan"', hsec + '<section class="gsec" id="plive-keenan"', 1)
-            import held_groups as HG
-            tot = HG.load(date)["held"]
+            import held_groups as HG, ledger_view as LV
+            hg = HG.load(date)
+            tot, ha, ho = hg["held"], hg.get("held_allocated", 0), hg.get("held_other", 0)
+            # All Builders: the ledger's builders (builders_table); Keenan's Builders grid stays in the page, never shown
+            bt, nb = builders_table(leads)
+            bhtml, bjs = bt.split("<script>", 1)
+            idx = idx.replace('<section class="gsec" id="builders" aria-label="Builders">', bhtml + '<section class="gsec" id="builders" aria-label="Builders">', 1)
             # Ryan, 2026-12-17: "Move the Held at Gate tab to the first, far left, then show 'all Leads' then 'all Builders'",
-            # Held opens first, and the "How stages, stalled" explainer is removed
+            # Held opens first, and the "How stages, stalled" explainer is removed.
+            # Ryan, 2026-12-18: "Show a count next to the Held at Gate, All Leads an All Builders in parenthesis. Does this
+            # artifact align with the Lead Ledger? (it should)": each count is what its view lists, and equals the Project Ledger
+            asof = asof_label(li["as_of"])
+            nl = len(leads)
+            # Ryan, 2026-12-18: "then show all leads, including those sent to the reps. and show that status in the ALL LEADS tab"
+            ls = collections.Counter(x.get("lgroup") for x in leads)
+            shown = {k: ls[k] for k in LV.LEAD_GROUPS}
+            rn = shown["with a rep now"] + shown["with a rep before"]
+            nob = sum(1 for x in leads if not x.get("ledger_builder_id") or str(x["ledger_builder_id"]).startswith("nb:"))
+            tip = {"h": f"Projects held at gates 1-5 on the Project Ledger as of {asof}: ledger held ({tot + ha + ho}), less {ha} already with a rep"
+                        + (f" and {ho} held at approval" if ho else "") + ". Every lead, with its status, is in All Leads.",
+                   "p": f"Every lead on the Project Ledger as of {asof}, including {rn} with a rep. One row each: "
+                        + "; ".join(f"{LEAD_GROUP[k]} {shown[k]}" for k in LV.LEAD_GROUPS) + ".",
+                   "b": f"Every builder named on a Project Ledger lead as of {asof}, with a rep included ({nb} = the ledger's {li['lead_builders']} builders). "
+                        f"{nob} leads name no builder and are counted in All Leads only."}
             bb = '<button class="tab" role="tab" type="button" data-view="b" aria-selected="true">Builders</button>'
             btn = '<button class="tab" role="tab" type="button" data-view="p" aria-selected="false">Projects</button>'
             assert idx.count(btn) == 1 and idx.count(bb) == 1, "Signal Explorer: the view buttons moved; the Held tab cannot be added"
-            idx = idx.replace(bb + "\n" + btn, f'<button class="tab" role="tab" type="button" data-view="h" aria-selected="true">Held at a gate ({tot})</button>\n'
-                              + btn.replace(">Projects<", ">All Leads<") + "\n" + bb.replace('"true"', '"false"').replace(">Builders<", ">All Builders<"), 1)
+            tt = lambda k: f' title="{html.escape(tip[k])}"'
+            idx = idx.replace(bb + "\n" + btn, f'<button class="tab" role="tab" type="button" data-view="h" aria-selected="true"{tt("h")}>Held at a gate ({tot})</button>\n'
+                              + btn.replace(">Projects<", f"{tt('p')}>All Leads ({nl})<") + "\n"
+                              + bb.replace('"true"', '"false"').replace(">Builders<", f"{tt('b')}>All Builders ({nb})<"), 1)
+            LV.record(date, "Signal Explorer tabs", {"leads": nl, "lead_builders": nb, "lead_status": shown, "held": tot + ha + ho, "held_tab": tot,
+                                                     "held_allocated": ha, "held_other": ho, "with_rep": rn, "as_of": li["as_of"]})
             assert 'data-view="h"' in idx, "Signal Explorer: Builders and Projects buttons are no longer adjacent"
             idx, nd = re.subn(r'<details class="legend" id="definitions">.*?</details>', "", idx, count=1, flags=re.S)
             assert nd == 1, "Signal Explorer: the How stages explainer moved"
@@ -934,7 +1099,7 @@ def radar_page(date=None):
             for a, b in HX_PATCH:
                 assert code.count(a) == 1, "Signal Explorer: setView changed; Held patch missing: " + a
                 code = code.replace(a, b)
-            tail += "\n<script>" + hscr
+            tail += "\n<script>" + hscr + "\n<script>" + bjs
     else:
         tail = ""
     return (f"<style>{css}</style>\n<style>{SX_CSS}{HX_CSS}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n</script>{tail}")
@@ -1386,7 +1551,7 @@ def build(date, out_dir=None):
             '<a class="gtmbtn stg" href="#gtm" data-m="gtm"><span class="sl">GTM Strategist<small>RevOps</small></span></a></header>\n' + "\n".join(mods) +
             "\n<script>\n" + A.UI.KIT_JS + "\n" + A.HEALTH_JS.replace("__HEALTH__", A._health(run)) + "\n" +
             A.SHELL_JS.replace("__IDS__", json.dumps(ids)).replace("try{localStorage.setItem(\"app-module\",id)}catch(_){}", "") +
-            "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
+            "\n" + A.BAND_JS + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(out_dir or os.path.join(run, "launch"), "gtm-app.html")
     open(out, "w", encoding="utf-8").write(page)
     return out

@@ -1,7 +1,7 @@
 {
  "date": "2026-12-18",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-18T14:24:22Z",
+ "as_of": "2026-12-18T14:59:05Z",
  "rules_hash": "e02c41d75028",
  "steps": {
   "held: homebuilder": 134,
@@ -12,16 +12,34 @@
   "held: address": 55,
   "held: timely": 502,
   "waiting on theirs": 1,
-  "Needs HubSpot": 4,
+  "Needs HubSpot": 2,
+  "Pool": 2,
   "held: allocated": 9
  },
  "gates_rows": 799,
  "not_in_pool": 658,
  "held": 658,
  "passed": 0,
+ "held_allocated": 130,
+ "held_other": 0,
  "allocated_left_out": {
   "with a rep now": 80,
   "with a rep before": 50
+ },
+ "ledger": {
+  "projects": 799,
+  "held": 788,
+  "held_with_rep": 130,
+  "shown": 658,
+  "not_held": {
+   "waiting on homebuilder, theirs": 4,
+   "waiting on homebuilder": 2,
+   "waiting on theirs": 1,
+   "Needs HubSpot": 2,
+   "Pool": 2
+  },
+  "passed": 0,
+  "not_held_with_rep": 0
  },
  "by_who": {
   "Keenan's sheet data": 52,
@@ -3864,7 +3882,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: SWH VICKERY LLC (builder); 2 homes sold since 2023; 4 lots bought since 2023; latest lot buy 2026-09-16"
       },
       {
        "id": "pl:S-13117-00026|WD Thomas Homes",
@@ -3890,7 +3908,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: EHT OF TEXAS (builder); 2 homes sold since 2023; 0 lots bought since 2023; counts are for the company, not this site · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pl:S-48491-00001|Santa Rita KC, LLC",
@@ -3903,7 +3921,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)"
+       "research": "Elementix: SANTA RITA KC LLC (builder); counts are for the company, not this site · Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)"
       },
       {
        "id": "pl:S-37119-05241|BirdCo inc",
@@ -3955,7 +3973,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: not found (No Elementix entity match for knotts builders in NC; no site owner found within 3-call bud)"
       },
       {
        "id": "pl:S-37119-00135|Nest Homes",
@@ -3968,7 +3986,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: CLARK VILLAGE DEVELOPMENT PARTNERS LLC (developer); 0 homes sold since 2023"
       },
       {
        "id": "pl:S-37119-00140|Peachtree Residential",
@@ -3981,7 +3999,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: COPPER BUILDERS LLC; 3 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2025-11-06"
       },
       {
        "id": "pl:S-37119-00362|Streetman Homes",
@@ -4007,7 +4025,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-17): site https://www.gudsy.org/nonprofits/a-caring-safe-place-inc-houston-tx; not a homebuilder"
+       "research": "Elementix: not found (No deeds in site box for WESTWOOD HOMES LLC (40 deeds since 2023 elsewhere). Builder not m) · Web (2026-12-17): site https://www.gudsy.org/nonprofits/a-caring-safe-place-inc-houston-tx; not a homebuilder"
       },
       {
        "id": "pl:S-48157-00263|AGD Retirement Homes, LP",
@@ -4033,7 +4051,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: BLACK TROUT ENTERPRISES LLC (builder); 1 homes sold since 2023"
       },
       {
        "id": "pl:S-48167-00090|Black Trout Enterprises",
@@ -4072,7 +4090,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-17): site not confirmed; builds homes"
+       "research": "Elementix: not found (Fairmont Homes: no TX entity match. Site box 4 newest deeds are individuals/small LLCs, no) · Web (2026-12-17): site not confirmed; builds homes"
       },
       {
        "id": "pl:S-48339-00001|Design Tech Homes",
@@ -4085,7 +4103,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: not found (JAMESTOWN ESTATE HOMES LP: 0 deeds in site box (204 deeds since 2023 elsewhere); no lot or)"
       },
       {
        "id": "pl:S-48201-00053|Empire  Homes",
@@ -4098,7 +4116,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: EHT OF TEXAS LP (builder); 3 homes sold since 2023"
       },
       {
        "id": "pl:S-48201-00139|EUROPA HOMES",
@@ -4111,7 +4129,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: SREI LLC (builder); 2 homes sold since 2023"
       },
       {
        "id": "pl:S-48157-00006|Fairmont Homes",
@@ -4124,7 +4142,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-17): site not confirmed; builds homes"
+       "research": "Elementix: not found (Fairmont Homes: no TX entity match. Site box 4 newest deeds are individuals/small LLCs, no) · Web (2026-12-17): site not confirmed; builds homes"
       },
       {
        "id": "pl:S-48201-00119|highland homes",
@@ -4137,7 +4155,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: not found (NEWMARK HOMES HOUSTON LLC: 0 deeds in site box; entity has 1750 deeds since 2023 elsewhere)"
       },
       {
        "id": "pl:S-48201-00027|highland homes",
@@ -4150,7 +4168,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: not found (Entity-wide (not site). ANGLIA HOMES: 4 deeds since 2023; 2 newest in Waller Co 2024, off)"
       },
       {
        "id": "pl:S-48339-00027|highland homes",
@@ -4163,7 +4181,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: not found (RAVENNA HOMES: 0 deeds since 2023; no site record)"
       },
       {
        "id": "pl:S-48201-00027|HMH Lifestyles LP",
@@ -4176,7 +4194,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: not found (Entity-wide (not site). ANGLIA HOMES: 4 deeds since 2023; 2 newest in Waller Co 2024, off) · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pl:S-48201-00420|Houston Habitat for Humanity",
@@ -4189,7 +4207,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: HOUSTON HABITAT FOR HUMANITY INC (other); 2 homes sold since 2023"
       },
       {
        "id": "pl:S-48201-00138|Houston Habitat for Humanity",
@@ -4202,7 +4220,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: not found (Entity-wide (not site). HOUSTON HABITAT FOR HUMANITY INC: 136 deeds since 2023; site box n)"
       },
       {
        "id": "pl:S-48339-00079|Jamestown Estate Homes",
@@ -4215,7 +4233,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: not found (Brickland Homes: no TX entity match. Site box newest deeds are Pulte and DFH Coventry sale)"
       },
       {
        "id": "pl:S-48339-00406|JCM CUSTOM HOME & CONSTRUCTION LLC",
@@ -4228,7 +4246,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: not found (Entity-wide (not site). 24 deeds since 2023; 2 newest (land bought 2026-10, home sold 2026) · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pl:S-48201-00163|JOHN MICHAEL LLC",
@@ -4241,7 +4259,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: JOHN MICHAEL LLC (builder); 2 homes sold since 2023 · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pl:S-48201-00138|LAWRENCE BUILDERS LLC",
@@ -4254,7 +4272,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: not found (No deeds in site box for WESTWOOD HOMES LLC (40 deeds since 2023 elsewhere). Builder not m) · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pl:S-48201-00982|LEGION CUSTOM HOME BUILDERS LLC",
@@ -4280,7 +4298,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)"
+       "research": "Elementix: MAGNOLIA ESCONDIDO LLC (developer) · Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)"
       },
       {
        "id": "pl:S-48201-00880|MAYBERRY HOMES",
@@ -4306,7 +4324,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box. Entity-wide (not site): 5 newest read; newest 2026-01-05 sale in Beau)"
       },
       {
        "id": "pl:S-48201-00495|Newland Communities",
@@ -4319,7 +4337,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: NASH FM 529 LLC (developer); counts are for the company, not this site"
       },
       {
        "id": "pl:S-48201-00665|Pelican Builders",
@@ -4332,7 +4350,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: MEMORIAL COMMONS LLC (builder); 14 homes sold since 2023; 10 lots bought since 2023; latest lot buy 2026-06-18; counts are for the company, not this site"
       },
       {
        "id": "pl:S-48201-00017|Quintessa Homes",
@@ -4345,7 +4363,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-17): site https://www.quintessa-homes.com/; builds homes"
+       "research": "Elementix: not found (No deed on site box. Entity-wide (not site): 5 newest read, newest 2025-09-02 (a purchase,) · Web (2026-12-17): site https://www.quintessa-homes.com/; builds homes"
       },
       {
        "id": "pl:S-48201-00183|Quintessa Homes",
@@ -4358,7 +4376,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": "Web (2026-12-17): site https://www.quintessa-homes.com/; builds homes"
+       "research": "Elementix: not found (No deed on site box. Entity-wide (not site): 5 newest read, newest 2025-09-02 (a purchase,) · Web (2026-12-17): site https://www.quintessa-homes.com/; builds homes"
       },
       {
        "id": "pl:S-48201-00007|Ravenna Homes",
@@ -4371,7 +4389,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box. Entity-wide (not site): only 3 deeds on file, newest 2020-04-02 (sale)"
       },
       {
        "id": "pl:S-48339-00026|Ravenna Homes",
@@ -4384,7 +4402,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box (entity J Patrick Homes). Entity-wide (not site): only 2 deeds on file)"
       },
       {
        "id": "pl:S-48201-00083|REVOLUTION HOMES",
@@ -4397,7 +4415,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: REVOLUTION HOMES LLC (builder); 1 homes sold since 2023; 0 lots bought since 2023; latest lot buy 2022-12-19"
       },
       {
        "id": "pl:S-48339-00001|Royal Texan Homes LLC",
@@ -4410,7 +4428,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box (entity Jamestown Estate Homes LP). Entity-wide (not site): 5 newest a)"
       },
       {
        "id": "pl:S-48201-00139|SREI LLC",
@@ -4423,7 +4441,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: SREI LLC (builder); 2 homes sold since 2023; 0 lots bought since 2023; latest lot buy 2021-09-30 · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pl:S-48339-00039|TRINITY SIGNATURE HOMES",
@@ -4436,7 +4454,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: MJ AHH LLC (builder); 4 homes sold since 2023; 3 lots bought since 2023; latest lot buy 2024-03-01; counts are for the company, not this site"
       },
       {
        "id": "pl:S-48201-01215|ZOOM HOMES LLC",
@@ -4540,7 +4558,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box. Entity-wide (not site): 5 newest read, all Onslow County (coast) sale)"
       },
       {
        "id": "pl:S-37037-00043|Poythress Construction Co., Inc.",
@@ -4553,7 +4571,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": ""
+       "research": "Elementix: POYTHRESS CONSTRUCTION CO INC (builder); counts are for the company, not this site"
       },
       {
        "id": "pl:S-37183-35105|RAYNOR BUILDERS, INC",
@@ -4592,7 +4610,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Web (2026-12-14): site https://uprightbuilders.com; builds homes (haiku)"
+       "research": "Elementix: not found (No deed on site box (entity Wagoner Homes). Entity-wide (not site): 5 newest read, Pittsbo) · Web (2026-12-14): site https://uprightbuilders.com; builds homes (haiku)"
       },
       {
        "id": "pl:S-37183-10063|Upright Builders",
@@ -4618,7 +4636,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box. Entity-wide (not site): 5 newest read; home sales in Pittsboro, lot b)"
       },
       {
        "id": "pl:S-37183-35267|Williams Realty & Building Co",
@@ -6059,7 +6077,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "plat 22 months old, nothing started",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box. Entity-wide (not site): 5 newest read; 2026-12-07 lot buy (Travis), h)"
       },
       {
        "id": "pl:S-48491-00188|PHAU ELDORADO 333 LLC",
@@ -6072,7 +6090,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "plat 17 months old, nothing started",
-       "research": ""
+       "research": "Elementix: PHAU ELDORADO 333 LLC (developer); 1 lots bought since 2023; counts are for the company, not this site"
       },
       {
        "id": "pl:S-45091-00024|Four South Group",
@@ -6085,7 +6103,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "plat 53 months old, nothing started",
-       "research": "Web (2026-12-14): site https://www.foursouthgroup.com; builds homes (sonnet)"
+       "research": "Elementix: GREYBROOK HOMES LLC (builder); 16 homes sold since 2023; 6 lots bought since 2023; latest lot buy 2026-06-11 · Web (2026-12-14): site https://www.foursouthgroup.com; builds homes (sonnet)"
       },
       {
        "id": "x52e901297b",
@@ -6124,7 +6142,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "plat 23 months old, nothing started",
-       "research": "Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: not found (No deed on site box. Entity-wide (not site): 5 newest read; newest 2026-02-13 (Bastrop sal) · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pl:S-48201-00275|Frontier Custom Builders",
@@ -6137,7 +6155,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "plat 111 months old, nothing started",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box; entity has no deeds on file in Elementix (entity-wide read empty))"
       },
       {
        "id": "pl:S-48339-00158|Jamestown Estate Homes",
@@ -6150,7 +6168,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "plat 48 months old, nothing started",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box. Entity-wide (not site): 5 newest are home sales to individuals, 2026-)"
       },
       {
        "id": "pl:S-48201-00017|MTY Builders",
@@ -6163,7 +6181,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "plat 63 months old, nothing started",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box (entity Quintessa Homes of Texas). Entity-wide (not site): 5 newest re)"
       },
       {
        "id": "pl:S-48339-00171|Royal Texan Homes LLC",
@@ -6176,7 +6194,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "plat 27 months old, nothing started",
-       "research": ""
+       "research": "Elementix: ROYAL TEXAN HOMES LLC (builder); 0 homes sold since 2023; 2 lots bought since 2023; 2 lots owned now; latest lot buy 2026-09-24"
       },
       {
        "id": "pl:S-48201-01353|SAM HOUSTON HOMES",
@@ -6215,7 +6233,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "plat 61 months old, nothing started",
-       "research": ""
+       "research": "Elementix: not found (No deed on site box (entity First America Homes). Entity-wide (not site): 5 newest read, n)"
       },
       {
        "id": "pl:S-48339-00097|Signorelli Company",
@@ -6228,7 +6246,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "plat 63 months old, nothing started",
-       "research": ""
+       "research": "Elementix: CANEY MILLS DEVELOPMENT CO LLC (developer); 0 homes sold since 2023; counts are for the company, not this site"
       },
       {
        "id": "pl:S-48339-00415|STONEMANOR HOMES",
@@ -6241,7 +6259,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "plat 36 months old, nothing started",
-       "research": ""
+       "research": "Elementix: HSB CONSTRUCTION SERVICES LLC (builder); 0 homes sold since 2023; 7 lots bought since 2023; latest lot buy 2024-06-25"
       },
       {
        "id": "pl:S-48157-00082|Terrenos Houston",
@@ -6267,7 +6285,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "plat 36 months old, nothing started",
-       "research": ""
+       "research": "Elementix: BOST CONSTRUCTION CO INC (builder); 1 homes sold since 2023; 1 lots bought since 2023; counts are for the company, not this site"
       },
       {
        "id": "pl:S-37085-00002|CATES BUILDING INC",
@@ -6280,7 +6298,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "plat 116 months old, nothing started",
-       "research": ""
+       "research": "Elementix: CATES BUILDING INC (builder); 2 homes sold since 2023; 1 lots bought since 2023; counts are for the company, not this site"
       },
       {
        "id": "pl:S-37037-00032|GA 240 LLC",
@@ -6293,7 +6311,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "plat 87 months old, nothing started",
-       "research": ""
+       "research": "Elementix: GA 240 LLC (builder); 3 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2025-04-30; address found; counts are for the company, not this site"
       },
       {
        "id": "pl:S-37183-45029|McKee Homes",
@@ -6319,7 +6337,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "plat 16 months old, nothing started",
-       "research": ""
+       "research": "Elementix: PARAGON BUILDING GROUP INC (builder); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-07-20; address found"
       },
       {
        "id": "pl:S-37101-00286|Stone Street Builders",
@@ -6579,7 +6597,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "no date on record",
-       "research": ""
+       "research": "Elementix: CAROLINA ELITE BUILDERS LLC; 0 homes sold since 2023; 2 lots bought since 2023; counts are for the company, not this site"
       },
       {
        "id": "pl:S-37071-00002|NW Lake Wylie",
@@ -6592,7 +6610,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "no date on record",
-       "research": "Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: NW LAKE WYLIE LLC (developer); 0 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pl:S-37101-10008|ARCHER'S PARK LLC",

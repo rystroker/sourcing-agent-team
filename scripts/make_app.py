@@ -37,6 +37,38 @@ NAV_CSS = """
 """
 
 
+# Ryan, 2026-12-18: "put a yellow section right below the header section ... 1/3 the height of the header. The yellow
+# section simplifies the function name of each tab": one plain name under each tab (tabs with none stay blank)
+TAB_BAND = {"explorer": "Raw Leads", "radar": "Filters", "allocation": "Qualified Leads", "call-sheets": "Working Lists",
+            "scoreboard": "KPIs"}
+NAV_CSS += """
+.ybar{position:relative;display:block;width:100%;background:#FFD84D;height:20px;overflow:hidden}
+.ybar i{position:absolute;top:0;bottom:0;width:1px;background:rgba(17,19,23,.28)}
+.appbar nav a.stg+a.stg{box-shadow:inset 1px 0 0 rgba(255,255,255,.32)}
+.appbar nav a[data-m=explorer]+a[data-m=radar]{box-shadow:inset 1px 0 0 #C9CED8}
+.ybar span{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;
+ font:700 12px/1 Inter,system-ui,sans-serif;color:#1A1A1A;letter-spacing:.02em}
+"""
+BAND_JS = """
+(()=>{const h=document.querySelector(".appbar");if(!h)return;const B=__BAND__;
+// its own block right under the header (never a flex item of the header, so a resize cannot pull it into the tab row);
+// each label sits under its tab and is clipped to the visible part of the tab strip
+const y=document.createElement("div");y.className="ybar";h.insertAdjacentElement("afterend",y);
+const nav=h.querySelector("nav");const sp={};
+for(const k in B){const a=h.querySelector('nav a[data-m="'+k+'"]');if(!a)continue;const s=document.createElement("span");s.textContent=B[k];y.appendChild(s);sp[k]=[a,s]}
+const tabs=[...h.querySelectorAll("nav a")];const ln=[];for(let i=0;i<=tabs.length;i++){const l=document.createElement("i");y.appendChild(l);ln.push(l)}
+const fit=()=>{const H=h.getBoundingClientRect().height;y.style.height=Math.max(14,Math.min(24,Math.round(H/3)))+"px";
+const o=y.getBoundingClientRect().left,nr=nav?nav.getBoundingClientRect():{left:-1e9,right:1e9};
+const put=(el,l,r)=>{const L=Math.max(l,nr.left),R=Math.min(r,nr.right);if(R-L<8){el.style.display="none";return}el.style.display="";el.style.left=(L-o)+"px";if(el.tagName==="SPAN")el.style.width=(R-L)+"px"};
+for(const k in sp){const r=sp[k][0].getBoundingClientRect();put(sp[k][1],r.left,r.right)}
+tabs.forEach((a,i)=>{const r=a.getBoundingClientRect();const x=r.left;ln[i].style.display=(i&&x>=nr.left&&x<=nr.right)?"":"none";ln[i].style.left=(x-o)+"px";
+if(i===tabs.length-1){const z=r.right-1;ln[i+1].style.display=(z>=nr.left&&z<=nr.right)?"":"none";ln[i+1].style.left=(z-o)+"px"}})};
+fit();addEventListener("resize",fit);if(nav)nav.addEventListener("scroll",fit,{passive:true});
+if(window.ResizeObserver)new ResizeObserver(fit).observe(h);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+""".replace("__BAND__", __import__("json").dumps(TAB_BAND))
+
+
 def nav_link(m, label):
     n, stage = STAGES.get(m, (None, ""))
     num = f'<span class="sn">{n}</span>' if n else ""
@@ -401,7 +433,7 @@ def build(date, out_dir=None):
             f'<span class="prod">Builder Coverage</span><nav aria-label="Modules">{nav}</nav>'
             f'<div class="dh"><button type="button" class="dhchip" id="dhchip" aria-expanded="false" aria-controls="dhpanel"><span class="dhi" aria-hidden="true"></span><span class="dht">Data health</span></button>'
             f'<div class="dhpanel" id="dhpanel" role="dialog" aria-label="Data health" hidden></div></div></header>\n' + "\n".join(mods) +
-            "\n<script>\n" + UI.KIT_JS + "\n" + HEALTH_JS.replace("__HEALTH__", _health(run)) + "\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
+            "\n<script>\n" + UI.KIT_JS + "\n" + HEALTH_JS.replace("__HEALTH__", _health(run)) + "\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + BAND_JS + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(out_dir or os.path.join(run, "launch"), "app.html")
     open(out, "w", encoding="utf-8").write(page)
     return out

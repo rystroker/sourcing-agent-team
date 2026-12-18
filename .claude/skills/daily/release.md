@@ -82,7 +82,7 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
      Lead). An unclear hit → `--status failed --note "possible duplicate: <ids>"`, a line for Ryan.
    - **One write** with `manage_crm_objects`: `create_company` (company + its contacts, associated); `create_contact`
      (associated to `company_id`); `set_owner` (updateRequest, company, `hubspot_owner_id` only); `create_lead`
-     (createRequest, objectType leads, `lead.properties`, associated to `company_id` and to `contact_id` when present;
+     (createRequest, objectType leads, `lead.properties`, associated to `company_id` and to `contact_id`: a ready Lead always carries one, from our ledger or the board pull's contacts on the company; none → blocked "no contact on the company" (D-035);
      no owner); `set_lead_owner` (updateRequest, objectType leads, `lead_id`, `hubspot_owner_id` only).
      Then `--record --status created` with `--company-id`, `--contact-ids`, `--lead-id` as they apply.
      A refusal for a missing owner (Ron item 17) → `--status failed --note "waiting on Ron 17"`; carry on.

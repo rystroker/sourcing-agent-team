@@ -19,7 +19,7 @@ the ledger views it shows, live or a dated snapshot). Every run that publishes t
     python3 -I scripts/lead_pages.py --test
 The apps' own publish stays with refresh_today.py and tool_guard; here they are checked, never published.
 Stdlib only."""
-import argparse, datetime as dt, json, os, shlex, subprocess, sys, tempfile
+import argparse, csv, datetime as dt, json, os, shlex, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -81,7 +81,7 @@ def build(date, run_dir=None, pages=None, events=None, path=None, run=True, ledg
                 res[p["key"]] = {**r, "status": "stopped", "why": f"build failed: {err[:200]}"}
                 continue
         res[p["key"]] = {**r, "status": "app" if p.get("kind") == "app" else "ready", "why": ""}
-    T = LV.totals(LV.current(date, events, path))
+    T = LV.all_totals(date, d, events, path)   # every lead, with a rep included (Ryan, 2026-12-18)
     vp = os.path.join(d, LV.VIEWS_FILE)
     shown = json.load(open(vp, encoding="utf-8")) if os.path.exists(vp) else {}
     for p in pages:
@@ -168,6 +168,24 @@ def self_test():
         r = build("2026-12-17", d, pages, ev, ledger=led)
         assert r["gates"]["status"] == "stopped" and "as of 2026-12-16" in r["gates"]["why"], r["gates"]
         assert r["gtm"]["status"] == "app" and r["gtm"]["why"].startswith("WARN") and "ready 5" in r["gtm"]["why"], r["gtm"]
+        # plant: the GTM app's Signal Explorer tab counts (Held, All Leads, All Builders) differ from the ledger
+        pages[0]["views"] = ["Radar", "Signal Explorer tabs"]
+        # (Ryan, 2026-12-18: All Leads = every lead, with a rep included, and its status breakdown)
+        st = {k: 0 for k in LV.LEAD_GROUPS}
+        LV.record("2026-12-17", "Signal Explorer tabs", {"leads": 2, "lead_builders": 0, "held": 1, "lead_status": dict(st, held=1),
+                                                         "as_of": "2026-12-17T10:00:00Z"}, d)
+        w = build("2026-12-17", d, pages, ev, ledger=led)["gtm"]["why"]
+        assert all(f"Signal Explorer tabs: {k}" in w for k in ("leads 2", "held 1", "lead_status")) and "lead_builders" not in w, w
+        # a lead with a rep (the day's table) counts in All Leads though it never ran the gates
+        with open(os.path.join(d, "signal-explorer.csv"), "w", newline="") as f:
+            cw = csv.DictWriter(f, fieldnames=["approve_id", "builder", "allocated", "rep", "step"]); cw.writeheader()
+            cw.writerow({"approve_id": "L1", "builder": "B", "allocated": "none", "step": "your approval"})
+            cw.writerow({"approve_id": "L7", "builder": "C", "allocated": "current", "rep": "ben"})
+        ev.append({"ts": "2026-12-10", "stage": "qualified", "event_id": "qualified:L7:2026-12-10", "outcome": "Worked", "detail": "{}"})
+        LV.record("2026-12-17", "Signal Explorer tabs", {"leads": 2, "lead_builders": 0, "held": 0, "lead_status": dict(st, ready=1, **{"with a rep now": 1}),
+                                                         "as_of": "2026-12-17T10:00:00Z"}, d)
+        LV.record("2026-12-17", "Radar", {"ready": 1, "as_of": "2026-12-17T10:00:00Z"}, d)
+        assert not build("2026-12-17", d, pages, ev, ledger=led)["gtm"]["why"], "tab counts equal to the ledger pass"
         # ready: a page with no live check, or with an outside publish live, stops; others publish
         LV.record("2026-12-17", "Lead gates page", {"projects": 1, "ready": 1, "as_of": "2026-12-17T10:00:00Z"}, d)
         build("2026-12-17", d, pages, ev, ledger=led)
@@ -181,7 +199,7 @@ def self_test():
         assert any(x.startswith("STOPPED gates: outside publish live") for x in ready("2026-12-17", d)[0])
     keys = [p["key"] for p in load()]
     assert {"gtm", "reps", "gates", "tuning"} <= set(keys) and set(keys) <= set(PL.APPS), keys
-    print("lead_pages self-test: 11 passed")
+    print("lead_pages self-test: 14 passed")
     return 0
 
 

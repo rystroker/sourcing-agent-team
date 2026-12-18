@@ -61,7 +61,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Ledger views: every view's totals equal the Project Ledger's (D-067)
 
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-18T12:41:30Z; the ledger is at 2026-12-18T14:24:22Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
+- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-18T14:24:22Z; the ledger is at 2026-12-18T14:59:05Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Publish gate
 
