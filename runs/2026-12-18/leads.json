@@ -1472,8 +1472,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "contact email: domain not the builder's"
+"value": "no",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -19564,8 +19564,8 @@
 "next": "joins the builder's record (rough)",
 "gates": {},
 "web_presence": {
-"value": "no",
-"source": "contact email"
+"value": "unknown",
+"source": "contact email: domain not the builder's"
 },
 "unlock": null,
 "unlock_row": null,

@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-18T10:40:00Z",
+ "pulled": "2026-12-18T14:23:29Z",
  "source": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S triage",
  "docs": [
   {
@@ -355,6 +355,22 @@
    "decision": "Approve",
    "id": "pi_raleigh:6699335",
    "project": "Cottages at Wellington"
+  },
+  {
+   "at": "2026-12-18T14:22:45.365Z",
+   "builder": "GARMAN HOMES LLC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pl:S-37135-00029|GARMAN HOMES LLC",
+   "project": "Tupelo Junction South Ph3"
+  },
+  {
+   "at": "2026-12-18T14:22:44.267Z",
+   "builder": "GFO Home",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pl:S-48491-00134|GFO Home",
+   "project": "Lariat Secs"
   },
   {
    "at": "2026-12-16T16:48:31.455Z",

@@ -1,6 +1,6 @@
 {
 "date": "2026-12-18",
-"built_at": "2026-12-18T12:41:30Z",
+"built_at": "2026-12-18T14:26:38Z",
 "rules_hash": "e02c41d75028",
 "mode": "live",
 "leads": 799,
@@ -12,9 +12,8 @@
 "held: project": 30,
 "held: allocated": 9,
 "waiting on homebuilder, theirs": 4,
+"Needs HubSpot": 4,
 "waiting on homebuilder": 2,
-"Needs HubSpot": 2,
-"your approval": 2,
 "waiting on theirs": 1
 },
 "by_gate": {
@@ -60,12 +59,12 @@
 },
 "approval": {
 "n/a": 785,
-"pass": 3,
-"wait": 11
+"pass": 5,
+"wait": 9
 },
 "hubspot": {
-"n/a": 796,
-"flag": 3
+"n/a": 794,
+"flag": 5
 },
 "owner_set": {
 "n/a": 799
@@ -21075,19 +21074,21 @@
 "id": "pl:S-48491-00134|GFO Home",
 "builder": "GFO Home",
 "project": "Lariat Secs",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48491-00134",
 "metro": "Austin",
 "lots": 11,
 "rank": "",
 "company_id": "42424830531",
-"approved_at": "",
+"approved_at": "2026-12-18T14:22:44.267Z",
 "county": "Williamson",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
-"evidence": {},
+"evidence": {
+"hubspot": "Needs HubSpot: Lead"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -21126,12 +21127,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -28709,19 +28710,21 @@
 "id": "pl:S-37135-00029|GARMAN HOMES LLC",
 "builder": "GARMAN HOMES LLC",
 "project": "Tupelo Junction South Ph3",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37135-00029",
 "metro": "Raleigh",
 "lots": 30,
 "rank": "",
 "company_id": "19100250774",
-"approved_at": "",
+"approved_at": "2026-12-18T14:22:45.365Z",
 "county": "Orange",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
-"evidence": {},
+"evidence": {
+"hubspot": "Needs HubSpot: Lead"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -28760,12 +28763,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -42205,81 +42208,6 @@
 "allocated": {
 "result": "held",
 "why": "Was with Mike: already allocated (rep history kept, not re-queued)"
-}
-}
-},
-{
-"id": "cl:S-37119-00746|Four Corners of Charlotte",
-"builder": "Four Corners of Charlotte",
-"project": "LONG CREEK",
-"step": "held: allocated",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-37119-00746",
-"metro": "Charlotte",
-"lots": 53,
-"rank": "37",
-"company_id": "17254256248",
-"approved_at": "",
-"evidence": {
-"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Four Corners of Charlotte"
-},
-"address": {
-"result": "pass",
-"why": "coordinates only: 35.30768, -80.90848"
-},
-"timely": {
-"result": "pass",
-"why": "call window: in window"
-},
-"homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
-},
-"project": {
-"result": "pass",
-"why": "53 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan screen: no site-tied loan"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
-},
-"approval": {
-"result": "wait",
-"why": "ready for your approval"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-},
-"allocated": {
-"result": "held",
-"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -57770,6 +57698,81 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+}
+}
+},
+{
+"id": "cl:S-37119-00746|Four Corners of Charlotte",
+"builder": "Four Corners of Charlotte",
+"project": "LONG CREEK",
+"step": "held: allocated",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"origin": "ranked",
+"site_code": "S-37119-00746",
+"metro": "Charlotte",
+"lots": 53,
+"rank": "37",
+"company_id": "17254256248",
+"approved_at": "",
+"evidence": {
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Four Corners of Charlotte"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 35.30768, -80.90848"
+},
+"timely": {
+"result": "pass",
+"why": "call window: in window"
+},
+"homebuilder": {
+"result": "pass",
+"why": "on the master ranking (a mapped builder)"
+},
+"project": {
+"result": "pass",
+"why": "53 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan screen: no site-tied loan"
+},
+"theirs": {
+"result": "pass",
+"why": "registry not-theirs applied upstream"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "contact already on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 }
