@@ -781,7 +781,7 @@ ML_LABEL = {"lead_id": "Lead ID", "source": "Source", "source_id": "Source ID", 
             "held_reason": "Why held", "held_detail": "Why held (gate's words)", "rep": "Rep", "loan_check": "Loan check",
             "loan_source": "Loan check source", "loan_checked_on": "Loan checked on", "loan_note": "Loan note",
             "elementix": "Elementix research", "web": "Web research", "hubspot_company_id": "HubSpot company ID"}
-ML_SHOWN = ["builder", "project", "market", "lots", "stage", "filed", "furthest_gate", "status", "held_reason", "loan_check"]
+ML_SHOWN = ["builder", "project", "market", "lots", "stage", "filed", "furthest_gate", "status"]   # 8 by default (UX gate, 2026-12-18); the rest are in Columns
 ML_CSS = ("#sx-one table.sxm{table-layout:auto;width:max-content;min-width:100%}#sx-one .sxm th,#sx-one .sxm td{max-width:170px;min-width:0;width:auto!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:10px}#sx-one .sxm th.num,#sx-one .sxm td.num{max-width:70px}"
           "#sx-one .sxm thead th{position:sticky;top:0;z-index:2;background:var(--panel,#fff);cursor:pointer}#sx-one .sxm thead tr.flt th{top:var(--sxh,30px);cursor:default;padding:2px 4px;font-weight:400}"
           "#sx-one .sxm tr.flt input,#sx-one .sxm tr.flt select{width:100%;min-width:44px;box-sizing:border-box;font:12px Inter,system-ui,sans-serif;padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--panel,#fff);color:inherit}"
@@ -789,7 +789,7 @@ ML_CSS = ("#sx-one table.sxm{table-layout:auto;width:max-content;min-width:100%}
           "#sx-one .sxm-rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px 18px;max-width:var(--gw,100%);padding:8px 4px}"
           "#sx-one .sxm-rec h4{margin:0 0 4px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}"
           "#sx-one .sxm-rec dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 10px;margin:0;font-size:13px}#sx-one .sxm-rec dt{color:var(--muted)}#sx-one .sxm-rec dd{margin:0;overflow-wrap:anywhere}"
-          "#sx-one .sxm-rec table{border-collapse:collapse;font-size:12px;width:100%}#sx-one .sxm-rec table td{white-space:normal;max-width:none;padding:2px 8px 2px 0;border:0;vertical-align:top;overflow-wrap:anywhere}"
+          "#sx-one .sxm-rec table{border-collapse:collapse;font-size:12px;width:100%}#sx-one .sxm-rec table td.hl{white-space:nowrap}#sx-one .sxm-rec table td{white-space:normal;max-width:none;padding:2px 8px 2px 0;border:0;vertical-align:top;overflow-wrap:anywhere}"
           "#sx-one .sxm-old{max-width:var(--gw,100%)}#sx-one .sx-led{font-size:13px;color:var(--muted)}#sx-one .sx-led.bad{color:var(--debt);font-weight:600}"
           "#sx-one details.sx-cols{position:relative;font-size:13px}#sx-one details.sx-cols summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px}"
           "#sx-one details.sx-cols>div{position:absolute;right:0;z-index:5;background:var(--panel,#fff);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:grid;grid-template-columns:repeat(2,max-content);gap:2px 16px;max-height:60vh;overflow:auto;box-shadow:0 8px 24px rgba(17,19,23,.16)}"
@@ -839,16 +839,15 @@ def master_view(date, rows, X):
             f'<span class="sx-led{"" if ok else " bad"}" id="sx-led">{e(line)}</span>'
             '<button type="button" class="reset" id="sx-clr">Clear column filters</button>'
             '<details class="sx-cols"><summary>Columns</summary><div id="sx-cols"></div></details>'
-            '<span class="hint">The Master Leads table: one row per lead, one lead per site and builder · click a header to sort (newest filing first to start) · '
-            'filter under any header · click a row for everything on the lead, its history and the full record</span></div>'
+            '<span class="hint">One row per lead · click a header to sort · filter under any header · click a row for its record and history</span></div>'
             '<div class="gbox"><table class="bxg sxm"><thead><tr id="sx-h"></tr><tr class="flt" id="sx-f"></tr></thead><tbody id="sx-b"></tbody></table></div></section>'
             '<script>(()=>{const C=' + J(spec) + ',D=' + J(data) + ',H=' + J(hist) + ',RK=' + J(rank) + ';'
             'const X=' + J(X) + ';window.SXX=X;const O=new Set();'
             + SX_DETAIL_JS + r"""
 const $=i=>document.getElementById(i),b=$("sx-b"),hd=$("sx-h"),fl=$("sx-f"),n=$("sx-n"),q=$("f-q"),RI=C.length;
 const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ix=k=>C.findIndex(c=>c[0]===k),FI=ix("filed"),BI=ix("builder"),PI=ix("project"),MI=ix("market"),ID=ix("lead_id");
-let mk="",sk=FI,sd=-1;const F={},V=new Set(C.map((c,i)=>c[4]?i:-1).filter(i=>i>=0));
+const LB=Object.fromEntries(C.map(c=>[c[0],c[1]]));const ix=k=>C.findIndex(c=>c[0]===k),FI=ix("filed"),BI=ix("builder"),PI=ix("project"),MI=ix("market"),ID=ix("lead_id");
+let mk="",sk=FI,sd=-1;const F={},V=new Set(C.map((c,i)=>c[4]?i:-1).filter(i=>i>=0));const LS="sx-master-v1";try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){const v=(s.v||[]).map(ix).filter(i=>i>=0);if(v.length){V.clear();v.forEach(i=>V.add(i))}const k=ix(s.k);if(k>=0){sk=k;sd=s.d<0?-1:1}}}catch(_){}const save=()=>{try{localStorage.setItem(LS,JSON.stringify({v:[...V].map(i=>C[i][0]),k:C[sk][0],d:sd}))}catch(_){}};
 const stc=t=>{t=t.toLowerCase();return t.includes("stall")?"st-stalled":t.includes("build")?"st-building":t.includes("plat")?"st-lots-ready":t?"st-land":""};
 const sgc=s=>/^Ready/.test(s)?"age-3":/now$/.test(s)?"hs-hot":/Pool|HubSpot|contact/.test(s)?"hs-new":/before/.test(s)?"hs-open":/^Held/.test(s)?"":"hs-unc";
 const cell=(c,v)=>{if(v==="")return '<td class="nr">not on record</td>';const k=C[c][0];
@@ -869,13 +868,13 @@ function draw(){const t=(q&&q.value||"").trim().toLowerCase(),fs=Object.entries(
  const gb=b.closest(".gbox");if(gb)gb.style.setProperty("--gw",(gb.clientWidth-24)+"px");
  b.innerHTML=R.length?R.map(d=>{const o=O.has(d[ID]);return `<tr data-i="${E(d[ID])}"${o?' class="open"':""}><td class="ctl"><button type="button" class="cx" aria-expanded="${o}" aria-label="${o?"Hide":"Show"} everything on ${E(d[PI]||d[BI]||d[ID])}">▸</button></td>${vs.map(i=>cell(i,d[i])).join("")}</tr>`+(o?`<tr class="sub"><td colspan="${span}" data-x="${E(d[ID])}"></td></tr>`:"")}).join(""):`<tr class="none"><td colspan="${span}">No lead matches these filters.</td></tr>`;
  b.querySelectorAll("td[data-x]").forEach(td=>{const d=D.find(r=>r[ID]===td.dataset.x),h=H[d[ID]]||[];
-  td.innerHTML=`<div class="sxm-rec"><div><h4>Everything on this lead</h4><dl>${C.map((c,i)=>`<dt>${E(c[1])}</dt><dd>${d[i]===""?'<span class="nr" style="color:var(--muted)">not on record</span>':E(d[i])}</dd>`).join("")}</dl></div>`
-   +`<div><h4>History in the Master Leads table (${h.length})</h4>${h.length?`<table>${h.map(([a,f,o,w])=>`<tr><td>${E(a)}</td><td>${E(f)}</td><td>${f[0]==="("?E(w||o):E(o||"blank")+" → "+E(w||"blank")}</td></tr>`).join("")}</table>`:'<p class="muted">No change recorded yet.</p>'}</div></div><div class="sxm-old"></div>`;
+  td.innerHTML=`<div class="sxm-rec"><div><h4>Everything on this lead</h4><dl>${C.map((c,i)=>i).sort((a,c)=>(/^(lead_id|source_id)$/.test(C[a][0])-/^(lead_id|source_id)$/.test(C[c][0]))||a-c).map(i=>[C[i],i]).map(([c,i])=>`<dt>${E(c[1])}</dt><dd>${d[i]===""?'<span class="nr" style="color:var(--muted)">not on record</span>':E(d[i])}</dd>`).join("")}</dl></div>`
+   +`<div><h4>History in the Master Leads table (${h.length})</h4>${h.length?`<table>${h.map(([a,f,o,w])=>`<tr><td>${E(a)}</td><td class="hl">${E(LB[f]||f.replace(/^\((.*)\)$/,(m,x)=>x[0].toUpperCase()+x.slice(1)))}</td><td>${f[0]==="("?E(w||o):E(o||"blank")+" → "+E(w||"blank")}</td></tr>`).join("")}</table>`:'<p class="muted">No change recorded yet.</p>'}</div></div><div class="sxm-old"></div>`;
   if(d[RI]>=0)sxDetail(td.querySelector(".sxm-old"),d[RI])})}
 function cols(){$("sx-cols").innerHTML=C.map((c,i)=>`<label><input type="checkbox" data-c="${i}"${V.has(i)?" checked":""}> ${E(c[1])}</label>`).join("")}
-hd.addEventListener("click",ev=>{const h=ev.target.closest("th[data-k]");if(!h)return;const k=+h.dataset.k;sd=sk===k?-sd:1;sk=k;head();draw()});
+hd.addEventListener("click",ev=>{const h=ev.target.closest("th[data-k]");if(!h)return;const k=+h.dataset.k;sd=sk===k?-sd:1;sk=k;save();head();draw()});
 fl.addEventListener("input",ev=>{const x=ev.target.closest("[data-f]");if(!x)return;const i=x.dataset.f;if(x.tagName==="SELECT"){if(x.value==="\u0000")delete F[i];else F[i]=x.value}else{if(x.value)F[i]=x.value;else delete F[i]}draw()});
-$("sx-cols").addEventListener("change",ev=>{const x=ev.target.closest("[data-c]");if(!x)return;const i=+x.dataset.c;x.checked?V.add(i):(V.delete(i),delete F[i]);head();draw()});
+$("sx-cols").addEventListener("change",ev=>{const x=ev.target.closest("[data-c]");if(!x)return;const i=+x.dataset.c;x.checked?V.add(i):(V.delete(i),delete F[i]);if(!V.has(sk)){sk=FI;sd=-1}save();head();draw()});
 $("sx-clr").addEventListener("click",()=>{Object.keys(F).forEach(k=>delete F[k]);head();draw()});
 b.addEventListener("click",ev=>{if(ev.target.closest("a,tr.sub")||String(getSelection()).trim())return;const tr=ev.target.closest("tr[data-i]");if(!tr)return;
  const i=tr.dataset.i;O.has(i)?O.delete(i):O.add(i);draw();const c=[...b.querySelectorAll("tr[data-i]")].find(r=>r.dataset.i===i);if(c&&ev.target.closest(".cx"))c.querySelector(".cx").focus()});
