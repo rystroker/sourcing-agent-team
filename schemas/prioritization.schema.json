@@ -2635,6 +2635,65 @@
        "type": "boolean"
       }
      }
+    },
+    "held_research": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "daily",
+      "elementix_daily_cap",
+      "web_daily_cap",
+      "batch_size",
+      "calls_per_project",
+      "order",
+      "brief",
+      "sources_run"
+     ],
+     "properties": {
+      "daily": {
+       "type": "boolean"
+      },
+      "elementix_daily_cap": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1000
+      },
+      "web_daily_cap": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1000
+      },
+      "batch_size": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100
+      },
+      "calls_per_project": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 10
+      },
+      "order": {
+       "type": "string",
+       "enum": [
+        "newest_filed_first",
+        "largest_group_first"
+       ]
+      },
+      "brief": {
+       "type": "string"
+      },
+      "sources_run": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "elementix",
+         "web"
+        ]
+       }
+      }
+     }
     }
    }
   },

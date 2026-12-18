@@ -152,6 +152,7 @@ def build(date, gates, table, pool):
         alloc = t.get("allocated") or p.get("allocated") or "none"
         if alloc in ("current", "past"):   # Ryan, 2026-12-17: "given the ledger, I don't want to see leads that were already allocated to a rep"
             skipped[alloc] += 1
+            skipped["held_with_rep" if step.startswith("held: ") else "not_held_with_rep"] += 1
             continue
         row = {"id": r["id"], "builder": r.get("builder") or t.get("builder") or "", "project": r.get("project") or t.get("project") or "",
                "market": ((t.get("metro") or p.get("metro") or "").split(" / ")[0]), "lots": t.get("lots") or p.get("lots") or "",
@@ -166,6 +167,8 @@ def build(date, gates, table, pool):
             grp["rows"].append(dict(row, why=why, research=found))
         elif step == "your approval":   # passed every gate: not pushed back, so not in this view (Ryan, 2026-12-17)
             skipped["passed"] += 1
+        else:
+            skipped["not_held:" + step] += 1
     gl = dict(GATE)
     res = []
     for g in [x for x, _ in GATE] + [x for x in out if x not in gl]:
@@ -186,6 +189,11 @@ def build(date, gates, table, pool):
             "gates_rows": len(gates.get("rows", [])), "not_in_pool": sum(s["held"] for s in res) + skipped["passed"], "held": sum(s["held"] for s in res if s["gate"] != "approval"),
             "passed": skipped["passed"],
             "allocated_left_out": {"with a rep now": skipped["current"], "with a rep before": skipped["past"]},
+            # how this view adds up to the Project Ledger's own count (Ryan, 2026-12-18: "Make sure it aligns with the Ledger")
+            "ledger": {"projects": len(gates.get("rows", [])), "held": sum(1 for r in gates.get("rows", []) if (r.get("step") or "").startswith("held: ")),
+                       "held_with_rep": skipped["held_with_rep"], "shown": sum(s["held"] for s in res),
+                       "not_held": {k[9:]: v for k, v in skipped.items() if k.startswith("not_held:")}, "passed": skipped["passed"],
+                       "not_held_with_rep": skipped["not_held_with_rep"]},
             "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "source_labels": SOURCES, "no_data": sum(x["count"] for s in res for x in s["groups"] if not x["sources"]), "sections": res}
 
 
