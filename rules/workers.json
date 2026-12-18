@@ -1,12 +1,23 @@
 {
   "_doc": "Which Workers the morning run skips, as data. One home for a pause: the Strategist, the /daily skill, daily.js and scripts/check_run.py read it here. Changed only with Ryan's yes, logged in rules/CHANGELOG.md.",
   "outreach_prep": {
-    "paused": true,
-    "since": "2026-12-10",
-    "said": "Pause on the Outreach Prep until we've implemented the sequence integration into HubSpot",
-    "while_paused": "No briefs and no Gmail drafts are written. The Strategist says so in one line of Blocked / flagged. Briefs already on file and drafts already in Ryan's Gmail are left as they are.",
-    "resumes_when": "The Loop runs as a HubSpot Sequence (Ron's item OI-21, spec scripts/hubspot_sequences.md) and Ryan lifts the pause",
+    "paused": false,
+    "since": "2026-12-18",
+    "said": "for #2 - turn the outreach prep back on to focus on this task",
+    "scope": [
+      "call_sheet_drafts"
+    ],
+    "scope_doc": "On for one job only: a builder-specific suggested email under 'Log a call' on every call-sheet card (scripts/email_drafts.py; #2 of research/sales-call-2026-12-18/improvements.md). Not in scope, so still off: briefs (runs/<d>/briefs/) and Gmail drafts. Nothing is sent; the rep copies, edits and sends.",
     "history": [
+      {
+        "paused": true,
+        "since": "2026-12-10",
+        "said": "Pause on the Outreach Prep until we've implemented the sequence integration into HubSpot",
+        "while_paused": "No briefs and no Gmail drafts are written. The Strategist says so in one line of Blocked / flagged. Briefs already on file and drafts already in Ryan's Gmail are left as they are.",
+        "resumes_when": "The Loop runs as a HubSpot Sequence (Ron's item OI-21, spec scripts/hubspot_sequences.md) and Ryan lifts the pause",
+        "resumed": "2026-12-18",
+        "resumed_said": "for #2 - turn the outreach prep back on to focus on this task"
+      },
       {
         "paused": false,
         "since": "2026-12-01",

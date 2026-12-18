@@ -187,8 +187,11 @@ IGNORE_PAUSE = False   # the self-test checks the brief rules with the pause off
 
 def briefs_paused(root):
     p = os.path.join(root, "rules", "workers.json")
-    return (not IGNORE_PAUSE and os.path.exists(p)
-            and bool(json.load(open(p, encoding="utf-8")).get("outreach_prep", {}).get("paused")))
+    if IGNORE_PAUSE or not os.path.exists(p):
+        return False
+    op = json.load(open(p, encoding="utf-8")).get("outreach_prep", {})
+    # Ryan, 2026-12-18: back on for call-sheet email drafts only; briefs stay off unless "briefs" is in its scope
+    return bool(op.get("paused")) or ("scope" in op and "briefs" not in op["scope"])
 
 
 def check_briefs(run, root):
@@ -197,7 +200,7 @@ def check_briefs(run, root):
         since = json.load(open(os.path.join(root, "rules", "workers.json"), encoding="utf-8"))["outreach_prep"].get("since", "")
         if os.path.basename(os.path.normpath(run)) <= since:
             return []   # the pause began during this run's day (Ryan, 2026-12-10): briefs written before it stand
-        return ["briefs were written while Outreach Prep is paused (rules/workers.json)"] if brief_files(run) else []
+        return ["briefs were written while Outreach Prep is paused or scoped to call-sheet drafts (rules/workers.json)"] if brief_files(run) else []
     tb = BF.check_template()
     if tb:
         return tb
