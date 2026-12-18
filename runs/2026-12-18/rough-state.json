@@ -7523,8 +7523,8 @@
      "calls_without_disposition": 0,
      "circles": [
       [
-       "o",
-       "Attempt 1: your own cadence",
+       "g",
+       "Attempt 1 logged",
        "touch"
       ],
       [
@@ -7554,25 +7554,25 @@
       ]
      ],
      "company_id": "62906387557",
-     "day": 0,
-     "emails": 0,
+     "day": 1,
+     "emails": 1,
      "entered": "2026-12-17",
      "filed": "2026-10-14",
      "flag": "builder not on Builders tab; new; call now; no mortgage data for Wake County: financing not checked; loan screen unsure",
      "from_warm_list": false,
      "key": "NL-22B19152|Marquis Homes / Snyder Hankins Custom Homes",
-     "last_touch": null,
+     "last_touch": "2026-12-18",
      "loop_start": "2026-12-17",
-     "loop_started": null,
+     "loop_started": "2026-12-18",
      "loop_summary": {
       "days_late": 0,
       "finished": false,
-      "group": "notstarted",
+      "group": "later",
       "live_steps": 7,
       "next_due": "",
       "next_label": "Your own cadence",
       "overdue": 0,
-      "steps_done": 0,
+      "steps_done": 1,
       "window_closed": false
      },
      "lots": "31",
@@ -7673,9 +7673,9 @@
      "site_code": "NL-22B19152",
      "slot": 6,
      "status": "filled",
-     "steps_done": 0,
+     "steps_done": 1,
      "texts": 0,
-     "touches": 0,
+     "touches": 1,
      "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
     },

@@ -1,5 +1,5 @@
 {
- "pulled_at": "2026-12-18T14:43:30Z",
+ "pulled_at": "2026-12-18T16:02:00Z",
  "window_start": "2026-12-04",
  "source": "HubSpot query_crm_data (pull_calendar.py --plan)",
  "engaged": [
@@ -8,6 +8,12 @@
    "name": "KINGER DEVELOPMENT & INVESTMENTS LLC",
    "owner": "404745642",
    "day": "2026-12-14"
+  },
+  {
+   "id": "20621951355",
+   "name": "Material Capital Partners",
+   "owner": "81820750",
+   "day": "2026-12-18"
   },
   {
    "id": "30635171844",

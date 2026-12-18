@@ -1606,8 +1606,8 @@
 },
 "hubspot": {
 "held": 0,
-"flag": 5,
-"pass": 0,
+"flag": 3,
+"pass": 2,
 "held_ids": []
 },
 "owner_set": {
@@ -1639,5 +1639,5 @@
 ]
 }
 },
-"built_at": "2026-12-18 09:46 ET"
+"built_at": "2026-12-18 11:06 ET"
 }
