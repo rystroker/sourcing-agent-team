@@ -1583,7 +1583,7 @@ def build(date, out_dir=None):
     nav = "".join(A.nav_link(m, labels[m]) for m in order if m in labels) + "".join(A.nav_link(m, l) for m, l, _ in mods_def if m not in order and m not in hidden)
     boot = ('{show(location.hash.slice(1)||"explorer");scrollTo(0,0)}\n'   # Ryan, 2026-12-17: open on the Signal Explorer
             'addEventListener("hashchange",()=>requestAnimationFrame(()=>scrollTo(0,0)));')  # a tab id can match an element id (the Radar's #radar)
-    page = ("<meta charset=\"utf-8\">\n<title>GTM Strategist</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
+    page = ("<meta charset=\"utf-8\">\n<title>GTM Strategist</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n" + "\n".join(links) +
             "\n<style>" + "\n".join(css).replace("</", "<\\/") + "</style>\n"
             '<header class="appbar">' + (f'<img class="logo" src="{logo}" alt="Avenue One">' if logo else '<span class="brand">Avenue One</span>') +
             f'<span class="prod">Builder Coverage</span><nav aria-label="Modules">{nav}</nav>'
