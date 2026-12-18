@@ -2511,3 +2511,4 @@ gives the next D-### and replaces the token in the merged files; tool_guard refu
 ## 2026-12-18 — All Leads sort (All Leads design thread)
 - Asked: default sort of All Leads (A closest to a rep first / B urgency rank / C newest filing). Ryan: "give me sort functionality across all columns - default to the most recent filing date".
 - Became: every All Leads column sorts; default Filed newest first, est. dates by their estimate, "not on record" last (research/all-leads-design/design.md section 6).
+- 2026-12-18, same thread. Ryan: "In the ALL LEADS TAB, one column should be the furthest gate that was reached." Became: a "Furthest gate" column (gate name + result, sorts by run order, from the ledger's gate path); the per-gate dot strip moves into the expanded record.

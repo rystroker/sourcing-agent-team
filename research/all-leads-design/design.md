@@ -16,7 +16,7 @@ as well as Including all research or Intel we have about a specific raw lead".
 ## 2. The row (9 columns, one line each)
 
 ```
-▸ | Builder | Project | Market | Lots | Stage | Filed | Gates ●●●●○✕· | Status
+▸ | Builder | Project | Market | Lots | Stage | Filed | Furthest gate | Status
 ```
 
 | Column | Shows | Rule |
@@ -26,7 +26,7 @@ as well as Including all research or Intel we have about a specific raw lead".
 | Lots | number or "not on record" | never blank (ground rule 4) |
 | Stage | one word set (section 3) | never a type, never the window |
 | Filed | the stage date; "est." in grey when extrapolated | blank → "not on record" |
-| Gates | 7 dots in run order: ✓ pass, ⚑ flag, ✕ held, ○ not run | hover = the gate's name and the ledger's why |
+| Furthest gate | the last step the lead reached, in run order, with its result: "Timely · held", "Not financed · flagged", "Your approval · waiting", "Pool", "Rep (Ben)". Sorts by run order. Ryan, 2026-12-18: "one column should be the furthest gate that was reached" | read from the ledger's gate path; the 7-dot strip moves into the record's Gate path |
 | Status | the ledger's one status (`ledger_view.lead_status`) | unchanged words |
 
 Source moves from a column into a filter and the record (it is provenance, not a decision input).
