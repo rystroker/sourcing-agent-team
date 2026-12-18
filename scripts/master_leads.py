@@ -294,6 +294,10 @@ def build(date, ids=None):
         for k, v in r.items():
             if k not in ("lead_id", "source_id", "project", "builder") and RV.PII.search(str(v)):   # no phone or email in git
                 r[k] = ""
+    for r in rows:   # a source's own words for "nothing here" are a blank in the table (the viewer says "not on record")
+        for k in ("filed", "lots", "county", "address", "site_code", "market", "lat", "lon"):
+            if str(r.get(k, "")).strip().lower() in ("not on record", "unknown", "n/a", "—", "-", "none"):
+                r[k] = ""
     ledger_n = len(rows)
     rows, folded = merge_same_site(rows)
     reg = assign_ids(rows, load_ids() if ids is None else ids)
