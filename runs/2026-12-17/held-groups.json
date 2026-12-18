@@ -174,7 +174,7 @@
        "rep": "",
        "origin": "lead",
        "why": "no company named (returns when a lot deed records the buyer)",
-       "research": "Elementix: individual (prior owner J3K Corp) (individual); address found"
+       "research": "Elementix: individual (prior owner J3K Corp); address found"
       },
       {
        "id": "pi:1651445",
@@ -291,7 +291,7 @@
        "rep": "",
        "origin": "lead",
        "why": "no company named (returns when a lot deed records the buyer)",
-       "research": "Elementix: individual (individual); address found"
+       "research": "Elementix: individual; address found"
       },
       {
        "id": "pi:1650709",
@@ -343,7 +343,7 @@
        "rep": "",
        "origin": "lead",
        "why": "no company named (returns when a lot deed records the buyer)",
-       "research": "Elementix: individual (individual); address found"
+       "research": "Elementix: individual; address found"
       },
       {
        "id": "pi:1651431",
@@ -369,7 +369,7 @@
        "rep": "",
        "origin": "lead",
        "why": "no company named (returns when a lot deed records the buyer)",
-       "research": "Elementix: individual (individual); address found"
+       "research": "Elementix: individual; address found"
       },
       {
        "id": "pi:1651428",
@@ -499,7 +499,7 @@
        "rep": "",
        "origin": "lead",
        "why": "no company named (returns when a lot deed records the buyer)",
-       "research": "Elementix: individual (individual); address found"
+       "research": "Elementix: individual; address found"
       },
       {
        "id": "pi:6724873",
@@ -551,7 +551,7 @@
        "rep": "",
        "origin": "lead",
        "why": "no company named (returns when a lot deed records the buyer)",
-       "research": "Elementix: individual (individual); address found"
+       "research": "Elementix: individual; address found"
       },
       {
        "id": "pi_raleigh:508159",
@@ -4268,7 +4268,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": "Elementix: LEGION CUSTOM HOME BUILDERS LLC (builder); 1 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2026-08-27"
+       "research": "Elementix: LEGION CUSTOM HOME BUILDERS LLC; 1 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2026-08-27"
       },
       {
        "id": "pl:S-48339-00100|Magnolia Escondido LLC",
@@ -4567,7 +4567,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": "Elementix: RAYNOR BUILDERS INC (builder); 1 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2026-06-01"
+       "research": "Elementix: RAYNOR BUILDERS INC; 1 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2026-06-01"
       },
       {
        "id": "pl:S-37183-50233|Tripp Loyd Builders",
@@ -4580,7 +4580,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "stalled on the county record",
-       "research": "Elementix: TRIPP LOYD BUILDERS LLC (builder); 1 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2025-10-30 · Web (2026-12-14): site https://loydbuilders.com; builds homes (haiku)"
+       "research": "Elementix: TRIPP LOYD BUILDERS LLC; 1 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2025-10-30 · Web (2026-12-14): site https://loydbuilders.com; builds homes (haiku)"
       },
       {
        "id": "pl:S-37037-00075|Upright Builders",
@@ -4606,7 +4606,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "stalled on the county record (Project (subdivided) / Stalled)",
-       "research": "Elementix: UPRIGHT BUILDERS INC (builder); 2 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-08-11 · Web (2026-12-14): site https://uprightbuilders.com; builds homes (haiku)"
+       "research": "Elementix: UPRIGHT BUILDERS INC; 2 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-08-11 · Web (2026-12-14): site https://uprightbuilders.com; builds homes (haiku)"
       },
       {
        "id": "pl:S-37037-00075|WAGONER HOMES INC",
@@ -4917,7 +4917,7 @@
        "rep": "",
        "origin": "lead",
        "why": "already building: 5 of 5 lots permitted or sold (Keenan's tab)",
-       "research": "Elementix: Plattner Custom Builders (builder) · Web (2026-12-14): site https://www.plattnercustombuilders.com; builds homes (sonnet)"
+       "research": "Elementix: Plattner Custom Builders · Web (2026-12-14): site https://www.plattnercustombuilders.com; builds homes (sonnet)"
       },
       {
        "id": "pi:4929544",
@@ -4995,7 +4995,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "lead",
        "why": "already building: 7 of 7 lots permitted or sold (Keenan's tab)",
-       "research": "Elementix: MTY Builders (builder)"
+       "research": "Elementix: MTY Builders"
       },
       {
        "id": "pi:10314634",
@@ -5190,7 +5190,7 @@
        "rep": "",
        "origin": "lead",
        "why": "already building: 4 of 4 lots permitted or sold (Keenan's tab)",
-       "research": "Elementix: TRIPP LOYD BUILDERS LLC (builder) · Web (2026-12-14): site https://loydbuilders.com; builds homes (haiku)"
+       "research": "Elementix: TRIPP LOYD BUILDERS LLC · Web (2026-12-14): site https://loydbuilders.com; builds homes (haiku)"
       }
      ],
      "count": 42
@@ -5216,7 +5216,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "projects & land",
        "why": "already building: 3 of 5 lots already permitted",
-       "research": "Elementix: Copper Builders (builder); 189 homes sold since 2023; 77 lots bought since 2023; 41 lots owned now; latest lot buy 2026-11-17; counts are for the company, not this site"
+       "research": "Elementix: Copper Builders; 189 homes sold since 2023; 77 lots bought since 2023; 41 lots owned now; latest lot buy 2026-11-17; counts are for the company, not this site"
       },
       {
        "id": "pl:S-48201-00526|A CARING SAFE PLACE INC",
@@ -5307,7 +5307,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "already building: 8 of 9 lots already permitted",
-       "research": "Elementix: CORE BUILDERS LLC (builder); 20 homes sold since 2023; 21 lots bought since 2023; 7 lots owned now; latest lot buy 2026-10-21; counts are for the company, not this site"
+       "research": "Elementix: CORE BUILDERS LLC; 20 homes sold since 2023; 21 lots bought since 2023; 7 lots owned now; latest lot buy 2026-10-21; counts are for the company, not this site"
       },
       {
        "id": "pl:S-48201-00381|CORE BUILDERS LLC",
@@ -5320,7 +5320,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "already building: 7 of 7 lots already permitted",
-       "research": "Elementix: CORE BUILDERS LLC (builder); 20 homes sold since 2023; 21 lots bought since 2023; 7 lots owned now; latest lot buy 2026-10-21; counts are for the company, not this site"
+       "research": "Elementix: CORE BUILDERS LLC; 20 homes sold since 2023; 21 lots bought since 2023; 7 lots owned now; latest lot buy 2026-10-21; counts are for the company, not this site"
       },
       {
        "id": "pl:S-48201-00226|CUNNINGHAM CUSTOM BUILT HOMES",
@@ -5554,7 +5554,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "already building: 6 of 6 lots already permitted",
-       "research": "Elementix: NORTHSTONE BUILDERS LLC (builder); 25 homes sold since 2023; 32 lots bought since 2023; 13 lots owned now; latest lot buy 2026-09-24; counts are for the company, not this site"
+       "research": "Elementix: NORTHSTONE BUILDERS LLC; 25 homes sold since 2023; 32 lots bought since 2023; 13 lots owned now; latest lot buy 2026-09-24; counts are for the company, not this site"
       },
       {
        "id": "pl:S-48201-00011|Ravenna Homes",
@@ -6372,7 +6372,7 @@
        "rep": "",
        "origin": "lead",
        "why": "Plat recorded, past the window",
-       "research": "Elementix: SANTA RITA KC LLC (builder); 1 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-12-04 · Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)"
+       "research": "Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)"
       },
       {
        "id": "pi:10021720",
@@ -6398,7 +6398,7 @@
        "rep": "",
        "origin": "lead",
        "why": "Plat recorded, past the window",
-       "research": "Elementix: CABE BUILDERS LLC (builder); 1 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-10-29 · Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)"
+       "research": "Elementix: CABE BUILDERS LLC; 1 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-10-29 · Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)"
       },
       {
        "id": "pi:10025070",
@@ -6424,7 +6424,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "lead",
        "why": "Plat recorded, past the window",
-       "research": "Elementix: CONTEMPO BUILDER LLC (builder); 2 homes sold since 2023"
+       "research": "Elementix: CONTEMPO BUILDER LLC; 2 homes sold since 2023"
       },
       {
        "id": "pi:10025376",
@@ -6541,7 +6541,7 @@
        "rep": "Touched",
        "origin": "lead",
        "why": "Plat recorded, past the window",
-       "research": "Elementix: UPRIGHT BUILDERS INC (builder); 2 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-08-11 · Web (2026-12-14): site https://uprightbuilders.com; builds homes (haiku)"
+       "research": "Elementix: UPRIGHT BUILDERS INC; 2 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-08-11 · Web (2026-12-14): site https://uprightbuilders.com; builds homes (haiku)"
       },
       {
        "id": "pi_raleigh:11268823",
@@ -6768,7 +6768,7 @@
        "rep": "",
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)",
-       "research": "Elementix: Bowen & Bowen Homebuilders (builder) · Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: Bowen & Bowen Homebuilders · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pi:1449728",
@@ -6846,7 +6846,7 @@
        "rep": "",
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)",
-       "research": "Elementix: DOVAL BUILDERS LLC (builder); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2024-03-25; address found · Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: DOVAL BUILDERS LLC; 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2024-03-25; address found · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pi:2713338",
@@ -6885,7 +6885,7 @@
        "rep": "",
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)",
-       "research": "Elementix: individual (individual); 0 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: individual; 0 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pi:1651028",
@@ -7093,7 +7093,7 @@
        "rep": "",
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)",
-       "research": "Elementix: VIDELLE BUILDERS LLC (builder); 0 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Elementix: VIDELLE BUILDERS LLC; 0 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pi:10011445",
@@ -7470,7 +7470,7 @@
        "rep": "",
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)",
-       "research": "Elementix: Triangle Wholesale Buyer LLC (investor); 2 homes sold since 2023; 3 lots bought since 2023; latest lot buy 2025-11-11 · Web (2026-12-17): site not confirmed; builder not confirmed"
+       "research": "Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pi_raleigh:484345",
@@ -7808,7 +7808,7 @@
        "rep": "",
        "origin": "lead",
        "why": "web: web lookup: no website found",
-       "research": "Elementix: R & A Custom Builders LLC (builder); 3 homes sold since 2023; 4 lots bought since 2023; latest lot buy 2025-08-01 · Web (2026-12-14): no site found; builder not confirmed (haiku)"
+       "research": "Elementix: R & A Custom Builders LLC; 3 homes sold since 2023; 4 lots bought since 2023; latest lot buy 2025-08-01 · Web (2026-12-14): no site found; builder not confirmed (haiku)"
       },
       {
        "id": "pi:10022686",
@@ -8391,7 +8391,7 @@
        "rep": "",
        "origin": "lead",
        "why": "builder not on record",
-       "research": "Elementix: family revocable trust (adjacent parcels) (trust); address found"
+       "research": "Elementix: family revocable trust (adjacent parcels); address found"
       },
       {
        "id": "pi:1980333",
@@ -8404,7 +8404,7 @@
        "rep": "",
        "origin": "lead",
        "why": "builder not on record",
-       "research": "Elementix: family irrevocable trust (name withheld) (trust); address found"
+       "research": "Elementix: family irrevocable trust (name withheld); address found"
       },
       {
        "id": "pi:1650722",

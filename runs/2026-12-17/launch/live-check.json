@@ -1,21 +1,21 @@
 {
  "gtm": {
   "status": "pass",
-  "message": "gtm: live page is v178 as published by Data refresh (2026-12-17T23:57:23Z)",
-  "live_sha256": "dcd1bf20febd82986be5372fe8bed950b605824a5410d0fa0e3e628c7bdbc44d",
-  "checked_utc": "2026-12-18T00:10:27Z"
+  "message": "gtm: live page is v179 as published by Data refresh (2026-12-18T00:11:27Z)",
+  "live_sha256": "5828be253691e15ffe57f404304c3a344506b94ffaed2d5f6a2ed77a26de8504",
+  "checked_utc": "2026-12-18T00:22:13Z"
  },
  "reps": {
   "status": "pass",
-  "message": "reps: live page is v229 as published by Data refresh (2026-12-17T23:57:23Z)",
-  "live_sha256": "2e19611c9e66ff35724b4fd693a6a6a8875bffdd0ee347f18915a7f2f4925786",
-  "checked_utc": "2026-12-18T00:10:27Z"
+  "message": "reps: live page is v230 as published by Data refresh (2026-12-18T00:11:27Z)",
+  "live_sha256": "ba189836b416f2a7943ba7c807ac0f22f380863095a676cfd89e38dfac411215",
+  "checked_utc": "2026-12-18T00:22:13Z"
  },
  "gates": {
-  "status": "warn",
-  "message": "gates: no ledger row yet; record this publish with --record so the next one is checked",
-  "live_sha256": "e0bd250b9351056739dfac074c4b8c2267e10040c2696fce78c945996f22aea1",
-  "checked_utc": "2026-12-18T00:11:43Z"
+  "status": "pass",
+  "message": "gates: live page is v37 as published by Data refresh (2026-12-18T00:11:54Z)",
+  "live_sha256": "46d1163dcdb76ae09b429be55b20e960fc7ce7743d2a4c277bd9c95da6caa864",
+  "checked_utc": "2026-12-18T00:23:34Z"
  },
  "tuning": {
   "status": "warn",

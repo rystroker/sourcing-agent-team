@@ -65,9 +65,7 @@
    "ben: Gracepoint Homes shows 0 touches but 3 are logged since 2026-12-17 (HubSpot record 35147584072; the slot tracks 35147584072)"
   ],
   "triage": [],
-  "views_agree": [
-   "Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-17T23:24:51Z; the ledger is at 2026-12-17T23:54:29Z. Rebuild and republish it in the same run (scripts/lead_pages.py)"
-  ],
+  "views_agree": [],
   "web": [],
   "web_hold": []
  }

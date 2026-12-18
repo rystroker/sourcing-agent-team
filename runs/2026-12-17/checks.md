@@ -52,7 +52,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | FAIL | 6 |
 | One resolver: each slot holds the HubSpot company pool.json gives its builder | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
 
 ## Priority dates: every Priority project dated
 
@@ -81,10 +81,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - ben: Risewell Homes entered 2026-12-17 but the gate engine did not offer it
 - ben: Rockhaven Homes entered 2026-12-17 but the gate engine did not offer it
 - mike: Marquis Homes / Snyder Hankins Custom Homes entered 2026-12-17 but the gate engine did not offer it
-
-## Ledger views: every view's totals equal the Project Ledger's (D-067)
-
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-17T23:24:51Z; the ledger is at 2026-12-17T23:54:29Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Publish gate
 

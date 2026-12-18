@@ -1,7 +1,7 @@
 {
  "date": "2026-12-17",
  "ledger_as_of": "2026-12-17T23:54:29Z",
- "built_utc": "2026-12-18T00:11:27Z",
+ "built_utc": "2026-12-18T00:23:27Z",
  "pages": {
   "reps": {
    "name": "Reps app (Sourcing)",
@@ -32,8 +32,8 @@
    "url": "https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu",
    "file": "research/gate-tuning/gate-tuning.html",
    "kind": "snapshot",
-   "status": "ready",
-   "why": "snapshot of 2026-12-17 changed since its last publish"
+   "status": "skip",
+   "why": "snapshot of 2026-12-17 unchanged since v12"
   }
  }
 }
