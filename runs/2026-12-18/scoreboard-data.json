@@ -92,7 +92,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-18",
- "generated_at": "2026-12-18T15:43:14-05:00",
+ "generated_at": "2026-12-18T16:53:29-05:00",
  "previous_run": "2026-12-17",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -1675,14 +1675,14 @@
      "replies": null
     },
     "week_to_date": {
-     "emails_sent": 23,
+     "emails_sent": 24,
      "emails_bounced": 0,
      "calls_outbound": 18,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 9,
-     "touches": 41,
-     "email_replies": 30,
+     "touches": 42,
+     "email_replies": 32,
      "call_replies_connected": null,
      "new_builders": 3,
      "engaged_entered": 4,
@@ -1707,14 +1707,14 @@
      "replies": 16
     },
     "month_to_date": {
-     "emails_sent": 72,
+     "emails_sent": 73,
      "emails_bounced": 0,
      "calls_outbound": 36,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 15,
-     "touches": 108,
-     "email_replies": 47,
+     "touches": 109,
+     "email_replies": 49,
      "call_replies_connected": null,
      "new_builders": 12,
      "engaged_entered": 18,
@@ -1903,14 +1903,14 @@
      "week_start": "2026-12-14",
      "week_end": "2026-12-18",
      "partial": true,
-     "emails_sent": 23,
+     "emails_sent": 24,
      "emails_bounced": 0,
      "calls_outbound": 18,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 9,
-     "touches": 41,
-     "email_replies": 30,
+     "touches": 42,
+     "email_replies": 32,
      "call_replies_connected": null,
      "new_builders": 3,
      "replies": null,
@@ -2395,20 +2395,6 @@
      "fell_behind_yesterday": false
     },
     {
-     "builder": "Scott Communities",
-     "company_id": "31385767760",
-     "touches": 3,
-     "calls": 0,
-     "texts_logged_as_calls": 0,
-     "first_in_window": "2026-12-01",
-     "last_touch": "2026-12-09",
-     "next_touch_due": "now (3 more touch(es), 3 call(s))",
-     "status": "touches short",
-     "new_builder_in_window": true,
-     "window_closes": "2026-12-22",
-     "fell_behind_yesterday": false
-    },
-    {
      "builder": "Setanta Development Capital",
      "company_id": "31544989261",
      "touches": 3,
@@ -2469,6 +2455,20 @@
      "next_touch_due": "now (2 more touch(es), 1 call(s))",
      "status": "touches short",
      "new_builder_in_window": false
+    },
+    {
+     "builder": "Scott Communities",
+     "company_id": "31385767760",
+     "touches": 4,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-12-01",
+     "last_touch": "2026-12-18",
+     "next_touch_due": "now (2 more touch(es), 3 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-22",
+     "fell_behind_yesterday": false
     },
     {
      "builder": "Skyline Homes",
@@ -2735,7 +2735,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 56
+    "2026-12-14": 58
    },
    "last_14_days": {
     "window": [
@@ -2752,8 +2752,8 @@
      "Connected": 6,
      "Wrong number": 1
     },
-    "emails_sent": 41,
-    "email_replies": 37,
+    "emails_sent": 42,
+    "email_replies": 39,
     "sources": {
      "calls": "K2",
      "emails_sent": "E1",
