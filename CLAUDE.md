@@ -325,6 +325,7 @@ Each agent flags these in its output until filled. Use the default meanwhile.
 | Recency window | Ryan | 24 months; revisit after 2 weeks of calls on 12–24-month rows |
 | HubSpot data model: 3 deal properties, true first-touch timestamp, required Lost reason (142 of 155 lost have none), 22 deals in HOLD, call-note template; reps must log calls | Ron | — |
 | Confirm Capital Review stage dates are real before the count is a target | Gavin | — |
+| Lead data effort (Master Leads / Market Data tables, Keenan's scraper feed) and whether Keenan's phones and emails may be kept in the repo (Ryan, 2026-12-18: "add that decision to be made by Matt, Keenan and Trevor as they build this. I am handing the lead data effort to them") | Matt, Keenan, Trevor | ground rule 2 stands until they decide: contacts in HubSpot, not git |
 | Engagement check answers (Ryan, 2026-12-07, "A") live in the shared app db `engage_checks` until Keenan's closed-loop capture ships | Keenan | interim; field spec in `research/stage-timing/build-plan.md` |
 
 ## Models, cost and typed decisions
