@@ -517,8 +517,9 @@ def triage_section(date):
         LV.record(date, "Signal Radar", {"ready": len({i for i in rdy if (G.get(i) or {}).get("step") == "your approval"}),
                                          "step_mismatch": sum(1 for r in shown if r.get("gate_step") and r["gate_step"] != G[r["id"]]["step"]),
                                          "rules_hash": LV.stamp(date)[1], "as_of": LV.stamp(date)[0]})
-    head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2>'
-            '<details class="k-cn"><summary>ⓘ How it works</summary>Each lead is web-checked before you decide. Approve leads, then press Release: loan check, contact lookup, HubSpot, then Allocation. A failed web check or a loan in place keeps the lead here. Hover any chip for its detail.</details></div>'
+    # Ryan, 2026-12-18: the top area said "Leads to triage · 308 from Keenan"; "remove "how it works"". The 308 is in the
+    # background line (held, waiting); the title names the tab
+    head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Signal Radar <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2></div>'
             '<div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-029)
     task = (json.load(open(rt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(rt) else ""
