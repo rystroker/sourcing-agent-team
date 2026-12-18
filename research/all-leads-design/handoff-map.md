@@ -139,6 +139,6 @@ python3 -I scripts/master_leads.py --test                       # self-tests (al
 
 ## Open, as of 2026-12-18
 
-- The market data copy is the one stored 2026-12-18. Ryan's decision (D-NEW-noworkbook, on branch `claude/all-leads-design`, not yet on `main`): Keenan's workbook is no longer read; new filings arrive when the scraper writes into the Market Data table. That feed is not connected yet.
+- The market data copy is the one stored 2026-12-18. Ryan's decision (D-082, on branch `claude/all-leads-design`, not yet on `main`): Keenan's workbook is no longer read; new filings arrive when the scraper writes into the Market Data table. That feed is not connected yet.
 - The gates, the Call List and the Signal Explorer file still read earlier copies of the market data, not the Market Data table.
 - Plan and status: [plan-market-feed.md](https://github.com/rystroker/sourcing-agent-team/blob/main/research/all-leads-design/plan-market-feed.md). Decisions: `data/decisions.csv` (D-080 Master Leads).

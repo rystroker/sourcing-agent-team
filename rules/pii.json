@@ -31,5 +31,5 @@
   "data/master-leads/changes.csv",
   "data/master-leads/shadow-diff.csv"
  ],
- "never_scan_note": "Ryan, 2026-12-18: Keenan's contacts are kept in the Market Data and Master Leads tables (D-NEW-contactsinrepo); these files are not scanned or tokenised."
+ "never_scan_note": "Ryan, 2026-12-18: Keenan's contacts are kept in the Market Data and Master Leads tables (D-083); these files are not scanned or tokenised."
 }
