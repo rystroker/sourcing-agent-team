@@ -1,5 +1,5 @@
 #!/usr/bin/env python3 -I
-"""Daily held research (D-NEW-heldresearch; Ryan, 2026-12-18: "a"): each morning, every held project not yet researched
+"""Daily held research (D-076; Ryan, 2026-12-18: "a"): each morning, every held project not yet researched
 gets the Elementix search its group calls for, and its builder the web check, within the daily caps in
 rules/prioritization.json intake.held_research. This script only writes the batches; an agent works them read only per
 reference/held-research-brief.md, and scripts/held_research_merge.py records the results.

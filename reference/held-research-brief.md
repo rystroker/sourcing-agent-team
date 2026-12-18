@@ -1,4 +1,4 @@
-# Held-project research brief (D-NEW-heldresearch; first run Ryan, 2026-12-17: "run all 350 Elementix and 131 web searches now"; daily from 2026-12-18, "a")
+# Held-project research brief (D-076; first run Ryan, 2026-12-17: "run all 350 Elementix and 131 web searches now"; daily from 2026-12-18, "a")
 
 Batches come from `python3 -I scripts/held_research_queue.py --date <today>` (runs/<today>/dryruns/held-research/elementix-N.json, web-N.json; caps in rules intake.held_research). Each result file is `<batch name>-results.csv` beside its batch.
 
