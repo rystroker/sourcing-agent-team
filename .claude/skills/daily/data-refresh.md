@@ -13,7 +13,7 @@ waits for the publish message instead of publishing itself.
 GTM app: https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S · Sourcing app: https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz
 
 Hard rules: never contact anyone; HubSpot read-only here (no writes); never change `scripts/` or `rules/`; one writer per
-app (`reference/app-threads.md`); never `git add -f`. **Any failed step stops the run before publishing**: set the lock
+app (`reference/app-threads.md`); never `git add -f`. **Any failed step stops the run before publishing** (a lead-status page that fails its own check, step 6.2b, stops that page only): set the lock
 doc `blocked` with the step and its first error line, end with `DATA REFRESH NOT PUBLISHED: <step>: <reason>`. After a
 stop, push nothing to main and never push with `-f`; if the Stop hook asks for a commit, commit to this session's own
 branch and push it plainly.
@@ -98,6 +98,21 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
    (omit `capabilities`); skip an app under HOLD (step 5.2). The publish hook (`scripts/ledger_hook.py`) records each
    publish in the ledger at once; step 2 adds the version number.
 2. `python3 -I scripts/publish_ledger.py --record --app reps|gtm --file … --version vN --artifact-version … --thread "Data refresh"`.
+2b. **Every lead-status page, from the same ledger state** (D-NEW-ledgerfanout; Ryan, 2026-12-17: "The ledger should update
+   all related lead status artifacts"). The list is `reference/lead-status-pages.json` (GTM, Reps, Lead gates; Gate Tuning
+   is a dated research snapshot, republished only when its file changes). None is published by hand.
+   1. `python3 -I scripts/lead_pages.py --build --date <today>`: runs each page's builder (Lead gates:
+      `gates_page.py --date <today>`, never `--rebuild`, which moves the ledger past the apps) and checks each page's
+      totals and as_of equal the ledger's.
+   2. For each page it marks READY: `Artifact` `read` its url, save it, then
+      `python3 -I scripts/publish_ledger.py --check --app <key> --live <saved file> --date <today>` (keys: `gates`, `tuning`).
+   3. `python3 -I scripts/lead_pages.py --ready --date <today>`. For each `PUBLISH <key>` line, in one response:
+      `Artifact` publish, `file_path` and `url` exactly as printed, omit `capabilities` and `icon`; today that is
+      `file_path: runs/<today>/lead-gates.html`, `url: https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc` (and, only when
+      printed, `file_path: research/gate-tuning/gate-tuning.html`, `url: https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu`).
+   4. `python3 -I scripts/publish_ledger.py --record --app <key> --file <that file> --version vN --artifact-version … --thread "Data refresh"`.
+   A `STOPPED <key>` line (failed build, view not the ledger's, or an outside publish live) stops **that page only**: the
+   apps and other pages still publish, no alert beyond the final line, which names it ("Lead gates stopped: <reason>").
 3. `git add -A data runs/<today>`, then `python3 -I lib/pii.py --clean-staged` (any phone or email becomes a token; never a blocked commit); `git ls-files -ci --exclude-standard` must print nothing. Commit
    "Data refresh: full HubSpot refresh (GTM vN / Reps vM)"; push to main (retry 4 times; on a non-fast-forward,
    `git pull --no-rebase origin main`, then push).
@@ -111,7 +126,8 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
 - `send_message` the MAIN TRUNK THREAD, the Signal Radar optimization thread, "Scoreboard to 8.5" and the STYLE &
   FORMATTING THREAD (session ids in the latest `runs/<today>/run-status.md`, or `list_sessions`): one line, the versions.
 - Release the run queue (section "Last" below), then:
-- End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM, oldest pull <time> ET, <h> leads held, <n> of <m> published today`.
+- End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM / Lead gates vK, oldest pull <time> ET, <h> leads held, <n> of <m> published today`,
+  plus `; <page> stopped: <reason>` for each page `lead_pages.py --ready` stopped (its last line).
 
 ## Last: release the run queue (every ending, a stop included)
 `ArtifactData` `list` GTM `run_queue` (`out_dir`); `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --finish

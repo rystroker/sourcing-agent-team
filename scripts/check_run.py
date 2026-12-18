@@ -1372,7 +1372,11 @@ VIEWS_HOME = {"log": None}
 def check_views_agree(run, root):
     """D-067 (Ryan, 2026-12-17: "yes, the ledger MUST be the source of truth"): every view's totals (projects, per-gate
     held / flag / pass, passed, ready, approved, steps) equal the Project Ledger's for the day (scripts/ledger_view.py):
-    the Lead gates page, the Signal Explorer, the Signal Radar, the Held view and Gate Tuning."""
+    the Lead gates page, the Signal Explorer, the Signal Radar, the Held view and the GTM gate feedback panel.
+    D-NEW-ledgerfanout (Ryan, 2026-12-17: "The ledger should update all related lead status artifacts"): every live page in
+    reference/lead-status-pages.json is covered: its views must be built from the ledger's newest state (same as_of) with
+    the same totals, and a live page that recorded nothing today is a finding. Gate Tuning is a dated research snapshot
+    (live: false) and is never compared."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import ledger_view as LV
     return LV.check(os.path.basename(run.rstrip("/")), run, path=VIEWS_HOME["log"] or ONE_HOME["funnel"] or None)
@@ -1752,11 +1756,20 @@ def self_test():
     json.dump(_rl, open(POOL_HOME["loaded"], "w", encoding="utf-8"))
     PII_HOME["extra"] = os.path.join(tmp, "planted-pii.md")   # plant: a tracked file with a (non-fiction-range) phone
     open(PII_HOME["extra"], "w").write("call 713-482-" + "0198\n")   # split so this file holds no value
-    VIEWS_HOME["log"] = os.path.join(ROOT, "data", "events", "funnel.csv")   # plant: a view whose totals are not the ledger's (D-067)
+    VIEWS_HOME["log"] = os.path.join(tmp, "planted-ledger.csv")   # plant: a view whose totals are not the ledger's (D-067)
+    with open(VIEWS_HOME["log"], "w", encoding="utf-8", newline="") as _f:   # a one-project ledger on the run day, so as_of is known
+        _w = csv.DictWriter(_f, fieldnames=["ts", "stage", "builder", "project", "rule_version", "event_id", "detail"]); _w.writeheader()
+        _w.writerow({"ts": os.path.basename(tmp), "stage": "qualified", "builder": "Planted", "project": "P", "rule_version": "h",
+                     "event_id": f"qualified:planted:{os.path.basename(tmp)}:e1",
+                     "detail": json.dumps({"engine": {"id": "planted", "step": "your approval", "sig": "timely+"}, "as_of": os.path.basename(tmp) + "T10:00:00Z"})})
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import ledger_view as _LV
     _LV.record(os.path.basename(tmp), "Planted view", {"projects": -1}, tmp)
+    _LV.record(os.path.basename(tmp), "Lead gates page", {"projects": -1, "as_of": "2000-01-01T00:00:00Z"}, tmp)   # plant: a stale Lead gates page
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    if not any(x.startswith("Lead gates (Lead gates page): stale") for x in after.get("views_agree", [])):
+        print("FAIL views_agree: a Lead gates page built from an older ledger state was not caught (D-NEW-ledgerfanout)"); return 1
+    print("  Lead-status pages: a Lead gates page built from an older ledger state was caught")
     VIEWS_HOME["log"] = None
     PII_HOME["extra"] = None
     STD_HOME["log"] = None

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PostToolUse hook: every app publish from a repo session is recorded in data/publish-ledger.csv at once.
+"""PostToolUse hook: every app (and lead-status page) publish from a repo session is recorded in data/publish-ledger.csv at once.
 
 Ryan, 2026-12-16 ("go fix the outside-publish problem"): Data refreshes stopped twice (2026-12-15 4:57 PM, 2026-12-16
 10:24 AM) because an app was published and never recorded, so the next refresh could not tell it from someone's
@@ -12,8 +12,26 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-APP_URLS = {"Gb9rgid619LNCDgwhF4g5S": "gtm", "1MxkQPm8jLbTLzwjgRJqPz": "reps"}
-FILES = {"gtm-app.html": "gtm", "app.html": "reps"}
+
+
+
+def _pages():
+    """{artifact id: (key, file regex)} for every page in reference/lead-status-pages.json (D-NEW-ledgerfanout): the two
+    apps, Lead gates and the Gate Tuning snapshot."""
+    try:
+        P = json.load(open(os.path.join(ROOT, "reference", "lead-status-pages.json"), encoding="utf-8"))["pages"]
+    except (OSError, ValueError, KeyError):
+        P = [{"key": "gtm", "url": "Gb9rgid619LNCDgwhF4g5S", "file": "runs/<d>/launch/gtm-app.html"},
+             {"key": "reps", "url": "1MxkQPm8jLbTLzwjgRJqPz", "file": "runs/<d>/launch/app.html"}]
+    out = {}
+    for p in P:
+        rx = r"[/\\]".join(re.escape(x).replace(re.escape("<d>"), r"\d{4}-\d{2}-\d{2}") for x in p["file"].split("/"))
+        out[p["url"].rstrip("/").rsplit("/", 1)[-1]] = (p["key"], re.compile(r"(?:^|[/\\])" + rx + "$"))
+    return out
+
+
+PAGES = _pages()
+APP_URLS = {u: k for u, (k, _) in PAGES.items()}
 
 
 def plan(event):
@@ -23,11 +41,11 @@ def plan(event):
     ti = event.get("tool_input") or {}
     if (ti.get("action") or "publish") != "publish" or ti.get("asset"):
         return None
-    app = next((a for u, a in APP_URLS.items() if u in str(ti.get("url") or "")), None)
+    hit = next((v for u, v in PAGES.items() if u in str(ti.get("url") or "")), None)
     fp = str(ti.get("file_path") or "")
-    m = re.search(r"runs[/\\]\d{4}-\d{2}-\d{2}[/\\]launch[/\\]([^/\\]+)$", fp)
-    if not app or not m or FILES.get(m.group(1)) != app:
+    if not hit or not hit[1].search(fp):
         return None
+    app = hit[0]
     resp = event.get("tool_response")
     text = resp if isinstance(resp, str) else json.dumps(resp or "")
     if re.search(r"\b(refused|error|failed|conflict)\b", text[:400], re.I):
@@ -46,6 +64,12 @@ def main():
         ok &= plan({"tool_name": "Artifact", "tool_input": {"url": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S",
                     "file_path": "runs/2026-12-16/launch/app.html"}, "tool_response": "ok"}) is None   # wrong file for the app
         ok &= plan({"tool_name": "Artifact", "tool_input": {"action": "read", "url": "x"}}) is None
+        ok &= plan({"tool_name": "Artifact", "tool_input": {"url": "https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc",
+                    "file_path": "runs/2026-12-17/lead-gates.html"}, "tool_response": "ok"})[0] == "gates"   # D-NEW-ledgerfanout
+        ok &= plan({"tool_name": "Artifact", "tool_input": {"url": "https://claude.ai/artifact/SQU3wpgx4QrYLjUwbE1yBu",
+                    "file_path": "/x/research/gate-tuning/gate-tuning.html"}, "tool_response": "ok"})[0] == "tuning"
+        ok &= plan({"tool_name": "Artifact", "tool_input": {"url": "https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc",
+                    "file_path": "runs/2026-12-17/launch/gtm-app.html"}, "tool_response": "ok"}) is None
         print("ledger_hook self-test:", "PASS" if ok else "FAIL")
         return 0 if ok else 1
     try:

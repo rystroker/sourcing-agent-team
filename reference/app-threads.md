@@ -28,6 +28,9 @@ One protocol, for every thread (since 2026-12-17 steps 3 to 8 belong to the main
          a hand-edited build, or an override without Ryan's words: D-036)
 7a record python3 -I scripts/publish_ledger.py --record --app gtm|reps --file <published html> --version vN --thread <name>
          (the PostToolUse hook scripts/ledger_hook.py also records it the moment the publish succeeds; Ryan, 2026-12-16)
+7b pages every lead-status page in reference/lead-status-pages.json (Lead gates; Gate Tuning when its snapshot changed) from the
+         same ledger state, in the same run: python3 -I scripts/lead_pages.py --build / --ready (data-refresh.md 6.2b).
+         None is published by hand (D-NEW-ledgerfanout); a page that fails its check stops that page only
 8 push   commit runs/<d>/launch/* and data/publish-ledger.csv to main at once, message "republished (vN / vM)"
 ```
 

@@ -14,7 +14,9 @@ newest "qualified" event per project, scripts/ledger_view.py; gates.json fills o
     python3 -I scripts/gates_page.py --date D --rebuild  first re-run the chain after a gate change:
                                                          verify_queue --verdicts, leads.py, gates.py (no HubSpot pull)
     python3 -I scripts/gates_page.py --test
-Then publish runs/D/lead-gates.html to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc (the same link every time).
+The page is published to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc only by a run that publishes the apps, from the
+same ledger state (scripts/lead_pages.py, reference/lead-status-pages.json; D-NEW-ledgerfanout: never by hand). That run
+uses --date D without --rebuild: --rebuild re-runs gates.py and moves the ledger past the apps it just published.
 Shadow: the page shows what the engine decides; nothing reps see changes until a gate is switched on. Stdlib only."""
 import argparse, glob, html, json, os, subprocess, sys
 
@@ -567,7 +569,7 @@ def main():
         return self_test()
     out, M = build(a.date, a.rebuild)
     print(f"{os.path.relpath(out, ROOT)}: {M['leads']} leads, {M['clean']} pass all {M.get('npre', 5)} free gates, {len(M['ready'])} ready for approval; "
-          f"{len(M['moved'])} gate(s) moved. Publish to {URL}")
+          f"{len(M['moved'])} gate(s) moved. Published to {URL} by the run that publishes the apps (scripts/lead_pages.py)")
 
 
 if __name__ == "__main__":

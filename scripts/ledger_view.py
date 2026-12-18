@@ -10,8 +10,12 @@ gate engine's step, full gate signature, held/flag evidence, as_of and rules has
                   approved (approval gate passes), pool, needs_hubspot, after (Pool + Needs HubSpot), held, as_of, rules_hash
   rows(date)      gates.json-shaped rows whose verdict (step, sig, every gate's result) is the ledger's; text the ledger does
                   not keep (a passing gate's "why", metro, site code, company) is filled from that day's gates.json
-The views (Lead gates page, Signal Explorer, Signal Radar, Held view, Gate Tuning) read rows() and record what they show
-with record(); check_run "views_agree" compares each view's totals with totals() and fails on any difference.
+The views (Lead gates page, Signal Explorer, Signal Radar, Held view, GTM gate feedback) read rows() and record what they
+show with record(); check_run "views_agree" compares each view's totals with totals() and fails on any difference.
+Ryan, 2026-12-17 ("The ledger should update all related lead status artifacts"; D-NEW-ledgerfanout): the pages that show
+these views are listed in reference/lead-status-pages.json. A view built from an older ledger state than today's newest
+(its as_of differs) is reported stale, naming its page; a live page with no view recorded today is reported missing; a
+snapshot page (live: false, e.g. Gate Tuning) and a retired view name are never compared.
 
     python3 -I scripts/ledger_view.py --date 2026-12-17      the ledger's totals and each recorded view's, side by side
     python3 -I scripts/ledger_view.py --test
@@ -23,6 +27,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 LOG = os.path.join(ROOT, "data", "events", "funnel.csv")
 SYM = {"+": "pass", "?": "flag", "x": "held", "-": "n/a", ".": "wait"}
 VIEWS_FILE = "ledger-views.json"   # runs/<d>/: what each view showed, as it was built
+PAGES_FILE = os.path.join(ROOT, "reference", "lead-status-pages.json")
+FANOUT_FROM = "2026-12-17"   # D-NEW-ledgerfanout: from this run date every live page must have recorded its view
 COMPARE = ("projects", "passed", "ready", "approved", "pool", "needs_hubspot", "after", "held", "steps", "by_gate", "step_mismatch")
 
 
@@ -168,19 +174,42 @@ def explorer_totals(table, cur):
     return {"projects": len(ids), "step_mismatch": off}
 
 
-def check(date, run_dir=None, events=None, path=None):
-    """check_run "views_agree": one line per view count that differs from the ledger's."""
+def pages(path=None):
+    """reference/lead-status-pages.json: (pages, retired view names)."""
+    try:
+        P = json.load(open(path or PAGES_FILE, encoding="utf-8"))
+    except (OSError, ValueError):
+        return [], {}
+    return P.get("pages") or [], P.get("retired_views") or {}
+
+
+def check(date, run_dir=None, events=None, path=None, pages_path=None):
+    """check_run "views_agree": one line per view count that differs from the ledger's, per view built from an older
+    ledger state (as_of), and per live lead-status page with no view recorded for the day."""
     d = run_dir or os.path.join(ROOT, "runs", date)
     cur = current(date, events, path)
     T = totals(cur)
     bad = []
+    PG, retired = pages(pages_path)
+    page_of = {v: p for p in PG for v in p.get("views") or []}
     tp = os.path.join(d, "signal-explorer.csv")
     if os.path.exists(tp) and cur:   # a table from before the engine ran has no ledger verdicts to compare
         for k, v, lv in compare(explorer_totals(_load(tp), cur), T):
             bad.append(f"Signal Explorer: {k} {v} vs ledger {lv}")
     p = os.path.join(d, VIEWS_FILE)
     shown = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    for p in PG:
+        if p.get("live") and p.get("views") and cur and date >= FANOUT_FROM and not any(v in shown for v in p["views"]):
+            bad.append(f"{p['name']}: not built from today's ledger ({', '.join(p['views'])} not recorded); run "
+                       + (p.get("build") or "its builder").replace("<d>", date) + f" and publish {p['file'].replace('<d>', date)} to {p['url']}")
     for view, vt in sorted(shown.items()):
+        pg = page_of.get(view)
+        if view in retired or (pg and not pg.get("live")):
+            continue   # a retired name, or a dated research snapshot: never compared (D-NEW-ledgerfanout)
+        if vt.get("as_of") and T["as_of"] and vt["as_of"] != T["as_of"]:
+            bad.append(f"{pg['name'] + ' (' + view + ')' if pg else view}: stale, built from the ledger as of {vt['as_of']}; the ledger is at "
+                       f"{T['as_of']}. Rebuild and republish it in the same run (scripts/lead_pages.py)")
+            continue
         for k, v, lv in compare(vt, T):
             bad.append(f"{view}: {k} {json.dumps(v, sort_keys=True)[:160]} vs ledger {json.dumps(lv, sort_keys=True)[:160]}")
         if vt.get("rules_hash") and T["rules_hash"] and vt["rules_hash"] != T["rules_hash"]:
@@ -220,7 +249,25 @@ def self_test():
         w = csv.DictWriter(f, fieldnames=["approve_id", "lead_ids", "step"]); w.writeheader(); w.writerow({"approve_id": "L1", "step": "Pool"})
     bad = check("2026-12-16", d, ev)
     assert any(b.startswith("Signal Radar: ready 2 vs ledger 0") for b in bad) and any("Signal Explorer: step_mismatch 1" in b for b in bad), bad
-    print("ledger_view self-test: 8 passed")
+    # D-NEW-ledgerfanout: a view from an older ledger state is stale (named by its page); a live page with no view is
+    # missing; a snapshot page's view and a retired name are skipped
+    pg = os.path.join(d, "pages.json")
+    json.dump({"pages": [{"key": "gates", "name": "Lead gates", "live": True, "views": ["Lead gates page"], "file": "f", "url": "u", "build": "b"},
+                         {"key": "gtm", "name": "GTM app", "live": True, "views": ["Signal Radar", "Gone"], "file": "f", "url": "u"},
+                         {"key": "tuning", "name": "Gate Tuning", "live": False, "views": ["Tuning"], "file": "f", "url": "u"},
+                         {"key": "x", "name": "Never built", "live": True, "views": ["Nowhere"], "file": "f", "url": "u"}],
+               "retired_views": {"Old name": "x"}}, open(pg, "w"))
+    d2 = tempfile.mkdtemp()
+    record("2026-12-17", "Lead gates page", {"projects": 1, "as_of": "2026-12-15T10:00:00Z"}, d2)   # older ledger state
+    record("2026-12-17", "Signal Radar", {"ready": 0, "as_of": "2026-12-16T10:00:00Z"}, d2)
+    record("2026-12-17", "Tuning", {"projects": 803}, d2)
+    record("2026-12-17", "Old name", {"projects": 803}, d2)
+    bad = check("2026-12-17", d2, ev, pages_path=pg)
+    assert any(b.startswith("Lead gates (Lead gates page): stale") for b in bad), bad
+    assert any(b.startswith("Never built: not built") for b in bad) and not any("GTM app: not built" in b for b in bad), bad
+    assert not any("Tuning" in b or "Old name" in b for b in bad), bad
+    assert len(bad) == 2, bad
+    print("ledger_view self-test: 9 passed")
 
 
 def main():
