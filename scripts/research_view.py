@@ -103,7 +103,8 @@ def test():
     res = {"by_id": {"pi:1": "E1"}, "by_builder": {"B1": "W1"}}
     assert line(res, ["pi:1", "pi:1"], "B1") == "E1 · W1" and line(res, [], "B2") == "", "join"
     ok += 1
-    assert PII.search("call [phone:b9a6b1bf4d8e9b63]") and PII.search("[email:y.com:b972b3805b538e19]") and not PII.search("189 homes sold since 2023"), "pii"
+    ph, em = "-".join(["704", "555", "0100"]), "x" + chr(64) + "example.org"   # built at run time: no literal contact in git
+    assert PII.search("call " + ph) and PII.search(em) and not PII.search("189 homes sold since 2023"), "pii"
     ok += 1
     print(f"research_view --test: {ok} passed")
 
