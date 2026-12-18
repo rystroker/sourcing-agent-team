@@ -295,6 +295,7 @@ def loaded_projects(date):
     # allocated to a rep (it keeps its rep history)
     import signal_explorer as SE
     seen = {p["signal_id"] for p in out}
+    sheet, plat_on = None, None
     for r in SE.load(date):
         if not (r.get("approve_id", "").startswith(("cl:", "pl:")) and r.get("approved_at") and r.get("allocated") == "none"
                 and r.get("step") in ("Pool", "Needs HubSpot") and r.get("builder_id") and r.get("site_code")):
@@ -303,11 +304,54 @@ def loaded_projects(date):
         if k in seen:
             continue
         seen.add(k)
-        st = (r.get("stage") or "").lower()
+        if sheet is None:
+            import gates as G
+            sheet = {((s.get("site_code") or "").strip(), (s.get("builder") or "").strip()): s for s in G.sheet_rows(date)}
+            plat_on = F.plat_dates()
+        # the Explorer's "stage" for a Projects & land row is its type ("Project (subdivided)") and its "filed" is blank (or,
+        # for a call-list row, entered_stage_on, which can be a lot deed): read stage and filing date from Keenan's row
+        f = project_filing(sheet.get((r["site_code"].strip(), r["builder"].strip())), plat_on)
         out.append({"signal_id": k, "id": r["approve_id"], "builder": r["builder"], "project": r.get("project", ""),
-                    "site_code": r["site_code"], "kind": "Finished lots" if "plat" in st else "Land development",
-                    "filed": r.get("filed", ""), "label": "Plat recorded" if "plat" in st else "Plan filed" if "plan" in st else ""})
+                    "site_code": r["site_code"], **f})
     return out
+
+
+ISO = re.compile(r"\d{4}-\d{2}-\d{2}$")
+
+
+def project_filing(s, plat_on):
+    """A Keenan Projects & land row -> {kind, filed, label, basis} for its Lead, with the stage-to-track mapping Radar leads
+    use (lead_triage.WINDOW: plat recorded / plat in review -> Finished lots; plan approved / plan filed -> Land
+    development) and a filing date only (D-073): the plat-date file, else the sheet's own plat_recorded_on (the gate
+    engine's Timely rule, intake.gate_engine.timely_activity.plat_date_from_sheet); never a lot deed, permit or loan.
+    No dated filing (or no row, or already building) -> filed "" and refuse set: the Lead is not written (it is create-only)."""
+    if not s:
+        return {"kind": "", "filed": "", "label": "", "basis": "", "refuse": "no Projects & land row on the sheet snapshot"}
+    d = lambda c: (s.get(c) or "").strip()[:10] if ISO.match((s.get(c) or "").strip()[:10]) else ""
+    key = ((s.get("site_code") or "").strip(), (s.get("builder") or "").strip())
+    if (s.get("stage") or "").strip() == "Building homes":
+        return {"kind": "", "filed": "", "label": "", "basis": "", "refuse": "already building homes: not a Lead"}
+    pf = (plat_on or {}).get(key, "") if ISO.match((plat_on or {}).get(key, "") or "") else ""
+    ta = (F.RULES["intake"].get("gate_engine") or {}).get("timely_activity") or {}
+    if not pf and ta.get("plat_date_from_sheet") and d("plat_recorded_on"):
+        pf, src = d("plat_recorded_on"), "sheet plat_recorded_on (" + ((s.get("plat_source") or "").strip() or "source not on record") + ")"
+    else:
+        src = "plat-date file"
+    if pf and src.startswith("sheet") and re.match(r"\s*estimate", s.get("plat_source") or "", re.I):
+        # ground rule 4: an estimate is shown only labeled "est."; a Lead field carries no label and cannot be fixed later
+        return {"kind": "Finished lots", "filed": "", "label": "Plat recorded", "basis": src,
+                "refuse": f"plat date {pf} is an estimate on the sheet, not a recorded filing: confirm before the Lead is written"}
+    if pf:
+        return {"kind": "Finished lots", "filed": pf, "label": "Plat recorded", "basis": src, "refuse": ""}
+    if d("plat_review_on"):
+        return {"kind": "Finished lots", "filed": d("plat_review_on"), "label": "Plat review", "basis": "sheet plat_review_on", "refuse": ""}
+    if "plan filed" in (s.get("type") or "").lower():
+        if d("plan_approved_on"):
+            return {"kind": "Land development", "filed": d("plan_approved_on"), "label": "Plan approved", "basis": "sheet plan_approved_on", "refuse": ""}
+        fd, b = (d("plan_filed_on"), "sheet plan_filed_on") if d("plan_filed_on") else (d("entered_stage_on"), "sheet entered_stage_on (type: plan filed)")
+        if fd:
+            return {"kind": "Land development", "filed": fd, "label": "Plan filed", "basis": b, "refuse": ""}
+    return {"kind": "", "filed": "", "label": "", "basis": "", "refuse": "no plat or plan filing date on record (D-073)"}
 
 
 LEAD_PIPELINE = {"hs_pipeline": "lead-pipeline-id", "hs_pipeline_stage": "new-stage-id"}   # as LEMA's Lead (read 2026-12-14)
@@ -336,6 +380,11 @@ def lead_ops(loaded, L, cid_of, released, owners):
         k, led = p["signal_id"], L.get(p["signal_id"])
         cid = cid_of(p["builder"])
         if not (led and led.get("status") in OPEN):
+            if p.get("refuse") or not ISO.match(p.get("filed") or "") or p.get("kind") not in ("Finished lots", "Land development"):
+                # a Lead is create-only: no dated filing or no track -> no Lead, rather than one that is wrong for good
+                ops.append({"op": "create_lead", "key": k, "builder": p["builder"], "status": "blocked",
+                            "why": "Lead not planned: " + (p.get("refuse") or "no filing date or track on record")})
+                continue
             if not cid:
                 ops.append({"op": "create_lead", "key": k, "builder": p["builder"], "status": "blocked",
                             "why": "waiting on the company record (Ron item 17 if it has no owner)"})
@@ -343,7 +392,7 @@ def lead_ops(loaded, L, cid_of, released, owners):
             con = next((x["contact_ids"].split(",")[0] for x in L.values() if x.get("company_id") == cid and x.get("contact_ids")
                         and x.get("status") in DONE), "")
             ops.append({"op": "create_lead", "key": k, "builder": p["builder"], "status": "ready", "why": "" if con else "no contact id on record: company only",
-                        "company_id": cid, "contact_id": con, "lead": {"properties": lead_props(p)},
+                        "company_id": cid, "contact_id": con, "lead": {"properties": lead_props(p)}, "filing_basis": p.get("basis", ""),
                         "search": {"lead_signal_id": k}})
             continue
         rel = released.get(RC.key_of(p["builder"]))
@@ -438,6 +487,21 @@ def _search(k, b, cons):
             "contact_phones": [c["properties"]["phone"] for c in cons if c["properties"].get("phone")]}
 
 
+def lead_plan_dry(date, ids):
+    """Print the Lead each approve id would get (Ron's 5 fields, track basis), or why none; no file, no connector call."""
+    RC.DATE = date
+    got = {p["id"]: p for p in loaded_projects(date)}
+    for i in ids:
+        p = got.get(i)
+        if not p:
+            print(f"{i}: not loaded (not approved, already allocated, or past the Pool)")
+        elif p.get("refuse") or not ISO.match(p.get("filed") or ""):
+            print(f"{i}: NO LEAD ({p.get('refuse') or 'no filing date'}) signal_id={p['signal_id']} basis={p.get('basis', '')}")
+        else:
+            print(f"{i}: " + json.dumps({k: v for k, v in lead_props(p, date).items() if not k.startswith("hs_pipeline")}) + f" basis={p.get('basis', '')}")
+    return 0
+
+
 def plan(date):
     RC.DATE = date
     ops = plan_ops(date)
@@ -526,6 +590,38 @@ def self_test():
         RC.key_of = _ko
     ok += [r1["missing"] == [] and r1["lead_id"] == "614", r2["missing"] == ["lead"] and r2["fix"] == "Strategist",
            r3["missing"][0] == "company" and r3["fix"] == "Ryan: link or new", _fix("hubspot_owner_id is required by this portal")[1] == "Ron item 17"]
+    # Projects & land / call-list Leads (2026-12-18 release): stage and filing date come from Keenan's row, never the
+    # Explorer's type or a lot deed; no dated filing (or an estimated plat) -> no Lead, since a Lead is create-only
+    po = {("S-9", "Plat Co"): "2026-08-11"}
+    sub = {"type": "Project (subdivided)", "stage": "Lots planned or platted, no homes started", "entered_stage_on": "2026-09-29",
+           "first_lot_deed_on": "2026-09-29", "plat_recorded_on": "not found", "plat_review_on": "not found"}
+    f1 = project_filing({**sub, "site_code": "S-9", "builder": "Plat Co"}, po)
+    f2 = project_filing({**sub, "site_code": "S-8", "builder": "Sheet Co", "plat_recorded_on": "2026-07-01", "plat_source": "Recorded: plat filing"}, po)
+    f3 = project_filing({**sub, "site_code": "S-7", "builder": "Deed Co"}, po)
+    f4 = project_filing({**sub, "site_code": "S-6", "builder": "Est Co", "plat_recorded_on": "2025-12-18", "plat_source": "ESTIMATE: parcel date"}, po)
+    f5 = project_filing({**sub, "type": "Project (plan filed)", "site_code": "S-5", "builder": "Plan Co", "entered_stage_on": "2026-07-23"}, po)
+    f6 = project_filing({**sub, "type": "Project (plan filed)", "site_code": "S-4", "builder": "Rev Co", "plat_review_on": "2026-11-02"}, po)
+    ok += [(f1["kind"], f1["filed"], f1["label"]) == ("Finished lots", "2026-08-11", "Plat recorded"),
+           (f2["kind"], f2["filed"]) == ("Finished lots", "2026-07-01"),
+           f3["filed"] == "" and f3["refuse"] and f4["filed"] == "" and "estimate" in f4["refuse"],   # never the 09-29 lot deed
+           (f5["kind"], f5["filed"], f5["label"]) == ("Land development", "2026-07-23", "Plan filed"),
+           (f6["kind"], f6["filed"], f6["label"]) == ("Finished lots", "2026-11-02", "Plat review"),
+           project_filing({**sub, "stage": "Building homes", "plat_recorded_on": "2026-07-01"}, {})["refuse"] != "",
+           lead_props({**f1, "signal_id": "AO-B9-S-9", "builder": "Plat Co", "project": "P"}, "2026-12-18")["loop_track"] == "finished_lots",
+           lead_props({**f5, "signal_id": "AO-B5-S-5", "builder": "Plan Co", "project": "P"}, "2026-12-18")["loop_track"] == "land_development"]
+    lr = [{"signal_id": "AO-B3-S-7", "id": "pl:S-7|Deed Co", "builder": "Known Builder", "project": "Q", "site_code": "S-7", **f3},
+          {"signal_id": "AO-B4-NL-4", "id": "z", "builder": "Known Builder", "project": "R", "site_code": "NL-4", "kind": "Finished lots",
+           "filed": "", "label": "Plat recorded"}]
+    o7 = [o for o in plan_ops("2026-12-18", L=L4, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lr) if o["op"] == "create_lead"]
+    ok += [[(o["key"], o["status"]) for o in o7] == [("AO-B3-S-7", "blocked"), ("AO-B4-NL-4", "blocked")] and not any(o.get("lead") for o in o7)]
+    # the two Projects & land rows Ryan released 2026-12-18 (release-2026-12-18T14:22:46.847Z), from that day's data
+    if os.path.exists(os.path.join(ROOT, "runs", "2026-12-18", "signal-explorer.csv")):
+        got = {p["id"]: p for p in loaded_projects("2026-12-18")}
+        g, m = got.get("pl:S-48491-00134|GFO Home") or {}, got.get("pl:S-37135-00029|GARMAN HOMES LLC") or {}
+        gp = lead_props(g, "2026-12-18") if g.get("filed") else {}
+        ok += [gp.get("filing_date") == "2026-08-11" and gp.get("loop_track") == "finished_lots"
+               and gp.get("signal_id") == "AO-Bccf5a504-S-48491-00134" and gp.get("filing_to_mention") == "plat recorded in August",
+               m.get("kind") == "Finished lots" and m.get("filed") == "" and "2025-12-18" in (m.get("refuse") or "")]
     print("hubspot_sync self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 
@@ -533,5 +629,8 @@ def self_test():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date"); ap.add_argument("--plan", action="store_true"); ap.add_argument("--test", action="store_true")
+    ap.add_argument("--lead-plan", nargs="+", metavar="ID", help="dry run: print the planned Lead fields for these approve ids; writes nothing")
     a = ap.parse_args()
+    if a.lead_plan:
+        sys.exit(lead_plan_dry(a.date, a.lead_plan))
     sys.exit(self_test() if a.test else plan(a.date))
