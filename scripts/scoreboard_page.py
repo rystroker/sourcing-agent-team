@@ -614,6 +614,12 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-game .g-vs{max-width:920px}#s-game .g-strip{max-width:920px}#s-game .g-strip{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}@media(max-width:760px){#s-game .g-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #s-game .g-wl,#s-game .g-ww{font-size:9px}#s-game .g-wd,#s-game .g-ws{font-size:10px;min-height:0;white-space:normal;line-height:1.3}#s-game .g-ww{margin-top:3px;gap:3px}#s-game .g-w .g-coin{width:12px;height:12px}
 @media(max-width:560px){#s-game .g-p td.n{font-size:26px}#s-game .g-p table{font-size:15px}}
+/* Ryan, 2026-12-18: "add the referee to the scoreboard. put the ref in between the two boxers, just below the "vs". remove the
+   larger boxes around the pictures and the numbers, and make them surround only the "new builder engaged and project submission"" */
+#s-game .g-v{display:flex;flex-direction:column;align-items:center;gap:16px}#s-game .g-ref{display:block;width:120px;height:auto;image-rendering:pixelated}
+#s-game .g-p,#s-game .g-p.lead{background:none;border:0;box-shadow:none;padding:0 4px}
+#s-game .g-p table{width:100%;background:#111A33;border:3px solid #2A3A66;border-radius:4px;border-collapse:separate;border-spacing:0;padding:2px 14px}#s-game .g-p.lead table{border-color:#80C0FF}
+#s-game .g-p tr:last-child td{border-bottom:0}
 .dn{color:var(--k-text-2)}.at-tile.t-bad{border-left-color:var(--k-bad)}.at-tile.t-bad b{color:var(--k-bad)}.at-tile.t-warn{border-left-color:var(--k-border-2)}
 .tp-d i{background:#8A91A0!important}.at-bar i.c{background:#8A91A0}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
 @media(max-width:600px){table.k-stack,table.k-stack tbody,table.k-stack tr,table.k-stack td,table.k-stack th{display:block;width:auto;text-align:left}
@@ -998,7 +1004,7 @@ const lg=[["+"+big(P.engaged),"New builder engaged","a builder from your Rough r
 ["0","Capital Review and Deals","no points: this game is the top of the funnel"],
 ["0","Calls and emails","they move builders along; they score nothing"],["COIN","Each winner of a week earns a coin","the most points that week wins it"]]   /* Ryan, 2026-12-17 */;
 el.innerHTML=`<div class="g-h">${L?`Week ${wkn(L.week[0])} · ${wd(L.week[0])} to ${wd(L.week[1])} · ${Gm.level_days_left} day${Gm.level_days_left===1?"":"s"} left`:`Round ${Gm.round}`}</div>
-${L?`<div class="g-vs">${card(R[0],0)}<div class="g-v">VS</div>${card(R[1],1)}</div>`:""}
+${L?`<div class="g-vs">${card(R[0],0)}<div class="g-v"><span>VS</span>${BOX.referee?`<img class="g-ref" src="${BOX.referee}" alt="The referee ringing the bell" width="160" height="132">`:""}</div>${card(R[1],1)}</div>`:""}
 <div class="g-strip" style="--n:${WKS.length}">${WKS.map(tile).join("")}</div>
 <div class="g-lg" aria-label="How points work">${lg.map(([v,t,d])=>`<div class="g-li"><b${t==="Project submission"?' class="g-winb"':""}>${v==="COIN"?COIN:e(v)}</b><span><em>${e(t)}</em> ${e(d)}</span></div>`).join("")}</div>
 <div class="g-ft">Every count from HubSpot. Before Dec 1 the Rough did not exist, so those weeks have no engaged builders on record.</div>`}
@@ -1019,6 +1025,9 @@ def boxers():
         p = os.path.join(d, tag + ".jpg")
         if os.path.exists(p):
             out[tag] = "data:image/jpeg;base64," + base64.b64encode(open(p, "rb").read()).decode()
+    p = os.path.join(d, "referee.png")   # Ryan, 2026-12-18: the referee from the same image, between the boxers below "VS"
+    if os.path.exists(p):
+        out["referee"] = "data:image/png;base64," + base64.b64encode(open(p, "rb").read()).decode()
     return out
 
 
