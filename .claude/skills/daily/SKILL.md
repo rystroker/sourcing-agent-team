@@ -49,9 +49,14 @@ storage "A").** Before `rough.py`: read the shared app's db collection `engage_c
 https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz) to `runs/<today>/launch/engage-checks.json` (`{"docs": [...]}`; an empty
 list if none). `rough.py` locks the slot of a builder that left for an engagement (from 2026-12-08) and opens it once an
 answer is on file. Locked slots stay on the rep's Call Sheet as "Quick check" cards; `check_run.py` fails a slot opened
-with no answer. Answers are read, never edited or deleted. Then `python3 -I scripts/rep_inputs.py --bad-leads runs/<today>/launch/engage-checks.json
---date <today>` writes `runs/<today>/bad-leads.md`: every builder a rep sent back with the Call Sheets "Bad lead" button
-(Ryan, 2026-12-18), with its reason and note, for Ryan's review. The count goes in Ryan's note. It frees no slot by itself.
+with no answer. Answers are read, never edited or deleted. **Bad leads (Ryan, 2026-12-18, "a": a lead a rep marks Bad leaves the rep's list, the slot refills, Ryan reviews).**
+Right after `rough.py` (with the released picks, before `funnel.py --sync`): `python3 -I scripts/bad_leads.py --remove
+--date <today>` takes each pending report's builder out of that rep's Rough through `rough_remove.py` (recorded in the
+funnel log, `why` bad_lead); the slot refills at the next morning run. Then `python3 -I scripts/bad_leads.py --md --date
+<today>` writes `runs/<today>/bad-leads.md` (Ryan's review list; the count goes in his note). Ryan decides on the GTM tab's
+Bad leads card (db `loan_requests`, kind `bad_lead_review`, pulled with the Rough size requests): Agree keeps the builder
+held (`facts.held_names()`, so no list or refill takes it); Disagree releases it to the Allocation Pool. Mark each review
+doc done (status "done", done_at). Pending and agreed builders are held names, so check_run fails one still in a Rough.
 
 **Released picks (Ryan, 2026-12-07: "the sales mgr needs the ability to select ben or mike - and show that In the PICK
 column, before those picks are released to the CALL SHEETs TAB"; "A": they load at the next update).** Right after

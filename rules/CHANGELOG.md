@@ -172,3 +172,7 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 ## 2026-12-18 — D-081 Outreach Prep back on, call-sheet email drafts only
 - Change: `rules/workers.json` outreach_prep paused false, scope `call_sheet_drafts`. Every call-sheet card shows a "Suggested email" under "Log a call" (`scripts/email_drafts.py`). Briefs and Gmail drafts stay off. Ryan: "for #2 - turn the outreach prep back on to focus on this task".
 - Score before/after: no labeled eval rows for email wording. Build check on 2026-12-18 data: 58 of 58 cards show a draft, 0 refused by the check; 17 carry a real similar Avenue One deal; self-test 14 passed.
+
+## 2026-12-18 — D-085 A Bad lead leaves the rep's Rough; Ryan reviews
+- Change: a builder a rep marks Bad lead leaves that rep's Rough at the next morning run and the slot refills; held from every list while pending or agreed; Disagree on the GTM card releases it to the Allocation Pool. Ryan: "a".
+- Score before/after: no eval rows (new rep input). Test on 2026-12-18 data with two sample reports: both left their Roughs (one was Ryan's own pick), rough_events --check matched, the Rough-log parity check found 0 after funnel.py --sync, held names gained both.

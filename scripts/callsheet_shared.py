@@ -621,8 +621,8 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.targe
 b.disabled=true;if(DICT&&DICTK){try{await DICT.stop()}catch(_){}}callSave(r)},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;COPEN[k]=!COPEN[k];draw()},true);
 /* Bad lead (Ryan, 2026-12-18): the rep sends a builder back to Ryan with one reason. Saved as kind "bad_lead" in
-   engage_checks (scripts/rep_inputs.py); the morning run lists them in runs/<date>/bad-leads.md for Ryan's review. It does
-   not free the Rough slot by itself. Undo marks the row undone; nothing is deleted. Nothing goes to HubSpot. */
+   engage_checks (scripts/rep_inputs.py). Ryan's "a": the next morning run takes it out of the rep's Rough and the slot
+   refills (scripts/bad_leads.py); Ryan reviews it on the GTM tab. Undo marks the row undone; nothing is deleted. Nothing goes to HubSpot. */
 let BAD={},BOPEN={},BSEL={},BNOTE={},BERR={};
 const BADR=["Too late","No address","No date","No contact","Wrong company","Not a builder","Too large","Other"];
 const bkey=r=>eckey(r)+"|"+pnorm(r.project);
@@ -632,7 +632,7 @@ return `<button type="button" class="badb" id="badtog" data-k="${e(k)}" aria-pre
 function badBox(r){if(!r)return "";const k=bkey(r);if(!BOPEN[k])return "";const x=bcur(r);
 if(x)return `<section class="badbox" role="group" aria-label="Bad lead"><div class="bq">Sent to Ryan ${e(String(x.at).slice(0,10))}: ${e(x.reason)}</div>${x.note?`<div>${e(x.note)}</div>`:""}<div class="bad-act" style="margin-top:8px"><button type="button" class="callb" id="badundo" data-k="${e(k)}">Undo</button><button type="button" class="callb" id="badclose" data-k="${e(k)}">Close</button><span class="bad-st err" aria-live="polite">${e(BERR[k]||"")}</span></div></section>`;
 const s=BSEL[k]||"";
-return `<section class="badbox" role="group" aria-label="Bad lead"><div class="bq">Why is this a bad lead?</div><div class="bad-grid">${BADR.map(o=>`<button type="button" class="callb badr" data-k="${e(k)}" data-o="${e(o)}" aria-pressed="${s===o}">${e(o)}</button>`).join("")}</div>`
+return `<section class="badbox" role="group" aria-label="Bad lead"><div class="bq">Why is this a bad lead?</div><p class="k-muted" style="margin:0 0 8px">It leaves your list at the next morning update and the slot refills. Ryan reviews it.</p><div class="bad-grid">${BADR.map(o=>`<button type="button" class="callb badr" data-k="${e(k)}" data-o="${e(o)}" aria-pressed="${s===o}">${e(o)}</button>`).join("")}</div>`
 +`<textarea id="badnote" data-k="${e(k)}" placeholder="Optional: what you saw (no phone numbers or emails)" aria-label="Bad lead note">${e(BNOTE[k]||"")}</textarea>`
 +`<div class="bad-act"><button type="button" class="callb" id="badsend" data-k="${e(k)}" ${s&&ECAN!==false?"":"disabled"}>Send to Ryan</button><button type="button" class="callb" id="badclose" data-k="${e(k)}">Cancel</button><span class="bad-st err" aria-live="polite">${e(BERR[k]||"")}</span></div></section>`}
 async function badSave(r,patch){const k=bkey(r);BERR[k]="";

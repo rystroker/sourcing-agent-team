@@ -388,6 +388,15 @@ def held_names():
     if os.path.exists(p):
         for x in json.load(open(p, encoding="utf-8")).get("filters", {}).get("held_names", {}).get("held", []):
             out[bkey(x["name"])] = x.get("why", "held")
+    # Bad leads (Ryan, 2026-12-18, "a"): a rep's report holds the builder from the refill and every list while Ryan
+    # reviews it, and after he agrees; a disagree releases it to the Allocation Pool (scripts/bad_leads.py).
+    try:
+        import bad_leads as _BL
+        import datetime as _dtm
+        for name, why in _BL.held(_dtm.date.today().isoformat()).items():
+            out.setdefault(bkey(name), why)
+    except Exception:   # a missing or unreadable pull never stops a run; the Bad leads list says what it read
+        pass
     out.pop("", None)
     out.pop("n:", None)
     return out
