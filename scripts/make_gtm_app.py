@@ -1374,13 +1374,13 @@ def bad_leads_section(date):
     "bad_lead_review") that the morning run reads; nothing changes in HubSpot."""
     import bad_leads as BL
     e = lambda v: html.escape(str(v if v is not None else ""))
-    rows = BL.statuses(BL.reports_path(date), BL.reviews_dir(date))
+    rows = BL.statuses(BL.reports_path(date), BL.reviews_dir(date), date)
     pend = [r for r in rows if r["status"] == "pending"]
     body = "".join(
         f'<tr data-k="{e(r["key"])}" data-at="{e(r.get("at"))}"><td>{e(str(r.get("at"))[:10])}</td><td>{e(r.get("rep"))}</td>'
         f'<td>{e(r.get("builder"))}</td><td>{e(r.get("project") or "not on record")}</td><td><b>{e(r.get("reason"))}</b>'
         f'{("<br><small>" + e(r.get("note")) + "</small>") if r.get("note") else ""}</td>'
-        f'<td class="bl-st">{e({"pending": "Waiting on you", "agreed": "Agreed: held", "disagreed": "Back in the Pool"}[r["status"]])}</td>'
+        f'<td class="bl-st">{e({"pending": "Waiting on you", "agreed": "Agreed: held", "disagreed": "Back in the Pool", "data_arrived": "Data arrived: back in the Pool"}[r["status"]])}</td>'
         f'<td><button type="button" class="k-btn k-sm" data-bl="agree">Agree</button> '
         f'<button type="button" class="k-btn k-sm" data-bl="disagree">Disagree</button></td></tr>'
         for r in sorted(rows, key=lambda r: (r["status"] != "pending", str(r.get("at"))), reverse=False))

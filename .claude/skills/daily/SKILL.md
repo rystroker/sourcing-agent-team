@@ -55,7 +55,7 @@ Right after `rough.py` (with the released picks, before `funnel.py --sync`): `py
 funnel log, `why` bad_lead); the slot refills at the next morning run. Then `python3 -I scripts/bad_leads.py --md --date
 <today>` writes `runs/<today>/bad-leads.md` (Ryan's review list; the count goes in his note). Ryan decides on the GTM tab's
 Bad leads card (db `loan_requests`, kind `bad_lead_review`, pulled with the Rough size requests): Agree keeps the builder
-held (`facts.held_names()`, so no list or refill takes it); Disagree releases it to the Allocation Pool. Mark each review
+held (`facts.held_names()`, so no list or refill takes it); Disagree releases it to the Allocation Pool. An agreed No date / No address / No contact lead is released on its own once the gate run shows that field changed since the report and passing (`bad_leads.data_arrived`). Mark each review
 doc done (status "done", done_at). Pending and agreed builders are held names, so check_run fails one still in a Rough.
 
 **Released picks (Ryan, 2026-12-07: "the sales mgr needs the ability to select ben or mike - and show that In the PICK
