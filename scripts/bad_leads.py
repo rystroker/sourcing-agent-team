@@ -14,6 +14,8 @@ Status of a report (the newest report per rep, builder and project; a withdrawn 
   pending    no review yet for this report                -> out of the Rough, held from the refill, on Ryan's list
   agreed     Ryan agreed                                   -> held (reason kept); data reasons say "back when the data arrives"
   disagreed  Ryan disagreed                                -> not held: the builder can be allocated again
+  data_arrived  agreed on No date / No address / No contact, and the gate run now has that field (changed since the
+             report and passing)                           -> not held: back in the Allocation Pool
 
   python3 -I scripts/bad_leads.py --remove --date <d>   take pending reports' builders out of the reps' Roughs (rough_remove.py)
   python3 -I scripts/bad_leads.py --md --date <d>       write runs/<d>/bad-leads.md (Ryan's review list)
@@ -68,23 +70,70 @@ def read_reviews(path):
     return out
 
 
-def statuses(reports_file, reviews_path):
-    """[report + {key, status, review_at}] newest first. A review counts only for the report it was made on (same report_at)."""
+# Data reasons come back when the data arrives (Ryan, 2026-12-18 flow): the gate result for that field, from the gate run
+# (runs/<d>/gates.json), changed since the report and now passes. A field that already "passed" when the rep flagged it
+# does not release the lead: the rep's judgment stands until the record itself changes.
+GATE_FIELD = {"No address": ("gate", "address"), "No date": ("gate", "timely"), "No contact": ("evidence", "contact_on_file")}
+GATES_GLOB = os.path.join(ROOT, "runs", "*", "gates.json")
+
+
+def _norm(s):
+    return " ".join("".join(ch if ch.isalnum() else " " for ch in str(s or "").lower()).split())
+
+
+def _gates_on(date):
+    """{(builder, project): lead} from the newest gate run dated on or before date; {} when none."""
+    ps = [p for p in sorted(glob.glob(GATES_GLOB)) if os.path.basename(os.path.dirname(p)) <= date]
+    if not ps:
+        return {}
+    try:
+        leads = json.load(open(ps[-1], encoding="utf-8")).get("leads") or []
+    except (OSError, ValueError):
+        return {}
+    return {(_norm(x.get("builder")), _norm(x.get("project"))): x for x in leads if isinstance(x, dict)}
+
+
+def _field(lead, reason):
+    kind, name = GATE_FIELD[reason]
+    if kind == "gate":
+        g = (lead.get("gates") or {}).get(name) or {}
+        return (g.get("result") or "", g.get("why") or "")
+    ev = str((lead.get("evidence") or {}).get(name) or "")
+    return ("pass" if ev and not ev.lower().startswith("none") else "held", ev)
+
+
+def data_arrived(r, date):
+    """True when an agreed data-reason lead's missing field has changed since the report and now passes."""
+    if r.get("reason") not in GATE_FIELD:
+        return False
+    k = (_norm(r.get("builder")), _norm(r.get("project")))
+    then, now = _gates_on(str(r.get("at"))[:10]).get(k), _gates_on(date).get(k)
+    if not now or not then:
+        return False   # no gate record to compare: stays held (Ryan can Disagree to release it)
+    v_now = _field(now, r["reason"])
+    return v_now[0] == "pass" and v_now != _field(then, r["reason"])
+
+
+def statuses(reports_file, reviews_path, date=None):
+    """[report + {key, status, review_at}] newest first. A review counts only for the report it was made on (same report_at).
+    status: pending | agreed | disagreed | data_arrived (agreed on a data reason, and the data has since arrived)."""
     rev = read_reviews(reviews_path)
     out = []
     for r in RI.bad_leads(reports_file) if reports_file else []:
         k = report_key(r)
         v = rev.get(k)
         st = v["decision"] + "d" if v and str(v.get("report_at")) == str(r.get("at")) else "pending"
-        out.append({**r, "key": k, "status": {"agreed": "agreed", "disagreed": "disagreed"}.get(st, "pending"),
-                    "review_at": (v or {}).get("at", "") if st != "pending" else ""})
+        st = {"agreed": "agreed", "disagreed": "disagreed"}.get(st, "pending")
+        if st == "agreed" and date and data_arrived(r, date):
+            st = "data_arrived"
+        out.append({**r, "key": k, "status": st, "review_at": (v or {}).get("at", "") if st != "pending" else ""})
     return out
 
 
 def held(date):
     """{builder name: reason} the refill must skip: pending and agreed reports (facts.held_names reads this)."""
     out = {}
-    for r in statuses(reports_path(date), reviews_dir(date)):
+    for r in statuses(reports_path(date), reviews_dir(date), date):
         if r["status"] == "pending":
             out[r["builder"]] = f"Bad lead from {r['rep']}: {r['reason']} (waiting on Ryan's review)"
         elif r["status"] == "agreed":
@@ -119,11 +168,11 @@ def remove(date, dry=False):
 
 
 def md(date):
-    rows = statuses(reports_path(date), reviews_dir(date))
+    rows = statuses(reports_path(date), reviews_dir(date), date)
     pend = [r for r in rows if r["status"] == "pending"]
     out = [f"# Bad leads, {date}", "",
            f"**{len(pend)} waiting on your review** · {sum(r['status'] == 'agreed' for r in rows)} agreed · "
-           f"{sum(r['status'] == 'disagreed' for r in rows)} sent back to the Pool. Review them on the GTM page (Bad leads card).", "",
+           f"{sum(r['status'] in ('disagreed', 'data_arrived') for r in rows)} back in the Pool (you disagreed, or the missing data arrived). Review them on the GTM page (Bad leads card).", "",
            "- Pending: out of the rep's Rough, held from the refill until you decide.",
            "- Agree: stays held with the rep's reason (No date / No address / No contact come back when the data arrives).",
            "- Disagree: back to the Allocation Pool.", ""]
@@ -158,9 +207,24 @@ def _test():
                    "at": "2026-12-02T12:00:00Z"}, open(os.path.join(rv, "c.json"), "w"))
         s = {r["builder"]: r["status"] for r in statuses(rp, rv)}
         assert s == {"Niblock Homes": "pending", "Pinnacle Homes USA": "agreed", "SSC": "disagreed"}, s
+        # Pinnacle (agreed, No address): released only when the address gate changes after the report and passes
+        global GATES_GLOB
+        old = GATES_GLOB
+        for d_, res, why in (("2026-12-18", "held", "no location on record"), ("2026-12-20", "pass", "100 Providence Rd")):
+            os.makedirs(os.path.join(t, d_))
+            json.dump({"leads": [{"builder": "Pinnacle Homes USA", "project": "Providence Road", "gates": {"address": {"result": res, "why": why}}}]},
+                      open(os.path.join(t, d_, "gates.json"), "w"))
+        GATES_GLOB = os.path.join(t, "*", "gates.json")
+        try:
+            st19 = {r["builder"]: r["status"] for r in statuses(rp, rv, "2026-12-19")}
+            st20 = {r["builder"]: r["status"] for r in statuses(rp, rv, "2026-12-20")}
+        finally:
+            GATES_GLOB = old
+        assert st19["Pinnacle Homes USA"] == "agreed" and st20["Pinnacle Homes USA"] == "data_arrived", (st19, st20)
+        assert st20["Niblock Homes"] == "pending", "a stay-held reason never auto-releases"
         json.dump({"docs": [{"id": RI.doc_id(base), "data": {**base, "undone": True}}]}, open(rp, "w"))
         assert statuses(rp, rv) == [], "a withdrawn report is gone"
-    print("bad_leads self-test: ok (pending / agreed / disagreed, review tied to its report, undo)")
+    print("bad_leads self-test: ok (pending / agreed / disagreed / data arrived, review tied to its report, undo)")
     return 0
 
 
