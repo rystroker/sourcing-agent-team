@@ -227,7 +227,16 @@ def model(G, L, prev):
     after = sorted([r["builder"], r["project"], r["step"]] for r in G["rows"] if r["step"] in ("Pool", "Needs HubSpot"))
     pre = [s["id"] for s in ge["steps"] if s["when"] == "before_approval" and s["cost"] == "free" and s["id"] != "contact_on_file"]
     clean = sum(all((r["gates"].get(k) or {"result": "pass"})["result"] == "pass" for k in pre) for r in G["rows"])
-    return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "as_of": G.get("as_of", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean, "npre": len(pre),
+    # Bad leads (D-085, Ryan, 2026-12-18): builders a rep sent back, held from every list while Ryan reviews them or after
+    # he agreed (scripts/bad_leads.py); shown here so the page names every held lead
+    try:
+        import bad_leads as BL
+        lab = {"pending": "waiting on Ryan's review", "agreed": "Ryan agreed: held"}
+        bad = sorted([r.get("builder", ""), r.get("project") or "not on record", r.get("rep", ""), r.get("reason", ""), lab[r["status"]]]
+                     for r in BL.statuses(BL.reports_path(G["date"]), BL.reviews_dir(G["date"]), G["date"]) if r["status"] in lab)
+    except Exception:
+        bad = []
+    return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "as_of": G.get("as_of", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean, "npre": len(pre), "bad": bad,
             "ready": ready, "after": after, "steps": steps, "moved": moved(prev, cur),
             "prev": (prev or {}).get("built_at", ""), "checks": checks(G, L)}, cur
 
@@ -235,6 +244,7 @@ def model(G, L, prev):
 CSS = """.tabs{background:var(--card);border-bottom:1px solid var(--line)}.tabs .wrap{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:0;background:none;padding:10px 12px;font:600 14px Inter;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent}.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand)}details.gd{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:4px 14px}details.gd>summary{cursor:pointer;font:600 15px Inter;padding:8px 0}details.gd dl{margin:0 0 8px}details.gd dt{font:700 12.5px Inter;color:var(--ink);margin-top:8px}.gq{display:block;font:400 13px Inter;color:var(--ink2);margin-top:2px}details.gd dd{margin:2px 0 0;font-size:14px;line-height:1.45}
 :root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#111317);--card:light-dark(#FFFFFF,#1B1E25);--ink:light-dark(#111317,#F3F4F6);--ink2:light-dark(#4A5163,#B3B8C6);--line:light-dark(#DADDE3,#343946);--brand:#0073E6;--held:light-dark(#C62828,#FF8A80);--pass:light-dark(#1E7B4F,#5FD39A);--gate:light-dark(#EEF0F3,#23262F)}
 :root:not([data-theme=light]){}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}:root[data-theme=dark]{color-scheme:dark}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}.tw table{border-collapse:collapse;width:100%}.tw th,.tw td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}.tw th{color:var(--ink2);font-weight:600}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}.band{padding:22px 0}h1,h2{font-family:Montserrat,Inter,sans-serif;margin:0 0 6px}h1{font-size:28px}h2{font-size:20px}
 .hero{background:var(--brand);color:#fff;padding:2rem 0 1.4rem}.hero p{margin:0;max-width:80ch;opacity:.95}
@@ -464,7 +474,10 @@ def render(M, built_at):
 <section class="band"><div class="wrap"><h2>The workflow</h2><p class="note"><b style="color:var(--held)">Held</b> = the data is there and the lead misses the rule. <b>Flag</b> = not measured yet (missing data); the lead still moves. Tap a step for its rule and its leads.</p><div id="steps"></div></div></section>
 <section class="band"><div class="wrap"><h2>Working: ready for your approval ({len(M['ready'])})</h2><div class="list" id="ready"></div>
 <h2 style="margin-top:18px">Approved: at HubSpot or in the Pool ({len(M['after'])})</h2><div class="list" id="after"></div>
-<p class="note">Held at gates 1–5 today: {held} gate results.</p></div></section>
+<p class="note">Held at gates 1–5 today: {held} gate results.</p>
+<h2 style="margin-top:18px">Held by a rep's Bad lead ({len(M.get('bad', []))})</h2>
+<p class="note">A rep pressed Bad lead on the Call Sheets tab: out of the rep's list and held from every list while Ryan reviews it (GTM tab, Bad leads), or after he agreed. No date, No address and No contact come back when the data arrives.</p>
+{('<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Rep</th><th>Reason</th><th>Status</th></tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{e(str(c))}</td>' for c in row) + '</tr>' for row in M.get('bad', [])) + '</tbody></table></div>') if M.get('bad') else '<p class="note">None today.</p>'}</div></section>
 <section class="band"><div class="wrap"><h2>Gates, left to right: what gets through</h2><p class="note">Each column is a gate, in order. A lead must pass every gate left to right to get through; the first gate it fails shows <b style="color:var(--held)">✕</b> and every column after it is <small>not needed</small>. Change the setting under a column heading to see what passes: a sandbox, nothing here changes the live rules. <b style="color:var(--pass)">✓</b> checked and passes (hover for the result) · <b style="color:var(--held)">○</b> not checked yet (source shown) · <small>n/a</small> can't be checked (no address, no builder named, or a county with no mortgage records).</p>
 <div class="ck-out"><b id="ckpass">0</b><span>leads get through</span><span class="d" id="ckdelta"></span><button id="ckreset" type="button">Reset to today's rules</button></div>
 <div class="ck-bar"><input type="search" id="ckq" placeholder="Filter by entity, project or metro" aria-label="Filter leads"><select id="ckopen" aria-label="Show"><option value="all">All leads</option><option value="pass">Get through</option><option value="held">Held</option></select><span class="note" id="ckn" style="margin:0"></span></div>
