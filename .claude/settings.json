@@ -64,7 +64,12 @@
       "mcp__Elementrix__send_feedback",
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__unlock_document",
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__create_export",
-      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__send_feedback"
+      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__send_feedback",
+      "mcp__Microsoft_365__outlook_send_mail",
+      "mcp__Microsoft_365__outlook_send_draft",
+      "mcp__Microsoft_365__outlook_forward_mail",
+      "mcp__Microsoft_365__teams_send_chat_message",
+      "mcp__Microsoft_365__teams_send_channel_message"
     ],
     "allow": [
       "Bash(git commit:*)",

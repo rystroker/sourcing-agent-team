@@ -27,6 +27,9 @@
     "Elementix": [
       "mcp__Elementrix__",
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__"
+    ],
+    "Microsoft_365": [
+      "mcp__Microsoft_365__"
     ]
   },
   "blocked": {
@@ -85,6 +88,16 @@
         "unlock_document",
         "create_export",
         "send_feedback"
+      ]
+    },
+    "Microsoft_365": {
+      "rule": "Ground rule 1: no agent sends an email or a chat message. Ryan, 2026-12-20: \"yes\" to blocking the Microsoft 365 send tools (found by the repo review: Outlook and Teams send tools matched no blocked name).",
+      "tools": [
+        "outlook_send_mail",
+        "outlook_send_draft",
+        "outlook_forward_mail",
+        "teams_send_chat_message",
+        "teams_send_channel_message"
       ]
     }
   },

@@ -293,6 +293,9 @@ def test():
         ("mcp__0000aaaa-new-prefix__send_message", attended, True),   # reconnected connector
         ("mcp__claude-code-remote__send_message", attended, False),   # session messaging, not email
         ("mcp__Gmail__reply", attended, True),
+        ("mcp__Microsoft_365__outlook_send_mail", attended, True),   # Ryan, 2026-12-20
+        ("mcp__Microsoft_365__teams_send_chat_message", attended, True),
+        ("mcp__Microsoft_365__outlook_create_draft", attended, False),   # drafts stay allowed
         ("mcp__Gmail__create_draft", attended, False),
         ("mcp__Gmail__update_draft", attended, False),
         ("mcp__HubSpot__manage_crm_objects", attended, True),   # no input: blocked (no create)
