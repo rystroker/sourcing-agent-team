@@ -9022,3 +9022,39 @@ recorded_at,date,market_id,field,old,new,by,cause
 2026-12-18T21:19:41Z,2026-12-18,*,contact_2_title,,(column added; filled on 93 of 8325),market_data.py,column added
 2026-12-18T21:19:41Z,2026-12-18,*,contact_2_phones,,(column added; filled on 10 of 8325),market_data.py,column added
 2026-12-18T21:19:41Z,2026-12-18,*,contact_2_emails,,(column added; filled on 9 of 8325),market_data.py,column added
+2026-12-20T18:15:58Z,2026-12-20,cons:fba1c22c77,(record added),,KM Homes | Heritage River,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:ba65a5c3ef,(record added),,DAVID LINDSEY HOMES INC | Wimberly Estates,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,pi_dec20:13226699,(record added),,Toll Brothers | SILVERTON,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:8a2dbdff02,(record added),,Kerley Family Homes | Walters Creek,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:3c4d30dd0c,(record added),,BILTMORE HOMES | Sunset Ridge Addn Ph 1,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:91442d596d,(record added),,Caruso Homes | Brookville Estates Ph 2,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:7055d2ae3d,(record added),,Caruso Homes | Lovers Landing,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:7d312517aa,(record added),,WM SUB CTR LP | Chisholm Trail Ranch Ph 1A,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:c2932dafe0,(record added),,MARONDA HOMES | Towns At Walden Square,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:e3474bdaf8,(record added),,Historymaker Homes | Palmilla Springs,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:8b6f9adcdb,(record added),,Traton Homes | Burnapp,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:6efa6addb3,(record added),,BROCK BUILT HOMES LLC | The Gathering Ph 2,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:51b3934b2f,(record added),,Newmark Homes | Easton Park South Sec 6A Subd,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:f8baf12663,(record added),,AGC CUSTOM HOMES INC | Highland Oaks Addition Ph 2,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:c8d0f1014b,(record added),,ASTORIA HOMES | Heartland Ph 25,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:7fcf598f7d,(record added),,M25 ON THE RAIL LLC | Stanley Avenue Townhomes,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:b444edba55,(record added),,Dunhill Builders (DH Homes) | Capital Creek Ranch Sec 1,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:b883a06c78,(record added),,Dunhill Builders (DH Homes) | Capital Creek Ranch Sec 2,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:3d728b60cd,(record added),,DOMAIN HOMES INC | Robles Ybor Village,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:d04ac561d1,(record added),,CARDEL FL HOMES LLC | Southwind,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:0b5c9f1f3c,(record added),,Riverside Homebuilders | Northstar,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:1eb3202a72,(record added),,Shaddock Homes | Tavolo Park,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:45ea9a8981,(record added),,CND-TAVOLO LLC | Tavolo Park,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:3e707ff1c3,(record added),,J Veitch Construction | Smokey Hill Estates Ph 1,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:b1efa1d84e,(record added),,Jeff Lindsey Communities | Stallings Farm Ph 1-2,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:eaae5dea44,(record added),,Moody Built Homes | Stewart Estates Ph 2,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:2a399b7a95,(record added),,Labb Homes | Rockwell Farms Ph 4,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:6d2979e476,(record added),,Bowen & Bowen Homebuilders | Goldfinch Farms Ph 1,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:1128b64b17,(record added),,Bamford & Co | Senators Ridge Ph 4,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:f217370be3,(record added),,Epcon Communities franchisee (not identified) | Courtyards at Summit Hill Ph 1,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:2b431fe00f,(record added),,Artisan Built Communities | NatureWalk at Seven Hills Unit 3 Ph 6B,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:6a53d6c5d0,(record added),,Direct Residential Communities | Cash's Crossing Ph 1,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:8509500547,(record added),,Elk Ridge Homes | Deer Hollow Ranch Sec 1,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:9d141aa779,(record added),,Riverbend Homes Group; M & H Custom Homes | Travis Club Ph 3A,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:e8a12b760c,(record added),, | Barton Creek Holden Hills Ph 1,market_data.py,source changed
+2026-12-20T18:15:58Z,2026-12-20,cons:aed7067231,(record added),, | Reserve at Sherman Hills Ph 4A,market_data.py,source changed

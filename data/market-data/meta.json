@@ -1,16 +1,16 @@
 {
- "date": "2026-12-18",
- "workbook_copy": "data/workbook/2026-12-18",
+ "date": "2026-12-20",
+ "workbook_copy": "data/workbook/2026-12-20",
  "workbook_last_edit": "2026-12-18T19:14:19Z",
- "records": 8325,
+ "records": 8361,
  "tab_rows": {
   "Projects & land": 7868,
   "held leads": 297,
   "just new project leads": 122,
-  "consolidated projects list": 652,
+  "consolidated projects list": 688,
   "consolidated joined to a tab record": 614
  },
- "source_stamp": "data/workbook/2026-12-18|2026-12-18T19:14:19Z",
- "built_at": "2026-12-18T22:43:43Z",
- "changes": 0
+ "source_stamp": "data/workbook/2026-12-20|2026-12-18T19:14:19Z",
+ "built_at": "2026-12-20T18:15:58Z",
+ "changes": 36
 }

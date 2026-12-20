@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-20",
+ "workbook_last_edit": "2026-12-18T19:14:19Z",
+ "source": "the 2026-12-18 stored copy, plus 36 rows Keenan added to his consolidated projects list tab on 2026-12-20 (Keenan writes into the Market Data table, D-082); only those rows, matched on project+builder+site_code+lead_id; no other tab or cell re-read",
+ "left_out": "site outline shapes",
+ "tabs": {
+  "Projects & land": {
+   "file": "projects-and-land.csv",
+   "rows": 7868,
+   "columns": 31,
+   "dropped_columns": []
+  },
+  "Builders": {
+   "file": "builders.csv",
+   "rows": 1493,
+   "columns": 31,
+   "dropped_columns": []
+  },
+  "just new project leads": {
+   "file": "just-new-project-leads.csv",
+   "rows": 122,
+   "columns": 38,
+   "dropped_columns": []
+  },
+  "held leads": {
+   "file": "held-leads.csv",
+   "rows": 297,
+   "columns": 38,
+   "dropped_columns": []
+  },
+  "Definitions": {
+   "file": "definitions.csv",
+   "rows": 108,
+   "columns": 3,
+   "dropped_columns": []
+  },
+  "consolidated projects list": {
+   "file": "consolidated-projects-list.csv",
+   "rows": 688,
+   "columns": 111,
+   "dropped_columns": [
+    "site_outline_geojson"
+   ]
+  }
+ },
+ "added_by_keenan": {
+  "on": "2026-12-20",
+  "tab": "consolidated projects list",
+  "rows": 36,
+  "workbook_edit": "2026-12-20T18:07:35Z"
+ }
+}
