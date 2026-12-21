@@ -1,6 +1,6 @@
 {
 "date": "2026-12-21",
-"built_at": "2026-12-21T15:44:38Z",
+"built_at": "2026-12-21T15:58:16Z",
 "rules_hash": "0b07ae6f4495",
 "mode": "live",
 "leads": 871,
@@ -4505,7 +4505,7 @@
 },
 "address": {
 "result": "pass",
-"why": "no house number: confirm the site with the builder (near 1427 MOONSTONE DR MATTHEWS, NC)"
+"why": "1427 MOONSTONE DR, MATTHEWS, NC 28105"
 },
 "timely": {
 "result": "pass",
@@ -8163,7 +8163,7 @@
 },
 "address": {
 "result": "pass",
-"why": "no house number: confirm the site with the builder (near 8114 JAMES FRANKLIN, HOUSTON, TX 77088)"
+"why": "8114 JAMES FRANKLIN ST, HOUSTON, TX 77088"
 },
 "timely": {
 "result": "pass",

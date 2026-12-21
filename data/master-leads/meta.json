@@ -5,11 +5,11 @@
  "leads": 978,
  "ledger_leads": 981,
  "merged_same_site": 3,
- "market_built_at": "2026-12-21T15:30:42Z",
+ "market_built_at": "2026-12-21T15:58:24Z",
  "market_workbook_edit": "2026-12-18T19:14:19Z",
  "market_columns_from": "market-data",
  "market_exceptions": 3,
- "source_stamp": "2026-12-21T15:30:37Z|0b07ae6f4495|2026-12-21T15:30:42Z",
- "built_at": "2026-12-21T15:30:44Z",
- "changes": 33
+ "source_stamp": "2026-12-21T15:30:37Z|0b07ae6f4495|2026-12-21T15:58:24Z",
+ "built_at": "2026-12-21T15:58:27Z",
+ "changes": 19
 }

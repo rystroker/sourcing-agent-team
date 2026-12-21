@@ -1,7 +1,7 @@
 {
  "pulled_at": "2026-12-21",
  "window_start": "2026-12-07",
- "source": "query_crm_data, Data refresh 2026-12-21 15:31 UTC (re-pulled; 17 / 6 / 5 rows, unchanged)",
+ "source": "query_crm_data, Data refresh 2026-12-21 15:56 UTC (re-pulled; 17 / 6 / 5 rows, unchanged)",
  "engaged": [
   {
    "id": "20360324871",

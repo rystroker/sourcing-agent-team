@@ -1708,7 +1708,7 @@
 ]
 }
 },
-"built_at": "2026-12-21 10:33 ET",
+"built_at": "2026-12-21 11:02 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
@@ -2063,6 +2063,7 @@
 "pl:S-48491-00047|Sitterle Homes",
 "pl:S-48491-00047|EHT OF TEXAS",
 "pl:S-37085-05064|New Home Inc",
+"pl:S-48201-01518|MTY Builders",
 "pl:S-48339-00377|First America Homes",
 "pl:land:plat-16-178|Grand living Homes",
 "pl:S-37063-10285|HOMES BY DICKERSON INC",
@@ -2302,7 +2303,6 @@
 "cl:S-37025-00050|Peachtree Residential",
 "cl:S-48201-01143|Arcada Homes LLC",
 "cl:S-37025-00101|OAKLAWN PROJECT I LLC",
-"cl:S-48201-01518|MTY Builders",
 "cl:S-48157-00121|Charleston CMI Ltd",
 "cl:S-48201-01313|Marbella Homes LLC",
 "cl:S-45091-00251|Beverly Homes",
@@ -2389,9 +2389,9 @@
 ]
 },
 "homebuilder": {
-"held": 266,
+"held": 268,
 "flag": 203,
-"pass": 402,
+"pass": 400,
 "held_ids": [
 "pi:10017471",
 "pi:10026528",
@@ -2630,6 +2630,7 @@
 "pl:S-37101-10148|MAGGIE WAY LLC",
 "pl:P-48201-00203|Robuck Homes",
 "pl:P-48201-00202|Robuck Homes",
+"pl:S-37119-00048|Evans Coghill Homes",
 "pl:S-48201-00420|Houston Habitat for Humanity",
 "pl:S-48085-03945|Newland Communities",
 "pl:land:silverton|Toll Brothers",
@@ -2655,6 +2656,7 @@
 "cl:S-37025-00101|OAKLAWN PROJECT I LLC",
 "cl:S-48157-00121|Charleston CMI Ltd",
 "cl:S-48339-00230|MADISON BEND LTD",
+"cl:S-37025-00085|Pinnacle Homes USA",
 "cl:S-48157-00203|518SCR Ltd",
 "cl:S-48491-00167|VALE BUILDING GROUP INC",
 "cl:S-45091-00019|LNR AIV LLC",
@@ -3062,6 +3064,7 @@
 "pl:S-48491-00047|Sitterle Homes",
 "pl:S-48491-00047|EHT OF TEXAS",
 "pl:S-37085-05064|New Home Inc",
+"pl:S-48201-01518|MTY Builders",
 "pl:S-48339-00377|First America Homes",
 "pl:land:plat-16-178|Grand living Homes",
 "pl:S-37063-10285|HOMES BY DICKERSON INC",
@@ -3271,7 +3274,6 @@
 "cl:S-37025-00050|Peachtree Residential",
 "cl:S-48201-01143|Arcada Homes LLC",
 "cl:S-37025-00101|OAKLAWN PROJECT I LLC",
-"cl:S-48201-01518|MTY Builders",
 "cl:S-48201-01313|Marbella Homes LLC",
 "cl:S-45091-00251|Beverly Homes",
 "cl:S-37025-00129|Meeting Street Homes & Communities",
@@ -3351,8 +3353,8 @@
 },
 "theirs": {
 "held": 3,
-"flag": 252,
-"pass": 616,
+"flag": 251,
+"pass": 617,
 "held_ids": [
 "pi_raleigh:10639138",
 "pi:1649947",
@@ -3367,20 +3369,20 @@
 },
 "paid_lookup": {
 "held": 0,
-"flag": 0,
+"flag": 3,
 "pass": 1,
 "held_ids": []
 },
 "approval": {
 "held": 0,
 "flag": 0,
-"pass": 5,
+"pass": 15,
 "held_ids": []
 },
 "hubspot": {
 "held": 0,
-"flag": 3,
-"pass": 2,
+"flag": 8,
+"pass": 7,
 "held_ids": []
 },
 "owner_set": {
@@ -3405,16 +3407,16 @@
 "cl:S-48339-00082|Newmark Homes",
 "cl:S-37085-00039|NEW HOME INC LLC",
 "cl:S-37085-05091|Ascot Homes",
-"cl:S-37119-00746|Four Corners of Charlotte",
 "cl:S-37183-05033|Massengill Design-Build",
 "cl:S-37037-00068|TRIPLE A HOMES INC",
 "cl:S-37183-15049|Baker Residential",
 "cl:S-37025-00078|Niblock Homes",
 "cl:S-37119-00549|DESIGNER CONSTRUCTION",
-"cl:S-48121-02520|Impression Homes LLC (NC; Stephen Terpak)"
+"cl:S-48121-02520|Impression Homes LLC (NC; Stephen Terpak)",
+"cl:S-37119-00746|Four Corners of Charlotte"
 ]
 }
 },
-"built_at": "2026-12-21 10:06 ET"
+"built_at": "2026-12-21 10:33 ET"
 }
 }

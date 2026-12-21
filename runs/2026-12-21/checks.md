@@ -26,7 +26,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | FAIL | 1 |
-| Leads: one file; views agree; no failed gate in the Pool | FAIL | 1 |
+| Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
 | Leads: every lead has its website fact | pass | 0 |
 | Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
@@ -52,7 +52,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
 
 ## One home per fact: Rough, arms, sheets
 
@@ -69,14 +69,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 ## One build: published apps match a fresh build
 
 - gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
-
-## Leads: one file; views agree; no failed gate in the Pool
-
-- unlock-queue.csv (3) differs from leads.json (0)
-
-## Ledger views: every view's totals equal the Project Ledger's (D-067)
-
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-21T15:02:24Z; the ledger is at 2026-12-21T15:30:37Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Publish gate
 

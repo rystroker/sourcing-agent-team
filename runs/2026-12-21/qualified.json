@@ -1252,7 +1252,7 @@
   {
    "gate": "Real homebuilder",
    "in": 422,
-   "kept": 199,
+   "kept": 196,
    "stops": [
     {
      "result": "unknown",
@@ -1295,6 +1295,11 @@
      "n": 4
     },
     {
+     "result": "fail",
+     "why": "held name",
+     "n": 4
+    },
+    {
      "result": "unknown",
      "why": "builder not confirmed: web: hubspot domain; lean: only land / A&D loan",
      "n": 4
@@ -1307,11 +1312,6 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: web: web lookup; lean: only land / A&D loans on",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "held name",
      "n": 1
     },
     {
@@ -1333,8 +1333,8 @@
   },
   {
    "gate": "Real project",
-   "in": 199,
-   "kept": 116,
+   "in": 196,
+   "kept": 113,
    "stops": [
     {
      "result": "unknown",
@@ -1390,8 +1390,8 @@
   },
   {
    "gate": "Not financed",
-   "in": 116,
-   "kept": 63,
+   "in": 113,
+   "kept": 61,
    "stops": [
     {
      "result": "unknown",
@@ -1401,7 +1401,7 @@
     {
      "result": "unknown",
      "why": "loan check unclear",
-     "n": 12
+     "n": 11
     },
     {
      "result": "unknown",
@@ -1422,18 +1422,18 @@
   },
   {
    "gate": "Truly theirs",
-   "in": 63,
-   "kept": 6,
+   "in": 61,
+   "kept": 5,
    "stops": [
     {
      "result": "unknown",
      "why": "address check not run yet",
-     "n": 30
+     "n": 27
     },
     {
      "result": "unknown",
      "why": "parcel owner not on record not tied to the builder",
-     "n": 5
+     "n": 6
     },
     {
      "result": "unknown",
@@ -1462,12 +1462,17 @@
     },
     {
      "result": "unknown",
-     "why": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316",
+     "why": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder",
      "n": 1
     },
     {
      "result": "unknown",
-     "why": "no exact parcel: near 1427 MOONSTONE DR MATTHEWS, NC",
+     "why": "parcel owner EMILY MILES not tied to the builder",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "parcel owner RED FOX VENTURES LLC not tied to the builder",
      "n": 1
     },
     {
@@ -1492,17 +1497,17 @@
     },
     {
      "result": "unknown",
-     "why": "no exact parcel: 2000 CRADOCK WAY, Durham County, NC",
+     "why": "parcel owner LISA QUINTANAR & RINGO QUINTANAR not tied to the builder",
      "n": 1
     },
     {
      "result": "unknown",
-     "why": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088",
+     "why": "parcel owner CITY OF HOUSTON not tied to the builder",
      "n": 1
     },
     {
      "result": "unknown",
-     "why": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076",
+     "why": "parcel owner KYLIE PIPER & SAM HUGHES not tied to the builder",
      "n": 1
     },
     {
@@ -1544,8 +1549,8 @@
   },
   {
    "gate": "Reachable",
-   "in": 6,
-   "kept": 4,
+   "in": 5,
+   "kept": 3,
    "stops": [
     {
      "result": "unknown",
@@ -1635,45 +1640,6 @@
    }
   },
   {
-   "id": "pi:1676325",
-   "builder": "Evans Coghill Homes",
-   "builder_id": "B547425d0",
-   "project": "The Childers Subdivision",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 13,
-   "source": "lead tab (worked)",
-   "stop": null,
-   "stop_result": "pass",
-   "stop_why": "qualified",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-06-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-06: 48 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: web lookup; Builders tab: local builder, 2 homes on record · agrees with Keenan"
-    },
-    "project": {
-     "result": "pass",
-     "why": "13 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "pass",
-     "why": "parcel owner KEY COG HOLDINGS NC II LLC shares a principal with the builder (Alan Banks)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "pi:10025658",
    "builder": "SKYLINE HOME BUILDERS LLC",
    "builder_id": "B55ca2772",
@@ -1714,7 +1680,6 @@
   }
  ],
  "qualified_builders": [
-  "Evans Coghill Homes",
   "LEMA Properties LP",
   "MX4 Real Estate & Investments Group / MX4 Construction",
   "SKYLINE HOME BUILDERS LLC"
@@ -3213,7 +3178,7 @@
    "source": "lead tab",
    "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316",
+   "stop_why": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder",
    "gates": {
     "timely": {
      "result": "pass",
@@ -3233,7 +3198,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316"
+     "why": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -3545,7 +3510,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "parcel owner STEVEN DANIELS & KRISTEN DANIELS not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -4266,7 +4231,7 @@
    "source": "lead tab",
    "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "no exact parcel: near 1427 MOONSTONE DR MATTHEWS, NC",
+   "stop_why": "parcel owner EMILY MILES not tied to the builder",
    "gates": {
     "timely": {
      "result": "pass",
@@ -4286,7 +4251,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "no exact parcel: near 1427 MOONSTONE DR MATTHEWS, NC"
+     "why": "parcel owner EMILY MILES not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -4578,7 +4543,7 @@
    "source": "lead tab",
    "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "address check not run yet",
+   "stop_why": "parcel owner RED FOX VENTURES LLC not tied to the builder",
    "gates": {
     "timely": {
      "result": "pass",
@@ -4598,7 +4563,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "parcel owner RED FOX VENTURES LLC not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -5436,7 +5401,7 @@
    "source": "lead tab",
    "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "address check not run yet",
+   "stop_why": "parcel owner LISA QUINTANAR & RINGO QUINTANAR not tied to the builder",
    "gates": {
     "timely": {
      "result": "pass",
@@ -5444,7 +5409,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Builders tab: independent builder, 492 homes on record; Keenan: confirmed · agrees with Keenan"
+     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
     },
     "project": {
      "result": "pass",
@@ -5456,7 +5421,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "parcel owner LISA QUINTANAR & RINGO QUINTANAR not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -5473,17 +5438,17 @@
    "metro": "Raleigh",
    "lots": 81,
    "source": "lead tab",
-   "stop": "Truly theirs",
+   "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "no exact parcel: 2000 CRADOCK WAY, Durham County, NC",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plan approved 2026-06-11 (193 days ago); AD&C typically closes at approval; plat not on record"
     },
     "homebuilder": {
-     "result": "pass",
-     "why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -6372,7 +6337,7 @@
    "source": "lead tab",
    "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088",
+   "stop_why": "parcel owner CITY OF HOUSTON not tied to the builder",
    "gates": {
     "timely": {
      "result": "pass",
@@ -6392,7 +6357,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088"
+     "why": "parcel owner CITY OF HOUSTON not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -6450,7 +6415,7 @@
    "source": "lead tab",
    "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076",
+   "stop_why": "parcel owner not on record not tied to the builder",
    "gates": {
     "timely": {
      "result": "pass",
@@ -6470,7 +6435,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076"
+     "why": "parcel owner not on record not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -7971,7 +7936,7 @@
    "source": "lead tab",
    "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "address check not run yet",
+   "stop_why": "parcel owner KYLIE PIPER & SAM HUGHES not tied to the builder",
    "gates": {
     "timely": {
      "result": "pass",
@@ -7991,7 +7956,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "parcel owner KYLIE PIPER & SAM HUGHES not tied to the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -14725,8 +14690,8 @@
      "why": "no date on record: plan approved, approval date not on record"
     },
     "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
+     "result": "fail",
+     "why": "held name"
     },
     "project": {
      "result": "pass",
@@ -15341,16 +15306,16 @@
    "lots": 15,
    "source": "lead tab (worked)",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_result": "fail",
+   "stop_why": "held name",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-02-06"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "result": "fail",
+     "why": "held name"
     },
     "project": {
      "result": "pass",
@@ -15535,17 +15500,17 @@
    "metro": "Charlotte",
    "lots": 13,
    "source": "lead tab (worked)",
-   "stop": null,
-   "stop_result": "pass",
-   "stop_why": "qualified",
+   "stop": "Real homebuilder",
+   "stop_result": "fail",
+   "stop_why": "held name",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plat in review 2026-06-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-06: 48 days past typical first permit, no permit on record"
     },
     "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: web lookup; Builders tab: local builder, 2 homes on record · agrees with Keenan"
+     "result": "fail",
+     "why": "held name"
     },
     "project": {
      "result": "pass",
@@ -15613,17 +15578,17 @@
    "metro": "Charlotte",
    "lots": 12,
    "source": "lead tab (worked)",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check unclear",
+   "stop": "Real homebuilder",
+   "stop_result": "fail",
+   "stop_why": "held name",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plan approved 2026-06-08 (196 days ago); AD&C typically closes at approval; plat not on record"
     },
     "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+     "result": "fail",
+     "why": "held name"
     },
     "project": {
      "result": "pass",
@@ -16207,8 +16172,8 @@
      "why": "filed over 24 months ago (2023-11-03)"
     },
     "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
+     "result": "fail",
+     "why": "held name"
     },
     "project": {
      "result": "pass",
