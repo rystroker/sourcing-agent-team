@@ -99,8 +99,13 @@ def main():
             requeue = {ln.strip() for ln in f if ln.strip() and not ln.startswith("#")}
 
     market_order = T.MARKET_ORDER   # rules/team.json
-    markets = [m.strip() for m in a.markets.split(",") if m.strip()] or market_order
-    mrank = {m: i for i, m in enumerate(market_order)}
+    # No market list limits the reps (Ryan, 2026-12-20): every metro on the sheet is in scope; market_order only sorts,
+    # and a metro not in it sorts after the listed ones.
+    _all_metros = sorted({r["metro"].strip() for r in projects if r["metro"].strip()} - set(market_order))
+    _on_sheet = {r["metro"].strip() for r in projects}
+    markets = [m.strip() for m in a.markets.split(",") if m.strip()] or \
+        [m for m in market_order if m in _on_sheet] + _all_metros
+    mrank = {m: i for i, m in enumerate(market_order + _all_metros)}
     lo, hi = rules["lot_band"]["min"], rules["lot_band"]["max"]
     hi = float("inf") if hi is None else hi  # no upper limit (Ryan, 2026-11-30)
     tiers = rules["tiers"]

@@ -542,7 +542,10 @@
       "Raleigh",
       "Atlanta"
      ],
-     "additionalProperties": false,
+     "additionalProperties": {
+      "type": "string",
+      "minLength": 1
+     },
      "properties": {
       "Houston": {
        "type": "string",
