@@ -191,9 +191,11 @@ def views_agree(date, run=None):
         # The queue also carries the gate engine's project rows (pl:, cl:; D-070), which leads.json never holds, and with the
         # engine live it keeps only the leads at step "paid lookup". So: every LEAD on the queue must be flagged for a
         # lookup in leads.json, in the same order (2026-12-21: a queue of project rows alone failed this check).
-        ql = [i for i in q if i in L]
+        # With the engine live it also adds leads it puts at "paid lookup" that leads.json did not flag (a flagged pass at
+        # the homebuilder gate, a phone-only contact). So: the leads both name must be in the same order.
+        ql = [i for i in q if i in set(want)]
         if ql != [i for i in want if i in set(ql)]:
-            bad.append(f"unlock-queue.csv ({len(ql)} leads) differs from leads.json ({len(want)})")
+            bad.append(f"unlock-queue.csv ({len(ql)} leads) is in a different order from leads.json ({len(want)})")
     shadow = set() if VR.AC["fail_holds"] else {"theirs"}   # gate 3 shows but holds nothing until Ryan turns it on
     for x in L.values():
         failed = [k for k, g in x["gates"].items() if g["result"] == "fail" and k not in shadow]
