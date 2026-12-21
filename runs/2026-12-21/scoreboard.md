@@ -77,7 +77,7 @@ Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3
 | Arm | builders | touches | logged calls | replied | met | replied or met | Project submissions |
 |---|---|---|---|---|---|---|---|
 | Loop | 29 | 60 | 25 | 4 | 0 | 4 | 1 |
-| Control | 29 | 48 | 19 | 3 | 0 | 3 | 0 |
+| Control | 29 | 49 | 19 | 3 | 0 | 3 | 0 |
 Loop adherence: 1 of 29 loop builders have had 6 touches including 3 logged calls inside 15 business days; 29 of them are still inside their 15 business days.
 Call exit condition (logged calls connect below 1 in 20): loop calls spoken 5 of 25 logged = 20.0%, above the exit line.
 **Arm difference: too early to compare: loop 29, control 29 builders; needs 120 in each arm.** Counts only; nothing is concluded from them.
@@ -92,14 +92,14 @@ Unlogged-activity flags:
 - Michael Lipman: outreach-attempted date set on 185 companies, latest date **2026-08-06** (property is not being kept current; X2, X3); 0 of them have no call, email or meeting logged on the company (X1).
 - Michael Lipman: 16 of 19 Engaged builders have no outreach-attempted date, 16 have no Engaged date, 0 have nothing logged at all (X4, X5, X6). Names: Roofstock, Google, Maymont Homes, Zenodro Homes, Roots Real Estate, Option One, River North Real Estate Partners, Celestial Fund, Viera Builders, Flint Development, GEM Venture Partners, Merino & Associates, BUILDI, BBE Law, Exeter Building Company, Giddens Homes
 - Ben Conte: outreach-attempted date set on 294 companies, latest date **2026-11-04** (property is not being kept current; X2, X3); 0 of them have no call, email or meeting logged on the company (X1).
-- Ben Conte: 21 of 33 Engaged builders have no outreach-attempted date, 20 have no Engaged date, 1 have nothing logged at all (X4, X5, X6). Names: Mandrake Capital Partners, LLC, RCM, Precision Custom Homes, MMG Real Estate Advisors, Davis Homes, JR Homes of Alabama LLC, Sangster Investments, LLC, Skyline Homes, Widewaters, Your Business, Oakwood Strategic Capital LLC, Broadtail Homes, The Beach Company, Centennial Homes, Equilibrium Advisory Partners, LLC, ARK Homes, (no name), Brookridge Capital, cmllcs.com, Axhoj Enterprises, Level Up Contracting
+- Ben Conte: 21 of 33 Engaged builders have no outreach-attempted date, 20 have no Engaged date, 1 have nothing logged at all (X4, X5, X6). Names: Mandrake Capital Partners, LLC, RCM, Precision Custom Homes, MMG Real Estate Advisors, Davis Homes, JR Homes of Alabama LLC, Sangster Investments, LLC, Skyline Homes, Widewaters, (no name), Oakwood Strategic Capital LLC, Broadtail Homes, The Beach Company, Centennial Homes, Equilibrium Advisory Partners, LLC, ARK Homes, (no name), Brookridge Capital, cmllcs.com, Axhoj Enterprises, Level Up Contracting
 - Overdue touches (2+ business days): filled by the Strategist from today's rough-state (runs/2026-12-21/rough-loop-touches.csv); not computed by the Scoreboard.
 
 ## Weekly view
 | Rep | new builders week to date | trailing full week | replies WTD | trailing | Engaged WTD | trailing | Project submissions WTD | trailing |
 |---|---|---|---|---|---|---|---|---|
 | Michael Lipman | 0 | 8 | 0 | 5 | 0 | 5 | 0 | 2 |
-| Ben Conte | 0 | 3 | 4 | 52 | 0 | 4 | 0 | 2 |
+| Ben Conte | 0 | 3 | 7 | 52 | 0 | 4 | 0 | 2 |
 (Monday to today: 2026-12-21 to 2026-12-21; previous Monday to Sunday: 2026-12-14 to 2026-12-20. Same definitions as above.)
 
 ## Not logged / data gaps
@@ -192,9 +192,9 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-11-30 | 38 | 1 | 39 | 5 | 6 | 2 | 2 | 0 | 0 |
 | 2026-12-07 | 31 | 3 | 34 | 3 | 4 | 3 | 2 | 1 | 2 |
 | 2026-12-14 | 34 | 7 | 41 | 8 | 5 | 0 | 5 | 2 | 0 |
-| 2026-12-21 (to date) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-21 (to date) | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **8-week average** | 27.5 | 1.4 | 28.9 | 3.1 | 6.0 | 1.4 | 1.9 | 0.9 | 0.4 |
-(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 42, 12-21: 3 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 42, 12-21: 6 (E3); only those on sourcing-flagged companies count as replies.)
 
 **Ben Conte**
 | week of | emails sent | calls out | touches | new builders | replies | meetings | Engaged | Project submissions | Capital Review |
@@ -207,10 +207,10 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-11-30 | 43 | 7 | 50 | 6 | 16 | 1 | 8 | 1 | 1 |
 | 2026-12-07 | 18 | 11 | 29 | 5 | 16 | 6 | 6 | 1 | 1 |
 | 2026-12-14 | 25 | 18 | 43 | 3 | 52 | 8 | 4 | 2 | 2 |
-| 2026-12-21 (to date) | 0 | 0 | 0 | 0 | 4 | 1 | 0 | 0 | 0 |
+| 2026-12-21 (to date) | 0 | 0 | 0 | 0 | 7 | 1 | 0 | 0 | 0 |
 | **8-week average** | 27.8 | 4.5 | 32.2 | 5.4 | 21.2 | 3.8 | 3.4 | 1.1 | 1.0 |
-(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 68, 12-21: 5 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 68, 12-21: 8 (E3); only those on sourcing-flagged companies count as replies.)
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 7 (D2).
 
-_Generated 2026-12-21T11:43:18-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-21T13:42:56-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._

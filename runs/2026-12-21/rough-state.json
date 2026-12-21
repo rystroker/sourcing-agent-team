@@ -40,9 +40,9 @@
   "refill suggests, the Pool decides: ben 1 suggested on the Allocation Pool, waiting for Ryan's release"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "d77634e751563ed35f9cf79902e86df194564ada652a68a2e3c17be9dc4ec555",
+  "builder-history.csv": "0e00ef116b9c106ae2f9479841303c154183d6dfa9ccd7f0631e1236fed1b373",
   "launch/engage-checks.json": "3bc5a3a97c7f0f6cc50c4daecff29f9cffc03010b9ccedc5e2dbb8aa8681f34e",
-  "rough-activity-hubspot.csv": "25bc276d64753427238a6b15eb40b13688ada6e5e3f239ee07ed315beb936c30"
+  "rough-activity-hubspot.csv": "fb652e69c86b4ecd74579a2d0cbd93570a23a19f0bce7c95ab16ef128bc6b743"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-21)",
  "reps": {

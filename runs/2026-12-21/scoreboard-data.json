@@ -68,7 +68,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-21",
- "generated_at": "2026-12-21T11:43:18-05:00",
+ "generated_at": "2026-12-21T13:42:56-05:00",
  "previous_run": "2026-12-20",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -382,8 +382,8 @@
    },
    "control": {
     "builders": 29,
-    "touches": 48,
-    "emails_sent": 29,
+    "touches": 49,
+    "emails_sent": 30,
     "calls_logged": 19,
     "calls_spoken": 3,
     "replied": 3,
@@ -434,13 +434,13 @@
      "replies": 0
     },
     "week_to_date": {
-     "emails_sent": 0,
+     "emails_sent": 1,
      "emails_bounced": 0,
      "calls_outbound": 0,
      "calls_inbound": 0,
      "calls_texted": 0,
      "meetings": 0,
-     "touches": 0,
+     "touches": 1,
      "email_replies": 0,
      "call_replies_connected": 0,
      "new_builders": 0,
@@ -466,13 +466,13 @@
      "replies": 5
     },
     "month_to_date": {
-     "emails_sent": 97,
+     "emails_sent": 98,
      "emails_bounced": 0,
      "calls_outbound": 11,
      "calls_inbound": 3,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 108,
+     "touches": 109,
      "email_replies": 10,
      "call_replies_connected": null,
      "new_builders": 16,
@@ -662,13 +662,13 @@
      "week_start": "2026-12-21",
      "week_end": "2026-12-21",
      "partial": true,
-     "emails_sent": 0,
+     "emails_sent": 1,
      "emails_bounced": 0,
      "calls_outbound": 0,
      "calls_inbound": 0,
      "calls_texted": 0,
      "meetings": 0,
-     "touches": 0,
+     "touches": 1,
      "email_replies": 0,
      "call_replies_connected": 0,
      "new_builders": 0,
@@ -1382,20 +1382,6 @@
      "new_builder_in_window": false
     },
     {
-     "builder": "Giddens Homes",
-     "company_id": "62640898333",
-     "touches": 4,
-     "calls": 1,
-     "texts_logged_as_calls": 0,
-     "first_in_window": "2026-12-15",
-     "last_touch": "2026-12-17",
-     "next_touch_due": "now (2 more touch(es), 2 call(s))",
-     "status": "touches short",
-     "new_builder_in_window": true,
-     "window_closes": "2027-01-07",
-     "fell_behind_yesterday": false
-    },
-    {
      "builder": "HDI",
      "company_id": "50113555871",
      "touches": 4,
@@ -1418,6 +1404,20 @@
      "next_touch_due": "now (2 more touch(es), 3 call(s))",
      "status": "touches short",
      "new_builder_in_window": false
+    },
+    {
+     "builder": "Giddens Homes",
+     "company_id": "62640898333",
+     "touches": 5,
+     "calls": 1,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-12-15",
+     "last_touch": "2026-12-21",
+     "next_touch_due": "now (1 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2027-01-07",
+     "fell_behind_yesterday": false
     },
     {
      "builder": "Information Management Network",
@@ -1557,7 +1557,7 @@
     "2026-11-30": 71,
     "2026-12-07": 47,
     "2026-12-14": 42,
-    "2026-12-21": 3
+    "2026-12-21": 6
    },
    "last_14_days": {
     "window": [
@@ -1573,7 +1573,7 @@
      "Busy": 1,
      "Number not in service": 1
     },
-    "emails_sent": 60,
+    "emails_sent": 61,
     "email_replies": 6,
     "sources": {
      "calls": "K2",
@@ -1640,13 +1640,13 @@
      "calls_texted": 0,
      "meetings": 1,
      "touches": 0,
-     "email_replies": 3,
+     "email_replies": 6,
      "call_replies_connected": 0,
      "new_builders": 0,
      "engaged_entered": 0,
      "submissions": 0,
      "capital_review": 0,
-     "replies": 4
+     "replies": 7
     },
     "trailing_week": {
      "emails_sent": 25,
@@ -1672,7 +1672,7 @@
      "calls_texted": null,
      "meetings": 15,
      "touches": 110,
-     "email_replies": 61,
+     "email_replies": 64,
      "call_replies_connected": null,
      "new_builders": 12,
      "engaged_entered": 18,
@@ -1868,10 +1868,10 @@
      "calls_texted": 0,
      "meetings": 1,
      "touches": 0,
-     "email_replies": 3,
+     "email_replies": 6,
      "call_replies_connected": 0,
      "new_builders": 0,
-     "replies": 4,
+     "replies": 7,
      "engaged_entered": 0,
      "submissions": 0,
      "capital_review": 0
@@ -2678,7 +2678,7 @@
     "2026-11-30": 58,
     "2026-12-07": 31,
     "2026-12-14": 68,
-    "2026-12-21": 5
+    "2026-12-21": 8
    },
    "last_14_days": {
     "window": [
@@ -2695,7 +2695,7 @@
      "Connected": 6
     },
     "emails_sent": 40,
-    "email_replies": 47,
+    "email_replies": 50,
     "sources": {
      "calls": "K2",
      "emails_sent": "E1",
@@ -2788,7 +2788,7 @@
     "Sangster Investments, LLC",
     "Skyline Homes",
     "Widewaters",
-    "Your Business",
+    "(no name)",
     "Oakwood Strategic Capital LLC",
     "Broadtail Homes",
     "The Beach Company",
@@ -2898,7 +2898,7 @@
    "company": "Giddens Homes",
    "owner": "Michael Lipman",
    "engaged_date": "",
-   "last_logged": "2026-12-17"
+   "last_logged": "2026-12-21"
   },
   {
    "company": "Mandrake Capital Partners, LLC",
@@ -2955,7 +2955,7 @@
    "last_logged": "2026-02-24"
   },
   {
-   "company": "Your Business",
+   "company": "(no name)",
    "owner": "Ben Conte",
    "engaged_date": "",
    "last_logged": "2026-11-30"
