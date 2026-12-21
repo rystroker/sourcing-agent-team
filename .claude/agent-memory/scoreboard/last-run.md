@@ -52,3 +52,5 @@ Update: 2026-12-21 third mid-day refresh (10:29 ET build; requested, not committ
 Update: 2026-12-21 ~13:45 ET data-refresh re-pull (requested, not committed). Globals/X, tails from 12-16, K/B footers, ARM (63 ids), engagement RW/MW/EM, X7, G2d re-pulled live. Changes: E1 Michael 12-21 0 to 1, E2 Ben 12-21 3 to 6, E3 wk 12-21 Ben 8 Michael 6, K1/ARM-E +Giddens 124129749924 (not new), MW times for 2 builders moved to 12-21, X7 Giddens notes 12-21. CB1 still rejected.
 
 Update: 2026-12-21 ~15:45 ET data-refresh step 3 (requested, not committed). All current queries re-run live and harvested by script; previous_run for deltas 2026-12-20. CB1 still rejected (callback_date/call_outcome absent).
+
+Update: 2026-12-21 ~17:40 ET data refresh (requested, not committed). Tails from 12-14 and globals/X re-run live, harvested by script from the subagent jsonl (parse results[].content after 'Dataset TSV:'). No new B1/B4 ids.
