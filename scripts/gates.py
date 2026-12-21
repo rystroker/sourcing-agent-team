@@ -153,7 +153,8 @@ def evaluate(lead, ctx):
     # In the Signal Radar, and Is the last step before It can be released to the Allocation Pool": the lookup comes after
     # your click, only when every gate passes and no contact is on file (rules gate_engine.steps: paid_lookup after approval)
     # reachable through the lookup only while it has not run yet, and only for a loan result the lookup may buy for
-    # (rules intake.placement.unlock_loan_results; Ryan, 2026-12-09): LOAN INTEL and UNCLEAR pass, flagged, but buy no contact
+    # (rules intake.placement.unlock_loan_results; Ryan, 2026-12-09). From 2026-12-21 (Ryan: "yes") the list holds LOAN INTEL
+    # and UNCLEAR too: they pass the loan gate, flagged, and without a contact they could never reach approval
     lk = re.match(r"(?:map area: )?(LOAN INTEL|UNCLEAR):", str(out["not_financed"][1]))
     lookup_ok = allpass and not held and not tried and \
         (not lk or lk.group(1) in _P["intake"]["placement"].get("unlock_loan_results", []))
@@ -806,11 +807,12 @@ def self_test():
     li = P(); li["gates"]["not_financed"] = {"result": "unknown", "why": "loan check loan intel"}   # Knotts, Ravenna, Signorelli ...
     o, s = evaluate(li, C(contact="hubspot"))
     assert o["not_financed"][0] == "pass" and o["not_financed"][1].startswith("LOAN INTEL") and s == "your approval", "loan intel: a pass, flagged"
-    assert evaluate(li, C())[0]["paid_lookup"][0] == "n/a", "loan intel buys no contact (unlock_loan_results)"
+    _ULR = _P["intake"]["placement"].get("unlock_loan_results", [])
+    assert evaluate(li, C())[0]["paid_lookup"][0] == ("wait" if "LOAN INTEL" in _ULR else "n/a"), "loan intel buys a contact only when the rules list it (unlock_loan_results)"
     un = P(); un["gates"]["not_financed"] = {"result": "unknown", "why": "loan check unclear"}
     o, s = evaluate(un, C(contact="hubspot"))
     assert o["not_financed"][0] == "pass" and o["not_financed"][1].startswith("UNCLEAR:") and s == "your approval", "D-072: Ready, flagged"
-    assert evaluate(un, C())[0]["paid_lookup"][0] == "n/a", "UNCLEAR buys no contact (unlock_loan_results)"
+    assert evaluate(un, C())[0]["paid_lookup"][0] == ("wait" if "UNCLEAR" in _ULR else "n/a"), "UNCLEAR buys a contact only when the rules list it (unlock_loan_results)"
     o, s = evaluate(P(), C(web=("hold", "no site")))
     assert o["homebuilder"][0] == "held" and s == "held: homebuilder" and o["paid_lookup"][0] == "n/a", "W & W: checked, no site"
     o, s = evaluate(P(), C(web=("wait", "no lookup yet")))
