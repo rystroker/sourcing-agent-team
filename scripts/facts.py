@@ -581,6 +581,22 @@ def usable_contact(d):
 
 
 LOOKUPS = os.path.join(ROOT, "data", "registry", "contact-lookups.csv")
+def builder_flags(date, root=None):
+    """{bkey(builder): {"missing": ..., "evidence": ...}} for every builder the gate engine passed at the homebuilder gate
+    with a flag (the short-term flagged pass; Ryan, 2026-12-21: "passes through more leads but with a flag to the reps
+    what's missing"). One home for the rep card, the brief and the Radar: read from runs/<date>/gates.json, nothing
+    recomputed. missing: "no website found" | "builder not confirmed"; evidence: what the records show."""
+    p = os.path.join(root or ROOT, "runs", date, "gates.json")
+    out = {}
+    if os.path.exists(p):
+        for r in json.load(open(p, encoding="utf-8")).get("rows", []):
+            w = ((r.get("gates") or {}).get("homebuilder") or {}).get("why", "")
+            if w.startswith("FLAG ") and r.get("builder"):
+                miss, _, ev = w[5:].partition(" · ")
+                out[bkey(r["builder"])] = {"missing": miss.split(":")[0].strip(), "evidence": ev.strip()}
+    return out
+
+
 LOOKUP_COLS = ["id", "builder", "date", "status", "note", "has_phone", "has_good_email", "on_file_check"]   # flags: yes / no / "" (not recorded); on_file_check: rules intake.contacts.on_file_check
 
 
