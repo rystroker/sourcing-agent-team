@@ -69,6 +69,13 @@ def builder_ids(date):
     for r in (rd(led) if os.path.exists(led) else []):
         if r.get("company_id") and r.get("status") in ("created", "verified", "linked") and r.get("builder"):
             ids.setdefault(r["builder"], r["company_id"])
+    # every lead the gate engine has past its free gates (waiting, Ready, released), by the company the registry resolved
+    # for it: a released lead whose board card carries no HubSpot link was never pulled, so the Lead planner saw no
+    # contact id for a company that holds contacts (Brock Built, Astoria, Biltmore; 2026-12-21)
+    gp = sorted(p for p in glob.glob(os.path.join(ROOT, "runs", "*", "gates.json")) if p.split(os.sep)[-2] <= date)
+    for g in (json.load(open(gp[-1], encoding="utf-8")).get("rows", []) if gp else []):
+        if g.get("company_id") and g.get("builder") and not str(g.get("step", "")).startswith("held"):
+            ids.setdefault(g["builder"], str(g["company_id"]))
     return ids
 
 
