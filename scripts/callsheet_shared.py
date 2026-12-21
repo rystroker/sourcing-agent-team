@@ -144,6 +144,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .db-subj{font-weight:600;margin:0 0 10px}.db-body{resize:vertical;margin:0 0 10px;min-height:180px;field-sizing:content}
 .db-subj:focus,.db-body:focus{outline:2px solid #0073E6;outline-offset:0;border-color:#0073E6}
 @media (max-width:560px){.dbox .cb-hd{flex-wrap:wrap}.db-seg{margin-left:0;width:100%}.db-ch{flex:1;padding:0 6px}}
+.db-cc{margin:0 0 10px;padding:6px 10px;border-radius:8px;background:#EFF8FF;color:#175CD3;font-size:14px}
 .db-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.db-st{color:#067647;font-weight:700}.db-ed{color:#B54708;font-weight:600}
 .callbar{margin:0 0 12px;padding:8px 14px;border:1px solid var(--k-border-2);border-radius:10px;background:var(--k-surface);font:400 14px var(--k-f-body);color:var(--k-text)}
 .cb-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}.callbar.open .cb-hd{margin:0 0 4px}.cb-tog{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;cursor:pointer;color:var(--k-text)}.cb-chev{font-size:14px;color:#0073E6;width:14px}.cb-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cbw{font:600 14px var(--k-f-body);min-height:38px;border:1.5px solid var(--k-border-2);border-radius:999px;padding:6px 14px;background:var(--k-surface);color:var(--k-text);cursor:pointer}.cbw:hover{border-color:#0073E6}.cbw[aria-pressed=true]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.cb-st:empty{display:none}.cb-hint{margin:8px 0 0;font:400 13px var(--k-f-body)}.cb-hd b{font:700 16px var(--k-f-body)}.cb-hd small{font:400 13px var(--k-f-body);color:var(--k-text-2)}
@@ -347,7 +348,10 @@ const row=(r,i)=>{const L=r.loop||{};const lv=!r.my&&L.arm==="loop"&&L.touches>0
 const due=leavingCard(r)?"not interested":(!r.my&&engagedCard(r)&&!needsCheck(r))?"answered":(r.my||needsCheck(r))?(needsCheck(r)?(provisional(r)?"Answer · confirms next update":"Answer"):((r.myp||{}).stage||"Engaged")):!needsCheck(r)&&!engagedNow(r)&&L.arm==="loop"&&!(L.touches>0)?"not started":needsCheck(r)?"engaged · answer":r.lock?"engaged · done":engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
 const engRow=r.my||engagedCard(r);
 return `<button class="cs-row${engRow?"":" cs-r"}${engagedCard(r)?" needck":""}${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}${winWeek(r)?'<span class="cs-win" title="Project submission this week">★</span>':""}</b><span class="lt">${e(r.lots)}</span><span>${Kit.stageBar(r.stage_rank,r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span><span class="mo">${r.months==null?"—":e(r.months)}</span>${engRow||leavingCard(r)?`<span class="due${lv>0?" late":""}">${e(due)}</span>`:""}${engRow?lastAct(r):leavingCard(r)?"":loopDots(r)}</button>`};
-const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my&&!engagedCard(r)&&!leavingCard(r)),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my||engagedCard(r)),LV=D.map((r,i)=>[r,i]).filter(([r])=>leavingCard(r));let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${headR}`;
+/* Ryan, 2026-12-21: a Bad lead "once it's sent, for it to disappear off of your call sheet": sent-back cards leave every
+   group at once and wait, collapsed, under "Sent back as Bad lead" (Undo there); the morning run takes the slot (D-085) */
+const sentBack=r=>typeof bcur==="function"&&!!bcur(r),DV=D.map((r,i)=>[r,i]).filter(([r])=>!sentBack(r)),SB=D.map((r,i)=>[r,i]).filter(([r])=>sentBack(r));
+const R=DV.filter(([r])=>!r.my&&!engagedCard(r)&&!leavingCard(r)),M=DV.filter(([r])=>r.my||engagedCard(r)),LV=DV.filter(([r])=>leavingCard(r));let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${headR}`;
 R.sort((a,b)=>(Q(a[0])==="now"?0:1)-(Q(b[0])==="now"?0:1));R.forEach(([r,i])=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${R.filter(([x])=>Q(x)===G).length})</span></div>`}h+=row(r,i)});
 if(LV.length)h+=`<div class="grp-h next">Leaving at the next update <span>(${LV.length})</span></div>`+LV.map(([r,i])=>row(r,i)).join("");
 if(!R.length&&!LV.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=`</section>`;
@@ -366,6 +370,8 @@ const Q0=M.filter(([r])=>needsCheck(r)),QA=M.filter(([r])=>!r.my&&engagedCard(r)
 A=M2.filter(([r])=>isActive(r)).sort((a,b)=>looking(a[0])-looking(b[0])||((a[0].myp||{}).rank||9999)-((b[0].myp||{}).rank||9999)),B=M2.filter(([r])=>!isActive(r));
 return (Q0.length?`<div class="grp-h now">Answer to unlock a slot <span>(${Q0.length})</span></div>`+Q0.map(([r,i])=>row(r,i)).join(""):"")
 +(QA.length?`<div class="grp-h now">Answered · the slot opens at the next update <span>(${QA.length})</span></div>`+QA.map(([r,i])=>row(r,i)).join(""):"")+(A.length?`<div class="grp-h now">Active Projects <span>(${A.length})</span></div>`+A.map(([r,i])=>row(r,i)).join(""):"")+(B.length?`<div class="grp-h next">No active project <span>(${B.length})</span></div>`+B.map(([r,i])=>row(r,i)).join(""):"")})():`<p class="cs-none">${mp===false?"Not pulled from HubSpot for this run.":"No engaged builder with a live project yet."}</p>`)+`</section>`;
+if(SB.length)h+=`<section class="cs-card" aria-label="Sent back as Bad lead"><div class="cs-sub">Sent back as Bad lead <span>${SB.length}</span><button type="button" class="k-btn k-sm" id="sbtog" aria-expanded="${!!SBOPEN[rep]}" style="margin-left:auto">${SBOPEN[rep]?"Hide":"Show"}</button></div>`
++(SBOPEN[rep]?`<p class="cs-none">Leaves your list at the next morning update. Open one and press Undo to keep calling it.</p>`+SB.map(([r,i])=>row(r,i)).join(""):"")+`</section>`;
 document.getElementById("list").innerHTML=h}
 
 /* Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement ... the rep can validate
@@ -623,7 +629,15 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 /* Bad lead (Ryan, 2026-12-18): the rep sends a builder back to Ryan with one reason. Saved as kind "bad_lead" in
    engage_checks (scripts/rep_inputs.py). Ryan's "a": the next morning run takes it out of the rep's Rough and the slot
    refills (scripts/bad_leads.py); Ryan reviews it on the GTM tab. Undo marks the row undone; nothing is deleted. Nothing goes to HubSpot. */
-let BAD={},BOPEN={},BSEL={},BNOTE={},BERR={};
+/* Mike, 2026-12-21 (Baker Residential): a builder dealt to you again within 14 days of leaving restarts the Loop at 0;
+   this line names your attempts from the time before, so the card never looks like nothing was done */
+function priorNote(r){const p=r&&r.prior;if(!p||!(p.attempts||[]).length)return "";
+const a=p.attempts.map(x=>`${sd(x.date)} ${x.kind}${x.outcome?" ("+x.outcome.toLowerCase()+")":""}`).join(" · ");
+return `<div class="k-hl" role="note" style="margin:0 0 12px"><div><b>Back in your list since ${e(sd(r.entered))}.</b> Your attempts the time before (${e(sd(p.entered))} to ${e(sd(p.left_on))}): ${e(a)}. The Loop restarted on ${e(sd(r.entered))}; the suggested email continues from these.</div></div>`}
+let BAD={},BOPEN={},BSEL={},BNOTE={},BERR={},SBOPEN={};
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#sbtog");if(!b)return;ev.stopPropagation();SBOPEN[rep]=!SBOPEN[rep];draw()},true);
+/* after a send, the card is gone from the list: open the next builder still on it */
+function badNext(){const ok=i=>D[i]&&!bcur(D[i]);for(let j=cur+1;j<D.length;j++)if(ok(j)){cur=j;return}for(let j=0;j<D.length;j++)if(ok(j)){cur=j;return}}
 const BADR=["Too late","No address","No date","No contact","Wrong company","Not a builder","Too large","Other"];
 const bkey=r=>eckey(r)+"|"+pnorm(r.project);
 const bcur=r=>{const x=BAD[bkey(r)];return x&&!x.undone?x:null};
@@ -632,7 +646,7 @@ return `<button type="button" class="badb" id="badtog" data-k="${e(k)}" aria-pre
 function badBox(r){if(!r)return "";const k=bkey(r);if(!BOPEN[k])return "";const x=bcur(r);
 if(x)return `<section class="badbox" role="group" aria-label="Bad lead"><div class="bq">Sent to Ryan ${e(String(x.at).slice(0,10))}: ${e(x.reason)}</div>${x.note?`<div>${e(x.note)}</div>`:""}<div class="bad-act" style="margin-top:8px"><button type="button" class="callb" id="badundo" data-k="${e(k)}">Undo</button><button type="button" class="callb" id="badclose" data-k="${e(k)}">Close</button><span class="bad-st err" aria-live="polite">${e(BERR[k]||"")}</span></div></section>`;
 const s=BSEL[k]||"";
-return `<section class="badbox" role="group" aria-label="Bad lead"><div class="bq">Why is this a bad lead?</div><p class="k-muted" style="margin:0 0 8px">It leaves your list at the next morning update and the slot refills. Ryan reviews it.</p><div class="bad-grid">${BADR.map(o=>`<button type="button" class="callb badr" data-k="${e(k)}" data-o="${e(o)}" aria-pressed="${s===o}">${e(o)}</button>`).join("")}</div>`
+return `<section class="badbox" role="group" aria-label="Bad lead"><div class="bq">Why is this a bad lead?</div><p class="k-muted" style="margin:0 0 8px">It leaves your list now (Undo under "Sent back as Bad lead"); the slot refills at the next morning update. Ryan reviews it.</p><div class="bad-grid">${BADR.map(o=>`<button type="button" class="callb badr" data-k="${e(k)}" data-o="${e(o)}" aria-pressed="${s===o}">${e(o)}</button>`).join("")}</div>`
 +`<textarea id="badnote" data-k="${e(k)}" placeholder="Optional: what you saw (no phone numbers or emails)" aria-label="Bad lead note">${e(BNOTE[k]||"")}</textarea>`
 +`<div class="bad-act"><button type="button" class="callb" id="badsend" data-k="${e(k)}" ${s&&ECAN!==false?"":"disabled"}>Send to Ryan</button><button type="button" class="callb" id="badclose" data-k="${e(k)}">Cancel</button><span class="bad-st err" aria-live="polite">${e(BERR[k]||"")}</span></div></section>`}
 async function badSave(r,patch){const k=bkey(r);BERR[k]="";
@@ -645,7 +659,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 document.addEventListener("input",ev=>{const t=ev.target;if(t&&t.id==="badnote")BNOTE[t.dataset.k]=t.value},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#badclose");if(!b)return;ev.stopPropagation();BOPEN[b.dataset.k]=false;draw()},true);
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#badsend");if(!b||b.disabled)return;ev.stopPropagation();const r=D[cur];if(!r)return;const k=bkey(r);b.disabled=true;
-if(await badSave(r,{reason:BSEL[k],note:scrub(BNOTE[k]||"")})){delete BSEL[k];delete BNOTE[k]}draw()},true);
+if(await badSave(r,{reason:BSEL[k],note:scrub(BNOTE[k]||"")})){delete BSEL[k];delete BNOTE[k];BOPEN[k]=false;badNext()}draw()},true);
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#badundo");if(!b)return;ev.stopPropagation();const r=D[cur],x=r&&bcur(r);if(!x)return;b.disabled=true;
 if(await badSave(r,{reason:x.reason,note:x.note||"",undone:true}))BOPEN[bkey(r)]=false;draw()},true);
 /* Suggested email (scripts/email_drafts.py), Ryan 2026-12-18: three choices, A) Detailed, B) Concise, C) Warm, toggled top
@@ -663,6 +677,7 @@ const x=open?dcur(r):null;
 if(open&&DFOC&&DFOC.k===k){const f=Object.assign({},DFOC);setTimeout(()=>{const el=document.getElementById(f.id);if(el&&document.activeElement!==el){el.focus();try{el.setSelectionRange(f.s,f.e)}catch(_){}DFOC=f}},0)}
 return `<section class="dbox${open?" open":""}" role="group" aria-label="Suggested email"><div class="cb-hd"><div class="db-l"><button type="button" class="cb-tog" id="dtog" data-k="${e(k)}" aria-expanded="${open}"><span class="cb-chev" aria-hidden="true">${open?"▾":"▸"}</span><b>Suggested email</b></button><small>${e(d.label)} · edit, then copy</small></div>`
 +(open?`<div class="db-seg" role="group" aria-label="Email style">${DCHS.filter(([c])=>x.cs[c]).map(([c,n])=>`<button type="button" class="db-ch" data-k="${e(k)}" data-c="${c}" aria-pressed="${x.c===c}">${c} · ${n}</button>`).join("")}</div>`:"")+`</div>`
++(open&&d.kind==="e1"?`<div class="db-cc" role="note"><b>CC Ryan</b> on this first email. He follows up the next day.</div>`:"")
 +(open?`<label class="db-f" for="dsubj">Subject</label><input type="text" class="db-subj" id="dsubj" data-k="${e(k)}" value="${e(x.subject)}" spellcheck="true">`
 +`<label class="db-f" for="dbody">Email</label><textarea class="db-body" id="dbody" data-k="${e(k)}" rows="${Math.max(8,String(x.body).split("\n").length+Math.ceil(String(x.body).length/80))}" spellcheck="true">${e(x.body)}</textarea>`
 +`<div class="db-act"><button type="button" class="callb" id="dcopy" data-k="${e(k)}">Copy email</button><span class="db-st" id="dst" aria-live="polite">${x.edited?`<span class="db-ed">Edited: copy to keep your changes</span>`:x.saved?"Your saved version":""}</span></div>`:"")+`</section>`}
@@ -804,7 +819,7 @@ def _swaps(logo_uri):
          'function file(){if(!D.length){document.getElementById("file").innerHTML="<p>No builders in this Rough today.</p>";return}const r=D[cur],c=r.contacts;'),
         ("draw();\n</script>", BOOT + "draw();\n</script>"),
         ('const BH=Kit.bh(r,{rank:cur+1,rep:typeof rep!=="undefined"?rep:""});', 'const BH=Kit.bh(r,{rank:cur+1,rep:typeof rep!=="undefined"?rep:"",pre:typeof badBtn==="function"?badBtn(r):""});'),
-        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof badBox===\"function\"?badBox(r):\"\"}${typeof callBar===\"function\"?callBar(r):\"\"}${typeof draftBox===\"function\"?draftBox(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
+        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof badBox===\"function\"?badBox(r):\"\"}${typeof priorNote===\"function\"?priorNote(r):\"\"}${typeof callBar===\"function\"?callBar(r):\"\"}${typeof draftBox===\"function\"?draftBox(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
         ('<article class="file" id="file" aria-live="polite"></article></div>',
          '<div class="rcol"><section id="sum" aria-label="The Rough"></section>'
          '<article class="file" id="file" aria-live="polite"></article></div></div>'),

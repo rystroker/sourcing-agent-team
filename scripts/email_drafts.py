@@ -130,6 +130,7 @@ def next_email(card):
     if card.get("my") or (card.get("loop") or {}).get("group") == "mine":
         return "checkin"
     n = int((card.get("loop") or {}).get("emails") or 0)
+    n += sum(a.get("kind") == "email" for a in ((card.get("prior") or {}).get("attempts") or []))   # dealt again: continue
     return {0: "e1", 1: "e2"}.get(n, "e3")
 
 
@@ -191,7 +192,9 @@ def draft(card, sender, today=None):
         if k == "e1" and touch:
             body = body.replace(f"Hi {name or 'there'},\n\n", f"Hi {name or 'there'},\n\nGood to reconnect; we were last in touch in {_month(touch)}. ", 1)
         label = {"e1": "Loop Email 1", "e2": "Loop Email 2", "e3": "Loop Email 3 (last note)"}[k]
-        basis.append(f"{label}: you have sent {int((card.get('loop') or {}).get('emails') or 0)} email(s) since this builder entered your list")
+        _pe = sum(a.get("kind") == "email" for a in ((card.get("prior") or {}).get("attempts") or []))
+        basis.append(f"{label}: you have sent {int((card.get('loop') or {}).get('emails') or 0)} email(s) since this builder entered your list"
+                     + (f", and {_pe} the time before" if _pe else ""))
     if filing:
         basis.append(f"Filing: {filing} (county record)")
     if touch:
@@ -355,6 +358,7 @@ def self_test():
     assert "I noticed the plan filing for Maple Ridge." in d["body"] and "similar to yours" not in d["body"] and not check(d, plan, "Ben"), d
     d2 = draft(dict(base, loop={"emails": 1}), "Ben", today)
     assert d2["kind"] == "e2" and "$3Bn" not in d2["body"] and not check(d2, base, "Ben"), d2
+    assert draft(dict(base, prior={"attempts": [{"date": "2026-12-01", "kind": "email"}]}), "Mike", today)["kind"] == "e2", "re-dealt: continue"
     d3 = draft(dict(base, loop={"emails": 4}, comps=[]), "Ben", today)
     assert d3["kind"] == "e3" and "[Rep" not in d3["body"] and not check(d3, base, "Ben"), d3
     warm = dict(base, spoke={"date": "2025-06-11", "kind": "connected call"})
@@ -380,7 +384,7 @@ def self_test():
     assert "a phone number or email address is in the text" in check({"kind": "e2", "subject": "x", "body": "Call " + ph}, base)
     assert "a phone number or email address is in the text" in check({"kind": "e2", "subject": "x", "body": "Write " + em}, base)
     assert "a rate or term promise" in check({"kind": "e2", "subject": "x", "body": "at 6% rate"}, base)
-    print("email_drafts self-test: 21 passed")
+    print("email_drafts self-test: 22 passed")
 
 
 if __name__ == "__main__":
