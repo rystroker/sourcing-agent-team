@@ -107,6 +107,9 @@ def observations(date=None):
     if pp:
         for r in csv.DictReader(open(pp, encoding="utf-8")):
             obs.append((r["builder"], "", "sheet:projects"))
+        import facts as _F   # D-087: rows on Keenan's other tabs are project rows too
+        for r in _F.extra_project_rows(os.path.dirname(pp), set()):
+            obs.append((r["builder"], "", "sheet:projects"))
     groups_ = {}
     for p in sorted(glob.glob(os.path.join(ROOT, "data", "sheet-*", "raw", "*-leads-*.json"))):   # chunks after -00 carry no header
         groups_.setdefault((os.path.dirname(p), os.path.basename(p).rsplit("-", 1)[0]), []).append(p)
