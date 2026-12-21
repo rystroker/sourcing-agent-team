@@ -8150,3 +8150,216 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-21T10:43:07Z,2026-12-21,L-000904,loan_note,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Summit Terrace): Call List loan screen 2026-12-20: yes; p_financed 0.49; prior 0.15 for plat; +0.34 for 251 days,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Summit Terrace): Call List loan screen 2026-12-21: yes; p_financed 0.5; prior 0.15 for plat; +0.35 for 252 days,master_leads.py,source changed
 2026-12-21T10:43:07Z,2026-12-21,L-000905,loan_note,"loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development, LLC): Call List loan screen 2026-12-20: yes; p_financed 0.23; prior 0.15 for plan_bonding; +0.08 for 150 days","loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development, LLC): Call List loan screen 2026-12-21: yes; p_financed 0.23; prior 0.15 for plan_bonding; +0.08 for 151 days",master_leads.py,source changed
 2026-12-21T10:43:07Z,2026-12-21,L-000906,loan_checked_on,2026-12-20,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000907,builder_id,n:artisan built communities,Be522792e,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000907,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000907,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000907,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000907,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),already building (not prioritized),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000908,builder_id,n:bamford co,B89a56bff,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000908,furthest_gate,Address · held,Project · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000908,status,Held: Address,Held: 3 Project,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000908,held_reason,No location on record,Not a qualifying project,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000908,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000909,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000909,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000909,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000909,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),already building (not prioritized),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000912,builder_id,n:direct residential communities,Bc58e89f3,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000912,furthest_gate,Address · held,Project · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000912,status,Held: Address,Held: 3 Project,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000912,held_reason,No location on record,Not a qualifying project,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000912,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000913,builder_id,n:epcon communities franchisee,Bb242bfaf,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000913,furthest_gate,Address · held,Not financed · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000913,status,Held: Address,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000913,held_reason,No location on record,Loan in place,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000913,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000914,builder_id,n:j veitch construction,B65540e75,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000914,furthest_gate,Address · held,Not financed · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000914,status,Held: Address,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000914,held_reason,No location on record,Loan in place,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000914,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000915,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000915,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000915,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000915,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),already building (not prioritized),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000918,builder_id,n:labb homes,Bd93d1423,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000918,furthest_gate,Address · held,Project · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000918,status,Held: Address,Held: 3 Project,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000918,held_reason,No location on record,Not a qualifying project,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000918,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000919,builder_id,n:moody built homes,Be51ab708,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000919,furthest_gate,Address · held,Not financed · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000919,status,Held: Address,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000919,held_reason,No location on record,Loan in place,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000919,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000922,builder_id,n:riverbend homes group m h custom homes,B2388d0db,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000922,furthest_gate,Address · held,Project · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000922,status,Held: Address,Held: 3 Project,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000922,held_reason,No location on record,Not a qualifying project,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000922,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000070,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000070,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000070,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000070,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000120,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000120,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000120,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000120,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000120,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000138,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000138,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000138,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000138,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000140,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000140,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000140,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000140,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000170,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000170,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000170,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000170,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000219,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000219,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000219,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000219,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000221,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000221,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000221,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000221,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000226,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000226,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000226,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000226,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000226,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000227,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000227,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000227,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000227,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000932,furthest_gate,Not financed · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000932,status,Held: 4 Not financed,Ready for your approval,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000932,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000932,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000932,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000932,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000932,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000932,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000934,furthest_gate,Not financed · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000934,status,Held: 4 Not financed,Ready for your approval,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000934,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000934,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000934,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000934,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000934,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000934,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000935,furthest_gate,Not financed · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000935,status,Held: 4 Not financed,Ready for your approval,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000935,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000935,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000935,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000935,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000935,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000935,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000937,furthest_gate,Not financed · held,Web check · waiting,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000937,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000937,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000937,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000937,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000937,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000937,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000937,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000938,builder_id,n:grand homes,Bcd08fade,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000938,furthest_gate,Not financed · held,Web check · waiting,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000938,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000938,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000938,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000938,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000938,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000938,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000938,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000939,builder_id,n:hat group,Bff6efc43,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000939,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000939,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000939,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000939,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000939,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),no date on record,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000940,builder_id,n:hat group,Bff6efc43,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000940,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000940,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000940,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000940,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000940,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),no date on record,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000941,builder_id,n:hat group,Bff6efc43,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000941,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000941,furthest_gate,Address · held,Not financed · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000941,status,Held: Address,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000941,held_reason,No location on record,Loan in place,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000941,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000942,builder_id,n:hills of kingswood 6a,Bb0c82f9b,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000942,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000942,furthest_gate,Address · held,Not financed · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000942,status,Held: Address,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000942,held_reason,No location on record,Loan in place,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000942,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000949,builder_id,n:rpm xconstruction,B9ecba3df,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000949,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000949,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000949,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000949,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000949,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),no date on record,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000951,builder_id,n:shaddock homes,B94932147,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000951,furthest_gate,Not financed · held,Web check · waiting,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000951,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000951,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000951,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000951,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000951,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000951,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000951,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000962,builder_id,n:william ryan homes texas,Bf27b2502,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000962,furthest_gate,Not financed · held,Web check · waiting,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000962,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000962,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000962,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000962,loan_check,Not run,Unclear,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000962,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000962,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000962,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000963,builder_id,n:william ryan homes texas,Bf27b2502,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000963,furthest_gate,Not financed · held,Web check · waiting,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000963,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000963,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000963,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000963,loan_check,Not run,Unclear,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000963,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000963,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000963,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000970,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000970,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000970,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000970,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),already building (not prioritized),master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000406,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000406,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000406,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000406,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000472,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000472,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000472,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000472,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000472,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000601,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000601,furthest_gate,Address · held,Timely · held,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000601,status,Held: Address,Held: 1 Timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000601,held_reason,No location on record,Not timely,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000601,held_detail,no location on record (no street address or lat/long; returns when Keenan adds one),"land, no plan or plat on record (not dealt until a land opener is approved)",master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000975,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000975,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000975,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000975,loan_note,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Kresston): Call List loan screen 2026-12-21: yes; p_financed 0.32; prior 0.15 for plat; +0.17 for 123 days,loan check CLEAR,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000976,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000976,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000976,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000976,loan_note,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Green Drive Development): Call List loan screen 2026-12-21: yes; p_financed 0.07; prior 0.05 for plan_review; +0.02 for 55 days,loan check CLEAR,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000761,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000877,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T13:39:42Z,2026-12-21,L-000878,address_note,,coordinates only,master_leads.py,source changed

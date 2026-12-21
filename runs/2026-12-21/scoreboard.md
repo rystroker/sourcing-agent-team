@@ -176,7 +176,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-Data-refresh step 3 re-pull (12:4x UTC): D1-D8, G1, G2, G2d, X1-X7, per-rep E1/E2/E3/C1/C2/C3/M1/K1/K2 tails from 2026-12-16, ARM-E/C/R/M/D, B1/B4 footers (87/93/10/24) re-read live. Result: every row set identical to the morning files except Ben's Equilibrium Advisory notes_last_contacted 12-18 -> 12-19 (X7) and zero rows for 12-21 added to C2. Spot re-runs match the screen: Capital Review December 6 (D1), Michael sent 10/7/2 emails 12-16/17/18 (E1), Ben 6/2/1/1. callback_date / call_outcome / cadence_arm still do not exist on COMPANY (HubSpot error), so Callbacks stay 'not on record'. Future-dated meetings (12-22 and later) ignored in M1. Layout unchanged section for section.
+Mid-day data refresh (08:3x ET): D1/D2/D7, G1, G2, X2/X4/X5/X6, per-rep E1/E2/C1/M1 tails from 2026-12-16 and E3 weeks re-pulled live and compared with the raw files. Only change: E3 week of 12-21 went 0 to 1 for each rep (incoming email today, all companies, not a builder-reply count); every other row identical. Raw row counts match footers (builder-enforced). B/K/ARM files and pre-window sets not re-pulled (call and email counts per day unchanged). Capital Review December 6 and Project submissions December 7 re-run and match the screen.
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-26.
@@ -194,7 +194,7 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-12-14 | 34 | 7 | 41 | 8 | 5 | 0 | 5 | 2 | 0 |
 | 2026-12-21 (to date) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **8-week average** | 27.5 | 1.4 | 28.9 | 3.1 | 6.0 | 1.4 | 1.9 | 0.9 | 0.4 |
-(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 42, 12-21: 0 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 42, 12-21: 1 (E3); only those on sourcing-flagged companies count as replies.)
 
 **Ben Conte**
 | week of | emails sent | calls out | touches | new builders | replies | meetings | Engaged | Project submissions | Capital Review |
@@ -209,8 +209,8 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-12-14 | 25 | 18 | 43 | 3 | 53 | 9 | 4 | 2 | 2 |
 | 2026-12-21 (to date) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **8-week average** | 27.8 | 4.5 | 32.2 | 5.4 | 21.4 | 3.9 | 3.4 | 1.1 | 1.0 |
-(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 68, 12-21: 0 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 68, 12-21: 1 (E3); only those on sourcing-flagged companies count as replies.)
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 7 (D2).
 
-_Generated 2026-12-21T07:51:09-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-21T08:38:57-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._

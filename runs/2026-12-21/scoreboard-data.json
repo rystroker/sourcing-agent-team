@@ -5,7 +5,7 @@
    "Overdue touches (2+ business days): filled by the Strategist from today's rough-state (runs/2026-12-21/rough-loop-touches.csv); not computed by the Scoreboard."
   ],
   "gaps": [],
-  "check": "Data-refresh step 3 re-pull (12:4x UTC): D1-D8, G1, G2, G2d, X1-X7, per-rep E1/E2/E3/C1/C2/C3/M1/K1/K2 tails from 2026-12-16, ARM-E/C/R/M/D, B1/B4 footers (87/93/10/24) re-read live. Result: every row set identical to the morning files except Ben's Equilibrium Advisory notes_last_contacted 12-18 -> 12-19 (X7) and zero rows for 12-21 added to C2. Spot re-runs match the screen: Capital Review December 6 (D1), Michael sent 10/7/2 emails 12-16/17/18 (E1), Ben 6/2/1/1. callback_date / call_outcome / cadence_arm still do not exist on COMPANY (HubSpot error), so Callbacks stay 'not on record'. Future-dated meetings (12-22 and later) ignored in M1. Layout unchanged section for section."
+  "check": "Mid-day data refresh (08:3x ET): D1/D2/D7, G1, G2, X2/X4/X5/X6, per-rep E1/E2/C1/M1 tails from 2026-12-16 and E3 weeks re-pulled live and compared with the raw files. Only change: E3 week of 12-21 went 0 to 1 for each rep (incoming email today, all companies, not a builder-reply count); every other row identical. Raw row counts match footers (builder-enforced). B/K/ARM files and pre-window sets not re-pulled (call and email counts per day unchanged). Capital Review December 6 and Project submissions December 7 re-run and match the screen."
  },
  "queries": {
   "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]",
@@ -68,7 +68,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-21",
- "generated_at": "2026-12-21T07:51:09-05:00",
+ "generated_at": "2026-12-21T08:38:57-05:00",
  "previous_run": "2026-12-20",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -1557,7 +1557,7 @@
     "2026-11-30": 71,
     "2026-12-07": 47,
     "2026-12-14": 42,
-    "2026-12-21": 0
+    "2026-12-21": 1
    },
    "last_14_days": {
     "window": [
@@ -2678,7 +2678,7 @@
     "2026-11-30": 58,
     "2026-12-07": 31,
     "2026-12-14": 68,
-    "2026-12-21": 0
+    "2026-12-21": 1
    },
    "last_14_days": {
     "window": [
