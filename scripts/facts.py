@@ -974,3 +974,60 @@ def extra_project_rows(snap_dir, have):
         seen.add(k)
         out.append(r)
     return out
+
+
+# "Lots bought, no plat date" (Ryan, 2026-12-20, "c, allow the lead to go to the following checks and make sure the rep
+# is aware of relevant detail"): a platted project whose plat date is not on record, with a lot purchase or first lot
+# deed inside rules intake.gate_engine.lots_bought_no_plat.days and no home permit, passes Timely in its own group.
+# The plat date field is never filled from the deed (the 2026-12-01 fix and D-073 stand).
+_LB = {}
+
+
+def _sheet_index():
+    """{(site_code, bkey(builder)) and ("P", project lower, bkey): row} over the newest snapshot's projects + consolidated."""
+    if "_" in _LB:
+        return _LB["_"]
+    idx = {}
+    snaps = _full_snaps()
+    if snaps:
+        for f in ("projects.csv", "consolidated.csv"):
+            p = os.path.join(ROOT, "data", snaps[-1], f)
+            if os.path.exists(p):
+                for r in rd(p):
+                    if not (r.get("builder") or "").strip():
+                        continue
+                    b = bkey(r["builder"])
+                    if (r.get("site_code") or "").strip():
+                        idx.setdefault(((r.get("site_code") or "").strip(), b), r)
+                    idx.setdefault(("P", (r.get("project") or "").strip().lower(), b), r)
+    _LB["_"] = idx
+    return idx
+
+
+def lots_bought(site_code, builder, project, today, row=None):
+    """(date, 'lot purchase'|'first lot deed') when the project qualifies for "Lots bought, no plat date", else None."""
+    cfg = (RULES.get("intake", {}).get("gate_engine", {}) or {}).get("lots_bought_no_plat") or {}
+    if not cfg:
+        return None
+    idx = _sheet_index()
+    r = row or idx.get(((site_code or "").strip(), bkey(builder or ""))) or idx.get(("P", (project or "").strip().lower(), bkey(builder or "")))
+    if not r:
+        return None
+    if _d(r.get("plat_recorded_on")) or (r.get("stage") or "").strip() in ("Building homes", "Building", "Stalled"):
+        return None
+    if any(_d(r.get(f)) for f in cfg.get("no_permit_fields", [])):
+        return None
+    names = {"latest_lot_purchase_on": "lot purchase", "first_lot_deed_on": "first lot deed"}
+    best = None
+    for f in cfg.get("fields", []):
+        d = _d(r.get(f))
+        if d and 0 <= (today - d).days <= int(cfg.get("days") or 0) and (best is None or d > best[0]):
+            best = (d, names.get(f, f))
+    return best
+
+
+def lots_bought_why(lb):
+    """The one line the Radar and the rep read: what the county shows and what to confirm."""
+    d, kind = lb
+    cfg = RULES["intake"]["gate_engine"]["lots_bought_no_plat"]
+    return f"{cfg['label']}: {kind} {d.isoformat()} on the county record; no plat date and no home permit on record (confirm the lots are finished)"

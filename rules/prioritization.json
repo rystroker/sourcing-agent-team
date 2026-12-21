@@ -1163,6 +1163,12 @@
     "fields": [],
     "plat_date_from_sheet": true
    },
+   "lots_bought_no_plat": {
+    "days": 365,
+    "fields": ["latest_lot_purchase_on", "first_lot_deed_on"],
+    "no_permit_fields": ["site_first_home_permit_on", "site_latest_home_permit_on"],
+    "label": "Lots bought, no plat date"
+   },
    "rep_confirmed_site": {
     "project_ok": [
      "Right"

@@ -2567,6 +2567,7 @@
         }
        }
       },
+      "lots_bought_no_plat": {"type": "object", "required": ["days", "fields", "no_permit_fields", "label"], "additionalProperties": false, "properties": {"days": {"type": "integer", "minimum": 30, "maximum": 730}, "fields": {"type": "array", "items": {"type": "string", "enum": ["latest_lot_purchase_on", "first_lot_deed_on"]}}, "no_permit_fields": {"type": "array", "items": {"type": "string", "enum": ["site_first_home_permit_on", "site_latest_home_permit_on"]}}, "label": {"type": "string", "minLength": 1}}},
       "rep_confirmed_site": {
        "type": "object",
        "additionalProperties": false,

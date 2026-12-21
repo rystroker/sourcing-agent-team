@@ -441,14 +441,24 @@ def ranked_rows(date):
             if not (r.get("site_code") or "").startswith("NL-") and r.get("builder")]
 
 
+RUN_DATE = {"d": ""}   # set by run(): the run date the ranked adapter dates "lots bought" against
+
+
+def _today_of(r):
+    import datetime as dt
+    return dt.date.fromisoformat(RUN_DATE["d"] or dt.date.today().isoformat())
+
+
 def ranked_lead(r):
     """Adapter (SE): a call-list row -> a leads.json-shaped row with verify_rule results for the 5 free gates."""
     import facts as F
     lots = _int(r.get("lots")) or _int(str(r.get("units") or "").split(" ")[0])   # the project's own lots (lots_in_play is a share)
     win = (r.get("call_window") or "").strip()
     ls = (r.get("loan_screened") or "").strip()
-    g = {"timely": {"result": "pass" if win == "in window" else "fail",
-                    "why": f"call window: {win or 'not on record'}" + (" (infill: no filing in its window)" if win == "infill" else "")},
+    lb = F.lots_bought(r.get("site_code", ""), r["builder"], r.get("project", ""), _today_of(r)) if win == "not in a window" else None
+    g = {"timely": ({"result": "pass", "why": F.lots_bought_why(lb), "group": "lots_bought_no_plat"} if lb else
+                    {"result": "pass" if win == "in window" else "fail",
+                    "why": f"call window: {win or 'not on record'}" + (" (infill: no filing in its window)" if win == "infill" else "")}),
          "homebuilder": ({"result": "fail", "why": "held name (not a builder, or not yet mapped)"} if F.is_held(r["builder"])
                          else {"result": "pass", "why": "on the master ranking (a mapped builder)"}),
          "project": ({"result": "pass", "why": f"{lots} lots"} if lots and lots >= 5 else
@@ -574,6 +584,10 @@ def pl_lead(r, c, today=None, plat_on=None):
         g_, _k, v = F.window(c, today, po)
         timely = ({"result": "pass", "why": f"in window: {v}"} if g_ in F.IN_WINDOW else
                   {"result": "fail", "why": (f"infill: {v}" if g_ in F.INFILL else v) or "no call window"})
+    lb = F.lots_bought(r.get("site_code", ""), r["builder"], r.get("project", ""), today, row=r) \
+        if timely["result"] in ("fail", "unknown") and not timely["why"].startswith(("already building", "land,", "stalled")) else None
+    if lb:
+        timely = {"result": "pass", "why": F.lots_bought_why(lb), "group": "lots_bought_no_plat"}
     act = recent_activity(r, today)
     if timely["result"] == "fail" and act and not timely["why"].startswith(("already building", "land,")) \
             and not timely["why"].startswith("infill"):
@@ -658,6 +672,7 @@ def pl_results(date, APR, src=None):
 
 
 def run(date, write=True):
+    RUN_DATE["d"] = date
     import facts as F, leads as LD, unlock_queue as UQ, verify_rule as VR
     L = json.load(open(os.path.join(ROOT, "runs", date, "leads.json"), encoding="utf-8"))["leads"]
     up = os.path.join(ROOT, "runs", date, "unlock-queue.csv")
