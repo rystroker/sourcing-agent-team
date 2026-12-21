@@ -2152,6 +2152,18 @@
       "never_verified_on_one_source": {
        "type": "boolean",
        "const": true
+      },
+      "complete_partial": {
+       "type": "boolean"
+      },
+      "on_file_check": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true,
+       "minItems": 1
       }
      }
     },

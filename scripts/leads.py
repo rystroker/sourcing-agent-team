@@ -58,6 +58,16 @@ def contact_of(r, ex, date):
     return ""
 
 
+def contact_parts(r, ex, date):
+    """(phone on file, email on file) for one lead, or None when nothing is on file or the parts are not known (a HubSpot
+    contact read only as "has a contact"). D-NEW-fullcontact: exactly one of the two = the lookup completes it."""
+    p = bool(r.get("phone")) or bool(ex and any((ex.get(f"contact_{n}_phones") or "").strip() for n in "12"))
+    e = bool(r.get("email")) or bool(ex and any(F.email_ok(x) for n in "12" for x in (ex.get(f"contact_{n}_emails") or "").split(";") if x.strip()))
+    if not (p or e) or (p != e and F.in_hubspot(r, date)):
+        return None   # HubSpot may hold the other half: not known here, so no paid lookup on a guess
+    return (p, e)
+
+
 def stage_of(r, verdict, placed):
     """(stage, pattern, owner, next step) from the older fields; the mapping in PLAN.md (leads plan)."""
     blocking = [c for c in (r.get("checks") or []) if c not in NON_BLOCKING]

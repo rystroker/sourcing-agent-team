@@ -142,8 +142,10 @@ def record(date):
         note = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d ().-]{6,}\d", "[removed]", (r.get("lookup_note") or "").strip())[:160]
         hp = any((r.get(f"contact_{n}_phones") or "").strip() for n in "12")
         he = any(F.email_ok(e) for n in "12" for e in (r.get(f"contact_{n}_emails") or "").split(";") if e.strip())
+        oc = (r.get("on_file_check") or "").strip().lower()   # D-NEW-fullcontact: agrees / differs / not_found, a label only
         new.append({"id": r["id"], "builder": r.get("builder", ""), "date": date, "status": st, "note": note,
-                    "has_phone": "yes" if hp else "no", "has_good_email": "yes" if he else "no"})
+                    "has_phone": "yes" if hp else "no", "has_good_email": "yes" if he else "no",
+                    "on_file_check": oc if oc in (P["intake"].get("contacts") or {}).get("on_file_check", []) else ""})
     # one row per (id, date): a re-record replaces today's row (2026-12-14 systems review: the ledger is the contact record)
     keep = [x for x in old if (x["id"], x["date"]) not in {(n["id"], n["date"]) for n in new}]
     with open(F.LOOKUPS, "w", newline="", encoding="utf-8") as f:
@@ -183,8 +185,19 @@ def main():
         q = [r for r in q if r["id"] in ok]
         # D-070: every origin the engine puts at "paid lookup" (Projects & land and ranked projects too, not only Radar leads)
         seen = {r["id"] for r in q}
+        def _loan(g):   # the engine row's own loan result (was "CLEAR" for every row)
+            w = (g["gates"].get("not_financed") or {}).get("why", "")
+            m = re.match(r"(?:map area: )?(LOAN INTEL|UNCLEAR|NO ADDRESS)", w)
+            return m.group(1) if m else "NO DATA" if "no mortgage records" in w else "CLEAR"
+
+        def _why(g):    # D-NEW-fullcontact: a phone-only or email-only contact says what the lookup completes and checks
+            pw = (g["gates"].get("paid_lookup") or {}).get("why", "")
+            return pw.replace("eligible: ", "") if "completes the contact" in pw else \
+                "no contact on record; every gate passes (" + (g["gates"].get("not_financed") or {}).get("why", "") + ")"
+        q = [dict(r, why=_why(next(g for g in G if g["id"] == r["id"]))) if "completes the contact" in
+             (next(g for g in G if g["id"] == r["id"])["gates"].get("paid_lookup") or {}).get("why", "") else r for r in q]
         q += [{"id": g["id"], "builder": g.get("builder", ""), "project": g.get("project", ""), "metro": g.get("metro", ""), "window": "",
-               "loan": "CLEAR", "suggest": "", "why": "no contact on record; every gate passes (" + (g["gates"].get("not_financed") or {}).get("why", "") + ")"}
+               "loan": _loan(g), "suggest": "", "why": _why(g)}
               for g in G if g["id"] not in seen]
         q = [dict(r, order=n) for n, r in enumerate(q, 1)]
     d = os.path.join(ROOT, "runs", a.date)
