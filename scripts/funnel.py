@@ -261,6 +261,8 @@ def qualified(date=None, full_last=False):
             last[i] = ("", "", esig, step)
             e = _ev(d, en.get("builder"), None, "", "qualified", step_outcome(step), esig, actor="script", src=grel, project=en.get("project"))
             b = _PL.bid(en.get("builder", ""))
+            if b in ("", "n:"):   # a project row that names no builder: its own nb: id, as for a lead filing above
+                b = "nb:" + re.sub(r"[^A-Za-z0-9_.:-]", "", i)
             e["builder_id"], e["project_id"] = b, f"{b}|{en.get('site_code') or i}"
             e["rule_version"] = rh
             e["event_id"] = f"qualified:{i}:{d}:e" + _h(esig)
