@@ -46,3 +46,5 @@ Update: last run **2026-12-21** (Monday, unattended cloud run; previous 2026-12-
 Update: 2026-12-21 final data-refresh (09:46 ET build; requested, not committed). All globals/X/CB1, per-rep tails from 12-14, K/B tails, ARM, engagement window re-pulled live. Only change: E3 week 12-21 incoming 1 to 2 (both reps). B2/B3/B5/V2/V5 not re-pulled. Helper pattern: compare re-pulled rows to existing by script, stamp footers.
 
 Update: 2026-12-21 second mid-day refresh (10:02 ET build; requested, not committed). All globals/X/CB1, tails from 12-14, B1/B4 footers, ARM (63 ids), engagement re-pulled live; compared by script. Only change: E3 Michael week 12-21 incoming 2 to 3. Hand-typing ids risks typos (Sylvan Road id): always diff typed rows against the existing file before writing.
+
+Update: 2026-12-21 third mid-day refresh (10:29 ET build; requested, not committed). Globals/X, tails from 12-14, B1/B4 footers, K2, EM, RW/MW re-pulled live. Changes: E3 Ben wk 12-21 2 to 4; RWh +2 rows 12-21 (company 9127659191). K1, ARM, CB1, B2/B3/B5 not re-pulled.
