@@ -1,5 +1,5 @@
 # query: G1 [pulled 2026-12-14]
-# footer: none [2026-12-18 mid-day data-refresh step 3: re-pulled live] [2026-12-18 17:4x ET refresh: re-pulled live, row set unchanged] [2026-12-20 Sunday run: re-pulled live, row set unchanged] [2026-12-21 Monday run: tail from 2026-12-16 re-pulled live, row set unchanged] [2026-12-21 data-refresh step 3: re-pulled live, row set unchanged] [2026-12-21 mid-day data-refresh: re-pulled live, values unchanged] [2026-12-21 final refresh: re-pulled live; unchanged] [2026-12-21 mid-day refresh (~10:05 ET): re-pulled live, row set unchanged]
+# footer: none [2026-12-18 mid-day data-refresh step 3: re-pulled live] [2026-12-18 17:4x ET refresh: re-pulled live, row set unchanged] [2026-12-20 Sunday run: re-pulled live, row set unchanged] [2026-12-21 Monday run: tail from 2026-12-16 re-pulled live, row set unchanged] [2026-12-21 data-refresh step 3: re-pulled live, row set unchanged] [2026-12-21 mid-day data-refresh: re-pulled live, values unchanged] [2026-12-21 final refresh: re-pulled live; unchanged] [2026-12-21 mid-day refresh (~10:05 ET): re-pulled live, row set unchanged] [2026-12-21 mid-day re-pull (~15:3x UTC): re-pulled live, row set unchanged]
 Company owner [hubspot_owner_id]	(Count) Companies [count]
 Ben Conte (404745642)	33
 Unassigned	27

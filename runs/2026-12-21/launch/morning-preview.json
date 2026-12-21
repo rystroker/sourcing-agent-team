@@ -1,5 +1,5 @@
 {
  "date": "2026-12-21",
- "baseline": "runs/2026-12-21/launch/build-checks.live.json",
+ "baseline": "/home/user/sourcing-agent-team/runs/2026-12-21/launch/build-checks.live.json",
  "would_block": []
 }

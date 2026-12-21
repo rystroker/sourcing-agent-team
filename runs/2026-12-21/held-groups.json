@@ -1,7 +1,7 @@
 {
  "date": "2026-12-21",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-21T15:02:24Z",
+ "as_of": "2026-12-21T15:30:37Z",
  "rules_hash": "0b07ae6f4495",
  "steps": {
   "held: homebuilder": 140,
@@ -13,17 +13,16 @@
   "held: timely": 536,
   "waiting on theirs": 4,
   "waiting on project, theirs": 1,
-  "Needs HubSpot": 2,
-  "your approval": 10,
-  "Pool": 1,
+  "Needs HubSpot": 7,
+  "Pool": 6,
   "waiting on contact": 4,
-  "paid lookup": 3,
+  "Needs contact": 3,
   "held: allocated": 12
  },
  "gates_rows": 871,
- "not_in_pool": 708,
+ "not_in_pool": 698,
  "held": 698,
- "passed": 10,
+ "passed": 0,
  "held_allocated": 135,
  "held_other": 0,
  "allocated_left_out": {
@@ -40,19 +39,19 @@
    "waiting on homebuilder": 8,
    "waiting on theirs": 4,
    "waiting on project, theirs": 1,
-   "Needs HubSpot": 2,
-   "Pool": 1,
+   "Needs HubSpot": 7,
+   "Pool": 6,
    "waiting on contact": 4,
-   "paid lookup": 3
+   "Needs contact": 3
   },
-  "passed": 10,
+  "passed": 0,
   "not_held_with_rep": 0
  },
  "by_who": {
   "Keenan's sheet data": 52,
-  "A rule change (Ryan)": 117,
+  "A rule change (Ryan)": 118,
   "Research a thread can do": 70,
-  "Stays held": 459
+  "Stays held": 458
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -3528,19 +3527,6 @@
        "research": ""
       },
       {
-       "id": "cl:S-48201-01518|MTY Builders",
-       "builder": "MTY Builders",
-       "project": "Paul Quinn Crossing",
-       "market": "Houston",
-       "lots": "6",
-       "filed": "2021-10-04",
-       "stage": "plat recorded",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "ranked",
-       "why": "call window: infill (infill: no filing in its window)",
-       "research": ""
-      },
-      {
        "id": "cl:S-48201-00764|ORACLE TIDWELL ELLA LP",
        "builder": "ORACLE TIDWELL ELLA LP",
        "project": "Commons At Ella Forest",
@@ -3944,7 +3930,7 @@
        "research": ""
       }
      ],
-     "count": 88
+     "count": 87
     },
     {
      "label": "Stalled on the county record",
@@ -6295,6 +6281,19 @@
        "research": "Elementix: not found (No deed on site box (entity Quintessa Homes of Texas). Entity-wide (not site): 5 newest re)"
       },
       {
+       "id": "pl:S-48201-01518|MTY Builders",
+       "builder": "MTY Builders",
+       "project": "Paul Quinn Crossing",
+       "market": "Houston",
+       "lots": "6",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Rep owns it in HubSpot",
+       "origin": "projects & land",
+       "why": "plat 63 months old, nothing started",
+       "research": ""
+      },
+      {
        "id": "pl:S-48339-00171|Royal Texan Homes LLC",
        "builder": "Royal Texan Homes LLC",
        "project": "Lake Creek Ranch Estates",
@@ -6490,7 +6489,7 @@
        "research": "Elementix: STONE STREET BUILDERS LLC (developer); 0 homes sold since 2023"
       }
      ],
-     "count": 27
+     "count": 28
     },
     {
      "label": "Plat recorded, past the window",
