@@ -668,7 +668,8 @@ def pl_results(date, APR, src=None):
     for r, c in pl_rows(date):
         r = overlay_findings(r, HF.get(pl_id(r)))
         x = pl_lead(r, c, today, plat_on)
-        g = pl_loan_gate(r, LS.get(f"{(r.get('site_code') or '').strip()}|{r['builder'].strip()}"))
+        # a row with no site code is keyed by its engine id ("land:<project>|<builder>"), never by "|<builder>" alone
+        g = pl_loan_gate(r, LS.get(pl_id(r)[3:]) or (LS.get(f"{(r.get('site_code') or '').strip()}|{r['builder'].strip()}") if (r.get("site_code") or "").strip() else None))
         if g:
             x["gates"]["not_financed"] = g
         xs.append(x)
