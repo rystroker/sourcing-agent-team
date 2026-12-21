@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-17T20:06:54Z",
+  "fired_by": "Data refresh — fired by MAIN TRUNK THREAD on Ryan's go (2026-12-17 ~2:50 PM ET): main 07293eb4 (run queue chunks 2-4, D-063, D-065, Held view labels, D-064, 2:11 PM release ledger rows)",
+  "key": "",
+  "kind": "refresh",
+  "requested_at": "2026-12-17T19:52:32Z",
+  "result": "DATA REFRESH PUBLISHED: GTM v173 / Reps v224, oldest pull 2:55 PM ET, 1 lead-level hold (4 Elementix re-checks due), 10 of 10 published today",
+  "since": "2026-12-17T19:52:32Z",
+  "status": "done"
+}

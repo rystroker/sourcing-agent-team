@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-18T16:46:38Z",
+  "fired_by": "Data refresh (scheduled 11:37 am ET)",
+  "key": "",
+  "kind": "refresh",
+  "requested_at": "2026-12-18T16:37:59Z",
+  "result": "DATA REFRESH PUBLISHED: GTM v185 / Reps v236 / Lead gates v43, oldest pull 11:41 AM ET, 1 held item (12 Elementix re-checks due), 5 of 5 published today",
+  "since": "2026-12-18T16:37:59Z",
+  "status": "done"
+}

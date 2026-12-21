@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-18T20:21:53Z",
+  "fired_by": "trunk 3:22 window",
+  "key": "1520",
+  "kind": "merge",
+  "requested_at": "2026-12-18T20:20:37Z",
+  "result": "main b337263e: merge-desk-gate, one-resolver-ledger, held-gate-bugs, all-leads-design (D-080)",
+  "since": "2026-12-18T20:20:37Z",
+  "status": "done"
+}
