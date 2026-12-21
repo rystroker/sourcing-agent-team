@@ -22,7 +22,7 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - mike: America Intownhomes is past day 10 with 1 of 6 live Loop steps (still in its slot)
 - ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)
 - ben: TruForge Homes is past day 10 with 4 of 6 live Loop steps (still in its slot)
-- no ranked candidates (call-list.csv missing or empty): nothing to fill
+- refill suggests, the Pool decides: ben 1 suggested on the Allocation Pool, waiting for Ryan's release
 
 ### Michael Lipman: refills today
 

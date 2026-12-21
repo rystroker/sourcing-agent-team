@@ -1,6 +1,6 @@
 {
 "date": "2026-12-21",
-"built_at": "2026-12-21T15:23:49Z",
+"built_at": "2026-12-21T15:44:38Z",
 "rules_hash": "0b07ae6f4495",
 "mode": "live",
 "leads": 871,
@@ -35,9 +35,9 @@
 "flag": 2
 },
 "homebuilder": {
-"held": 266,
+"held": 268,
 "flag": 203,
-"pass": 402
+"pass": 400
 },
 "project": {
 "pass": 626,
@@ -11095,7 +11095,7 @@
 },
 "not_financed": {
 "result": "pass",
-"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
+"why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
 },
 "theirs": {
 "result": "flag",
@@ -40384,7 +40384,7 @@
 "builder": "Evans Coghill Homes",
 "project": "VINEYARDS",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilderx projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37119-00048",
 "metro": "Charlotte",
@@ -40397,6 +40397,7 @@
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
 "timely": "stalled on the county record",
+"homebuilder": "held name (not a builder, or not yet mapped)",
 "project": "2 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
@@ -40414,8 +40415,8 @@
 "why": "stalled on the county record"
 },
 "homebuilder": {
-"result": "pass",
-"why": "builder named on the county record (Keenan's sheet)"
+"result": "held",
+"why": "held name (not a builder, or not yet mapped)"
 },
 "project": {
 "result": "held",
@@ -57874,7 +57875,7 @@
 "builder": "Pinnacle Homes USA",
 "project": "Bluffton Park",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-37025-00085",
 "metro": "Charlotte",
@@ -57884,6 +57885,7 @@
 "approved_at": "",
 "evidence": {
 "timely": "call window: infill (infill: no filing in its window)",
+"homebuilder": "held name (not a builder, or not yet mapped)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
@@ -57900,8 +57902,8 @@
 "why": "call window: infill (infill: no filing in its window)"
 },
 "homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
+"result": "held",
+"why": "held name (not a builder, or not yet mapped)"
 },
 "project": {
 "result": "pass",

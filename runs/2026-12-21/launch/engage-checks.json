@@ -125,6 +125,53 @@
    "id": "62356597011"
   },
   {
+   "at": "2026-12-21T15:11:11.265Z",
+   "builder": "Pinnacle Homes USA",
+   "by": "u_b3GAALhjHGSHLBTiN1sGLg",
+   "company_id": "39090660132",
+   "kind": "bad_lead",
+   "note": "",
+   "project": "Providence Road Subdivision",
+   "reason": "No address",
+   "rep": "ben",
+   "id": "bad_ben_39090660132_providence_road_subdivision"
+  },
+  {
+   "at": "2026-12-21T15:12:09.300Z",
+   "builder": "Arthur Rutenberg Homes franchise",
+   "by": "u_b3GAALhjHGSHLBTiN1sGLg",
+   "company_id": "56005535671",
+   "kind": "bad_lead",
+   "note": "",
+   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
+   "reason": "Too late",
+   "rep": "ben",
+   "id": "bad_ben_56005535671_ferguson_farms_farmhouse_cluster_-_future_lot_9"
+  },
+  {
+   "at": "2026-12-21T15:11:53.590Z",
+   "builder": "Evans Coghill Homes",
+   "by": "u_b3GAALhjHGSHLBTiN1sGLg",
+   "kind": "bad_lead",
+   "note": "No contact or no address and too late",
+   "project": "The Childers Subdivision",
+   "reason": "No address",
+   "rep": "ben",
+   "id": "bad_ben_Evans_Coghill_Homes_the_childers_subdivision"
+  },
+  {
+   "at": "2026-12-21T15:10:05.170Z",
+   "builder": "SSC",
+   "by": "u_cQuDwvcyg278NcddMe9XLQ",
+   "company_id": "62247277493",
+   "kind": "bad_lead",
+   "note": "",
+   "project": "Roberta Road Townhomes (2615 Roberta Rd)",
+   "reason": "Not a builder",
+   "rep": "mike",
+   "id": "bad_mike_62247277493_roberta_road_townhomes__2615_roberta_rd_"
+  },
+  {
    "at": "2026-12-10T23:24:36.484Z",
    "builder": "Concept 8 LLC",
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",

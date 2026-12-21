@@ -8506,3 +8506,36 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-21T15:02:32Z,2026-12-21,L-000843,loan_source,Call List,Gate run,master_leads.py,source changed
 2026-12-21T15:02:32Z,2026-12-21,L-000843,loan_checked_on,2026-12-04,2026-12-21,master_leads.py,source changed
 2026-12-21T15:02:32Z,2026-12-21,L-000843,loan_note,Call List loan screen 2026-12-04: yes; p_financed 0.55; prior 0.15 for plan_bonding; +0.40 for 1061 days,loan check CLEAR,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000910,furthest_gate,Your approval · waiting,HubSpot · needed,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000910,status,Ready for your approval,Needs HubSpot,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000917,furthest_gate,Your approval · waiting,Pool,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000917,status,Ready for your approval,In the Pool,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000232,furthest_gate,Your approval · waiting,HubSpot · needed,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000232,status,Ready for your approval,Needs HubSpot,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000925,furthest_gate,Your approval · waiting,HubSpot · needed,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000925,status,Ready for your approval,Needs HubSpot,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000926,furthest_gate,Your approval · waiting,HubSpot · needed,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000926,status,Ready for your approval,Needs HubSpot,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000932,furthest_gate,Your approval · waiting,Pool,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000932,status,Ready for your approval,In the Pool,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000934,furthest_gate,Your approval · waiting,Pool,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000934,status,Ready for your approval,In the Pool,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000935,furthest_gate,Your approval · waiting,Pool,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000935,status,Ready for your approval,In the Pool,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000937,furthest_gate,,Contact on file · needed,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000937,status,Waiting on data,Needs contact,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000938,furthest_gate,,Contact on file · needed,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000938,status,Waiting on data,Needs contact,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000951,furthest_gate,,Contact on file · needed,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000951,status,Waiting on data,Needs contact,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000427,source,Radar,Radar + Call List,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000427,furthest_gate,Your approval · waiting,Pool,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000427,status,Ready for your approval,In the Pool,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000427,loan_check,No address,Unclear,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000427,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000427,loan_note,NO ADDRESS: no loan check possible (flagged; the rep confirms the site),"UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)",master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000428,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Aurora Fields): Call List loan screen 2026-12-21: unsure; p_financed 0.6; prior 0.15 for plat; +0.05 for 39 days; screen unsure: Radar lead pi:10009978: loan check UNCLEAR 2026-12-09;,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000982,(lead added),,MTY Builders | Paul Quinn Crossing,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000483,furthest_gate,Your approval · waiting,HubSpot · needed,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000483,status,Ready for your approval,Needs HubSpot,master_leads.py,source changed
+2026-12-21T15:30:44Z,2026-12-21,L-000429,(lead removed),MTY Builders | Paul Quinn Crossing,,master_leads.py,source changed

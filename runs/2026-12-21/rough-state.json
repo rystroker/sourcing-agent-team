@@ -37,11 +37,11 @@
   "mike: America Intownhomes is past day 10 with 1 of 6 live Loop steps (still in its slot)",
   "ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: TruForge Homes is past day 10 with 4 of 6 live Loop steps (still in its slot)",
-  "no ranked candidates (call-list.csv missing or empty): nothing to fill"
+  "refill suggests, the Pool decides: ben 1 suggested on the Allocation Pool, waiting for Ryan's release"
  ],
  "inputs_sha256": {
   "builder-history.csv": "d77634e751563ed35f9cf79902e86df194564ada652a68a2e3c17be9dc4ec555",
-  "launch/engage-checks.json": "5fa843a089cc84a73a0cf9d22f909665558468854219e8a0eecfa54fc1f0d549",
+  "launch/engage-checks.json": "3bc5a3a97c7f0f6cc50c4daecff29f9cffc03010b9ccedc5e2dbb8aa8681f34e",
   "rough-activity-hubspot.csv": "25bc276d64753427238a6b15eb40b13688ada6e5e3f239ee07ed315beb936c30"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-21)",
@@ -5216,7 +5216,18 @@
      "why": "rules size 25 (was 15)"
     }
    ],
-   "suggested": []
+   "suggested": [
+    {
+     "builder": "MTY Builders",
+     "company_id": "19797255012",
+     "key": "NL-32216ABF|MTY Builders",
+     "lots": "44",
+     "pick": "Ben",
+     "project": "Aurora Fields",
+     "rank": 1,
+     "why": "plat recorded 2026-11-12 (39 days ago), 44 lots"
+    }
+   ]
   },
   "mike": {
    "allowed": 25,
