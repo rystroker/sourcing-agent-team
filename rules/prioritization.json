@@ -882,7 +882,13 @@
     "likely": "one public record",
     "unverified": "inferred (a pattern email), no source, or the entity's town does not match the project"
    },
-   "never_verified_on_one_source": true
+   "never_verified_on_one_source": true,
+   "complete_partial": true,
+   "on_file_check": [
+    "agrees",
+    "differs",
+    "not_found"
+   ]
   },
   "hubspot_gate": {
    "on": true,

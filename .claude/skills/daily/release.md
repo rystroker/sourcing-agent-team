@@ -61,6 +61,11 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
   → the officer per `intake.contacts.officer` → `get_contact_status` (free); already unlocked → `get_contact_info` (free);
   else `submit_contact_enrichment` then `get_contact_info`. A contact under a common name must match the builder.
   Write `runs/<today>/lead-contacts-elementix.csv` (git-ignored; columns as in the 2026-12-14 file, with `lookup_status`).
+  **A queue row whose `why` says "completes the contact" (D-NEW-fullcontact; Ryan, 2026-12-21)** already has a phone or an
+  email on file and needs the other one: run the same lookup, write what it returns, and add the column `on_file_check`:
+  `agrees` when the lookup returns the phone or email already on file (digits only for a phone, lower case for an email),
+  `differs` when it returns a different one of that kind, `not_found` when it returns none of that kind. A label only;
+  the value on file is read from HubSpot or Keenan's tab in memory and never written to a tracked file.
 - `python3 -I scripts/unlock_queue.py --record --date <today>`, then **commit and push at once**
   `data/registry/contact-lookups.csv` and `data/elementix-unlocks.csv` (the outcome and the cap must reach every run).
 - `load_approved.py --merge` and `leads.py` again: leads with a usable contact go on to the HubSpot gate (step 4); the rest

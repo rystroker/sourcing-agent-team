@@ -159,10 +159,19 @@ def evaluate(lead, ctx):
     lookup_ok = allpass and not held and not tried and \
         (not lk or lk.group(1) in _P["intake"]["placement"].get("unlock_loan_results", []))
     flags = ", ".join(k for k in PRE if out[k][0] == "flag")
+    parts = ctx.get("contact_parts")
+    # never for a lead already through its HubSpot gate (in the Pool or with a rep): it is not pulled back for a lookup
+    released = bool(ctx.get("approved")) and ctx.get("hubspot_missing") is not None and not ctx.get("hubspot_missing")
+    partial = bool((_P["intake"].get("contacts") or {}).get("complete_partial")) and out["contact_on_file"][0] == "pass" \
+        and not by_lookup and bool(parts) and parts[0] != parts[1] and not released
     if held:
         out["paid_lookup"] = ("n/a", "held at " + held[0])
     elif by_lookup:
         out["paid_lookup"] = ("pass", "lookup done: found")
+    elif partial and lookup_ok:
+        # D-NEW-fullcontact (Ryan, 2026-12-21: "A - and use that same lookup to validate the email or phone we have on file")
+        out["paid_lookup"] = ("wait", f"eligible: completes the contact (no {'email' if parts[0] else 'phone'} on file) and checks the "
+                                      f"{'phone' if parts[0] else 'email'} on file")
     elif out["contact_on_file"][0] == "pass":
         out["paid_lookup"] = ("n/a", "contact already on file")
     elif tried:
@@ -320,6 +329,42 @@ def contact_any(builder, company_id, src):
     ok = by_id.get(str(company_id or "")) or by_name.get(F.bkey(builder)) or F.reachable(company_id, on) \
         or any(leads.get(F.bkey(builder), (False, False)))
     return "hubspot" if ok else ""
+
+
+_PARTS = {}
+
+
+def part_sources(date):
+    """(board pull by builder key, by company id): {key: [phone on any contact, email on any contact]} from the live HubSpot
+    board pull. D-NEW-fullcontact (Ryan, 2026-12-21): a contact with a phone but no email (or the reverse) gets the lookup."""
+    if date in _PARTS:
+        return _PARTS[date]
+    import facts as F
+    p = os.path.join(ROOT, "runs", date, "launch", "board-hubspot.json")
+    b = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    by_name, by_id = {}, {}
+    for k, v in b.items():
+        if k.startswith("_") or not isinstance(v, dict):
+            continue
+        cs = v.get("contacts") or []
+        pe = [any(c.get("phone") for c in cs), any(c.get("email") for c in cs)]
+        cid = str(v.get("hubspot_company_id") or v.get("company_id") or "")
+        for d_, key in ((by_name, F.bkey(k)), (by_id, cid)):
+            if key:
+                o = d_.setdefault(key, [False, False])
+                o[0], o[1] = o[0] or pe[0], o[1] or pe[1]
+    _PARTS[date] = (by_name, by_id)
+    return _PARTS[date]
+
+
+def contact_parts(builder, company_id, src, date):
+    """(phone on file, email on file) over every source contact_any reads, or None when nothing is on file."""
+    import facts as F
+    _, _, on, leads = src
+    pn, pi_ = part_sources(date)
+    xs = [pi_.get(str(company_id or "")), pn.get(F.bkey(builder)), on.get(str(company_id or "")), leads.get(F.bkey(builder))]
+    xs = [x for x in xs if x]
+    return (any(x[0] for x in xs), any(x[1] for x in xs)) if xs and any(x[0] or x[1] for x in xs) else None
 
 
 def location(address, lat, lon):
@@ -491,11 +536,12 @@ def ranked_results(date, APR, src=None, xs=None):
         cid = REG.best_company(name=x["builder"], hubspot_id=x["company_hint"] or None) or x["company_hint"]
         wg = F.web_gate(x["builder"], cid or None, date)
         c = contact_any(x["builder"], cid, src)
+        cparts = contact_parts(x["builder"], cid, src, date) if c else None
         # D-035: the company, a contact and the project's Lead (made by the release, hubspot_sync.loaded_projects)
         lk = f"AO-{REG.resolve(name=x['builder']) or ''}-{x['site_code']}"
         miss = [m for m, ok in (("company", bool(cid)), ("contact", bool(c)), ("Lead", (LED.get(lk) or {}).get("status") in DONE)) if not ok]
         ctx = {"contact": c, "web": (wg[0], wg[1]), "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
-               "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False}
+               "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False, "contact_parts": cparts}
         SL = site_locations(date)
         # audit 2026-12-21 (D-091): a row with no site code (land, Keenan's new tabs) has no "sc:" key, so its own address or
         # lat/long on the sheet row was never read and it was held "no location on record" (37 rows on 2026-12-21)
@@ -705,6 +751,7 @@ def run(date, write=True):
         r = T.get(x["id"], {})
         wg = F.web_gate(x.get("builder", ""), r.get("hubspot_id") or None, date)
         ctx = {"contact": LD.contact_of(r, EX.get(x["id"]), date) if r else "", "web": (wg[0], wg[1]),
+               "contact_parts": LD.contact_parts(r, EX.get(x["id"]), date) if r else None,
                "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
                "hubspot_missing": (HSM.get(x["id"], ["not read back yet"]) if x["id"] in APR else None),
                "owner_set": False, "theirs_holds": VR.AC["fail_holds"]}
@@ -790,6 +837,21 @@ def self_test():
     assert o["paid_lookup"][0] == "wait" and s == "paid lookup", "D-070: no contact, every gate passes = the paid lookup, before the click"
     o, s = evaluate(P(), C(tried="found"))
     assert o["paid_lookup"][0] == "pass" and s == "your approval", "D-070: after a found lookup, ready for approval"
+    if (_P["intake"].get("contacts") or {}).get("complete_partial"):   # D-NEW-fullcontact
+        o, s = evaluate(P(), C(contact="phone", contact_parts=(True, False)))
+        assert o["paid_lookup"][0] == "wait" and "no email on file" in o["paid_lookup"][1] and s == "paid lookup", "phone only: the lookup completes it"
+        o, s = evaluate(P(), C(contact="email", contact_parts=(False, True)))
+        assert o["paid_lookup"][0] == "wait" and "no phone on file" in o["paid_lookup"][1], "email only: the lookup completes it"
+        o, s = evaluate(P(), C(contact="hubspot", contact_parts=(True, True)))
+        assert o["paid_lookup"][0] == "n/a" and s == "your approval", "phone and email on file: no lookup"
+        o, s = evaluate(P(), C(contact="phone", contact_parts=(True, False), tried="none_found"))
+        assert o["paid_lookup"][0] != "wait" and s == "your approval", "never bought twice: after a lookup the phone-only lead moves on"
+        o, s = evaluate(P(), C(contact="phone"))
+        assert o["paid_lookup"][0] == "n/a", "parts unknown: no lookup"
+        o, s = evaluate(P(), C(contact="email", contact_parts=(False, True), approved=True, hubspot_missing=[]))
+        assert o["paid_lookup"][0] == "n/a" and s == "Pool", "a lead already in the Pool is never pulled back for a lookup"
+        o, s = evaluate(P(), C(contact="phone", contact_parts=(True, False), approved=True, hubspot_missing=["Lead"]))
+        assert o["paid_lookup"][0] == "wait" and s == "paid lookup", "approved, not yet in HubSpot, phone only: the lookup first"
     o, s = evaluate(P(), C(approved=True, hubspot_missing=["contact"]))
     assert o["paid_lookup"][0] == "wait" and s == "paid lookup" and o["hubspot"][0] == "n/a", "after the click: the lookup is the last step before release"
     fl = P(); fl["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}

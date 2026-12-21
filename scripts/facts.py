@@ -581,7 +581,7 @@ def usable_contact(d):
 
 
 LOOKUPS = os.path.join(ROOT, "data", "registry", "contact-lookups.csv")
-LOOKUP_COLS = ["id", "builder", "date", "status", "note", "has_phone", "has_good_email"]   # flags: yes / no / "" (not recorded)
+LOOKUP_COLS = ["id", "builder", "date", "status", "note", "has_phone", "has_good_email", "on_file_check"]   # flags: yes / no / "" (not recorded); on_file_check: rules intake.contacts.on_file_check
 
 
 def lookups(date):
