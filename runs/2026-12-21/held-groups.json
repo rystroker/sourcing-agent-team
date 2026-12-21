@@ -1,14 +1,14 @@
 {
  "date": "2026-12-21",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-21T13:39:34Z",
+ "as_of": "2026-12-21T14:06:58Z",
  "rules_hash": "0b07ae6f4495",
  "steps": {
   "held: homebuilder": 140,
-  "held: entity_named": 58,
+  "held: entity_named": 60,
   "waiting on homebuilder, theirs": 5,
   "held: project": 48,
-  "waiting on homebuilder": 2,
+  "waiting on homebuilder": 7,
   "held: address": 37,
   "held: timely": 536,
   "waiting on theirs": 4,
@@ -16,14 +16,14 @@
   "Needs HubSpot": 2,
   "your approval": 6,
   "Pool": 1,
-  "waiting on contact": 2,
-  "held: not_financed": 11,
-  "waiting on web check": 5,
-  "held: allocated": 11
+  "waiting on contact": 4,
+  "paid lookup": 3,
+  "held: allocated": 11,
+  "held: not_financed": 6
  },
- "gates_rows": 869,
- "not_in_pool": 712,
- "held": 706,
+ "gates_rows": 871,
+ "not_in_pool": 709,
+ "held": 703,
  "passed": 6,
  "held_allocated": 135,
  "held_other": 0,
@@ -32,19 +32,19 @@
   "with a rep before": 50
  },
  "ledger": {
-  "projects": 869,
-  "held": 841,
+  "projects": 871,
+  "held": 838,
   "held_with_rep": 135,
-  "shown": 706,
+  "shown": 703,
   "not_held": {
    "waiting on homebuilder, theirs": 5,
-   "waiting on homebuilder": 2,
+   "waiting on homebuilder": 7,
    "waiting on theirs": 4,
    "waiting on project, theirs": 1,
    "Needs HubSpot": 2,
    "Pool": 1,
-   "waiting on contact": 2,
-   "waiting on web check": 5
+   "waiting on contact": 4,
+   "paid lookup": 3
   },
   "passed": 6,
   "not_held_with_rep": 0
@@ -53,7 +53,7 @@
   "Keenan's sheet data": 52,
   "A rule change (Ryan)": 117,
   "Research a thread can do": 70,
-  "Stays held": 467
+  "Stays held": 464
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -72,7 +72,7 @@
   {
    "gate": "entity_named",
    "label": "Entity named",
-   "held": 58,
+   "held": 60,
    "groups": [
     {
      "label": "No company named on the filing",
@@ -96,6 +96,19 @@
        "origin": "lead",
        "why": "no company named (returns when a lot deed records the buyer)",
        "research": "Elementix: not found (Nearest deed 2022-12 to Reagan Heights LLC at a different address; site owner unconfirmed)"
+      },
+      {
+       "id": "pl:land:barton-creek-holden-hills-ph-1|",
+       "builder": "",
+       "project": "Barton Creek Holden Hills Ph 1",
+       "market": "Austin",
+       "lots": "",
+       "filed": "",
+       "stage": "Lead (filing)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "no company named (returns when a lot deed records the buyer)",
+       "research": ""
       },
       {
        "id": "pi:1649971",
@@ -837,9 +850,22 @@
        "origin": "lead",
        "why": "no company named (returns when a lot deed records the buyer)",
        "research": "Elementix: not found (No Elementix address match for this site) · Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)"
+      },
+      {
+       "id": "pl:land:reserve-at-sherman-hills-ph-4a|",
+       "builder": "",
+       "project": "Reserve at Sherman Hills Ph 4A",
+       "market": "Tampa",
+       "lots": "",
+       "filed": "",
+       "stage": "Lead (filing)",
+       "rep": "",
+       "origin": "projects & land",
+       "why": "no company named (returns when a lot deed records the buyer)",
+       "research": ""
       }
      ],
-     "count": 58
+     "count": 60
     }
    ]
   },
@@ -2110,7 +2136,7 @@
        "rep": "Touched",
        "origin": "ranked",
        "why": "call window: not in a window",
-       "research": ""
+       "research": "Web (2026-12-21): site https://www.shaddockhomes.com/; builds homes (new lead processing, 2026-12-21)"
       },
       {
        "id": "cl:S-48085-04308|Sumeer Homes",
@@ -3227,7 +3253,7 @@
        "rep": "Rep owns it in HubSpot",
        "origin": "ranked",
        "why": "call window: infill (infill: no filing in its window)",
-       "research": ""
+       "research": "Web (2026-12-21): site https://www.grandhomes.com; builds homes (new lead processing, 2026-12-21)"
       },
       {
        "id": "cl:S-48439-02105|Historymaker Homes",
@@ -3266,7 +3292,7 @@
        "rep": "Touched",
        "origin": "ranked",
        "why": "call window: infill (infill: no filing in its window)",
-       "research": ""
+       "research": "Web (2026-12-21): site https://www.williamryanhomes.com/dfw/celina/ten-mile-creek; builds homes (new lead processing, 2026-12-21)"
       },
       {
        "id": "cl:S-48201-00742|Azul Houses",
@@ -4813,7 +4839,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "already building: 7 of 10 lots already permitted",
-       "research": "Elementix: Shaddock Homes Ltd (builder); 2 homes sold since 2023"
+       "research": "Elementix: Shaddock Homes Ltd (builder); 2 homes sold since 2023 · Web (2026-12-21): site https://www.shaddockhomes.com/; builds homes (new lead processing, 2026-12-21)"
       },
       {
        "id": "pl:S-48439-02300|Shaddock Homes",
@@ -4826,7 +4852,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "already building: 93 of 128 lots already permitted",
-       "research": "Elementix: not found (No Shaddock deeds at Tavolo site; lots went CND Tavolo to Weekley Homes, not Shaddock)"
+       "research": "Elementix: not found (No Shaddock deeds at Tavolo site; lots went CND Tavolo to Weekley Homes, not Shaddock) · Web (2026-12-21): site https://www.shaddockhomes.com/; builds homes (new lead processing, 2026-12-21)"
       },
       {
        "id": "pl:S-48085-03686|UnionMain Homes",
@@ -6890,7 +6916,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "no date on record",
-       "research": "Elementix: not found (Builder entity matched in Elementix; site owner/address not confirmed (deeds not pulled, b)"
+       "research": "Elementix: not found (Builder entity matched in Elementix; site owner/address not confirmed (deeds not pulled, b) · Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)"
       },
       {
        "id": "pl:land:aero-country-east|HAT GROUP LLC",
@@ -6903,7 +6929,7 @@
        "rep": "",
        "origin": "projects & land",
        "why": "no date on record",
-       "research": "Elementix: not found (Builder entity matched in Elementix; site owner/address not confirmed (deeds not pulled, b)"
+       "research": "Elementix: not found (Builder entity matched in Elementix; site owner/address not confirmed (deeds not pulled, b) · Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)"
       },
       {
        "id": "pl:land:26-0093r|RPM XCONSTRUCTION LLC",
@@ -9142,7 +9168,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "2 lots (buy box 5+)",
-       "research": "Elementix: not found (not reached today)"
+       "research": "Elementix: not found (not reached today) · Web (2026-12-21): site https://www.shaddockhomes.com/; builds homes (new lead processing, 2026-12-21)"
       },
       {
        "id": "pl:S-48085-04352|William Ryan Homes Texas, Inc.",
@@ -9155,7 +9181,7 @@
        "rep": "Touched",
        "origin": "projects & land",
        "why": "4 lots (buy box 5+)",
-       "research": ""
+       "research": "Web (2026-12-21): site https://www.williamryanhomes.com/dfw/celina/ten-mile-creek; builds homes (new lead processing, 2026-12-21)"
       },
       {
        "id": "pl:S-37101-10063|ICG Homes, LLC",
@@ -9444,7 +9470,7 @@
   {
    "gate": "not_financed",
    "label": "Not financed",
-   "held": 10,
+   "held": 5,
    "groups": [
     {
      "label": "Loan screen not run yet",
@@ -9479,33 +9505,7 @@
        "rep": "Touched",
        "origin": "ranked",
        "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": ""
-      },
-      {
-       "id": "pl:land:courtyards-at-summit-hill-ph-1|Epcon Communities franchisee (not identified)",
-       "builder": "Epcon Communities franchisee (not identified)",
-       "project": "Courtyards at Summit Hill Ph 1",
-       "market": "Atlanta",
-       "lots": "55",
-       "filed": "",
-       "stage": "Lead (filing)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": "Elementix: not found (Project-name address search returned only same-street-name matches; not tied to this proje)"
-      },
-      {
-       "id": "pl:land:smokey-hill-estates-ph-1|J Veitch Construction",
-       "builder": "J Veitch Construction",
-       "project": "Smokey Hill Estates Ph 1",
-       "market": "Atlanta",
-       "lots": "27",
-       "filed": "",
-       "stage": "Lead (filing)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": "Elementix: not found (Project-name address search returned only same-street-name matches; not tied to this proje)"
+       "research": "Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)"
       },
       {
        "id": "cl:S-13015-00006|KM Homes",
@@ -9519,19 +9519,6 @@
        "origin": "ranked",
        "why": "loan screen not run (held until screened; returns when the morning screen runs)",
        "research": ""
-      },
-      {
-       "id": "pl:land:stewart-estates-ph-2|Moody Built Homes",
-       "builder": "Moody Built Homes",
-       "project": "Stewart Estates Ph 2",
-       "market": "Atlanta",
-       "lots": "6",
-       "filed": "",
-       "stage": "Lead (filing)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": "Elementix: not found (Project-name address search returned only same-street-name matches; not tied to this proje)"
       },
       {
        "id": "cl:S-48257-00772|ASTORIA HOMES",
@@ -9558,35 +9545,9 @@
        "origin": "ranked",
        "why": "loan screen not run (held until screened; returns when the morning screen runs)",
        "research": ""
-      },
-      {
-       "id": "pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC",
-       "builder": "HAT GROUP LLC",
-       "project": "AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY",
-       "market": "Dallas",
-       "lots": "10",
-       "filed": "",
-       "stage": "Lead (filing)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": "Elementix: not found (Builder entity matched in Elementix; site owner/address not confirmed (deeds not pulled, b)"
-      },
-      {
-       "id": "pl:land:hills-of-kingswood-6a|HILLS OF KINGSWOOD 6A LLC",
-       "builder": "HILLS OF KINGSWOOD 6A LLC",
-       "project": "HILLS OF KINGSWOOD 6A",
-       "market": "Dallas",
-       "lots": "31",
-       "filed": "",
-       "stage": "Lead (filing)",
-       "rep": "",
-       "origin": "projects & land",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": "Elementix: not found (Builder entity matched in Elementix; site owner/address not confirmed (deeds not pulled, b)"
       }
      ],
-     "count": 10
+     "count": 5
     }
    ]
   }

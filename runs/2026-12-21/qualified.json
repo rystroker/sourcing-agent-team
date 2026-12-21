@@ -1257,7 +1257,7 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: no evidence yet",
-     "n": 73
+     "n": 69
     },
     {
      "result": "fail",
@@ -1278,6 +1278,11 @@
      "result": "unknown",
      "why": "builder not confirmed: lean: only land / A&D loans on record",
      "n": 19
+    },
+    {
+     "result": "unknown",
+     "why": "builder not confirmed: web: web lookup",
+     "n": 5
     },
     {
      "result": "fail",
@@ -1312,11 +1317,6 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: web lookup: builds homes",
-     "n": 1
-    },
-    {
-     "result": "unknown",
-     "why": "builder not confirmed: web: web lookup",
      "n": 1
     },
     {
@@ -18150,7 +18150,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: web lookup",
    "gates": {
     "timely": {
      "result": "pass",
@@ -18158,7 +18158,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: web lookup"
     },
     "project": {
      "result": "pass",
@@ -18657,7 +18657,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: web lookup",
    "gates": {
     "timely": {
      "result": "pass",
@@ -18665,7 +18665,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: web lookup"
     },
     "project": {
      "result": "pass",
@@ -18696,7 +18696,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: web lookup",
    "gates": {
     "timely": {
      "result": "pass",
@@ -18704,7 +18704,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: web lookup"
     },
     "project": {
      "result": "pass",
@@ -20537,7 +20537,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: web lookup"
     },
     "project": {
      "result": "pass",
@@ -24905,7 +24905,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: web lookup"
     },
     "project": {
      "result": "pass",
@@ -25490,7 +25490,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: web lookup"
     },
     "project": {
      "result": "pass",
@@ -37541,7 +37541,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: web lookup"
     },
     "project": {
      "result": "fail",
@@ -37572,7 +37572,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: web lookup",
    "gates": {
     "timely": {
      "result": "pass",
@@ -37580,7 +37580,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: web lookup"
     },
     "project": {
      "result": "fail",

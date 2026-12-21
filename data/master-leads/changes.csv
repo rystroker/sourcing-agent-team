@@ -8363,3 +8363,67 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-21T13:39:42Z,2026-12-21,L-000761,address_note,,coordinates only,master_leads.py,source changed
 2026-12-21T13:39:42Z,2026-12-21,L-000877,address_note,,coordinates only,master_leads.py,source changed
 2026-12-21T13:39:42Z,2026-12-21,L-000878,address_note,,coordinates only,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000911,web,,"Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000913,furthest_gate,Not financed · held,Homebuilder · waiting,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000913,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000913,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000913,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000913,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000913,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000913,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000913,web,,"Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000914,furthest_gate,Not financed · held,Homebuilder · waiting,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000914,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000914,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000914,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000914,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000914,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000914,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000914,web,,"Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000919,furthest_gate,Not financed · held,Homebuilder · waiting,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000919,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000919,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000919,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000919,loan_check,Not run,Unclear,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000919,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000919,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000919,web,,"Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000980,(lead added),, | Barton Creek Holden Hills Ph 1,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000937,furthest_gate,Web check · waiting,,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000937,web,,"Web (2026-12-21): site https://www.grandhomes.com; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000938,furthest_gate,Web check · waiting,,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000938,web,,"Web (2026-12-21): site https://www.grandhomes.com; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000939,web,,"Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000940,web,,"Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000941,furthest_gate,Not financed · held,Homebuilder · waiting,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000941,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000941,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000941,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000941,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000941,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000941,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000941,web,,"Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000942,furthest_gate,Not financed · held,Homebuilder · waiting,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000942,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000942,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000942,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000942,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000942,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000942,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000942,web,,"Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000950,builder_id,n:shaddock homes,B94932147,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000950,web,,"Web (2026-12-21): site https://www.shaddockhomes.com/; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000951,furthest_gate,Web check · waiting,,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000951,web,,"Web (2026-12-21): site https://www.shaddockhomes.com/; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000952,web,,"Web (2026-12-21): site https://www.shaddockhomes.com/; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000954,builder_id,n:shaddock homes,B94932147,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000954,web,,"Web (2026-12-21): site https://www.shaddockhomes.com/; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000961,builder_id,n:william ryan homes texas,Bf27b2502,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000961,web,,"Web (2026-12-21): site https://www.williamryanhomes.com/dfw/celina/ten-mile-creek; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000962,furthest_gate,Web check · waiting,Contact · waiting,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000962,web,,"Web (2026-12-21): site https://www.williamryanhomes.com/dfw/celina/ten-mile-creek; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000963,furthest_gate,Web check · waiting,Contact · waiting,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000963,web,,"Web (2026-12-21): site https://www.williamryanhomes.com/dfw/celina/ten-mile-creek; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000964,builder_id,n:william ryan homes texas,Bf27b2502,master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000964,web,,"Web (2026-12-21): site https://www.williamryanhomes.com/dfw/celina/ten-mile-creek; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
+2026-12-21T14:07:08Z,2026-12-21,L-000981,(lead added),, | Reserve at Sherman Hills Ph 4A,master_leads.py,source changed

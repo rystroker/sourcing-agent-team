@@ -1,5 +1,5 @@
 # query: C3 ben [pulled 2026-12-17]
-# footer: Showing 3 of 1369 total results. [2026-12-18 mid-day data-refresh step 3: re-pulled live, unchanged] [2026-12-20 Sunday run: full re-pulled live] [2026-12-21 data-refresh step 3: re-pulled live, row set unchanged]
+# footer: Showing 3 of 1369 total results. [2026-12-18 mid-day data-refresh step 3: re-pulled live, unchanged] [2026-12-20 Sunday run: full re-pulled live] [2026-12-21 data-refresh step 3: re-pulled live, row set unchanged] [2026-12-21 mid-day data-refresh: tail from 2026-12-14 re-pulled live, row count identical]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
 Gracepoint Homes	123886630561	2026-12-17	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20
 Gracepoint Homes	123890105991	2026-12-17	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0

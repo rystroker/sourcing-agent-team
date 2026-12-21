@@ -483,16 +483,20 @@
    "line": "Every check (loan screen, web presence, contact/HubSpot) works from one list: every project that passes the free gates. Each project x check status (waiting/done/failed/stale, with date) is an event in the Lead Ledger; one permanent id per project (Market Data id); intake flags missing location/builder/stage date on Keenan's load report; failed or skipped checks retry on every refresh within the daily cap, paid checks in priority order; every run counts records in = checked + held (reason) + excluded. Alerts: after 2 runs the health chip turns amber and the Strategist's note leads with it; after 24h or a whole check down, a push to Ryan naming the owner; the health check alerts if the coverage count itself did not run. A lead with an unrun check stays held 'not checked' and never passes. Every intake change is rehearsed end to end on sample data with a planted new kind of row before a push (D-091; trial, review 2027-01-08)"
   },
   {
-   "id": "D-NEW-loadcaps",
-   "line": "On a load day the paid-check caps (Elementix loan and research checks, web presence) are lifted for that load's projects: every one is checked that night. Spend per load is logged and shown on the GTM tab. Parameter and queue logic to build with the one check list (rules/prioritization.json, logged) (D-NEW-loadcaps)"
+   "id": "D-092",
+   "line": "On a load day the paid-check caps (Elementix loan and research checks, web presence) are lifted for that load's projects: every one is checked that night. Spend per load is logged and shown on the GTM tab. Parameter and queue logic to build with the one check list (rules/prioritization.json, logged) (D-092)"
   },
   {
-   "id": "D-NEW-nounlockcap",
-   "line": "No daily cap on Elementix contact unlocks, any day (.claude/guardrails.json capped.Elementix.per_day null). Every unlock is still written to data/elementix-unlocks.csv and the day's count is shown on the GTM tab; unlocks only for leads on scripts/unlock_queue.py, never bought twice (D-NEW-nounlockcap)"
+   "id": "D-093",
+   "line": "No daily cap on Elementix contact unlocks, any day (.claude/guardrails.json capped.Elementix.per_day null). Every unlock is still written to data/elementix-unlocks.csv and the day's count is shown on the GTM tab; unlocks only for leads on scripts/unlock_queue.py, never bought twice (D-093)"
   },
   {
-   "id": "D-NEW-loadtrigger",
-   "line": "Any load into the Market Data table starts the full chain at once, any day: ranking, every gate, every check, publish. Trigger design to be proposed to the main trunk (Matt, Keenan and Trevor own the load side) (D-NEW-loadtrigger)"
+   "id": "D-094",
+   "line": "Any load into the Market Data table starts the full chain at once, any day: ranking, every gate, every check, publish. Trigger design to be proposed to the main trunk (Matt, Keenan and Trevor own the load side) (D-094)"
+  },
+  {
+   "id": "D-095",
+   "line": "For new-lead processing (D-091, the 36, load caps, load trigger, Load report) the New lead processing thread reports to and asks Ryan directly; the main trunk stays quiet on that topic and remains the only merger (D-060). Exception to D-061 for this topic only (D-095)"
   }
  ]
 }

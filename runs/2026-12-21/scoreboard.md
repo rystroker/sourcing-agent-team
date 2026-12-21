@@ -1,7 +1,7 @@
 # Sourcing Scoreboard — 2026-12-21            (previous: 2026-12-20)
 
 ## Blocked / flagged
-Monday 2026-12-21 unattended run. Headline unchanged from the last run: Capital Review this month 6 (last month 2), Project submissions 7 (Michael 3, Ben 4), Deals 1 (NovaCasa_BellaBrooke_RDU, now HOLD). No new logged activity since Friday 12-18 except Ben's email to Bridgetower on 12-19. Overdue Loop touches are not computed here: the Strategist fills that section from today's rough-state. Three biggest logging gaps: (1) Calls vs emails this month: Michael 11 calls against 97 emails, Ben 36 calls against 74 emails; Michael logged 0 outbound calls on 12-17 and 12-18 (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 19, Ben 21 of 33 (16 and 20 with no engaged_date; Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Deals with no company link are counted in D1/D2 but missing from the name lists D3/D4/D8, so per-rep names can undercount. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY); meeting outcome is blank for Michael. WSTART moved to 2026-10-26 today. Decision for Ryan: none.
+Monday 2026-12-21 mid-day data refresh (full re-pull). Headline unchanged from the last run: Capital Review this month 6 (last month 2), Project submissions 7 (Michael 3, Ben 4), Deals 1 (NovaCasa_BellaBrooke_RDU, now HOLD). No new outbound activity logged since Friday 12-18 except Ben's email to Bridgetower on 12-19; one new incoming reply today (12-21) on a Loop builder (ARM-R 19 to 20), Ben's. Overdue Loop touches are not computed here: the Strategist fills that section from today's rough-state. Three biggest logging gaps: (1) Calls vs emails this month: Michael 11 calls against 97 emails, Ben 36 calls against 74 emails; Michael logged 0 outbound calls on 12-17 and 12-18 (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 19, Ben 21 of 33 (16 and 20 with no engaged_date; Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Deals with no company link are counted in D1/D2 but missing from the name lists D3/D4/D8, so per-rep names can undercount. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY); meeting outcome is blank for Michael. WSTART moved to 2026-10-26 today. Decision for Ryan: none.
 
 **Data gaps found by the pull (generated):**
 - Michael Lipman: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
@@ -99,7 +99,7 @@ Unlogged-activity flags:
 | Rep | new builders week to date | trailing full week | replies WTD | trailing | Engaged WTD | trailing | Project submissions WTD | trailing |
 |---|---|---|---|---|---|---|---|---|
 | Michael Lipman | 0 | 8 | 0 | 5 | 0 | 5 | 0 | 2 |
-| Ben Conte | 0 | 3 | 0 | 53 | 0 | 4 | 0 | 2 |
+| Ben Conte | 0 | 3 | 1 | 53 | 0 | 4 | 0 | 2 |
 (Monday to today: 2026-12-21 to 2026-12-21; previous Monday to Sunday: 2026-12-14 to 2026-12-20. Same definitions as above.)
 
 ## Not logged / data gaps
@@ -176,7 +176,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-Mid-day data refresh (08:3x ET): D1/D2/D7, G1, G2, X2/X4/X5/X6, per-rep E1/E2/C1/M1 tails from 2026-12-16 and E3 weeks re-pulled live and compared with the raw files. Only change: E3 week of 12-21 went 0 to 1 for each rep (incoming email today, all companies, not a builder-reply count); every other row identical. Raw row counts match footers (builder-enforced). B/K/ARM files and pre-window sets not re-pulled (call and email counts per day unchanged). Capital Review December 6 and Project submissions December 7 re-run and match the screen.
+Mid-day data refresh (about 09:0x ET), every query re-pulled live: D1-D8, G1, G2, G2d, X1-X7, CB1 (property still absent), per-rep E1/E2/C1/C2/M1/K1/K2/C3 tails from 2026-12-14 (E3, C2 from week 12-07), ARM-E/C/R/M/D in full (63 ids, all of cadence-arms.csv covered), engagement RWh/MWf/EM, B1/B4 live footers (87/93/10/24 unchanged). Changes against the 08:38 build: ARM-R +1 reply dated 12-21 (company 39089794081, now 20 of 20) and Ben E2 12-21 +1; everything else identical (K1/K2 compared by row count, 56/32/7/18). Pre-window B2/B3/B5/V2/V5 not re-pulled (WSTART unchanged since this morning; B1/B4 footers equal the saved sets). Spot re-runs match the screen: Capital Review Dec 6, Project submissions Dec 7, LOI Issued Dec 1, Michael 12-14..12-18 sent emails 9/6/10/7/2, Ben 3/12/6/2/1. Raw row counts match footers (builder-enforced).
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-26.
@@ -207,10 +207,10 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-11-30 | 43 | 7 | 50 | 6 | 16 | 1 | 8 | 1 | 1 |
 | 2026-12-07 | 18 | 11 | 29 | 5 | 16 | 6 | 6 | 1 | 1 |
 | 2026-12-14 | 25 | 18 | 43 | 3 | 53 | 9 | 4 | 2 | 2 |
-| 2026-12-21 (to date) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-21 (to date) | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | **8-week average** | 27.8 | 4.5 | 32.2 | 5.4 | 21.4 | 3.9 | 3.4 | 1.1 | 1.0 |
 (Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 68, 12-21: 1 (E3); only those on sourcing-flagged companies count as replies.)
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 7 (D2).
 
-_Generated 2026-12-21T08:38:57-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-21T09:09:09-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._

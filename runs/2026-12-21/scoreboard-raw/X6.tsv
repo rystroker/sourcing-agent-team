@@ -1,4 +1,4 @@
 # query: X6 [pulled 2026-12-15 15:5x ET refresh]
-# footer: none [2026-12-18 mid-day data-refresh step 3: re-pulled live] [2026-12-18 17:4x ET refresh: re-pulled live, row set unchanged] [2026-12-20 Sunday run: re-pulled live, row set unchanged] [2026-12-21 Monday run: tail from 2026-12-16 re-pulled live, row set unchanged] [2026-12-21 data-refresh step 3: re-pulled live, row set unchanged]
+# footer: none [2026-12-18 mid-day data-refresh step 3: re-pulled live] [2026-12-18 17:4x ET refresh: re-pulled live, row set unchanged] [2026-12-20 Sunday run: re-pulled live, row set unchanged] [2026-12-21 Monday run: tail from 2026-12-16 re-pulled live, row set unchanged] [2026-12-21 data-refresh step 3: re-pulled live, row set unchanged] [2026-12-21 mid-day data-refresh: re-pulled live, values unchanged]
 Company owner [hubspot_owner_id]	(Count) Companies [count]
 Ben Conte (404745642)	1

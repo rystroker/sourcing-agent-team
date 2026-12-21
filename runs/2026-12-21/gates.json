@@ -1,83 +1,85 @@
 {
 "date": "2026-12-21",
-"built_at": "2026-12-21T13:39:34Z",
+"built_at": "2026-12-21T14:06:58Z",
 "rules_hash": "0b07ae6f4495",
 "mode": "live",
-"leads": 869,
+"leads": 871,
 "steps": {
 "held: timely": 536,
 "held: homebuilder": 140,
-"held: entity_named": 58,
+"held: entity_named": 60,
 "held: project": 48,
 "held: address": 37,
-"held: not_financed": 11,
 "held: allocated": 11,
+"waiting on homebuilder": 7,
 "your approval": 6,
+"held: not_financed": 6,
 "waiting on homebuilder, theirs": 5,
-"waiting on web check": 5,
 "waiting on theirs": 4,
-"waiting on homebuilder": 2,
+"waiting on contact": 4,
+"paid lookup": 3,
 "Needs HubSpot": 2,
-"waiting on contact": 2,
 "waiting on project, theirs": 1,
 "Pool": 1
 },
 "by_gate": {
 "entity_named": {
 "pass": 811,
-"held": 58
+"held": 60
 },
 "address": {
-"pass": 819,
+"pass": 821,
 "held": 50
 },
 "timely": {
 "pass": 323,
-"held": 546
+"held": 546,
+"flag": 2
 },
 "homebuilder": {
 "held": 266,
-"flag": 211,
-"pass": 392
+"flag": 203,
+"pass": 402
 },
 "project": {
 "pass": 626,
-"held": 231,
+"held": 233,
 "flag": 12
 },
 "not_financed": {
-"pass": 377,
+"pass": 382,
 "flag": 33,
-"held": 459
+"held": 456
 },
 "theirs": {
 "flag": 252,
-"pass": 614,
+"pass": 616,
 "held": 3
 },
 "contact_on_file": {
-"flag": 490,
+"flag": 492,
 "pass": 379
 },
 "paid_lookup": {
-"n/a": 868,
-"pass": 1
+"n/a": 867,
+"pass": 1,
+"wait": 3
 },
 "approval": {
-"n/a": 847,
+"n/a": 846,
 "pass": 5,
-"wait": 17
+"wait": 20
 },
 "hubspot": {
-"n/a": 864,
+"n/a": 866,
 "flag": 3,
 "pass": 2
 },
 "owner_set": {
-"n/a": 869
+"n/a": 871
 },
 "enrolled": {
-"n/a": 869
+"n/a": 871
 }
 },
 "diffs": {
@@ -41396,7 +41398,7 @@
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
 "timely": "no date on record",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -41416,7 +41418,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "held",
@@ -41552,7 +41554,7 @@
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
 "timely": "no date on record",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -41572,7 +41574,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "held",
@@ -41616,8 +41618,8 @@
 "id": "pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC",
 "builder": "HAT GROUP LLC",
 "project": "AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Dallas",
@@ -41629,8 +41631,7 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -41648,15 +41649,15 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
 "why": "10 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -41668,11 +41669,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -41768,7 +41769,7 @@
 "builder": "Shaddock Homes",
 "project": "Aster Park Phase 1B1 (Cmc)",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-03913",
 "metro": "Dallas",
@@ -41781,7 +41782,6 @@
 "prioritizer": "dropped: homes_mostly_permitted",
 "evidence": {
 "timely": "already building: 7 of 10 lots already permitted",
-"homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -41799,8 +41799,8 @@
 "why": "already building: 7 of 10 lots already permitted"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "pass",
@@ -41845,7 +41845,7 @@
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Aster Park Phase 2 (Cmc)",
 "step": "held: project",
-"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04352",
 "metro": "Dallas",
@@ -41857,7 +41857,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
 "project": "4 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -41876,8 +41875,8 @@
 "why": "in window: 2 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "held",
@@ -41921,8 +41920,8 @@
 "id": "pl:S-48085-04352|Shaddock Homes",
 "builder": "Shaddock Homes",
 "project": "Aster Park Phase 2 (Cmc)",
-"step": "waiting on web check",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04352",
 "metro": "Dallas",
@@ -41934,7 +41933,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -41951,8 +41949,8 @@
 "why": "in window: 2 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "pass",
@@ -41971,12 +41969,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "waits until every gate passes: homebuilder"
+"result": "wait",
+"why": "eligible: every gate passes, none on file"
 },
 "approval": {
-"result": "n/a",
-"why": "web check first"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -42071,8 +42069,8 @@
 "id": "pl:S-48121-02624|Grand Homes",
 "builder": "Grand Homes",
 "project": "Grand Oaks At Green Meadows Phase 1A",
-"step": "waiting on web check",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02624",
 "metro": "Dallas",
@@ -42084,7 +42082,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -42101,8 +42098,8 @@
 "why": "Lots bought, no plat date: lot purchase 2026-10-15 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "pass",
@@ -42121,12 +42118,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "waits until every gate passes: homebuilder"
+"result": "wait",
+"why": "eligible: every gate passes, none on file"
 },
 "approval": {
-"result": "n/a",
-"why": "web check first"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -42147,7 +42144,7 @@
 "builder": "Shaddock Homes",
 "project": "Grand Oaks At Green Meadows Phase 1A",
 "step": "held: project",
-"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02624",
 "metro": "Dallas",
@@ -42159,7 +42156,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
 "project": "2 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -42178,8 +42174,8 @@
 "why": "Lots bought, no plat date: lot purchase 2026-10-15 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "held",
@@ -42299,8 +42295,8 @@
 "id": "pl:land:hills-of-kingswood-6a|HILLS OF KINGSWOOD 6A LLC",
 "builder": "HILLS OF KINGSWOOD 6A LLC",
 "project": "HILLS OF KINGSWOOD 6A",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Dallas",
@@ -42312,8 +42308,7 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -42331,15 +42326,15 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
 "why": "31 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -42351,11 +42346,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -42529,8 +42524,8 @@
 "id": "pl:S-48085-04353|Grand Homes",
 "builder": "Grand Homes",
 "project": "Ridgeline Addition (Gcn)",
-"step": "waiting on web check",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04353",
 "metro": "Dallas",
@@ -42542,7 +42537,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -42559,8 +42553,8 @@
 "why": "in window: 30 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "pass",
@@ -42579,12 +42573,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "waits until every gate passes: homebuilder"
+"result": "wait",
+"why": "eligible: every gate passes, none on file"
 },
 "approval": {
-"result": "n/a",
-"why": "web check first"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -42676,8 +42670,8 @@
 "id": "pl:S-48085-04339|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Ten Mile Creek Phase 2 (Ccl)",
-"step": "waiting on web check",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04339",
 "metro": "Dallas",
@@ -42689,7 +42683,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -42706,8 +42699,8 @@
 "why": "in window: 26 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "pass",
@@ -42727,11 +42720,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: homebuilder"
+"why": "waits until every gate passes: "
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -42970,8 +42963,8 @@
 "id": "pl:S-48121-02416|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Tradition Central Phase 3B",
-"step": "waiting on web check",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02416",
 "metro": "Dallas",
@@ -42983,7 +42976,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -43000,8 +42992,8 @@
 "why": "in window: in the window, 89 days to typical first permit"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "pass",
@@ -43021,11 +43013,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: homebuilder"
+"why": "waits until every gate passes: "
 },
 "approval": {
 "result": "n/a",
-"why": "web check first"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -44046,7 +44038,7 @@
 "builder": "Shaddock Homes",
 "project": "Tavolo Park",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48439-02300",
 "metro": "Dallas",
@@ -44059,7 +44051,6 @@
 "prioritizer": "dropped: homes_mostly_permitted",
 "evidence": {
 "timely": "already building: 93 of 128 lots already permitted",
-"homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -44077,8 +44068,8 @@
 "why": "already building: 93 of 128 lots already permitted"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
 "result": "pass",
@@ -44199,8 +44190,8 @@
 "id": "pl:land:smokey-hill-estates-ph-1|J Veitch Construction",
 "builder": "J Veitch Construction",
 "project": "Smokey Hill Estates Ph 1",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44212,8 +44203,7 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -44231,15 +44221,15 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
 "why": "27 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -44251,11 +44241,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -44350,8 +44340,8 @@
 "id": "pl:land:stewart-estates-ph-2|Moody Built Homes",
 "builder": "Moody Built Homes",
 "project": "Stewart Estates Ph 2",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44363,8 +44353,7 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -44382,15 +44371,15 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
 "why": "6 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
 },
 "theirs": {
 "result": "pass",
@@ -44402,11 +44391,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -44658,8 +44647,8 @@
 "id": "pl:land:courtyards-at-summit-hill-ph-1|Epcon Communities franchisee (not identified)",
 "builder": "Epcon Communities franchisee (not identified)",
 "project": "Courtyards at Summit Hill Ph 1",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44671,8 +44660,7 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -44690,15 +44678,15 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
 "why": "55 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -44710,11 +44698,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -45024,6 +45012,164 @@
 "approval": {
 "result": "n/a",
 "why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:barton-creek-holden-hills-ph-1|",
+"builder": "",
+"project": "Barton Creek Holden Hills Ph 1",
+"step": "held: entity_named",
+"sig": "entity_namedx address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Austin",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Travis",
+"type": "Lead (filing)",
+"prioritizer": "",
+"evidence": {
+"entity_named": "no company named (returns when a lot deed records the buyer)",
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "held",
+"why": "no company named (returns when a lot deed records the buyer)"
+},
+"address": {
+"result": "pass",
+"why": "Bellissimo Ln / Tecoma Cir, Austin TX 78735"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at entity_named"
+},
+"approval": {
+"result": "n/a",
+"why": "held at entity_named"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:reserve-at-sherman-hills-ph-4a|",
+"builder": "",
+"project": "Reserve at Sherman Hills Ph 4A",
+"step": "held: entity_named",
+"sig": "entity_namedx address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Tampa",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Hernando",
+"type": "Lead (filing)",
+"prioritizer": "",
+"evidence": {
+"entity_named": "no company named (returns when a lot deed records the buyer)",
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "held",
+"why": "no company named (returns when a lot deed records the buyer)"
+},
+"address": {
+"result": "pass",
+"why": "Sherman Hills, Brooksville FL 34602"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at entity_named"
+},
+"approval": {
+"result": "n/a",
+"why": "held at entity_named"
 },
 "hubspot": {
 "result": "n/a",
@@ -48753,7 +48899,7 @@
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Tradition Phase 8A",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48121-02529",
 "metro": "Dallas",
@@ -48763,7 +48909,6 @@
 "approved_at": "",
 "evidence": {
 "timely": "call window: infill (infill: no filing in its window)",
-"homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -48781,8 +48926,8 @@
 "why": "call window: infill (infill: no filing in its window)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "on the master ranking (a mapped builder)"
 },
 "project": {
 "result": "pass",
@@ -51667,7 +51812,7 @@
 "company_id": "",
 "approved_at": "",
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -51686,7 +51831,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",

@@ -1,11 +1,11 @@
 {
  "notes": {
-  "blocked": "Monday 2026-12-21 unattended run. Headline unchanged from the last run: Capital Review this month 6 (last month 2), Project submissions 7 (Michael 3, Ben 4), Deals 1 (NovaCasa_BellaBrooke_RDU, now HOLD). No new logged activity since Friday 12-18 except Ben's email to Bridgetower on 12-19. Overdue Loop touches are not computed here: the Strategist fills that section from today's rough-state. Three biggest logging gaps: (1) Calls vs emails this month: Michael 11 calls against 97 emails, Ben 36 calls against 74 emails; Michael logged 0 outbound calls on 12-17 and 12-18 (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 19, Ben 21 of 33 (16 and 20 with no engaged_date; Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Deals with no company link are counted in D1/D2 but missing from the name lists D3/D4/D8, so per-rep names can undercount. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY); meeting outcome is blank for Michael. WSTART moved to 2026-10-26 today. Decision for Ryan: none.",
+  "blocked": "Monday 2026-12-21 mid-day data refresh (full re-pull). Headline unchanged from the last run: Capital Review this month 6 (last month 2), Project submissions 7 (Michael 3, Ben 4), Deals 1 (NovaCasa_BellaBrooke_RDU, now HOLD). No new outbound activity logged since Friday 12-18 except Ben's email to Bridgetower on 12-19; one new incoming reply today (12-21) on a Loop builder (ARM-R 19 to 20), Ben's. Overdue Loop touches are not computed here: the Strategist fills that section from today's rough-state. Three biggest logging gaps: (1) Calls vs emails this month: Michael 11 calls against 97 emails, Ben 36 calls against 74 emails; Michael logged 0 outbound calls on 12-17 and 12-18 (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 19, Ben 21 of 33 (16 and 20 with no engaged_date; Broadtail Homes has nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Deals with no company link are counted in D1/D2 but missing from the name lists D3/D4/D8, so per-rep names can undercount. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY); meeting outcome is blank for Michael. WSTART moved to 2026-10-26 today. Decision for Ryan: none.",
   "flags": [
    "Overdue touches (2+ business days): filled by the Strategist from today's rough-state (runs/2026-12-21/rough-loop-touches.csv); not computed by the Scoreboard."
   ],
   "gaps": [],
-  "check": "Mid-day data refresh (08:3x ET): D1/D2/D7, G1, G2, X2/X4/X5/X6, per-rep E1/E2/C1/M1 tails from 2026-12-16 and E3 weeks re-pulled live and compared with the raw files. Only change: E3 week of 12-21 went 0 to 1 for each rep (incoming email today, all companies, not a builder-reply count); every other row identical. Raw row counts match footers (builder-enforced). B/K/ARM files and pre-window sets not re-pulled (call and email counts per day unchanged). Capital Review December 6 and Project submissions December 7 re-run and match the screen."
+  "check": "Mid-day data refresh (about 09:0x ET), every query re-pulled live: D1-D8, G1, G2, G2d, X1-X7, CB1 (property still absent), per-rep E1/E2/C1/C2/M1/K1/K2/C3 tails from 2026-12-14 (E3, C2 from week 12-07), ARM-E/C/R/M/D in full (63 ids, all of cadence-arms.csv covered), engagement RWh/MWf/EM, B1/B4 live footers (87/93/10/24 unchanged). Changes against the 08:38 build: ARM-R +1 reply dated 12-21 (company 39089794081, now 20 of 20) and Ben E2 12-21 +1; everything else identical (K1/K2 compared by row count, 56/32/7/18). Pre-window B2/B3/B5/V2/V5 not re-pulled (WSTART unchanged since this morning; B1/B4 footers equal the saved sets). Spot re-runs match the screen: Capital Review Dec 6, Project submissions Dec 7, LOI Issued Dec 1, Michael 12-14..12-18 sent emails 9/6/10/7/2, Ben 3/12/6/2/1. Raw row counts match footers (builder-enforced)."
  },
  "queries": {
   "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]",
@@ -68,7 +68,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-21",
- "generated_at": "2026-12-21T08:38:57-05:00",
+ "generated_at": "2026-12-21T09:09:09-05:00",
  "previous_run": "2026-12-20",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -1640,13 +1640,13 @@
      "calls_texted": 0,
      "meetings": 0,
      "touches": 0,
-     "email_replies": 0,
+     "email_replies": 1,
      "call_replies_connected": 0,
      "new_builders": 0,
      "engaged_entered": 0,
      "submissions": 0,
      "capital_review": 0,
-     "replies": 0
+     "replies": 1
     },
     "trailing_week": {
      "emails_sent": 25,
@@ -1672,7 +1672,7 @@
      "calls_texted": null,
      "meetings": 15,
      "touches": 110,
-     "email_replies": 58,
+     "email_replies": 59,
      "call_replies_connected": null,
      "new_builders": 12,
      "engaged_entered": 18,
@@ -1868,10 +1868,10 @@
      "calls_texted": 0,
      "meetings": 0,
      "touches": 0,
-     "email_replies": 0,
+     "email_replies": 1,
      "call_replies_connected": 0,
      "new_builders": 0,
-     "replies": 0,
+     "replies": 1,
      "engaged_entered": 0,
      "submissions": 0,
      "capital_review": 0
@@ -2695,7 +2695,7 @@
      "Connected": 6
     },
     "emails_sent": 40,
-    "email_replies": 44,
+    "email_replies": 45,
     "sources": {
      "calls": "K2",
      "emails_sent": "E1",

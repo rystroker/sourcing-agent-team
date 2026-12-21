@@ -42,7 +42,7 @@
  "inputs_sha256": {
   "builder-history.csv": "d77634e751563ed35f9cf79902e86df194564ada652a68a2e3c17be9dc4ec555",
   "launch/engage-checks.json": "5fa843a089cc84a73a0cf9d22f909665558468854219e8a0eecfa54fc1f0d549",
-  "rough-activity-hubspot.csv": "543684405acfbd454778f340cc7f2caf16d29bb33a9de212cc5dd3d87cb1595c"
+  "rough-activity-hubspot.csv": "25bc276d64753427238a6b15eb40b13688ada6e5e3f239ee07ed315beb936c30"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-21)",
  "reps": {
