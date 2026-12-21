@@ -628,10 +628,11 @@ def self_test():
            and o4[0]["lead"]["properties"]["loop_track"] == "finished_lots" and "hubspot_owner_id" not in o4[0]["lead"]["properties"]]
     L5 = {**L4, "AO-B1-NL-1": {"status": "verified", "company_id": "900", "lead_id": "555", "owner_id": ""}}
     pk5 = {"Known Builder": {"builder": "Known Builder", "pick": "Ben", "released_at": "2026-12-14T10:00:00Z"}}
-    o5 = plan_ops("2026-12-14", L=L5, cl={}, look=look, pk=pk5, board=board, paid=[], owners={"ben": "404745642"}, bids={}, loaded=lp[:1])
+    # pool={}: without it the planner reads the real run's pending rows for that date, and two real companies made this fail
+    o5 = plan_ops("2026-12-14", L=L5, cl={}, look=look, pk=pk5, board=board, paid=[], owners={"ben": "404745642"}, bids={}, loaded=lp[:1], pool={})
     ok += [[(o["op"], o.get("lead_id"), o.get("owner_id")) for o in o5 if o["status"] == "ready"] == [("set_lead_owner", "555", "404745642")],
            not [o for o in plan_ops("2026-12-14", L={**L5, "AO-B1-NL-1|owner": {"status": "verified"}}, cl={}, look=look, pk=pk5, board=board,
-                                    paid=[], owners={"ben": "404745642"}, bids={}, loaded=lp[:1]) if o["status"] == "ready"]]
+                                    paid=[], owners={"ben": "404745642"}, bids={}, loaded=lp[:1], pool={}) if o["status"] == "ready"]]
     # 2026-12-14 (LEMA): a key whose newest row is an owner change is still in HubSpot: never created again
     L6 = {**L4, "AO-B1-NL-1": {"status": "owner_set", "company_id": "900", "lead_id": "", "owner_id": ""}}
     ok += [not [o for o in plan_ops("2026-12-14", L=L6, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lp[:1])
