@@ -724,6 +724,18 @@ def check_leads(run, root):
     return LD.views_agree(os.path.basename(run.rstrip("/")), run)
 
 
+def check_coverage(run, root):
+    """D-091 rule 5 (Ryan, 2026-12-21: "each and every one of them processed and run through all gates"): every row of the
+    gate run is ready, held with a reason, waiting on a named owner, or listed here because a check never ran; and every
+    record of the newest Market Data load has a gate row or a labeled drop (scripts/coverage.py). A warning, never a stop
+    of the publish (reference/publish-blockers.json level "lead"); the alert ladder reads runs/<d>/coverage.json."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import coverage as CV
+    if not os.path.exists(os.path.join(run, "gates.json")):
+        return []   # a run before the gate engine (2026-12-15) has no gate run to count
+    return CV.findings(os.path.basename(run.rstrip("/")), root, run)
+
+
 def check_pulls(run, root):
     """Systems plan step 4 (Ryan, 2026-12-09: "Pulls are scripts with schemas; nothing typed by hand"): every pulled file in
     the run matches its schema in schemas/pulls/, and a pull that was planned (raw/<pull>/plan.json) was built."""
@@ -1529,7 +1541,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("one_door", "One door: every Rough slot and callable Pool row comes through the gate engine (pool.json)", check_one_door),
           ("one_resolver", "One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry", check_one_resolver),
           ("ledger_table", "Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger", check_ledger_table),
-          ("views_agree", "Ledger views: every view's totals equal the Project Ledger's (D-067)", check_views_agree)]
+          ("views_agree", "Ledger views: every view's totals equal the Project Ledger's (D-067)", check_views_agree),
+          ("coverage", "Coverage: every lead that passes the free gates has every check run, or a named reason (D-091)", check_coverage)]
 
 
 def run_checks(run, root, only=None):
@@ -1720,6 +1733,11 @@ def self_test():
     NT_HOME["path"] = _nt
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}
     _x = json.load(open(_lh)); next(iter(_x["companies"].values()))["deals"] = ""; json.dump(_x, open(_lh, "w"))   # plant: a hand-typed value
+    _gp = os.path.join(tmp, "gates.json")   # plant: a lead through the free gates whose loan screen never ran (2026-12-21: 16 of them)
+    _gj = json.load(open(_gp)) if os.path.exists(_gp) else {"rows": []}
+    _gj["rows"].append({"id": "planted:unrun", "builder": "Planted Builder", "project": "Planted", "step": "held: not_financed",
+                        "gates": {"not_financed": {"result": "held", "why": "loan screen not run (held until screened)"}}})
+    json.dump(_gj, open(_gp, "w"))
     json.dump({"leads": [{"id": "planted", "builder": "Planted Builder", "stage": "Pool", "unlock": None, "was": {},   # plant: a Pool lead
                           "gates": {"timely": {"result": "fail", "why": "already building"}}}]},                      # with a failed gate
                                                                                                                           # and no web_presence

@@ -53,6 +53,11 @@
    "level": "lead",
    "what": "check_run views_agree (D-067): a view's totals differ from the Project Ledger's; listed as a warning, never a stop (run funnel.py --sync, then pool.py and the pages)",
    "refresh": false
+  },
+  "coverage": {
+   "level": "lead",
+   "what": "check_run coverage (D-091): a lead that passed the free gates has a check that never ran, or a loaded record has no gate row; listed as a warning with the check and its owner, never a stop of the publish (the alert ladder reads runs/<d>/coverage.json)",
+   "refresh": false
   }
  },
  "_refresh_mode": "Ryan, 2026-12-16 ('yes, execute all five changes'; cc as the systems engineer): the Data refresh runs its own short list. With refresh_today.py --mode refresh, only items marked refresh: true and the check_run keys in refresh_blocks can stop it; they cover the 3 dangers: bad data, a contact leak, overwriting someone's work. Every other finding is a warning for the morning run.",
