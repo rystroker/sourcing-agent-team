@@ -463,6 +463,33 @@ ED = importlib.util.module_from_spec(_spe); _spe.loader.exec_module(ED)
 _W = (json.load(open(os.path.join(ROOT, "rules", "workers.json"), encoding="utf-8")).get("outreach_prep") or {})
 DRAFTS_ON = not _W.get("paused") and "call_sheet_drafts" in (_W.get("scope") or [])
 _ED_OVER = ED.overrides(os.path.join(ROOT, "runs", RUN_DATE.isoformat())) if DRAFTS_ON else {}
+def _prior_entry(tag, builder, entered, history, days=14):
+    """The rep's previous time with this builder when it ended within `days` before this entry: {entered, left_on, why,
+    attempts: [{date, kind, outcome}]} from the logged HubSpot history between the two; None otherwise."""
+    if not (_st and entered):
+        return None
+    rep_ = (_st.get("reps") or {}).get(tag) or {}
+    k = WR.F.bkey(builder)
+    best = None
+    for lst in ("exited", "removed"):
+        for s in rep_.get(lst) or []:
+            left = str(s.get("left_on") or s.get("removed_on") or "")[:10]
+            if WR.F.bkey(s.get("builder") or "") != k or not left or left > entered:
+                continue
+            try:
+                gap = (_dt.date.fromisoformat(entered) - _dt.date.fromisoformat(left)).days
+            except ValueError:
+                continue
+            if gap <= days and (not best or left > best["left_on"]):
+                best = {"entered": str(s.get("entered") or "")[:10], "left_on": left,
+                        "why": s.get("reason") or s.get("why") or ("removed" if lst == "removed" else "")}
+    if not best:
+        return None
+    best["attempts"] = [{"date": h["date"][:10], "kind": h["kind"], "outcome": h.get("outcome") or ""}
+                        for h in history if h.get("direction") == "out" and best["entered"] <= h["date"][:10] <= best["left_on"]]
+    return best if best["attempts"] else None
+
+
 def _draft(card, first):
     return ED.for_card(card, first, RUN_DATE, _ED_OVER) if DRAFTS_ON else None
 SHARED = {}  # rep key -> (name, cards written about the rep by name), for the one shared page
@@ -602,6 +629,10 @@ for rep, hand in HANDS.items():
         if c.get("lock"):
             sc["lock"] = True
         sc["entered"] = _slot.get("entered", "")
+        # Mike, 2026-12-21 (Baker Residential): "I made outreach and called ... it's not coming through". A builder dealt
+        # again to the same rep within 14 days of leaving starts a new Loop at 0 touches; the card names the attempts from
+        # that earlier time in the list, so the rep sees them and the suggested email continues from them.
+        sc["prior"] = _prior_entry(first.lower(), n, sc["entered"], sc.get("history") or [])
         sc["loop"] = RK.loop_status(_slot, RUN_DATE) if _slot else {"group": "later", "days_late": 0, "next_label": "", "next_due": ""}
         sc["rank"] = RK.rank_of(_slot or n, _MR_NAME, _MR_KEY)
         if arm == "mine":
