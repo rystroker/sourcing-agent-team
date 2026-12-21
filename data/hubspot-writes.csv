@@ -160,3 +160,8 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-18T14:57:08Z,AO-B2ba4b4ae-S-37135-00029,GARMAN HOMES LLC,created,19100250774,,,,create_lead,,616092504917
 2026-12-18T14:57:17Z,AO-Bccf5a504-S-48491-00134,GFO Home,verified,42424830531,,,"read back: properties match, company 42424830531 associated, no contact association (plan had no contact id); owner came back 81820750 (Mike, the company owner): set by HubSpot, not written by this run",create_lead,,616092507145
 2026-12-18T14:57:17Z,AO-B2ba4b4ae-S-37135-00029,GARMAN HOMES LLC,verified,19100250774,,,"read back: properties match (filing_date blank, est. in filing_to_mention, D-075), company 19100250774 associated, no contact association (plan had no contact id); owner blank",create_lead,,616092504917
+2026-12-21T15:21:58Z,AO-Bb3db7a5f-NL-32216ABF,MTY Builders,intent,19797255012,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
+2026-12-21T15:21:58Z,AO-Bc5c34399-S-13015-00006,KM Homes,intent,29263974914,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
+2026-12-21T15:21:58Z,AO-B6e2d3767-S-48121-02620,First Texas Homes,intent,25816061981,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
+2026-12-21T15:21:59Z,AO-B6e2d3767-S-48085-04278,First Texas Homes,intent,25816061981,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
+2026-12-21T15:21:59Z,AO-B6e2d3767-S-48085-04246,First Texas Homes,intent,25816061981,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
