@@ -9,7 +9,7 @@ The button saves a doc in Ryan's private app db (https://claude.ai/artifact/Gb9r
 `loan_requests`: `kind: "release"`, `status: "requested"`, `ids` (approved lead ids), `at`; then it fires the on-demand
 task "Radar release" with the doc id. The morning run (daily SKILL, "Radar approvals") runs this same runbook first for any
 doc still `requested`, or `running` for more than 60 minutes. Call sheets do not change here: they change only in the
-morning run. This run never publishes either app (D-014): the Radar reads each doc's result lines live. It publishes no lead-status
+morning run. This run never publishes either app itself (D-014); it fires the Data refresh at the end (D-096), which does. It publishes no lead-status
 page either: the next run that publishes the apps (Data refresh, Pick release, morning run) rebuilds and publishes Lead gates
 from the ledger (D-074, `reference/lead-status-pages.json`).
 
@@ -113,3 +113,10 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
 --job "release:<doc id>" --status done|blocked --result "<the doc's result line>"`; make its `writes` (pinned). If it names a next job, do what
 its `say` line prints (`fire_trigger` with that text, or `send_message` the main trunk for a merge). A run left holding
 the lock blocks every other run for 60 minutes.
+
+## Then: refresh the apps (Ryan, 2026-12-21, "that needs to be run now"; D-096)
+If this release put at least one lead in the Allocation Pool or changed any lead's Radar group, and no Data refresh is
+`running` in the GTM `data_refreshes` collection: `fire_trigger` the Data refresh (`trig_01AbJ6UQjejX8V39C2uUwanK`) with the
+text "After release <doc id>: <the doc's result line>. Rebuild so the Allocation Pool and Radar show it." A release is not
+finished for Ryan until the Pool he looks at shows it. If `fire_trigger` is refused, `send_message` the main trunk the same
+line (it fires the refresh).
