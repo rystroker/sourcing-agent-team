@@ -1721,6 +1721,7 @@ def main():
     # personal-domain emails waits in "Priority NEEDS REVIEW" (Ryan picks to release it); every hold is logged for the
     # Dec 18 review. A builder with no lookup yet keeps its group and is queued (runs/<d>/web-lookup-queue.csv).
     _WL = _F.web_lookups()
+    _BFLAGS = _F.builder_flags(RUN)
     _wp = os.path.join(ROOT, "data", "hubspot-writes.csv")
     _OURS = {r["company_id"] for r in (_c2.DictReader(open(_wp, encoding="utf-8")) if os.path.exists(_wp) else [])
              if r.get("company_id") and (r.get("op") in ("create_company", "") ) and r.get("status") in ("created", "verified")}
@@ -1738,6 +1739,10 @@ def main():
         c["web"], c["web_email"], c["web_src"], c["web_url"] = _v, _em, _src, _url
         _F.mark_personal_emails(c.get("contacts"), _em)
         c["entity_flag"] = _F.entity_name_flag(_wb)
+        # Short-term flagged pass (Ryan, 2026-12-21): a builder the gate engine passed at the homebuilder gate with a flag
+        # (facts.builder_flags, the one home) is not moved to Needs review here; the rep card carries the flag instead.
+        if _hold and _F.bkey(_wb) in _BFLAGS:
+            _hold = False
         if str(c.get("group_label", "")).startswith("Priority") and not c.get("kept") and _hold:
             c["band"], c["group_label"] = 1.7, BANDS[1.7]
             c["web_held"] = True

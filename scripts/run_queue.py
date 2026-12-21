@@ -14,7 +14,9 @@ runs can never both take the lock. Design and doc shapes: reference/run-queue.md
 import argparse, datetime, glob, json, os, sys
 
 STALE_MIN = 60     # a lock held this long is dead (same as the three runbooks' 60 minutes)
-LATE_MIN = 30      # health: a running job or a queued job older than this is an alert
+LATE_MIN = 30      # health: a lock held this long is an alert
+QUEUED_MIN = 15    # health: a queued job older than this is an alert (2026-12-21: a paid-lookup release sat queued 71 minutes
+# because the merge that held the lock ended without firing it; nothing else re-runs a queued job)
 ORDER = {"daily": 0, "merge": 1, "release": 2, "pick": 3, "refresh": 4, "format": 5}   # next when several wait: the morning run first,
 # refresh then format last (a Format publish after a refresh publishes only what is still new; D-077, 2026-12-18)
 
@@ -84,8 +86,9 @@ def finish(docs, job, status, result, now):
     if nxt:
         kind, text = docs[nxt][0].get("kind"), docs[nxt][0].get("fired_by") or f"Queue job {nxt}"
         trig = (targets().get("triggers") or {}).get(kind, "")
-        out.update(next_kind=kind, trigger=trig, text=text,
-                   say=(f"fire_trigger {trig} with text: {text}" if trig else
+        out.update(next_kind=kind, trigger=trig, text=text, must_fire=True,
+                   say="REQUIRED before you end (every releaser, the main trunk's merges included): " +
+                       (f"fire_trigger {trig} with text: {text}" if trig else
                         f"send_message the main trunk: merge window open ({text})" if kind == "merge" else
                         f"send_message the main trunk: fire the {kind} task (no trigger id in reference/run-queue.json yet) with text: {text}"))
     return out
@@ -108,8 +111,12 @@ def health(docs, now):
     for k, (v, _) in docs.items():
         if k == "lock":
             continue
-        if v.get("status") == "queued" and age(v.get("requested_at"), now) >= LATE_MIN:
-            out.append(f"{k} ({v.get('kind')}) queued {int(age(v.get('requested_at'), now))} min")
+        if v.get("status") == "queued" and age(v.get("requested_at"), now) >= QUEUED_MIN:
+            trig = (targets().get("triggers") or {}).get(v.get("kind"), "")
+            free = not lock.get("holder")
+            out.append(f"{k} ({v.get('kind')}) queued {int(age(v.get('requested_at'), now))} min"
+                       + (f"; the lock is free, so nothing will start it: fire_trigger {trig} with text: {v.get('fired_by') or 'Queue job ' + k}"
+                          if free and trig else "; the lock is free, so nothing will start it: the main trunk fires it" if free else ""))
         if v.get("status") == "blocked" and (v.get("done_at") or v.get("since") or "")[:10] == iso(now)[:10]:
             out.append(f"{k} ({v.get('kind')}) blocked: {v.get('result', '')[:120]}")
     return {"do": "ALERT" if out else "OK", "alerts": out}
@@ -141,6 +148,12 @@ def test():
     f3 = finish(dict(held, j7=({"kind": "format", "status": "queued", "requested_at": t(1), "fired_by": "Format publish — fired by trunk"}, 1),
                      j8=({"kind": "refresh", "status": "queued", "requested_at": t(0)}, 1)), "j1", "done", "", now)
     ok.append(f3["next"] == "j8")                                                     # a queued refresh goes before a format
+    ok.append(f2.get("must_fire") is True and f2["say"].startswith("REQUIRED before you end"))   # the releaser is told to fire it
+    # 2026-12-21: a release queued behind a merge that ended without firing it sat 71 minutes; alert at 15, name the fix
+    stuck = {"lock": ({"holder": "", "kind": "", "since": t(60)}, 5), "j9": ({"kind": "release", "status": "queued", "requested_at": t(20), "fired_by": "Release doc r9"}, 1)}
+    h = health(stuck, now)
+    ok.append(h["do"] == "ALERT" and "queued 20 min" in h["alerts"][0] and "the lock is free" in h["alerts"][0] and "Release doc r9" in h["alerts"][0])
+    ok.append(health({"lock": ({"holder": "", "since": t(60)}, 5), "j9": ({"kind": "release", "status": "queued", "requested_at": t(10)}, 1)}, now)["do"] == "OK")
     print(f"run_queue self-test: {sum(ok)} of {len(ok)} passed")
     return 0 if all(ok) else 1
 

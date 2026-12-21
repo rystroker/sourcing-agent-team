@@ -24,7 +24,10 @@ health run (scheduled) ──► run_queue.py --health ──► OK, or one aler
    --start --kind <kind> --key <ids> --job <doc id>`; make exactly the `writes` it prints, pinned. A refused pinned write
    = another run won: list again and repeat once.
 2. At the end, list again and `--finish --job <id> --status done|blocked --result "<final line>"`; make the writes; if it
-   names a next job, `fire_trigger` that job's task with text `Queue job <id>`.
+   names a next job, `fire_trigger` that job's task with text `Queue job <id>`. **This is required of every releaser, the
+   main trunk's merges included** (`--finish` prints "REQUIRED before you end"): nothing else starts a queued job. On
+   2026-12-21 a paid-lookup release queued behind a merge sat 71 minutes because the merge ended without firing it. The
+   health run alerts on a job queued 15+ minutes and, when the lock is free, names the `fire_trigger` to run.
 
 **Chunks** (B, building directly; nothing live changes until chunk 2 merges)
 | # | What | Status |

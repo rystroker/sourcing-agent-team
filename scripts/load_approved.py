@@ -293,6 +293,7 @@ def main():
     gp_ = os.path.join(ROOT, "runs", a.date, "gates.json")
     ENGINE = {g["id"]: g for g in json.load(open(gp_, encoding="utf-8")).get("rows", [])} \
         if LT.P["intake"].get("gate_engine", {}).get("mode") == "live" and os.path.exists(gp_) else {}
+    BFLAGS = LT.F.builder_flags(a.date)
     for i, c in sorted(calls.items()):
         if c.get("decision") != "Approve" or i.startswith(("cl:", "pl:")):
             continue   # cl:/pl: a Projects & land project approved on the Radar: already on the board; its Lead comes from hubspot_sync
@@ -302,6 +303,10 @@ def main():
                 "loan": result or "Not run", "lender": res.get("lender", ""), "checked_on": res.get("checked_on", "")}
         wg = LT.F.web_gate(t.get("builder", ""), t.get("hubspot_id") or None, a.date, override=c.get("override") == "web") \
             if t and LT.F.web_gated(c.get("at")) else ("pass", "", "")
+        # Short-term flagged pass (Ryan, 2026-12-21): a lead the gate engine passed at the homebuilder gate with a flag
+        # (facts.builder_flags, the one home) is not held again here for the same missing website
+        if t and wg[0] in ("hold", "wait") and LT.F.bkey(t.get("builder", "")) in BFLAGS:
+            wg = ("pass", "builder not confirmed: passed with a flag for the rep", "")
         line["web"] = wg[0]
         if not (t and lead):
             line.update(where="Radar", why="lead not on Keenan's tabs any more: not loaded")

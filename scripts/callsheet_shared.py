@@ -17,7 +17,7 @@ What the page does that the per-rep sheet does not:
 - opens on the viewer's own list when the viewer is a rep (the `user` capability)
 Publish with capabilities {"mcp": {"servers": [{"server": "HubSpot", "tools": ["search_crm_objects", "manage_crm_objects"]}]},
 "db": {}, "dictation": {}, "user": {"scopes": ["profile"]}} (manage_crm_objects: the rep logs a call, as the rep, Ryan 2026-12-11); a republish that omits `capabilities` keeps them."""
-import base64, datetime, json, os, sys
+import base64, datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -629,6 +629,10 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 /* Bad lead (Ryan, 2026-12-18): the rep sends a builder back to Ryan with one reason. Saved as kind "bad_lead" in
    engage_checks (scripts/rep_inputs.py). Ryan's "a": the next morning run takes it out of the rep's Rough and the slot
    refills (scripts/bad_leads.py); Ryan reviews it on the GTM tab. Undo marks the row undone; nothing is deleted. Nothing goes to HubSpot. */
+/* Ryan, 2026-12-21: a builder passed without proof it builds homes says so above the Call button, with the one thing to do
+   (build_check; no card data, nothing shown) */
+function buildNote(r){const b=r&&r.build_check;if(!b)return "";
+return `<div class="k-hl" role="note" style="margin:0 0 12px;border-left:4px solid var(--k-warn);background:var(--k-warn-soft)"><div><b>Confirm they build homes.</b> ${e(b.missing)} ${e(b.records)} Not a builder? Press "Bad lead", then "Not a builder".</div></div>`}
 /* Mike, 2026-12-21 (Baker Residential): a builder dealt to you again within 14 days of leaving restarts the Loop at 0;
    this line names your attempts from the time before, so the card never looks like nothing was done */
 function priorNote(r){const p=r&&r.prior;if(!p||!(p.attempts||[]).length)return "";
@@ -819,7 +823,7 @@ def _swaps(logo_uri):
          'function file(){if(!D.length){document.getElementById("file").innerHTML="<p>No builders in this Rough today.</p>";return}const r=D[cur],c=r.contacts;'),
         ("draw();\n</script>", BOOT + "draw();\n</script>"),
         ('const BH=Kit.bh(r,{rank:cur+1,rep:typeof rep!=="undefined"?rep:""});', 'const BH=Kit.bh(r,{rank:cur+1,rep:typeof rep!=="undefined"?rep:"",pre:typeof badBtn==="function"?badBtn(r):""});'),
-        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof badBox===\"function\"?badBox(r):\"\"}${typeof priorNote===\"function\"?priorNote(r):\"\"}${typeof callBar===\"function\"?callBar(r):\"\"}${typeof draftBox===\"function\"?draftBox(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
+        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof badBox===\"function\"?badBox(r):\"\"}${typeof buildNote===\"function\"?buildNote(r):\"\"}${typeof priorNote===\"function\"?priorNote(r):\"\"}${typeof callBar===\"function\"?callBar(r):\"\"}${typeof draftBox===\"function\"?draftBox(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
         ('<article class="file" id="file" aria-live="polite"></article></div>',
          '<div class="rcol"><section id="sum" aria-label="The Rough"></section>'
          '<article class="file" id="file" aria-live="polite"></article></div></div>'),
@@ -832,6 +836,25 @@ def _swaps(logo_uri):
 # the Quick check's stage list lives in the rules (Ryan, 2026-12-11, leads call: "Add an 'already completed' stage option";
 # systems-engineer plan: one stage list, read by every page)
 NEWJS = NEWJS.replace("__STAGES__", json.dumps(json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["quick_check"]["stages"]))
+
+
+def build_check(flag):
+    """The rep's words for a facts.builder_flags entry (Ryan, 2026-12-21: "a flag to the reps what's missing"):
+    {"missing": sentence, "records": sentence}. No loan counts on a rep's card or brief, no internal words."""
+    missing = ("We found no website." if flag["missing"] == "no website found"
+               else "We have not confirmed they are a homebuilder.")
+    seen, research = [], ""
+    for part in flag["evidence"].split("; "):
+        if part.startswith("research reads it as a "):
+            research = f"Our research reads them as a {part[23:]}."
+        for bit in part.partition("county records: ")[2].split(", "):
+            m = re.match(r"(\d+) (home sales|lot takedowns)( \(match unsure\))?$", bit)
+            if m:
+                n, what = int(m.group(1)), m.group(2)
+                seen.append(f"{n} {what[:-1] if n == 1 else what}" + (" (may be another company)" if m.group(3) else ""))
+    records = (f"County records show {' and '.join(seen)}." if seen
+               else "County records show building activity." if "county records: " in flag["evidence"] else "")
+    return {"missing": missing, "records": " ".join(x for x in (records, research) if x)}
 
 
 def built_label(now=None):

@@ -13,7 +13,9 @@ Sourcing app https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz.
 
 ## 2. The run queue
 `ArtifactData list` GTM `run_queue` with `out_dir`; `python3 -I scripts/run_queue.py --dir <out_dir>/run_queue --health`.
-ALERT lines: a lock held 30+ minutes, a job queued 30+ minutes, a job blocked today.
+ALERT lines: a lock held 30+ minutes, a job queued 15+ minutes, a job blocked today. A queued job with the lock free will
+never start by itself (2026-12-21: a paid-lookup release sat queued 71 minutes): the alert line names the `fire_trigger`
+to run; fire it in this check and say so in the report.
 
 ## 3. Runs and publishes
 - `ArtifactData list` GTM `data_refreshes`: today's docs. Alert on a `blocked` doc newer than the last `done`, or (8 AM to
