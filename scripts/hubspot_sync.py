@@ -345,6 +345,12 @@ def loaded_projects(date):
         if sheet is None:
             import gates as G
             sheet = {((s.get("site_code") or "").strip(), (s.get("builder") or "").strip()): s for s in G.sheet_rows(date)}
+            # a Call List project (cl:) comes from the snapshot's projects.csv, which the consolidated list does not always
+            # carry (Stonemanor, S-48201-00509, 2026-12-21: approved, no Lead planned). Same snapshot, same columns.
+            ps = sorted(x for x in glob.glob(os.path.join(ROOT, "data", "sheet-*", "projects.csv")) if os.path.basename(os.path.dirname(x))[6:] <= date)
+            if ps:
+                for s_ in csv.DictReader(open(ps[-1], encoding="utf-8")):
+                    sheet.setdefault(((s_.get("site_code") or "").strip(), (s_.get("builder") or "").strip()), s_)
             plat_on = F.plat_dates()
         # the Explorer's "stage" for a Projects & land row is its type ("Project (subdivided)") and its "filed" is blank (or,
         # for a call-list row, entered_stage_on, which can be a lot deed): read stage and filing date from Keenan's row
