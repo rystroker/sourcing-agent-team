@@ -48,3 +48,5 @@ Update: 2026-12-21 final data-refresh (09:46 ET build; requested, not committed)
 Update: 2026-12-21 second mid-day refresh (10:02 ET build; requested, not committed). All globals/X/CB1, tails from 12-14, B1/B4 footers, ARM (63 ids), engagement re-pulled live; compared by script. Only change: E3 Michael week 12-21 incoming 2 to 3. Hand-typing ids risks typos (Sylvan Road id): always diff typed rows against the existing file before writing.
 
 Update: 2026-12-21 third mid-day refresh (10:29 ET build; requested, not committed). Globals/X, tails from 12-14, B1/B4 footers, K2, EM, RW/MW re-pulled live. Changes: E3 Ben wk 12-21 2 to 4; RWh +2 rows 12-21 (company 9127659191). K1, ARM, CB1, B2/B3/B5 not re-pulled.
+
+Update: 2026-12-21 fourth refresh (10:58 ET build; requested data-refresh step 3, not committed). Globals/X1-X6, tails (E/C/M from 12-17, K from 12-14), B footers, ARM, engagement re-pulled live. Changes: Ben E2 12-21 1 to 3, E3 wk 12-21 4 to 5. A grouped RW query can return a stale short result (37 instead of 39) right after new replies are logged: re-run a narrow window to confirm before overwriting a file. X7/CB1/B2/B3/B5 not re-pulled.
