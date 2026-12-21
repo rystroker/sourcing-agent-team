@@ -4886,8 +4886,8 @@
 "Keenan"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Needs email",
+"placed_why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -9469,7 +9469,7 @@
 "loaded_on": "2026-11-16",
 "checks": [],
 "suggest": "Verify",
-"loan": "NO ADDRESS",
+"loan": "UNCLEAR",
 "loan_note": "checked 2026-12-09",
 "loan_detail": "Elementix, checked 2026-12-09: address given but did not match in Elementix (no recorded documents at it), no lat/long: no site-level check possible",
 "lots_source": "Keenan's sheet",
@@ -9483,8 +9483,8 @@
 "HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check UNCLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",

@@ -1,6 +1,6 @@
 {
 "date": "2026-12-21",
-"built_at": "2026-12-21T15:02:24Z",
+"built_at": "2026-12-21T15:23:49Z",
 "rules_hash": "0b07ae6f4495",
 "mode": "live",
 "leads": 871,
@@ -11,15 +11,14 @@
 "held: project": 48,
 "held: address": 37,
 "held: allocated": 12,
-"your approval": 10,
 "waiting on homebuilder": 8,
+"Needs HubSpot": 7,
+"Pool": 6,
 "waiting on homebuilder, theirs": 5,
 "waiting on theirs": 4,
 "waiting on contact": 4,
-"paid lookup": 3,
-"Needs HubSpot": 2,
-"waiting on project, theirs": 1,
-"Pool": 1
+"Needs contact": 3,
+"waiting on project, theirs": 1
 },
 "by_gate": {
 "entity_named": {
@@ -51,8 +50,8 @@
 "held": 441
 },
 "theirs": {
-"flag": 252,
-"pass": 616,
+"flag": 251,
+"pass": 617,
 "held": 3
 },
 "contact_on_file": {
@@ -62,17 +61,17 @@
 "paid_lookup": {
 "n/a": 867,
 "pass": 1,
-"wait": 3
+"flag": 3
 },
 "approval": {
-"n/a": 841,
-"pass": 5,
-"wait": 25
+"n/a": 844,
+"pass": 15,
+"wait": 12
 },
 "hubspot": {
-"n/a": 866,
-"flag": 3,
-"pass": 2
+"n/a": 856,
+"flag": 8,
+"pass": 7
 },
 "owner_set": {
 "n/a": 871
@@ -2398,7 +2397,7 @@
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: near 7532 CAIRNESFORD WAY, Wake County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2428,7 +2427,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: near 7532 CAIRNESFORD WAY, Wake County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4496,7 +4495,7 @@
 "step": "waiting on theirs",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: near 1427 MOONSTONE DR MATTHEWS, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4526,7 +4525,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: near 1427 MOONSTONE DR MATTHEWS, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5715,10 +5714,11 @@
 "id": "pi:1674966",
 "builder": "Plattner Custom Builders",
 "project": "Giordano",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"theirs": "address check not run yet"
+"theirs": "address check not run yet",
+"hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
 "entity_named": {
@@ -5758,12 +5758,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -5775,7 +5775,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-21T15:16:14.502Z"
 },
 {
 "id": "pi_raleigh:24070961",
@@ -5918,7 +5918,7 @@
 "step": "Needs HubSpot",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"hubspot": "Needs HubSpot: not read back yet"
+"hubspot": "Needs HubSpot: company, contact, lead"
 },
 "gates": {
 "entity_named": {
@@ -5963,7 +5963,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"why": "Needs HubSpot: company, contact, lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -6186,11 +6186,10 @@
 "builder": "ONE 27 HOMES / RiverWILD (site builders)",
 "project": "Deals On Wheels Incorporated",
 "step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ addressx timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6219,8 +6218,8 @@
 "why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -11068,8 +11067,8 @@
 "id": "pi:10009978",
 "builder": "MTY Builders",
 "project": "Aurora Fields",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "evidence": {
 "theirs": "address check not run yet"
 },
@@ -11111,12 +11110,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -11128,7 +11127,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-21T15:16:10.424Z"
 },
 {
 "id": "pi_raleigh:508159",
@@ -34627,6 +34626,81 @@
 }
 },
 {
+"id": "pl:S-48201-01518|MTY Builders",
+"builder": "MTY Builders",
+"project": "Paul Quinn Crossing",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "S-48201-01518",
+"metro": "Houston",
+"lots": 6,
+"rank": "",
+"company_id": "19797255012",
+"approved_at": "",
+"county": "Harris",
+"type": "Project (subdivided)",
+"prioritizer": "candidate",
+"evidence": {
+"timely": "plat 63 months old, nothing started",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: MTY Builders"
+},
+"address": {
+"result": "pass",
+"why": "778 PAUL QUINN ST A, HOUSTON, TX 77091"
+},
+"timely": {
+"result": "held",
+"why": "plat 63 months old, nothing started"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "6 lots"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
 "id": "pl:S-48339-00377|First America Homes",
 "builder": "First America Homes",
 "project": "Pine Rock Estates",
@@ -41919,8 +41993,8 @@
 "id": "pl:S-48085-04352|Shaddock Homes",
 "builder": "Shaddock Homes",
 "project": "Aster Park Phase 2 (Cmc)",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04352",
 "metro": "Dallas",
@@ -41932,7 +42006,8 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"paid_lookup": "lookup done: no_officer"
 },
 "gates": {
 "entity_named": {
@@ -41968,12 +42043,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "flag",
+"why": "lookup done: no_officer"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "needs contact: the paid lookup found none (no_officer)"
 },
 "hubspot": {
 "result": "n/a",
@@ -42068,8 +42143,8 @@
 "id": "pl:S-48121-02624|Grand Homes",
 "builder": "Grand Homes",
 "project": "Grand Oaks At Green Meadows Phase 1A",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02624",
 "metro": "Dallas",
@@ -42081,7 +42156,8 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"paid_lookup": "lookup done: no_officer"
 },
 "gates": {
 "entity_named": {
@@ -42117,12 +42193,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "flag",
+"why": "lookup done: no_officer"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "needs contact: the paid lookup found none (no_officer)"
 },
 "hubspot": {
 "result": "n/a",
@@ -42523,8 +42599,8 @@
 "id": "pl:S-48085-04353|Grand Homes",
 "builder": "Grand Homes",
 "project": "Ridgeline Addition (Gcn)",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04353",
 "metro": "Dallas",
@@ -42536,7 +42612,8 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"paid_lookup": "lookup done: no_officer"
 },
 "gates": {
 "entity_named": {
@@ -42572,12 +42649,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "flag",
+"why": "lookup done: no_officer"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "needs contact: the paid lookup found none (no_officer)"
 },
 "hubspot": {
 "result": "n/a",
@@ -42597,15 +42674,15 @@
 "id": "pl:S-48121-02620|First Texas Homes",
 "builder": "First Texas Homes",
 "project": "Sutton Fields East Phase 2",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02620",
 "metro": "Dallas",
 "lots": 25,
 "rank": "",
 "company_id": "25816061981",
-"approved_at": "",
+"approved_at": "2026-12-21T15:16:15.989Z",
 "county": "Denton",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
@@ -42648,12 +42725,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -42743,15 +42820,15 @@
 "id": "pl:S-48085-04278|First Texas Homes",
 "builder": "First Texas Homes",
 "project": "The Bluffs Phase 1B (Ccl)",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04278",
 "metro": "Dallas",
 "lots": 76,
 "rank": "",
 "company_id": "25816061981",
-"approved_at": "",
+"approved_at": "2026-12-21T15:16:16.871Z",
 "county": "Collin",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
@@ -42794,12 +42871,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -42815,15 +42892,15 @@
 "id": "pl:S-48085-04246|First Texas Homes",
 "builder": "First Texas Homes",
 "project": "The Villages Of Hurricane Creek Phase 3 (Can)",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04246",
 "metro": "Dallas",
 "lots": 39,
 "rank": "",
 "company_id": "25816061981",
-"approved_at": "",
+"approved_at": "2026-12-21T15:16:17.749Z",
 "county": "Collin",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
@@ -42866,12 +42943,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -46056,81 +46133,6 @@
 }
 },
 {
-"id": "cl:S-37119-00746|Four Corners of Charlotte",
-"builder": "Four Corners of Charlotte",
-"project": "LONG CREEK",
-"step": "held: allocated",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-37119-00746",
-"metro": "Charlotte",
-"lots": 53,
-"rank": "35",
-"company_id": "17254256248",
-"approved_at": "",
-"evidence": {
-"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Four Corners of Charlotte"
-},
-"address": {
-"result": "pass",
-"why": "coordinates only: 35.30768, -80.90848"
-},
-"timely": {
-"result": "pass",
-"why": "call window: in window"
-},
-"homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
-},
-"project": {
-"result": "pass",
-"why": "53 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan screen: no site-tied loan"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
-},
-"approval": {
-"result": "wait",
-"why": "ready for your approval"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-},
-"allocated": {
-"result": "held",
-"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
-}
-}
-},
-{
 "id": "cl:S-37183-05033|Massengill Design-Build",
 "builder": "Massengill Design-Build",
 "project": "Holland Bluffs",
@@ -47450,17 +47452,18 @@
 "id": "cl:S-48201-00509|STONEMANOR HOMES",
 "builder": "STONEMANOR HOMES",
 "project": "Sur",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48201-00509",
 "metro": "Houston",
 "lots": 9,
 "rank": "62",
 "company_id": "43372527259",
-"approved_at": "",
+"approved_at": "2026-12-21T15:16:13.704Z",
 "evidence": {
-"not_financed": "loan screen: unsure"
+"not_financed": "loan screen: unsure",
+"hubspot": "Needs HubSpot: Lead"
 },
 "gates": {
 "entity_named": {
@@ -47500,12 +47503,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -50786,15 +50789,15 @@
 "id": "cl:S-13015-00006|KM Homes",
 "builder": "KM Homes",
 "project": "Heritage River",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13015-00006",
 "metro": "Atlanta",
 "lots": 10,
 "rank": "next 30",
 "company_id": "29263974914",
-"approved_at": "",
+"approved_at": "2026-12-21T15:16:11.311Z",
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -50834,12 +50837,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -50855,16 +50858,18 @@
 "id": "cl:S-48257-00772|ASTORIA HOMES",
 "builder": "ASTORIA HOMES",
 "project": "Heartland Ph 25",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48257-00772",
 "metro": "Dallas",
 "lots": 27,
 "rank": "next 31",
 "company_id": "30632096256",
-"approved_at": "",
-"evidence": {},
+"approved_at": "2026-12-21T15:16:15.270Z",
+"evidence": {
+"hubspot": "Needs HubSpot: Lead"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -50903,12 +50908,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -50924,16 +50929,18 @@
 "id": "cl:S-13121-00117|BROCK BUILT HOMES LLC",
 "builder": "BROCK BUILT HOMES LLC",
 "project": "The Gathering Ph 2",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13121-00117",
 "metro": "Atlanta",
 "lots": 22,
 "rank": "next 32",
 "company_id": "39089794099",
-"approved_at": "",
-"evidence": {},
+"approved_at": "2026-12-21T15:16:12.972Z",
+"evidence": {
+"hubspot": "Needs HubSpot: Lead"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -50972,12 +50979,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -51431,16 +51438,18 @@
 "id": "cl:S-48251-00704|BILTMORE HOMES",
 "builder": "BILTMORE HOMES",
 "project": "Sunset Ridge Addn Ph 1",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48251-00704",
 "metro": "Dallas",
 "lots": 10,
 "rank": "next 39",
 "company_id": "30638721835",
-"approved_at": "",
-"evidence": {},
+"approved_at": "2026-12-21T15:16:12.171Z",
+"evidence": {
+"hubspot": "Needs HubSpot: Lead"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -51479,12 +51488,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -56960,78 +56969,6 @@
 "contact_on_file": {
 "result": "flag",
 "why": "none on file (HubSpot checked first)"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at timely"
-},
-"approval": {
-"result": "n/a",
-"why": "held at timely"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-}
-},
-{
-"id": "cl:S-48201-01518|MTY Builders",
-"builder": "MTY Builders",
-"project": "Paul Quinn Crossing",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-48201-01518",
-"metro": "Houston",
-"lots": 6,
-"rank": "",
-"company_id": "19797255012",
-"approved_at": "",
-"evidence": {
-"timely": "call window: infill (infill: no filing in its window)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: MTY Builders"
-},
-"address": {
-"result": "pass",
-"why": "778 PAUL QUINN ST A, HOUSTON, TX 77091"
-},
-"timely": {
-"result": "held",
-"why": "call window: infill (infill: no filing in its window)"
-},
-"homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
-},
-"project": {
-"result": "pass",
-"why": "6 lots"
-},
-"not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -63128,6 +63065,81 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+}
+}
+},
+{
+"id": "cl:S-37119-00746|Four Corners of Charlotte",
+"builder": "Four Corners of Charlotte",
+"project": "LONG CREEK",
+"step": "held: allocated",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"origin": "ranked",
+"site_code": "S-37119-00746",
+"metro": "Charlotte",
+"lots": 53,
+"rank": "36",
+"company_id": "17254256248",
+"approved_at": "",
+"evidence": {
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Four Corners of Charlotte"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 35.30768, -80.90848"
+},
+"timely": {
+"result": "pass",
+"why": "call window: in window"
+},
+"homebuilder": {
+"result": "pass",
+"why": "on the master ranking (a mapped builder)"
+},
+"project": {
+"result": "pass",
+"why": "53 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan screen: no site-tied loan"
+},
+"theirs": {
+"result": "pass",
+"why": "registry not-theirs applied upstream"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "contact already on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 }

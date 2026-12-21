@@ -5,10 +5,10 @@
 "stages": {
 "Worked": 113,
 "Not a fit": 143,
-"Checking": 162,
+"Checking": 160,
 "Ready": 0,
-"Pool": 0,
-"Needs contact": 1
+"Pool": 1,
+"Needs contact": 2
 },
 "web_presence": {
 "yes": 144,
@@ -2047,7 +2047,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: near 7532 CAIRNESFORD WAY, Wake County, NC"
 },
 "reachable": {
 "result": "unknown",
@@ -3875,7 +3875,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: near 1427 MOONSTONE DR MATTHEWS, NC"
 },
 "reachable": {
 "result": "unknown",
@@ -4913,10 +4913,10 @@
 "order": 3,
 "date": "2026-07-08",
 "lots": 34,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Needs contact",
+"pattern": "phone only: needs an email",
+"owner": "Ryan",
+"next": "get a good email (Keenan, Ron or the rep's first call)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4954,7 +4954,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
+"placed": "Needs email",
 "loan": "CLEAR",
 "checks": []
 }
@@ -5344,7 +5344,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: no street address on record; site at 35.76709, -78.29610"
 },
 "reachable": {
 "result": "unknown",
@@ -9571,10 +9571,10 @@
 "order": 5,
 "date": "2026-11-12",
 "lots": 44,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan UNCLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -9590,7 +9590,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check no address"
+"why": "loan check unclear"
 },
 "theirs": {
 "result": "unknown",
@@ -9612,8 +9612,8 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
-"loan": "NO ADDRESS",
+"placed": "Allocation",
+"loan": "UNCLEAR",
 "checks": []
 }
 },

@@ -1,7 +1,47 @@
 {
- "pulled": "2026-12-21T10:36:00Z",
+ "pulled": "2026-12-21T15:17:18Z",
  "source": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S triage",
  "docs": [
+  {
+   "at": "2026-12-21T15:16:11.311Z",
+   "builder": "KM Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "cl:S-13015-00006|KM Homes",
+   "project": "Heritage River"
+  },
+  {
+   "at": "2026-12-21T15:16:12.972Z",
+   "builder": "BROCK BUILT HOMES LLC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "cl:S-13121-00117|BROCK BUILT HOMES LLC",
+   "project": "The Gathering Ph 2"
+  },
+  {
+   "at": "2026-12-21T15:16:13.704Z",
+   "builder": "STONEMANOR HOMES",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "cl:S-48201-00509|STONEMANOR HOMES",
+   "project": "Sur"
+  },
+  {
+   "at": "2026-12-21T15:16:12.171Z",
+   "builder": "BILTMORE HOMES",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "cl:S-48251-00704|BILTMORE HOMES",
+   "project": "Sunset Ridge Addn Ph 1"
+  },
+  {
+   "at": "2026-12-21T15:16:15.270Z",
+   "builder": "ASTORIA HOMES",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "cl:S-48257-00772|ASTORIA HOMES",
+   "project": "Heartland Ph 25"
+  },
   {
    "at": "2026-12-16T17:10:00Z",
    "builder": "W & W Builders (Craig Weinstock)",
@@ -10,6 +50,14 @@
    "id": "pi:10009651",
    "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve",
    "project": "Riverside Terrace Sec 6"
+  },
+  {
+   "at": "2026-12-21T15:16:10.424Z",
+   "builder": "MTY Builders",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:10009978",
+   "project": "Aurora Fields"
   },
   {
    "at": "2026-12-07T11:23:05.015Z",
@@ -133,6 +181,14 @@
    "decision": "Approve",
    "id": "pi:1674735",
    "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)"
+  },
+  {
+   "at": "2026-12-21T15:16:14.502Z",
+   "builder": "Plattner Custom Builders",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:1674966",
+   "project": "Giordano"
   },
   {
    "at": "2026-12-07T11:23:17.576Z",
@@ -363,6 +419,30 @@
    "decision": "Approve",
    "id": "pl:S-37135-00029|GARMAN HOMES LLC",
    "project": "Tupelo Junction South Ph3"
+  },
+  {
+   "at": "2026-12-21T15:16:17.749Z",
+   "builder": "First Texas Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pl:S-48085-04246|First Texas Homes",
+   "project": "The Villages Of Hurricane Creek Phase 3 (Can)"
+  },
+  {
+   "at": "2026-12-21T15:16:16.871Z",
+   "builder": "First Texas Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pl:S-48085-04278|First Texas Homes",
+   "project": "The Bluffs Phase 1B (Ccl)"
+  },
+  {
+   "at": "2026-12-21T15:16:15.989Z",
+   "builder": "First Texas Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pl:S-48121-02620|First Texas Homes",
+   "project": "Sutton Fields East Phase 2"
   },
   {
    "at": "2026-12-18T14:22:44.267Z",
