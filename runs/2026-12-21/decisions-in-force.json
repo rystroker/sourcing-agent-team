@@ -513,6 +513,10 @@
   {
    "id": "D-099",
    "line": "A lead with a phone but no email (or an email but no phone) gets the paid Elementix contact lookup for the missing one, and the same lookup validates the phone or email already on file (agrees / differs / not found, shown on the Radar and the rep card). Same conditions as any lookup: every other gate passes, loan result on the unlock list (D-098), before approval (D-070, D-097), no daily cap (D-093), never bought twice (D-099)"
+  },
+  {
+   "id": "D-100",
+   "line": "The homebuilder gate is one test for every row: 2+ of home sales to individuals, home permits in its own name, lot takedowns, construction loans (state license later) within 24 months, from stored signal facts (data/verify/builder-signals.csv) with LLCs tied to their builder first; developer, custom builder and land banker are labeled, not failed; no website required. Go-live after a held-out backtest (90%+ known builders pass, under 5% known non-builders); the leads it stopped before are re-run. Review after 2 weeks: 'waiting on homebuilder' under 5 a morning, 'Not a builder' marks under 5% of released (D-100; trial, review 2027-01-04)"
   }
  ]
 }

@@ -1,4 +1,32 @@
-# For Trevor and Keenan: what should decide "is this a homebuilder?" and "is the site theirs?"
+# For Trevor and Keenan: "is this a homebuilder?" (DECIDED) and "is the site theirs?" (yours)
+
+> **Update, 2026-12-21 (afternoon): Decision 1 is decided by Ryan.** After two expert panels (homebuilder CEOs, data
+> research analysts) and the data engineer's review, Ryan said: "Add this as the gate. Then allow all the relevant leads
+> (that were stopped before) run again and flow through", then "Go" (D-100). **Decision 2 (site owner) is still yours.**
+>
+> **The new homebuilder gate (D-100), for every row (lead filing, Call List, Projects & land):**
+>
+> | Signal (24 months) | Source | Exact definition |
+> |---|---|---|
+> | Home sales to individuals | Elementix deeds | deed from the builder's entity to a person, lot-size parcel |
+> | Home permits in its own name | county permit fields on the Market Data table | site or builder permits on record |
+> | Lot takedowns | Elementix deeds | builder entity buys 3+ lots from one seller within 90 days |
+> | Construction loans | Elementix mortgages | construction (not land / A&D) loans to the builder's entity |
+> | State builder license (later) | NC GC board, FL DBPR, GA | added once the lookup is built |
+>
+> - **Pass = 2+ signals.** Developer, custom builder and land banker are **labeled, not failed**; Ryan chooses at approval.
+>   A website is no longer required.
+> - **Data engineer's safeguards:** every signal is a fact row (`data/verify/builder-signals.csv`: builder id, entity id,
+>   signal, count, dates, source document, pulled at); LLCs are tied to their builder through shared officers first
+>   (unsure = half a signal, flagged); held-out backtest in `evals/homebuilder/` with precision and recall per signal
+>   (go-live needs 90%+ of known builders passing and under 5% of known non-builders); each re-gated lead gets one Lead
+>   Ledger event; a rules switch reverts to the old test; signals expire after 90 days and are pulled the same night for
+>   a new load.
+> - **Re-run:** the 148 leads stopped at this gate on 2026-12-21 go through again and flow to the next gates.
+> - **Success, reviewed after 2 weeks:** "waiting on homebuilder" under 5 on any morning; reps mark under 5% of released
+>   leads "Not a builder". Miss either and it goes back to the panel.
+> - Built by the New lead processing thread; the evidence below is what started it.
+
 
 Ryan, 2026-12-21, asked whether county deed evidence should decide the homebuilder gate: "That's a decision for Trevor and
 Keenan." Nothing changes until you decide. Evidence below was gathered read-only in Elementix on 2026-12-21
