@@ -1408,8 +1408,8 @@
 "why": "Keenan's plat: owner matches the builder"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
@@ -3347,7 +3347,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -7293,8 +7293,8 @@
 "why": "no exact parcel: no address on record (see source link)"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {

@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-21T20:08:06Z",
+ "pulled": "2026-12-21T21:44:48Z",
  "source": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S triage",
  "docs": [
   {
@@ -48,8 +48,7 @@
    "builder": "W & W Builders (Craig Weinstock)",
    "project": "Riverside Terrace Sec 6",
    "at": "2026-12-16T17:10:00Z",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "pi:10009978",
@@ -105,8 +104,7 @@
    "builder": "AISLA LLC",
    "project": "Aisla Villas",
    "at": "2026-12-16T17:10:00Z",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "pi:10314658",
@@ -130,8 +128,7 @@
    "builder": "Silver Hill Homes",
    "project": "Yellowstone Farm",
    "at": "2026-12-17T17:35:00.000Z",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "note": "approval retracted under Ryan's 2026-12-17 instruction for approvals now held at a gate (main trunk thread): held at the lot-count gate; removed from Ben's Rough 2026-12-16 (no contact)"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "pi:1454240",
@@ -139,8 +136,7 @@
    "builder": "SR Homes",
    "project": "Mckinley Crossing At Lanier",
    "at": "2026-12-17T17:20:00.000Z",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "note": "approval retracted on Ryan's instruction in the main trunk thread (2026-12-17): held at the lot-count gate"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "pi:1456664",
@@ -244,8 +240,7 @@
    "builder": "Phil Stone Homes",
    "project": "GOVERNORS CLUB STONEBROOK",
    "at": "2026-12-16T17:10:00Z",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "pi_raleigh:11271190",
@@ -253,8 +248,7 @@
    "builder": "LAMCO CUSTOM BUILDERS LLC",
    "project": "Bella Brook Place",
    "at": "2026-12-16T17:10:00Z",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "pi_raleigh:11517480",
@@ -270,8 +264,7 @@
    "builder": "Hayden Marshburn Custom Homes LLC",
    "project": "3636 BAILEY MEADOWS DR",
    "at": "2026-12-16T17:10:00Z",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "pi_raleigh:1408175",
@@ -351,8 +344,7 @@
    "builder": "Habitech Builders",
    "project": "DSLC  - 3616 LOUISBURY ROAD",
    "at": "2026-12-17T17:20:00.000Z",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "note": "approval retracted on Ryan's instruction in the main trunk thread (2026-12-17): held at the lot-count gate"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "pi_raleigh:484236",
@@ -368,8 +360,7 @@
    "builder": "ENVISION HOMES, LLC",
    "project": "DSLC - ENCLAVE AT DREWRY HILLS",
    "at": "2026-12-17T17:20:00.000Z",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "note": "approval retracted on Ryan's instruction in the main trunk thread (2026-12-17): held at the lot-count gate"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "pi_raleigh:484350",
@@ -377,8 +368,7 @@
    "builder": "CLEAR CONSTRUCTION GROUP LLC",
    "project": "DSLC - 1013 GARDNER STREET",
    "at": "2026-12-16T17:10:00Z",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "pi_raleigh:504993",

@@ -1390,9 +1390,11 @@
 "verify_fixes": "",
 "verify_codes": "OK",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"Elementix"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -3303,9 +3305,11 @@
 "verify_fixes": "Confirm the builder builds homes (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED",
 "contact": {
-"phone": false,
+"phone": true,
 "email": false,
-"src": []
+"src": [
+"Elementix"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -7208,9 +7212,11 @@
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"Elementix"
+]
 },
 "placed": "",
 "placed_why": "",
