@@ -957,18 +957,20 @@ if __name__ == "__main__":
 READ_TABS = ("Projects & land", "held leads", "just new project leads")
 
 
-def extra_project_rows(snap_dir, have):
+def extra_project_rows(snap_dir, have, keep_blank=False):
     """Rows of <snap_dir>/consolidated.csv from a tab no lead step reads, with a builder, not already in `have`
-    (a set of (site_code, bkey(builder)) or ("land:"+project, bkey(builder))). Same columns as projects.csv."""
+    (a set of (site_code, bkey(builder)) or ("land:"+project, bkey(builder))). Same columns as projects.csv.
+    keep_blank (the gate engine only; audit 2026-12-21, D-091): a row with no builder is kept, so the engine holds it
+    at "no company named" with a reason, never drops it without a row."""
     p = os.path.join(snap_dir, "consolidated.csv")
     if not os.path.exists(p):
         return []
     out, seen = [], set(have)
     for r in csv.DictReader(open(p, encoding="utf-8")):
-        if (r.get("source_tab") or "").strip() in READ_TABS or not (r.get("builder") or "").strip():
+        if (r.get("source_tab") or "").strip() in READ_TABS or not ((r.get("builder") or "").strip() or keep_blank):
             continue
         site = (r.get("site_code") or "").strip()
-        k = (site or "land:" + (r.get("project") or "").strip().lower(), bkey(r["builder"]))
+        k = (site or "land:" + (r.get("project") or "").strip().lower(), bkey(r.get("builder") or ""))
         if k in seen:
             continue
         seen.add(k)

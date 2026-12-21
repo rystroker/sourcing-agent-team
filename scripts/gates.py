@@ -518,7 +518,7 @@ def sheet_rows(date):
     import facts as F
     rows = [r for r in csv.DictReader(open(ps[-1], encoding="utf-8")) if r.get("source_tab") == "Projects & land" and r.get("builder")]
     have = {((r.get("site_code") or "").strip() or "land:" + (r.get("project") or "").strip().lower(), F.bkey(r["builder"])) for r in rows}
-    return rows + F.extra_project_rows(os.path.dirname(ps[-1]), have)   # Keenan's new tabs (facts.READ_TABS)
+    return rows + F.extra_project_rows(os.path.dirname(ps[-1]), have, keep_blank=True)   # Keenan's new tabs (facts.READ_TABS); no builder = held, with a row
 
 
 def pl_id(r):
