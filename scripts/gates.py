@@ -160,8 +160,10 @@ def evaluate(lead, ctx):
         (not lk or lk.group(1) in _P["intake"]["placement"].get("unlock_loan_results", []))
     flags = ", ".join(k for k in PRE if out[k][0] == "flag")
     parts = ctx.get("contact_parts")
+    # never for a lead already through its HubSpot gate (in the Pool or with a rep): it is not pulled back for a lookup
+    released = bool(ctx.get("approved")) and ctx.get("hubspot_missing") is not None and not ctx.get("hubspot_missing")
     partial = bool((_P["intake"].get("contacts") or {}).get("complete_partial")) and out["contact_on_file"][0] == "pass" \
-        and not by_lookup and bool(parts) and parts[0] != parts[1]
+        and not by_lookup and bool(parts) and parts[0] != parts[1] and not released
     if held:
         out["paid_lookup"] = ("n/a", "held at " + held[0])
     elif by_lookup:
@@ -846,6 +848,10 @@ def self_test():
         assert o["paid_lookup"][0] != "wait" and s == "your approval", "never bought twice: after a lookup the phone-only lead moves on"
         o, s = evaluate(P(), C(contact="phone"))
         assert o["paid_lookup"][0] == "n/a", "parts unknown: no lookup"
+        o, s = evaluate(P(), C(contact="email", contact_parts=(False, True), approved=True, hubspot_missing=[]))
+        assert o["paid_lookup"][0] == "n/a" and s == "Pool", "a lead already in the Pool is never pulled back for a lookup"
+        o, s = evaluate(P(), C(contact="phone", contact_parts=(True, False), approved=True, hubspot_missing=["Lead"]))
+        assert o["paid_lookup"][0] == "wait" and s == "paid lookup", "approved, not yet in HubSpot, phone only: the lookup first"
     o, s = evaluate(P(), C(approved=True, hubspot_missing=["contact"]))
     assert o["paid_lookup"][0] == "wait" and s == "paid lookup" and o["hubspot"][0] == "n/a", "after the click: the lookup is the last step before release"
     fl = P(); fl["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}
