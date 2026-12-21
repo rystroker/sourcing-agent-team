@@ -1,6 +1,6 @@
-# query: SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('62906387557',61846616676','62247136864','20622672555','62356544840','62356547696','62640898333','35907423085','44395542278','44398484906','62247134311','22740024412') GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: none (2026-12-11 refresh: 5 candidate ids (3 added 2026-12-14 afternoon), returned empty) [2026-12-15 15:5x ET: Giddens Homes 62640898333 added, returned empty] [2026-12-15 17:4x ET refresh: re-read live, unchanged except as merged] [2026-12-16 morning run: 3 candidate ids added (Southern Impression, JK Equities, The Cape Companies); Southern Impression and JK Equities have earlier emails (18 each), Cape empty] [2026-12-16 mid-day second pass: ids 62247134311 (South Creek, empty) and 22740024412 (Jordan Homes, 12 earlier emails) added] [2026-12-17 ~14:2x ET data-refresh re-pull: full set re-pulled live, same ids] [2026-12-17 ~15:0x ET data-refresh re-pull: re-run live, same result] [2026-12-18: candidate 62906387557 (Marquis Homes) added; live result empty] [2026-12-18 ~11:45 ET mid-day refresh: pre-window sets: live LIMIT 1 footer totals re-read (B2 131/421, B3 528/446, B5 13/393), unchanged; no new candidate ids since last V2/V5]
-Company [hs_object_id]	Company name [name]	Count
-35907423085	southern impression homes	18
-44395542278	jk equities	18
-22740024412	jordan homes	12
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('62906387557','61846616676','62247136864','20622672555','62356544840','62356547696','62640898333','35907423085','44395542278','44398484906','62247134311','22740024412') GROUP BY COMPANY.hs_object_id, COMPANY.name
+# footer: Showing 3 of 3 total results. [2026-12-21 ~15:55 ET data refresh step 3: re-run live, rows harvested from the tool results by script]
+Company name [name]	Company [hs_object_id]	(Count) Activities [count]
+jordan homes	22740024412	12
+southern impression homes	35907423085	18
+jk equities	44395542278	18

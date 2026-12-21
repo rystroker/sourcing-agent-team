@@ -1257,7 +1257,7 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: no evidence yet",
-     "n": 69
+     "n": 66
     },
     {
      "result": "fail",
@@ -1267,7 +1267,7 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: web: hubspot domain",
-     "n": 30
+     "n": 33
     },
     {
      "result": "fail",
@@ -1428,7 +1428,7 @@
     {
      "result": "unknown",
      "why": "address check not run yet",
-     "n": 27
+     "n": 26
     },
     {
      "result": "unknown",
@@ -1488,6 +1488,11 @@
     {
      "result": "unknown",
      "why": "no exact parcel: 7235 THERMAL FDP, Mecklenburg County, NC",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "parcel owner JOSEPH GIORDANO not tied to the builder",
      "n": 1
     },
     {
@@ -4933,7 +4938,7 @@
    "source": "lead tab",
    "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "address check not run yet",
+   "stop_why": "parcel owner JOSEPH GIORDANO not tied to the builder",
    "gates": {
     "timely": {
      "result": "pass",
@@ -4953,7 +4958,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "parcel owner JOSEPH GIORDANO not tied to the builder"
     },
     "reachable": {
      "result": "pass",
@@ -8034,7 +8039,7 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "address check not run yet"
+     "why": "parcel owner ANSELON HARRINGTON not tied to the builder"
     },
     "reachable": {
      "result": "pass",
@@ -18973,7 +18978,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: hubspot domain",
    "gates": {
     "timely": {
      "result": "pass",
@@ -18981,7 +18986,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
      "result": "pass",
@@ -18996,8 +19001,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a deliverable email on record"
     }
    }
   },
@@ -19090,7 +19095,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: hubspot domain",
    "gates": {
     "timely": {
      "result": "pass",
@@ -19098,7 +19103,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
      "result": "pass",
@@ -19113,8 +19118,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -19441,7 +19446,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: hubspot domain",
    "gates": {
     "timely": {
      "result": "pass",
@@ -19449,7 +19454,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
      "result": "pass",
@@ -19464,8 +19469,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },

@@ -1,28 +1,28 @@
 {
  "date": "2026-12-21",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-21T15:30:37Z",
- "rules_hash": "0b07ae6f4495",
+ "as_of": "2026-12-21T20:14:25Z",
+ "rules_hash": "dcd943b5c0e2",
  "steps": {
-  "held: homebuilder": 140,
+  "held: homebuilder": 141,
   "held: entity_named": 60,
-  "waiting on homebuilder, theirs": 5,
+  "waiting on homebuilder, theirs": 4,
   "held: project": 48,
   "waiting on homebuilder": 8,
   "held: address": 37,
   "held: timely": 536,
   "waiting on theirs": 4,
   "waiting on project, theirs": 1,
-  "Needs HubSpot": 7,
-  "Pool": 6,
-  "waiting on contact": 4,
-  "Needs contact": 3,
+  "Needs HubSpot": 5,
+  "Pool": 8,
+  "Needs contact": 5,
+  "your approval": 2,
   "held: allocated": 12
  },
  "gates_rows": 871,
- "not_in_pool": 698,
- "held": 698,
- "passed": 0,
+ "not_in_pool": 701,
+ "held": 699,
+ "passed": 2,
  "held_allocated": 135,
  "held_other": 0,
  "allocated_left_out": {
@@ -31,27 +31,26 @@
  },
  "ledger": {
   "projects": 871,
-  "held": 833,
+  "held": 834,
   "held_with_rep": 135,
-  "shown": 698,
+  "shown": 699,
   "not_held": {
-   "waiting on homebuilder, theirs": 5,
+   "waiting on homebuilder, theirs": 4,
    "waiting on homebuilder": 8,
    "waiting on theirs": 4,
    "waiting on project, theirs": 1,
-   "Needs HubSpot": 7,
-   "Pool": 6,
-   "waiting on contact": 4,
-   "Needs contact": 3
+   "Needs HubSpot": 5,
+   "Pool": 8,
+   "Needs contact": 5
   },
-  "passed": 0,
+  "passed": 2,
   "not_held_with_rep": 0
  },
  "by_who": {
   "Keenan's sheet data": 52,
   "A rule change (Ryan)": 118,
   "Research a thread can do": 70,
-  "Stays held": 458
+  "Stays held": 459
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -7001,7 +7000,7 @@
   {
    "gate": "homebuilder",
    "label": "Homebuilder",
-   "held": 134,
+   "held": 135,
    "groups": [
     {
      "label": "Builder not confirmed (research done)",
@@ -7651,6 +7650,19 @@
        "research": "Elementix: Highlands at Highgrove LLC (developer); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2024-02-23 · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
+       "id": "pi_raleigh:24075060",
+       "builder": "Hillandale Partners LLC (James Anthony)",
+       "project": "Hillandale Partners Assemblage",
+       "market": "Raleigh",
+       "lots": "81",
+       "filed": "2026-06-11",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "builder not confirmed (research done; returns when the filing changes)",
+       "research": "Elementix: Hillandale Partners LLC (investor); 0 homes sold since 2023; 0 lots bought since 2023; address found · Web (2026-12-17): site not confirmed; builder not confirmed"
+      },
+      {
        "id": "pi_raleigh:477597",
        "builder": "JAKS Development Group (Schuller family)",
        "project": "Bridgeberry South",
@@ -7768,7 +7780,7 @@
        "research": "Elementix: White Oak Estates LLC (other); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2024-04-03; address found · Web (2026-12-17): site not confirmed; builder not confirmed"
       }
      ],
-     "count": 58
+     "count": 59
     },
     {
      "label": "No website found (web check)",

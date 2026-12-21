@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]
-# footer: Showing 87 of 87 total results. [2026-12-18 mid-day data-refresh step 3: live footer total re-read (87 of 87), unchanged; rows not re-copied] [2026-12-18 17:4x ET refresh: re-pulled live, row set unchanged] [2026-12-20 Sunday run: tail from 2026-12-17 re-pulled live, no new company, set unchanged] [2026-12-21 data-refresh step 3: live footer total re-read (87 of 87), unchanged; rows not re-copied] [2026-12-21 mid-day data-refresh: live footer total re-read, unchanged] [2026-12-21 final refresh: tail since 2026-12-14 re-pulled live; all ids present, no new ids, minimums unchanged] [2026-12-21 mid-day refresh (~10:05 ET): live footer total re-read, unchanged; rows not re-copied] [2026-12-21 mid-day re-pull (~15:3x UTC): re-pulled live, row set unchanged] [2026-12-21 ~11:1x ET data-refresh step 3: re-pulled live, row set unchanged] [2026-12-21 16:43 UTC afternoon data-refresh: re-pulled live, values unchanged] [2026-12-21 ~13:45 ET data-refresh (requested): re-pulled live; unchanged]
+# footer: Showing 89 of 89 total results. [2026-12-21 ~15:55 ET data refresh step 3: re-run live, rows harvested from the tool results by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2026-11-24T17:21:38.482Z	Unassigned
 information management network	2026-12-01T22:01:42.756Z	9150293279
@@ -18,7 +18,9 @@ cadence homes	2026-10-22T17:18:44.477Z	21946121023
 saussy burbank	2026-12-16T19:03:08.902Z	22270950982
 jordan homes	2026-10-21T16:39:27.491Z	22740024412
 monte hewett	2026-10-22T16:56:39.570Z	28313974927
+jwb real estate capital	2026-12-21T19:18:05.890Z	29263973687
 northway homes	2026-10-17T13:11:14.971Z	29285186464
+lock 7 development	2026-12-17T21:17:24.303Z	29862442061
 sutton capital llc	2026-10-27T14:39:43.333Z	29955999753
 colina homes	2026-11-24T17:18:42.351Z	30553691650
 domain homes	2026-12-08T21:22:00.839Z	30624970337
@@ -51,6 +53,7 @@ churchill real estate	2026-10-07T22:02:40.315Z	39300039832
 Unassigned	2026-12-08T17:33:52.474Z	39739680635
 gfo home	2026-11-24T21:14:43.767Z	42424830531
 california west homes	2026-10-28T16:16:02.018Z	42427034990
+judd builders	2026-12-17T21:21:19.215Z	42501060609
 jk equities	2026-12-15T22:14:05.188Z	44395542278
 the cape companies	2026-12-15T22:14:05.188Z	44398484906
 hdi	2026-12-02T20:11:48.805Z	50113555871
@@ -58,6 +61,7 @@ executive construction homes	2026-10-06T14:56:36.958Z	53509263397
 option one	2026-10-07T18:45:31.721Z	53941782843
 river north real estate partners	2026-12-07T18:38:34.910Z	54348801352
 Unassigned	2026-10-22T17:07:13.780Z	54453458477
+the beach company	2026-12-21T18:46:46.385Z	55375878957
 urrly	2026-10-23T18:31:56.454Z	55519988613
 sumeer homes	2026-11-24T21:05:56.032Z	55829078567
 viera builders	2026-12-10T17:59:49.260Z	55829198641
@@ -85,6 +89,4 @@ shail construction llc	2026-12-14T16:14:49.477Z	62356544840
 exeter building company	2026-12-14T15:16:47.641Z	62356547696
 riverwild	2026-12-01T18:38:23.795Z	62362749024
 giddens homes	2026-12-15T18:24:24.204Z	62640898333
-judd builders	2026-12-17T21:21:19.215Z	42501060609
-lock 7 development	2026-12-17T21:17:24.303Z	29862442061
 marquis homes	2026-12-18T15:57:07.666Z	62906387557

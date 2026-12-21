@@ -1,6 +1,6 @@
 {
 "date": "2026-12-21",
-"rules_hash": "0b07ae6f4495",
+"rules_hash": "dcd943b5c0e2",
 "gates": {
 "entity_named": {
 "held": 60,
@@ -680,8 +680,8 @@
 ]
 },
 "homebuilder": {
-"held": 268,
-"flag": 203,
+"held": 269,
+"flag": 202,
 "pass": 400,
 "held_ids": [
 "pi:10017471",
@@ -756,6 +756,7 @@
 "pi:11528909",
 "pi:1649912",
 "pi_raleigh:19589512",
+"pi_raleigh:24075060",
 "pi_raleigh:484319",
 "pi:1674739",
 "pi:10083168",
@@ -1654,14 +1655,14 @@
 },
 "contact_on_file": {
 "held": 0,
-"flag": 492,
-"pass": 379,
+"flag": 490,
+"pass": 381,
 "held_ids": []
 },
 "paid_lookup": {
 "held": 0,
-"flag": 3,
-"pass": 1,
+"flag": 5,
+"pass": 3,
 "held_ids": []
 },
 "approval": {
@@ -1672,8 +1673,8 @@
 },
 "hubspot": {
 "held": 0,
-"flag": 8,
-"pass": 7,
+"flag": 6,
+"pass": 9,
 "held_ids": []
 },
 "owner_set": {
@@ -1708,7 +1709,7 @@
 ]
 }
 },
-"built_at": "2026-12-21 13:46 ET",
+"built_at": "2026-12-21 15:48 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
@@ -3417,6 +3418,6 @@
 ]
 }
 },
-"built_at": "2026-12-21 11:46 ET"
+"built_at": "2026-12-21 13:46 ET"
 }
 }

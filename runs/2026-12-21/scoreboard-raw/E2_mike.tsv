@@ -1,5 +1,5 @@
 # query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'INCOMING_EMAIL' AND hs_timestamp >= '2026-10-05' AND COMPANY.sourcing_pipeline_outreach_attempted_date IS NOT NULL GROUP BY DATE_TRUNC(hs_timestamp, 'DAY') [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-02 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-03 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]
-# footer: Showing 58 of 22 total results. [2026-12-18 mid-day data-refresh step 3: tail from 2026-12-07 re-pulled live] [2026-12-18 17:4x ET re-pull: tail from 2026-12-14 live] [2026-12-20 Sunday run: tail from 2026-12-14 re-pulled live] [2026-12-21 Monday run: tail from 2026-12-16 re-pulled live, row set unchanged] [2026-12-21 data-refresh step 3: tail from 2026-12-16 re-pulled live, row set unchanged] [2026-12-21 mid-day data-refresh: tail from 2026-12-14 re-pulled live] [2026-12-21 final refresh: re-pulled live, tail from 2026-12-14; unchanged] [2026-12-21 mid-day refresh (~10:05 ET): re-pulled live, row set unchanged] [2026-12-21 mid-day re-pull (~15:3x UTC): re-pulled live, row set unchanged] [2026-12-21 ~11:1x ET data-refresh step 3: re-pulled live, row set unchanged] [2026-12-21 16:43 UTC afternoon data-refresh: re-pulled live, values unchanged] [2026-12-21 ~13:45 ET data-refresh (requested): re-pulled live; unchanged]
+# footer: Showing 78 of 26 total results. [2026-12-21 ~15:55 ET data refresh step 3: re-run live, rows harvested from the tool results by script]
 Activity date [hs_timestamp]	(Count) Activities [count]
 2026-10-05	1
 2026-10-06	0
@@ -52,8 +52,20 @@ Activity date [hs_timestamp]	(Count) Activities [count]
 2026-11-22	0
 2026-11-23	0
 2026-11-24	1
+2026-11-25	0
+2026-11-26	0
+2026-11-27	0
+2026-11-28	0
+2026-11-29	0
+2026-11-30	0
 2026-12-01	2
 2026-12-02	2
+2026-12-03	0
+2026-12-04	0
+2026-12-05	0
+2026-12-06	0
+2026-12-07	0
+2026-12-08	0
 2026-12-09	1
 2026-12-10	0
 2026-12-11	0
@@ -64,3 +76,6 @@ Activity date [hs_timestamp]	(Count) Activities [count]
 2026-12-16	2
 2026-12-17	0
 2026-12-18	1
+2026-12-19	0
+2026-12-20	0
+2026-12-21	1

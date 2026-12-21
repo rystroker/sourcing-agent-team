@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-21T18:40:21Z",
+ "_pulled_at": "2026-12-21T20:40:02Z",
  "_date": "2026-12-21",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -82,6 +82,25 @@
   ],
   "contacts_with_phone": 0,
   "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "ASTORIA HOMES": {
+  "hubspot_company_id": "30632096256",
+  "hubspot_company_name": "ASTORIA HOMES",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-04-23",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "152439935527",
+    "name": "Leo Bowler",
+    "title": "Founder and Chairman, Astoria Homes",
+    "phone": "[phone:7e6b032b02593c49]",
+    "email": "[email:astoriahomes.net:b44e054f6776d9c1]"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "AV Homes": {
@@ -614,6 +633,25 @@
   "contacts_with_email_only": 2,
   "note": ""
  },
+ "BILTMORE HOMES": {
+  "hubspot_company_id": "30638721835",
+  "hubspot_company_name": "BILTMORE HOMES",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-06-12",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "117002087583",
+    "name": "Andrew Blanchard",
+    "title": "Owner",
+    "phone": "",
+    "email": "[email:biltmore-homes.com:8f6e2aa692f92ce6]"
+   }
+  ],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 1,
+  "note": ""
+ },
  "BLISS HOMES LLC": {
   "hubspot_company_id": "35658456921",
   "hubspot_company_name": "BLISS HOMES LLC",
@@ -719,6 +757,123 @@
   ],
   "contacts_with_phone": 2,
   "contacts_with_email_only": 2,
+  "note": ""
+ },
+ "BROCK BUILT HOMES LLC": {
+  "hubspot_company_id": "39089794099",
+  "hubspot_company_name": "BROCK BUILT HOMES LLC",
+  "owner": "Christopher Hubler",
+  "last_outreach": "2026-11-19",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "227575548930",
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "[email:brockbuilt.com:42c1e2d2b461e786]"
+   },
+   {
+    "id": "108535067037",
+    "name": "Amanda Meek",
+    "title": "Vice President of Purchasing",
+    "phone": "",
+    "email": "[email:brockbuilt.com:648ccc884960ae69]"
+   },
+   {
+    "id": "108558589097",
+    "name": "Amy Hoilman",
+    "title": "Accounting Manager",
+    "phone": "",
+    "email": "[email:brockbuilt.com:e0ddd25b8dc036a3]"
+   },
+   {
+    "id": "108542832680",
+    "name": "Chuck Manson",
+    "title": "Vice President of Finance",
+    "phone": "",
+    "email": "[email:brockbuilt.com:8f80bab6e94c0ab6]"
+   },
+   {
+    "id": "108544662685",
+    "name": "Derrick Mann",
+    "title": "Project Manager",
+    "phone": "",
+    "email": "[email:brockbuilt.com:282fac3e73abf040]"
+   },
+   {
+    "id": "105053613232",
+    "name": "Jeff Brock",
+    "title": "Executive",
+    "phone": "",
+    "email": "[email:brockbuilt.com:1ea376d179afb8b8]"
+   },
+   {
+    "id": "180898153745",
+    "name": "Josh Demille",
+    "title": "Director of Land Acquisition",
+    "phone": "",
+    "email": "[email:brockbuilt.com:8784ca8482130172]"
+   },
+   {
+    "id": "108539829512",
+    "name": "Kevin",
+    "title": "VP Operations",
+    "phone": "",
+    "email": "[email:brockbuilt.com:7edfd1229381875b]"
+   },
+   {
+    "id": "108560876191",
+    "name": "Kyle Nicklas",
+    "title": "Builder",
+    "phone": "",
+    "email": "[email:brockbuilt.com:8a5061054771fd81]"
+   },
+   {
+    "id": "105052896685",
+    "name": "Matt Brock",
+    "title": "Executive Director",
+    "phone": "",
+    "email": "[email:brockbuilt.com:e1ddba4a1dcd2610]"
+   },
+   {
+    "id": "108557471919",
+    "name": "Michael Schweninger",
+    "title": "President",
+    "phone": "",
+    "email": "[email:brockbuilt.com:81a621c1256b6901]"
+   },
+   {
+    "id": "108544436773",
+    "name": "Nick Fender",
+    "title": "Development Manager",
+    "phone": "",
+    "email": "[email:brockbuilt.com:e4bd680505ae6fc3]"
+   },
+   {
+    "id": "108551207434",
+    "name": "Paul Riley",
+    "title": "Project Manager",
+    "phone": "",
+    "email": "[email:brockbuilt.com:d5ad25501b979627]"
+   },
+   {
+    "id": "260968408668",
+    "name": "Steve Brock",
+    "title": "Chief Executive Officer",
+    "phone": "[phone:19cfedba14ee7300]",
+    "email": "[email:brockbuilt.com:2ca271c9c7bf53e4]"
+   },
+   {
+    "id": "105053612943",
+    "name": "Will Brock",
+    "title": "",
+    "phone": "",
+    "email": "[email:brockbuilt.com:e7b28b42166277ce]"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 14,
   "note": ""
  },
  "BROOKSTONE HOMES": {
@@ -7346,7 +7501,7 @@
   "hubspot_company_id": "60516665646",
   "hubspot_company_name": "NOVA CASA HOMES LLC",
   "owner": "Ben Conte",
-  "last_outreach": "2026-12-14",
+  "last_outreach": "2026-12-21",
   "open_or_past_deals": 1,
   "contacts": [
    {

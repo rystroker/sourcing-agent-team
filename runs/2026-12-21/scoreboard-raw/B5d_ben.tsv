@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17682205445','21136307526','31385767760','56848781414')  GROUP BY COMPANY.hs_object_id, COMPANY.name  [supplementary pre-window rows, pulled 2026-12-02]
-# footer: Showing 2 of 2 total results. [2026-12-18 ~11:45 ET mid-day refresh: pre-window sets: live LIMIT 1 footer totals re-read (B2 131/421, B3 528/446, B5 13/393), unchanged; no new candidate ids since last V2/V5]
+# footer: Showing 2 of 2 total results. [2026-12-21 ~15:55 ET data refresh step 3: re-run live, rows harvested from the tool results by script]
 Company name [name]	Company [hs_object_id]	(Count) Calls [count]
 lgi homes	17682205445	1
 blandford homes	21136307526	4

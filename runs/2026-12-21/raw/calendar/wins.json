@@ -1,7 +1,7 @@
 {
  "pulled_at": "2026-12-21",
  "window_start": "2026-12-07",
- "source": "query_crm_data, Data refresh 2026-12-21 18:44 UTC (re-pulled; 17 / 6 / 5 rows, unchanged)",
+ "source": "query_crm_data, Data refresh 2026-12-21 20:44 UTC (re-pulled; 18 / 6 / 5 rows; engaged +1: JWB Real Estate Capital 2026-12-21)",
  "engaged": [
   {
    "id": "20360324871",
@@ -14,6 +14,12 @@
    "name": "Material Capital Partners",
    "owner": "Michael Lipman",
    "day": "2026-12-18"
+  },
+  {
+   "id": "29263973687",
+   "name": "JWB Real Estate Capital",
+   "owner": "Ben Conte",
+   "day": "2026-12-21"
   },
   {
    "id": "30635171844",

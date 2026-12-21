@@ -52,7 +52,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
 
 ## One home per fact: Rough, arms, sheets
 
@@ -69,6 +69,10 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 ## One build: published apps match a fresh build
 
 - gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
+
+## Ledger views: every view's totals equal the Project Ledger's (D-067)
+
+- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-21T15:30:37Z; the ledger is at 2026-12-21T20:14:25Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Publish gate
 

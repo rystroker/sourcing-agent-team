@@ -1,6 +1,6 @@
 {
  "GTM gate feedback": {
-  "as_of": "2026-12-21T15:30:37Z",
+  "as_of": "2026-12-21T20:14:25Z",
   "by_gate": {
    "timely": {
     "flag": 2,
@@ -9,32 +9,32 @@
    }
   },
   "projects": 871,
-  "rules_hash": "0b07ae6f4495"
+  "rules_hash": "dcd943b5c0e2"
  },
  "Held view": {
-  "as_of": "2026-12-21T15:30:37Z",
+  "as_of": "2026-12-21T20:14:25Z",
   "projects": 871,
-  "rules_hash": "0b07ae6f4495",
+  "rules_hash": "dcd943b5c0e2",
   "steps": {
-   "Needs HubSpot": 7,
-   "Needs contact": 3,
-   "Pool": 6,
+   "Needs HubSpot": 5,
+   "Needs contact": 5,
+   "Pool": 8,
    "held: address": 37,
    "held: allocated": 12,
    "held: entity_named": 60,
-   "held: homebuilder": 140,
+   "held: homebuilder": 141,
    "held: project": 48,
    "held: timely": 536,
-   "waiting on contact": 4,
    "waiting on homebuilder": 8,
-   "waiting on homebuilder, theirs": 5,
+   "waiting on homebuilder, theirs": 4,
    "waiting on project, theirs": 1,
-   "waiting on theirs": 4
+   "waiting on theirs": 4,
+   "your approval": 2
   }
  },
  "Lead gates page": {
   "after": 13,
-  "as_of": "2026-12-21T15:30:37Z",
+  "as_of": "2026-12-21T20:14:25Z",
   "by_gate": {
    "address": {
     "held": 50,
@@ -47,8 +47,8 @@
     "pass": 15
    },
    "contact_on_file": {
-    "flag": 492,
-    "pass": 379
+    "flag": 490,
+    "pass": 381
    },
    "enrolled": {},
    "entity_named": {
@@ -56,13 +56,13 @@
     "pass": 811
    },
    "homebuilder": {
-    "flag": 203,
-    "held": 268,
+    "flag": 202,
+    "held": 269,
     "pass": 400
    },
    "hubspot": {
-    "flag": 8,
-    "pass": 7
+    "flag": 6,
+    "pass": 9
    },
    "not_financed": {
     "flag": 33,
@@ -71,8 +71,8 @@
    },
    "owner_set": {},
    "paid_lookup": {
-    "flag": 3,
-    "pass": 1
+    "flag": 5,
+    "pass": 3
    },
    "project": {
     "flag": 12,
@@ -92,22 +92,22 @@
   },
   "passed": 25,
   "projects": 871,
-  "ready": 0,
-  "rules_hash": "0b07ae6f4495"
+  "ready": 2,
+  "rules_hash": "dcd943b5c0e2"
  },
  "Signal Explorer tabs": {
-  "as_of": "2026-12-21T15:30:37Z",
-  "held": 833,
+  "as_of": "2026-12-21T20:14:25Z",
+  "held": 834,
   "held_allocated": 135,
   "held_other": 0,
-  "held_tab": 698,
+  "held_tab": 699,
   "lead_builders": 559,
   "lead_status": {
-   "held": 698,
+   "held": 699,
    "needs": 10,
-   "pool": 6,
-   "ready": 0,
-   "waiting": 22,
+   "pool": 8,
+   "ready": 2,
+   "waiting": 17,
    "with a rep before": 90,
    "with a rep now": 155
   },
@@ -115,9 +115,9 @@
   "with_rep": 245
  },
  "Signal Radar": {
-  "as_of": "2026-12-21T15:30:37Z",
-  "ready": 0,
-  "rules_hash": "0b07ae6f4495",
+  "as_of": "2026-12-21T20:14:25Z",
+  "ready": 2,
+  "rules_hash": "dcd943b5c0e2",
   "step_mismatch": 0
  }
 }

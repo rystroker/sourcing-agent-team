@@ -8558,3 +8558,19 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-21T15:58:27Z,2026-12-21,L-000667,loan_checked_on,2026-12-17,2026-12-21,master_leads.py,source changed
 2026-12-21T15:58:27Z,2026-12-21,L-000667,elementix,Elementix: TLM Properties of NC LLC (builder); 5 homes sold since 2023,Elementix: TLM Properties of NC LLC (builder); 5 homes sold since 2023; 0 lots bought since 2023; address found,master_leads.py,source changed
 2026-12-21T15:58:27Z,2026-12-21,L-000673,elementix,Elementix: TPG AG EHC III MULTI STATE 6 LLC (investor); address found,Elementix: Lennar Carolinas LLC (builder); 10 lots bought since 2023; latest lot buy 2026-10-20; address found,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000926,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000926,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000962,furthest_gate,Contact · waiting,Your approval · waiting,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000962,status,Waiting on data,Ready for your approval,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000963,furthest_gate,Contact · waiting,Your approval · waiting,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000963,status,Waiting on data,Ready for your approval,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000483,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000483,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000552,furthest_gate,Contact · waiting,Contact on file · needed,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000552,status,Waiting on data,Needs contact,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000600,furthest_gate,Homebuilder · waiting,Homebuilder · held,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000600,status,Waiting on data,Held: 2 Homebuilder,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000600,held_reason,,Homebuilder not confirmed,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000600,held_detail,,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000608,furthest_gate,Contact · waiting,Contact on file · needed,master_leads.py,source changed
+2026-12-21T20:43:12Z,2026-12-21,L-000608,status,Waiting on data,Needs contact,master_leads.py,source changed
