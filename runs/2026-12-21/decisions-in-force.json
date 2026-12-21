@@ -517,6 +517,10 @@
   {
    "id": "D-100",
    "line": "The homebuilder gate is one test for every row: 2+ of home sales to individuals, home permits in its own name, lot takedowns, construction loans (state license later) within 24 months, from stored signal facts (data/verify/builder-signals.csv) with LLCs tied to their builder first; developer, custom builder and land banker are labeled, not failed; no website required. Go-live after a held-out backtest (90%+ known builders pass, under 5% known non-builders); the leads it stopped before are re-run. Review after 2 weeks: 'waiting on homebuilder' under 5 a morning, 'Not a builder' marks under 5% of released (D-100; trial, review 2027-01-04)"
+  },
+  {
+   "id": "D-NEW-flaggedpass",
+   "line": "The D-100 two-signal homebuilder test stays off (backtest 2026-12-21: 11 of 111 known builders pass, 2 of 21 known non-builders; the numbers go to Keenan for the parent-builder mapping). Short term: a lead stopped at the homebuilder gate for lack of proof passes, flagged for the rep with what is missing, when county records show 1+ builder signal or research reads the company as a homebuilder or developer; evidence against still holds. Review after 2 weeks: reps' 'Not a builder' marks on flagged leads (D-NEW-flaggedpass; trial, review 2027-01-04)"
   }
  ]
 }

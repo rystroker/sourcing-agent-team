@@ -134,6 +134,15 @@ def evaluate(lead, ctx):
         out["homebuilder"] = ("held", "builder not confirmed (research done; returns when the filing changes)")
     if "lot_count" in HR and ctx.get("lots_researched") and out["project"][0] == "flag" and "lot count" in str(out["project"][1]):
         out["project"] = ("held", "lot count not on record (search done; returns when the filing changes)")
+    # Short-term flagged pass (Ryan, 2026-12-21: "a short term solution that passes through more leads but with a flag to
+    # the reps what's missing"; scope "A": only leads with some record evidence). A lead stopped here for lack of proof
+    # (rules intake.builder_evidence.flagged_pass.reasons), never one with evidence against, passes, flagged, when county
+    # records or research show building activity (ctx builder_evidence, from scripts/builder_signals.py).
+    FP = (_P["intake"].get("builder_evidence") or {}).get("flagged_pass") or {}
+    if FP.get("on") and ctx.get("builder_evidence") and out["homebuilder"][0] in ("held", "flag") \
+            and any(str(out["homebuilder"][1]).startswith(x) for x in FP.get("reasons", [])):
+        miss = "no website found" if "no website" in str(out["homebuilder"][1]) else "builder not confirmed"
+        out["homebuilder"] = ("pass", f"FLAG {miss}: confirm they build homes · " + ctx["builder_evidence"])
     if GE.get("lots_source_only") and out["project"][0] == "flag" and "lot count" in str(out["project"][1]):
         # Ryan, 2026-12-16 (relayed by the Lead Verify Triage thread): "the Signal Explorer is where all the data lives - if
         # lot count is not in there, assume we don't have access to that data": no portal search; held until the filing changes
@@ -548,6 +557,8 @@ def ranked_results(date, APR, src=None, xs=None):
         ctx["location"] = best_location(SL.get("sc:" + x["site_code"] + "|" + x["builder"]), SL.get("sc:" + x["site_code"]) if x["site_code"] else None,
                                         x.get("own_location"))
         ctx["rep_site_known"] = rep_site_known(date, x["builder"], x["project"], cid)
+        import builder_signals as BS
+        ctx["builder_evidence"] = BS.evidence(F.bkey(x["builder"]), (held_findings().get(x["id"]) or {}).get("builder_role", ""))
         o, step = evaluate(x, ctx)
         out.append({"id": x["id"], "builder": x["builder"], "project": x["project"], "step": step, "sig": sig(o), "origin": x.get("origin", "ranked"),
                     "site_code": x["site_code"], "metro": x["metro"], "lots": x["lots"], "rank": x["rank"], "company_id": cid,
@@ -773,6 +784,8 @@ def run(date, write=True):
             ctx["area"] = {"loan": f_.get("area_loan_result", ""), "theirs": th}
         same = bool(r) and f_.get("fingerprint") == VQ.fingerprint(r)   # the research ran on this filing as it stands
         ctx["builder_researched"] = same and bool((f_.get("builder_role") or "").strip())
+        import builder_signals as BS
+        ctx["builder_evidence"] = BS.evidence(F.bkey(x.get("builder", "")), f_.get("builder_role", "")) if x.get("builder") else ""
         ctx["lots_researched"] = same and bool((f_.get("lots_checked_on") or "").strip())
         out, step = evaluate(x, ctx)
         res.append({"id": x["id"], "builder": x.get("builder", ""), "project": x.get("project", ""), "step": step, "sig": sig(out),
@@ -875,6 +888,13 @@ def self_test():
     o, s = evaluate(un, C(contact="hubspot"))
     assert o["not_financed"][0] == "pass" and o["not_financed"][1].startswith("UNCLEAR:") and s == "your approval", "D-072: Ready, flagged"
     assert evaluate(un, C())[0]["paid_lookup"][0] == ("wait" if "UNCLEAR" in _ULR else "n/a"), "UNCLEAR buys a contact only when the rules list it (unlock_loan_results)"
+    if ((_P["intake"].get("builder_evidence") or {}).get("flagged_pass") or {}).get("on"):
+        o, s = evaluate(P(), C(contact="phone", web=("hold", "web lookup: no website found"), builder_evidence="county records: 5 home sales"))
+        assert o["homebuilder"][0] == "pass" and o["homebuilder"][1].startswith("FLAG no website found") and s == "your approval", "no website + record evidence: passes, flagged"
+        o, s = evaluate(P(), C(contact="phone", web=("hold", "web lookup: no website found")))
+        assert s == "held: homebuilder", "no website and no record evidence: still held"
+        o, s = evaluate(P(), C(contact="phone", web=("hold", "web lookup says not a homebuilder"), builder_evidence="county records: 5 home sales"))
+        assert s == "held: homebuilder", "evidence against is never passed by the flagged pass"
     o, s = evaluate(P(), C(web=("hold", "no site")))
     assert o["homebuilder"][0] == "held" and s == "held: homebuilder" and o["paid_lookup"][0] == "n/a", "W & W: checked, no site"
     o, s = evaluate(P(), C(web=("wait", "no lookup yet")))

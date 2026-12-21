@@ -1202,7 +1202,25 @@
     "independent"
    ],
    "builders_tab_min_homes": 1,
-   "developers_pass": true
+   "developers_pass": true,
+   "flagged_pass": {
+    "on": true,
+    "min_record_signals": 1,
+    "min_count": {
+     "home_sales": 3,
+     "lot_takedowns": 1,
+     "construction_loans": 2
+    },
+    "roles": [
+     "homebuilder",
+     "developer"
+    ],
+    "reasons": [
+     "web: web lookup: no website found",
+     "builder not confirmed",
+     "web not checked yet: checked"
+    ]
+   }
   },
   "held_research": {
    "daily": true,

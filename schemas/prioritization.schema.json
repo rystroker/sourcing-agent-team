@@ -2649,6 +2649,18 @@
       },
       "developers_pass": {
        "type": "boolean"
+      },
+      "flagged_pass": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["on", "min_record_signals", "min_count", "roles", "reasons"],
+       "properties": {
+        "on": {"type": "boolean"},
+        "min_record_signals": {"type": "integer", "minimum": 1, "maximum": 4},
+        "min_count": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1}},
+        "roles": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "reasons": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}
+       }
       }
      }
     },
