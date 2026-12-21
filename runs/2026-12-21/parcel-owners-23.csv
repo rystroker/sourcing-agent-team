@@ -1,0 +1,3 @@
+id,parcel_id,parcel_match,owner_name,owner_type,owner_entity_id,owner_people,owner_since,deed_url,parcel_address,checked_on,parcel_lat,parcel_lon,parcel_county
+pi:1674966,cee9e9cb-6ef9-521a-84e5-d1447a4166eb,exact,JOSEPH GIORDANO,PERSON,0b53dbed-601e-5784-94d2-0f34b2b900c3,JOSEPH GIORDANO|GIORDANO FAMILY REVOCABLE LIVING TRUST,2023-08-07,https://app.elementix.com/documents/deed/578eb542-d726-4e95-a12d-529b135ad274,"22212 COUNTRY CLUB CIR, CORNELIUS, NC 28031",2026-12-21,35.50256,-80.88365,Mecklenburg County
+pi:10009978,646fdc20-a4c0-50fa-894c-b7e9a533334e,exact,ANSELON HARRINGTON,PERSON,269c8ca4-6878-54d2-babe-1128b90ddfa7,ANSELON HARRINGTON|SARAH HARRINGTON,,,"2502 W TIDWELL RD #A, HOUSTON, TX 77091",2026-12-21,29.847182,-95.446883,Harris County
