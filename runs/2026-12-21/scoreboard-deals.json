@@ -237,6 +237,32 @@
    "stuck_over": null
   },
   {
+   "deal_id": "70106141586",
+   "deal": "ScottCommunities_RanchoCabrilloPH1J_PHX",
+   "stage_id": "1158225588",
+   "stage": "New Submission",
+   "owner_id": "404745642",
+   "amount": null,
+   "requested_loan_amount": 10000000.0,
+   "units": 121.0,
+   "lots": 232.0,
+   "next_step": null,
+   "close_date": "2027-03-21",
+   "lost_reason": null,
+   "lost_note": null,
+   "former_stage": "New Submission",
+   "entered_stage": "2026-12-21",
+   "created": "2026-12-21",
+   "submitted": "2026-12-21",
+   "capital_review": null,
+   "loi": null,
+   "lost": null,
+   "hold": null,
+   "days_in_stage": 0,
+   "stuck": false,
+   "stuck_over": 14
+  },
+  {
    "deal_id": "64519460970",
    "deal": "SylvanRoad_SPF25_MM",
    "stage_id": "1158225589",
@@ -2769,33 +2795,57 @@
    "lost": null,
    "hold": null,
    "days_in_stage": 4
+  },
+  {
+   "deal_id": "70106141586",
+   "deal": "ScottCommunities_RanchoCabrilloPH1J_PHX",
+   "stage_id": "1158225588",
+   "stage": "New Submission",
+   "owner_id": "404745642",
+   "amount": null,
+   "requested_loan_amount": 10000000.0,
+   "units": 121.0,
+   "lots": 232.0,
+   "next_step": null,
+   "close_date": "2027-03-21",
+   "lost_reason": null,
+   "lost_note": null,
+   "former_stage": "New Submission",
+   "entered_stage": "2026-12-21",
+   "created": "2026-12-21",
+   "submitted": "2026-12-21",
+   "capital_review": null,
+   "loi": null,
+   "lost": null,
+   "hold": null,
+   "days_in_stage": 0
   }
  ],
  "funnel": {
   "since": "2026-01-01",
   "all": {
-   "submitted": 99,
+   "submitted": 100,
    "capital_review": 53,
    "loi": 29,
    "loi_without_capital_review_date": 6,
    "lost": 62,
    "hold": 12,
    "lost_with_reason": 61,
-   "still_new_submission": 5,
+   "still_new_submission": 6,
    "median_days_sub_to_cr": 0,
    "median_days_cr_to_loi": 2,
    "median_days_sub_to_loi": 6
   },
   "by_owner": {
    "404745642": {
-    "submitted": 43,
+    "submitted": 44,
     "capital_review": 26,
     "loi": 15,
     "loi_without_capital_review_date": 0,
     "lost": 20,
     "hold": 9,
     "lost_with_reason": 20,
-    "still_new_submission": 1,
+    "still_new_submission": 2,
     "median_days_sub_to_cr": 1,
     "median_days_cr_to_loi": 9,
     "median_days_sub_to_loi": 12
@@ -2873,9 +2923,9 @@
  },
  "late_stage_days": 45,
  "counts": {
-  "open": 15,
-  "submitted_cohort": 99
+  "open": 16,
+  "submitted_cohort": 100
  },
  "truncated": false,
- "pulled_at": "2026-12-21T20:40:02Z"
+ "pulled_at": "2026-12-21T22:40:34Z"
 }

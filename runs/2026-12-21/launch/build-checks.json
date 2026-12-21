@@ -58,7 +58,7 @@
   "touches": [],
   "triage": [],
   "views_agree": [
-   "Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-21T15:30:37Z; the ledger is at 2026-12-21T20:14:25Z. Rebuild and republish it in the same run (scripts/lead_pages.py)"
+   "Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-21T20:14:25Z; the ledger is at 2026-12-21T22:43:24Z. Rebuild and republish it in the same run (scripts/lead_pages.py)"
   ],
   "web": [],
   "web_hold": []

@@ -8574,3 +8574,179 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-21T20:43:12Z,2026-12-21,L-000600,held_detail,,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
 2026-12-21T20:43:12Z,2026-12-21,L-000608,furthest_gate,Contact · waiting,Contact on file · needed,master_leads.py,source changed
 2026-12-21T20:43:12Z,2026-12-21,L-000608,status,Waiting on data,Needs contact,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000910,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000910,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000911,furthest_gate,Homebuilder · waiting,Contact on file · needed,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000911,status,Waiting on data,Needs contact,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000008,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000008,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000008,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000008,held_detail,builder not confirmed (research done; returns when the filing changes),not a development filing (Forsyth case type VA),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000914,furthest_gate,Homebuilder · waiting,Contact on file · needed,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000914,status,Waiting on data,Needs contact,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000919,furthest_gate,Homebuilder · waiting,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000919,status,Waiting on data,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000034,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000034,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000034,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000034,held_detail,builder not confirmed (research done; returns when the filing changes),project not named,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000060,furthest_gate,Homebuilder · held,Owns the land · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000060,status,Held: 2 Homebuilder,Waiting on data,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000060,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000060,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000076,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000076,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000076,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000076,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000078,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000078,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000078,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000078,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000141,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000141,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000141,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000141,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000169,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000169,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000169,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000169,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000184,furthest_gate,Homebuilder · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000184,status,Held: 2 Homebuilder,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000184,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000184,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000186,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000186,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000186,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000186,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000199,furthest_gate,Homebuilder · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000199,status,Held: 2 Homebuilder,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000199,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000199,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000237,furthest_gate,Homebuilder · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000237,status,Held: 2 Homebuilder,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000237,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000237,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000240,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000240,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000240,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000240,held_detail,web: web lookup: no website found,"4 lots, under 5",master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000256,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000256,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000256,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000256,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000258,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000258,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000258,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000258,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000925,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000925,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000941,furthest_gate,Homebuilder · waiting,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000941,status,Waiting on data,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000942,furthest_gate,Homebuilder · waiting,Contact on file · needed,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000942,status,Waiting on data,Needs contact,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000268,furthest_gate,Homebuilder · held,Owns the land · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000268,status,Held: 2 Homebuilder,Waiting on data,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000268,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000268,held_detail,builder not confirmed (research done; returns when the filing changes),,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000281,furthest_gate,Homebuilder · waiting,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000281,status,Waiting on data,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000285,furthest_gate,Homebuilder · held,Owns the land · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000285,status,Held: 2 Homebuilder,Waiting on data,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000285,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000285,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000307,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000307,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000307,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000307,held_detail,web: web lookup: no website found,"2 lots, under 5",master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000327,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000327,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000327,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000327,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000340,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000340,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000340,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000340,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000397,furthest_gate,Homebuilder · waiting,Owns the land · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000434,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000434,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000434,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000434,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000447,furthest_gate,Homebuilder · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000447,status,Held: 2 Homebuilder,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000447,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000447,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000468,furthest_gate,Homebuilder · held,HubSpot · needed,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000468,status,Held: 2 Homebuilder,Needs HubSpot,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000468,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000468,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000495,furthest_gate,Homebuilder · held,Contact on file · needed,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000495,status,Held: 2 Homebuilder,Needs contact,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000495,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000495,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000499,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000499,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000499,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000499,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000501,furthest_gate,Homebuilder · waiting,Owns the land · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000525,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000525,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000525,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000525,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000526,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000526,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000526,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000526,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000539,furthest_gate,Homebuilder · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000539,status,Held: 2 Homebuilder,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000539,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000539,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000540,furthest_gate,Homebuilder · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000540,status,Held: 2 Homebuilder,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000540,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000540,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000544,furthest_gate,Homebuilder · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000544,status,Held: 2 Homebuilder,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000544,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000544,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000545,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000545,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000545,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000545,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000547,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000547,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000547,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000547,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000560,furthest_gate,Homebuilder · held,Contact on file · needed,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000560,status,Held: 2 Homebuilder,Needs contact,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000560,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000560,held_detail,builder not confirmed (research done; returns when the filing changes),,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000577,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000577,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000577,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000577,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000592,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000592,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000592,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000592,held_detail,web: web lookup: no website found,project not named,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000595,furthest_gate,Homebuilder · held,Contact on file · needed,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000595,status,Held: 2 Homebuilder,Needs contact,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000595,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000595,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000624,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000624,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000624,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000624,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000630,furthest_gate,Homebuilder · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000630,status,Held: 2 Homebuilder,Ready for your approval,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000630,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000630,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000631,furthest_gate,Homebuilder · held,Project · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000631,status,Held: 2 Homebuilder,Waiting on data,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000631,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000631,held_detail,web: web lookup: no website found,,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000649,furthest_gate,Homebuilder · waiting,Owns the land · waiting,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000661,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000661,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000661,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000661,held_detail,web: web lookup: no website found,lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-21T22:43:32Z,2026-12-21,L-000667,furthest_gate,Homebuilder · waiting,Owns the land · waiting,master_leads.py,source changed

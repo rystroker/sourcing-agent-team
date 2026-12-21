@@ -1,7 +1,7 @@
 # Sourcing Scoreboard — 2026-12-21            (previous: 2026-12-20)
 
 ## Blocked / flagged
-Monday 2026-12-21 data refresh (about 15:50 ET). Capital Review this month 6 (last month 2). Three biggest logging gaps: (1) Calls vs emails this month: Michael 11 outbound calls against 102 emails, Ben 37 against 77; Michael has no outbound call logged this week (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 19, Ben 21 of 34 (no engaged_date: 16 and 20; Ben has 1 with nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Deals with no company link are counted in the monthly totals but can be missing from the deal name lists. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY); meeting outcome is mostly blank. Decision for Ryan: none.
+Monday 2026-12-21 data refresh (about 17:40 ET). Capital Review this month 6 (last month 2). Three biggest logging gaps: (1) Calls vs emails this month: Michael 11 outbound calls against 102 emails, Ben 37 against 77; Michael has no outbound call logged this week (texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 16 of 19, Ben 21 of 34 (no engaged_date: 16 and 20; Ben has 1 with nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Deals with no company link are counted in the monthly totals but can be missing from the deal name lists. Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY); meeting outcome is mostly blank. Decision for Ryan: none.
 
 **Data gaps found by the pull (generated):**
 - Michael Lipman: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
@@ -99,7 +99,7 @@ Unlogged-activity flags:
 | Rep | new builders week to date | trailing full week | replies WTD | trailing | Engaged WTD | trailing | Project submissions WTD | trailing |
 |---|---|---|---|---|---|---|---|---|
 | Michael Lipman | 1 | 8 | 1 | 5 | 0 | 5 | 0 | 2 |
-| Ben Conte | 0 | 3 | not logged (Ben) | 52 | 1 | 4 | 0 | 2 |
+| Ben Conte | 0 | 3 | not logged (Ben) | 52 | 1 | 4 | 1 | 2 |
 (Monday to today: 2026-12-21 to 2026-12-21; previous Monday to Sunday: 2026-12-14 to 2026-12-20. Same definitions as above.)
 
 ## Not logged / data gaps
@@ -176,7 +176,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-Refresh about 15:50 ET: queries in reference/scoreboard-queries.md re-run live via query_crm_data and written to the raw files by script from the tool results (no hand copy). Pre-window B2/B3/B5 checked by live footer total (LIMIT 1), all unchanged (421, 131, 446, 206, 412, 13, 382, 37); their saved rows were kept. Engagement: only the current RWh/MWf chunk (to 12-22) and December EM re-run; earlier months kept. CB1 rejected again (properties absent). ARM queries now also select COMPANY.name so HubSpot returns the company id column; row counts 69/44/21/0/1. The Beach Company is new for Michael: V2/V5 style check for it returned no email or call before 10-05. Meeting files include future-dated rows as HubSpot returns them. Some first attempts failed with 'Unknown RPC service error' when run in parallel; all succeeded on retry.
+Refresh about 17:40 ET: queries re-run live and written to raw files by script from the tool results. E, C, M, K, G2d and ARM-E/C/R re-pulled as tails from 2026-12-14 and merged over earlier rows; globals, X1-X7, C3, ARM-M, ARM-D in full. Not re-pulled: B2/B3/B5, V2/V5 (no new B1/B4 company ids), older engagement chunks. B1/B4 tails added no company. CB1 rejected again (properties absent). Spot re-run: Capital Review this month 6 matches D1; Ben sent emails since 2026-12-21 = 3 matches E1. No query was capped at 500 rows.
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-26.
@@ -194,7 +194,7 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-12-14 | 34 | 7 | 41 | 8 | 5 | 0 | 5 | 2 | 0 |
 | 2026-12-21 (to date) | 5 | 0 | 5 | 1 | 1 | 0 | 0 | 0 | 0 |
 | **8-week average** | 27.5 | 1.4 | 28.9 | 3.1 | 6.0 | 1.4 | 1.9 | 0.9 | 0.4 |
-(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 46, 11-30: 71, 12-07: 47, 12-14: 42, 12-21: 8 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 46, 11-30: 71, 12-07: 47, 12-14: 42, 12-21: 9 (E3); only those on sourcing-flagged companies count as replies.)
 
 **Ben Conte**
 | week of | emails sent | calls out | touches | new builders | replies | meetings | Engaged | Project submissions | Capital Review |
@@ -207,10 +207,10 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-11-30 | 43 | 7 | 50 | 6 | 16 | 1 | 8 | 1 | 1 |
 | 2026-12-07 | 18 | 11 | 29 | 5 | 16 | 6 | 6 | 1 | 1 |
 | 2026-12-14 | 25 | 18 | 43 | 3 | 52 | 8 | 4 | 2 | 2 |
-| 2026-12-21 (to date) | 3 | 1 | 4 | 0 | not logged (Ben) | 1 | 1 | 0 | 0 |
+| 2026-12-21 (to date) | 3 | 1 | 4 | 0 | not logged (Ben) | 1 | 1 | 1 | 0 |
 | **8-week average** | 27.8 | 4.5 | 32.2 | 5.4 | 21.2 | 3.8 | 3.4 | 1.1 | 1.0 |
-(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 26, 11-30: 58, 12-07: 31, 12-14: 68, 12-21: 13 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 26, 11-30: 58, 12-07: 31, 12-14: 68, 12-21: 17 (E3); only those on sourcing-flagged companies count as replies.)
 
-Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 7 (D2).
+Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 8 (D2).
 
-_Generated 2026-12-21T15:44:46-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-21T17:42:59-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._

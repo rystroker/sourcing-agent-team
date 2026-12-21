@@ -1,28 +1,27 @@
 {
  "date": "2026-12-21",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-21T20:14:25Z",
- "rules_hash": "dcd943b5c0e2",
+ "as_of": "2026-12-21T22:43:24Z",
+ "rules_hash": "0446edce2f8b",
  "steps": {
-  "held: homebuilder": 141,
+  "held: homebuilder": 99,
   "held: entity_named": 60,
-  "waiting on homebuilder, theirs": 4,
-  "held: project": 48,
-  "waiting on homebuilder": 8,
+  "Needs contact": 11,
+  "held: project": 71,
+  "waiting on theirs": 11,
+  "your approval": 13,
+  "held: allocated": 15,
+  "Needs HubSpot": 4,
   "held: address": 37,
   "held: timely": 536,
-  "waiting on theirs": 4,
-  "waiting on project, theirs": 1,
-  "Needs HubSpot": 5,
-  "Pool": 8,
-  "Needs contact": 5,
-  "your approval": 2,
-  "held: allocated": 12
+  "waiting on project, theirs": 2,
+  "waiting on homebuilder": 2,
+  "Pool": 10
  },
  "gates_rows": 871,
- "not_in_pool": 701,
- "held": 699,
- "passed": 2,
+ "not_in_pool": 696,
+ "held": 683,
+ "passed": 13,
  "held_allocated": 135,
  "held_other": 0,
  "allocated_left_out": {
@@ -31,26 +30,25 @@
  },
  "ledger": {
   "projects": 871,
-  "held": 834,
+  "held": 818,
   "held_with_rep": 135,
-  "shown": 699,
+  "shown": 683,
   "not_held": {
-   "waiting on homebuilder, theirs": 4,
-   "waiting on homebuilder": 8,
-   "waiting on theirs": 4,
-   "waiting on project, theirs": 1,
-   "Needs HubSpot": 5,
-   "Pool": 8,
-   "Needs contact": 5
+   "Needs contact": 11,
+   "waiting on theirs": 11,
+   "Needs HubSpot": 4,
+   "waiting on project, theirs": 2,
+   "waiting on homebuilder": 2,
+   "Pool": 10
   },
-  "passed": 2,
+  "passed": 13,
   "not_held_with_rep": 0
  },
  "by_who": {
-  "Keenan's sheet data": 52,
+  "Keenan's sheet data": 72,
   "A rule change (Ryan)": 118,
-  "Research a thread can do": 70,
-  "Stays held": 459
+  "Research a thread can do": 35,
+  "Stays held": 458
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -64,7 +62,7 @@
   "web": "Web search on the builder",
   "auto": "Runs on its own each morning"
  },
- "no_data": 29,
+ "no_data": 32,
  "sections": [
   {
    "gate": "entity_named",
@@ -7000,7 +6998,7 @@
   {
    "gate": "homebuilder",
    "label": "Homebuilder",
-   "held": 135,
+   "held": 96,
    "groups": [
     {
      "label": "Builder not confirmed (research done)",
@@ -7012,32 +7010,6 @@
       "elementix"
      ],
      "rows": [
-      {
-       "id": "pi:1449466",
-       "builder": "Bowen & Bowen Homebuilders",
-       "project": "",
-       "market": "",
-       "lots": "",
-       "filed": "",
-       "stage": "",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)",
-       "research": "Elementix: Bowen & Bowen Homebuilders · Web (2026-12-17): site not confirmed; builder not confirmed"
-      },
-      {
-       "id": "pi:1449728",
-       "builder": "David Patterson Homes; Hoff Homes",
-       "project": "Shady Shores",
-       "market": "Atlanta",
-       "lots": "",
-       "filed": "2026-10-30",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)",
-       "research": "Elementix: David Patterson Homes (builder) · Web (2026-12-17): site not confirmed; builds homes"
-      },
       {
        "id": "pi:11730963",
        "builder": "Josh Becker development LLCs",
@@ -7193,19 +7165,6 @@
        "origin": "lead",
        "why": "builder not confirmed (research done; returns when the filing changes)",
        "research": "Elementix: not found (No exact Elementix entity match in NC (only similar names); no coordinates to check site) · Web (2026-12-17): site not confirmed; builder not confirmed"
-      },
-      {
-       "id": "pi:10083241",
-       "builder": "3300 Anita Gardens LLC",
-       "project": "Anita Trails",
-       "market": "Houston",
-       "lots": "7",
-       "filed": "2026-12-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)",
-       "research": "Elementix: 3300 ANITA GARDENS LLC (developer); 0 homes sold since 2023; 4 lots bought since 2023; latest lot buy 2025-06-11; address found · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
        "id": "pi:10026858",
@@ -7559,19 +7518,6 @@
        "research": "Elementix: BBNE Development LLC (developer); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-04-30 · Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
-       "id": "pi_raleigh:477419",
-       "builder": "CR 1306 & 0 LLC (project LLC)",
-       "project": "1306 Creech Road Homes",
-       "market": "Raleigh",
-       "lots": "37",
-       "filed": "2026-10-14",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "builder not confirmed (research done; returns when the filing changes)",
-       "research": "Elementix: CR 1306 & 0 LLC (other); 0 homes sold since 2023; 7 lots bought since 2023; latest lot buy 2025-06-27; address found · Web (2026-12-17): site not confirmed; builder not confirmed"
-      },
-      {
        "id": "pi_raleigh:506210",
        "builder": "CSC Group LLC",
        "project": "0 GIDEON DR WAKE FOREST 27587",
@@ -7780,618 +7726,7 @@
        "research": "Elementix: White Oak Estates LLC (other); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2024-04-03; address found · Web (2026-12-17): site not confirmed; builder not confirmed"
       }
      ],
-     "count": 59
-    },
-    {
-     "label": "No website found (web check)",
-     "clears": "A website found for the company, or a rule change on the web check",
-     "who": "research",
-     "missing": "Evidence they build homes to sell",
-     "sources": [
-      "web",
-      "elementix"
-     ],
-     "rows": [
-      {
-       "id": "pi:11529161",
-       "builder": "PHAU - LARIAT 108 LLC",
-       "project": "Lariat Section 12A",
-       "market": "Austin",
-       "lots": "81",
-       "filed": "2026-08-11",
-       "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: PHAU LARIAT 108 LLC (developer); 0 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:11528909",
-       "builder": "Turnstyle Homes LLC",
-       "project": "VILLAS AT COTTONWOOD TRAIL",
-       "market": "Austin",
-       "lots": "",
-       "filed": "2026-06-23",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (2 sales to individuals (2024-12, 2025-01), 1 lot sale to an LLC; fewer than 3 homes; first) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:12720075",
-       "builder": "VALE BUILDING GROUP INC",
-       "project": "Prairie Springs",
-       "market": "Austin",
-       "lots": "",
-       "filed": "2026-06-29",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "Touched",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (Entity matched; no deeds on record since 2023-01-01) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:1650778",
-       "builder": "Carolinas Properties (Mukesh Guntaka)",
-       "project": "Rayna Springs - RTAP",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "2026-10-26",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Carolinas Properties LLC (builder); 11 homes sold since 2023; 7 lots bought since 2023 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:1649947",
-       "builder": "Classic Homes",
-       "project": "Redbud Place",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "2026-07-20",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (Entity matched; no deeds recorded since 2023-01-01) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:4934392",
-       "builder": "GBM Land & Construction LLC",
-       "project": "Reid Road Lots # 1-3",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "2026-08-06",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:4934479",
-       "builder": "JSII Builders LLC",
-       "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
-       "market": "Charlotte",
-       "lots": "6",
-       "filed": "2026-09-24",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi:4934323",
-       "builder": "Karrus Design, LLC",
-       "project": "4560000015 Couick Place - Charlotte Highway",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "2026-06-26",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Karrus Design LLC (builder); 7 homes sold since 2023; 10 lots bought since 2023; latest lot buy 2026-06-09 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:1650734",
-       "builder": "Legacy Prime Services LLC",
-       "project": "3-BEDROOM DUPLEX",
-       "market": "Charlotte",
-       "lots": "8",
-       "filed": "2026-09-20",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Legacy Prime Services LLC (investor); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2025-05-15 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi:2709688",
-       "builder": "LKI Realty (Troy Knight)",
-       "project": "7235 THERMAL FDP",
-       "market": "Charlotte",
-       "lots": "56",
-       "filed": "2026-07-15",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: LKI Realty LLC (builder); 13 homes sold since 2023; 12 lots bought since 2023; latest lot buy 2026-05-27 · Web (2026-12-11): no site found; builder not confirmed (no matching company)"
-      },
-      {
-       "id": "pi:1650324",
-       "builder": "Rea Farms Construction",
-       "project": "Rea Farms Major Infrastructure",
-       "market": "Charlotte",
-       "lots": "33",
-       "filed": "2026-10-05",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Rea Farms Construction LLC (developer); 0 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-16): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "xbfbfbbfb15",
-       "builder": "Red Dirt Properties of NC (owner-builder)",
-       "project": "1026 Tennessee St lots",
-       "market": "Charlotte",
-       "lots": "4",
-       "filed": "2026-01-29",
-       "stage": "Plat recorded (window not graded by Keenan)",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Red Dirt Properties of NC LLC (builder); 14 homes sold since 2023; 11 lots bought since 2023; latest lot buy 2026-05-08 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:1651015",
-       "builder": "Ujenzi Partners",
-       "project": "6213 Freedom Drive",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "2026-06-16",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Ujenzi Partners LLC (builder); 3 homes sold since 2023; 5 lots bought since 2023; latest lot buy 2026-08-18 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:1651023",
-       "builder": "Wayfare Homes",
-       "project": "1712 Dunkirk",
-       "market": "Charlotte",
-       "lots": "",
-       "filed": "2026-07-21",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Wayfare Homes LLC (builder); 6 homes sold since 2023; 16 lots bought since 2023; latest lot buy 2026-09-30 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:10027385",
-       "builder": "BB Residential Group Inc (plat owner; same group as Fellows Village)",
-       "project": "Almeda Genoa Village",
-       "market": "Houston",
-       "lots": "70",
-       "filed": "2026-12-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: BB Residential Group Inc (builder); 4 homes sold since 2023; 3 lots bought since 2023; latest lot buy 2025-10-31 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:10313227",
-       "builder": "CHAMBERS TELGE LLC",
-       "project": "Chambers Creek Sec 13 Amending Plat No. 1",
-       "market": "Houston",
-       "lots": "2",
-       "filed": "2026-10-08",
-       "stage": "Plat in review: construction loan next",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Chambers Telge LLC (developer); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-10-23 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:10025708",
-       "builder": "D & L Building Services LLC (Ali Akhavan)",
-       "project": "Alabama Commons",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-10-01",
-       "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: D & L Building Services LLC; 0 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2025-08-01 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:10026904",
-       "builder": "Ecuahomes LLC",
-       "project": "South Victory Grove",
-       "market": "Houston",
-       "lots": "6",
-       "filed": "2026-12-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Ecuahomes LLC; 1 homes sold since 2023; 5 lots bought since 2023; latest lot buy 2026-11-25 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:10315572",
-       "builder": "Elk Ridge Homes LLC",
-       "project": "PINE ROCK SOUTH",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-08-19",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Elk Ridge Homes LLC; 2 homes sold since 2023; 6 lots bought since 2023; latest lot buy 2026-12-01 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:12744454",
-       "builder": "Innovent Capital LLC (Vibhu Sharma)",
-       "project": "Amenities on Trailmobile",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-12-17",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Innovent Capital LLC (investor); 1 homes sold since 2023; 4 lots bought since 2023; latest lot buy 2026-10-06 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:10013949",
-       "builder": "KOA Group Inc",
-       "project": "Mason Garden Place",
-       "market": "Houston",
-       "lots": "14",
-       "filed": "2026-08-20",
-       "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: KOA Group Inc (investor); 1 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2025-06-12 · Web (2026-12-16): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:10315699",
-       "builder": "Nuway Homes Texas LP (affiliate Lexington 26 LP)",
-       "project": "OAK HILLS MONTGOMERY",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-09-04",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Nuway Homes Texas LP (builder); 8 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi:10025281",
-       "builder": "R & A Custom Builders LLC",
-       "project": "Liberty Green",
-       "market": "Houston",
-       "lots": "5",
-       "filed": "2026-12-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: R & A Custom Builders LLC; 3 homes sold since 2023; 4 lots bought since 2023; latest lot buy 2025-08-01 · Web (2026-12-14): no site found; builder not confirmed (haiku)"
-      },
-      {
-       "id": "pi:10022686",
-       "builder": "SFA Caywood No 2 LLC",
-       "project": "Caywood Park replat no 1",
-       "market": "Houston",
-       "lots": "12",
-       "filed": "2026-08-06",
-       "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: SFA Caywood No 2 LLC; 0 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2024-11-04 · Web (2026-12-17): no site found; builder not confirmed"
-      },
-      {
-       "id": "pi:10009651",
-       "builder": "W & W Builders (Craig Weinstock)",
-       "project": "Riverside Terrace Sec 6",
-       "market": "Houston",
-       "lots": "42",
-       "filed": "2026-10-01",
-       "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-15): no site found; builder not confirmed"
-      },
-      {
-       "id": "pi:10026288",
-       "builder": "WISTERIA INTERESTS LLC",
-       "project": "West 99 GP",
-       "market": "Houston",
-       "lots": "",
-       "filed": "2026-12-03",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Wisteria Interests LLC (developer); 1 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2025-09-29 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi_raleigh:24136885",
-       "builder": "Aland Corp",
-       "project": "1014 W Murray Ave",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-08-07",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Aland Corp (builder); 2 homes sold since 2023; 3 lots bought since 2023; latest lot buy 2024-09-04 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi_raleigh:24136886",
-       "builder": "Aland Corp",
-       "project": "1004 W Murray Ave",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-08-07",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Aland Corp (builder); 2 homes sold since 2023; 3 lots bought since 2023 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi_raleigh:24071085",
-       "builder": "BP Acquisition Co LLC (Devin Solow)",
-       "project": "2600 Duke Homestead",
-       "market": "Raleigh",
-       "lots": "6",
-       "filed": "2026-07-20",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: BP Acquisition Co LLC (builder) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi_raleigh:24070961",
-       "builder": "BP Acquisition Co LLC (Devin Solow)",
-       "project": "2938 Ch Rd PL Revisions",
-       "market": "Raleigh",
-       "lots": "8",
-       "filed": "2026-07-02",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: BP Acquisition Co LLC (builder) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi_raleigh:11517041",
-       "builder": "Bridgeport Homes",
-       "project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
-       "market": "Raleigh",
-       "lots": "5",
-       "filed": "2026-09-28",
-       "stage": "Plat recorded, in the window: construction loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-15): no site found; builder not confirmed"
-      },
-      {
-       "id": "pi_raleigh:24136992",
-       "builder": "Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)",
-       "project": "120 Broadway Townhomes-Correction",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-08-18",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Broadway Townhomes LLC (builder); 4 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi_raleigh:24202760",
-       "builder": "Buildology Ventures",
-       "project": "2803 Rochelle",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-08-12",
-       "stage": "Plat in review: construction loan next",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Buildology Ventures LLC; 1 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi_raleigh:24202625",
-       "builder": "C L Harris Group",
-       "project": "4717, 4716 Riverside-Property of Wilk W. Hix",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-09-16",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: C L Harris Group Inc; 1 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2026-02-13 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi_raleigh:24075252",
-       "builder": "Florencio Gonzalez companies",
-       "project": "3722 Randolph Rd",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-07-31",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi_raleigh:1408238",
-       "builder": "Goetze / Deacon Development",
-       "project": "Wynstan",
-       "market": "Raleigh",
-       "lots": "27",
-       "filed": "2026-09-25",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi_raleigh:483798",
-       "builder": "Goetze / Deacon Development",
-       "project": "DSLC - The Townes at Worthelen",
-       "market": "Raleigh",
-       "lots": "65",
-       "filed": "2026-09-18",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi_raleigh:1408270",
-       "builder": "GreyHill Development (Greyson Berry)",
-       "project": "",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-10-22",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: GreyHill Development LLC (developer); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2025-03-05 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi_raleigh:1408173",
-       "builder": "Hayden Marshburn Custom Homes LLC",
-       "project": "3636 BAILEY MEADOWS DR",
-       "market": "Raleigh",
-       "lots": "18",
-       "filed": "2026-08-11",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Hayden Marshburn Custom Homes LLC (builder); 3 homes sold since 2023; 3 lots bought since 2023; latest lot buy 2026-01-07 · Web (2026-12-16): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi_raleigh:2574296",
-       "builder": "M.T. Murphy Construction",
-       "project": "Beulahmoore Subdivision",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-11-03",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi_raleigh:508144",
-       "builder": "Marquis Homes & Co",
-       "project": "Clemons Falls Subdivision",
-       "market": "Raleigh",
-       "lots": "19",
-       "filed": "2026-07-01",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Marquis Homes & Co (developer); 0 homes sold since 2023; 4 lots bought since 2023; latest lot buy 2026-07-09 · Web (2026-12-15): no site found; builder not confirmed"
-      },
-      {
-       "id": "pi_raleigh:13796712",
-       "builder": "Matthew Winslow / Michael Moss group (Youngsville NC)",
-       "project": "River Landing Subdivision Phase 1",
-       "market": "Raleigh",
-       "lots": "27",
-       "filed": "2026-11-04",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-16): no site found; builder not confirmed (Claude)"
-      },
-      {
-       "id": "pi_raleigh:508129",
-       "builder": "Morgan Development",
-       "project": "6721 SIBLEY DR WAKE FOREST 27587",
-       "market": "Raleigh",
-       "lots": "40",
-       "filed": "2026-11-03",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi_raleigh:21607198",
-       "builder": "SSN Builders",
-       "project": "1001 HARRIS MILL RD MORRISVILLE NC",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-08-12",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi_raleigh:19589512",
-       "builder": "St. Clair Construction Group",
-       "project": "7132 STONY HILL RD WAKE FOREST 27587",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-06-16",
-       "stage": "Plan approved: AD&C loan now",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: St Clair Construction Group LLC (builder); 2 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2023-09-01 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
-      },
-      {
-       "id": "pi_raleigh:484436",
-       "builder": "Tall Pines Custom Homes",
-       "project": "DSLC - Litchford Road Townhomes",
-       "market": "Raleigh",
-       "lots": "",
-       "filed": "2026-08-14",
-       "stage": "Plan filed: land development loan coming",
-       "rep": "",
-       "origin": "lead",
-       "why": "web: web lookup: no website found",
-       "research": "Elementix: Tall Pines Custom Homes LLC; 0 homes sold since 2023; 3 lots bought since 2023; latest lot buy 2025-12-30 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
-      }
-     ],
-     "count": 46
+     "count": 55
     },
     {
      "label": "Web says not a homebuilder; Keenan says builder",
@@ -8666,6 +8001,162 @@
      "count": 20
     },
     {
+     "label": "No website found (web check)",
+     "clears": "A website found for the company, or a rule change on the web check",
+     "who": "research",
+     "missing": "Evidence they build homes to sell",
+     "sources": [
+      "web",
+      "elementix"
+     ],
+     "rows": [
+      {
+       "id": "pi:1649947",
+       "builder": "Classic Homes",
+       "project": "Redbud Place",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "2026-07-20",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: not found (Entity matched; no deeds recorded since 2023-01-01) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi:1650734",
+       "builder": "Legacy Prime Services LLC",
+       "project": "3-BEDROOM DUPLEX",
+       "market": "Charlotte",
+       "lots": "8",
+       "filed": "2026-09-20",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: Legacy Prime Services LLC (investor); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2025-05-15 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
+      },
+      {
+       "id": "pi:10026904",
+       "builder": "Ecuahomes LLC",
+       "project": "South Victory Grove",
+       "market": "Houston",
+       "lots": "6",
+       "filed": "2026-12-03",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: Ecuahomes LLC; 1 homes sold since 2023; 5 lots bought since 2023; latest lot buy 2026-11-25 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi:12744454",
+       "builder": "Innovent Capital LLC (Vibhu Sharma)",
+       "project": "Amenities on Trailmobile",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-12-17",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: Innovent Capital LLC (investor); 1 homes sold since 2023; 4 lots bought since 2023; latest lot buy 2026-10-06 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi:10013949",
+       "builder": "KOA Group Inc",
+       "project": "Mason Garden Place",
+       "market": "Houston",
+       "lots": "14",
+       "filed": "2026-08-20",
+       "stage": "Plat recorded, in the window: construction loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: KOA Group Inc (investor); 1 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2025-06-12 · Web (2026-12-16): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi_raleigh:24202760",
+       "builder": "Buildology Ventures",
+       "project": "2803 Rochelle",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-08-12",
+       "stage": "Plat in review: construction loan next",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: Buildology Ventures LLC; 1 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
+      },
+      {
+       "id": "pi_raleigh:1408238",
+       "builder": "Goetze / Deacon Development",
+       "project": "Wynstan",
+       "market": "Raleigh",
+       "lots": "27",
+       "filed": "2026-09-25",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
+      },
+      {
+       "id": "pi_raleigh:483798",
+       "builder": "Goetze / Deacon Development",
+       "project": "DSLC - The Townes at Worthelen",
+       "market": "Raleigh",
+       "lots": "65",
+       "filed": "2026-09-18",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
+      },
+      {
+       "id": "pi_raleigh:508129",
+       "builder": "Morgan Development",
+       "project": "6721 SIBLEY DR WAKE FOREST 27587",
+       "market": "Raleigh",
+       "lots": "40",
+       "filed": "2026-11-03",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
+      },
+      {
+       "id": "pi_raleigh:21607198",
+       "builder": "SSN Builders",
+       "project": "1001 HARRIS MILL RD MORRISVILLE NC",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-08-12",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
+      },
+      {
+       "id": "pi_raleigh:19589512",
+       "builder": "St. Clair Construction Group",
+       "project": "7132 STONY HILL RD WAKE FOREST 27587",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-06-16",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "web: web lookup: no website found",
+       "research": "Elementix: St Clair Construction Group LLC (builder); 2 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2023-09-01 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
+      }
+     ],
+     "count": 11
+    },
+    {
      "label": "Builder not on record",
      "clears": "The builder named on Keenan's sheet",
      "who": "keenan",
@@ -8834,7 +8325,7 @@
   {
    "gate": "project",
    "label": "Project",
-   "held": 45,
+   "held": 68,
    "groups": [
     {
      "label": "Lot count not on record",
@@ -8911,6 +8402,32 @@
        "research": ""
       },
       {
+       "id": "pi:11528909",
+       "builder": "Turnstyle Homes LLC",
+       "project": "VILLAS AT COTTONWOOD TRAIL",
+       "market": "Austin",
+       "lots": "",
+       "filed": "2026-06-23",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: not found (2 sales to individuals (2024-12, 2025-01), 1 lot sale to an LLC; fewer than 3 homes; first) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi:12720075",
+       "builder": "VALE BUILDING GROUP INC",
+       "project": "Prairie Springs",
+       "market": "Austin",
+       "lots": "",
+       "filed": "2026-06-29",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "Touched",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: not found (Entity matched; no deeds on record since 2023-01-01) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
        "id": "pi:2712485",
        "builder": "Alan Simonini Homes",
        "project": "9426 Brief Rd",
@@ -8922,6 +8439,97 @@
        "origin": "lead",
        "why": "lot count not on record (search done; returns when the filing changes)",
        "research": "Web (2026-12-17): site not confirmed; builds homes"
+      },
+      {
+       "id": "pi:1650778",
+       "builder": "Carolinas Properties (Mukesh Guntaka)",
+       "project": "Rayna Springs - RTAP",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "2026-10-26",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Carolinas Properties LLC (builder); 11 homes sold since 2023; 7 lots bought since 2023 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi:4934392",
+       "builder": "GBM Land & Construction LLC",
+       "project": "Reid Road Lots # 1-3",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "2026-08-06",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi:4934323",
+       "builder": "Karrus Design, LLC",
+       "project": "4560000015 Couick Place - Charlotte Highway",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "2026-06-26",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Karrus Design LLC (builder); 7 homes sold since 2023; 10 lots bought since 2023; latest lot buy 2026-06-09 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi:1651015",
+       "builder": "Ujenzi Partners",
+       "project": "6213 Freedom Drive",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "2026-06-16",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Ujenzi Partners LLC (builder); 3 homes sold since 2023; 5 lots bought since 2023; latest lot buy 2026-08-18 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi:1651023",
+       "builder": "Wayfare Homes",
+       "project": "1712 Dunkirk",
+       "market": "Charlotte",
+       "lots": "",
+       "filed": "2026-07-21",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Wayfare Homes LLC (builder); 6 homes sold since 2023; 16 lots bought since 2023; latest lot buy 2026-09-30 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi:10025708",
+       "builder": "D & L Building Services LLC (Ali Akhavan)",
+       "project": "Alabama Commons",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-10-01",
+       "stage": "Plat recorded, in the window: construction loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: D & L Building Services LLC; 0 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2025-08-01 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi:10315572",
+       "builder": "Elk Ridge Homes LLC",
+       "project": "PINE ROCK SOUTH",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-08-19",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Elk Ridge Homes LLC; 2 homes sold since 2023; 6 lots bought since 2023; latest lot buy 2026-12-01 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
       },
       {
        "id": "pi:10311602",
@@ -8950,6 +8558,19 @@
        "research": "Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)"
       },
       {
+       "id": "pi:10315699",
+       "builder": "Nuway Homes Texas LP (affiliate Lexington 26 LP)",
+       "project": "OAK HILLS MONTGOMERY",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-09-04",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Nuway Homes Texas LP (builder); 8 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
        "id": "pi:7080904",
        "builder": "Pelican Builders",
        "project": "Shiloh Hollister Park",
@@ -8976,6 +8597,45 @@
        "research": "Elementix: Wan Bridge Land LLC (developer) · Web (2026-12-17): site https://wanbridge.com; builds homes"
       },
       {
+       "id": "pi:10026288",
+       "builder": "WISTERIA INTERESTS LLC",
+       "project": "West 99 GP",
+       "market": "Houston",
+       "lots": "",
+       "filed": "2026-12-03",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Wisteria Interests LLC (developer); 1 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2025-09-29 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi_raleigh:24136885",
+       "builder": "Aland Corp",
+       "project": "1014 W Murray Ave",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-08-07",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Aland Corp (builder); 2 homes sold since 2023; 3 lots bought since 2023; latest lot buy 2024-09-04 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
+      },
+      {
+       "id": "pi_raleigh:24136886",
+       "builder": "Aland Corp",
+       "project": "1004 W Murray Ave",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-08-07",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Aland Corp (builder); 2 homes sold since 2023; 3 lots bought since 2023 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
+      },
+      {
        "id": "pi_raleigh:19550038",
        "builder": "America's Home Place",
        "project": "201 HURDLE MILLS RD CEDAR GROVE NC 27231",
@@ -8989,6 +8649,32 @@
        "research": ""
       },
       {
+       "id": "pi_raleigh:24136992",
+       "builder": "Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)",
+       "project": "120 Broadway Townhomes-Correction",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-08-18",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Broadway Townhomes LLC (builder); 4 homes sold since 2023; 0 lots bought since 2023 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
+       "id": "pi_raleigh:24202625",
+       "builder": "C L Harris Group",
+       "project": "4717, 4716 Riverside-Property of Wilk W. Hix",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-09-16",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: C L Harris Group Inc; 1 homes sold since 2023; 2 lots bought since 2023; latest lot buy 2026-02-13 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
        "id": "pi_raleigh:484340",
        "builder": "ENVISION HOMES, LLC",
        "project": "DSLC - ENCLAVE AT DREWRY HILLS",
@@ -9000,6 +8686,19 @@
        "origin": "lead",
        "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
        "research": ""
+      },
+      {
+       "id": "pi_raleigh:24075252",
+       "builder": "Florencio Gonzalez companies",
+       "project": "3722 Randolph Rd",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-07-31",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
       },
       {
        "id": "pi_raleigh:484100",
@@ -9028,6 +8727,19 @@
        "research": ""
       },
       {
+       "id": "pi_raleigh:2574296",
+       "builder": "M.T. Murphy Construction",
+       "project": "Beulahmoore Subdivision",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-11-03",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
        "id": "pi_raleigh:477593",
        "builder": "Mangrum Building Custom Homes",
        "project": "The Nest Townhomes",
@@ -9054,6 +8766,19 @@
        "research": "Web (2026-12-14): site https://www.paktconstruction.com; builds homes (sonnet)"
       },
       {
+       "id": "pi_raleigh:484436",
+       "builder": "Tall Pines Custom Homes",
+       "project": "DSLC - Litchford Road Townhomes",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-08-14",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "lot count not on record (Signal Explorer; returns when the filing changes)",
+       "research": "Elementix: Tall Pines Custom Homes LLC; 0 homes sold since 2023; 3 lots bought since 2023; latest lot buy 2025-12-30 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
        "id": "pi_raleigh:24075171",
        "builder": "Toledo Builders",
        "project": "2638A and 2636 Kirk Rd",
@@ -9067,7 +8792,7 @@
        "research": ""
       }
      ],
-     "count": 17
+     "count": 35
     },
     {
      "label": "Under 5 lots",
@@ -9114,6 +8839,19 @@
        "origin": "lead",
        "why": "3 lots, under 5",
        "research": "Web (2026-12-14): site https://app.gohighlevel.com/v2/preview/wpxpXrHOcZJoXdUdFESq; builds homes (sonnet)"
+      },
+      {
+       "id": "xbfbfbbfb15",
+       "builder": "Red Dirt Properties of NC (owner-builder)",
+       "project": "1026 Tennessee St lots",
+       "market": "Charlotte",
+       "lots": "4",
+       "filed": "2026-01-29",
+       "stage": "Plat recorded (window not graded by Keenan)",
+       "rep": "",
+       "origin": "lead",
+       "why": "4 lots, under 5",
+       "research": "Elementix: Red Dirt Properties of NC LLC (builder); 14 homes sold since 2023; 11 lots bought since 2023; latest lot buy 2026-05-08 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
       },
       {
        "id": "pl:S-48085-03423|Ashlyn Homes",
@@ -9194,6 +8932,19 @@
        "research": "Web (2026-12-21): site https://www.williamryanhomes.com/dfw/celina/ten-mile-creek; builds homes (new lead processing, 2026-12-21)"
       },
       {
+       "id": "pi:10313227",
+       "builder": "CHAMBERS TELGE LLC",
+       "project": "Chambers Creek Sec 13 Amending Plat No. 1",
+       "market": "Houston",
+       "lots": "2",
+       "filed": "2026-10-08",
+       "stage": "Plat in review: construction loan next",
+       "rep": "",
+       "origin": "lead",
+       "why": "2 lots, under 5",
+       "research": "Elementix: Chambers Telge LLC (developer); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2026-10-23 · Web (2026-12-15): no site found; builder not confirmed (Claude)"
+      },
+      {
        "id": "pl:S-37101-10063|ICG Homes, LLC",
        "builder": "ICG Homes, LLC",
        "project": "Earp Farm South Ph 1",
@@ -9259,7 +9010,7 @@
        "research": ""
       }
      ],
-     "count": 14
+     "count": 16
     },
     {
      "label": "Not a home-building project",
@@ -9396,6 +9147,19 @@
        "research": ""
       },
       {
+       "id": "pi:1449728",
+       "builder": "David Patterson Homes; Hoff Homes",
+       "project": "Shady Shores",
+       "market": "Atlanta",
+       "lots": "",
+       "filed": "2026-10-30",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "not a development filing (Forsyth case type VA)",
+       "research": "Elementix: David Patterson Homes (builder) · Web (2026-12-17): site not confirmed; builds homes"
+      },
+      {
        "id": "pi:1449711",
        "builder": "Edward Andrews Homes (eahomes.com)",
        "project": "Heirloom",
@@ -9435,7 +9199,7 @@
        "research": ""
       }
      ],
-     "count": 4
+     "count": 5
     },
     {
      "label": "Project not named",
@@ -9446,6 +9210,19 @@
       "county"
      ],
      "rows": [
+      {
+       "id": "pi:1449466",
+       "builder": "Bowen & Bowen Homebuilders",
+       "project": "",
+       "market": "",
+       "lots": "",
+       "filed": "",
+       "stage": "",
+       "rep": "",
+       "origin": "lead",
+       "why": "project not named",
+       "research": "Elementix: Bowen & Bowen Homebuilders · Web (2026-12-17): site not confirmed; builder not confirmed"
+      },
       {
        "id": "pi:1456659",
        "builder": "Patrick Malloy Communities",
@@ -9471,9 +9248,22 @@
        "origin": "lead",
        "why": "project not named",
        "research": ""
+      },
+      {
+       "id": "pi_raleigh:1408270",
+       "builder": "GreyHill Development (Greyson Berry)",
+       "project": "",
+       "market": "Raleigh",
+       "lots": "",
+       "filed": "2026-10-22",
+       "stage": "Plan filed: land development loan coming",
+       "rep": "",
+       "origin": "lead",
+       "why": "project not named",
+       "research": "Elementix: GreyHill Development LLC (developer); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2025-03-05 · Web (2026-12-14): no site found; builder not confirmed (sonnet)"
       }
      ],
-     "count": 2
+     "count": 4
     }
    ]
   }

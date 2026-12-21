@@ -1,6 +1,6 @@
 {
 "date": "2026-12-21",
-"built_at": "2026-12-21T21:53:54Z",
+"built_at": "2026-12-21T22:43:24Z",
 "rules_hash": "0446edce2f8b",
 "mode": "live",
 "leads": 871,
@@ -58,9 +58,9 @@
 "pass": 385
 },
 "paid_lookup": {
-"n/a": 855,
+"n/a": 853,
 "flag": 11,
-"pass": 5
+"pass": 7
 },
 "approval": {
 "n/a": 828,
@@ -1643,7 +1643,7 @@
 "builder": "AZ Homes LLC (Mohammad Albitar)",
 "project": "MDA Development",
 "step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -1676,11 +1676,11 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "a phone on file"
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
 "result": "wait",
@@ -3878,7 +3878,7 @@
 "step": "Needs contact",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"contact_on_file": "every email flagged",
+"contact_on_file": "none on file (HubSpot checked first)",
 "paid_lookup": "lookup done: bad_email"
 },
 "gates": {
@@ -3912,7 +3912,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "every email flagged"
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "flag",
@@ -8396,7 +8396,7 @@
 "builder": "Rea Farms Construction",
 "project": "Rea Farms Major Infrastructure",
 "step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -8429,11 +8429,11 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "a phone on file"
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
 "result": "wait",
