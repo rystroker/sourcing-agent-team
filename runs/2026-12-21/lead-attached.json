@@ -1653,8 +1653,10 @@
 ],
 "source": "Union County Residential Developments map layer (Evolve file 20260156)",
 "loaded_on": "",
-"checks": [],
-"suggest": "Verify",
+"checks": [
+"held name"
+],
+"suggest": "Hold",
 "loan": "NO ADDRESS",
 "loan_note": "First National Bank; checked 2026-12-14",
 "loan_detail": "builder-level check (site not testable): matched PINNACLE HOMES USA LLC (NC). 1 loan: Union 2025-12-23 refinance, N Rocky River Rd Monroe (812-816), bank, no satisfaction on record. Project is Providence Road, so a different street (who: builder; where: not this project; open: yes; kind: bank_line/refinance). https://app.elementix.com/entity/8da7aec5-004c-5225-be8a-4054dc14e6bb",
@@ -2613,8 +2615,10 @@
 ],
 "source": "Concord Preliminary Sewer Allocation (council approval summary + packet) CN-PSA-2026-00089 (2026-12-15 agenda)",
 "loaded_on": "",
-"checks": [],
-"suggest": "Verify",
+"checks": [
+"held name"
+],
+"suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -2916,8 +2920,10 @@
 ],
 "source": "plat review (nc_mecklenburg_luesa_accela); case 26TMP-086500; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-03",
-"checks": [],
-"suggest": "Verify",
+"checks": [
+"held name"
+],
+"suggest": "Hold",
 "loan": "CLEAR",
 "loan_note": "checked 2026-12-14",
 "loan_detail": "Evans Coghill Homes LLC and site owner Key Cog Holdings NC II: only site loan $950,000 (Key Cog NC II, private) satisfied 2025-11-18; 0 open construction loans",
@@ -3037,8 +3043,10 @@
 ],
 "source": "stormwater permit (nc_deq_ncg01_cocs_noi); case NCC261514; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4496365&dbid=0&repo=WaterResources",
 "loaded_on": "2026-11-05",
-"checks": [],
-"suggest": "Verify",
+"checks": [
+"held name"
+],
+"suggest": "Hold",
 "loan": "UNCLEAR",
 "loan_note": "Ascent Developer Solutions (private money, unaddressed); checked 2026-12-17",
 "loan_detail": "re-check: Monterey Bay Construction Charlotte LLC (entity bb9af58b-ac00-5d41-bc05-1d01c0ce6289, from the lead tab): 0 mortgages recorded since 2026-12-14 (Elementix count); Ascent Developer Solutions loans unaddressed, still open, kind undeterminable; unchanged",
@@ -3939,8 +3947,10 @@
 ],
 "source": "Union County Residential Developments map layer (Evolve file n/a)",
 "loaded_on": "",
-"checks": [],
-"suggest": "Verify",
+"checks": [
+"held name"
+],
+"suggest": "Hold",
 "loan": "NO ADDRESS",
 "loan_note": "checked 2026-12-09",
 "loan_detail": "Elementix, checked 2026-12-09: no street address on the lead tab, so no site-level check",
