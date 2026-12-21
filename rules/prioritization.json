@@ -851,7 +851,9 @@
    "unlock_loan_results": [
     "CLEAR",
     "NO ADDRESS",
-    "NO DATA"
+    "NO DATA",
+    "LOAN INTEL",
+    "UNCLEAR"
    ],
    "unlock_order": [
     "approved",
