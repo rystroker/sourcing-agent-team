@@ -490,7 +490,10 @@ def ranked_results(date, APR, src=None, xs=None):
         ctx = {"contact": c, "web": (wg[0], wg[1]), "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
                "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False}
         SL = site_locations(date)
-        ctx["location"] = best_location(SL.get("sc:" + x["site_code"] + "|" + x["builder"]), SL.get("sc:" + x["site_code"]) if x["site_code"] else None)
+        # audit 2026-12-21 (D-091): a row with no site code (land, Keenan's new tabs) has no "sc:" key, so its own address or
+        # lat/long on the sheet row was never read and it was held "no location on record" (37 rows on 2026-12-21)
+        ctx["location"] = best_location(SL.get("sc:" + x["site_code"] + "|" + x["builder"]), SL.get("sc:" + x["site_code"]) if x["site_code"] else None,
+                                        x.get("own_location"))
         ctx["rep_site_known"] = rep_site_known(date, x["builder"], x["project"], cid)
         o, step = evaluate(x, ctx)
         out.append({"id": x["id"], "builder": x["builder"], "project": x["project"], "step": step, "sig": sig(o), "origin": x.get("origin", "ranked"),
@@ -608,6 +611,7 @@ def pl_lead(r, c, today=None, plat_on=None):
     return {"id": pl_id(r), "builder": r["builder"], "project": r.get("project", ""), "gates": g, "origin": "projects & land",
             "site_code": (r.get("site_code") or "").strip(), "metro": r.get("metro", ""), "county": r.get("county", ""),
             "lots": lots, "stage": stage, "type": typ, "company_hint": "", "rank": "",
+            "own_location": (r.get("address", ""), r.get("lat", ""), r.get("lon", "")),   # the row's own location (no site code needed)
             "prioritizer": (c or {}).get("status", "") + (f": {drop}" if drop else "")}
 
 
@@ -831,6 +835,8 @@ def self_test():
     assert evaluate(P(builder=""), C(contact="phone"))[1] == "held: entity_named", "gate 0: nobody named = held"
     assert location("12 Oak St", "", "") == ("street", "12 Oak St") and location("", "35.1", "-80.2")[0] == "coords"
     assert location("no house number", "", "")[0] == "none" and location("no address on record", "", "")[0] == "none"
+    assert best_location(None, None, ("", "35.1", "-80.1"))[0] == "coords" and best_location(None, None, ("12 Oak St, Cary, NC 27511", "", ""))[0] == "street", \
+        "a row with no site code is located by its own address or lat/long (audit 2026-12-21)"
     assert location("Mason RD, Richmond (no house number)", "", "")[0] == "nohouse" and location("near 221 Bishop Blvd", "", "")[0] == "nohouse"
     assert evaluate(P(), C(contact="phone", location=("nohouse", "Mason Rd")))[0]["address"][1].startswith("no house number"), "passes, flagged"
     fl = address_flags("35.0", "-80.0", "Mecklenburg", {"parcel_lat": "35.05", "parcel_lon": "-80.0", "parcel_county": "Union County"})
