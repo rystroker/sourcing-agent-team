@@ -1193,9 +1193,9 @@
 ]
 },
 "not_financed": {
-"held": 456,
+"held": 441,
 "flag": 33,
-"pass": 382,
+"pass": 397,
 "held_ids": [
 "pi:10025650",
 "pi:10083176",
@@ -1484,21 +1484,15 @@
 "cl:S-13097-00031|Kerley Family Homes",
 "cl:S-48491-00106|Tshh, LLC",
 "cl:S-37101-10095|CARROLL CONSTRUCTION HOMES",
-"cl:S-13015-00006|KM Homes",
-"cl:S-48257-00772|ASTORIA HOMES",
-"cl:S-13121-00117|BROCK BUILT HOMES LLC",
 "cl:S-48201-00951|Houston Habitat for Humanity",
 "cl:S-48407-00015|Dunhill Builders (DH Homes)",
 "cl:S-12057-00897|CARDEL FL HOMES LLC",
 "cl:S-12057-01017|DOMAIN HOMES INC",
 "cl:S-13117-00223|Streetman Homes",
 "cl:S-48121-02635|TGC Custom Homes",
-"cl:S-48251-00704|BILTMORE HOMES",
-"cl:S-48121-02520|Impression Homes LLC (NC; Stephen Terpak)",
 "cl:S-13117-00225|Ronnie Rock LLC",
 "cl:S-48121-02635|Malibu Homes",
 "cl:S-48121-02635|Brookson Builders",
-"cl:S-13077-00007|DAVID LINDSEY HOMES INC",
 "cl:S-12057-00890|MARONDA HOMES",
 "cl:S-48491-00313|Sitterle Homes",
 "cl:S-48339-00086|HOMES BY ATH LLC",
@@ -1556,7 +1550,6 @@
 "cl:S-37183-35052|BLUE HERON SIGNATURE HOMES LLC",
 "cl:S-37119-00810|savalex homes",
 "cl:S-37183-45019|GRAND TRADITION LLC",
-"cl:P-37063-10005|DURHAM BUILDING CO LLC",
 "cl:S-37183-00054|GEMSTONE HOMES LLC",
 "cl:S-37179-00204|H & H Homes",
 "cl:S-48157-00025|PHHOU - SC 103 LLC",
@@ -1570,7 +1563,6 @@
 "cl:S-48201-01143|Arcada Homes LLC",
 "cl:S-37025-00101|OAKLAWN PROJECT I LLC",
 "cl:S-48201-01518|MTY Builders",
-"cl:S-48157-00121|Charleston CMI Ltd",
 "cl:S-48201-01313|Marbella Homes LLC",
 "cl:S-45091-00251|Beverly Homes",
 "cl:S-37025-00129|Meeting Street Homes & Communities",
@@ -1579,9 +1571,7 @@
 "cl:S-48339-00230|MADISON BEND LTD",
 "cl:S-37119-00246|Nova Triad Homes",
 "cl:S-48339-00316|CamiSull 50 LLC",
-"cl:S-45091-00042|Wjh LLC",
 "cl:S-37025-00004|HOMES OF CHARLOTTE LLC",
-"cl:S-48201-00630|McVaugh Custom Homes",
 "cl:S-37025-00085|Pinnacle Homes USA",
 "cl:S-37025-00012|Essex Homes",
 "cl:S-37025-00081|RIVER ROCK CONSTRUCTION LLC",
@@ -1590,17 +1580,12 @@
 "cl:S-37025-00090|Graywood Companies",
 "cl:S-48157-00203|518SCR Ltd",
 "cl:S-37025-00003|Broadstreet Homes",
-"cl:S-45091-00056|NW Lake Wylie",
 "cl:S-37119-00052|Coworkers inc",
 "cl:S-37097-00069|Princeton Homes",
 "cl:S-37183-15048|Chamberlain Homes",
 "cl:S-48339-00077|Terrenos Houston",
 "cl:S-37183-60049|SUPERIOR CUSTOM BUILDERS, INC",
-"cl:S-48339-00016|LOOMIS HOMES INC",
 "cl:S-48339-00015|Carothers Executive Homes",
-"cl:S-48339-00076|FURLONG INC",
-"cl:S-48339-00016|GICOR INC",
-"cl:S-48039-00063|Savannah Plantation Homes",
 "cl:S-37179-00044|Linnane Homes",
 "cl:S-37037-00019|Prewitt-Douglas Custom Homes",
 "cl:S-37179-00114|Jones Homes Usa",
@@ -1702,7 +1687,7 @@
 "held_ids": []
 },
 "allocated": {
-"held": 11,
+"held": 12,
 "flag": 0,
 "pass": 0,
 "held_ids": [
@@ -1716,11 +1701,12 @@
 "cl:S-37037-00068|TRIPLE A HOMES INC",
 "cl:S-37183-15049|Baker Residential",
 "cl:S-37025-00078|Niblock Homes",
-"cl:S-37119-00549|DESIGNER CONSTRUCTION"
+"cl:S-37119-00549|DESIGNER CONSTRUCTION",
+"cl:S-48121-02520|Impression Homes LLC (NC; Stephen Terpak)"
 ]
 }
 },
-"built_at": "2026-12-21 09:51 ET",
+"built_at": "2026-12-21 10:06 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
@@ -3441,6 +3427,6 @@
 ]
 }
 },
-"built_at": "2026-12-21 09:12 ET"
+"built_at": "2026-12-21 09:51 ET"
 }
 }

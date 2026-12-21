@@ -8427,3 +8427,82 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-21T14:07:08Z,2026-12-21,L-000964,builder_id,n:william ryan homes texas,Bf27b2502,master_leads.py,source changed
 2026-12-21T14:07:08Z,2026-12-21,L-000964,web,,"Web (2026-12-21): site https://www.williamryanhomes.com/dfw/celina/ten-mile-creek; builds homes (new lead processing, 2026-12-21)",master_leads.py,source changed
 2026-12-21T14:07:08Z,2026-12-21,L-000981,(lead added),, | Reserve at Sherman Hills Ph 4A,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000910,furthest_gate,Not financed · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000910,status,Held: 4 Not financed,Ready for your approval,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000910,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000910,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000910,loan_check,Not run,Loan intel,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000910,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000910,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000910,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000911,furthest_gate,Not financed · held,Homebuilder · waiting,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000911,status,Held: 4 Not financed,Waiting on data,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000911,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000911,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000911,loan_check,Not run,Unclear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000911,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000911,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000911,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)",master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000917,furthest_gate,Not financed · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000917,status,Held: 4 Not financed,Ready for your approval,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000917,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000917,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000917,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000917,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000917,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000917,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000220,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000220,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000220,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000220,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000262,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000262,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000262,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000262,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000925,furthest_gate,Not financed · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000925,status,Held: 4 Not financed,Ready for your approval,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000925,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000925,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000925,loan_check,Not run,Loan intel,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000925,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000925,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000925,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000926,furthest_gate,Not financed · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000926,status,Held: 4 Not financed,Ready for your approval,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000926,held_reason,Loan in place,,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000926,held_detail,loan screen not run (held until screened; returns when the morning screen runs),,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000926,loan_check,Not run,Unclear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000926,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000926,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000926,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)",master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000309,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000309,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000309,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000309,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000353,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000353,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000353,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000353,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000416,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000416,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000416,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000416,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000417,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000417,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000417,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000417,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000422,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000422,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000422,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000422,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000466,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000466,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000466,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000466,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000979,loan_check,Not run,Unclear,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000979,loan_source,,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000979,loan_checked_on,,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000979,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)",master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000843,loan_source,Call List,Gate run,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000843,loan_checked_on,2026-12-04,2026-12-21,master_leads.py,source changed
+2026-12-21T15:02:32Z,2026-12-21,L-000843,loan_note,Call List loan screen 2026-12-04: yes; p_financed 0.55; prior 0.15 for plan_bonding; +0.40 for 1061 days,loan check CLEAR,master_leads.py,source changed

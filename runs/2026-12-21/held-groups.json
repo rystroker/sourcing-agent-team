@@ -1,30 +1,29 @@
 {
  "date": "2026-12-21",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-21T14:06:58Z",
+ "as_of": "2026-12-21T15:02:24Z",
  "rules_hash": "0b07ae6f4495",
  "steps": {
   "held: homebuilder": 140,
   "held: entity_named": 60,
   "waiting on homebuilder, theirs": 5,
   "held: project": 48,
-  "waiting on homebuilder": 7,
+  "waiting on homebuilder": 8,
   "held: address": 37,
   "held: timely": 536,
   "waiting on theirs": 4,
   "waiting on project, theirs": 1,
   "Needs HubSpot": 2,
-  "your approval": 6,
+  "your approval": 10,
   "Pool": 1,
   "waiting on contact": 4,
   "paid lookup": 3,
-  "held: allocated": 11,
-  "held: not_financed": 6
+  "held: allocated": 12
  },
  "gates_rows": 871,
- "not_in_pool": 709,
- "held": 703,
- "passed": 6,
+ "not_in_pool": 708,
+ "held": 698,
+ "passed": 10,
  "held_allocated": 135,
  "held_other": 0,
  "allocated_left_out": {
@@ -33,12 +32,12 @@
  },
  "ledger": {
   "projects": 871,
-  "held": 838,
+  "held": 833,
   "held_with_rep": 135,
-  "shown": 703,
+  "shown": 698,
   "not_held": {
    "waiting on homebuilder, theirs": 5,
-   "waiting on homebuilder": 7,
+   "waiting on homebuilder": 8,
    "waiting on theirs": 4,
    "waiting on project, theirs": 1,
    "Needs HubSpot": 2,
@@ -46,14 +45,14 @@
    "waiting on contact": 4,
    "paid lookup": 3
   },
-  "passed": 6,
+  "passed": 10,
   "not_held_with_rep": 0
  },
  "by_who": {
   "Keenan's sheet data": 52,
   "A rule change (Ryan)": 117,
   "Research a thread can do": 70,
-  "Stays held": 464
+  "Stays held": 459
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -9464,90 +9463,6 @@
       }
      ],
      "count": 2
-    }
-   ]
-  },
-  {
-   "gate": "not_financed",
-   "label": "Not financed",
-   "held": 5,
-   "groups": [
-    {
-     "label": "Loan screen not run yet",
-     "clears": "The next morning loan screen",
-     "who": "none",
-     "missing": "Whether a construction loan already covers the lots",
-     "sources": [
-      "auto"
-     ],
-     "rows": [
-      {
-       "id": "cl:S-13121-00117|BROCK BUILT HOMES LLC",
-       "builder": "BROCK BUILT HOMES LLC",
-       "project": "The Gathering Ph 2",
-       "market": "Atlanta",
-       "lots": "22",
-       "filed": "2026-05-05",
-       "stage": "plat recorded",
-       "rep": "Touched",
-       "origin": "ranked",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": ""
-      },
-      {
-       "id": "cl:S-13077-00007|DAVID LINDSEY HOMES INC",
-       "builder": "DAVID LINDSEY HOMES INC",
-       "project": "Wimberly Estates",
-       "market": "Atlanta",
-       "lots": "6",
-       "filed": "2026-09-30",
-       "stage": "plat recorded",
-       "rep": "Touched",
-       "origin": "ranked",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": "Web (2026-12-21): site not confirmed; builder not confirmed (new lead processing, 2026-12-21)"
-      },
-      {
-       "id": "cl:S-13015-00006|KM Homes",
-       "builder": "KM Homes",
-       "project": "Heritage River",
-       "market": "Atlanta",
-       "lots": "10",
-       "filed": "2026-08-19",
-       "stage": "plat recorded",
-       "rep": "Touched",
-       "origin": "ranked",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": ""
-      },
-      {
-       "id": "cl:S-48257-00772|ASTORIA HOMES",
-       "builder": "ASTORIA HOMES",
-       "project": "Heartland Ph 25",
-       "market": "Dallas",
-       "lots": "27",
-       "filed": "2026-01-16",
-       "stage": "plat recorded",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "ranked",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": ""
-      },
-      {
-       "id": "cl:S-48251-00704|BILTMORE HOMES",
-       "builder": "BILTMORE HOMES",
-       "project": "Sunset Ridge Addn Ph 1",
-       "market": "Dallas",
-       "lots": "10",
-       "filed": "2026-06-22",
-       "stage": "plat recorded",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "ranked",
-       "why": "loan screen not run (held until screened; returns when the morning screen runs)",
-       "research": ""
-      }
-     ],
-     "count": 5
     }
    ]
   }

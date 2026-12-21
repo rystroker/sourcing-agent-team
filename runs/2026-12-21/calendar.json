@@ -15,7 +15,7 @@
 "holidays": {},
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
-"wins": "query_crm_data, Data refresh 2026-12-21 14:42 UTC",
+"wins": "query_crm_data, Data refresh 2026-12-21 15:03 UTC (re-pulled; 17 / 6 / 5 rows, unchanged)",
 "wins_pulled_at": "2026-12-21"
 },
 "reps": {
@@ -87,7 +87,7 @@
 "calls": 0,
 "emails": 1,
 "replies": 22,
-"meetings": 4,
+"meetings": 3,
 "wins": []
 }
 },

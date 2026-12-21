@@ -1,6 +1,6 @@
 {
 "date": "2026-12-21",
-"built_at": "2026-12-21T14:47:28Z",
+"built_at": "2026-12-21T15:02:24Z",
 "rules_hash": "0b07ae6f4495",
 "mode": "live",
 "leads": 871,
@@ -10,10 +10,9 @@
 "held: entity_named": 60,
 "held: project": 48,
 "held: address": 37,
-"held: allocated": 11,
-"waiting on homebuilder": 7,
-"your approval": 6,
-"held: not_financed": 6,
+"held: allocated": 12,
+"your approval": 10,
+"waiting on homebuilder": 8,
 "waiting on homebuilder, theirs": 5,
 "waiting on theirs": 4,
 "waiting on contact": 4,
@@ -47,9 +46,9 @@
 "flag": 12
 },
 "not_financed": {
-"pass": 382,
+"pass": 397,
 "flag": 33,
-"held": 456
+"held": 441
 },
 "theirs": {
 "flag": 252,
@@ -66,9 +65,9 @@
 "wait": 3
 },
 "approval": {
-"n/a": 846,
+"n/a": 841,
 "pass": 5,
-"wait": 20
+"wait": 25
 },
 "hubspot": {
 "n/a": 866,
@@ -50787,8 +50786,8 @@
 "id": "cl:S-13015-00006|KM Homes",
 "builder": "KM Homes",
 "project": "Heritage River",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13015-00006",
 "metro": "Atlanta",
@@ -50796,9 +50795,7 @@
 "rank": "next 30",
 "company_id": "29263974914",
 "approved_at": "",
-"evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -50821,8 +50818,8 @@
 "why": "10 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -50834,11 +50831,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at not_financed"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -50858,8 +50855,8 @@
 "id": "cl:S-48257-00772|ASTORIA HOMES",
 "builder": "ASTORIA HOMES",
 "project": "Heartland Ph 25",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48257-00772",
 "metro": "Dallas",
@@ -50867,9 +50864,7 @@
 "rank": "next 31",
 "company_id": "30632096256",
 "approved_at": "",
-"evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -50892,8 +50887,8 @@
 "why": "27 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
 },
 "theirs": {
 "result": "pass",
@@ -50905,11 +50900,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at not_financed"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -50929,8 +50924,8 @@
 "id": "cl:S-13121-00117|BROCK BUILT HOMES LLC",
 "builder": "BROCK BUILT HOMES LLC",
 "project": "The Gathering Ph 2",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13121-00117",
 "metro": "Atlanta",
@@ -50938,9 +50933,7 @@
 "rank": "next 32",
 "company_id": "39089794099",
 "approved_at": "",
-"evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -50963,8 +50956,8 @@
 "why": "22 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
 },
 "theirs": {
 "result": "pass",
@@ -50976,11 +50969,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at not_financed"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -51438,8 +51431,8 @@
 "id": "cl:S-48251-00704|BILTMORE HOMES",
 "builder": "BILTMORE HOMES",
 "project": "Sunset Ridge Addn Ph 1",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48251-00704",
 "metro": "Dallas",
@@ -51447,9 +51440,7 @@
 "rank": "next 39",
 "company_id": "30638721835",
 "approved_at": "",
-"evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -51472,8 +51463,8 @@
 "why": "10 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
 },
 "theirs": {
 "result": "pass",
@@ -51485,11 +51476,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at not_financed"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -51509,8 +51500,8 @@
 "id": "cl:S-48121-02520|Impression Homes LLC (NC; Stephen Terpak)",
 "builder": "Impression Homes LLC (NC; Stephen Terpak)",
 "project": "Terra Vella Phase 1",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: allocated",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48121-02520",
 "metro": "Dallas",
@@ -51519,7 +51510,7 @@
 "company_id": "62356610688",
 "approved_at": "",
 "evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+"allocated": "In Ben's Rough: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -51543,8 +51534,8 @@
 "why": "9 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
 },
 "theirs": {
 "result": "pass",
@@ -51556,11 +51547,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at not_financed"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -51573,6 +51564,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Ben's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -51802,8 +51797,8 @@
 "id": "cl:S-13077-00007|DAVID LINDSEY HOMES INC",
 "builder": "DAVID LINDSEY HOMES INC",
 "project": "Wimberly Estates",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13077-00007",
 "metro": "Atlanta",
@@ -51813,7 +51808,6 @@
 "approved_at": "",
 "evidence": {
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -51838,8 +51832,8 @@
 "why": "6 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
 },
 "theirs": {
 "result": "pass",
@@ -51851,11 +51845,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -56047,7 +56041,7 @@
 "builder": "DURHAM BUILDING CO LLC",
 "project": "Preston Avenue Subdivision",
 "step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "P-37063-10005",
 "metro": "Raleigh",
@@ -56056,8 +56050,7 @@
 "company_id": "61846616928",
 "approved_at": "",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+"address": "no location on record (no street address or lat/long; returns when Keenan adds one)"
 },
 "gates": {
 "entity_named": {
@@ -56081,8 +56074,8 @@
 "why": "20 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -57067,7 +57060,7 @@
 "builder": "Charleston CMI Ltd",
 "project": "Charleston Heights",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48157-00121",
 "metro": "Houston",
@@ -57078,7 +57071,6 @@
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "held name (not a builder, or not yet mapped)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -57103,8 +57095,8 @@
 "why": "26 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -57725,7 +57717,7 @@
 "builder": "Wjh LLC",
 "project": "Ebenezer Village",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-45091-00042",
 "metro": "Charlotte",
@@ -57736,7 +57728,6 @@
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -57761,8 +57752,8 @@
 "why": "24 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -57873,7 +57864,7 @@
 "builder": "McVaugh Custom Homes",
 "project": "Royal Oaks Landing",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48201-00630",
 "metro": "Houston",
@@ -57884,7 +57875,6 @@
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -57909,8 +57899,8 @@
 "why": "10 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -58533,7 +58523,7 @@
 "builder": "NW Lake Wylie",
 "project": "Mclean-South Shore",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-45091-00056",
 "metro": "Charlotte",
@@ -58544,7 +58534,6 @@
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -58569,8 +58558,8 @@
 "why": "16 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -58977,7 +58966,7 @@
 "builder": "LOOMIS HOMES INC",
 "project": "Walden",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48339-00016",
 "metro": "Houston",
@@ -58988,7 +58977,6 @@
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -59013,8 +59001,8 @@
 "why": "12 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -59125,7 +59113,7 @@
 "builder": "FURLONG INC",
 "project": "Lake Conroe Hills",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48339-00076",
 "metro": "Houston",
@@ -59136,7 +59124,6 @@
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -59161,8 +59148,8 @@
 "why": "10 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -59199,7 +59186,7 @@
 "builder": "GICOR INC",
 "project": "Walden",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48339-00016",
 "metro": "Houston",
@@ -59210,7 +59197,6 @@
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -59235,8 +59221,8 @@
 "why": "11 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -59273,7 +59259,7 @@
 "builder": "Savannah Plantation Homes",
 "project": "Lincoln Park",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48039-00063",
 "metro": "Houston",
@@ -59284,7 +59270,6 @@
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -59309,8 +59294,8 @@
 "why": "10 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
