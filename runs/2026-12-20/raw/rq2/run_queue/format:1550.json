@@ -1,0 +1,10 @@
+{
+  "behind": "format:1549",
+  "done_at": "2026-12-20T22:56:00Z",
+  "fired_by": "Format Publish routine, scheduled fire 2026-12-18 20:50Z",
+  "key": "",
+  "kind": "format",
+  "requested_at": "2026-12-18T20:50:48Z",
+  "result": "Superseded: closed by the main trunk; the Friday format changes went out in the 5:58 PM ET publish (GTM v196 / Reps v246).",
+  "status": "done"
+}

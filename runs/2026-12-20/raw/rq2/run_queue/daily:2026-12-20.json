@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-21T03:30:43Z",
+  "fired_by": "Daily run 2026-12-20",
+  "key": "",
+  "kind": "daily",
+  "requested_at": "2026-12-21T03:17:56Z",
+  "result": "APPS NOT PUBLISHED: check_run publish gate: standards (94 events from new-tab builders with no registry id) and lead_door (59); main trunk thread",
+  "since": "2026-12-21T03:17:56Z",
+  "status": "blocked"
+}

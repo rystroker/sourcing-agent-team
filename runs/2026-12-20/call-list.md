@@ -1,13 +1,9 @@
-# Call List, 2026-12-20 (Houston,Charlotte)
+# Call List, 2026-12-20 (Houston,Charlotte,Raleigh,Austin,Atlanta,Dallas,Tampa)
 
 Source: Keenan's sheet snapshot 2026-12-20; HubSpot and Elementix checked 2026-12-20; rules 2026-12-10.2.
 
 ## Blocked / flagged
 
-- Pulls NOT run this session (left to the Strategist): rough-activity, board, my-projects, engagement-rate, scoreboard-deals, history. check_run lists them as BLOCKS.
-- check_run lead_door: 59 NL- lead rows in projects.csv (from the Market Data emit) are on the list without passing the Signal Radar; needs a Strategist decision (commit b91fc73 vs D-082 emit).
-- HubSpot match used data/hubspot/companies-2026-12-11.csv (no newer export); 8 below-floor matches left unsure (Impression Homes adjudication failed: merged id 62362748263 not in that export).
-- Verify facts for 2 leads on verify/todo.csv and held research (2 projects for Elementix) not gathered; contact unlocks not run (no submit_contact_enrichment).
 - No daily cap (retired by Ryan, 2026-12-01): the open Rough slots are the only limit on new builders.
 - Loan checks are a stopgap (Ryan, 2026-12-01): every loan result and loan intel line is provisional until Keenan's mortgage-check system replaces it.
 - Cadence approved 2026-11-28 (Option A: 6 touches in 15 business days, at least 3 calls) but no hands are dealt yet: next-touch dates are shown as last touch only.

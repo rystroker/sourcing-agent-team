@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-18T20:32:40Z",
+  "fired_by": "trunk: style-format ece7f2f7",
+  "key": "1532",
+  "kind": "merge",
+  "requested_at": "2026-12-18T20:32:00Z",
+  "result": "main bd794b9b: style-format ece7f2f7 (Radar one row per lead)",
+  "since": "2026-12-18T20:32:00Z",
+  "status": "done"
+}

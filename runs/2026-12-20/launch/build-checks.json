@@ -4,9 +4,7 @@
   "ack_ryan": [],
   "blockers": [],
   "briefs": [],
-  "build": [
-   "gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py"
-  ],
+  "build": [],
   "call_list": [],
   "card_link": [],
   "contact_record": [],
@@ -98,7 +96,9 @@
   "one_door": [],
   "one_resolver": [],
   "one_row": [],
-  "pii_tracked": [],
+  "pii_tracked": [
+   "runs/2026-12-20/raw/my-projects/companies.json: 56 contact value(s), first on line 1 (phone); keep a HubSpot id or a status, or use a fictional fixture (555-01xx, name@x.test)"
+  ],
   "pool_hubspot": [],
   "pool_link": [],
   "pulls": [],
@@ -208,7 +208,11 @@
   "touches": [],
   "triage": [],
   "views_agree": [
-   "Lead gates: not built from today's ledger (Lead gates page not recorded); run python3 -I scripts/gates_page.py --date 2026-12-20 and publish runs/2026-12-20/lead-gates.html to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc"
+   "Lead gates: not built from today's ledger (Lead gates page not recorded); run python3 -I scripts/gates_page.py --date 2026-12-20 and publish runs/2026-12-20/lead-gates.html to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc",
+   "GTM app (GTM gate feedback): stale, built from the ledger as of 2026-12-21T03:26:26Z; the ledger is at 2026-12-21T04:59:42Z. Rebuild and republish it in the same run (scripts/lead_pages.py)",
+   "GTM app (Held view): stale, built from the ledger as of 2026-12-21T03:26:26Z; the ledger is at 2026-12-21T04:59:42Z. Rebuild and republish it in the same run (scripts/lead_pages.py)",
+   "GTM app (Signal Explorer tabs): stale, built from the ledger as of 2026-12-21T03:26:26Z; the ledger is at 2026-12-21T04:59:42Z. Rebuild and republish it in the same run (scripts/lead_pages.py)",
+   "GTM app (Signal Radar): stale, built from the ledger as of 2026-12-21T03:26:26Z; the ledger is at 2026-12-21T04:59:42Z. Rebuild and republish it in the same run (scripts/lead_pages.py)"
   ],
   "web": [],
   "web_hold": []

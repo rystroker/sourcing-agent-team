@@ -7818,3 +7818,78 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-21T03:26:30Z,2026-12-20,L-000970,elementix,,Elementix: not found (Project-name address search returned only same-street-name matches; not tied to this proje),master_leads.py,source changed
 2026-12-21T03:26:30Z,2026-12-20,L-000585,elementix,,"Elementix: not found (Garman deeds found only in Wake County (Dec 2026), none at Orange County site; site not ch)",master_leads.py,source changed
 2026-12-21T03:26:30Z,2026-12-20,L-000669,loan_checked_on,2026-12-18,2026-12-20,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000910,builder_id,n:brock built homes,B9a642bd6,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000910,furthest_gate,Timely · held,Not financed · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000910,status,Held: 1 Timely,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000910,held_reason,Not timely,Loan in place,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000910,held_detail,call window: not in a window,loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000911,builder_id,n:david lindsey homes,B03d01520,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000911,furthest_gate,Timely · held,Not financed · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000911,status,Held: 1 Timely,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000911,held_reason,Not timely,Loan in place,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000911,held_detail,call window: not in a window,loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000917,furthest_gate,Timely · held,Not financed · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000917,status,Held: 1 Timely,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000917,held_reason,Not timely,Loan in place,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000917,held_detail,call window: not in a window,loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000921,furthest_gate,Timely · held,Project · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000921,status,Held: 1 Timely,Held: 3 Project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000921,held_reason,Not timely,Not a qualifying project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000921,held_detail,no date on record,3 lots (buy box 5+),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000925,builder_id,n:astoria homes,B892fe4b9,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000925,furthest_gate,Timely · held,Not financed · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000925,status,Held: 1 Timely,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000925,held_reason,Not timely,Loan in place,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000925,held_detail,call window: not in a window,loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000926,builder_id,n:biltmore homes,B3c74e7ea,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000926,furthest_gate,Timely · held,Not financed · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000926,status,Held: 1 Timely,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000926,held_reason,Not timely,Loan in place,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000926,held_detail,call window: not in a window,loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000927,furthest_gate,Timely · held,Project · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000927,status,Held: 1 Timely,Held: 3 Project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000927,held_reason,Not timely,Not a qualifying project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000927,held_detail,no date on record,2 lots (buy box 5+),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000937,builder_id,n:grand homes,Bcd08fade,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000937,furthest_gate,Timely · held,Not financed · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000937,status,Held: 1 Timely,Held: 4 Not financed,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000937,held_reason,Not timely,Loan in place,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000937,held_detail,no date on record,loan screen not run (held until screened; returns when the morning screen runs),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000952,builder_id,n:shaddock homes,B94932147,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000952,furthest_gate,Timely · held,Project · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000952,status,Held: 1 Timely,Held: 3 Project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000952,held_reason,Not timely,Not a qualifying project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000952,held_detail,no date on record,2 lots (buy box 5+),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000965,builder_id,n:rockwell tx,Be2f1d7e7,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000483,furthest_gate,Timely · held,Your approval · waiting,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000483,status,Held: 1 Timely,Ready for your approval,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000483,held_reason,Not timely,,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000483,held_detail,call window: not in a window,,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000552,furthest_gate,Timely · held,Contact · waiting,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000552,status,Held: 1 Timely,Waiting on data,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000552,held_reason,Not timely,,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000552,held_detail,no date on record,,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000608,furthest_gate,Timely · held,Contact · waiting,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000608,status,Held: 1 Timely,Waiting on data,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000608,held_reason,Not timely,,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000608,held_detail,no date on record,,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000611,furthest_gate,Timely · held,Project · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000611,status,Held: 1 Timely,Held: 3 Project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000611,held_reason,Not timely,Not a qualifying project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000611,held_detail,no date on record,4 lots (buy box 5+),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000617,furthest_gate,Timely · held,Project · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000617,status,Held: 1 Timely,Held: 3 Project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000617,held_reason,Not timely,Not a qualifying project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000617,held_detail,no date on record,4 lots (buy box 5+),master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000626,furthest_gate,Timely · held,Homebuilder · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000626,status,Held: 1 Timely,Held: 2 Homebuilder,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000626,held_reason,Not timely,Homebuilder not confirmed,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000626,held_detail,no date on record,"held name (not a builder, or not yet mapped)",master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000627,furthest_gate,Timely · held,Homebuilder · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000627,status,Held: 1 Timely,Held: 2 Homebuilder,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000627,held_reason,Not timely,Homebuilder not confirmed,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000627,held_detail,no date on record,"held name (not a builder, or not yet mapped)",master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000650,furthest_gate,Timely · held,Project · held,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000650,status,Held: 1 Timely,Held: 3 Project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000650,held_reason,Not timely,Not a qualifying project,master_leads.py,source changed
+2026-12-21T04:59:56Z,2026-12-20,L-000650,held_detail,no date on record,2 lots (buy box 5+),master_leads.py,source changed

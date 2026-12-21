@@ -1,40 +1,41 @@
-# Run status, 2026-12-20
+# Run status, 2026-12-20 (second run)
 
-APPS NOT PUBLISHED: check_run publish gate: standards (94 events from new-tab builders with no registry id) and lead_door (59); main trunk thread
+APPS NOT PUBLISHED: check_run publish gate: standards (94 ledger events written before 5528dae) and lead_door (59 NL- leads); main trunk
 
-This was a cloud run from the GitHub checkout, unattended (manual fire of the weekday routine on Sunday 2026-12-20); nobody was asked anything.
-Started 2026-12-20 22:17:30 EST. Finished 2026-12-20 22:30:14 EST.
+This was a cloud run, fired by hand on Sunday night, unattended. It re-ran the day after main's fixes c677960 (card build crash) and 5528dae (registry ids for new-tab builders). It started 2026-12-20 23:54 EST and finished 2026-12-21 00:05:13 EST. Nothing was committed to main. The run was saved to branch claude/inspiring-volta-4wo0id, because Ryan interrupted mid-run and had not answered whether to push to main.
 
 ## Connectors
 | Connector | Answered | Used for |
 |---|---|---|
-| HubSpot | yes | read-only: tool_guidance; pull queue (company-match, lead-hubspot, rough-activity, history, board, My Projects incl. deals, engagement-rate: 28 queries); Scoreboard pulls (Sonnet subagent); calendar wins |
-| Google Sheets | yes | metadata only (tab list); no Keenan sheet read (D-082) |
-| Elementix | yes | welcome; held research, 36 projects read-only (2 Sonnet workers); no paid unlock |
-| Gmail | yes | list_drafts only; nothing written or sent |
-| Jev (TypeSafe) | yes | doctor ok |
-| App databases | yes | read run_queue, triage, loan_requests, picks, pick_releases (GTM), engage_checks (Sourcing); run_queue lock taken and released |
+| HubSpot | yes | read only: tool_guidance, full pull queue (44 queries, Haiku worker; 42 returned, 2 too large), Scoreboard re-pull (Sonnet) |
+| Google Sheets | yes | tab list only (no Keenan sheet read, D-082) |
+| Elementix | yes | welcome; held research, 8 read-only calls |
+| Gmail | yes | list_drafts only |
+| Jev | yes | doctor ok |
+| App databases | yes | run_queue lock taken; picks, triage, loan_requests, pick_releases, engage_checks read (unchanged since 03:18 UTC; nothing pending) |
 
 ## Steps
 | Step | Result |
 |---|---|
-| 1. Read CLAUDE.md, README, TASKS, Strategist file, ryan-principles | done |
-| 2. Connector checks | done; all answered |
-| 3. Step zero (Jev doctor) | ok |
-| 3. Run queue | TAKE (daily:2026-12-20) |
-| 3. Builder Prioritization (Sonnet) | done: 79 ranked, 60 next up, 59 new Market Data leads |
-| 3. Scoreboard + calendar (Sonnet) | done (one resume after turn limit); overdue flags recomputed by the Strategist on the 12-20 rough-state |
-| 3. Pulls, gates, held research, funnel, pool, Rough, load_picks | done; 0 left / 0 filled; Massengill not loaded (allocated: past) |
-| 3. Skip Tracing / Outreach Prep | not run: on hold / scope is call-sheet drafts only (built with the call sheets) |
-| 3. refresh_today / check_run | NOT READY: standards (94), lead_door (59) |
-| 3. Publish apps, rep pages, Lead gates page, rep dashboard push | not done (see first line) |
-| 3. Priority Elementix re-checks (12, non-blocking) | not run (no publish) |
-| 3. HubSpot creates | none written (hard rule) |
-| 4. Hard rules | kept: no contact, no send, no HubSpot/Google write, no rules/ edit, no allocation beyond Ryan's releases |
-| 5. Follow-ups | priorities.md "Touches due and overdue"; 7 Loops with steps 2+ bd late on the Scoreboard flags (Ben 2, Mike 5; 19 steps); 4 pull-backs on Ron's list (36-38, 42) |
-| 6. This file | done |
-| 7. Commit and push | 'Daily run 2026-12-20 (cloud)' |
+| Step zero (Jev doctor) | ok |
+| Builder Prioritization (Sonnet) | done: 79 ranked, 60 next up; held research 4 projects |
+| Scoreboard + calendar (Sonnet) | done: Capital Review this month 6, submissions 7, Deals 1 |
+| leads, gates, funnel sync, pool, rough, load_picks, bad leads, master_leads | done: 0 slots filled, 0 left; 20 new qualified events (real ids); Massengill not loaded (allocated: past) |
+| HubSpot pull queue | 7 of 8 pulls built; board FAILED (owners-0, touched-0 not run); company-match/known-4 not run |
+| check_run | FAIL: publish gate BLOCKS (see audit) |
+| Publish apps, rep pages, Lead gates page, rep dashboard push | not done |
+| Ron's list, priorities, dashboard, Ryan's note | carried from the 03:20 UTC run, not rewritten (run interrupted) |
+| Skip Tracing / Outreach Prep | on hold / call-sheet drafts only |
+| HubSpot writes, emails, contact | none |
 
-## Blocked, and why
-- check_run standards: 94 funnel events from tonight's b91fc73 patch (new-tab projects in the gate engine) use fallback builder ids (n:hat group, n:shaddock homes, n:william ryan homes texas, n:grand homes, ...) not in rules/lifecycle.json. Main trunk fix; not hand-edited.
-- check_run lead_door: 59 NL- leads reach the Call List without the Signal Radar, as b91fc73 intends; the check still enforces the old door. Main trunk.
+## Audit: why the apps did not publish
+1. **standards: 94 events (BLOCKS).** At 03:20 UTC the earlier run wrote 94 'qualified' events to data/events/funnel.csv with fallback name keys, for example n:hat group, n:shaddock homes, n:sumeer homes and n:historymaker homes. b91fc73 put Keenan's new-tab projects into the gate engine before the registry knew those builders. 5528dae (04:51 UTC) added their real ids, and tonight's 20 new events use them. The ledger is append-only, though, so the 94 old rows stay, and check_run counts them as new against the 2026-12-18 baseline. To clear it, the main trunk can either map the name keys in rules/lifecycle.json or teach the check to accept events that were superseded by a real-id event. This run may not edit rules/ or scripts/.
+2. **lead_door: 59 leads (BLOCKS).** 59 Market Data leads (NL-) are in projects.csv without passing the Signal Radar (not loaded by load_approved.py). b91fc73 lets them in on purpose (Ryan, 2026-12-20: 'yes'), but the check still enforces the Radar-only door. The main trunk has to decide which is right: limit the check to dealt rows, or keep NL- rows off the list until they are approved.
+3. **pii_tracked: 1 file (BLOCKS, fixed at commit).** runs/2026-12-20/raw/my-projects/companies.json is a tracked file, and tonight's My Projects pull wrote 56 contact values into it. lib/pii.py --clean-staged turned them into tokens before the commit.
+4. **Flags (do not block):** 2 Priority projects have no date: Giddens Homes, Scofield Farms Ph 2; and Evans Coghill, The Childers Subdivision. 5 views are behind the ledger (Lead gates page, 4 GTM tabs). They are rebuilt only by a publish.
+5. **Board pull incomplete:** 2 queries (owners-0, touched-0) did not come back from the worker, so board-hubspot.json is from the 03:20 UTC run. check_run 'HubSpot fresh' would fail a publish on it too.
+6. **Re-queue did not take:** Builder Prioritization keyed the overdue file on the wrong column, so Tier 2 is empty. The overdue builders are on the Scoreboard flags.
+
+## Touches due and overdue (unchanged since 03:20 UTC; no activity logged over the weekend)
+- Overdue 2+ bd, on the Scoreboard flags: Ben: NEW HOME INC LLC (8 bd), TruForge Homes (2). Mike: Ascot Homes (9), RiverWILD (9), Caruso Homes (6), BUILD RALEIGH (5), America Intownhomes (5).
+- Pull-backs for Ron: Ascot, RiverWILD, Caruso (Mike); NEW HOME INC LLC (Ben). They wait on Ryan's Day 10 rule (D2).

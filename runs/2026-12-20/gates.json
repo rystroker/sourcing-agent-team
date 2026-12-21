@@ -1,22 +1,23 @@
 {
 "date": "2026-12-20",
-"built_at": "2026-12-21T03:26:26Z",
-"rules_hash": "6e3e07135631",
+"built_at": "2026-12-21T04:59:42Z",
+"rules_hash": "0b07ae6f4495",
 "mode": "live",
 "leads": 869,
 "steps": {
-"held: timely": 527,
-"held: homebuilder": 138,
+"held: timely": 508,
+"held: homebuilder": 140,
 "held: address": 74,
 "held: entity_named": 58,
-"held: project": 38,
+"held: project": 44,
+"held: not_financed": 16,
 "held: allocated": 9,
-"held: not_financed": 8,
 "waiting on homebuilder, theirs": 5,
 "waiting on theirs": 4,
+"your approval": 3,
 "waiting on homebuilder": 2,
 "Needs HubSpot": 2,
-"your approval": 2,
+"waiting on contact": 2,
 "waiting on project, theirs": 1,
 "Pool": 1
 },
@@ -30,12 +31,12 @@
 "held": 87
 },
 "timely": {
-"pass": 304,
-"held": 565
+"pass": 323,
+"held": 546
 },
 "homebuilder": {
-"held": 265,
-"flag": 212,
+"held": 266,
+"flag": 211,
 "pass": 392
 },
 "project": {
@@ -62,9 +63,9 @@
 "pass": 1
 },
 "approval": {
-"n/a": 853,
+"n/a": 852,
 "pass": 5,
-"wait": 11
+"wait": 12
 },
 "hubspot": {
 "n/a": 864,
@@ -26368,8 +26369,8 @@
 "id": "pl:S-37101-10063|ICG Homes, LLC",
 "builder": "ICG Homes, LLC",
 "project": "Earp Farm South Ph 1",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10063",
 "metro": "Raleigh",
@@ -26381,7 +26382,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "project": "4 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
@@ -26395,8 +26395,8 @@
 "why": "coordinates only: 35.64888, -78.31261"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-12-01 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -26420,11 +26420,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -26444,8 +26444,8 @@
 "id": "pl:S-37101-10063|Ken Harvey Homes, L.L.C.",
 "builder": "Ken Harvey Homes, L.L.C.",
 "project": "Earp Farm South Ph 1",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10063",
 "metro": "Raleigh",
@@ -26457,7 +26457,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "project": "4 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
@@ -26471,8 +26470,8 @@
 "why": "coordinates only: 35.64888, -78.31261"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-11-30 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -26496,11 +26495,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -32456,8 +32455,8 @@
 "id": "pl:S-37101-10147|MAGGIE WAY LLC",
 "builder": "MAGGIE WAY LLC",
 "project": "Maggie Way Ph 3B",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilderx projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10147",
 "metro": "Raleigh",
@@ -32469,7 +32468,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "homebuilder": "held name (not a builder, or not yet mapped)",
 "project": "2 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -32485,8 +32483,8 @@
 "why": "coordinates only: 35.73625, -78.36797"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: first lot deed 2026-05-19 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "held",
@@ -32510,11 +32508,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -32611,8 +32609,8 @@
 "id": "pl:S-37101-10148|MAGGIE WAY LLC",
 "builder": "MAGGIE WAY LLC",
 "project": "Maggie Way Ph 3C",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilderx projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10148",
 "metro": "Raleigh",
@@ -32624,7 +32622,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "homebuilder": "held name (not a builder, or not yet mapped)",
 "project": "4 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -32640,8 +32637,8 @@
 "why": "coordinates only: 35.73887, -78.36607"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: first lot deed 2026-05-19 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "held",
@@ -32665,11 +32662,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -32689,8 +32686,8 @@
 "id": "pl:S-37101-10148|CATES BUILDING INC",
 "builder": "CATES BUILDING INC",
 "project": "Maggie Way Ph 3C",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10148",
 "metro": "Raleigh",
@@ -32702,7 +32699,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"timely": "no date on record",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -32715,8 +32711,8 @@
 "why": "coordinates only: 35.73887, -78.36607"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-10-27 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -32740,11 +32736,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "waits until every gate passes: "
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -39280,8 +39276,8 @@
 "id": "pl:S-37101-10210|HOMES BY DICKERSON INC",
 "builder": "HOMES BY DICKERSON INC",
 "project": "The Peninsula At Cattail Ph 2",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10210",
 "metro": "Raleigh",
@@ -39293,7 +39289,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"timely": "no date on record",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -39306,8 +39301,8 @@
 "why": "coordinates only: 35.68483, -78.27931"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-12-01 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -39331,11 +39326,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "waits until every gate passes: "
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -39355,8 +39350,8 @@
 "id": "pl:S-37101-10210|ROYALTY HOMES INC",
 "builder": "ROYALTY HOMES INC",
 "project": "The Peninsula At Cattail Ph 2",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10210",
 "metro": "Raleigh",
@@ -39368,7 +39363,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "project": "2 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -39383,8 +39377,8 @@
 "why": "coordinates only: 35.68483, -78.27931"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-10-19 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -39408,11 +39402,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -42102,8 +42096,8 @@
 "id": "pl:S-48121-02624|Grand Homes",
 "builder": "Grand Homes",
 "project": "Grand Oaks At Green Meadows Phase 1A",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02624",
 "metro": "Dallas",
@@ -42115,7 +42109,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"timely": "no date on record",
 "homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -42130,8 +42123,8 @@
 "why": "4420 SHADY ELM CT, CELINA, TX, 75078"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-10-15 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "flag",
@@ -42155,11 +42148,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -42179,8 +42172,8 @@
 "id": "pl:S-48121-02624|Shaddock Homes",
 "builder": "Shaddock Homes",
 "project": "Grand Oaks At Green Meadows Phase 1A",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02624",
 "metro": "Dallas",
@@ -42192,7 +42185,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "2 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -42208,8 +42200,8 @@
 "why": "4308 TOBY DR, CELINA, TX, 75078"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-10-15 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "flag",
@@ -42233,11 +42225,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -42410,8 +42402,8 @@
 "id": "pl:S-48121-02537|Bowen & Bowen Homebuilders",
 "builder": "Bowen & Bowen Homebuilders",
 "project": "Lane Ranch Phase 1",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02537",
 "metro": "Dallas",
@@ -42423,7 +42415,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "2 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -42439,8 +42430,8 @@
 "why": "7009 BUTTERFIELD DR, SANGER, TX, 76266"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-09-15 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "flag",
@@ -42464,11 +42455,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -43476,8 +43467,8 @@
 "id": "pl:S-48257-00693|Caruso Homes",
 "builder": "Caruso Homes",
 "project": "Brookville Estates Ph 2",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48257-00693",
 "metro": "Dallas",
@@ -43489,7 +43480,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"timely": "no date on record",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
@@ -43502,8 +43492,8 @@
 "why": "102 VETERAN, FORNEY"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-10-20 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -43527,11 +43517,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -43704,8 +43694,8 @@
 "id": "pl:S-13067-00024|Traton Homes",
 "builder": "Traton Homes",
 "project": "Burnapp",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-13067-00024",
 "metro": "Atlanta",
@@ -43717,7 +43707,6 @@
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"timely": "no date on record",
 "project": "3 lots (buy box 5+)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
@@ -43731,8 +43720,8 @@
 "why": "102 BURNAP ST"
 },
 "timely": {
-"result": "held",
-"why": "no date on record"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-05-12 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -43756,11 +43745,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -47355,8 +47344,8 @@
 "id": "cl:S-48201-00509|STONEMANOR HOMES",
 "builder": "STONEMANOR HOMES",
 "project": "Sur",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48201-00509",
 "metro": "Houston",
@@ -47365,7 +47354,6 @@
 "company_id": "43372527259",
 "approved_at": "",
 "evidence": {
-"timely": "call window: not in a window",
 "not_financed": "loan screen: unsure"
 },
 "gates": {
@@ -47378,8 +47366,8 @@
 "why": "coordinates only: 29.65921, -95.39657"
 },
 "timely": {
-"result": "held",
-"why": "call window: not in a window"
+"result": "pass",
+"why": "Lots bought, no plat date: first lot deed 2026-04-17 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -47403,11 +47391,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at timely"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -50693,8 +50681,8 @@
 "id": "cl:S-13015-00006|KM Homes",
 "builder": "KM Homes",
 "project": "Heritage River",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13015-00006",
 "metro": "Atlanta",
@@ -50703,7 +50691,6 @@
 "company_id": "29263974914",
 "approved_at": "",
 "evidence": {
-"timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
@@ -50716,8 +50703,8 @@
 "why": "808 HERITAGE FARM LN"
 },
 "timely": {
-"result": "held",
-"why": "call window: not in a window"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-08-19 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -50741,11 +50728,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -50765,8 +50752,8 @@
 "id": "cl:S-48257-00772|ASTORIA HOMES",
 "builder": "ASTORIA HOMES",
 "project": "Heartland Ph 25",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48257-00772",
 "metro": "Dallas",
@@ -50775,7 +50762,6 @@
 "company_id": "30632096256",
 "approved_at": "",
 "evidence": {
-"timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
@@ -50788,8 +50774,8 @@
 "why": "2800 WELL MAN, CRANDALL"
 },
 "timely": {
-"result": "held",
-"why": "call window: not in a window"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-10-07 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -50813,11 +50799,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -50837,8 +50823,8 @@
 "id": "cl:S-13121-00117|BROCK BUILT HOMES LLC",
 "builder": "BROCK BUILT HOMES LLC",
 "project": "The Gathering Ph 2",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13121-00117",
 "metro": "Atlanta",
@@ -50847,7 +50833,6 @@
 "company_id": "39089794099",
 "approved_at": "",
 "evidence": {
-"timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
@@ -50860,8 +50845,8 @@
 "why": "125 MELODY CT"
 },
 "timely": {
-"result": "held",
-"why": "call window: not in a window"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-05-05 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -50885,11 +50870,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -51347,8 +51332,8 @@
 "id": "cl:S-48251-00704|BILTMORE HOMES",
 "builder": "BILTMORE HOMES",
 "project": "Sunset Ridge Addn Ph 1",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48251-00704",
 "metro": "Dallas",
@@ -51357,7 +51342,6 @@
 "company_id": "30638721835",
 "approved_at": "",
 "evidence": {
-"timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
@@ -51370,8 +51354,8 @@
 "why": "2401 ACACIA RD, CLEBURNE"
 },
 "timely": {
-"result": "held",
-"why": "call window: not in a window"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-06-22 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -51395,11 +51379,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -51419,8 +51403,8 @@
 "id": "cl:S-48121-02520|Impression Homes LLC (NC; Stephen Terpak)",
 "builder": "Impression Homes LLC (NC; Stephen Terpak)",
 "project": "Terra Vella Phase 1",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48121-02520",
 "metro": "Dallas",
@@ -51429,7 +51413,6 @@
 "company_id": "62356610688",
 "approved_at": "",
 "evidence": {
-"timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
@@ -51442,8 +51425,8 @@
 "why": "15008 AMANTES AVE, FORT WORTH, TX, 76052"
 },
 "timely": {
-"result": "held",
-"why": "call window: not in a window"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-09-17 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "pass",
@@ -51467,11 +51450,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -51713,8 +51696,8 @@
 "id": "cl:S-13077-00007|DAVID LINDSEY HOMES INC",
 "builder": "DAVID LINDSEY HOMES INC",
 "project": "Wimberly Estates",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13077-00007",
 "metro": "Atlanta",
@@ -51723,7 +51706,6 @@
 "company_id": "",
 "approved_at": "",
 "evidence": {
-"timely": "call window: not in a window",
 "homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -51738,8 +51720,8 @@
 "why": "coordinates only: 33.46496, -84.83808"
 },
 "timely": {
-"result": "held",
-"why": "call window: not in a window"
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-09-30 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
 },
 "homebuilder": {
 "result": "flag",
@@ -51763,11 +51745,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at timely"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -52078,7 +52060,7 @@
 "builder": "ROCKWELL TX LLC",
 "project": "Tradition Phase 8A",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48121-02529",
 "metro": "Dallas",
@@ -52088,7 +52070,7 @@
 "approved_at": "",
 "evidence": {
 "timely": "call window: infill (infill: no filing in its window)",
-"homebuilder": "web not checked yet: not checked yet",
+"homebuilder": "held name (not a builder, or not yet mapped)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -52106,8 +52088,8 @@
 "why": "call window: infill (infill: no filing in its window)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "held",
+"why": "held name (not a builder, or not yet mapped)"
 },
 "project": {
 "result": "pass",

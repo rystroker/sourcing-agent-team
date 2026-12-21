@@ -25,10 +25,10 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Rules schema: types, required keys, ranges | pass | 0 |
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
-| One build: published apps match a fresh build | FAIL | 1 |
+| One build: published apps match a fresh build | pass | 0 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
 | Leads: every lead has its website fact | pass | 0 |
-| Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | pass | 0 |
+| Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot | FAIL | 1 |
 | Releases: no Release press left waiting past a run | pass | 0 |
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
 | Standards: events use the lifecycle's stages; field ownership current | FAIL | 94 |
@@ -52,16 +52,16 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 5 |
 
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Giddens Homes · Scofield Farms Phase 2 (group 1)
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
-## One build: published apps match a fresh build
+## Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot
 
-- gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
+- runs/2026-12-20/raw/my-projects/companies.json: 56 contact value(s), first on line 1 (phone); keep a HubSpot id or a status, or use a fictional fixture (555-01xx, name@x.test)
 
 ## Standards: events use the lifecycle's stages; field ownership current
 
@@ -225,6 +225,10 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 ## Ledger views: every view's totals equal the Project Ledger's (D-067)
 
 - Lead gates: not built from today's ledger (Lead gates page not recorded); run python3 -I scripts/gates_page.py --date 2026-12-20 and publish runs/2026-12-20/lead-gates.html to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc
+- GTM app (GTM gate feedback): stale, built from the ledger as of 2026-12-21T03:26:26Z; the ledger is at 2026-12-21T04:59:42Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
+- GTM app (Held view): stale, built from the ledger as of 2026-12-21T03:26:26Z; the ledger is at 2026-12-21T04:59:42Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
+- GTM app (Signal Explorer tabs): stale, built from the ledger as of 2026-12-21T03:26:26Z; the ledger is at 2026-12-21T04:59:42Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
+- GTM app (Signal Radar): stale, built from the ledger as of 2026-12-21T03:26:26Z; the ledger is at 2026-12-21T04:59:42Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Publish gate
 
@@ -232,5 +236,6 @@ Baseline: 2026-12-18 (a build published that day, per the ledger).
 
 Rule: no_regression; flags never block (county, dates, hubspot_link, touches, views_agree).
 
+- BLOCKS: pii_tracked: 1 new finding(s), e.g. runs/2026-12-20/raw/my-projects/companies.json: 56 contact value(s), first on line 1 (phone); keep a HubSpot id or a status, or use a fictional fixture (555-01x
 - BLOCKS: standards: 94 new finding(s), e.g. event qualified:pl:land:26-0084r|HAT GROUP LLC:2026-12-20:e60f9e825: builder_id='n:hat group' (add it to rules/lifecycle.json or fix the writer)
 - BLOCKS: lead_door: 59 new finding(s), e.g. projects.csv: lead NL-7ADDD948 (Riverway Homes, Estates at Knoll Street replat no 1) is on the list without passing the Signal Radar (not loaded to Allocation b

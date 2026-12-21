@@ -1,5 +1,9 @@
 # Priorities, 2026-12-20 (Sunday; manual fire of the daily routine, unattended cloud run)
 
+## Second run, 2026-12-21 ~05:15 UTC (after main fixes c677960, 5528dae)
+- **APPS NOT PUBLISHED again.** standards: the 94 name-key events are already in the append-only ledger (written 03:20 UTC, before 5528dae); tonight's 20 new events carry real ids. lead_door: 59 NL- leads unchanged. Both need the main trunk. Full audit: run-status.md.
+- Fresh HubSpot pulls 7 of 8 (board missing 2 queries). Scoreboard unchanged: Capital Review 6, submissions 7, Deals 1. Overdue touches unchanged (no weekend activity).
+
 ## Blocked / flagged
 - **APPS NOT PUBLISHED.** check_run publish gate BLOCKS on "standards": 94 new funnel events (from tonight's b91fc73 patch: Keenan's new-tab projects joining the ranking and gate engine) carry fallback builder ids such as `n:hat group`, `n:shaddock homes`, `n:william ryan homes texas`, `n:grand homes` that are not in `rules/lifecycle.json`. Fix is the main trunk's (registry ids or the writer); this run may not edit rules/. "One build" also flags gtm-app.html. Reps and GTM apps, rep pages, Lead gates page and the rep dashboard push are not updated today.
 - **Worker checks (check_run.py, runs/2026-12-20/checks.md):** Builder Prioritization pass; Scoreboard pass; The Rough pass; Strategist outputs (Ron's list, note) written after the first check. FAIL, not to be relied on today: Standards (94), One door / lead door (59 NL- leads on the list without the Signal Radar: tonight's b91fc73 lets them reach the ranking; check logic and Ryan's 12-20 "yes" disagree, main trunk), Priority dates (2: Giddens Homes · Scofield Farms Ph 2, Evans Coghill · Childers Subdivision), Ledger views (Lead gates page not rebuilt), One build (1).
