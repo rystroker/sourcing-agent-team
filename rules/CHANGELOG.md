@@ -185,7 +185,7 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 - Change: intake.contacts.complete_partial true; intake.contacts.on_file_check = agrees, differs, not_found. A lead with a phone but no email (or the reverse) is eligible for the Elementix lookup once every other gate passes; the same lookup's result is compared with the value on file. Ryan: "A - and use that same lookup to validate the email or phone we have on file".
 - Score before/after: no eval rows (contact completeness, no ranking change). Test on 2026-12-21 data in refresh order: see the branch message to the trunk.
 
-## 2026-12-21 — Homebuilder gate: D-100 two-signal test not live; short-term flagged pass on (D-NEW-flaggedpass)
+## 2026-12-21 — Homebuilder gate: D-100 two-signal test not live; short-term flagged pass on (D-101)
 - Backtest (evals/homebuilder/backtest.md): known builders 11 of 111 pass (10%; bar 90%+), known non-builders 2 of 21 pass (10%; bar under 5%). With an Elementix company rollup 8 of 12 pass; without one almost none: the gap is tying LLCs to their builder (Keenan's parent-builder mapping). Ryan: "A" (keep today's gate, hand the numbers to Keenan).
 - Change: intake.builder_evidence.flagged_pass. A lead stopped at the homebuilder gate for lack of proof passes, flagged, when records show 1+ signal or research reads it as a homebuilder or developer. Ryan: "A - but I also need a short term solution that passes through more leads but with a flag to the reps what's missing", then scope "A".
 - Score before/after on 2026-12-21 data: see the branch message to the trunk (leads moved, where each stops next).
