@@ -22,3 +22,6 @@ date,time_utc,tool,input
 2026-12-14,2026-12-14T18:40:24Z,submit_contact_enrichment,"{'personId': 'aa170ee7-aa11-5056-b817-e662cfb0cc1f', 'context': 'Paid unlock of the principal named on the builder's own website for an approved lead with no matching entity'}"
 2026-12-17,2026-12-17T22:30:29Z,submit_contact_enrichment,"{'personId': '1859bb13-b2b8-5894-a1a4-b0aed5ce939f', 'context': 'Approved paid contact lookup for a builder lead (1 of 2).'}"
 2026-12-17,2026-12-17T22:30:30Z,submit_contact_enrichment,"{'personId': '86298ca2-1ef4-5b73-97b4-744cd57b776a', 'context': 'Approved paid contact lookup for a builder lead (2 of 2).'}"
+2026-12-21,2026-12-21T20:09:59Z,submit_contact_enrichment,"{'personId': 'f5641797-7cc2-5bee-a126-2426a209ec21', 'context': 'Paid contact lookup for a builder lead that passed every gate and has no contact on file (1 of 3)'}"
+2026-12-21,2026-12-21T20:10:00Z,submit_contact_enrichment,"{'personId': 'bbf4d0c6-849c-5699-b8ff-4cab4f7eba62', 'context': 'Paid contact lookup for a builder lead that passed every gate and has no contact on file (2 of 3)'}"
+2026-12-21,2026-12-21T20:10:01Z,submit_contact_enrichment,"{'personId': '9b92662e-dded-524f-aa25-529cdc6e857e', 'context': 'Paid contact lookup for a builder lead that passed every gate and has no contact on file (3 of 3)'}"

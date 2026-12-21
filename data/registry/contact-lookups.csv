@@ -1,26 +1,31 @@
-id,builder,date,status,note,has_phone,has_good_email
-pi:6724566,Cross Custom Homes,2026-12-09,found,backfill 2026-12-14: placed in Allocation with a paid Elementix contact held only in a git-ignored file on Ryan's Mac (radar-loaded main); contact not yet in HubSpot,,
-pi_raleigh:10639132,Phil Stone Homes,2026-12-09,found,backfill 2026-12-14: placed in Allocation with a paid Elementix contact held only in a git-ignored file on Ryan's Mac (radar-loaded main); contact not yet in HubSpot,,
-pi:10009651,W & W Builders (Craig Weinstock),2026-12-14,bad_email,Already unlocked [removed] (free read). Person is flagged attorney/title agent by Elementix; he is SOS managing member of W & W Builders LLC; personal-line cont,yes,no
-pi:10023688,Famori family (Videlle Builders LLC),2026-12-14,bad_email,Already unlocked [removed] (free read). Entity has 1 deed; officer is Videlle director per Elementix.,yes,no
-pi:11529258,Giddens Homes,2026-12-14,no_officer,"Entity GIDDENS HOMES TX confirmed (similarity 1.0, 56 mortgages) but get_entity_associated_people returned no people; the d/b/a entity GIDDENS DEVELOPMENT INC a",no,no
-pi_raleigh:987975,Mangum Design-Build,2026-12-14,no_entity,Search 'Mangum Design-Build' and 'Mangum Design Build' (NC) returned only unrelated names (best similarity 0.74); no entity confirmed.,no,no
-pi:1650484,Veer Homes,2026-12-14,found,"Already unlocked [removed] (free read). Two current managers, neither with signer records; picked first listed. Second manager not looked up (first had contact)",yes,yes
-pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),2026-12-14,found,"PAID unlock today (1 credit charged; Elementix showed an older completed job dated 2026-03, so data may be dated). Officer with most signed docs (5).",yes,yes
-pi:10025281,R & A Custom Builders LLC,2026-12-14,no_officer,"Entity R & A CUSTOM BUILDERS LLC TX confirmed (similarity 1.0) but its only associated people are marked former (managing members, no SOS officer on file); SOS ",no,no
-pi:10025501,MX4 Real Estate & Investments Group / MX4 Construction,2026-12-14,found,Already unlocked [removed] (free read). Common name but contact profile names MX4 Real Estate & Investments Group and MX4 Construction. Entity checked is MX4 Re,yes,yes
-pi_raleigh:484350,CLEAR CONSTRUCTION GROUP LLC,2026-12-14,found,Already unlocked [removed] (free read). Officer with 51 signed docs.,yes,yes
-pi_raleigh:1408173,Hayden Marshburn Custom Homes LLC,2026-12-14,bad_email,Already unlocked [removed] (free read). One email is tagged undeliverable. Elementix lists two LinkedIn profiles for the name; phones tie to the builder.,yes,no
-pi:10083168,AISLA LLC,2026-12-14,none_found,"Sole officer (member manager) has a very common name; his earlier unlock (2025-11) resolved to a different person (Clayton Homes sales manager, unrelated email)",no,no
-pi_raleigh:11271190,LAMCO CUSTOM BUILDERS LLC,2026-12-14,found,Already unlocked [removed] (free read). Contact profile names Lamco Custom Builders among his companies (also owns L&L Concrete). Entity is Raleigh-area; projec,yes,yes
-pi:11529258,Giddens Homes,2026-12-14,found,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,yes
-pi_raleigh:987975,Mangum Design-Build,2026-12-14,found,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,yes
-pi:10023688,Famori family (Videlle Builders LLC),2026-12-14,bad_email,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,no
-pi:10025281,R & A Custom Builders LLC,2026-12-14,found,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,yes
-pl:S-37037-00075|Upright Builders,Upright Builders,2026-12-17,found,"SOS officer, signer on 205 docs; email deliverable, domain matches builder",yes,yes
-pl:S-48201-00053|Empire  Homes,Empire  Homes,2026-12-17,no_officer,exact-name entity has no associated people on record; no paid call,no,no
-pl:S-48339-00198|Mendoza Home Builders,Mendoza Home Builders,2026-12-17,found,"SOS officer, owner per lookup; company domain matches; phone/email confidence [removed], lookup log shows some identity ambiguity so confirm on call",yes,yes
-pl:S-37183-10063|Upright Builders,Upright Builders,2026-12-17,found,"SOS officer, signer on 205 docs; already unlocked (same person as The Vineyards lookup), no paid call; email deliverable, domain matches builder",yes,yes
-pl:S-48085-04352|Shaddock Homes,Shaddock Homes,2026-12-21,no_officer,Entity SHADDOCK HOMES LTD TX confirmed (similarity 1.0); Elementix shows signers but no current SOS officer on it or its general partner; top signer carries the,no,no
-pl:S-48121-02624|Grand Homes,Grand Homes,2026-12-21,no_officer,"Entities GRAND HOMES 2025 LP and 2014 LP TX; signers only, no current SOS officer linked; top signer has a common name and is not unlocked: no paid call",no,no
-pl:S-48085-04353|Grand Homes,Grand Homes,2026-12-21,no_officer,"Entities GRAND HOMES 2025 LP and 2014 LP TX; signers only, no current SOS officer linked; top signer has a common name and is not unlocked: no paid call",no,no
+id,builder,date,status,note,has_phone,has_good_email,on_file_check
+pi:6724566,Cross Custom Homes,2026-12-09,found,backfill 2026-12-14: placed in Allocation with a paid Elementix contact held only in a git-ignored file on Ryan's Mac (radar-loaded main); contact not yet in HubSpot,,,
+pi_raleigh:10639132,Phil Stone Homes,2026-12-09,found,backfill 2026-12-14: placed in Allocation with a paid Elementix contact held only in a git-ignored file on Ryan's Mac (radar-loaded main); contact not yet in HubSpot,,,
+pi:10009651,W & W Builders (Craig Weinstock),2026-12-14,bad_email,Already unlocked [removed] (free read). Person is flagged attorney/title agent by Elementix; he is SOS managing member of W & W Builders LLC; personal-line cont,yes,no,
+pi:10023688,Famori family (Videlle Builders LLC),2026-12-14,bad_email,Already unlocked [removed] (free read). Entity has 1 deed; officer is Videlle director per Elementix.,yes,no,
+pi:11529258,Giddens Homes,2026-12-14,no_officer,"Entity GIDDENS HOMES TX confirmed (similarity 1.0, 56 mortgages) but get_entity_associated_people returned no people; the d/b/a entity GIDDENS DEVELOPMENT INC a",no,no,
+pi_raleigh:987975,Mangum Design-Build,2026-12-14,no_entity,Search 'Mangum Design-Build' and 'Mangum Design Build' (NC) returned only unrelated names (best similarity 0.74); no entity confirmed.,no,no,
+pi:1650484,Veer Homes,2026-12-14,found,"Already unlocked [removed] (free read). Two current managers, neither with signer records; picked first listed. Second manager not looked up (first had contact)",yes,yes,
+pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),2026-12-14,found,"PAID unlock today (1 credit charged; Elementix showed an older completed job dated 2026-03, so data may be dated). Officer with most signed docs (5).",yes,yes,
+pi:10025281,R & A Custom Builders LLC,2026-12-14,no_officer,"Entity R & A CUSTOM BUILDERS LLC TX confirmed (similarity 1.0) but its only associated people are marked former (managing members, no SOS officer on file); SOS ",no,no,
+pi:10025501,MX4 Real Estate & Investments Group / MX4 Construction,2026-12-14,found,Already unlocked [removed] (free read). Common name but contact profile names MX4 Real Estate & Investments Group and MX4 Construction. Entity checked is MX4 Re,yes,yes,
+pi_raleigh:484350,CLEAR CONSTRUCTION GROUP LLC,2026-12-14,found,Already unlocked [removed] (free read). Officer with 51 signed docs.,yes,yes,
+pi_raleigh:1408173,Hayden Marshburn Custom Homes LLC,2026-12-14,bad_email,Already unlocked [removed] (free read). One email is tagged undeliverable. Elementix lists two LinkedIn profiles for the name; phones tie to the builder.,yes,no,
+pi:10083168,AISLA LLC,2026-12-14,none_found,"Sole officer (member manager) has a very common name; his earlier unlock (2025-11) resolved to a different person (Clayton Homes sales manager, unrelated email)",no,no,
+pi_raleigh:11271190,LAMCO CUSTOM BUILDERS LLC,2026-12-14,found,Already unlocked [removed] (free read). Contact profile names Lamco Custom Builders among his companies (also owns L&L Concrete). Entity is Raleigh-area; projec,yes,yes,
+pi:11529258,Giddens Homes,2026-12-14,found,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,yes,
+pi_raleigh:987975,Mangum Design-Build,2026-12-14,found,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,yes,
+pi:10023688,Famori family (Videlle Builders LLC),2026-12-14,bad_email,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,no,
+pi:10025281,R & A Custom Builders LLC,2026-12-14,found,"Already unlocked (get_contact_status); free re-read, no new unlock",yes,yes,
+pl:S-37037-00075|Upright Builders,Upright Builders,2026-12-17,found,"SOS officer, signer on 205 docs; email deliverable, domain matches builder",yes,yes,
+pl:S-48201-00053|Empire  Homes,Empire  Homes,2026-12-17,no_officer,exact-name entity has no associated people on record; no paid call,no,no,
+pl:S-48339-00198|Mendoza Home Builders,Mendoza Home Builders,2026-12-17,found,"SOS officer, owner per lookup; company domain matches; phone/email confidence [removed], lookup log shows some identity ambiguity so confirm on call",yes,yes,
+pl:S-37183-10063|Upright Builders,Upright Builders,2026-12-17,found,"SOS officer, signer on 205 docs; already unlocked (same person as The Vineyards lookup), no paid call; email deliverable, domain matches builder",yes,yes,
+pl:S-48085-04352|Shaddock Homes,Shaddock Homes,2026-12-21,no_officer,Entity SHADDOCK HOMES LTD TX confirmed (similarity 1.0); Elementix shows signers but no current SOS officer on it or its general partner; top signer carries the,no,no,
+pl:S-48121-02624|Grand Homes,Grand Homes,2026-12-21,no_officer,"Entities GRAND HOMES 2025 LP and 2014 LP TX; signers only, no current SOS officer linked; top signer has a common name and is not unlocked: no paid call",no,no,
+pl:S-48085-04353|Grand Homes,Grand Homes,2026-12-21,no_officer,"Entities GRAND HOMES 2025 LP and 2014 LP TX; signers only, no current SOS officer linked; top signer has a common name and is not unlocked: no paid call",no,no,
+pl:S-37101-10148|CATES BUILDING INC,CATES BUILDING INC,2026-12-21,bad_email,"Entity CATES BUILDING INC NC (similarity 1.0); current SOS president, the officer who signs most; paid unlock; 3 phones; 2 emails returned, neither validated (u",yes,no,
+pl:S-37101-10210|HOMES BY DICKERSON INC,HOMES BY DICKERSON INC,2026-12-21,bad_email,"Entity HOMES BY DICKERSON INC NC (similarity 1.0); current SOS president, the officer who signs most; paid unlock; 3 phones; the 1 email returned is undeliverab",yes,no,
+"pl:S-48085-04339|William Ryan Homes Texas, Inc.","William Ryan Homes Texas, Inc.",2026-12-21,found,"Entity WILLIAM RYAN HOMES TEXAS INC TX (similarity 1.0); current SOS CEO, the officer who signs most; one paid unlock covers both projects; office lines and a c",yes,yes,
+"pl:S-48121-02416|William Ryan Homes Texas, Inc.","William Ryan Homes Texas, Inc.",2026-12-21,found,"Entity WILLIAM RYAN HOMES TEXAS INC TX (similarity 1.0); current SOS CEO, the officer who signs most; one paid unlock covers both projects; office lines and a c",yes,yes,
+cl:S-48251-00704|BILTMORE HOMES,BILTMORE HOMES,2026-12-21,found,"Entity BILTMORE HOMES LLC TX; current SOS president, the officer who signs most; already unlocked by the org (free re-read, no credit); 1 mobile; the lookup ret",yes,yes,differs
