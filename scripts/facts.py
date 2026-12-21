@@ -949,3 +949,28 @@ def self_test():
 
 if __name__ == "__main__":
     sys.exit(self_test() if "--self-test" in sys.argv else 0)
+
+
+# Tabs whose rows the lead steps already read by name. A row in the consolidated file from any OTHER tab (Keenan's new
+# tabs, e.g. "Dallas (new)", "new counties (2026-12-20)") is a project the old readers never saw; it is read as a
+# Projects & land row (Ryan, 2026-12-20: "yes" to the patch; the 36 leads Keenan added reached no step).
+READ_TABS = ("Projects & land", "held leads", "just new project leads")
+
+
+def extra_project_rows(snap_dir, have):
+    """Rows of <snap_dir>/consolidated.csv from a tab no lead step reads, with a builder, not already in `have`
+    (a set of (site_code, bkey(builder)) or ("land:"+project, bkey(builder))). Same columns as projects.csv."""
+    p = os.path.join(snap_dir, "consolidated.csv")
+    if not os.path.exists(p):
+        return []
+    out, seen = [], set(have)
+    for r in csv.DictReader(open(p, encoding="utf-8")):
+        if (r.get("source_tab") or "").strip() in READ_TABS or not (r.get("builder") or "").strip():
+            continue
+        site = (r.get("site_code") or "").strip()
+        k = (site or "land:" + (r.get("project") or "").strip().lower(), bkey(r["builder"]))
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(r)
+    return out

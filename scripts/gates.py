@@ -502,7 +502,10 @@ def sheet_rows(date):
                 if os.path.basename(os.path.dirname(p))[6:] <= date)
     if not ps:
         return []
-    return [r for r in csv.DictReader(open(ps[-1], encoding="utf-8")) if r.get("source_tab") == "Projects & land" and r.get("builder")]
+    import facts as F
+    rows = [r for r in csv.DictReader(open(ps[-1], encoding="utf-8")) if r.get("source_tab") == "Projects & land" and r.get("builder")]
+    have = {((r.get("site_code") or "").strip() or "land:" + (r.get("project") or "").strip().lower(), F.bkey(r["builder"])) for r in rows}
+    return rows + F.extra_project_rows(os.path.dirname(ps[-1]), have)   # Keenan's new tabs (facts.READ_TABS)
 
 
 def pl_id(r):

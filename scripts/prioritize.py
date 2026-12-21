@@ -83,6 +83,14 @@ def main():
         prev = earlier[-1]
 
     projects = read_csv(os.path.join(snap, "projects.csv"))
+    # Keenan's rows on a tab no step reads (new tabs) join as Projects & land rows (facts.extra_project_rows)
+    import facts as _F
+    _have = {((r.get("site_code") or "").strip() or "land:" + (r.get("project") or "").strip().lower(), _F.bkey(r.get("builder") or ""))
+             for r in projects}
+    _extra = _F.extra_project_rows(snap, _have)
+    if _extra:
+        print(f"NOTE: {len(_extra)} rows from Keenan's other tabs read as Projects & land rows")
+        projects = projects + [{k: r.get(k, "") for k in projects[0].keys()} for r in _extra]
     builders = read_csv(os.path.join(snap, "builders.csv"))
     excluded = {b["builder"].strip(): b["excluded"].strip() for b in builders if b["excluded"].strip()}
     # Ryan 2026-11-29 ("c"): a row whose builder is in doubt never counts toward rank or reaches a rep
