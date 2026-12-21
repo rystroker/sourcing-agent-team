@@ -216,7 +216,8 @@ def decide(event, env, g):
             used = 0
             if os.path.exists(led):
                 used = sum(1 for ln in open(led, encoding="utf-8") if ln.startswith(day + ","))
-            if used >= int(spec.get("per_day", 0)):
+            # per_day null = no daily cap (Ryan, 2026-12-21, D-NEW-nounlockcap): never blocked, still written to the ledger
+            if spec.get("per_day") is not None and used >= int(spec.get("per_day", 0)):
                 return True, (f"Daily cap reached ({system}): {used} of {spec.get('per_day')} {tool} calls today "
                               f"({spec.get('ledger')}). {spec.get('rule', '')} Leave the rest for tomorrow's run; "
                               f"leads still without a contact go to the Signal Radar 'Needs contact' group.")
@@ -378,10 +379,16 @@ def test():
     # cap: per_day allowed calls a day, the next one blocked (a temporary ledger)
     with tempfile.TemporaryDirectory() as d:
         g2 = json.loads(json.dumps(g)); g2["capped"]["Elementix"]["ledger"] = os.path.join(d, "led.csv")
-        n_ = int(g2["capped"]["Elementix"]["per_day"])
-        res = [decide({"tool_name": "mcp__Elementrix__submit_contact_enrichment", "tool_input": {"x": i}}, attended, g2)[0] for i in range(n_ + 1)]
-        if res != [False] * n_ + [True]:
+        g2["capped"]["Elementix"]["per_day"] = 3   # a numbered cap still blocks the call after it
+        res = [decide({"tool_name": "mcp__Elementrix__submit_contact_enrichment", "tool_input": {"x": i}}, attended, g2)[0] for i in range(4)]
+        if res != [False] * 3 + [True]:
             fails.append(f"cap: got {res}")
+        # no daily cap (per_day null; Ryan, 2026-12-21): nothing is blocked and every call is on the ledger
+        g3 = json.loads(json.dumps(g2)); g3["capped"]["Elementix"]["per_day"] = None; g3["capped"]["Elementix"]["ledger"] = os.path.join(d, "led3.csv")
+        res = [decide({"tool_name": "mcp__Elementrix__submit_contact_enrichment", "tool_input": {"x": i}}, attended, g3)[0] for i in range(40)]
+        rows_ = sum(1 for _ in open(os.path.join(d, "led3.csv"), encoding="utf-8")) - 1
+        if any(res) or rows_ != 40:
+            fails.append(f"no cap: blocked {sum(res)} of 40, ledger rows {rows_}")
     # publish gate (Ryan, 2026-12-15): a planted run folder; fresh build passes, each stale or edited case is refused
     with tempfile.TemporaryDirectory() as d:
         import hashlib

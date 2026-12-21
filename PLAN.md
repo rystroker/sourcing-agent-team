@@ -212,7 +212,7 @@ Ryan, 2026-12-10: "I want to tidyup all of my ongoing efforts and stamp the MVP.
 | The Rough | replayed from the funnel log each morning | `scripts/rough.py`, `scripts/rough_events.py` |
 | Lead engine | 6 gates per lead (gate 3 = parcel owner, holds on fail), one stage list, one lead file, unlock queue as a view | `scripts/verify_rule.py`, `scripts/leads.py`, `runs/<d>/leads.json` |
 | Paid contacts | every contact we pay Elementix for goes to HubSpot; the release sets the owner; the repo holds ids only | `scripts/hubspot_sync.py`, `data/hubspot-writes.csv` |
-| Guards | tool guard (no sends, HubSpot creates and owner-only updates, 25 unlocks a day), check_run (25 checks, each proven by a planted error) | `scripts/tool_guard.py`, `scripts/check_run.py` |
+| Guards | tool guard (no sends, HubSpot creates and owner-only updates, every unlock logged, no daily cap), check_run (25 checks, each proven by a planted error) | `scripts/tool_guard.py`, `scripts/check_run.py` |
 
 **Open after the stamp**
 

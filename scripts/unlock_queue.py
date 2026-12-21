@@ -2,7 +2,8 @@
 """Which leads may get a paid Elementix contact unlock today (Ryan, 2026-12-09: "Buy contacts only leads that have their
 loan check cleared (except for land deals currently that don't have an address - until keenan gives us APN etc, Then
 Option B" = up to 25 a day). Rules: rules/prioritization.json placement.unlock_loan_results and
-the daily cap has one home, .claude/guardrails.json capped.Elementix.per_day, enforced by scripts/tool_guard.py.
+the daily cap has one home, .claude/guardrails.json capped.Elementix.per_day, enforced by scripts/tool_guard.py
+(null since 2026-12-21 = no daily cap, Ryan "c"; every unlock is still written to data/elementix-unlocks.csv).
 
 A lead is on the queue only when all of these hold:
   - Ryan approved it on the Signal Radar (placement.unlock_requires "approved"; Ryan, 2026-12-14: "the contact check
@@ -192,7 +193,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(q)
     n = json.load(open(os.path.join(ROOT, ".claude", "guardrails.json"), encoding="utf-8"))["capped"]["Elementix"]["per_day"]
     print(f"{len(q)} leads (every gate passed) may get a contact unlock (loan {' or '.join(PL['unlock_loan_results'])}, no contact anywhere); "
-          f"up to {n} unlocks today; runs/{a.date}/unlock-queue.csv")
+          f"{'no daily cap' if n is None else f'up to {n} unlocks today'}; runs/{a.date}/unlock-queue.csv")
     return 0
 
 
