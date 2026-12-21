@@ -177,6 +177,6 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 - Change: a builder a rep marks Bad lead leaves that rep's Rough at the next morning run and the slot refills; held from every list while pending or agreed; Disagree on the GTM card releases it to the Allocation Pool. Ryan: "a".
 - Score before/after: no eval rows (new rep input). Test on 2026-12-18 data with two sample reports: both left their Roughs (one was Ryan's own pick), rough_events --check matched, the Rough-log parity check found 0 after funnel.py --sync, held names gained both.
 
-## 2026-12-21 — Paid contact lookup also for LOAN INTEL and UNCLEAR leads (D-NEW-lookuploans)
+## 2026-12-21 — Paid contact lookup also for LOAN INTEL and UNCLEAR leads (D-098)
 - Change: intake.placement.unlock_loan_results gains LOAN INTEL and UNCLEAR. These results already pass the loan gate, flagged; with no contact on file they could never get a lookup, so never reached approval. Ryan: "yes".
 - Score before/after: no eval rows (a lookup eligibility rule, no ranking change). Test on 2026-12-21 data in refresh order: see the branch message to the trunk.
