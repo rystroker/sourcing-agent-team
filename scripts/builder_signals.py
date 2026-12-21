@@ -85,6 +85,31 @@ def score(rows, R=None):
     return out
 
 
+_EV = {}
+
+
+def evidence(builder_key, role="", store=STORE):
+    """Record evidence that a company builds homes, for the short-term flagged pass (Ryan, 2026-12-21: "a short term
+    solution that passes through more leads but with a flag to the reps what's missing"; scope "A": only leads with some
+    record evidence). -> text, or "" when there is none. Evidence = min_record_signals stored signals (data/verify/
+    builder-signals.csv, the rule's minimum counts), or research that read the company as one of the rule's roles."""
+    p = os.path.join(ROOT, "rules", "prioritization.json")
+    FP = ((json.load(open(p, encoding="utf-8")).get("intake") or {}).get("builder_evidence") or {}).get("flagged_pass") or {}
+    if not FP.get("on"):
+        return ""
+    if store not in _EV:
+        rows = list(csv.DictReader(open(store, encoding="utf-8"))) if os.path.exists(store) else []
+        _EV[store] = score(rows, {**DEFAULT, "min_count": FP.get("min_count") or DEFAULT["min_count"]})
+    e = _EV[store].get(builder_key)
+    bits = []
+    if e and e["signals"] >= FP.get("min_record_signals", 1):
+        bits.append("county records: " + ", ".join(f"{e['counts'][s] or e['unsure'][s]} {s.replace('_', ' ')}"
+                                                      + (" (match unsure)" if e["hit"][s] < 1 else "") for s in SIGNALS if e["hit"].get(s)))
+    if (role or "").strip().lower() in FP.get("roles", []):
+        bits.append("research reads it as a " + role.strip().lower())
+    return "; ".join(bits)
+
+
 def backtest(store=STORE, labels=None, R=None):
     R = R or rules()
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -139,7 +164,19 @@ def self_test():
     assert not S["c"]["pass"] and S["c"]["signals"] == 1.5, "an unsure match is half a signal: 1.5 does not pass"
     assert not S["d"]["pass"] and S["d"]["match"] == "none", "no match: no signal"
     assert not S["e"]["pass"] and S["e"]["signals"] == 1.0, "two unsure signals make one, not a pass"
-    print("builder_signals self-test: 5 passed")
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        st = os.path.join(d, "s.csv")
+        with open(st, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=COLS); w.writeheader()
+            w.writerows([{**{c: "" for c in COLS}, **r} for r in rows])
+        on = ((json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8")).get("intake") or {})
+              .get("builder_evidence") or {}).get("flagged_pass", {}).get("on")
+        if on:
+            assert "40 home sales" in evidence("a", store=st) and evidence("d", store=st) == "", "evidence text; none when nothing found"
+            assert evidence("b", store=st).startswith("county records: 1 lot takedowns"), "one signal is evidence"
+            assert evidence("d", role="Developer", store=st) == "research reads it as a developer" and evidence("d", role="investor", store=st) == ""
+    print("builder_signals self-test: 8 passed")
     return 0
 
 
