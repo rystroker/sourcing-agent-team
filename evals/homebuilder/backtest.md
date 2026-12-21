@@ -5,15 +5,15 @@ Signals pulled: home sales to individuals, lot takedowns, construction loans (El
 
 | Set | Labeled | Pulled | Matched in Elementix | Pass | Pass rate (of pulled) | Go-live bar |
 |---|---|---|---|---|---|---|
-| Known builders (HubSpot Supply) | 111 | 70 | 44 | 3 | 4% | 90%+ |
-| Known non-builders (HubSpot Demand) | 21 | 6 | 2 | 1 | 17% | under 5% |
+| Known builders (HubSpot Supply) | 111 | 97 | 66 | 8 | 8% | 90%+ |
+| Known non-builders (HubSpot Demand) | 21 | 21 | 8 | 2 | 10% | under 5% |
 
 | Signal | Known builders with it | Known non-builders with it |
 |---|---|---|
-| home sales | 12 (17%) | 1 (17%) |
-| lot takedowns | 5 (7%) | 1 (17%) |
-| construction loans | 5 (7%) | 0 (0%) |
+| home sales | 21 (22%) | 2 (10%) |
+| lot takedowns | 9 (9%) | 3 (14%) |
+| construction loans | 12 (12%) | 1 (5%) |
 
-Known builders with exactly one signal: 12. Not matched in Elementix at all: 26.
+Known builders with exactly one signal: 18. Not matched in Elementix at all: 31.
 
-Non-builders that pass: Wickenden Partners.
+Non-builders that pass: Invest 5S, Wickenden Partners.
