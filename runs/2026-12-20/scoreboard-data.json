@@ -86,7 +86,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-20",
- "generated_at": "2026-12-20T22:21:34-05:00",
+ "generated_at": "2026-12-20T23:45:10-05:00",
  "previous_run": "2026-12-18",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -414,7 +414,7 @@
    }
   },
   "builders_matched": 58,
-  "unmatched_rows": 26,
+  "unmatched_rows": 27,
   "cadence_arm_property_rows_used": 0,
   "min_per_arm": 120,
   "comparison": null,

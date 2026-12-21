@@ -1,107 +1,108 @@
 {
- "pulled_at": "2026-12-20",
+ "pulled_at": "2026-12-21T04:43:30Z",
  "window_start": "2026-12-07",
+ "source": "HubSpot query_crm_data, 2026-12-21 (run date 2026-12-20)",
  "engaged": [
   {
    "id": "20360324871",
    "name": "KINGER DEVELOPMENT & INVESTMENTS LLC",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-14"
   },
   {
    "id": "20621951355",
    "name": "Material Capital Partners",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-18"
   },
   {
    "id": "30635171844",
    "name": "Zenodro Homes",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-07"
   },
   {
    "id": "31213872452",
    "name": "MMG Real Estate Advisors",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-08"
   },
   {
    "id": "35134229784",
    "name": "Partners in Building",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-10"
   },
   {
    "id": "36311530405",
    "name": "Riverway Homes",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-07"
   },
   {
    "id": "39089794103",
    "name": "Concept Eight",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-10"
   },
   {
    "id": "39089855536",
    "name": "Sangster Investments, LLC",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-10"
   },
   {
    "id": "39089917359",
    "name": "Skyline Homes",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-15"
   },
   {
    "id": "45366948725",
    "name": "Oakwood Strategic Capital LLC",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-17"
   },
   {
    "id": "54348801352",
    "name": "River North Real Estate Partners",
-   "owner": "Michael Lipman",
-   "day": "2026-12-14"
+   "owner": "81820750",
+   "day": "2026-12-15"
   },
   {
    "id": "55647434501",
    "name": "Celestial Fund",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-15"
   },
   {
    "id": "55829198641",
    "name": "Viera Builders",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-10"
   },
   {
    "id": "60949285233",
    "name": "Brookridge Capital",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-17"
   },
   {
    "id": "62247088476",
    "name": "Level Up Contracting",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-10"
   },
   {
    "id": "62356547696",
    "name": "Exeter Building Company",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-14"
   },
   {
    "id": "62640898333",
    "name": "Giddens Homes",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-16"
   }
  ],
@@ -109,37 +110,37 @@
   {
    "id": "67307161436",
    "name": "WickendenPartners_Facility_CLT",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-11"
   },
   {
    "id": "69493415508",
    "name": "DalamarHomes_BorrowingBase",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-11"
   },
   {
    "id": "69493541947",
    "name": "HDI_VCI_KNX",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-16"
   },
   {
    "id": "69881774736",
    "name": "Kinger_Alderwood_CLT",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-15"
   },
   {
    "id": "69990293558",
    "name": "Banner_Ridgeville_CHS",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-17"
   },
   {
    "id": "69990306439",
    "name": "TSGResidential_DavidsonCarwash_CLT",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-17"
   }
  ],
@@ -147,31 +148,31 @@
   {
    "id": "66950161710",
    "name": "TNGCommunities_CeresChattahoochee_ATL",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-09"
   },
   {
    "id": "67307161436",
    "name": "WickendenPartners_Facility_CLT",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-11"
   },
   {
    "id": "69493541947",
    "name": "HDI_VCI_KNX",
-   "owner": "Michael Lipman",
+   "owner": "81820750",
    "day": "2026-12-11"
   },
   {
    "id": "69990293558",
    "name": "Banner_Ridgeville_CHS",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-17"
   },
   {
    "id": "69990306439",
    "name": "TSGResidential_DavidsonCarwash_CLT",
-   "owner": "Ben Conte",
+   "owner": "404745642",
    "day": "2026-12-17"
   }
  ]
