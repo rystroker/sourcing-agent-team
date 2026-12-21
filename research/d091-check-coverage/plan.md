@@ -47,7 +47,7 @@ Rule parameters (caps, amber threshold, push delay) go only in `rules/prioritiza
 - Health chip: green, or amber with the count and owner; a push if a check is down a day.
 - Strategist note: "New since new leads added" per Keenan batch; a coverage line (in = checked + held + excluded).
 
-## Added 2026-12-21: complete and validate the contact (D-NEW-fullcontact; Ryan: "A - and use that same lookup to validate the email or phone we have on file")
+## Added 2026-12-21: complete and validate the contact (D-099; Ryan: "A - and use that same lookup to validate the email or phone we have on file")
 
 ```
 contact on file?  none ───────────► paid lookup (today's rule)

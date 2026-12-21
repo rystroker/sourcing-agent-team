@@ -181,6 +181,6 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 - Change: intake.placement.unlock_loan_results gains LOAN INTEL and UNCLEAR. These results already pass the loan gate, flagged; with no contact on file they could never get a lookup, so never reached approval. Ryan: "yes".
 - Score before/after: no eval rows (a lookup eligibility rule, no ranking change). Test on 2026-12-21 data in refresh order: see the branch message to the trunk.
 
-## 2026-12-21 — The paid lookup completes a phone-only or email-only contact and checks what is on file (D-NEW-fullcontact)
+## 2026-12-21 — The paid lookup completes a phone-only or email-only contact and checks what is on file (D-099)
 - Change: intake.contacts.complete_partial true; intake.contacts.on_file_check = agrees, differs, not_found. A lead with a phone but no email (or the reverse) is eligible for the Elementix lookup once every other gate passes; the same lookup's result is compared with the value on file. Ryan: "A - and use that same lookup to validate the email or phone we have on file".
 - Score before/after: no eval rows (contact completeness, no ranking change). Test on 2026-12-21 data in refresh order: see the branch message to the trunk.

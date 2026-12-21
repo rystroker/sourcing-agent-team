@@ -142,7 +142,7 @@ def record(date):
         note = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d ().-]{6,}\d", "[removed]", (r.get("lookup_note") or "").strip())[:160]
         hp = any((r.get(f"contact_{n}_phones") or "").strip() for n in "12")
         he = any(F.email_ok(e) for n in "12" for e in (r.get(f"contact_{n}_emails") or "").split(";") if e.strip())
-        oc = (r.get("on_file_check") or "").strip().lower()   # D-NEW-fullcontact: agrees / differs / not_found, a label only
+        oc = (r.get("on_file_check") or "").strip().lower()   # D-099: agrees / differs / not_found, a label only
         new.append({"id": r["id"], "builder": r.get("builder", ""), "date": date, "status": st, "note": note,
                     "has_phone": "yes" if hp else "no", "has_good_email": "yes" if he else "no",
                     "on_file_check": oc if oc in (P["intake"].get("contacts") or {}).get("on_file_check", []) else ""})
@@ -190,7 +190,7 @@ def main():
             m = re.match(r"(?:map area: )?(LOAN INTEL|UNCLEAR|NO ADDRESS)", w)
             return m.group(1) if m else "NO DATA" if "no mortgage records" in w else "CLEAR"
 
-        def _why(g):    # D-NEW-fullcontact: a phone-only or email-only contact says what the lookup completes and checks
+        def _why(g):    # D-099: a phone-only or email-only contact says what the lookup completes and checks
             pw = (g["gates"].get("paid_lookup") or {}).get("why", "")
             return pw.replace("eligible: ", "") if "completes the contact" in pw else \
                 "no contact on record; every gate passes (" + (g["gates"].get("not_financed") or {}).get("why", "") + ")"

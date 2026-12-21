@@ -169,7 +169,7 @@ def evaluate(lead, ctx):
     elif by_lookup:
         out["paid_lookup"] = ("pass", "lookup done: found")
     elif partial and lookup_ok:
-        # D-NEW-fullcontact (Ryan, 2026-12-21: "A - and use that same lookup to validate the email or phone we have on file")
+        # D-099 (Ryan, 2026-12-21: "A - and use that same lookup to validate the email or phone we have on file")
         out["paid_lookup"] = ("wait", f"eligible: completes the contact (no {'email' if parts[0] else 'phone'} on file) and checks the "
                                       f"{'phone' if parts[0] else 'email'} on file")
     elif out["contact_on_file"][0] == "pass":
@@ -336,7 +336,7 @@ _PARTS = {}
 
 def part_sources(date):
     """(board pull by builder key, by company id): {key: [phone on any contact, email on any contact]} from the live HubSpot
-    board pull. D-NEW-fullcontact (Ryan, 2026-12-21): a contact with a phone but no email (or the reverse) gets the lookup."""
+    board pull. D-099 (Ryan, 2026-12-21): a contact with a phone but no email (or the reverse) gets the lookup."""
     if date in _PARTS:
         return _PARTS[date]
     import facts as F
@@ -837,7 +837,7 @@ def self_test():
     assert o["paid_lookup"][0] == "wait" and s == "paid lookup", "D-070: no contact, every gate passes = the paid lookup, before the click"
     o, s = evaluate(P(), C(tried="found"))
     assert o["paid_lookup"][0] == "pass" and s == "your approval", "D-070: after a found lookup, ready for approval"
-    if (_P["intake"].get("contacts") or {}).get("complete_partial"):   # D-NEW-fullcontact
+    if (_P["intake"].get("contacts") or {}).get("complete_partial"):   # D-099
         o, s = evaluate(P(), C(contact="phone", contact_parts=(True, False)))
         assert o["paid_lookup"][0] == "wait" and "no email on file" in o["paid_lookup"][1] and s == "paid lookup", "phone only: the lookup completes it"
         o, s = evaluate(P(), C(contact="email", contact_parts=(False, True)))
