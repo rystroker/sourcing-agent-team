@@ -178,8 +178,12 @@ def views_agree(date, run=None):
     if os.path.exists(up):
         q = [r["id"] for r in csv.DictReader(open(up, encoding="utf-8"))]
         want = [i for i, _ in sorted(((x["id"], x["unlock"]) for x in L.values() if x["unlock"]), key=lambda t: t[1])]
-        if q != want:
-            bad.append(f"unlock-queue.csv ({len(q)}) differs from leads.json ({len(want)})")
+        # The queue also carries the gate engine's project rows (pl:, cl:; D-070), which leads.json never holds, and with the
+        # engine live it keeps only the leads at step "paid lookup". So: every LEAD on the queue must be flagged for a
+        # lookup in leads.json, in the same order (2026-12-21: a queue of project rows alone failed this check).
+        ql = [i for i in q if i in L]
+        if ql != [i for i in want if i in set(ql)]:
+            bad.append(f"unlock-queue.csv ({len(ql)} leads) differs from leads.json ({len(want)})")
     shadow = set() if VR.AC["fail_holds"] else {"theirs"}   # gate 3 shows but holds nothing until Ryan turns it on
     for x in L.values():
         failed = [k for k, g in x["gates"].items() if g["result"] == "fail" and k not in shadow]
