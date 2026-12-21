@@ -44,3 +44,5 @@ Update: 2026-12-18 ~16:53 ET data-refresh re-pull (requested, not committed). Gl
 Update: last run **2026-12-21** (Monday, unattended cloud run; previous 2026-12-20). WSTART moved to 2026-10-26, CSTART 2026-12-14. cp -r 12-20 raw, tails from 12-16 unchanged, D5/D6/G2 re-pulled with new WSTART. Calendar wins.json built (17 engaged, 6 submitted, 5 capital review). Overdue-touch section left to the Strategist (instructed).
 
 Update: 2026-12-21 final data-refresh (09:46 ET build; requested, not committed). All globals/X/CB1, per-rep tails from 12-14, K/B tails, ARM, engagement window re-pulled live. Only change: E3 week 12-21 incoming 1 to 2 (both reps). B2/B3/B5/V2/V5 not re-pulled. Helper pattern: compare re-pulled rows to existing by script, stamp footers.
+
+Update: 2026-12-21 second mid-day refresh (10:02 ET build; requested, not committed). All globals/X/CB1, tails from 12-14, B1/B4 footers, ARM (63 ids), engagement re-pulled live; compared by script. Only change: E3 Michael week 12-21 incoming 2 to 3. Hand-typing ids risks typos (Sylvan Road id): always diff typed rows against the existing file before writing.

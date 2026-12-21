@@ -52,7 +52,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
 
 ## Priority dates: every Priority project dated
 
@@ -125,13 +125,9 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - call-list.csv: lead NL-BAAB8970 (Arthur Rutenberg Homes franchise, Ferguson Farms Farmhouse Cluster - Future Lot 9) is on the list without passing the Signal Radar (not loaded to Allocation by scripts/load_approved.py)
 - call-list.csv: lead NL-B32E8157 (PINNACLE HOMES USA, Providence Road Subdivision) is on the list without passing the Signal Radar (not loaded to Allocation by scripts/load_approved.py)
 
-## Ledger views: every view's totals equal the Project Ledger's (D-067)
-
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-21T14:06:58Z; the ledger is at 2026-12-21T15:02:24Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
-
 ## Publish gate
 
-Baseline: /home/user/sourcing-agent-team/runs/2026-12-21/launch/build-checks.live.json.
+Baseline: runs/2026-12-21/launch/build-checks.live.json.
 
 Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, views_agree, web, web_hold).
 
