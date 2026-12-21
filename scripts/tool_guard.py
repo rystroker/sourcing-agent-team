@@ -216,7 +216,7 @@ def decide(event, env, g):
             used = 0
             if os.path.exists(led):
                 used = sum(1 for ln in open(led, encoding="utf-8") if ln.startswith(day + ","))
-            # per_day null = no daily cap (Ryan, 2026-12-21, D-NEW-nounlockcap): never blocked, still written to the ledger
+            # per_day null = no daily cap (Ryan, 2026-12-21, D-093): never blocked, still written to the ledger
             if spec.get("per_day") is not None and used >= int(spec.get("per_day", 0)):
                 return True, (f"Daily cap reached ({system}): {used} of {spec.get('per_day')} {tool} calls today "
                               f"({spec.get('ledger')}). {spec.get('rule', '')} Leave the rest for tomorrow's run; "
