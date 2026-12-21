@@ -175,3 +175,11 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-21T15:22:59Z,AO-B6e2d3767-S-48121-02620,First Texas Homes,verified,25816061981,77620037546,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616195703911
 2026-12-21T15:22:59Z,AO-B6e2d3767-S-48085-04278,First Texas Homes,verified,25816061981,77620037546,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196482978
 2026-12-21T15:22:59Z,AO-B6e2d3767-S-48085-04246,First Texas Homes,verified,25816061981,77620037546,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196485513
+2026-12-21T20:12:36Z,AO-Be95c5541-S-48201-00509,STONEMANOR HOMES,intent,43372527259,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
+2026-12-21T20:12:53Z,c:9badc717-5282-5a59-a1a8-e0ba5cc268c7,BILTMORE HOMES,intent,30638721835,,,"create_contact: live duplicate search to run, then write; plan 2026-12-21",create_contact,9badc717-5282-5a59-a1a8-e0ba5cc268c7,
+2026-12-21T20:12:53Z,c:9badc717-5282-5a59-a1a8-e0ba5cc268c7,BILTMORE HOMES,linked,30638721835,117002087583,,"live duplicate check: the same person is already the one contact on this company; linked, nothing written",create_contact,9badc717-5282-5a59-a1a8-e0ba5cc268c7,
+2026-12-21T20:12:54Z,AO-B3c74e7ea-S-48251-00704,BILTMORE HOMES,intent,30638721835,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
+2026-12-21T20:13:28Z,AO-B3c74e7ea-S-48251-00704,BILTMORE HOMES,created,30638721835,117002087583,,,create_lead,,616196545090
+2026-12-21T20:13:28Z,AO-Be95c5541-S-48201-00509,STONEMANOR HOMES,created,43372527259,170728553360,,,create_lead,,616195780687
+2026-12-21T20:13:35Z,AO-B3c74e7ea-S-48251-00704,BILTMORE HOMES,verified,30638721835,117002087583,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196545090
+2026-12-21T20:13:35Z,AO-Be95c5541-S-48201-00509,STONEMANOR HOMES,verified,43372527259,170728553360,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616195780687

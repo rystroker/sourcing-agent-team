@@ -1,23 +1,23 @@
 {
 "date": "2026-12-21",
-"built_at": "2026-12-21T18:43:20Z",
-"rules_hash": "0b07ae6f4495",
+"built_at": "2026-12-21T20:14:25Z",
+"rules_hash": "dcd943b5c0e2",
 "mode": "live",
 "leads": 871,
 "steps": {
 "held: timely": 536,
-"held: homebuilder": 140,
+"held: homebuilder": 141,
 "held: entity_named": 60,
 "held: project": 48,
 "held: address": 37,
 "held: allocated": 12,
 "waiting on homebuilder": 8,
-"Needs HubSpot": 7,
-"Pool": 6,
-"waiting on homebuilder, theirs": 5,
+"Pool": 8,
+"Needs HubSpot": 5,
+"Needs contact": 5,
+"waiting on homebuilder, theirs": 4,
 "waiting on theirs": 4,
-"waiting on contact": 4,
-"Needs contact": 3,
+"your approval": 2,
 "waiting on project, theirs": 1
 },
 "by_gate": {
@@ -35,8 +35,8 @@
 "flag": 2
 },
 "homebuilder": {
-"held": 268,
-"flag": 203,
+"held": 269,
+"flag": 202,
 "pass": 400
 },
 "project": {
@@ -55,23 +55,23 @@
 "held": 3
 },
 "contact_on_file": {
-"flag": 492,
-"pass": 379
+"flag": 490,
+"pass": 381
 },
 "paid_lookup": {
-"n/a": 867,
-"pass": 1,
-"flag": 3
+"n/a": 863,
+"pass": 3,
+"flag": 5
 },
 "approval": {
-"n/a": 844,
+"n/a": 842,
 "pass": 15,
-"wait": 12
+"wait": 14
 },
 "hubspot": {
 "n/a": 856,
-"flag": 8,
-"pass": 7
+"flag": 6,
+"pass": 9
 },
 "owner_set": {
 "n/a": 871
@@ -2667,7 +2667,7 @@
 "step": "waiting on theirs",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"theirs": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316",
+"theirs": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2697,7 +2697,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316"
+"why": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3210,7 +3210,7 @@
 "sig": "entity_named+ address+ timely+ homebuilder+ project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "product or stage to confirm",
-"theirs": "address check not run yet",
+"theirs": "parcel owner STEVEN DANIELS & KRISTEN DANIELS not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3240,7 +3240,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner STEVEN DANIELS & KRISTEN DANIELS not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4495,7 +4495,7 @@
 "step": "waiting on theirs",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"theirs": "no exact parcel: near 1427 MOONSTONE DR MATTHEWS, NC",
+"theirs": "parcel owner EMILY MILES not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4525,7 +4525,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "no exact parcel: near 1427 MOONSTONE DR MATTHEWS, NC"
+"why": "parcel owner EMILY MILES not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5039,7 +5039,7 @@
 "step": "waiting on theirs",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"theirs": "address check not run yet",
+"theirs": "parcel owner RED FOX VENTURES LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5069,7 +5069,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner RED FOX VENTURES LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5717,7 +5717,7 @@
 "step": "Needs HubSpot",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"theirs": "address check not run yet",
+"theirs": "parcel owner JOSEPH GIORDANO not tied to the builder",
 "hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
@@ -5747,7 +5747,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner JOSEPH GIORDANO not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -6530,7 +6530,7 @@
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"theirs": "address check not run yet",
+"theirs": "parcel owner LISA QUINTANAR & RINGO QUINTANAR not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6560,7 +6560,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner LISA QUINTANAR & RINGO QUINTANAR not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6594,10 +6594,10 @@
 "id": "pi_raleigh:24075060",
 "builder": "Hillandale Partners LLC (James Anthony)",
 "project": "Hillandale Partners Assemblage",
-"step": "waiting on homebuilder, theirs",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: 2000 CRADOCK WAY, Durham County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6615,8 +6615,8 @@
 "why": "plan approved 2026-06-11 (193 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -6636,11 +6636,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: homebuilder, theirs"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -8153,7 +8153,7 @@
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"theirs": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088",
+"theirs": "parcel owner CITY OF HOUSTON not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8183,7 +8183,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088"
+"why": "parcel owner CITY OF HOUSTON not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8289,7 +8289,7 @@
 "sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"theirs": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8319,7 +8319,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -10937,7 +10937,7 @@
 "step": "waiting on theirs",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"theirs": "address check not run yet",
+"theirs": "parcel owner KYLIE PIPER & SAM HUGHES not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -10967,7 +10967,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner KYLIE PIPER & SAM HUGHES not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -11070,7 +11070,7 @@
 "step": "Pool",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "evidence": {
-"theirs": "address check not run yet"
+"theirs": "parcel owner ANSELON HARRINGTON not tied to the builder"
 },
 "gates": {
 "entity_named": {
@@ -11099,7 +11099,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner ANSELON HARRINGTON not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -32671,8 +32671,8 @@
 "id": "pl:S-37101-10148|CATES BUILDING INC",
 "builder": "CATES BUILDING INC",
 "project": "Maggie Way Ph 3C",
-"step": "waiting on contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10148",
 "metro": "Raleigh",
@@ -32684,7 +32684,8 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"paid_lookup": "lookup done: bad_email"
 },
 "gates": {
 "entity_named": {
@@ -32720,12 +32721,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "waits until every gate passes: "
+"result": "flag",
+"why": "lookup done: bad_email"
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "needs contact: the paid lookup found none (bad_email)"
 },
 "hubspot": {
 "result": "n/a",
@@ -39332,8 +39333,8 @@
 "id": "pl:S-37101-10210|HOMES BY DICKERSON INC",
 "builder": "HOMES BY DICKERSON INC",
 "project": "The Peninsula At Cattail Ph 2",
-"step": "waiting on contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10210",
 "metro": "Raleigh",
@@ -39345,7 +39346,8 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"paid_lookup": "lookup done: bad_email"
 },
 "gates": {
 "entity_named": {
@@ -39381,12 +39383,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "waits until every gate passes: "
+"result": "flag",
+"why": "lookup done: bad_email"
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "needs contact: the paid lookup found none (bad_email)"
 },
 "hubspot": {
 "result": "n/a",
@@ -42747,8 +42749,8 @@
 "id": "pl:S-48085-04339|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Ten Mile Creek Phase 2 (Ccl)",
-"step": "waiting on contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04339",
 "metro": "Dallas",
@@ -42759,9 +42761,7 @@
 "county": "Collin",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
-"evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -42792,16 +42792,16 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "waits until every gate passes: "
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
-"result": "n/a",
-"why": "not reachable yet"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -43040,8 +43040,8 @@
 "id": "pl:S-48121-02416|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Tradition Central Phase 3B",
-"step": "waiting on contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02416",
 "metro": "Dallas",
@@ -43052,9 +43052,7 @@
 "county": "Denton",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
-"evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -43085,16 +43083,16 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "waits until every gate passes: "
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
-"result": "n/a",
-"why": "not reachable yet"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -47453,8 +47451,8 @@
 "id": "cl:S-48201-00509|STONEMANOR HOMES",
 "builder": "STONEMANOR HOMES",
 "project": "Sur",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48201-00509",
 "metro": "Houston",
@@ -47463,8 +47461,7 @@
 "company_id": "43372527259",
 "approved_at": "2026-12-21T15:16:13.704Z",
 "evidence": {
-"not_financed": "loan screen: unsure",
-"hubspot": "Needs HubSpot: Lead"
+"not_financed": "loan screen: unsure"
 },
 "gates": {
 "entity_named": {
@@ -47508,8 +47505,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -51439,8 +51436,8 @@
 "id": "cl:S-48251-00704|BILTMORE HOMES",
 "builder": "BILTMORE HOMES",
 "project": "Sunset Ridge Addn Ph 1",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48251-00704",
 "metro": "Dallas",
@@ -51448,9 +51445,7 @@
 "rank": "next 39",
 "company_id": "30638721835",
 "approved_at": "2026-12-21T15:16:12.171Z",
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -51493,8 +51488,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",

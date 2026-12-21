@@ -1,464 +1,464 @@
 {
- "pulled": "2026-12-21T15:17:18Z",
+ "pulled": "2026-12-21T20:08:06Z",
  "source": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S triage",
  "docs": [
   {
-   "at": "2026-12-21T15:16:11.311Z",
-   "builder": "KM Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "cl:S-13015-00006|KM Homes",
-   "project": "Heritage River"
+   "decision": "Approve",
+   "builder": "KM Homes",
+   "project": "Heritage River",
+   "at": "2026-12-21T15:16:11.311Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-21T15:16:12.972Z",
-   "builder": "BROCK BUILT HOMES LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "cl:S-13121-00117|BROCK BUILT HOMES LLC",
-   "project": "The Gathering Ph 2"
+   "decision": "Approve",
+   "builder": "BROCK BUILT HOMES LLC",
+   "project": "The Gathering Ph 2",
+   "at": "2026-12-21T15:16:12.972Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-21T15:16:13.704Z",
-   "builder": "STONEMANOR HOMES",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "cl:S-48201-00509|STONEMANOR HOMES",
-   "project": "Sur"
+   "decision": "Approve",
+   "builder": "STONEMANOR HOMES",
+   "project": "Sur",
+   "at": "2026-12-21T15:16:13.704Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-21T15:16:12.171Z",
-   "builder": "BILTMORE HOMES",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "cl:S-48251-00704|BILTMORE HOMES",
-   "project": "Sunset Ridge Addn Ph 1"
+   "decision": "Approve",
+   "builder": "BILTMORE HOMES",
+   "project": "Sunset Ridge Addn Ph 1",
+   "at": "2026-12-21T15:16:12.171Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-21T15:16:15.270Z",
-   "builder": "ASTORIA HOMES",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "cl:S-48257-00772|ASTORIA HOMES",
-   "project": "Heartland Ph 25"
+   "decision": "Approve",
+   "builder": "ASTORIA HOMES",
+   "project": "Heartland Ph 25",
+   "at": "2026-12-21T15:16:15.270Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-16T17:10:00Z",
-   "builder": "W & W Builders (Craig Weinstock)",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Hold",
    "id": "pi:10009651",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve",
-   "project": "Riverside Terrace Sec 6"
+   "decision": "Hold",
+   "builder": "W & W Builders (Craig Weinstock)",
+   "project": "Riverside Terrace Sec 6",
+   "at": "2026-12-16T17:10:00Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
   },
   {
-   "at": "2026-12-21T15:16:10.424Z",
-   "builder": "MTY Builders",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:10009978",
-   "project": "Aurora Fields"
+   "decision": "Approve",
+   "builder": "MTY Builders",
+   "project": "Aurora Fields",
+   "at": "2026-12-21T15:16:10.424Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-07T11:23:05.015Z",
-   "builder": "Riverway Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:10020720",
-   "project": "Estates at Knoll Street replat no 1"
+   "decision": "Approve",
+   "builder": "Riverway Homes",
+   "project": "Estates at Knoll Street replat no 1",
+   "at": "2026-12-07T11:23:05.015Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-17T19:11:49.367Z",
-   "builder": "Adeo Homes LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:10022365",
-   "project": "Braeswood Park Estate"
+   "decision": "Approve",
+   "builder": "Adeo Homes LLC",
+   "project": "Braeswood Park Estate",
+   "at": "2026-12-17T19:11:49.367Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-17T17:06:32.923Z",
-   "builder": "SFA Caywood No 2 LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:10022686",
-   "project": "Caywood Park replat no 1"
+   "decision": "Approve",
+   "builder": "SFA Caywood No 2 LLC",
+   "project": "Caywood Park replat no 1",
+   "at": "2026-12-17T17:06:32.923Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-17T18:55:29.813Z",
-   "builder": "Marbella Homes LLC (Nidal Abuata)",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:10024355",
-   "project": "Winzer Heights"
+   "decision": "Approve",
+   "builder": "Marbella Homes LLC (Nidal Abuata)",
+   "project": "Winzer Heights",
+   "at": "2026-12-17T18:55:29.813Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-09T11:05:17.821Z",
-   "builder": "SKYLINE HOME BUILDERS LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:10025658",
-   "project": "Cullen Living"
+   "decision": "Approve",
+   "builder": "SKYLINE HOME BUILDERS LLC",
+   "project": "Cullen Living",
+   "at": "2026-12-09T11:05:17.821Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-16T17:10:00Z",
-   "builder": "AISLA LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Hold",
    "id": "pi:10083168",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve",
-   "project": "Aisla Villas"
+   "decision": "Hold",
+   "builder": "AISLA LLC",
+   "project": "Aisla Villas",
+   "at": "2026-12-16T17:10:00Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
   },
   {
-   "at": "2026-12-17T17:06:33.907Z",
-   "builder": "Risewell Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:10314658",
-   "project": "The Canopies Sec 6"
+   "decision": "Approve",
+   "builder": "Risewell Homes",
+   "project": "The Canopies Sec 6",
+   "at": "2026-12-17T17:06:33.907Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-17T17:06:35.023Z",
-   "builder": "Gracepoint Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:10314669",
-   "project": "Kresston Sec 14"
+   "decision": "Approve",
+   "builder": "Gracepoint Homes",
+   "project": "Kresston Sec 14",
+   "at": "2026-12-17T17:06:35.023Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-17T17:35:00.000Z",
-   "builder": "Silver Hill Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "",
    "id": "pi:1451165",
-   "note": "approval retracted under Ryan's 2026-12-17 instruction for approvals now held at a gate (main trunk thread): held at the lot-count gate; removed from Ben's Rough 2026-12-16 (no contact)",
-   "project": "Yellowstone Farm"
+   "decision": "",
+   "builder": "Silver Hill Homes",
+   "project": "Yellowstone Farm",
+   "at": "2026-12-17T17:35:00.000Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "note": "approval retracted under Ryan's 2026-12-17 instruction for approvals now held at a gate (main trunk thread): held at the lot-count gate; removed from Ben's Rough 2026-12-16 (no contact)"
   },
   {
-   "at": "2026-12-17T17:20:00.000Z",
-   "builder": "SR Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "",
    "id": "pi:1454240",
-   "note": "approval retracted on Ryan's instruction in the main trunk thread (2026-12-17): held at the lot-count gate",
-   "project": "Mckinley Crossing At Lanier"
+   "decision": "",
+   "builder": "SR Homes",
+   "project": "Mckinley Crossing At Lanier",
+   "at": "2026-12-17T17:20:00.000Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "note": "approval retracted on Ryan's instruction in the main trunk thread (2026-12-17): held at the lot-count gate"
   },
   {
-   "at": "2026-12-17T17:06:32.159Z",
-   "builder": "Rockhaven Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:1456664",
-   "project": "Etowah Landing Phase 3"
+   "decision": "Approve",
+   "builder": "Rockhaven Homes",
+   "project": "Etowah Landing Phase 3",
+   "at": "2026-12-17T17:06:32.159Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-07T11:23:20.278Z",
-   "builder": "Kinger Development Group (Kinger Homes)",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:1649959",
-   "project": "Towns at Hayden Way"
+   "decision": "Approve",
+   "builder": "Kinger Development Group (Kinger Homes)",
+   "project": "Towns at Hayden Way",
+   "at": "2026-12-07T11:23:20.278Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-07T11:23:23.975Z",
-   "builder": "Four Corners of Charlotte",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:1650362",
-   "project": "Hirva Rose"
+   "decision": "Approve",
+   "builder": "Four Corners of Charlotte",
+   "project": "Hirva Rose",
+   "at": "2026-12-07T11:23:23.975Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-07T11:23:30.257Z",
-   "builder": "Impression Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:1674727",
-   "project": "The Reserve At Smith Circle"
+   "decision": "Approve",
+   "builder": "Impression Homes",
+   "project": "The Reserve At Smith Circle",
+   "at": "2026-12-07T11:23:30.257Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-17T18:55:31.161Z",
-   "builder": "Keystone Custom Homes (Evans Coghill Homes)",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:1674735",
-   "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)"
+   "decision": "Approve",
+   "builder": "Keystone Custom Homes (Evans Coghill Homes)",
+   "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
+   "at": "2026-12-17T18:55:31.161Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-21T15:16:14.502Z",
-   "builder": "Plattner Custom Builders",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:1674966",
-   "project": "Giordano"
+   "decision": "Approve",
+   "builder": "Plattner Custom Builders",
+   "project": "Giordano",
+   "at": "2026-12-21T15:16:14.502Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-07T11:23:17.576Z",
-   "builder": "South Creek Construction (Bluestream Partners)",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:1675468",
-   "project": "Bailey's Forest Ph 1 Map 1"
+   "decision": "Approve",
+   "builder": "South Creek Construction (Bluestream Partners)",
+   "project": "Bailey's Forest Ph 1 Map 1",
+   "at": "2026-12-07T11:23:17.576Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-07T11:23:28.476Z",
-   "builder": "Kinger Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:1675738",
-   "project": "Dan Hood Subdivision"
+   "decision": "Approve",
+   "builder": "Kinger Homes",
+   "project": "Dan Hood Subdivision",
+   "at": "2026-12-07T11:23:28.476Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-07T11:23:25.176Z",
-   "builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:1676257",
-   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9"
+   "decision": "Approve",
+   "builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
+   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
+   "at": "2026-12-07T11:23:25.176Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-07T11:23:19.694Z",
-   "builder": "Northway Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:2712501",
-   "project": "Blacksmith Simple EC plan"
+   "decision": "Approve",
+   "builder": "Northway Homes",
+   "project": "Blacksmith Simple EC plan",
+   "at": "2026-12-07T11:23:19.694Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-07T11:23:29.663Z",
-   "builder": "Partners in Building",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:6591897",
-   "project": "Deer Run Estates"
+   "decision": "Approve",
+   "builder": "Partners in Building",
+   "project": "Deer Run Estates",
+   "at": "2026-12-07T11:23:29.663Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-07T11:23:22.548Z",
-   "builder": "Cross Custom Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi:6724566",
-   "project": "FULSHEAR ROSE ESTATES"
+   "decision": "Approve",
+   "builder": "Cross Custom Homes",
+   "project": "FULSHEAR ROSE ESTATES",
+   "at": "2026-12-07T11:23:22.548Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-16T17:10:00Z",
-   "builder": "Phil Stone Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Hold",
    "id": "pi_raleigh:10639132",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve",
-   "project": "GOVERNORS CLUB STONEBROOK"
+   "decision": "Hold",
+   "builder": "Phil Stone Homes",
+   "project": "GOVERNORS CLUB STONEBROOK",
+   "at": "2026-12-16T17:10:00Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
   },
   {
-   "at": "2026-12-16T17:10:00Z",
-   "builder": "LAMCO CUSTOM BUILDERS LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Hold",
    "id": "pi_raleigh:11271190",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve",
-   "project": "Bella Brook Place"
+   "decision": "Hold",
+   "builder": "LAMCO CUSTOM BUILDERS LLC",
+   "project": "Bella Brook Place",
+   "at": "2026-12-16T17:10:00Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
   },
   {
-   "at": "2026-12-07T11:23:09.799Z",
-   "builder": "TL Hardin Group",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pi_raleigh:11517480",
-   "project": "TL Hardin"
+   "decision": "Approve",
+   "builder": "TL Hardin Group",
+   "project": "TL Hardin",
+   "at": "2026-12-07T11:23:09.799Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-16T17:10:00Z",
-   "builder": "Hayden Marshburn Custom Homes LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Hold",
    "id": "pi_raleigh:1408173",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve",
-   "project": "3636 BAILEY MEADOWS DR"
-  },
-  {
-   "at": "2026-12-09T11:05:30.904Z",
-   "builder": "Speight Built, Llc",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:1408175",
-   "project": "6812 BRIXLEY CIR RALEIGH 27614"
-  },
-  {
-   "at": "2026-12-17T18:55:30.478Z",
-   "builder": "Marquis Homes / Snyder Hankins Custom Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:1454113",
-   "project": "Averette Reserve Subdivision"
-  },
-  {
-   "at": "2026-12-07T11:23:27.924Z",
-   "builder": "Robuck Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:14880695",
-   "project": "Summerdale II"
-  },
-  {
-   "at": "2026-12-07T11:23:30.977Z",
-   "builder": "Family Building Company",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:19399255",
-   "project": "Subdivision - Regulated SUB26-0062"
-  },
-  {
-   "at": "2026-12-07T11:23:23.274Z",
-   "builder": "Scott Lee Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:2502283",
-   "project": "Big Pine 2"
-  },
-  {
-   "at": "2026-12-07T11:23:24.558Z",
-   "builder": "NEW HOME INC LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:2502308",
-   "project": "Fish Hawk Ranch- Phase 3, Lots 81-88"
-  },
-  {
-   "at": "2026-12-07T11:23:21.879Z",
-   "builder": "RiverWILD",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:2574254",
-   "project": "Country Store Meadows Subdivision"
-  },
-  {
-   "at": "2026-12-07T11:23:16.144Z",
-   "builder": "JSJ Builders",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:2574292",
-   "project": "Earp Farm East Subdivision ( Lots # 1 thru 13 )"
-  },
-  {
-   "at": "2026-12-17T18:55:31.928Z",
-   "builder": "JS Development / Envision Homes group (Raleigh)",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:477677",
-   "project": "Randall Farms Subdivision"
-  },
-  {
-   "at": "2026-12-17T17:20:00.000Z",
-   "builder": "Habitech Builders",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "",
-   "id": "pi_raleigh:484100",
-   "note": "approval retracted on Ryan's instruction in the main trunk thread (2026-12-17): held at the lot-count gate",
-   "project": "DSLC  - 3616 LOUISBURY ROAD"
-  },
-  {
-   "at": "2026-12-09T11:05:48.988Z",
-   "builder": "SHAIL CONSTRUCTION LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:484236",
-   "project": "DSLC - Carolina Pines Multi-Family"
-  },
-  {
-   "at": "2026-12-17T17:20:00.000Z",
-   "builder": "ENVISION HOMES, LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "",
-   "id": "pi_raleigh:484340",
-   "note": "approval retracted on Ryan's instruction in the main trunk thread (2026-12-17): held at the lot-count gate",
-   "project": "DSLC - ENCLAVE AT DREWRY HILLS"
-  },
-  {
-   "at": "2026-12-16T17:10:00Z",
-   "builder": "CLEAR CONSTRUCTION GROUP LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
    "decision": "Hold",
-   "id": "pi_raleigh:484350",
-   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve",
-   "project": "DSLC - 1013 GARDNER STREET"
-  },
-  {
-   "at": "2026-12-07T11:23:27.348Z",
-   "builder": "Caruso Homes",
+   "builder": "Hayden Marshburn Custom Homes LLC",
+   "project": "3636 BAILEY MEADOWS DR",
+   "at": "2026-12-16T17:10:00Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:504993",
-   "project": "Green Drive Development"
+   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
   },
   {
-   "at": "2026-12-07T11:23:14.665Z",
-   "builder": "Raleigh Custom Homes Inc.",
+   "id": "pi_raleigh:1408175",
+   "decision": "Approve",
+   "builder": "Speight Built, Llc",
+   "project": "6812 BRIXLEY CIR RALEIGH 27614",
+   "at": "2026-12-09T11:05:30.904Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:1454113",
+   "decision": "Approve",
+   "builder": "Marquis Homes / Snyder Hankins Custom Homes",
+   "project": "Averette Reserve Subdivision",
+   "at": "2026-12-17T18:55:30.478Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:14880695",
+   "decision": "Approve",
+   "builder": "Robuck Homes",
+   "project": "Summerdale II",
+   "at": "2026-12-07T11:23:27.924Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:19399255",
+   "decision": "Approve",
+   "builder": "Family Building Company",
+   "project": "Subdivision - Regulated SUB26-0062",
+   "at": "2026-12-07T11:23:30.977Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:2502283",
+   "decision": "Approve",
+   "builder": "Scott Lee Homes",
+   "project": "Big Pine 2",
+   "at": "2026-12-07T11:23:23.274Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:2502308",
+   "decision": "Approve",
+   "builder": "NEW HOME INC LLC",
+   "project": "Fish Hawk Ranch- Phase 3, Lots 81-88",
+   "at": "2026-12-07T11:23:24.558Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:2574254",
+   "decision": "Approve",
+   "builder": "RiverWILD",
+   "project": "Country Store Meadows Subdivision",
+   "at": "2026-12-07T11:23:21.879Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:2574292",
+   "decision": "Approve",
+   "builder": "JSJ Builders",
+   "project": "Earp Farm East Subdivision ( Lots # 1 thru 13 )",
+   "at": "2026-12-07T11:23:16.144Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:477677",
+   "decision": "Approve",
+   "builder": "JS Development / Envision Homes group (Raleigh)",
+   "project": "Randall Farms Subdivision",
+   "at": "2026-12-17T18:55:31.928Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:484100",
+   "decision": "",
+   "builder": "Habitech Builders",
+   "project": "DSLC  - 3616 LOUISBURY ROAD",
+   "at": "2026-12-17T17:20:00.000Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
-   "id": "pi_raleigh:508130",
-   "project": "2101 RESERVE LN RALEIGH 27606"
+   "note": "approval retracted on Ryan's instruction in the main trunk thread (2026-12-17): held at the lot-count gate"
   },
   {
-   "at": "2026-12-09T11:05:28.805Z",
-   "builder": "Exeter Building Company",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "pi_raleigh:484236",
    "decision": "Approve",
-   "id": "pi_raleigh:508137",
-   "project": "ROSEWOOD ESTATES"
-  },
-  {
-   "at": "2026-12-09T11:05:45.304Z",
    "builder": "SHAIL CONSTRUCTION LLC",
+   "project": "DSLC - Carolina Pines Multi-Family",
+   "at": "2026-12-09T11:05:48.988Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:484340",
+   "decision": "",
+   "builder": "ENVISION HOMES, LLC",
+   "project": "DSLC - ENCLAVE AT DREWRY HILLS",
+   "at": "2026-12-17T17:20:00.000Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "note": "approval retracted on Ryan's instruction in the main trunk thread (2026-12-17): held at the lot-count gate"
+  },
+  {
+   "id": "pi_raleigh:484350",
+   "decision": "Hold",
+   "builder": "CLEAR CONSTRUCTION GROUP LLC",
+   "project": "DSLC - 1013 GARDNER STREET",
+   "at": "2026-12-16T17:10:00Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "note": "pilot (D-040, Ryan: b): set to Hold so Release sends only the 5 pilot leads; was Approve"
+  },
+  {
+   "id": "pi_raleigh:504993",
    "decision": "Approve",
+   "builder": "Caruso Homes",
+   "project": "Green Drive Development",
+   "at": "2026-12-07T11:23:27.348Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:508130",
+   "decision": "Approve",
+   "builder": "Raleigh Custom Homes Inc.",
+   "project": "2101 RESERVE LN RALEIGH 27606",
+   "at": "2026-12-07T11:23:14.665Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:508137",
+   "decision": "Approve",
+   "builder": "Exeter Building Company",
+   "project": "ROSEWOOD ESTATES",
+   "at": "2026-12-09T11:05:28.805Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pi_raleigh:6699335",
-   "project": "Cottages at Wellington"
+   "decision": "Approve",
+   "builder": "SHAIL CONSTRUCTION LLC",
+   "project": "Cottages at Wellington",
+   "at": "2026-12-09T11:05:45.304Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-18T14:22:45.365Z",
-   "builder": "GARMAN HOMES LLC",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pl:S-37135-00029|GARMAN HOMES LLC",
-   "project": "Tupelo Junction South Ph3"
+   "decision": "Approve",
+   "builder": "GARMAN HOMES LLC",
+   "project": "Tupelo Junction South Ph3",
+   "at": "2026-12-18T14:22:45.365Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-21T15:16:17.749Z",
-   "builder": "First Texas Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pl:S-48085-04246|First Texas Homes",
-   "project": "The Villages Of Hurricane Creek Phase 3 (Can)"
+   "decision": "Approve",
+   "builder": "First Texas Homes",
+   "project": "The Villages Of Hurricane Creek Phase 3 (Can)",
+   "at": "2026-12-21T15:16:17.749Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-21T15:16:16.871Z",
-   "builder": "First Texas Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pl:S-48085-04278|First Texas Homes",
-   "project": "The Bluffs Phase 1B (Ccl)"
-  },
-  {
-   "at": "2026-12-21T15:16:15.989Z",
+   "decision": "Approve",
    "builder": "First Texas Homes",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
+   "project": "The Bluffs Phase 1B (Ccl)",
+   "at": "2026-12-21T15:16:16.871Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pl:S-48121-02620|First Texas Homes",
-   "project": "Sutton Fields East Phase 2"
+   "decision": "Approve",
+   "builder": "First Texas Homes",
+   "project": "Sutton Fields East Phase 2",
+   "at": "2026-12-21T15:16:15.989Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-18T14:22:44.267Z",
-   "builder": "GFO Home",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "pl:S-48491-00134|GFO Home",
-   "project": "Lariat Secs"
+   "decision": "Approve",
+   "builder": "GFO Home",
+   "project": "Lariat Secs",
+   "at": "2026-12-18T14:22:44.267Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
-   "at": "2026-12-16T16:48:31.455Z",
-   "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "decision": "Approve",
    "id": "x80e4cc841e",
-   "project": "Providence Road Subdivision"
+   "decision": "Approve",
+   "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+   "project": "Providence Road Subdivision",
+   "at": "2026-12-16T16:48:31.455Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   }
  ]
 }
