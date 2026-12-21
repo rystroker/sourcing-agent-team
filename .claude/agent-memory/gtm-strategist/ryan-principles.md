@@ -2606,3 +2606,4 @@ Became: the D-091 build, re-ordered by the thread's audit (research/d091-check-c
 - "I'm not going to approve anything until the new 36 leads are properly run through the full process." → no approval asks until all 36 show an end state.
 - "The Signal Radar needs to be cleaned up - there are too many tabs, filters, etc." → simplification proposal from the New lead processing thread with the UX Lead, after the 36.
 - 22 Radar rows "waiting on data" (homebuilder 13, theirs 10, contact 4, lot count 1): "how do we move these to the next steps?" → A (agents run the checks on all 22 today, then make them automatic in D-091) / B (Ryan decides each yield sign): "a". Sent to the New lead processing thread.
+- Released 10 at 10:16 AM; the Pool showed 0 because the page was built at 10:08 and a release never rebuilt it. On "a release triggers a refresh" going on the D-091 list: "that needs to be run now" → D-096 (release.md: a release ends by firing the Data refresh).
