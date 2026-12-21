@@ -1391,12 +1391,12 @@
   {
    "gate": "Not financed",
    "in": 116,
-   "kept": 61,
+   "kept": 63,
    "stops": [
     {
      "result": "unknown",
      "why": "loan check not run",
-     "n": 33
+     "n": 31
     },
     {
      "result": "unknown",
@@ -1422,13 +1422,13 @@
   },
   {
    "gate": "Truly theirs",
-   "in": 61,
+   "in": 63,
    "kept": 6,
    "stops": [
     {
      "result": "unknown",
      "why": "address check not run yet",
-     "n": 28
+     "n": 30
     },
     {
      "result": "unknown",
@@ -18109,9 +18109,9 @@
    "metro": "Dallas",
    "lots": "15",
    "source": "Projects & land",
-   "stop": "Not financed",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "loan check not run",
+   "stop_why": "address check not run yet",
    "gates": {
     "timely": {
      "result": "pass",
@@ -18126,8 +18126,8 @@
      "why": "15 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -18165,8 +18165,8 @@
      "why": "212 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -18361,7 +18361,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check unclear"
     },
     "theirs": {
      "result": "unknown",
@@ -18538,9 +18538,9 @@
    "metro": "Atlanta",
    "lots": "10",
    "source": "Projects & land",
-   "stop": "Not financed",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "loan check not run",
+   "stop_why": "address check not run yet",
    "gates": {
     "timely": {
      "result": "pass",
@@ -18555,8 +18555,8 @@
      "why": "10 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -18594,8 +18594,8 @@
      "why": "25 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -18672,8 +18672,8 @@
      "why": "17 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -19024,7 +19024,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check unclear"
     },
     "theirs": {
      "result": "unknown",
@@ -19063,7 +19063,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check unclear"
     },
     "theirs": {
      "result": "unknown",
@@ -19101,8 +19101,8 @@
      "why": "143 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -19180,7 +19180,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -19570,7 +19570,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -20544,8 +20544,8 @@
      "why": "41 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -24873,8 +24873,8 @@
      "why": "76 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -24913,7 +24913,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check unclear"
     },
     "theirs": {
      "result": "unknown",
@@ -25498,7 +25498,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check unclear"
     },
     "theirs": {
      "result": "unknown",
@@ -25926,8 +25926,8 @@
      "why": "39 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",

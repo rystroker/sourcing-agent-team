@@ -1,20 +1,21 @@
 {
 "date": "2026-12-21",
-"built_at": "2026-12-21T12:48:29Z",
+"built_at": "2026-12-21T13:39:34Z",
 "rules_hash": "0b07ae6f4495",
 "mode": "live",
 "leads": 869,
 "steps": {
-"held: timely": 508,
+"held: timely": 536,
 "held: homebuilder": 140,
-"held: address": 74,
 "held: entity_named": 58,
-"held: project": 44,
-"held: not_financed": 16,
-"held: allocated": 9,
+"held: project": 48,
+"held: address": 37,
+"held: not_financed": 11,
+"held: allocated": 11,
+"your approval": 6,
 "waiting on homebuilder, theirs": 5,
+"waiting on web check": 5,
 "waiting on theirs": 4,
-"your approval": 3,
 "waiting on homebuilder": 2,
 "Needs HubSpot": 2,
 "waiting on contact": 2,
@@ -27,8 +28,8 @@
 "held": 58
 },
 "address": {
-"pass": 782,
-"held": 87
+"pass": 819,
+"held": 50
 },
 "timely": {
 "pass": 323,
@@ -45,9 +46,9 @@
 "flag": 12
 },
 "not_financed": {
-"pass": 367,
+"pass": 377,
 "flag": 33,
-"held": 469
+"held": 459
 },
 "theirs": {
 "flag": 252,
@@ -63,9 +64,9 @@
 "pass": 1
 },
 "approval": {
-"n/a": 852,
+"n/a": 847,
 "pass": 5,
-"wait": 12
+"wait": 17
 },
 "hubspot": {
 "n/a": 864,
@@ -20990,8 +20991,8 @@
 "id": "pl:land:0482160000022|City Choice Homes",
 "builder": "City Choice Homes",
 "project": "0482160000022",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Houston",
@@ -21003,7 +21004,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -21014,8 +21014,8 @@
 "why": "named: City Choice Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 29.79036, -95.78880"
 },
 "timely": {
 "result": "held",
@@ -21043,11 +21043,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -21067,8 +21067,8 @@
 "id": "pl:land:1410-sherron-rd|Hopper Communities",
 "builder": "Hopper Communities",
 "project": "1410 SHERRON RD",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Raleigh",
@@ -21080,7 +21080,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -21091,8 +21090,8 @@
 "why": "named: Hopper Communities"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "1410 SHERRON RD"
 },
 "timely": {
 "result": "held",
@@ -21120,11 +21119,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -21144,8 +21143,8 @@
 "id": "pl:land:1524-pasture-ln|Hopper Communities",
 "builder": "Hopper Communities",
 "project": "1524 PASTURE LN",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Raleigh",
@@ -21157,7 +21156,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -21168,8 +21166,8 @@
 "why": "named: Hopper Communities"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "1524 PASTURE LN"
 },
 "timely": {
 "result": "held",
@@ -21197,11 +21195,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -21221,8 +21219,8 @@
 "id": "pl:land:1564-pasture-ln|Hopper Communities",
 "builder": "Hopper Communities",
 "project": "1564 PASTURE LN",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Raleigh",
@@ -21234,7 +21232,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -21245,8 +21242,8 @@
 "why": "named: Hopper Communities"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "1564 PASTURE LN"
 },
 "timely": {
 "result": "held",
@@ -21274,11 +21271,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -21298,8 +21295,8 @@
 "id": "pl:land:166900-76-7649|RiverWILD",
 "builder": "RiverWILD",
 "project": "166900-76-7649",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Raleigh",
@@ -21311,7 +21308,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -21322,8 +21318,8 @@
 "why": "named: RiverWILD"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 35.66439, -78.43477"
 },
 "timely": {
 "result": "held",
@@ -21351,11 +21347,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -21375,8 +21371,8 @@
 "id": "pl:land:18500-fm-1484-rd-conroe-tx-77303|LAMAR HOMES INC",
 "builder": "LAMAR HOMES INC",
 "project": "18500 FM 1484 RD, CONROE TX 77303",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Houston",
@@ -21388,7 +21384,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -21401,8 +21396,8 @@
 "why": "named: LAMAR HOMES INC"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "18500 FM 1484 RD, CONROE TX 77303"
 },
 "timely": {
 "result": "held",
@@ -21430,11 +21425,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -21454,8 +21449,8 @@
 "id": "pl:land:270300-57-2300|RiverWILD",
 "builder": "RiverWILD",
 "project": "270300-57-2300",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Raleigh",
@@ -21467,7 +21462,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -21478,8 +21472,8 @@
 "why": "named: RiverWILD"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 35.77265, -78.30285"
 },
 "timely": {
 "result": "held",
@@ -21507,11 +21501,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -21608,8 +21602,8 @@
 "id": "pl:land:405115|Signorelli Company",
 "builder": "Signorelli Company",
 "project": "405115",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Houston",
@@ -21621,7 +21615,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -21632,8 +21625,8 @@
 "why": "named: Signorelli Company"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 30.28746, -95.76122"
 },
 "timely": {
 "result": "held",
@@ -21661,11 +21654,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -21685,8 +21678,8 @@
 "id": "pl:land:6348-tryon-rd|SHAIL CONSTRUCTION LLC",
 "builder": "SHAIL CONSTRUCTION LLC",
 "project": "6348 TRYON RD",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Raleigh",
@@ -21698,7 +21691,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
@@ -21708,8 +21700,8 @@
 "why": "named: SHAIL CONSTRUCTION LLC"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "6348 TRYON RD"
 },
 "timely": {
 "result": "held",
@@ -21737,11 +21729,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -24783,8 +24775,8 @@
 "id": "pl:land:cimarron-hills|Sitterle Homes",
 "builder": "Sitterle Homes",
 "project": "CIMARRON HILLS",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Austin",
@@ -24796,7 +24788,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -24807,8 +24798,8 @@
 "why": "named: Sitterle Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "W CIMARRON HILLS TRL, GEORGETOWN, TX  78628"
 },
 "timely": {
 "result": "held",
@@ -24836,11 +24827,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -27434,8 +27425,8 @@
 "id": "pl:land:fluor-central-development-tract|America Intownhomes",
 "builder": "America Intownhomes",
 "project": "FLUOR CENTRAL DEVELOPMENT TRACT",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Houston",
@@ -27447,7 +27438,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -27458,8 +27448,8 @@
 "why": "named: America Intownhomes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "One Fluor Daniel DR, Sugar Land, TX  77478"
 },
 "timely": {
 "result": "held",
@@ -27487,11 +27477,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -27511,8 +27501,8 @@
 "id": "pl:land:forest-creek-estates-subdivision|Hoeken Design Build, Llc",
 "builder": "Hoeken Design Build, Llc",
 "project": "FOREST CREEK ESTATES SUBDIVISION",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Raleigh",
@@ -27524,7 +27514,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -27537,8 +27526,8 @@
 "why": "named: Hoeken Design Build, Llc"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 36.14107, -79.07245"
 },
 "timely": {
 "result": "held",
@@ -27566,11 +27555,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -27590,8 +27579,8 @@
 "id": "pl:land:fox-run-burtonwood|Orleans Homes",
 "builder": "Orleans Homes",
 "project": "FOX RUN/BURTONWOOD",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Charlotte",
@@ -27603,7 +27592,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -27616,8 +27604,8 @@
 "why": "named: Orleans Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 35.14749, -80.76623"
 },
 "timely": {
 "result": "held",
@@ -27645,11 +27633,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -28124,8 +28112,8 @@
 "id": "pl:land:golden-oak|Exeter Building Company",
 "builder": "Exeter Building Company",
 "project": "GOLDEN OAK",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Raleigh",
@@ -28137,7 +28125,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
@@ -28147,8 +28134,8 @@
 "why": "named: Exeter Building Company"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "0 WONDERLAND DR"
 },
 "timely": {
 "result": "held",
@@ -28176,11 +28163,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -28430,8 +28417,8 @@
 "id": "pl:land:harbortowne|NW Lake Wylie",
 "builder": "NW Lake Wylie",
 "project": "Harbortowne",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Charlotte",
@@ -28443,7 +28430,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -28456,8 +28442,8 @@
 "why": "named: NW Lake Wylie"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "ARMSTRONG RD"
 },
 "timely": {
 "result": "held",
@@ -28485,11 +28471,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -30713,8 +30699,8 @@
 "id": "pl:land:laboratory-rd|Carolina Elite Builders",
 "builder": "Carolina Elite Builders",
 "project": "LABORATORY RD",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Charlotte",
@@ -30726,7 +30712,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -30737,8 +30722,8 @@
 "why": "named: Carolina Elite Builders"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "LABORATORY RD"
 },
 "timely": {
 "result": "held",
@@ -30766,11 +30751,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -33288,8 +33273,8 @@
 "id": "pl:land:matthews|Ashland Custom Homes",
 "builder": "Ashland Custom Homes",
 "project": "MATTHEWS",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Charlotte",
@@ -33301,7 +33286,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -33313,8 +33297,8 @@
 "why": "named: Ashland Custom Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 35.10224, -80.75707"
 },
 "timely": {
 "result": "held",
@@ -33342,11 +33326,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -34720,8 +34704,8 @@
 "id": "pl:land:plat-16-178|Grand living Homes",
 "builder": "Grand living Homes",
 "project": "PLAT 16-178",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Charlotte",
@@ -34733,7 +34717,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -34744,8 +34727,8 @@
 "why": "named: Grand living Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "273 OSBORNE FARM RD"
 },
 "timely": {
 "result": "held",
@@ -34773,11 +34756,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -37074,8 +37057,8 @@
 "id": "pl:land:south-shore|NW Lake Wylie",
 "builder": "NW Lake Wylie",
 "project": "SOUTH SHORE",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Charlotte",
@@ -37087,7 +37070,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -37100,8 +37082,8 @@
 "why": "named: NW Lake Wylie"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "LANYARD LN"
 },
 "timely": {
 "result": "held",
@@ -37129,11 +37111,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -37306,8 +37288,8 @@
 "id": "pl:land:southwest-dallas-2d|Carolina Elite Builders",
 "builder": "Carolina Elite Builders",
 "project": "Southwest Dallas 2D",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Charlotte",
@@ -37319,7 +37301,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -37330,8 +37311,8 @@
 "why": "named: Carolina Elite Builders"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "2430 PUETTS CHAPEL RD"
 },
 "timely": {
 "result": "held",
@@ -37359,11 +37340,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -41245,8 +41226,8 @@
 "id": "pl:land:york-rd-youngblood-rd|Orleans Homes",
 "builder": "Orleans Homes",
 "project": "YORK RD / YOUNGBLOOD RD",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Charlotte",
@@ -41258,7 +41239,6 @@
 "type": "Builder land (not subdivided)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "land, no plan or plat on record (not dealt until a land opener is approved)",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -41271,8 +41251,8 @@
 "why": "named: Orleans Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "YOUNGBLOOD RD UNINC NC"
 },
 "timely": {
 "result": "held",
@@ -41300,11 +41280,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -41402,8 +41382,8 @@
 "id": "pl:land:26-0084r|HAT GROUP LLC",
 "builder": "HAT GROUP LLC",
 "project": "26-0084R",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Dallas",
@@ -41415,7 +41395,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "no date on record",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -41428,8 +41407,8 @@
 "why": "named: HAT GROUP LLC"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 33.21078, -96.74082"
 },
 "timely": {
 "result": "held",
@@ -41457,11 +41436,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -41481,8 +41460,8 @@
 "id": "pl:land:26-0093r|RPM XCONSTRUCTION LLC",
 "builder": "RPM XCONSTRUCTION LLC",
 "project": "26-0093R",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Dallas",
@@ -41494,7 +41473,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "no date on record",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -41507,8 +41485,8 @@
 "why": "named: RPM XCONSTRUCTION LLC"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 33.14012, -96.71221"
 },
 "timely": {
 "result": "held",
@@ -41536,11 +41514,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -41560,8 +41538,8 @@
 "id": "pl:land:aero-country-east|HAT GROUP LLC",
 "builder": "HAT GROUP LLC",
 "project": "AERO COUNTRY EAST",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Dallas",
@@ -41573,7 +41551,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "no date on record",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -41586,8 +41563,8 @@
 "why": "named: HAT GROUP LLC"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 33.21074, -96.74083"
 },
 "timely": {
 "result": "held",
@@ -41615,11 +41592,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -41639,8 +41616,8 @@
 "id": "pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC",
 "builder": "HAT GROUP LLC",
 "project": "AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Dallas",
@@ -41652,7 +41629,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -41663,8 +41639,8 @@
 "why": "named: HAT GROUP LLC"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 33.21078, -96.74082"
 },
 "timely": {
 "result": "pass",
@@ -41692,11 +41668,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -41945,8 +41921,8 @@
 "id": "pl:S-48085-04352|Shaddock Homes",
 "builder": "Shaddock Homes",
 "project": "Aster Park Phase 2 (Cmc)",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on web check",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04352",
 "metro": "Dallas",
@@ -41959,7 +41935,6 @@
 "prioritizer": "candidate",
 "evidence": {
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -41984,8 +41959,8 @@
 "why": "41 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -41997,11 +41972,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "web check first"
 },
 "hubspot": {
 "result": "n/a",
@@ -42096,8 +42071,8 @@
 "id": "pl:S-48121-02624|Grand Homes",
 "builder": "Grand Homes",
 "project": "Grand Oaks At Green Meadows Phase 1A",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on web check",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02624",
 "metro": "Dallas",
@@ -42110,7 +42085,6 @@
 "prioritizer": "candidate",
 "evidence": {
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -42135,8 +42109,8 @@
 "why": "212 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -42148,11 +42122,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "web check first"
 },
 "hubspot": {
 "result": "n/a",
@@ -42325,8 +42299,8 @@
 "id": "pl:land:hills-of-kingswood-6a|HILLS OF KINGSWOOD 6A LLC",
 "builder": "HILLS OF KINGSWOOD 6A LLC",
 "project": "HILLS OF KINGSWOOD 6A",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Dallas",
@@ -42338,7 +42312,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -42349,8 +42322,8 @@
 "why": "named: HILLS OF KINGSWOOD 6A LLC"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "coordinates only: 33.10805, -96.88570"
 },
 "timely": {
 "result": "pass",
@@ -42378,11 +42351,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -42556,8 +42529,8 @@
 "id": "pl:S-48085-04353|Grand Homes",
 "builder": "Grand Homes",
 "project": "Ridgeline Addition (Gcn)",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on web check",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04353",
 "metro": "Dallas",
@@ -42570,7 +42543,6 @@
 "prioritizer": "candidate",
 "evidence": {
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -42595,8 +42567,8 @@
 "why": "17 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -42608,11 +42580,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "web check first"
 },
 "hubspot": {
 "result": "n/a",
@@ -42632,8 +42604,8 @@
 "id": "pl:S-48121-02620|First Texas Homes",
 "builder": "First Texas Homes",
 "project": "Sutton Fields East Phase 2",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02620",
 "metro": "Dallas",
@@ -42644,9 +42616,7 @@
 "county": "Denton",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
-"evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -42669,8 +42639,8 @@
 "why": "25 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -42682,11 +42652,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at not_financed"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -42706,8 +42676,8 @@
 "id": "pl:S-48085-04339|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Ten Mile Creek Phase 2 (Ccl)",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on web check",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04339",
 "metro": "Dallas",
@@ -42720,7 +42690,6 @@
 "prioritizer": "candidate",
 "evidence": {
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -42745,8 +42714,8 @@
 "why": "11 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
 },
 "theirs": {
 "result": "pass",
@@ -42758,11 +42727,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "web check first"
 },
 "hubspot": {
 "result": "n/a",
@@ -42782,8 +42751,8 @@
 "id": "pl:S-48085-04278|First Texas Homes",
 "builder": "First Texas Homes",
 "project": "The Bluffs Phase 1B (Ccl)",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04278",
 "metro": "Dallas",
@@ -42794,9 +42763,7 @@
 "county": "Collin",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
-"evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -42819,8 +42786,8 @@
 "why": "76 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -42832,11 +42799,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at not_financed"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -42856,8 +42823,8 @@
 "id": "pl:S-48085-04246|First Texas Homes",
 "builder": "First Texas Homes",
 "project": "The Villages Of Hurricane Creek Phase 3 (Can)",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04246",
 "metro": "Dallas",
@@ -42868,9 +42835,7 @@
 "county": "Collin",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
-"evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -42893,8 +42858,8 @@
 "why": "39 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -42906,11 +42871,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at not_financed"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -43005,8 +42970,8 @@
 "id": "pl:S-48121-02416|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Tradition Central Phase 3B",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on web check",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02416",
 "metro": "Dallas",
@@ -43019,7 +42984,6 @@
 "prioritizer": "candidate",
 "evidence": {
 "homebuilder": "web not checked yet: not checked yet",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -43044,8 +43008,8 @@
 "why": "12 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
 },
 "theirs": {
 "result": "pass",
@@ -43057,11 +43021,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "web check first"
 },
 "hubspot": {
 "result": "n/a",
@@ -43467,8 +43431,8 @@
 "id": "pl:S-48257-00693|Caruso Homes",
 "builder": "Caruso Homes",
 "project": "Brookville Estates Ph 2",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: allocated",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48257-00693",
 "metro": "Dallas",
@@ -43480,7 +43444,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -43504,8 +43468,8 @@
 "why": "15 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -43517,11 +43481,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at not_financed"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -43534,6 +43498,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -43769,8 +43737,8 @@
 "id": "pl:S-48453-00907|Newmark Homes",
 "builder": "Newmark Homes",
 "project": "Easton Park South Sec 6A Subd",
-"step": "held: not_financed",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: allocated",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48453-00907",
 "metro": "Austin",
@@ -43782,7 +43750,7 @@
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
 "evidence": {
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 },
 "gates": {
 "entity_named": {
@@ -43806,8 +43774,8 @@
 "why": "143 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -43819,11 +43787,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at not_financed"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at not_financed"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -43836,6 +43804,10 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 },
@@ -44227,8 +44199,8 @@
 "id": "pl:land:smokey-hill-estates-ph-1|J Veitch Construction",
 "builder": "J Veitch Construction",
 "project": "Smokey Hill Estates Ph 1",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44240,7 +44212,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -44251,8 +44222,8 @@
 "why": "named: J Veitch Construction"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "Smokey Rd, Newnan GA 30263 (LL 2 LD3 / LL48 LD2 / LL17 LD2)"
 },
 "timely": {
 "result": "pass",
@@ -44280,11 +44251,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -44304,8 +44275,8 @@
 "id": "pl:land:stallings-farm-ph-1-2|Jeff Lindsey Communities",
 "builder": "Jeff Lindsey Communities",
 "project": "Stallings Farm Ph 1-2",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44317,7 +44288,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "already building (not prioritized)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
@@ -44327,8 +44297,8 @@
 "why": "named: Jeff Lindsey Communities"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "Stallings Rd, Senoia GA 30276 (LL 258 LD 1)"
 },
 "timely": {
 "result": "held",
@@ -44356,11 +44326,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -44380,8 +44350,8 @@
 "id": "pl:land:stewart-estates-ph-2|Moody Built Homes",
 "builder": "Moody Built Homes",
 "project": "Stewart Estates Ph 2",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44393,7 +44363,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -44404,8 +44373,8 @@
 "why": "named: Moody Built Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "Sharpsburg area, Coweta (LL 119 LD 1), near Pinegate"
 },
 "timely": {
 "result": "pass",
@@ -44433,11 +44402,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -44457,8 +44426,8 @@
 "id": "pl:land:rockwell-farms-ph-4|Labb Homes",
 "builder": "Labb Homes",
 "project": "Rockwell Farms Ph 4",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44470,7 +44439,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -44482,8 +44450,8 @@
 "why": "named: Labb Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "Maddox Rd / Rockwell Church Rd NW, Winder GA 30680"
 },
 "timely": {
 "result": "pass",
@@ -44511,11 +44479,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -44535,8 +44503,8 @@
 "id": "pl:land:goldfinch-farms-ph-1|Bowen & Bowen Homebuilders",
 "builder": "Bowen & Bowen Homebuilders",
 "project": "Goldfinch Farms Ph 1",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44548,7 +44516,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "already building (not prioritized)",
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -44561,8 +44528,8 @@
 "why": "named: Bowen & Bowen Homebuilders"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "off Finch Rd, Winder GA 30680 (Goldfinch Trl: 1016/1020/1024)"
 },
 "timely": {
 "result": "held",
@@ -44590,11 +44557,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -44614,8 +44581,8 @@
 "id": "pl:land:senators-ridge-ph-4|Bamford & Co",
 "builder": "Bamford & Co",
 "project": "Senators Ridge Ph 4",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44627,7 +44594,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -44639,8 +44605,8 @@
 "why": "named: Bamford & Co"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "Senators Ridge Dr & Capitol Ave, Dallas GA 30132"
 },
 "timely": {
 "result": "pass",
@@ -44668,11 +44634,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -44692,8 +44658,8 @@
 "id": "pl:land:courtyards-at-summit-hill-ph-1|Epcon Communities franchisee (not identified)",
 "builder": "Epcon Communities franchisee (not identified)",
 "project": "Courtyards at Summit Hill Ph 1",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: not_financed",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44705,7 +44671,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web not checked yet: not checked yet",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -44716,8 +44681,8 @@
 "why": "named: Epcon Communities franchisee (not identified)"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "9576 Dallas Acworth Hwy, Dallas GA 30132 (Seven Hills area)"
 },
 "timely": {
 "result": "pass",
@@ -44745,11 +44710,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at not_financed"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at not_financed"
 },
 "hubspot": {
 "result": "n/a",
@@ -44769,8 +44734,8 @@
 "id": "pl:land:naturewalk-at-seven-hills-unit-3-ph-6b|Artisan Built Communities",
 "builder": "Artisan Built Communities",
 "project": "NatureWalk at Seven Hills Unit 3 Ph 6B",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44782,7 +44747,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "already building (not prioritized)",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -44795,8 +44759,8 @@
 "why": "named: Artisan Built Communities"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "NatureWalk at Seven Hills, Dallas GA 30132 (Seven Hills area)"
 },
 "timely": {
 "result": "held",
@@ -44824,11 +44788,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -44848,8 +44812,8 @@
 "id": "pl:land:cash-s-crossing-ph-1|Direct Residential Communities",
 "builder": "Direct Residential Communities",
 "project": "Cash's Crossing Ph 1",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -44861,7 +44825,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -44873,8 +44836,8 @@
 "why": "named: Direct Residential Communities"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "Transfer Trl (e.g. 5636 Transfer Trl), Ellenwood GA 30294, near I-675"
 },
 "timely": {
 "result": "pass",
@@ -44902,11 +44865,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -44926,8 +44889,8 @@
 "id": "pl:land:deer-hollow-ranch-sec-1|Elk Ridge Homes",
 "builder": "Elk Ridge Homes",
 "project": "Deer Hollow Ranch Sec 1",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilderx project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Houston",
@@ -44939,7 +44902,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "already building (not prioritized)",
 "homebuilder": "web: web lookup: no website found",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -44951,8 +44913,8 @@
 "why": "named: Elk Ridge Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "Pine Ridge Rd / Mendez Rd / Meadowview Ln near Willis TX 77378 (TRT 488 B, Jose Maria de la Garza A-18)"
 },
 "timely": {
 "result": "held",
@@ -44980,11 +44942,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -45004,8 +44966,8 @@
 "id": "pl:land:travis-club-ph-3a|Riverbend Homes Group; M & H Custom Homes",
 "builder": "Riverbend Homes Group; M & H Custom Homes",
 "project": "Travis Club Ph 3A",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Austin",
@@ -45017,7 +44979,6 @@
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -45029,8 +44990,8 @@
 "why": "named: Riverbend Homes Group; M & H Custom Homes"
 },
 "address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
+"result": "pass",
+"why": "Kugler Dr / Vergari Dr / Torres Tower Way, Spicewood TX 78669"
 },
 "timely": {
 "result": "pass",
@@ -45058,11 +45019,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at address"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
