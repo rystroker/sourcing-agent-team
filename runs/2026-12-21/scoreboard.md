@@ -99,7 +99,7 @@ Unlogged-activity flags:
 | Rep | new builders week to date | trailing full week | replies WTD | trailing | Engaged WTD | trailing | Project submissions WTD | trailing |
 |---|---|---|---|---|---|---|---|---|
 | Michael Lipman | 0 | 8 | 0 | 5 | 0 | 5 | 0 | 2 |
-| Ben Conte | 0 | 3 | 1 | 53 | 0 | 4 | 0 | 2 |
+| Ben Conte | 0 | 3 | 2 | 52 | 0 | 4 | 0 | 2 |
 (Monday to today: 2026-12-21 to 2026-12-21; previous Monday to Sunday: 2026-12-14 to 2026-12-20. Same definitions as above.)
 
 ## Not logged / data gaps
@@ -176,7 +176,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-Mid-day data refresh (about 09:0x ET), every query re-pulled live: D1-D8, G1, G2, G2d, X1-X7, CB1 (property still absent), per-rep E1/E2/C1/C2/M1/K1/K2/C3 tails from 2026-12-14 (E3, C2 from week 12-07), ARM-E/C/R/M/D in full (63 ids, all of cadence-arms.csv covered), engagement RWh/MWf/EM, B1/B4 live footers (87/93/10/24 unchanged). Changes against the 08:38 build: ARM-R +1 reply dated 12-21 (company 39089794081, now 20 of 20) and Ben E2 12-21 +1; everything else identical (K1/K2 compared by row count, 56/32/7/18). Pre-window B2/B3/B5/V2/V5 not re-pulled (WSTART unchanged since this morning; B1/B4 footers equal the saved sets). Spot re-runs match the screen: Capital Review Dec 6, Project submissions Dec 7, LOI Issued Dec 1, Michael 12-14..12-18 sent emails 9/6/10/7/2, Ben 3/12/6/2/1. Raw row counts match footers (builder-enforced).
+Final data refresh (14:4x UTC / 09:4x ET), all pulls re-run live via query_crm_data: D1-D8, G1, G2, G2d, X1-X7 (X7 count 37 of 37, first 25 names matched), CB1 (property still absent), E1/E2/E3/C1/C2/C3/M1 tails from 2026-12-14, K1/K2 and B1/B4 tails from 2026-12-14 (no new ids, minimums unchanged), ARM-E/C/R/M/D (63 ids), engagement RWh/MWf/EM. Only change vs the earlier build today: E3 week 12-21 incoming 1 to 2 for both reps. Everything else identical. Pre-window B2/B3/B5/V2/V5 not re-pulled (WSTART unchanged, immutable history). Spot check: the re-pulled D2 December (7) and D1 December (6) tie to the screen. Earlier note: Mid-day data refresh (about 09:0x ET), every query re-pulled live: D1-D8, G1, G2, G2d, X1-X7, CB1 (property still absent), per-rep E1/E2/C1/C2/M1/K1/K2/C3 tails from 2026-12-14 (E3, C2 from week 12-07), ARM-E/C/R/M/D in full (63 ids, all of cadence-arms.csv covered), engagement RWh/MWf/EM, B1/B4 live footers (87/93/10/24 unchanged). Changes against the 08:38 build: ARM-R +1 reply dated 12-21 (comp
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-26.
@@ -194,7 +194,7 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-12-14 | 34 | 7 | 41 | 8 | 5 | 0 | 5 | 2 | 0 |
 | 2026-12-21 (to date) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **8-week average** | 27.5 | 1.4 | 28.9 | 3.1 | 6.0 | 1.4 | 1.9 | 0.9 | 0.4 |
-(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 42, 12-21: 1 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 42, 12-21: 2 (E3); only those on sourcing-flagged companies count as replies.)
 
 **Ben Conte**
 | week of | emails sent | calls out | touches | new builders | replies | meetings | Engaged | Project submissions | Capital Review |
@@ -206,11 +206,11 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-11-23 | 18 | 0 | 18 | 5 | 10 | 0 | 1 | 0 | 1 |
 | 2026-11-30 | 43 | 7 | 50 | 6 | 16 | 1 | 8 | 1 | 1 |
 | 2026-12-07 | 18 | 11 | 29 | 5 | 16 | 6 | 6 | 1 | 1 |
-| 2026-12-14 | 25 | 18 | 43 | 3 | 53 | 9 | 4 | 2 | 2 |
-| 2026-12-21 (to date) | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| **8-week average** | 27.8 | 4.5 | 32.2 | 5.4 | 21.4 | 3.9 | 3.4 | 1.1 | 1.0 |
-(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 68, 12-21: 1 (E3); only those on sourcing-flagged companies count as replies.)
+| 2026-12-14 | 25 | 18 | 43 | 3 | 52 | 8 | 4 | 2 | 2 |
+| 2026-12-21 (to date) | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 0 |
+| **8-week average** | 27.8 | 4.5 | 32.2 | 5.4 | 21.2 | 3.8 | 3.4 | 1.1 | 1.0 |
+(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 68, 12-21: 2 (E3); only those on sourcing-flagged companies count as replies.)
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 7 (D2).
 
-_Generated 2026-12-21T09:09:09-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-21T09:46:54-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._

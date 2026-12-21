@@ -1720,11 +1720,11 @@
 ]
 }
 },
-"built_at": "2026-12-21 09:12 ET",
+"built_at": "2026-12-21 09:51 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
-"held": 58,
+"held": 60,
 "flag": 0,
 "pass": 811,
 "held_ids": [
@@ -1785,13 +1785,15 @@
 "pi:1650641",
 "pi:1651418",
 "pi:1650638",
-"pi:1650634"
+"pi:1650634",
+"pl:land:barton-creek-holden-hills-ph-1|",
+"pl:land:reserve-at-sherman-hills-ph-4a|"
 ]
 },
 "address": {
 "held": 50,
 "flag": 0,
-"pass": 819,
+"pass": 821,
 "held_ids": [
 "x725a84e15b",
 "xc0a643171e",
@@ -1847,7 +1849,7 @@
 },
 "timely": {
 "held": 546,
-"flag": 0,
+"flag": 2,
 "pass": 323,
 "held_ids": [
 "x725a84e15b",
@@ -2400,8 +2402,8 @@
 },
 "homebuilder": {
 "held": 266,
-"flag": 211,
-"pass": 392,
+"flag": 203,
+"pass": 402,
 "held_ids": [
 "pi:10017471",
 "pi:10026528",
@@ -2672,7 +2674,7 @@
 ]
 },
 "project": {
-"held": 231,
+"held": 233,
 "flag": 12,
 "pass": 626,
 "held_ids": [
@@ -2906,13 +2908,15 @@
 "pl:land:senators-ridge-ph-4|Bamford & Co",
 "pl:land:naturewalk-at-seven-hills-unit-3-ph-6b|Artisan Built Communities",
 "pl:land:cash-s-crossing-ph-1|Direct Residential Communities",
-"pl:land:travis-club-ph-3a|Riverbend Homes Group; M & H Custom Homes"
+"pl:land:travis-club-ph-3a|Riverbend Homes Group; M & H Custom Homes",
+"pl:land:barton-creek-holden-hills-ph-1|",
+"pl:land:reserve-at-sherman-hills-ph-4a|"
 ]
 },
 "not_financed": {
-"held": 459,
+"held": 456,
 "flag": 33,
-"pass": 377,
+"pass": 382,
 "held_ids": [
 "pi:10025650",
 "pi:10083176",
@@ -3140,14 +3144,12 @@
 "pl:land:26-0084r|HAT GROUP LLC",
 "pl:land:26-0093r|RPM XCONSTRUCTION LLC",
 "pl:land:aero-country-east|HAT GROUP LLC",
-"pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC",
 "pl:S-48085-04257|Clarity Homes",
 "pl:S-48085-03913|Shaddock Homes",
 "pl:S-48085-04352|William Ryan Homes Texas, Inc.",
 "pl:S-48085-03686|UnionMain Homes",
 "pl:S-48121-02624|Shaddock Homes",
 "pl:S-48085-03945|Newland Communities",
-"pl:land:hills-of-kingswood-6a|HILLS OF KINGSWOOD 6A LLC",
 "pl:S-48121-02537|Bowen & Bowen Homebuilders",
 "pl:land:quail-valley-cottages|TEXAS4 LAND LLC",
 "pl:S-48121-03448|Caruso Homes",
@@ -3164,17 +3166,16 @@
 "pl:S-48439-02419|Riverside Homebuilders",
 "pl:S-48439-02300|Shaddock Homes",
 "pl:S-48439-02300|CND-TAVOLO LLC",
-"pl:land:smokey-hill-estates-ph-1|J Veitch Construction",
 "pl:land:stallings-farm-ph-1-2|Jeff Lindsey Communities",
-"pl:land:stewart-estates-ph-2|Moody Built Homes",
 "pl:land:rockwell-farms-ph-4|Labb Homes",
 "pl:land:goldfinch-farms-ph-1|Bowen & Bowen Homebuilders",
 "pl:land:senators-ridge-ph-4|Bamford & Co",
-"pl:land:courtyards-at-summit-hill-ph-1|Epcon Communities franchisee (not identified)",
 "pl:land:naturewalk-at-seven-hills-unit-3-ph-6b|Artisan Built Communities",
 "pl:land:cash-s-crossing-ph-1|Direct Residential Communities",
 "pl:land:deer-hollow-ranch-sec-1|Elk Ridge Homes",
 "pl:land:travis-club-ph-3a|Riverbend Homes Group; M & H Custom Homes",
+"pl:land:barton-creek-holden-hills-ph-1|",
+"pl:land:reserve-at-sherman-hills-ph-4a|",
 "cl:S-48085-04273|Grand Homes",
 "cl:S-48085-04276|First Texas Homes",
 "cl:S-37119-00598|Classica Homes",
@@ -3378,7 +3379,7 @@
 "theirs": {
 "held": 3,
 "flag": 252,
-"pass": 614,
+"pass": 616,
 "held_ids": [
 "pi_raleigh:10639138",
 "pi:1649947",
@@ -3387,7 +3388,7 @@
 },
 "contact_on_file": {
 "held": 0,
-"flag": 490,
+"flag": 492,
 "pass": 379,
 "held_ids": []
 },
@@ -3440,6 +3441,6 @@
 ]
 }
 },
-"built_at": "2026-12-21 08:44 ET"
+"built_at": "2026-12-21 09:12 ET"
 }
 }

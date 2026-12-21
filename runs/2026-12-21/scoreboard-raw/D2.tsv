@@ -1,5 +1,5 @@
 # query: D2 [pulled 2026-12-14]
-# footer: none [2026-12-18 mid-day data-refresh step 3: re-pulled live] [2026-12-18 17:4x ET refresh: re-pulled live, row set unchanged] [2026-12-20 Sunday run: re-pulled live, row set unchanged] [2026-12-21 Monday run: tail from 2026-12-16 re-pulled live, row set unchanged] [2026-12-21 data-refresh step 3: re-pulled live, row set unchanged] [2026-12-21 mid-day data-refresh: re-pulled live, values unchanged]
+# footer: none [2026-12-18 mid-day data-refresh step 3: re-pulled live] [2026-12-18 17:4x ET refresh: re-pulled live, row set unchanged] [2026-12-20 Sunday run: re-pulled live, row set unchanged] [2026-12-21 Monday run: tail from 2026-12-16 re-pulled live, row set unchanged] [2026-12-21 data-refresh step 3: re-pulled live, row set unchanged] [2026-12-21 mid-day data-refresh: re-pulled live, values unchanged] [2026-12-21 final refresh: re-pulled live; unchanged]
 Date entered "New Submission (Builder Deal Pipeline)" [hs_v2_date_entered_1158225588]	(Count) Deals [count]
 2026-01-01	10
 2026-02-01	9
