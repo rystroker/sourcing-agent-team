@@ -1,7 +1,7 @@
 # Priorities, 2026-12-20 (Sunday; manual fire of the daily routine, unattended cloud run)
 
 ## Second run, 2026-12-21 ~05:15 UTC (after main fixes c677960, 5528dae)
-- **APPS NOT PUBLISHED again.** standards: the 94 name-key events are already in the append-only ledger (written 03:20 UTC, before 5528dae); tonight's 20 new events carry real ids. lead_door: 59 NL- leads unchanged. Both need the main trunk. Full audit: run-status.md.
+- **APPS NOT PUBLISHED again.** standards: the 94 name-key events are already in the append-only ledger (written 03:20 UTC, before 5528dae); tonight's 20 new events carry real ids. lead_door: 59 NL- leads failed because this run skipped the Radar loader step (`load_approved.py`; radar-loaded.json missing), not because of b91fc73 (Friday passed the same check with the same leads; the Blocked line below says otherwise and is wrong). The main trunk handles both on Monday. Full audit: run-status.md.
 - Fresh HubSpot pulls 7 of 8 (board missing 2 queries). Scoreboard unchanged: Capital Review 6, submissions 7, Deals 1. Overdue touches unchanged (no weekend activity).
 
 ## Blocked / flagged
