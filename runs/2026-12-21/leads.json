@@ -2283,7 +2283,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "no exact parcel: 25319 LEATHER LEAF CT, MONTGOMERY, TX 77316"
+"why": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -2755,7 +2755,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner STEVEN DANIELS & KRISTEN DANIELS not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -3875,7 +3875,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "no exact parcel: near 1427 MOONSTONE DR MATTHEWS, NC"
+"why": "parcel owner EMILY MILES not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -4349,7 +4349,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner RED FOX VENTURES LLC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -4936,7 +4936,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner JOSEPH GIORDANO not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -5629,7 +5629,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Builders tab: independent builder, 492 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -5641,7 +5641,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner LISA QUINTANAR & RINGO QUINTANAR not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -5687,8 +5687,8 @@
 "why": "plan approved 2026-06-11 (193 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"result": "unknown",
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -7053,7 +7053,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088"
+"why": "parcel owner CITY OF HOUSTON not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -7171,7 +7171,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "no exact parcel: 7104 GALETTA LN, HOUSTON, TX 77076"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -9476,7 +9476,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner KYLIE PIPER & SAM HUGHES not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -9594,7 +9594,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner ANSELON HARRINGTON not tied to the builder"
 },
 "reachable": {
 "result": "pass",
