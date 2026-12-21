@@ -505,6 +505,10 @@
   {
    "id": "D-097",
    "line": "The Elementix contact lookup runs on every Radar row that passes the free gates (loan CLEAR or NO ADDRESS), before Ryan's approval, with no daily cap (D-093); the Contact column shows the result when he decides. Free read (Keenan's tab, HubSpot) first. HubSpot creates still wait for his release (D-035) (D-097)"
+  },
+  {
+   "id": "D-098",
+   "line": "The Elementix contact lookup also runs for a lead whose loan check is LOAN INTEL or UNCLEAR (it passes the loan gate, flagged), once every other gate passes and no contact is on file; before approval (D-070, D-097), no daily cap (D-093), never bought twice (D-098)"
   }
  ]
 }
