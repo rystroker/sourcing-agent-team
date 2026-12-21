@@ -1,0 +1,160 @@
+{
+ "placeholder": true,
+ "rows": [
+  {
+   "builder": "GARMAN HOMES LLC",
+   "lastReplyOrMeeting": "2025-02-13",
+   "lifecycle": "3 Working",
+   "project": "Tupelo Junction South Ph3",
+   "why": "subdivided filed 2026-07-21 (130d), 30 lots, lots planned or platted, no homes started; 2 Call List project(s) in window; 3 Working, last reply/meeting 2025-02-13 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Hopper Communities",
+   "lastReplyOrMeeting": "2025-08-12",
+   "lifecycle": "3 Working",
+   "project": "Mountain Park Village",
+   "why": "plan filed filed 2026-07-20 (131d), 14 lots, lots planned or platted, no homes started; 8 Call List project(s) in window; 3 Working, last reply/meeting 2025-08-12 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Stoneworks",
+   "lastReplyOrMeeting": "2026-11-16",
+   "lifecycle": "6 Customer",
+   "project": "Walthall Manors",
+   "why": "plan filed filed 2026-07-25 (126d), 12 lots, lots planned or platted, no homes started; 1 Call List project(s) in window; 6 Customer, last reply/meeting 2026-11-16; HOLD deal Stoneworks_718Curtin_HOU (HOLD) (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "McKee Homes",
+   "lastReplyOrMeeting": "2025-06-09",
+   "lifecycle": "3 Working",
+   "project": "The Walk @ East Village Ph 4A,4B,4C",
+   "why": "subdivided filed 2026-03-30 (243d), 20 lots, building homes; 3 Call List project(s) in window; 3 Working, last reply/meeting 2025-06-09 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "JSJ Builders",
+   "lastReplyOrMeeting": "2026-09-17",
+   "lifecycle": "4 Engaged",
+   "project": "Anderson Creek , Anderson Creek Club",
+   "why": "subdivided filed 2026-09-24 (65d), 14 lots, building homes; 5 Call List project(s) in window; 4 Engaged, last reply/meeting 2026-09-17 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "ICG Homes, LLC",
+   "lastReplyOrMeeting": "2025-09-23",
+   "lifecycle": "3 Working",
+   "project": "Summerlin Estates",
+   "why": "subdivided filed 2026-07-24 (127d), 10 lots, building homes; 2 Call List project(s) in window; 3 Working, last reply/meeting 2025-09-23 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "DSLD Homes",
+   "lastReplyOrMeeting": "2026-05-06",
+   "lifecycle": "4 Engaged",
+   "project": "Aldeana",
+   "why": "subdivided filed 2025-07-03 (513d), 36 lots, lots planned or platted, no homes started; 1 Call List project(s) in window; 4 Engaged, last reply/meeting 2026-05-06; lost a deal before (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Caruso Homes",
+   "lastReplyOrMeeting": "2026-09-08",
+   "lifecycle": "3 Working",
+   "project": "Jones Crossing",
+   "why": "subdivided filed 2025-06-16 (530d), 17 lots, building homes; 5 Call List project(s) in window; 3 Working, last reply/meeting 2026-09-08 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Brookline Homes",
+   "lastReplyOrMeeting": "2025-09-30",
+   "lifecycle": "3 Working",
+   "project": "Aberfoyle Village",
+   "why": "subdivided filed not on record (undated) (Noned), 68 lots, lots planned or platted, no homes started; 9 Call List project(s) in window; 3 Working, last reply/meeting 2025-09-30 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Copper Builders",
+   "lastReplyOrMeeting": "2026-07-02",
+   "lifecycle": "4 Engaged",
+   "project": "The Grove At Gordon St/Ph01-04",
+   "why": "subdivided filed 2025-05-05 (572d), 46 lots, building homes; 1 Call List project(s) in window; 4 Engaged, last reply/meeting 2026-07-02; lost a deal before (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "RiverWILD",
+   "lastReplyOrMeeting": "2025-06-11",
+   "lifecycle": "3 Working",
+   "project": "Longleaf Village",
+   "why": "subdivided filed not on record (undated) (Noned), 34 lots, lots planned or platted, no homes started; 6 Call List project(s) in window; 3 Working, last reply/meeting 2025-06-11 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "McKinley Homes",
+   "lastReplyOrMeeting": "2026-07-07",
+   "lifecycle": "3 Working",
+   "project": "Wilmington Courtyard",
+   "why": "subdivided filed not on record (undated) (Noned), 67 lots, lots planned or platted, no homes started; 1 Call List project(s) in window; 3 Working, last reply/meeting 2026-07-07 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Classica Homes",
+   "lastReplyOrMeeting": "2026-09-14",
+   "lifecycle": "3 Working",
+   "project": "Granary Oaks",
+   "why": "subdivided filed not on record (undated) (Noned), 48 lots, lots planned or platted, no homes started; 1 Call List project(s) in window; 3 Working, last reply/meeting 2026-09-14 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Peachtree Residential",
+   "lastReplyOrMeeting": "2025-07-14",
+   "lifecycle": "3 Working",
+   "project": "South Shores",
+   "why": "subdivided filed not on record (undated) (Noned), 17 lots, lots planned or platted, no homes started; 2 Call List project(s) in window; 3 Working, last reply/meeting 2025-07-14 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Riverway Homes",
+   "lastReplyOrMeeting": "2026-11-23",
+   "lifecycle": "3 Working",
+   "project": "Thornton Oaks",
+   "why": "subdivided filed 2025-02-21 (645d), 24 lots, building homes; 1 Call List project(s) in window; 3 Working, last reply/meeting 2026-11-23 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "MTY Builders",
+   "lastReplyOrMeeting": "2025-07-07",
+   "lifecycle": "3 Working",
+   "project": "Scranton Estates",
+   "why": "subdivided filed 2025-04-22 (585d), 29 lots, building homes; 1 Call List project(s) in window; 3 Working, last reply/meeting 2025-07-07 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Clarity Homes",
+   "lastReplyOrMeeting": "2025-08-20",
+   "lifecycle": "3 Working",
+   "project": "Audubon Creekside North",
+   "why": "subdivided filed 2025-02-28 (638d), 32 lots, building homes; 1 Call List project(s) in window; 3 Working, last reply/meeting 2025-08-20 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Contempo Builder",
+   "lastReplyOrMeeting": "2025-10-24",
+   "lifecycle": "3 Working",
+   "project": "Palmi",
+   "why": "subdivided filed 2025-09-10 (444d), 72 lots, lots planned or platted, no homes started; no project meets the Call List rules (broad only); 3 Working, last reply/meeting 2025-10-24 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Kinger Development Group (Kinger Homes)",
+   "lastReplyOrMeeting": "2024-12-05",
+   "lifecycle": "3 Working",
+   "project": "WILLIAMSON WOODS",
+   "why": "subdivided filed 2025-11-24 (369d), 35 lots, building homes; no project meets the Call List rules (broad only); 3 Working, last reply/meeting 2024-12-05 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Blue Heel Homes",
+   "lastReplyOrMeeting": "2026-10-27",
+   "lifecycle": "Recycle",
+   "project": "CITY PARK TOWNHOMES",
+   "why": "subdivided filed 2025-08-14 (471d), 10 lots, building homes; no project meets the Call List rules (broad only); Recycle, last reply/meeting 2026-10-27; lost a deal before (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Tradition Homes",
+   "lastReplyOrMeeting": "2024-10-07",
+   "lifecycle": "3 Working",
+   "project": "Rockdell",
+   "why": "subdivided filed 2025-03-18 (620d), 11 lots, building homes; no project meets the Call List rules (broad only); 3 Working, last reply/meeting 2024-10-07 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "TRIPLE A HOMES INC",
+   "lastReplyOrMeeting": "2025-03-19",
+   "lifecycle": "3 Working",
+   "project": "Cotton Farms",
+   "why": "subdivided filed 2023-07-20 (1227d), 14 lots, building homes; no project meets the Call List rules (broad only); 3 Working, last reply/meeting 2025-03-19 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  }
+ ],
+ "sample": false
+}

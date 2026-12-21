@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-18T14:22:46.847Z",
+  "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+  "done_at": "2026-12-18T14:59:43Z",
+  "group": "Release",
+  "group_by": "Release",
+  "ids": [
+    "pl:S-48491-00134|GFO Home",
+    "pl:S-37135-00029|GARMAN HOMES LLC"
+  ],
+  "kind": "release",
+  "prior_result": "0 to Allocation · 2 need HubSpot (Lead plan had no filing date / wrong track)",
+  "result": "2 to Allocation (GFO Home, Garman Homes: HubSpot Leads created and read back) · not worked, outside this doc: 22 ready HubSpot rows (8 contacts, 7 company owners, 7 Lead owners) · pushed to main",
+  "results": {
+    "pl:S-37135-00029|GARMAN HOMES LLC": "Allocation Pool: HubSpot Lead 616092504917 created and read back (filing date blank; 'plat recorded around December 2025 (est.)'); company 19100250774; no contact linked on the Lead; owner blank; loan check CLEAR",
+    "pl:S-48491-00134|GFO Home": "Allocation Pool: HubSpot Lead 616092507145 created and read back (plat recorded 2026-08-11); company 42424830531; no contact linked on the Lead; HubSpot set the Lead owner to Mike (company owner); loan check CLEAR"
+  },
+  "retry_note": "Ryan 2026-12-18: Lead at release (D-075); Lead-plan fix on main 82705b73",
+  "run": "session_0126ACQhuCzCMN4fAfQXvt3g",
+  "started_at": "2026-12-18T14:54:03Z",
+  "status": "done"
+}

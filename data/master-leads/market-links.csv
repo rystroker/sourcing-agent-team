@@ -18,7 +18,6 @@ L-000016,pi:1449242,2026-12-18,matched by id or site + builder
 L-000017,pi:1449964,2026-12-18,matched by id or site + builder
 L-000018,S-13117-00001|Hoff Homes|Shady Shores,2026-12-18,matched by id or site + builder
 L-000019,pi:1452587,2026-12-18,matched by id or site + builder
-L-000020,S-13117-00140|KM Homes|Glory Meadows,2026-12-18,matched by id or site + builder
 L-000021,pi:1449792,2026-12-18,matched by id or site + builder
 L-000022,pi:1449358,2026-12-18,matched by id or site + builder
 L-000023,S-13117-00181|Patrick Malloy Communities|Broadhollow,2026-12-18,matched by id or site + builder
@@ -333,7 +332,6 @@ L-000331,S-48339-00001|Design Tech Homes|Republic Grand Ranch,2026-12-18,matched
 L-000332,S-48201-00033|DFC CYPRESS LLC|Cypress Green,2026-12-18,matched by id or site + builder
 L-000333,S-48201-01291|DISAMA CONSTRUCTION & DEVELOPMENT LLC|Highland Heights Views,2026-12-18,matched by id or site + builder
 L-000334,S-48339-00092|DSLD Homes|Two Step Farm,2026-12-18,matched by id or site + builder
-L-000335,S-48339-00039|Dunhill Builders (DH Homes)|High Meadow West,2026-12-18,matched by id or site + builder
 L-000336,pi:10026904,2026-12-18,matched by id or site + builder
 L-000337,S-48201-00459|EHT OF TEXAS|Bridgeland Creekland Village,2026-12-18,matched by id or site + builder
 L-000338,S-48201-00053|EHT OF TEXAS|Dellrose,2026-12-18,matched by id or site + builder
@@ -428,7 +426,6 @@ L-000426,S-48339-00039|MJ AHH LLC|High Meadow West,2026-12-18,matched by id or s
 L-000427,pi:10009978,2026-12-18,matched by id or site + builder
 L-000428,S-48201-00017|MTY Builders|Highland Heights Annex,2026-12-18,matched by id or site + builder
 L-000429,S-48201-01518|MTY Builders|Paul Quinn Crossing,2026-12-18,matched by id or site + builder
-L-000430,S-48201-00005|Newland Communities|Elyson,2026-12-18,matched by id or site + builder
 L-000431,S-48201-00495|Newland Communities|Elyson Cy Fair,2026-12-18,matched by id or site + builder
 L-000432,S-48201-00226|NORTHSTONE BUILDERS LLC|Spring Oaks,2026-12-18,matched by id or site + builder
 L-000433,pi:10315833,2026-12-18,matched by id or site + builder
@@ -905,3 +902,76 @@ L-000903,S-37037-00068|TRIPLE A HOMES INC|Summit Terrace,2026-12-18,matched by i
 L-000904,S-37037-00085|TRIPLE A HOMES INC|Wolf Creek,2026-12-18,matched by id or site + builder
 L-000905,S-37101-10293|WEAVER HOMES|Everette Landing,2026-12-18,matched by id or site + builder
 L-000906,"P-37085-00071|WEAVER HOMES|Sandhills Real Estate Development, LLC",2026-12-18,matched by id or site + builder
+L-000907,cons:2b431fe00f,2026-12-20,matched by id or site + builder
+L-000908,cons:1128b64b17,2026-12-20,matched by id or site + builder
+L-000909,cons:6d2979e476,2026-12-20,matched by id or site + builder
+L-000910,cons:6efa6addb3,2026-12-20,matched by id or site + builder
+L-000911,cons:ba65a5c3ef,2026-12-20,matched by id or site + builder
+L-000912,cons:6a53d6c5d0,2026-12-20,matched by id or site + builder
+L-000913,cons:f217370be3,2026-12-20,matched by id or site + builder
+L-000914,cons:3e707ff1c3,2026-12-20,matched by id or site + builder
+L-000915,cons:b1efa1d84e,2026-12-20,matched by id or site + builder
+L-000916,cons:8a2dbdff02,2026-12-20,matched by id or site + builder
+L-000917,cons:fba1c22c77,2026-12-20,matched by id or site + builder
+L-000918,cons:2a399b7a95,2026-12-20,matched by id or site + builder
+L-000919,cons:eaae5dea44,2026-12-20,matched by id or site + builder
+L-000920,pi_dec20:13226699,2026-12-20,matched by id or site + builder
+L-000921,cons:8b6f9adcdb,2026-12-20,matched by id or site + builder
+L-000922,cons:9d141aa779,2026-12-20,matched by id or site + builder
+L-000923,cons:f8baf12663,2026-12-20,matched by id or site + builder
+L-000924,cons:39efa2c5ec,2026-12-20,matched by id or site + builder
+L-000925,cons:c8d0f1014b,2026-12-20,matched by id or site + builder
+L-000926,cons:3c4d30dd0c,2026-12-20,matched by id or site + builder
+L-000927,cons:d29b97babd,2026-12-20,matched by id or site + builder
+L-000928,cons:fd15eab87f,2026-12-20,matched by id or site + builder
+L-000929,cons:2cb56059d3,2026-12-20,matched by id or site + builder
+L-000930,cons:45ea9a8981,2026-12-20,matched by id or site + builder
+L-000931,pi_dfw:12743894,2026-12-20,matched by id or site + builder
+L-000932,cons:7c7c7cb1eb,2026-12-20,matched by id or site + builder
+L-000933,cons:9e81d21424,2026-12-20,matched by id or site + builder
+L-000934,cons:8048413090,2026-12-20,matched by id or site + builder
+L-000935,cons:d0bc4a16a0,2026-12-20,matched by id or site + builder
+L-000936,cons:d3fb78b54a,2026-12-20,matched by id or site + builder
+L-000937,cons:db8bc66f9c,2026-12-20,matched by id or site + builder
+L-000938,cons:3604990290,2026-12-20,matched by id or site + builder
+L-000939,pi_dfw:16403481,2026-12-20,matched by id or site + builder
+L-000940,pi_dfw:16402363,2026-12-20,matched by id or site + builder
+L-000941,pi_dfw:12743944,2026-12-20,matched by id or site + builder
+L-000942,pi_dfw:14163869,2026-12-20,matched by id or site + builder
+L-000943,cons:e3474bdaf8,2026-12-20,matched by id or site + builder
+L-000944,cons:7fcf598f7d,2026-12-20,matched by id or site + builder
+L-000945,cons:007638db66,2026-12-20,matched by id or site + builder
+L-000946,cons:799ea5f933,2026-12-20,matched by id or site + builder
+L-000947,cons:61db58357f,2026-12-20,matched by id or site + builder
+L-000948,cons:0b5c9f1f3c,2026-12-20,matched by id or site + builder
+L-000949,pi_dfw:16403474,2026-12-20,matched by id or site + builder
+L-000950,cons:0b901bab65,2026-12-20,matched by id or site + builder
+L-000951,cons:3f91592743,2026-12-20,matched by id or site + builder
+L-000952,cons:d15c39af79,2026-12-20,matched by id or site + builder
+L-000953,cons:749b88cb4f,2026-12-20,matched by id or site + builder
+L-000954,cons:1eb3202a72,2026-12-20,matched by id or site + builder
+L-000955,cons:68f056b0b2,2026-12-20,matched by id or site + builder
+L-000956,pi_dfw:14869696,2026-12-20,matched by id or site + builder
+L-000957,cons:16b9bc5ac2,2026-12-20,matched by id or site + builder
+L-000958,cons:453d7a0728,2026-12-20,matched by id or site + builder
+L-000959,cons:031d31b3db,2026-12-20,matched by id or site + builder
+L-000960,cons:746ed36529,2026-12-20,matched by id or site + builder
+L-000961,cons:7c01cef012,2026-12-20,matched by id or site + builder
+L-000962,cons:d4cc753657,2026-12-20,matched by id or site + builder
+L-000963,cons:5b92b84dcb,2026-12-20,matched by id or site + builder
+L-000964,cons:faf475da8b,2026-12-20,matched by id or site + builder
+L-000965,cons:b562c68021,2026-12-20,matched by id or site + builder
+L-000966,cons:7d312517aa,2026-12-20,matched by id or site + builder
+L-000967,cons:b444edba55,2026-12-20,matched by id or site + builder
+L-000968,cons:b883a06c78,2026-12-20,matched by id or site + builder
+L-000969,S-48339-00039|Dunhill Builders (DH Homes)|High Meadow West,2026-12-20,matched by id or site + builder
+L-000970,cons:8509500547,2026-12-20,matched by id or site + builder
+L-000971,S-48201-00005|Newland Communities|Elyson,2026-12-20,matched by id or site + builder
+L-000972,cons:d04ac561d1,2026-12-20,matched by id or site + builder
+L-000973,cons:3d728b60cd,2026-12-20,matched by id or site + builder
+L-000974,cons:c2932dafe0,2026-12-20,matched by id or site + builder
+L-000975,cons:51b3934b2f,2026-12-20,matched by id or site + builder
+L-000976,cons:91442d596d,2026-12-20,matched by id or site + builder
+L-000977,cons:7055d2ae3d,2026-12-20,matched by id or site + builder
+L-000978,cons:50719cf5fa,2026-12-20,matched by id or site + builder
+L-000979,cons:f6d5255ad3,2026-12-20,matched by id or site + builder
