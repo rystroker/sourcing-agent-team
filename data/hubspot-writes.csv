@@ -183,3 +183,5 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-21T20:13:28Z,AO-Be95c5541-S-48201-00509,STONEMANOR HOMES,created,43372527259,170728553360,,,create_lead,,616195780687
 2026-12-21T20:13:35Z,AO-B3c74e7ea-S-48251-00704,BILTMORE HOMES,verified,30638721835,117002087583,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196545090
 2026-12-21T20:13:35Z,AO-Be95c5541-S-48201-00509,STONEMANOR HOMES,verified,43372527259,170728553360,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616195780687
+2026-12-21T21:49:05Z,AO-B9a642bd6-S-13121-00117,BROCK BUILT HOMES LLC,intent,39089794099,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
+2026-12-21T21:49:05Z,AO-B892fe4b9-S-48257-00772,ASTORIA HOMES,intent,30632096256,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
