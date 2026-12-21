@@ -57,7 +57,7 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
   engine holds is never loaded), `leads.py` and `gates.py` again, then `python3 -I scripts/unlock_queue.py --date <today>`:
   the queue holds only leads the engine puts at step "paid lookup": approved by Ryan, every gate passes, no contact on
   file ("the last step before It can be released to the Allocation Pool"), never one already looked up.
-- For each queued lead (cap 25 a day, `scripts/tool_guard.py`): Elementix `search` (entity) → `get_entity_associated_people`
+- For each queued lead (no daily cap since 2026-12-21; ledger and guard `scripts/tool_guard.py`): Elementix `search` (entity) → `get_entity_associated_people`
   → the officer per `intake.contacts.officer` → `get_contact_status` (free); already unlocked → `get_contact_info` (free);
   else `submit_contact_enrichment` then `get_contact_info`. A contact under a common name must match the builder.
   Write `runs/<today>/lead-contacts-elementix.csv` (git-ignored; columns as in the 2026-12-14 file, with `lookup_status`).

@@ -199,7 +199,7 @@ Finding: both reps log emails and almost no calls; HubSpot cannot say whether ca
   coordinates skips the check ("NO ADDRESS") until Keenan adds lat/long.
 - **Contacts for approved Radar leads** (Ryan, 2026-12-08): after the loan check, a lead with no phone or email on Keenan's
   tab or in HubSpot gets an Elementix contact lookup, only when its loan check is CLEAR or NO ADDRESS (`scripts/unlock_queue.py`;
-  Ryan, 2026-12-09), up to 25 unlocks a day, enforced and logged by `scripts/tool_guard.py`.
+  Ryan, 2026-12-09), with no daily cap (Ryan, 2026-12-21); every unlock is logged by `scripts/tool_guard.py`.
   Still no contact → the Signal Radar "Needs contact" group, not Allocation. Skip Tracing at large stays on hold.
 - Wake County has no mortgage records: its builders rank and are eligible, flagged "no mortgage data".
 

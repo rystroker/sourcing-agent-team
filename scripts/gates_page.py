@@ -43,7 +43,7 @@ PLAIN = {"timely": "We check the builder will need money soon, not a year ago.",
 WHEN = {"before_approval": "Before approval", "approval": "Approval", "after_approval": "After approval",
         "on_allocation": "On allocation", "after_owner_set": "After owner set"}
 OTHER_RULE = {"contact_on_file": "A phone or a deliverable email: HubSpot, then Keenan's tab",
-              "paid_lookup": "Gates 1-5 all pass and nothing on file · Elementix, up to 25 a day · never bought twice",
+              "paid_lookup": "Gates 1-5 all pass and nothing on file · Elementix, no daily cap · never bought twice",
               "approval": "Every gate above has run",
               "hubspot": "Company + contact + Lead read back (D-035)",
               "owner_set": "Owner field only, on records we created with a blank owner (D-028)",
@@ -332,8 +332,9 @@ def gate_docs():
     cov = int(LS["per_lot_loans"]["drop_at_coverage"] * 100)
     try:
         lk = json.load(open(os.path.join(ROOT, ".claude", "guardrails.json"), encoding="utf-8"))["capped"]["Elementix"]["per_day"]
+        lk = "no daily cap" if lk is None else f"up to {lk} a day"
     except Exception:
-        lk = "the daily"
+        lk = "within the daily cap"
     ex = "; ".join(f"{src}: {', '.join(t)}" for src, t in (I["triage"].get("excluded_case_types") or {}).items())
     dirs = ", ".join(WEB["not_a_website"][:6])
     return [
@@ -450,7 +451,7 @@ def gate_docs():
          "pass": "A phone, a deliverable email, or a HubSpot contact on the builder's company. HubSpot is checked first.",
          "held": "Never held here. With no contact, the paid lookup runs once every other gate passes, before your approval (D-070).",
          "wait": "No contact on file: shown, and the lead can still reach Ready.",
-         "checks": f"HubSpot company and contacts, Keenan's tab; then, once every gate passes, an Elementix officer contact lookup (up to {lk} a day).",
+         "checks": f"HubSpot company and contacts, Keenan's tab; then, once every gate passes, an Elementix officer contact lookup ({lk}).",
          "sources": "HubSpot (the record); Keenan's tab; Elementix contact lookup (each lookup logged, never bought twice).",
          "who": "Automatic check every run; the lookup runs before approval, once every gate passes (D-070).",
          "settings": "Contact optional (today) · Contact required.",
