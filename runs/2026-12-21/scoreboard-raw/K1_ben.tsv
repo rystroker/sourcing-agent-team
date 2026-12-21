@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled] [2026-12-18 ~12:0x ET data-refresh: tail from 2026-12-15 re-pulled live]
-# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (25 rows); earlier rows carried [2026-12-18 mid-day data-refresh step 3: tail from 2026-12-14/15 re-pulled live, identical row set] [2026-12-18 16:5x ET re-pull: tail from 2026-12-14 re-pulled live; +1 row Scott Communities 12-18 (31 of 31 tail)] [2026-12-18 17:4x ET refresh: re-pulled live, row set unchanged] [2026-12-18 ~17:5x ET: live footer total re-read 177 of 177 (matches file rows)] [2026-12-20 Sunday run: tail from 2026-12-17 re-pulled live, 1 row added (Bridgetower 12-19)] [2026-12-21 Monday run: tail from 2026-12-16 re-pulled live, row set unchanged]
+# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (25 rows); earlier rows carried [2026-12-18 mid-day data-refresh step 3: tail from 2026-12-14/15 re-pulled live, identical row set] [2026-12-18 16:5x ET re-pull: tail from 2026-12-14 re-pulled live; +1 row Scott Communities 12-18 (31 of 31 tail)] [2026-12-18 17:4x ET refresh: re-pulled live, row set unchanged] [2026-12-18 ~17:5x ET: live footer total re-read 177 of 177 (matches file rows)] [2026-12-20 Sunday run: tail from 2026-12-17 re-pulled live, 1 row added (Bridgetower 12-19)] [2026-12-21 Monday run: tail from 2026-12-16 re-pulled live, row set unchanged] [2026-12-21 data-refresh step 3: tail from 2026-12-16 re-pulled live, row set unchanged]
 Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
 Unassigned	121404466704	2026-11-18	Unassigned
 Unassigned	121941920342	2026-11-23	Unassigned
@@ -147,27 +147,19 @@ TSG Residential	123148111678	2026-12-10	58963950500
 TSG Residential	123149021817	2026-12-10	58963950500
 Axhoj Enterprises	123148609084	2026-12-10	61846618006
 Level Up Contracting	123137045922	2026-12-10	62247088476
-RALEIGH CUSTOM HOMES INC	123805952530	2026-12-16	17254262139
 Encore Finance	123587662760	2026-12-14	18003574052
 HOPPER COMMUNITIES	123692325028	2026-12-15	20360293642
 Jackson Becker Communities	123587662760	2026-12-14	21134974356
-Dalamar Homes	123759538094	2026-12-16	22831272813
 Harpeth Valley Homes	123635088952	2026-12-15	25107117655
-Triple A Homes	123711126940	2026-12-16	25182864790
-Triple A Homes	123720723298	2026-12-16	25182864790
 Robuck Homes	123609563747	2026-12-15	28686608824
 Robuck Homes	123704520497	2026-12-15	28686608824
 Cross Custom Homes	123640718690	2026-12-15	31664329076
-Gracepoint Homes	123889824883	2026-12-17	35147584072
-Banner Residential	123838109083	2026-12-17	38656436226
 Skyline Homes	123569219982	2026-12-15	39089917359
 Roots	123647254064	2026-12-15	39089917510
 Bridgetower	123588223056	2026-12-15	45228462596
-Family Building Company	123807694931	2026-12-16	55592634253
 Sylvan Road	123512982609	2026-12-14	57101812655
 Sylvan Road	123647254064	2026-12-15	57101812655
 Sylvan Road	123754845607	2026-12-15	57101812655
-Equilibrium Advisory Partners, LLC	123838109083	2026-12-17	58534812567
 TSG Residential	123512982609	2026-12-14	58963950500
 TSG Residential	123754845607	2026-12-15	58963950500
 L&L Construction Group	123523117952	2026-12-14	59071986784
@@ -176,6 +168,14 @@ Nova Casa	123523117952	2026-12-14	60516665646
 Veer Development	123629929800	2026-12-15	61770317589
 TruForge Homes	123618409122	2026-12-15	62139887013
 Impression Homes (Charlotte NC)	123692288009	2026-12-15	62356610688
-Mangum Design-Build	123749260614	2026-12-16	62640651127
+RALEIGH CUSTOM HOMES INC	123805952530	2026-12-16	17254262139
+Dalamar Homes	123759538094	2026-12-16	22831272813
+Triple A Homes	123711126940	2026-12-16	25182864790
+Triple A Homes	123720723298	2026-12-16	25182864790
 Scott Communities	124006411860	2026-12-18	31385767760
+Gracepoint Homes	123889824883	2026-12-17	35147584072
+Banner Residential	123838109083	2026-12-17	38656436226
 Bridgetower	124013285790	2026-12-19	45228462596
+Family Building Company	123807694931	2026-12-16	55592634253
+Equilibrium Advisory Partners, LLC	123838109083	2026-12-17	58534812567
+Mangum Design-Build	123749260614	2026-12-16	62640651127

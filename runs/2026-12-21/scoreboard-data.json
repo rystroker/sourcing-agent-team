@@ -5,7 +5,7 @@
    "Overdue touches (2+ business days): filled by the Strategist from today's rough-state (runs/2026-12-21/rough-loop-touches.csv); not computed by the Scoreboard."
   ],
   "gaps": [],
-  "check": "Fast path: copied the 2026-12-20 raw set; re-pulled live today D1-D8, G1, G2, G2d, X1-X6, E1/E2/E3/C1/C2/M1 tails from 2026-12-16, K1/K2 tails, wins for the calendar. Live results matched the saved rows (no row changed since Friday), so only the 12-21 zero rows were added; D5/D6/G2 re-pulled for WSTART 2026-10-26. B1/B4 live footers (Michael 87, Ben 93 and 24) equal the saved files, so no new first-touch builders and no V2/V5 needed; X7 count 37 not re-listed. Spot re-runs: Capital Review this month 6 (D1 monthly count 6 = 6 distinct deals in D3 with a December Capital Review date: NovaCasa 12-01, TNG 12-09, Wickenden 12-11, HDI 12-11, Banner_Ridgeville 12-17, TSG 12-17), Michael's sent emails 12-16..12-18 = 10+7+2 and Ben's 6+2+1+1 equal the K1 row counts for those days. Layout checked against 2026-12-20 section by section. Callbacks, cadence_arm: properties still absent."
+  "check": "Data-refresh step 3 re-pull (12:4x UTC): D1-D8, G1, G2, G2d, X1-X7, per-rep E1/E2/E3/C1/C2/C3/M1/K1/K2 tails from 2026-12-16, ARM-E/C/R/M/D, B1/B4 footers (87/93/10/24) re-read live. Result: every row set identical to the morning files except Ben's Equilibrium Advisory notes_last_contacted 12-18 -> 12-19 (X7) and zero rows for 12-21 added to C2. Spot re-runs match the screen: Capital Review December 6 (D1), Michael sent 10/7/2 emails 12-16/17/18 (E1), Ben 6/2/1/1. callback_date / call_outcome / cadence_arm still do not exist on COMPANY (HubSpot error), so Callbacks stay 'not on record'. Future-dated meetings (12-22 and later) ignored in M1. Layout unchanged section for section."
  },
  "queries": {
   "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]",
@@ -68,7 +68,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-21",
- "generated_at": "2026-12-21T05:38:56-05:00",
+ "generated_at": "2026-12-21T07:51:09-05:00",
  "previous_run": "2026-12-20",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -396,7 +396,7 @@
    }
   },
   "builders_matched": 58,
-  "unmatched_rows": 27,
+  "unmatched_rows": 28,
   "cadence_arm_property_rows_used": 0,
   "min_per_arm": 120,
   "comparison": null,
@@ -2988,7 +2988,7 @@
    "company": "Equilibrium Advisory Partners, LLC",
    "owner": "Ben Conte",
    "engaged_date": "",
-   "last_logged": "2026-12-18"
+   "last_logged": "2026-12-19"
   },
   {
    "company": "ARK Homes",

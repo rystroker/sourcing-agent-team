@@ -15,7 +15,7 @@
 "holidays": {},
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
-"wins": "",
+"wins": "query_crm_data, Data refresh 2026-12-21 12:5x UTC",
 "wins_pulled_at": "2026-12-21"
 },
 "reps": {
