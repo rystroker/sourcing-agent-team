@@ -52,7 +52,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
+| Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | FAIL | 7 |
 
 ## One home per fact: Rough, arms, sheets
 
@@ -70,14 +71,20 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
 
-## Ledger views: every view's totals equal the Project Ledger's (D-067)
+## Coverage: every lead that passes the free gates has every check run, or a named reason (D-091)
 
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-21T20:14:25Z; the ledger is at 2026-12-21T22:43:24Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
+- Bridgeport Homes · ATLANTIS HOMEBUYERS LLC (MIN/A) (pi_raleigh:11517041): loan screen not run; owner: Builder Prioritization (Elementix)
+- SFA Caywood No 2 LLC · Caywood Park replat no 1 (pi:10022686): HubSpot read-back not run; owner: Radar release run
+- Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC · Shaw Ridge III (pi_raleigh:24075137): web / builder check not run; owner: web lookup worker
+- Keystone Custom Homes (Evans Coghill Homes) · Mayes Meadows Ph 2 (Sub-Infra/BMP) (pi:1674735): HubSpot read-back not run; owner: Radar release run
+- BP Acquisition Co LLC (Devin Solow) · 2600 Duke Homestead (pi_raleigh:24071085): site-owner check not run; owner: Builder Prioritization (Elementix parcel owner)
+- Plattner Custom Builders · Giordano (pi:1674966): HubSpot read-back not run; owner: Radar release run
+- BP Acquisition Co LLC (Devin Solow) · 2938 Ch Rd PL Revisions (pi_raleigh:24070961): site-owner check not run; owner: Builder Prioritization (Elementix parcel owner)
 
 ## Publish gate
 
 Baseline: /home/user/sourcing-agent-team/runs/2026-12-21/launch/build-checks.live.json.
 
-Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, views_agree, web, web_hold).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, coverage, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, views_agree, web, web_hold).
 
 - Nothing blocks the publish.

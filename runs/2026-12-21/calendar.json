@@ -15,7 +15,7 @@
 "holidays": {},
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
-"wins": "query_crm_data, Data refresh 2026-12-21 22:39 UTC (re-pulled; 18 / 7 / 5 rows; submitted +1: ScottCommunities_RanchoCabrilloPH1J_PHX 2026-12-21)",
+"wins": "query_crm_data, Data refresh 2026-12-21 23:35 UTC (re-pulled; 18 / 7 / 5 rows; unchanged from the 22:39 UTC pull)",
 "wins_pulled_at": "2026-12-21"
 },
 "reps": {

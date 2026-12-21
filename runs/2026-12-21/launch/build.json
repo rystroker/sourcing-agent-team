@@ -2,8 +2,8 @@
  "date": "2026-12-21",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "9289fe6073165340eadca211d6ff26026f4db76029c1750fa7887d39827e2db2",
-  "gtm-app.html": "0834772cf80437dacdb41aef33ec36df5329e22f87882e2bb7248eba395cb022"
+  "app.html": "d8c6f878b79e2825772d0d530dcea98111cd70184efac68288b3163e1122a5e9",
+  "gtm-app.html": "ec8c50bf0e25d6f3e9ec33732e7d24602c380855d8bc525094702cc24822280c"
  },
  "held": [
   {

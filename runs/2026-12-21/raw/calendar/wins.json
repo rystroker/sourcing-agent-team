@@ -1,7 +1,7 @@
 {
  "pulled_at": "2026-12-21",
  "window_start": "2026-12-07",
- "source": "query_crm_data, Data refresh 2026-12-21 22:39 UTC (re-pulled; 18 / 7 / 5 rows; submitted +1: ScottCommunities_RanchoCabrilloPH1J_PHX 2026-12-21)",
+ "source": "query_crm_data, Data refresh 2026-12-21 23:35 UTC (re-pulled; 18 / 7 / 5 rows; unchanged from the 22:39 UTC pull)",
  "engaged": [
   {
    "id": "20360324871",

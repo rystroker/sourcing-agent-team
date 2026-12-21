@@ -1,5 +1,5 @@
 # query: D5 WSTART=2026-10-19 WSTART=2026-10-26 [re-pulled 2026-12-21]
-# footer: none [2026-12-21 evening data refresh: re-run live, harvested by script]
+# footer: none [2026-12-21 18:35 ET data refresh: re-run live, harvested by script]
 week	owner	count
 2026-10-26	Ben Conte (404745642)	4
 2026-10-26	Michael Lipman (81820750)	3

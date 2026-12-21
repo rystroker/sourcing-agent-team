@@ -3,30 +3,49 @@
  "ran": true,
  "rows": 871,
  "states": {
-  "held": 834,
-  "waiting": 16,
-  "unrun": 3,
-  "ready": 18
+  "held": 818,
+  "ready": 32,
+  "waiting": 14,
+  "unrun": 7
  },
  "held": {
-  "homebuilder": 141,
+  "homebuilder": 99,
   "entity_named": 60,
-  "project": 48,
+  "project": 71,
+  "allocated": 15,
   "address": 37,
-  "timely": 536,
-  "allocated": 12
+  "timely": 536
  },
  "waiting": {
-  "homebuilder, theirs": 4,
-  "homebuilder": 7,
-  "theirs": 4,
-  "project, theirs": 1
+  "theirs": 11,
+  "project, theirs": 2,
+  "homebuilder": 1
  },
  "unrun_by_check": {
+  "loan screen": 1,
+  "HubSpot read-back": 3,
   "web / builder check": 1,
-  "HubSpot read-back": 2
+  "site-owner check": 2
  },
  "unrun": [
+  {
+   "id": "pi_raleigh:11517041",
+   "builder": "Bridgeport Homes",
+   "project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
+   "checks": [
+    "loan screen"
+   ],
+   "owner": "Builder Prioritization (Elementix)"
+  },
+  {
+   "id": "pi:10022686",
+   "builder": "SFA Caywood No 2 LLC",
+   "project": "Caywood Park replat no 1",
+   "checks": [
+    "HubSpot read-back"
+   ],
+   "owner": "Radar release run"
+  },
   {
    "id": "pi_raleigh:24075137",
    "builder": "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC",
@@ -46,6 +65,15 @@
    "owner": "Radar release run"
   },
   {
+   "id": "pi_raleigh:24071085",
+   "builder": "BP Acquisition Co LLC (Devin Solow)",
+   "project": "2600 Duke Homestead",
+   "checks": [
+    "site-owner check"
+   ],
+   "owner": "Builder Prioritization (Elementix parcel owner)"
+  },
+  {
    "id": "pi:1674966",
    "builder": "Plattner Custom Builders",
    "project": "Giordano",
@@ -53,6 +81,15 @@
     "HubSpot read-back"
    ],
    "owner": "Radar release run"
+  },
+  {
+   "id": "pi_raleigh:24070961",
+   "builder": "BP Acquisition Co LLC (Devin Solow)",
+   "project": "2938 Ch Rd PL Revisions",
+   "checks": [
+    "site-owner check"
+   ],
+   "owner": "Builder Prioritization (Elementix parcel owner)"
   }
  ],
  "load": {
@@ -63,5 +100,5 @@
   "no_row": [],
   "matched_by": "site code + builder + project name (market_id is not carried yet)"
  },
- "line": "COVERAGE 2026-12-21: 871 in = 18 ready + 834 held (reason) + 16 waiting (owner) + 3 with a check not run \u00b7 load of 2026-12-20: 36 records = 36 gated + 0 dropped with a label + 0 with no row"
+ "line": "COVERAGE 2026-12-21: 871 in = 32 ready + 818 held (reason) + 14 waiting (owner) + 7 with a check not run \u00b7 load of 2026-12-20: 36 records = 36 gated + 0 dropped with a label + 0 with no row"
 }

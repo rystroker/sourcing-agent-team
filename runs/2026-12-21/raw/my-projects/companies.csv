@@ -37,7 +37,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 31213872452,MMG Real Estate Advisors,404745642,salesqualifiedlead,2026-12-08,2026-03-12,2025-08-27,0,MMG Real Estate Advisors
 31374687509,Davis Homes,404745642,salesqualifiedlead,2025-09-15,2026-05-18,2026-05-18,2,Davis Homes
 31379989834,Flintrock Builders,81820750,opportunity,2025-09-15,2026-12-14,2026-12-11,2,Flintrock Builders
-31385767760,Scott Communities,404745642,opportunity,2025-09-10,,2026-12-18,0,Scott Communities
+31385767760,Scott Communities,404745642,opportunity,2025-09-10,,2026-12-18,1,Scott Communities
 31413599824,Oak and Willow Builders,404745642,opportunity,2025-09-15,2026-09-01,2025-09-22,2,Oak and Willow Builders
 31544989261,Setanta Development Capital,81820750,customer,2025-09-29,,2026-12-10,4,Setanta Development Capital
 31573496140,Itani Development,404745642,customer,2025-03-31,2025-08-27,2026-06-04,3,Itani Development

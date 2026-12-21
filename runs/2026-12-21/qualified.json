@@ -1391,7 +1391,7 @@
   {
    "gate": "Not financed",
    "in": 113,
-   "kept": 61,
+   "kept": 62,
    "stops": [
     {
      "result": "unknown",
@@ -1412,18 +1412,13 @@
      "result": "unknown",
      "why": "loan check loan intel",
      "n": 2
-    },
-    {
-     "result": "unknown",
-     "why": "loan check not checked",
-     "n": 1
     }
    ]
   },
   {
    "gate": "Truly theirs",
-   "in": 61,
-   "kept": 5,
+   "in": 62,
+   "kept": 6,
    "stops": [
     {
      "result": "unknown",
@@ -1554,8 +1549,8 @@
   },
   {
    "gate": "Reachable",
-   "in": 5,
-   "kept": 3,
+   "in": 6,
+   "kept": 4,
    "stops": [
     {
      "result": "unknown",
@@ -1566,6 +1561,45 @@
   }
  ],
  "qualified": [
+  {
+   "id": "pi_raleigh:11517041",
+   "builder": "Bridgeport Homes",
+   "builder_id": "Bbb060b67",
+   "project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
+   "county": "Harnett",
+   "metro": "Raleigh",
+   "lots": 5,
+   "source": "lead tab",
+   "stop": null,
+   "stop_result": "pass",
+   "stop_why": "qualified",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 36 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder · agrees with Keenan"
+    },
+    "project": {
+     "result": "pass",
+     "why": "5 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "pass",
+     "why": "parcel owner BRIDGEPORT HOMES LLC is the builder (registry)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
   {
    "id": "pi:10026167",
    "builder": "LEMA Properties LP",
@@ -1685,6 +1719,7 @@
   }
  ],
  "qualified_builders": [
+  "Bridgeport Homes",
   "LEMA Properties LP",
   "MX4 Real Estate & Investments Group / MX4 Construction",
   "SKYLINE HOME BUILDERS LLC"
@@ -2050,9 +2085,9 @@
    "metro": "Raleigh",
    "lots": 5,
    "source": "lead tab",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check not checked",
+   "stop": null,
+   "stop_result": "pass",
+   "stop_why": "qualified",
    "gates": {
     "timely": {
      "result": "pass",
@@ -2067,8 +2102,8 @@
      "why": "5 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not checked"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "pass",
@@ -4840,8 +4875,8 @@
      "why": "loan check unclear"
     },
     "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
+     "result": "pass",
+     "why": "parcel owner BP ACQUISITION CO LLC is the builder (registry)"
     },
     "reachable": {
      "result": "pass",
@@ -4996,8 +5031,8 @@
      "why": "loan check unclear"
     },
     "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
+     "result": "pass",
+     "why": "parcel owner BP CH RD AH LP is the builder (registry)"
     },
     "reachable": {
      "result": "pass",
