@@ -54,3 +54,5 @@ Update: 2026-12-21 ~13:45 ET data-refresh re-pull (requested, not committed). Gl
 Update: 2026-12-21 ~15:45 ET data-refresh step 3 (requested, not committed). All current queries re-run live and harvested by script; previous_run for deltas 2026-12-20. CB1 still rejected (callback_date/call_outcome absent).
 
 Update: 2026-12-21 ~17:40 ET data refresh (requested, not committed). Tails from 12-14 and globals/X re-run live, harvested by script from the subagent jsonl (parse results[].content after 'Dataset TSV:'). No new B1/B4 ids.
+
+Update: 2026-12-21 ~18:40 ET data-refresh step 3 (requested, not committed). Globals/X/C3/ARM-E/R full, tails from 12-14/17; harvested by scratchpad script (B1/B4 new-id check must compare the id column, index 2). No new B1/B4 ids. CB1 still rejected.
