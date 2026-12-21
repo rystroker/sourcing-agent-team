@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-21T05:05:35Z",
+  "fired_by": "Daily run 2026-12-20 (manual fire, rerun after main fixes)",
+  "key": "",
+  "kind": "daily",
+  "requested_at": "2026-12-21T04:55:43Z",
+  "result": "APPS NOT PUBLISHED: check_run publish gate: standards (94 ledger events written before 5528dae) and lead_door (59 NL- leads); main trunk",
+  "since": "2026-12-21T04:55:43Z",
+  "status": "blocked"
+}

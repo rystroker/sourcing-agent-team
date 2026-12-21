@@ -1,0 +1,59 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-21",
+ "due": [
+  {
+   "builder": "Hopper Communities",
+   "filing": "plan filed 2026-09-30 (82 days ago)",
+   "kind": "call",
+   "project": "Sam Newell PCO Concept Plan",
+   "step": "Day 5 follow-up call"
+  }
+ ],
+ "overdue": [
+  {
+   "builder": "NEW HOME INC LLC",
+   "filing": "plat recorded 2026-07-16 (158 days ago)",
+   "kind": "call",
+   "project": "Milton West",
+   "step": "Day 5 follow-up call, 9 business days late"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "filing": "plat recorded 2026-07-16 (158 days ago)",
+   "kind": "email",
+   "project": "Milton West",
+   "step": "Day 6 Email 2, 8 business days late"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "filing": "plat recorded 2026-07-16 (158 days ago)",
+   "kind": "call",
+   "project": "Milton West",
+   "step": "Day 8 follow-up call, 6 business days late"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "filing": "plat recorded 2026-07-16 (158 days ago)",
+   "kind": "email",
+   "project": "Milton West",
+   "step": "Day 10 Email 3, 4 business days late"
+  },
+  {
+   "builder": "TruForge Homes",
+   "filing": "plat recorded 2026-08-24 (119 days ago)",
+   "kind": "call",
+   "project": "Olympia & Wright at Wilkinson (141 Wilkinson Ct SE)",
+   "step": "Day 8 follow-up call, 3 business days late"
+  },
+  {
+   "builder": "TruForge Homes",
+   "filing": "plat recorded 2026-08-24 (119 days ago)",
+   "kind": "email",
+   "project": "Olympia & Wright at Wilkinson (141 Wilkinson Ct SE)",
+   "step": "Day 10 Email 3, 1 business day late"
+  }
+ ],
+ "sample": false
+}

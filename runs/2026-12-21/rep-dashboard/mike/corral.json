@@ -1,0 +1,41 @@
+{
+ "placeholder": true,
+ "rows": [
+  {
+   "builder": "Newmark Homes",
+   "lastReplyOrMeeting": "2025-07-17",
+   "lifecycle": "2 Sales Ready",
+   "project": "Sienna",
+   "why": "subdivided filed 2026-05-20 (192d), 30 lots, building homes; 5 Call List project(s) in window; 2 Sales Ready, last reply/meeting 2025-07-17 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Baker Residential",
+   "lastReplyOrMeeting": "2026-02-27",
+   "lifecycle": "3 Working",
+   "project": "Parc At Bradley Farm",
+   "why": "subdivided filed not on record (undated) (Noned), 25 lots, lots planned or platted, no homes started; 1 Call List project(s) in window; 3 Working, last reply/meeting 2026-02-27 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Sitterle Homes",
+   "lastReplyOrMeeting": "2025-08-26",
+   "lifecycle": "5 Pipeline",
+   "project": "Cottages At Parmer Ranch Condo",
+   "why": "subdivided filed 2025-03-13 (625d), 56 lots, building homes; 1 Call List project(s) in window; 5 Pipeline, last reply/meeting 2025-08-26; lost a deal before (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Stylecraft",
+   "lastReplyOrMeeting": "2025-07-31",
+   "lifecycle": "3 Working",
+   "project": "Rancho San Gabriel",
+   "why": "subdivided filed 2025-12-11 (352d), 71 lots, lots planned or platted, no homes started; no project meets the Call List rules (broad only); 3 Working, last reply/meeting 2025-07-31 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  },
+  {
+   "builder": "Jones Homes Usa",
+   "lastReplyOrMeeting": "2025-07-10",
+   "lifecycle": "2 Sales Ready",
+   "project": "Heritage At Marvin",
+   "why": "subdivided filed 2024-11-02 (756d), 58 lots, building homes; no project meets the Call List rules (broad only); 2 Sales Ready, last reply/meeting 2025-07-10 (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)"
+  }
+ ],
+ "sample": false
+}

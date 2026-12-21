@@ -1,0 +1,167 @@
+{
+"date": "2026-12-21",
+"days": [
+"2026-12-07",
+"2026-12-08",
+"2026-12-09",
+"2026-12-10",
+"2026-12-11",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18"
+],
+"holidays": {},
+"source": {
+"effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
+"wins": "",
+"wins_pulled_at": "2026-12-21"
+},
+"reps": {
+"ben": {
+"2026-12-07": {
+"calls": 4,
+"emails": 3,
+"replies": 4,
+"meetings": 0,
+"wins": []
+},
+"2026-12-08": {
+"calls": 0,
+"emails": 1,
+"replies": 1,
+"meetings": 3,
+"wins": []
+},
+"2026-12-09": {
+"calls": 0,
+"emails": 1,
+"replies": 0,
+"meetings": 1,
+"wins": []
+},
+"2026-12-10": {
+"calls": 6,
+"emails": 13,
+"replies": 1,
+"meetings": 1,
+"wins": []
+},
+"2026-12-11": {
+"calls": 1,
+"emails": 0,
+"replies": 1,
+"meetings": 1,
+"wins": []
+},
+"2026-12-14": {
+"calls": 0,
+"emails": 3,
+"replies": 6,
+"meetings": 2,
+"wins": []
+},
+"2026-12-15": {
+"calls": 11,
+"emails": 12,
+"replies": 6,
+"meetings": 3,
+"wins": []
+},
+"2026-12-16": {
+"calls": 5,
+"emails": 6,
+"replies": 2,
+"meetings": 0,
+"wins": []
+},
+"2026-12-17": {
+"calls": 2,
+"emails": 2,
+"replies": 4,
+"meetings": 0,
+"wins": []
+},
+"2026-12-18": {
+"calls": 0,
+"emails": 1,
+"replies": 22,
+"meetings": 4,
+"wins": []
+}
+},
+"mike": {
+"2026-12-07": {
+"calls": 0,
+"emails": 5,
+"replies": 0,
+"meetings": 1,
+"wins": []
+},
+"2026-12-08": {
+"calls": 0,
+"emails": 18,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-12-09": {
+"calls": 2,
+"emails": 3,
+"replies": 1,
+"meetings": 0,
+"wins": []
+},
+"2026-12-10": {
+"calls": 1,
+"emails": 4,
+"replies": 0,
+"meetings": 2,
+"wins": []
+},
+"2026-12-11": {
+"calls": 0,
+"emails": 1,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-12-14": {
+"calls": 5,
+"emails": 9,
+"replies": 1,
+"meetings": 0,
+"wins": []
+},
+"2026-12-15": {
+"calls": 1,
+"emails": 6,
+"replies": 1,
+"meetings": 0,
+"wins": []
+},
+"2026-12-16": {
+"calls": 1,
+"emails": 10,
+"replies": 2,
+"meetings": 0,
+"wins": []
+},
+"2026-12-17": {
+"calls": 0,
+"emails": 7,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-12-18": {
+"calls": 0,
+"emails": 2,
+"replies": 1,
+"meetings": 0,
+"wins": []
+}
+}
+}
+}

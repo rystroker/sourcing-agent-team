@@ -1,0 +1,9 @@
+{"date": "2026-12-21", "entries": [
+ {"agent": "builder-prioritization (Sonnet)", "step": "Call List, ranking, leads", "tokens": 64415, "how_measured": "subagent notification"},
+ {"agent": "scoreboard (Sonnet)", "step": "Scoreboard + calendar", "tokens": 129456, "how_measured": "subagent notification"},
+ {"agent": "builder-prioritization (Sonnet)", "step": "held research, 4 projects", "tokens": 90104, "how_measured": "subagent notification"},
+ {"agent": "pull worker (Haiku)", "step": "rough-activity pull, 4 queries", "tokens": 100314, "how_measured": "subagent notification"},
+ {"agent": "pull worker (Haiku)", "step": "lead-hubspot, history, board, my-projects, engagement-rate, scoreboard-deals, 21 queries", "tokens": 251022, "how_measured": "subagent notification"},
+ {"agent": "pull worker (Haiku)", "step": "board owners + my-projects deals, 3 queries", "tokens": 110188, "how_measured": "subagent notification"}
+], "notes": ["Strategist's own tokens: session meter (scripts/session_usage.py)."],
+ "decisions": ["builder-prioritization: Decisions: 8 made (8 cached), 0 auto, 8 escalated, 0 shadow, 0 dry-run, 4300 Jev input tokens"]}

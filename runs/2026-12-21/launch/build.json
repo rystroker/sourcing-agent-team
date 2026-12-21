@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-21",
+ "built_by": "scripts/make_app.py",
+ "outputs": {
+  "app.html": "805b140cb153d0796c5cf481c9a7dcb66ddce56caf192ea76eb1e117368613dc",
+  "gtm-app.html": "7aafac5a3852b77a1da7e47373f1ce9d8c51aaccb9289eca12528a75ee89880f"
+ },
+ "held": [
+  {
+   "id": "health:elementix",
+   "what": "Elementix: Run the 19 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+  }
+ ]
+}

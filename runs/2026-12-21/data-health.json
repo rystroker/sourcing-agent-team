@@ -1,0 +1,187 @@
+{
+ "date": "2026-12-21",
+ "built_at": "2026-12-21T10:43:45Z",
+ "built_on_et": "2026-12-21",
+ "sources": {
+  "hubspot": {
+   "status": "ok",
+   "at": "2026-12-21T10:38:56Z",
+   "max_age_hours": 2,
+   "headline": "Last refresh 5:38 AM ET",
+   "detail": [
+    "Allocation and Call Sheets: pulled 5:42 AM ET",
+    "Scoreboard: pulled 5:38 AM ET",
+    "My Projects: pulled 5:42 AM ET",
+    "Scoreboard calendar: pulled today",
+    "Call Sheets history: pulled today",
+    "Engagement rate: pulled today",
+    "Call Sheets also check a few fields live every 2 minutes while open; engagements, slots and the Loop come from the pulls above.",
+    "Fix: one full HubSpot refresh (every pull, owners and activity): scripts/pull_queue.py --plan --refresh, then the Scoreboard."
+   ],
+   "label": "HubSpot",
+   "kind": "refresh",
+   "owner": "Claude's morning run",
+   "affects": [
+    "call-sheets",
+    "scoreboard",
+    "allocation"
+   ],
+   "affects_text": "Call Sheets, Scoreboard, contacts on Allocation",
+   "fix": ""
+  },
+  "sheet": {
+   "status": "ok",
+   "headline": "Since yesterday: 0 new projects, 0 projects newly dated, 0 new leads",
+   "detail": [
+    "Pulled today (2026-12-21).",
+    "Since the last pull (2026-12-20): 0 new projects, 0 projects newly dated, 0 new leads.",
+    "Keenan last edited the sheet Dec 18, 2:14 PM ET."
+   ],
+   "last_edit": "2026-12-18T19:14:19Z",
+   "label": "Keenan's sheet",
+   "kind": "source",
+   "owner": "Keenan",
+   "affects": [
+    "allocation",
+    "flow"
+   ],
+   "affects_text": "Allocation, Flow",
+   "fix": ""
+  },
+  "filings": {
+   "status": "warn",
+   "headline": "Newest plat 13 weeks old",
+   "detail": [
+    "Newest plat recorded: Sep 17, 2026 (13 weeks ago)",
+    "Newest plat in review: Nov 13, 2026",
+    "Newest plan filed: Nov 11, 2026",
+    "Newest lead added: not on record",
+    "No new plat on Keenan's sheet in over 60 days: Brazoria (Houston) (none since 1982), Fort Bend (Houston) (last Nov 2024), Rowan (Charlotte) (last Feb 2025), Gaston (Charlotte) (last May 2025), Williamson (Austin) (last Jul 2025), Forsyth (Atlanta) (last Nov 2025), Galveston (Houston) (last Nov 2025), Iredell (Charlotte) (last Dec 2025) and more."
+   ],
+   "newest": {
+    "plat": "2026-09-17",
+    "review": "2026-11-13",
+    "plan": "2026-11-11",
+    "lead": null
+   },
+   "future_dated": 0,
+   "lagging_counties": [
+    "Brazoria (Houston)",
+    "Fort Bend (Houston)",
+    "Rowan (Charlotte)",
+    "Gaston (Charlotte)",
+    "Williamson (Austin)",
+    "Forsyth (Atlanta)",
+    "Galveston (Houston)",
+    "Iredell (Charlotte)",
+    "Montgomery (Houston)",
+    "Johnston (Raleigh)",
+    "Mecklenburg (Charlotte)",
+    "Harnett (Raleigh)",
+    "Wake (Raleigh)",
+    "Cabarrus (Charlotte)",
+    "Chatham (Raleigh)",
+    "Harris (Houston)"
+   ],
+   "label": "County filings",
+   "kind": "source",
+   "owner": "Keenan",
+   "affects": [
+    "allocation",
+    "flow"
+   ],
+   "affects_text": "which builders can reach the call window (Allocation, Flow)",
+   "fix": "Ask Keenan to load the latest plat index for the counties listed."
+  },
+  "elementix": {
+   "status": "warn",
+   "n_due": 19,
+   "n_blocking": 0,
+   "headline": "19 checks due",
+   "detail": [
+    "6 are in Wake County, which has no mortgage data on record.",
+    "Checks dated Dec 7 to Dec 17.",
+    "Due: Adeo Homes \u00b7 last checked 2026-12-10: re-check after 7 days",
+    "Due: TL Hardin Group \u00b7 last checked 2026-12-14: re-check after 7 days",
+    "Due: Gracepoint Homes \u00b7 last checked 2026-12-14: re-check after 7 days",
+    "Due: Risewell Homes \u00b7 last checked 2026-12-09: re-check after 7 days",
+    "Due: Giddens Homes \u00b7 last checked 2026-12-09: re-check after 7 days",
+    "Due: Evans Coghill Homes \u00b7 last checked 2026-12-14: re-check after 7 days"
+   ],
+   "oldest": "2026-12-07",
+   "label": "Elementix",
+   "kind": "refresh",
+   "owner": "Claude: the morning run, and any thread that rebuilds before it publishes",
+   "affects": [
+    "allocation"
+   ],
+   "affects_text": "loan checks on Allocation",
+   "fix": "Run the 19 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+  }
+ },
+ "history": [
+  {
+   "date": "2026-12-14",
+   "status": {
+    "hubspot": "warn",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "ok"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "status": {
+    "hubspot": "ok",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "warn"
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "status": {
+    "hubspot": "ok",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "warn"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "status": {
+    "hubspot": "ok",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "warn"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "status": {
+    "hubspot": "ok",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "warn"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "status": {
+    "hubspot": "ok",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "warn"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "status": {
+    "hubspot": "ok",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "warn"
+   }
+  }
+ ]
+}

@@ -40,3 +40,5 @@ Update: 2026-12-17 ~15:41 ET data-refresh re-pull (requested, not committed). Ag
 Update: 2026-12-18 ~13:45 ET data-refresh step 3 re-pull (requested, not committed). Globals in full, tails from 12-14, ARM (63 ids) in full, B1/B4 footers, engagement RWh/MWf/EM. Changes: Ben E2 12-18 6 to 9, E3 wk 12-14 50 to 52, M1 12-18 Completed 1. Pre-window B2/B3/B5/V2/V5 not re-pulled.
 
 Update: 2026-12-18 ~16:53 ET data-refresh re-pull (requested, not committed). Globals, X1-X7, G2d, tails from 12-14 re-pulled live; ARM-R re-pulled (19 of 19). Changes: Ben E1 12-18 0 to 1, E2 12-18 12 to 14, E3 wk 12-14 56 to 58, K1 +Scott Communities 12-18 (not new, first touch 12-01). Future-dated meetings (12-22+) ignored in M1 files.
+
+Update: last run **2026-12-21** (Monday, unattended cloud run; previous 2026-12-20). WSTART moved to 2026-10-26, CSTART 2026-12-14. cp -r 12-20 raw, tails from 12-16 unchanged, D5/D6/G2 re-pulled with new WSTART. Calendar wins.json built (17 engaged, 6 submitted, 5 capital review). Overdue-touch section left to the Strategist (instructed).

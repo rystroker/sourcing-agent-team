@@ -1,0 +1,10 @@
+{
+  "finished_at": "2026-12-18T15:55:00Z",
+  "fired_by": "main trunk: Ryan 'merge and refresh everything that is waiting a refresh except for the all leads tab design thread'",
+  "key": "",
+  "kind": "merge",
+  "requested_at": "2026-12-18T15:48:00Z",
+  "result": "main 10f8c103: switch-counts, held-triage (D-076), lead-contact-link, tab-band",
+  "since": "2026-12-18T15:48:00Z",
+  "status": "done"
+}

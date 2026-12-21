@@ -1,0 +1,3 @@
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-11-28' AND hs_timestamp < '2026-11-30' GROUP BY COMPANY.hs_object_id, hubspot_owner_id
+# footer: none
+# empty

@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-09T13:27:58.486Z",
+  "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+  "done_at": "2026-12-09T15:39:12Z",
+  "group": "Release",
+  "group_by": "Release",
+  "ids": [
+    "pi_raleigh:10639132",
+    "pi:10025658",
+    "pi_raleigh:508137",
+    "pi_raleigh:484350",
+    "pi_raleigh:1408175",
+    "pi_raleigh:1408173",
+    "pi:10083168",
+    "pi_raleigh:6699335",
+    "pi_raleigh:484236",
+    "pi_raleigh:11271190"
+  ],
+  "kind": "release",
+  "result": "10 to Allocation (all loan checks CLEAR; contacts from Elementix, 6 credits used; Aisla contact unverified)",
+  "status": "done"
+}
