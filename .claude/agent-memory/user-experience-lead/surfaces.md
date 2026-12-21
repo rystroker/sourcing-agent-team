@@ -125,3 +125,6 @@ Rendered the Day Sheet at 1440x900 and looked: list beside detail, next action d
 
 ## Gate check 2026-12-15: Builder Coverage Guide (docs/manual), updated to Reps v196 / GTM v144 (self-check only; independent review owed)
 Changed: 10 stale items, 5 images retaken (blurred, pins re-placed), no claude.ai links. Flags: live Reps app tooltip still says "full update every hour at :17" (hourly Publisher retired, D-014); Scoreboard "Cadence: 6 touches in 15 business days" vs CLAUDE.md 7 in 10.
+
+## Gate check 2026-12-21: "Confirm they build homes" (call-sheet card, brief, Signal Radar Web column; D-101) (self-check only; independent review owed)
+Draft, not yet reviewed. Unflagged cards' data unchanged (scratch build). Open: load_approved.py and the board's web hold still stop "no website" leads at release; Signal Explorer's Web column unchanged.

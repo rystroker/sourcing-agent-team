@@ -202,6 +202,9 @@ def headline(c):
     if h2 and not hide:
         lines.append(h2)
     lines.append(f"Topic: {c.get('ask') or NOR}")
+    b = c.get("build_check")
+    if b:   # the card's own words (callsheet_shared.build_check), first under the title
+        lines.insert(1, " ".join(x for x in ("**Confirm they build homes.**", b["missing"], b["records"]) if x))
     return [l for l in lines if l] + why_now(c)
 
 

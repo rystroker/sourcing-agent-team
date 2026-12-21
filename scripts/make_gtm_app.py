@@ -168,6 +168,8 @@ ckWarn=(tt,pre="Unclear")=>`<span class="tg-ck warn" role="img" tabindex="0" ari
 ckNo=(tt)=>`<span class="tg-ck no" title="${e(tt)}"><span class="k-sr">Not run: ${e(tt)}</span></span>`;
 const isPlat=r=>/^plat/i.test(r.window||"")||/^plat/i.test(r.stage||"");
 function webCk(r){const w=r.wg||["wait","",""],why=WSRC[w[1]]||w[1]||"";
+/* Ryan, 2026-12-21: passed without proof they build homes: a yield sign, never the clean check mark */
+if(r.bf)return ckWarn("Homebuilder not confirmed ("+r.bf.missing+"). "+r.bf.evidence.charAt(0).toUpperCase()+r.bf.evidence.slice(1)+". "+(w[0]==="hold"&&!OV[r.id]?"Release still holds it until you press Release anyway.":"Passes this check so a rep can confirm."),"Check");
 if(!String(r.builder||"").trim())return ckNo("No builder name on Keenan's sheet: nothing to look up");
 if(w[0]==="pass")return ckOk("Passed: "+why);
 if(w[0]==="hold")return ckBad("Needs review: "+String(why).replace(/^web lookup: /,"")+(OV[r.id]?" · Released anyway by you":""));
@@ -442,7 +444,10 @@ def triage_section(date):
     SEX = explorer_radar_rows(t, date)
     import facts as F   # Ryan, 2026-12-10: no website (freemail only) sorts last inside each group, flagged NO WEBSITE; never a gate
     _wl = F.web_lookups()
+    _bf = F.builder_flags(date)
     for r in t["rows"]:
+        if F.bkey(r.get("builder", "")) in _bf:
+            r["bf"] = _bf[F.bkey(r.get("builder", ""))]
         r["web"] = F.web_presence(r.get("builder", ""), r.get("hubspot_id") or None, date)[0]
         # Ryan, 2026-12-14: "we need to show that check in a column on the signal radar" (web presence, before the loan check)
         r["wg"] = list(F.web_gate(r.get("builder", ""), r.get("hubspot_id") or None, date, _wl))

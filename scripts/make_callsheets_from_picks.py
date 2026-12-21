@@ -406,6 +406,7 @@ def lead_card(n, slot_project):
 
 MISSING = []
 arms = []
+BUILD_FLAGS = WR.F.builder_flags(RUN_DATE.isoformat())   # passed without proof they build homes (runs/<date>/gates.json)
 # Ryan 2026-12-04: the list is "who to call next" by loop status (most overdue first), with a Rough summary and My Projects
 # above the builder detail. One home for those numbers: scripts/rough_kpi.py (the Scoreboard reads the same helper).
 _spk = importlib.util.spec_from_file_location("rough_kpi", os.path.join(ROOT, "scripts", "rough_kpi.py"))
@@ -591,6 +592,9 @@ for rep, hand in HANDS.items():
             t = re.sub(r"\byou are\b", _f + " is", t or "")
             t = re.sub(r"\b[Yy]our\b", _f + "'s", t)
             return re.sub(r"\b[Yy]ou\b", _f, t)
+        _bf = BUILD_FLAGS.get(WR.F.bkey(n))
+        if _bf:   # the key exists only on a flagged card: every other card is unchanged
+            c["build_check"] = CSS_.build_check(_bf)
         sc = copy.deepcopy(c)
         sc["note"], sc["heads"] = named(_pre["note"]), named(_pre["heads"])
         for k in ("spoke", "attempt"):
