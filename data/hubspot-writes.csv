@@ -165,3 +165,13 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-21T15:21:58Z,AO-B6e2d3767-S-48121-02620,First Texas Homes,intent,25816061981,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
 2026-12-21T15:21:59Z,AO-B6e2d3767-S-48085-04278,First Texas Homes,intent,25816061981,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
 2026-12-21T15:21:59Z,AO-B6e2d3767-S-48085-04246,First Texas Homes,intent,25816061981,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
+2026-12-21T15:22:40Z,AO-Bb3db7a5f-NL-32216ABF,MTY Builders,created,19797255012,81914355716,,,create_lead,,616196484025
+2026-12-21T15:22:40Z,AO-Bc5c34399-S-13015-00006,KM Homes,created,29263974914,260954912374,,,create_lead,,616196479744
+2026-12-21T15:22:40Z,AO-B6e2d3767-S-48121-02620,First Texas Homes,created,25816061981,77620037546,,,create_lead,,616195703911
+2026-12-21T15:22:40Z,AO-B6e2d3767-S-48085-04278,First Texas Homes,created,25816061981,77620037546,,,create_lead,,616196482978
+2026-12-21T15:22:41Z,AO-B6e2d3767-S-48085-04246,First Texas Homes,created,25816061981,77620037546,,,create_lead,,616196485513
+2026-12-21T15:22:59Z,AO-Bb3db7a5f-NL-32216ABF,MTY Builders,verified,19797255012,81914355716,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196484025
+2026-12-21T15:22:59Z,AO-Bc5c34399-S-13015-00006,KM Homes,verified,29263974914,260954912374,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196479744
+2026-12-21T15:22:59Z,AO-B6e2d3767-S-48121-02620,First Texas Homes,verified,25816061981,77620037546,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616195703911
+2026-12-21T15:22:59Z,AO-B6e2d3767-S-48085-04278,First Texas Homes,verified,25816061981,77620037546,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196482978
+2026-12-21T15:22:59Z,AO-B6e2d3767-S-48085-04246,First Texas Homes,verified,25816061981,77620037546,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196485513
