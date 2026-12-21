@@ -379,10 +379,10 @@ def time_chart(x, area):
     no_data = area.get("county") in NO_PERMIT_DATA and "hp" not in fix
     if not d:
         # Ryan, 2026-12-20 ("c ... make sure the rep is aware of relevant detail"): Lots bought, no plat date
-        import facts as _F
-        lb = _F.lots_bought(x.get("site_code", ""), b, x.get("project", ""), TODAY)
+        import facts as _FX
+        lb = _FX.lots_bought(x.get("site_code", ""), b, x.get("project", ""), TODAY)
         if lb:
-            return (_verdict(_F.RULES["intake"]["gate_engine"]["lots_bought_no_plat"]["label"],
+            return (_verdict(_FX.RULES["intake"]["gate_engine"]["lots_bought_no_plat"]["label"],
                              f"{b} bought lots here {_fmt(lb[0])} ({lb[1]}, county record). No plat date and no home permit are on record. "
                              "Confirm the lots are finished, then ask how the homes will be funded.")
                     + '<p class="tcnote">No exact plat date on record, so there is no time chart for this project.</p>')
