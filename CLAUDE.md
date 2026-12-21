@@ -328,6 +328,7 @@ Each agent flags these in its output until filled. Use the default meanwhile.
 | Confirm Capital Review stage dates are real before the count is a target | Gavin | — |
 | Lead data effort (Master Leads / Market Data tables, Keenan's scraper feed into `data/market-data/market.csv`), incl. whether Keenan's phones and emails stay in the repo (Ryan, 2026-12-18: "add that decision to be made by Matt, Keenan and Trevor as they build this. I am handing the lead data effort to them"; then "confirm and merge tonight") | Matt, Keenan, Trevor | kept in the repo (D-083) until they decide otherwise; no Keenan workbook reads (D-082) |
 | Engagement check answers (Ryan, 2026-12-07, "A") live in the shared app db `engage_checks` until Keenan's closed-loop capture ships | Keenan | interim; field spec in `research/stage-timing/build-plan.md` |
+| Homebuilder evidence: do county deeds decide the homebuilder gate when no website is found, and is a site owned by someone else held? (Ryan, 2026-12-21: "That's a decision for Trevor and Keenan") | Trevor, Keenan | no change: leads waiting on homebuilder or theirs stay waiting; evidence in `research/d091-check-coverage/homebuilder-evidence-handoff.md` |
 
 ## Models, cost and typed decisions
 
