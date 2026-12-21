@@ -466,6 +466,12 @@ def ranked_lead(r):
          "not_financed": ({"result": "pass", "why": "loan screen: no site-tied loan"} if ls == "yes" else
                           {"result": "unknown", "why": "loan screen not run" if ls in ("", "no") else f"loan screen: {ls}"}),
          "theirs": {"result": "pass", "why": "registry not-theirs applied upstream"}}
+    # The Data refresh does not rebuild the Call List (morning only), so a row screened after the morning build still reads
+    # "not run" in call-list.csv. Read the day's loan screen record itself, as the Projects & land rows do (2026-12-21).
+    if ls in ("", "no") and RUN_DATE["d"]:
+        lg = pl_loan_gate(r, pl_loan_screens(RUN_DATE["d"]).get(f"{(r.get('site_code') or '').strip()}|{r['builder'].strip()}"))
+        if lg:
+            g["not_financed"] = lg
     return {"id": f"cl:{r.get('site_code', '')}|{r['builder']}", "builder": r["builder"], "project": r.get("project", ""),
             "gates": g, "origin": "ranked", "site_code": r.get("site_code", ""), "metro": r.get("metro") or r.get("market", ""),
             "lots": lots, "stage": r.get("stage", ""), "company_hint": (r.get("hubspot_company_id") or "").strip(), "rank": r.get("rank", "")}
@@ -836,6 +842,8 @@ def self_test():
     assert evaluate(P(builder=""), C(contact="phone"))[1] == "held: entity_named", "gate 0: nobody named = held"
     assert location("12 Oak St", "", "") == ("street", "12 Oak St") and location("", "35.1", "-80.2")[0] == "coords"
     assert location("no house number", "", "")[0] == "none" and location("no address on record", "", "")[0] == "none"
+    assert pl_loan_gate({"county": "Collin"}, {"decision": "keep", "status_code": "CLEAR"})["result"] == "pass" and pl_loan_gate({"county": "Collin"}, None) is None, \
+        "a call-list row screened after the morning build reads the loan screen record (2026-12-21)"
     assert best_location(None, None, ("", "35.1", "-80.1"))[0] == "coords" and best_location(None, None, ("12 Oak St, Cary, NC 27511", "", ""))[0] == "street", \
         "a row with no site code is located by its own address or lat/long (audit 2026-12-21)"
     assert location("Mason RD, Richmond (no house number)", "", "")[0] == "nohouse" and location("near 221 Bishop Blvd", "", "")[0] == "nohouse"
