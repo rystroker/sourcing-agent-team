@@ -587,6 +587,13 @@ def builder_flags(date, root=None):
     what's missing"). One home for the rep card, the brief and the Radar: read from runs/<date>/gates.json, nothing
     recomputed. missing: "no website found" | "builder not confirmed"; evidence: what the records show."""
     p = os.path.join(root or ROOT, "runs", date, "gates.json")
+    if not os.path.exists(p):
+        # the morning's load step runs before today's gate run: read the newest earlier gate run, so a builder the
+        # flagged pass let through yesterday is not held again for its missing website (2026-12-22: 12 approved leads
+        # lost their HubSpot read-back this way and fell from the Pool to "Needs HubSpot")
+        import glob as _g
+        ps = sorted(q for q in _g.glob(os.path.join(root or ROOT, "runs", "*", "gates.json")) if q.split(os.sep)[-2] < date)
+        p = ps[-1] if ps else p
     out = {}
     if os.path.exists(p):
         for r in json.load(open(p, encoding="utf-8")).get("rows", []):
