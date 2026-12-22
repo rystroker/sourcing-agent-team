@@ -60,6 +60,9 @@ TRIAGE_CSS = """
 #triage .tg-tog{all:unset;cursor:pointer;color:var(--k-action);font-size:12px;font-weight:600}
 #triage .tg-ci{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:var(--k-text-2);opacity:.7}#triage .tg-ci.on{color:var(--k-ok);opacity:1}#triage .tg-ci b{font-size:12px}#triage .tg-cis{display:inline-flex;gap:2px;margin:0 6px 0 0;align-items:center;vertical-align:middle}#triage .tg-cc{background:var(--k-surface-2)}#triage .tg-ck{display:inline-block;min-width:18px;font-weight:700;font-size:16px;text-align:center}#triage{--tg-pass:#067647;--tg-warn:#FDB022;--tg-warn-ink:#B54708}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #triage{--tg-pass:#75E0A7;--tg-warn-ink:#FDB022}}:root[data-theme="dark"] #triage{--tg-pass:#75E0A7;--tg-warn-ink:#FDB022}#triage .tg-ck.ok{color:var(--tg-pass)}#triage .tg-1row>td.tg-co{white-space:normal;min-width:160px}#triage .tg-co>div{flex-wrap:wrap!important}#triage .tg-ck.bad{color:var(--k-bad)}#triage .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#triage .tg-cil{display:inline;font-size:12px;color:var(--k-muted,inherit);margin:0 4px}#triage details.k-cn summary{cursor:pointer}
 #triage .tg-flow{font:500 13px var(--k-f-body,Inter);margin-left:12px;white-space:nowrap}
+#triage .tg-cov{position:relative;margin-left:auto;min-width:0;max-width:100%}#triage .tg-covc{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px;border:1px solid var(--k-border);border-radius:var(--k-r-pill);font:600 12.5px var(--k-f-body);color:var(--k-text);background:var(--k-surface);list-style:none}#triage summary.tg-covc{cursor:pointer}#triage summary.tg-covc::-webkit-details-marker{display:none}#triage .tg-covc svg{flex:none}#triage .tg-covc.ok{color:var(--tg-pass);border-color:var(--tg-pass)}#triage .tg-covc.warn{border-color:var(--tg-warn);background:color-mix(in srgb,var(--tg-warn) 18%,var(--k-surface))}#triage .tg-covt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(70vw,640px)}#triage .tg-covc small{color:var(--k-action);font-weight:600}
+#triage .tg-covp{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:max-content;max-width:min(92vw,900px);max-height:60vh;overflow:auto;background:var(--k-surface);border:1px solid var(--k-border-2);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px 14px;font-size:12.5px;text-align:left}#triage .tg-covp p{margin:0 0 6px;font-weight:600}#triage .tg-covp table{border-collapse:collapse}#triage .tg-covp th,#triage .tg-covp td{text-align:left;font-size:12.5px;line-height:17px;padding:4px 14px 4px 0;border-bottom:1px solid var(--k-border);vertical-align:top}
+@media(max-width:700px){#triage .tg-cov{margin-left:0}#triage .tg-covp{position:static;width:auto;max-width:100%;margin-top:6px}#triage .tg-covp thead{display:none}#triage .tg-covp table,#triage .tg-covp tbody,#triage .tg-covp tr,#triage .tg-covp td{display:block}#triage .tg-covp tr{border-bottom:1px solid var(--k-border);padding:5px 0}#triage .tg-covp td{border:0;padding:0}#triage .tg-covp td:first-child{font-weight:600}}
 #triage .tg-msg{font-size:12.5px;color:var(--k-text-2);margin:8px 0 0}
 #triage tr.tg-done td{opacity:.55}
 #triage tr.tg-gh td{background:var(--k-surface-2);border-top:2px solid var(--k-border)}
@@ -167,7 +170,12 @@ ckBad=(tt)=>`<span class="tg-ck bad" role="img" tabindex="0" aria-label="Failed:
 ckWarn=(tt,pre="Unclear")=>`<span class="tg-ck warn" role="img" tabindex="0" aria-label="${pre}: ${e(tt)}" title="${e(tt)}"><svg viewBox="0 0 20 18" width="18" height="16" aria-hidden="true"><path d="M1.5 1.5h17L10 16.5z" fill="var(--tg-warn)" stroke="var(--tg-warn-ink)" stroke-width="1.5" stroke-linejoin="round"/></svg></span>`,
 ckNo=(tt)=>`<span class="tg-ck no" title="${e(tt)}"><span class="k-sr">Not run: ${e(tt)}</span></span>`;
 const isPlat=r=>/^plat/i.test(r.window||"")||/^plat/i.test(r.stage||"");
-function webCk(r){const w=r.wg||["wait","",""],why=WSRC[w[1]]||w[1]||"";
+/* UX Lead, 2026-12-22 (D-091; Ryan: status "via check marks, yield signs"): a check that never ran shows the yield sign in its
+   own column (HubSpot read-back and any check with no column: in Your call), so it never looks like a pass */
+const UNC={web:/web/i,loan:/loan screen/i,contact:/contact/i};
+function unrun(r,col){const h=(r.unrun||[]).filter(([c])=>col==="call"?!Object.values(UNC).some(x=>x.test(c)):UNC[col].test(c));
+return h.length?ckWarn(h.map(([c,o])=>c.charAt(0).toUpperCase()+c.slice(1)+" not run yet · owner: "+o).join("; "),"Not run"):""}
+function webCk(r){if(unrun(r,"web"))return unrun(r,"web");const w=r.wg||["wait","",""],why=WSRC[w[1]]||w[1]||"";
 /* Ryan, 2026-12-21: passed without proof they build homes: a yield sign, never the clean check mark */
 if(r.bf)return ckWarn("Homebuilder not confirmed ("+r.bf.missing+"). "+r.bf.evidence.charAt(0).toUpperCase()+r.bf.evidence.slice(1)+". "+(w[0]==="hold"&&!OV[r.id]?"Release still holds it until you press Release anyway.":"Passes this check so a rep can confirm."),"Check");
 if(!String(r.builder||"").trim())return ckNo("No builder name on Keenan's sheet: nothing to look up");
@@ -178,20 +186,21 @@ return ckNo("Not checked yet")}
 /* Loan: CLEAR, ENTITY MATCH and LOAN INTEL pass (they release the lead today); LOAN IN PLACE fails (it holds the lead).
    UNCLEAR shows a yellow yield sign (Ryan, 2026-12-14: "Yellow Yield Sign"); approved, it releases to the Pool's Priority UNCLEAR group (load_approved.py).
    NO ADDRESS and NO DATA are not a result: blank here, the reason in Other */
-function loanCk(r){const l=loanOf(r),d=r.loan_detail||r.loan_note||"";
+function loanCk(r){if(unrun(r,"loan"))return unrun(r,"loan");const l=loanOf(r),d=r.loan_detail||r.loan_note||"";
 if(/^(CLEAR|ENTITY|LOAN INTEL)/i.test(l))return ckOk(l+(d?" · "+d:""));
 if(/UNCLEAR|UNSURE/i.test(l))return ckWarn(l+(d?" · "+d:""));
 if(/LOAN IN PLACE|DROP/i.test(l))return ckBad(l+(d?" · "+d:""));
 return ckNo(l==="Requested"?"Loan check requested":/NO DATA/i.test(l)?"No county mortgage data":/address/i.test(l)?"No address to check":"Not run yet; runs at Release")}
 /* Contact: passed = a phone or email on record (icons show which); failed = the lookup ran and found none */
-const conTip=r=>{const c=r.contact||{},gc=r.gate_contact||[];return c.phone&&c.email?"Phone and email on record":c.phone?"Phone only, no good email":c.email?"Email only, no phone":gc[0]==="pass"?gc[1]:r.placed==="Needs contact"?"No phone or email found":"Not checked yet"},
+const conTip=r=>{const c=r.contact||{},gc=r.gate_contact||[];return c.phone&&c.email?"Phone and email on record":c.phone?"Phone only, no good email":c.email?"Email only, no phone":gc[0]==="pass"?gc[1]:r.placed==="Needs contact"?(r.looked===false?"Contact lookup not run yet":"Looked up: no usable contact"):"Not checked yet"},
 otherTip=r=>{const d=document.createElement("div");d.innerHTML=otherCk(r);return [...d.querySelectorAll(".k-chip,small")].map(x=>x.textContent.trim()).filter(Boolean).join(" · ")};
-function conCk(r){const c=r.contact||{};
+function conCk(r){if(unrun(r,"contact"))return unrun(r,"contact");const c=r.contact||{};
 /* Ryan, 2026-12-14 ("a"): phone only or email only is a yellow yield sign, not a pass, so Needs email matches its group */
 if(c.phone&&c.email)return `<span class="tg-cis">${ckOk("Phone and email on record")}${conHtml(r).replace(/<b aria-hidden="true">✓<\/b>/g,"")}</span>`;
 if(c.phone||c.email)return `<span class="tg-cis">${ckWarn(c.phone?"Phone only, no good email":"Email only, no phone","Check")}${conHtml(r).replace(/<b aria-hidden="true">✓<\/b>/g,"")}</span>`;
 const gc=r.gate_contact||[];if(gc[0]==="pass")return ckOk(gc[1]==="a HubSpot contact"?"Contact on file in HubSpot":gc[1]==="found by the paid lookup (Elementix)"?"Found by the paid lookup (Elementix)":gc[1]);
-if(r.placed==="Needs contact")return ckBad("No phone or email from Keenan's tab, HubSpot or the paid contact lookup");
+if(r.placed==="Needs contact"&&r.looked!==false)return ckBad("No usable contact from Keenan's tab, HubSpot or the paid contact lookup");
+if(r.placed==="Needs contact")return ckNo("No contact on file; the contact lookup has not run");
 return ckNo("Not checked yet; the contact lookup runs at Release")}
 /* UX Lead, 2026-12-14: Other's chips are short labels; the full reason is on hover */
 const SHORT={"lot count not on record":"No lot count","builder not on record":"No builder","not a home-building project":"Not homebuilding","already building":"Already building"};
@@ -234,8 +243,8 @@ const osHtml=r=>{const[t,tone]=osOf(r);return Kit.chip(t,tone)};
 /* Ryan, 2026-12-18: "remove the grade column" (the grade stays in the data; only the column is gone) */
 function rowHtml(r){const d=D[r.id]||"",hs=r.hubspot_url&&/^https:\/\//.test(r.hubspot_url);return `<tr class="tg-row tg-1row${d?" tg-done":""}"><td class="tg-os">${osHtml(r)}</td><td title="${e(r.builder)}${r.builder_basis?" · "+e(r.builder_basis):""}"><span class="tg-b"><span class="tg-bn">${e(r.builder)}</span>${hs?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener" title="Open in HubSpot">↗</a>`:""}</span></td><td class="tg-1" title="${e(r.project)}${r.address&&r.address!==r.project?" · "+e(r.address):""}${r.source?" · Source: "+e(r.source):""}">${e(r.project||r.address||"—")}</td>
 <td>${e(r.metro)}</td><td class="tg-tl">${tlHtml(r)}</td><td>${typeHtml(r)}</td><td class="n">${r.lots===""?`<span title="Lot count not on record" style="cursor:help">?</span>`:String(r.lots_source||"").indexOf("our")===0?`<span title="From our research, not Keenan's sheet" style="cursor:help">${e(r.lots)}</span>`:e(r.lots)}</td>
-<td class="tg-cc">${webCk(r)}</td><td class="tg-cc">${loanCk(r)}</td><td class="tg-cc" title="${e(conTip(r))}">${conCk(r)}</td>
-<td>${r.placed==="Needs HubSpot"?hsWait(r):r.placed==="Needs contact"||r.placed==="Needs email"?`<small class="tg-wt">${r.placed==="Needs email"?"Phone only: Elementix found no email":"Elementix found no phone or email"}</small>`:inView(r,"Verify")?`<small class="tg-wt">Gate open</small>`:`<div class="tg-acts">${["Approve"].map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}"${d===v&&v==="Approve"?' title="Approved: press to undo"':""}>${d===v&&v==="Approve"?"Approved ✓":V[v]}</button>`).join("")}</div>`}</td></tr>
+<td class="tg-cc">${webCk(r)}</td><td class="tg-cc">${loanCk(r)}</td><td class="tg-cc" title="${e(unrun(r,"contact")?"":conTip(r))}">${conCk(r)}</td>
+<td>${unrun(r,"call")}${r.placed==="Needs HubSpot"?hsWait(r):r.placed==="Needs contact"||r.placed==="Needs email"?`<small class="tg-wt" title="${r.placed==="Needs email"?"Phone only: no good email":r.looked===false?"The contact lookup has not run yet":"The contact lookup ran: no usable phone or email"}">${r.placed==="Needs email"?"No email":r.looked===false?"Not looked up":"None usable"}</small>`:inView(r,"Verify")?`<small class="tg-wt">Gate open</small>`:`<div class="tg-acts">${["Approve"].map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}"${d===v&&v==="Approve"?' title="Approved: press to undo"':""}>${d===v&&v==="Approve"?"Approved ✓":V[v]}</button>`).join("")}</div>`}</td></tr>
 ${false?`<tr class="tg-more"><td colspan="11"><b>Market:</b> ${e(r.metro)} / ${e(r.county)} · <b>Why now:</b> ${e(r.window)}${r.date_label?" ("+e(r.date_label)+")":""} · <b>Grade:</b> ${e(r.grade||"not graded")}${r.grade_reason?" ("+e(r.grade_reason)+")":""}${(r.checks||[]).length?` · <b>Our checks:</b> ${e(r.checks.join("; "))}`:""}${r.verify?` · <b>Verify:</b> ${e(r.verify)}${r.verify_fixes?" ("+e(r.verify_fixes)+")":""}`:""} · <b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
 /* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
 function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
@@ -288,7 +297,7 @@ ${req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requ
 root.querySelector(".tg-body").innerHTML=`<style>.tg-bg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px}.tg-bgl{border:0;background:none;padding:2px 4px;border-radius:4px;font:inherit;color:var(--k-text-2);cursor:pointer}.tg-bgl:hover{color:var(--k-action);text-decoration:underline}.tg-bgl[aria-pressed=true]{color:var(--k-text);background:var(--k-action-soft)}.tg-bgl small{font-size:12px}.tg-1row>td{white-space:nowrap;vertical-align:middle}.tg-1row .tg-b{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}.tg-1row>td.tg-1{max-width:240px;overflow:hidden;text-overflow:ellipsis;cursor:help}.tg-1row small{display:inline;margin-left:6px}.tg-1row .tg-acts{display:inline-flex;flex-wrap:nowrap;gap:4px}.tg-1row td .tg-hs{display:block;margin:2px 0 0;white-space:normal}</style><div class="tg-bar"><div class="k-seg" role="group" aria-label="Your call">${["Approve"].map((k,i)=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?(ENG?"Ready for your approval":"Suggest approve"):(ENG?"Waiting on data":"Verify first")}<span>${R.filter(r=>inView(r,k)).length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
-<span class="tg-tally tg-bg">In the background: ${[["Verify","waiting on data","a gate still open"],["Contact","waiting on a contact","Elementix lookup"],["Needs HubSpot","waiting on HubSpot","Strategist"],["Hold",ENG?"held at a gate":"held by rule","review"]].map(([k,l,w])=>`<button type="button" class="tg-bgl" data-view="${k}" aria-pressed="${view===k}"><b>${R.filter(r=>inView(r,k)).length}</b> ${l} <small>(${w})</small></button>`).join(" · ")}${dec("Out")?` · <b>${dec("Out")}</b> not a fit`:""}</span>${relHtml()}</div>
+<span class="tg-tally tg-bg">In the background: ${[["Verify","waiting on data","a gate still open"],["Contact","waiting on a contact","phone or email missing"],["Needs HubSpot","waiting on HubSpot","Strategist"],["Hold",ENG?"held at a gate":"held by rule","review"]].map(([k,l,w])=>`<button type="button" class="tg-bgl" data-view="${k}" aria-pressed="${view===k}"><b>${R.filter(r=>inView(r,k)).length}</b> ${l} <small>(${w})</small></button>`).join(" · ")}${dec("Out")?` · <b>${dec("Out")}</b> not a fit`:""}</span>${relHtml()}</div>
 <div class="k-tw"><table class="k-table tg-fix"><colgroup><col style="width:122px"><col style="width:240px"><col style="width:240px"><col style="width:80px"><col style="width:76px"><col style="width:108px"><col style="width:44px"><col style="width:44px"><col style="width:44px"><col style="width:130px"><col style="width:92px"></colgroup><thead><tr>${COLS.map(([lab,cls,tip],i)=>`<th${cls?` class="${cls}"`:""} aria-sort="${SRT.c===i?(SRT.d>0?"ascending":"descending"):"none"}"><button type="button" class="tg-sort" data-sort="${i}"${tip?` title="${tip}"`:""}>${lab}<span aria-hidden="true" class="tg-si">${SRT.c===i?(SRT.d>0?" ▲":" ▼"):" ⇅"}</span></button></th>`).join("")}</tr></thead><tbody>
 ${body||`<tr><td colspan="11">${view==="Needs HubSpot"?"None waiting on HubSpot.":view==="Contact"?"None waiting on a contact.":view==="Approve"?`No lead has passed every gate yet. ${R.filter(r=>inView(r,"Verify")).length} waiting on data are in the background line.`:"No leads here."}</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
@@ -433,6 +442,54 @@ def explorer_radar_rows(t, date):
     return by
 
 
+def coverage_state(date, root=ROOT):
+    """scripts/coverage.py's count for the Radar (D-091). Not counted, or behind the gate run: said, never shown as all clear.
+    Older files without ladder, alert or runs: those parts are empty."""
+    import coverage as CV
+    run = os.path.join(root, "runs", date)
+    if CV.stale(date, root):
+        return {"counted": False, "rows": [], "alert": [], "rechecks": [], "amber": False}
+    c = json.load(open(os.path.join(run, "coverage.json"), encoding="utf-8"))
+    L = c.get("ladder") or {}
+    late = {u.get("id") for k in ("push", "amber") for u in L.get(k) or []}
+    rows = []
+    for u in c.get("unrun") or []:
+        runs, h = u.get("runs"), CV.hours(u.get("since"), c.get("counted_at")) if u.get("since") else None
+        age = [] if h is None else ["under 1 h" if h < 1 else f"{round(h)} h"]
+        how = " · ".join([f"{runs} run{'s' if runs != 1 else ''}"] * bool(runs) + age) or "—"
+        rows.append({**u, "how": how, "late": u.get("id") in late})
+    rows.sort(key=lambda u: not u["late"])
+    return {"counted": True, "rows": rows, "alert": c.get("alert") or [], "rechecks": c.get("rechecks_due") or [],
+            "amber": bool(late)}
+
+
+def coverage_chip(c):
+    """One chip beside the Radar title: every lead checked, N checks not run (with which), or not counted yet."""
+    x = lambda v: html.escape(str(v or ""), quote=True)
+    sign = ('<svg viewBox="0 0 20 18" width="15" height="13" aria-hidden="true"><path d="M1.5 1.5h17L10 16.5z" fill="var(--tg-warn)" '
+            'stroke="var(--tg-warn-ink)" stroke-width="1.5" stroke-linejoin="round"/></svg>')
+    if not c["counted"]:
+        return (f'<span class="tg-cov"><span class="tg-covc" title="The count has not run since the latest lead checks. '
+                f'Owner: Strategist.">{sign}Lead checks not counted yet</span></span>')
+    n = sum(len(u.get("checks") or []) for u in c["rows"])
+    if not n and not c["alert"]:
+        return '<span class="tg-cov"><span class="tg-covc ok"><b aria-hidden="true">✓</b>Every lead checked</span></span>'
+    cap = lambda v: v[:1].upper() + v[1:]
+    count = f"{n} check{'s' if n != 1 else ''} not run"
+    label = " · ".join([cap(a) for a in c["alert"][:1]] + ([count] if n else []))
+    items = [(u.get("builder") or "(no builder)", u.get("project"), cap(", ".join(u.get("checks") or [])), u.get("owner"), u["how"])
+             for u in c["rows"]]
+    items += [(r.get("builder") or "(no builder)", r.get("project"), "Loan re-check overdue", "Builder Prioritization (Elementix)", "—")
+              for r in c["rechecks"]]
+    tip = "&#10;".join(x(" · ".join(str(v or "") for v in i)) for i in items)
+    body = "".join("<tr>" + "".join(f"<td>{x(v)}</td>" for v in i) + "</tr>" for i in items)
+    more = "".join(f"<p>{x(cap(a))}</p>" for a in c["alert"])
+    return (f'<details class="tg-cov"><summary class="tg-covc{" warn" if c["amber"] or c["alert"] else ""}" title="{tip}">{sign}'
+            f'<span class="tg-covt">{x(label)}</span><small>Show</small></summary><div class="tg-covp">{more}<table><thead><tr>'
+            '<th>Builder</th><th>Project</th><th>Check</th><th>Owner</th><th>Not run for</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div></details>')
+
+
 def triage_section(date):
     """Ryan, 2026-12-06: Keenan's new leads are triaged on the Radar before any reaches Allocation."""
     import glob
@@ -475,6 +532,8 @@ def triage_section(date):
             gg = g.get("gates") or {}
             # Ryan, 2026-12-17 ("I don't see all checks complete"): the Loan and Contact columns read the engine's own checks
             cg = gg.get("contact_on_file") or {}
+            # whether the paid lookup actually ran, so the row never says "found none" for a lead never looked up
+            r["looked"] = str((gg.get("paid_lookup") or {}).get("why", "")).startswith("lookup done")
             if cg.get("result"):
                 r["gate_contact"] = [cg.get("result", ""), cg.get("why", "")]
             nf = gg.get("not_financed") or {}
@@ -522,9 +581,18 @@ def triage_section(date):
         LV.record(date, "Signal Radar", {"ready": len({i for i in rdy if (G.get(i) or {}).get("step") == "your approval"}),
                                          "step_mismatch": sum(1 for r in shown if r.get("gate_step") and r["gate_step"] != G[r["id"]]["step"]),
                                          "rules_hash": LV.stamp(date)[1], "as_of": LV.stamp(date)[0]})
+    cov = coverage_state(date)
+    nr = {u.get("id"): u for u in cov["rows"]}
+    for r in t["rows"]:   # a Radar row stands for every engine id folded into it
+        ids = [r["id"]] + str((SEX.get(r["id"]) or {}).get("engine_ids") or "").split(";")
+        miss = {k: (nr[i].get("owner") or "not on record") for i in ids if i in nr for k in nr[i].get("checks") or []}
+        if miss:
+            import coverage as CV
+            r["unrun"] = [[k, CV.OWNER.get(k) or o] for k, o in miss.items()]
     # Ryan, 2026-12-18: the top area said "Leads to triage · 308 from Keenan"; "remove "how it works"". The 308 is in the
     # background line (held, waiting); the title names the tab
-    head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Signal Radar <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2></div>'
+    head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Signal Radar <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2>'
+            f'{coverage_chip(cov)}</div>'
             '<div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-029)
     task = (json.load(open(rt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(rt) else ""
