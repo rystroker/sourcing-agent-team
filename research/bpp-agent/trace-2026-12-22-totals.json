@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-22",
+ "records": 8361,
+ "records_by_state": {
+  "dropped": 7003,
+  "gated:held": 920,
+  "stopped_labeled": 232,
+  "never_gated": 134,
+  "pool": 18,
+  "allocated": 15,
+  "needs_contact": 11,
+  "no_row": 4,
+  "gated:waiting": 14,
+  "needs_hubspot": 7,
+  "gated:not_run": 3
+ },
+ "records_by_status": {
+  "terminal": 8170,
+  "illegal": 138,
+  "in_spec": 18,
+  "no_owner": 25,
+  "overdue": 10
+ },
+ "gate_rows": 871,
+ "gate_rows_by_state": {
+  "gated:held": 803,
+  "pool": 18,
+  "allocated": 15,
+  "needs_contact": 11,
+  "gated:waiting": 14,
+  "needs_hubspot": 7,
+  "gated:not_run": 3
+ },
+ "gate_rows_by_state_status": {
+  "allocated / terminal": 15,
+  "gated:held / terminal": 803,
+  "gated:not_run / overdue": 3,
+  "gated:waiting / no_owner": 14,
+  "needs_contact / no_owner": 11,
+  "needs_hubspot / overdue": 7,
+  "pool / in_spec": 18
+ },
+ "gated_records": 988,
+ "gate_rows_traced": 871,
+ "job1": {
+  "checks_not_run": 3,
+  "passed_every_gate": 36,
+  "in_pool": 18,
+  "pool_share": 0.5
+ }
+}
