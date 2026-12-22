@@ -1,0 +1,6 @@
+id,builder,project,metro,county,address,stage,lots,loan
+pi:10022686,SFA Caywood No 2 LLC,Caywood Park replat no 1,Houston,Harris,"near 1421 CAYWOOD LN, HOUSTON, TX 77055",Plat recorded,12,CLEAR
+pi:1674735,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),Charlotte,Mecklenburg,no address on record (see source link),Site work / approval implied,22,ENTITY MATCH
+pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),Randall Farms Subdivision,Raleigh,Wake,"1528 RANDALL FARM RD, Wake County, NC",Site work / approval implied,60,CLEAR
+pi:1674966,Plattner Custom Builders,Giordano,Charlotte,Mecklenburg,"22212 COUNTRY CLUB CR CORNELIUS, NC",Site work / approval implied,34,CLEAR
+pi_raleigh:24070961,BP Acquisition Co LLC (Devin Solow),2938 Ch Rd PL Revisions,Raleigh,Durham,"2938 F CHAPEL HILL RD, Durham County, NC",Plan approved,8,UNCLEAR

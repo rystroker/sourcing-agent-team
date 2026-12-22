@@ -208,6 +208,7 @@ def todo(date, ids=None):
     calls, lt, _ = approved_calls(date)
     rows = {r["id"]: r for r in lt["rows"]}
     loans = loan_results(date)
+    flags = LT.F.builder_flags(date)
     out = []
     for i, c in sorted(calls.items(), key=lambda kv: kv[1].get("at") or ""):
         t = rows.get(i)
@@ -215,11 +216,30 @@ def todo(date, ids=None):
             continue
         st = LT.F.web_gate(t.get("builder", ""), t.get("hubspot_id") or None, date, override=c.get("override") == "web")[0] \
             if LT.F.web_gated(c.get("at")) else "pass"
+        if st in ("wait", "hold") and LT.F.bkey(t.get("builder", "")) in flags:
+            st = "pass"   # the flagged pass (D-101) already let this builder through the homebuilder gate; same as the load
         if st == "wait":
             out.append({"id": i, "builder": t.get("builder", ""), "step": "web", "why": "web presence not checked yet"})
         elif st == "pass" and not (loans.get(i) or {}).get("result") and site_known(t):
             out.append({"id": i, "builder": t.get("builder", ""), "step": "loan", "why": "web presence passed; no loan result yet"})
+        elif st == "pass" and loan_age_due(loans.get(i) or {}, date):
+            out.append({"id": i, "builder": t.get("builder", ""), "step": "loan",
+                        "why": f"loan check dated {loans[i].get('checked_on')}: re-check before the release (rules loan_screen.refresh)"})
     return out
+
+
+def loan_age_due(res, date):
+    """True when a lead's stored loan result is older than the refresh rule allows (rules loan_screen.refresh: UNCLEAR every
+    unsure_recheck_days, any other result every clear_recheck_days). 2026-12-22: six leads released on 8-13 day old checks
+    were overdue the moment they reached the board; one had a loan on its site the old check missed."""
+    import datetime as _dt
+    rf = (LT.F.RULES.get("loan_screen", {}).get("refresh") or {}).get("value") or {}
+    try:
+        age = (_dt.date.fromisoformat(date) - _dt.date.fromisoformat((res.get("checked_on") or "")[:10])).days
+    except ValueError:
+        return False   # no result or no date: the "no loan result yet" step owns it
+    lim = rf.get("unsure_recheck_days") if (res.get("result") or "").upper() == "UNCLEAR" else rf.get("clear_recheck_days")
+    return bool(res.get("result")) and lim is not None and age >= lim
 
 
 def main():

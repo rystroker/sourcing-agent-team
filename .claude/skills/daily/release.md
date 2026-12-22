@@ -45,7 +45,7 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
   homebuilder / legitimate with the URL it read (a directory is not a website: rules `intake.web_presence.not_a_website`).
   Record only through `python3 -I scripts/web_lookup.py --record --builder "…" --site … --is-builder … --legit … --url … --by "…"`.
   Then `--todo` again: a lead that passed now shows `step == loan`; a held one drops out (it waits for Ryan's review).
-- **Loan** (each `step == loan`): the Elementix loan check (four checks; open construction loans covering 75%+ of the lots
+- **Loan** (each `step == loan`; also a lead whose stored loan check is older than rules `loan_screen.refresh` allows: the list says "re-check before the release"): the Elementix loan check (four checks; open construction loans covering 75%+ of the lots
   → LOAN IN PLACE). Append to `runs/<today>/lead-loan-checks-<today>.csv` (`id,result,lender,checked_on,note`).
   No address (approximate or missing; rules `loan_screen.no_address_check: builder`; Ryan, 2026-12-14): run the
   builder-level check instead (the builder entity's loans in the county, last 24 months, four checks; a loan on a street the
