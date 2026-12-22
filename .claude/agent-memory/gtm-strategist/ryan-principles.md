@@ -2645,3 +2645,11 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 - Asked A (read loans from 24 months before the filing date) or B (filing date forward), after two re-checks (LKI Realty, SFA Caywood) found loans recorded just before the filing that the first checks missed.
 - Ryan: "Then read loans 3 months before the data and after" (date).
 - Became: D-105; rules `loan_screen.read_from_months_before_filing` = 3 (logged); the agent's loan method and the one check list say so. The Builder Prioritization and Processing thread wires it into the workers.
+
+## 2026-12-22 · An agent audits first and crystallizes its goal before it builds
+- Ryan, on the Builder Prioritization and Processing thread's build plan: "The agent is supposed to first audit the entire process and have its goal crystallized."
+- Became: that thread stopped building; step 0 is a one-sentence goal with its score, a full audit of the lead process (each step: who runs it, failure visible or silent, evidence), and ranked gaps, in research/bpp-agent/audit-2026-12-22.md. Building waits for Ryan's go. Standing rule for any new agent thread: audit and goal first.
+
+## 2026-12-22 · Builder Prioritization and Processing: three jobs, in order
+- Ryan: "The agents first job is to create and oversee a seamless process that takes new raw leads, delivers them through all gates, every time. Its goal is to establish a process that the sales manger never has to fix - all leads that pass through the gates end up in the Alocation pool. It second job is to optimize that process. Its third job is then prioritize the qualified leads."
+- Became: the agent's goal is Job 1 (raw lead → every gate → Allocation Pool, with no hand fixes); Job 2 optimize the process; Job 3 prioritize qualified leads. Job 1 scores: checks not run = 0; passed-every-gate leads in the Pool = 100%; hand fixes by Ryan or the trunk = 0. Dealt → submitted is a Job 3 measure, reported, no target yet. Job 1 fixes go ahead now on the agent's branch.
