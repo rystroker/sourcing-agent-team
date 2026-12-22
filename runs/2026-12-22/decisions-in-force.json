@@ -81,10 +81,6 @@
    "line": "A stage on record with no date gets an extrapolated date (first filing + county median), labeled est.; the rep confirms only that the project exists and its stage (D-015)"
   },
   {
-   "id": "D-016",
-   "line": "The Rough is 25 builders per rep, rolling; Ryan changes it on the GTM tab (D-016)"
-  },
-  {
    "id": "D-017",
    "line": "The refill suggests builders in the Pool's Pick column; only Ryan's release puts a builder in a Rough (D-017)"
   },
@@ -127,6 +123,10 @@
   {
    "id": "D-085",
    "line": "A builder a rep marks with the Call Sheets 'Bad lead' button (one reason: Too late, No address, No date, No contact, Wrong company, Not a builder, Too large, Other) leaves that rep's Rough at the next morning run (scripts/bad_leads.py --remove through rough_remove.py, recorded in the funnel log, why bad_lead; Ryan's own picks included) and the slot refills as usual. Pending and agreed reports are held names (facts.held_names), so no refill or list takes the builder. Ryan reviews on the GTM tab's Bad leads card: Agree keeps it held with the rep's reason (No date / No address / No contact are data reasons: released on their own once the gate run shows that field changed since the report and passing); Disagree releases it to the Allocation Pool. A builder in My Engaged Builders is listed for review but has no Rough slot to leave. Nothing is written to HubSpot. (D-085)"
+  },
+  {
+   "id": "D-102",
+   "line": "The Rough is 40 builders per rep, rolling; Ryan changes it on the GTM tab. Open slots fill only from builders Ryan releases on the Allocation Pool; no gate is relaxed to fill them (D-102)"
   }
  ],
  "all": [
@@ -189,10 +189,6 @@
   {
    "id": "D-015",
    "line": "A stage on record with no date gets an extrapolated date (first filing + county median), labeled est.; the rep confirms only that the project exists and its stage (D-015)"
-  },
-  {
-   "id": "D-016",
-   "line": "The Rough is 25 builders per rep, rolling; Ryan changes it on the GTM tab (D-016)"
   },
   {
    "id": "D-017",
@@ -517,6 +513,10 @@
   {
    "id": "D-101",
    "line": "The D-100 two-signal homebuilder test stays off (backtest 2026-12-21: 11 of 111 known builders pass, 2 of 21 known non-builders; the numbers go to Keenan for the parent-builder mapping). Short term: a lead stopped at the homebuilder gate for lack of proof passes, flagged for the rep with what is missing, when county records show 1+ builder signal or research reads the company as a homebuilder or developer; evidence against still holds. Review after 2 weeks: reps' 'Not a builder' marks on flagged leads (D-101; trial, review 2027-01-04)"
+  },
+  {
+   "id": "D-102",
+   "line": "The Rough is 40 builders per rep, rolling; Ryan changes it on the GTM tab. Open slots fill only from builders Ryan releases on the Allocation Pool; no gate is relaxed to fill them (D-102)"
   }
  ]
 }
