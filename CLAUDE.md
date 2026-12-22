@@ -57,7 +57,7 @@ and giving Ryan a scoreboard and a daily dashboard of suggested changes.
 Keenan's sheet + HubSpot + Elementix
         │
         ▼
-Builder Prioritization ──► Call List ──► Skip Tracing (on hold) ──► Outreach Prep ──► rep call sheets / briefs
+Builder Prioritization and Processing ──► Call List ──► Skip Tracing (on hold) ──► Outreach Prep ──► rep call sheets / briefs
         │                                                                                   │
         └──────────────► GTM Strategist ◄──── Scoreboard (HubSpot only) ◄───────────────────┘
                               │
@@ -70,7 +70,7 @@ Builder Prioritization ──► Call List ──► Skip Tracing (on hold) ─�
 | Agent | File | Runs | Produces |
 |---|---|---|---|
 | GTM Strategist (lead) | `.claude/agents/gtm-strategist.md` | every morning | priorities per agent, Ron's HubSpot list, conversion read, approval dashboard, Loop optimization |
-| Builder Prioritization | `.claude/agents/builder-prioritization.md` | every morning, first | the Call List and master ranking |
+| Builder Prioritization and Processing | `.claude/agents/builder-prioritization.md` | every morning, first; every Data refresh and release | the Call List and master ranking; **accountable for every lead running through every gate and check** (score: checks not run = 0, `runs/<date>/coverage.json`; D-NEW-processing) |
 | Skip Tracing | `.claude/agents/skip-tracing.md` | after the Call List | Contacts tab + Fixes list (ON HOLD, see Open items) |
 | Outreach Prep | `.claude/agents/outreach-prep.md` | before calls | one brief per builder (the call sheet's content) + unsent first-email draft with the opener |
 | Scoreboard | `.claude/agents/scoreboard.md` | every morning | one screen, same layout every day |

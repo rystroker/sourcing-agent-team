@@ -23,9 +23,20 @@ FREE = ("entity_named", "address", "timely", "homebuilder", "project")     # a h
 CHECKS = {"not_financed": "loan screen", "homebuilder": "web / builder check", "theirs": "site-owner check",
           "contact_on_file": "contact check", "paid_lookup": "contact lookup", "hubspot": "HubSpot read-back"}
 UNRUN = re.compile(r"\bnot run\b|not checked yet(?!: checked)|not read back yet|no evidence yet|not checked$", re.I)
-OWNER = {"loan screen": "Builder Prioritization (Elementix)", "web / builder check": "web lookup worker",
-         "site-owner check": "Builder Prioritization (Elementix parcel owner)", "contact check": "HubSpot pull",
-         "contact lookup": "Radar release run", "HubSpot read-back": "Radar release run"}
+# One agent is accountable for every check running (Ryan, 2026-12-22, D-NEW-processing): Builder Prioritization and
+# Processing. OWNER says what each check waits on; HOW is the step on its list (runs/<d>/processing-todo.csv).
+ACCOUNTABLE = "Builder Prioritization and Processing"
+OWNER = {"loan screen": f"{ACCOUNTABLE} (Elementix loan check)", "web / builder check": f"{ACCOUNTABLE} (web lookup)",
+         "site-owner check": f"{ACCOUNTABLE} (Elementix parcel owner)", "contact check": f"{ACCOUNTABLE} (HubSpot pull)",
+         "contact lookup": f"{ACCOUNTABLE} (paid Elementix lookup, at the release)",
+         "HubSpot read-back": f"{ACCOUNTABLE} (HubSpot read-back, at the release)"}
+HOW = {"loan screen": "Elementix loan check, four checks, 24-month lookback; Radar lead: lead-loan-checks-<date>.csv then verify_queue.py --merge; board row: decisions-loan.csv",
+       "loan re-check": "Elementix loan check again (the stored result is older than rules loan_screen.refresh allows)",
+       "web / builder check": "search the builder, read its site; record with web_lookup.py --record",
+       "site-owner check": "Elementix parcel owner; merge with verify_queue.py --merge",
+       "contact check": "HubSpot pull (pull_queue.py), then leads.py and gates.py",
+       "contact lookup": "paid Elementix lookup, only for rows in unlock-queue.csv",
+       "HubSpot read-back": "load_approved.py --date <date> --merge (reads company, contact and Lead back); a missing record is created at Ryan's release"}
 norm = lambda s: re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
@@ -203,6 +214,16 @@ def alert(c, prev):
     return out
 
 
+def todo(c):
+    """The one check list (D-NEW-processing): one row per lead and check not run, plus each overdue loan re-check, with how
+    to run it. The Builder Prioritization and Processing agent works it until it is empty."""
+    out = [{"id": u["id"], "builder": u["builder"], "project": u["project"], "check": k, "how": HOW.get(k, ""),
+            "runs_not_run": u.get("runs", 1), "since": u.get("since", "")} for u in c.get("unrun", []) for k in u["checks"]]
+    out += [{"id": "", "builder": r["builder"], "project": r["project"], "check": "loan re-check", "how": HOW["loan re-check"] + ": " + r["why"],
+             "runs_not_run": "", "since": ""} for r in c.get("rechecks_due") or []]
+    return out
+
+
 def stale(date, root=ROOT, run=None):
     """Why the count is missing or behind the gate run, "" when it is current (the health check reads this)."""
     run = run or os.path.join(root, "runs", date)
@@ -279,13 +300,18 @@ def self_test():
     c4 = mk("2026-12-22T10:00:00Z", "g1", [dict(U[0], id=str(i)) for i in range(5)], {})
     assert c4["ladder"]["checks_down"] == ["HubSpot read-back"] and len(c4["ladder"]["push"]) == 5 and "looks down" in alert(c4, {})[0]
     assert mk("2026-12-23T12:00:00Z", "g4", [], c3)["ladder"]["push"] == [], "a check that ran leaves the ladder"
-    print("coverage self-test: 17 passed")
+    T = todo({"unrun": [{"id": "a", "builder": "B", "project": "P", "checks": ["loan screen", "HubSpot read-back"], "runs": 2, "since": "s"}],
+              "rechecks_due": [{"builder": "C", "project": "Q", "why": "last checked 2026-12-10", "blocking": "no"}]})
+    assert [t["check"] for t in T] == ["loan screen", "HubSpot read-back", "loan re-check"] and all(t["how"] for t in T), "one row per lead and check, each with how to run it"
+    assert all(v.startswith(ACCOUNTABLE) for v in OWNER.values()) and set(OWNER) <= set(HOW), "one accountable agent; every check has a how"
+    print("coverage self-test: 19 passed")
     return 0
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date"); ap.add_argument("--test", action="store_true")
+    ap.add_argument("--todo", action="store_true", help="also write runs/<date>/processing-todo.csv: the one check list")
     ap.add_argument("--health", action="store_true", help="exit 1 when the count is missing or behind today's gate run")
     a = ap.parse_args()
     if a.test:
@@ -297,6 +323,12 @@ def main():
     c = count(a.date)
     c["line"] = line(c)
     json.dump(c, open(os.path.join(ROOT, "runs", a.date, "coverage.json"), "w", encoding="utf-8"), indent=1)
+    if a.todo:
+        T = todo(c) if c.get("ran") else []
+        with open(os.path.join(ROOT, "runs", a.date, "processing-todo.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["id", "builder", "project", "check", "how", "runs_not_run", "since"])
+            w.writeheader(); w.writerows(T)
+        print(f"PROCESSING {a.date}: {len(T)} check(s) to run ({ACCOUNTABLE}); runs/{a.date}/processing-todo.csv")
     print(c["line"])
     for u in c.get("unrun", [])[:40]:
         print(f"  not run: {u['builder'] or '(no builder)'} · {u['project']}: {', '.join(u['checks'])} (owner: {u['owner']})")
