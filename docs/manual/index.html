@@ -1,4 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Builder Coverage Guide</title>
+<meta name="claude:search" content="An illustrated user guide to the Builder Coverage sourcing app. Part 1 walks sales reps through Call Sheets, logging a call, the suggested email, the Bad lead button, the Quick check, the Loop, the Allocation Pool and the Scoreboard on annotated screenshots. Part 2 shows the HubSpot admin the daily workflow and the sales manager page. A product manual with numbered callouts.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -91,16 +96,16 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <section class="band hero"><div class="wrap">
 <h1>Builder Coverage: one place to find, call and land builder projects</h1>
 <p class="lead">Every morning the app shows each rep the builders whose project needs a loan right now, everything known about that project, and who to call. One job: turn a recorded plat or filed plan into a project the Capital Team sees.</p>
-<p style="color:var(--mute);font-size:14px">Best read on a computer: the screens below are the real apps, Dec 15, 2026 build.</p>
+<p style="color:var(--mute);font-size:14px">Best read on a computer: the screens below are the real apps, Dec 22, 2026 build.</p>
 <div class="stats">
-<div><div class="big">25</div><span>builders in your Rough at a time</span></div>
+<div><div class="big">40</div><span>builders in your Rough at a time</span></div>
 <div><div class="big">7</div><span>touches in 10 business days, shown as 6 dots (Day 1 call + Email 1 share one)</span></div>
 <div><div class="big">10</div><span>Project submissions a month per rep (goal)</span></div>
-<div><div class="big">6:02</div><span>am ET: the weekday run refreshes the apps (a release run adds a rebuild)</span></div>
+<div><div class="big">2 h</div><span>the apps refresh from HubSpot every 2 hours on weekdays (6:02 am run, then 7:37 am to 5:37 pm ET)</span></div>
 </div>
 <div class="parts">
-<a class="part" href="#reps"><span class="tag">Part 1 · Reps</span><h3>Your day in the app</h3><p>The tab bar, Call Sheets, logging a call, the Quick check, the Loop, what every chip means.</p></a>
-<a class="part" href="#ron"><span class="tag">Part 2 · Ron</span><h3>How the workflow comes together</h3><p>The daily loop end to end, the GTM Strategist page, the rules in force, who may change what in HubSpot and your Friday list.</p></a>
+<a class="part" href="#reps"><span class="tag">Part 1 · Reps</span><h3>Your day in the app</h3><p>The tab bar, Call Sheets, logging a call, the Suggested email, Bad lead, the Quick check, the Loop, what every chip means.</p></a>
+<a class="part" href="#ron"><span class="tag">Part 2 · Ron</span><h3>How the workflow comes together</h3><p>The daily loop end to end, the GTM Strategist page (Bad leads, Rough size, rules in force), who may change what in HubSpot and your Friday list.</p></a>
 </div>
 </div></section>
 
@@ -114,7 +119,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <div class="cols">
 <div class="card soft"><h3>Finished lots: call now</h3><p>The county recorded the final plat. Roads and utilities are in, so the builder needs a construction loan now. These lead your list.</p></div>
 <div class="card soft"><h3>Plan filed: call soon</h3><p>The builder filed a plan and is about to put in roads and utilities. They need a development or AD&amp;C loan soon.</p></div>
-<div class="card soft"><h3>Only checked builders</h3><p>No relationship calls. A builder reaches you only through Ryan's Signal Radar: a live project of 5+ lots, a web presence check, a loan check, a contact on record, and a HubSpot company, contact and Lead.</p></div>
+<div class="card soft"><h3>Only checked builders</h3><p>No relationship calls. Ryan releases every builder to you. Each has a live project of 5+ lots, a loan check and a contact.</p></div>
 </div>
 <p><b>Your score is outcomes:</b> Project submissions, Capital Review, Deals. Logging calls is hygiene, but it's also how the app knows where you are.</p>
 
@@ -134,9 +139,9 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <li><div><b>Open Call Sheets and pick your name</b>Mike | Ben switch, top right. Press the blue <b>HubSpot Refresh</b> if you logged something in HubSpot since the page was built.</div></li>
 <li><div><b>Work "Action now" from the top</b>The 6 Loop dots on each row show where you are: green done, red missed, all empty = not started.</div></li>
 <li><div><b>Read the project before you dial</b>Headline box, the call window bar, the builder's other projects and how they fund today. Who to call is last on purpose.</div></li>
-<li><div><b>Call, then PUSH Call Log</b>Open "Log a call": pick the result, who you spoke to (or Admin), add notes, press PUSH Call Log. It lands in HubSpot as you.</div></li>
+<li><div><b>Call, then PUSH Call Log</b>Open "Log a call": pick the result, who you spoke to (or Admin), add notes, press PUSH Call Log. It lands in HubSpot as you. Then open <b>Suggested email</b>, edit, copy and send it yourself.</div></li>
 <li><div><b>Builder engaged? Answer the Quick check</b>The builder moves to "Answer to unlock a slot" as soon as you log Connected or HubSpot shows a reply. Fix what was wrong, answer "Financing lined up?", then Save to unlock a slot.</div></li>
-<li><div><b>Next builder →</b>Then glance at Coming up and My Engaged Builders.</div></li>
+<li><div><b>Next builder →</b>Wrong builder for us? Press <b>Bad lead</b> and pick the reason. Then glance at Coming up and My Engaged Builders.</div></li>
 </ol>
 </div></section>
 
@@ -144,44 +149,55 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <h2>Call Sheets: your daily list</h2>
 <p>Left: who to work. Right: everything about the builder you picked, and where you log the call.</p>
 <div class="shot">
-<div class="frame"><img src="img/callsheets.png" alt="Call Sheets tab, Mike's list with Caruso Homes open and the Log a call section expanded; numbered callouts 1 to 12" width="2880" height="1800">
-<span class="pin" style="left:15.9%;top:12.4%">1</span><span class="pin" style="left:80.4%;top:9.6%">2</span><span class="pin" style="left:75.0%;top:13.9%">3</span><span class="pin" style="left:95.8%;top:8.1%">4</span><span class="pin" style="left:37.8%;top:31.2%">5</span><span class="pin" style="left:43.2%;top:69.7%">6</span><span class="pin" style="left:76.4%;top:24.3%">7</span><span class="pin" style="left:78.5%;top:43.0%">8</span><span class="pin" style="left:58.1%;top:58.8%">9</span><span class="pin" style="left:62.9%;top:73.0%">10</span><span class="pin" style="left:83.5%;top:54.1%">11</span><span class="pin" style="left:95.2%;top:92.4%">12</span></div>
+<div class="frame"><img src="img/callsheets.png" alt="Call Sheets tab, Mike's list with RiverWILD open and Log a call expanded; numbered callouts 1 to 14" width="2880" height="1800">
+<span class="pin" style="left:3.0%;top:13.6%">1</span><span class="pin" style="left:22.9%;top:8.4%">2</span><span class="pin" style="left:79.6%;top:8.4%">3</span><span class="pin" style="left:91.5%;top:13.6%">4</span><span class="pin" style="left:33.3%;top:23.6%">5</span><span class="pin" style="left:43.0%;top:62.0%">6</span><span class="pin" style="left:62.0%;top:21.0%">7</span><span class="pin" style="left:84.4%;top:22.2%">8</span><span class="pin" style="left:47.2%;top:25.6%">9</span><span class="pin" style="left:46.8%;top:51.3%">10</span><span class="pin" style="left:46.8%;top:65.5%">11</span><span class="pin" style="left:84.8%;top:46.7%">12</span><span class="pin" style="left:47.0%;top:89.6%">13</span><span class="pin" style="left:75.6%;top:93.2%">14</span></div>
 <ol class="key">
-<li><span class="n">1</span><div><b>Loop dot key</b><span>Green done on pace, red missed or done late, half-green Day 1 email sent but no call logged, empty not yet (all empty = not started), grey CEO reply not live yet.</span></div></li>
-<li><span class="n">2</span><div><b>Mike | Ben</b><span>Your list. The number is builders in your Rough.</span></div></li>
-<li><span class="n">3</span><div><b>HubSpot Refresh</b><span>Re-reads HubSpot now. Under it: "Built 9:20 ET · HubSpot as of build". While the page is open, replies, connected calls and stage are re-checked every 2 minutes.</span></div></li>
-<li><span class="n">4</span><div><b>Your 40 slots</b><span>How many of your 40 slots are in use, and how many builders are late (red). Hover for open slots and the rest.</span></div></li>
+<li><span class="n">1</span><div><b>Mike | Ben</b><span>Your list. The number is builders in your Rough.</span></div></li>
+<li><span class="n">2</span><div><b>HubSpot Refresh</b><span>Re-reads HubSpot now. Beside it: "Built 6:48 am ET · HubSpot as of build". While the page is open, replies, connected calls and stage are re-checked every 2 minutes.</span></div></li>
+<li><span class="n">3</span><div><b>Key</b><span>Opens what the Loop dots mean, and the gold star: a Project submission this week.</span></div></li>
+<li><span class="n">4</span><div><b>The Rough 17 of 40</b><span>How many of your 40 slots are in use, and how many builders are late (red). Hover for open slots and the rest.</span></div></li>
 <li><span class="n">5</span><div><b>The Rough and its Loop dots</b><span>Your new prospects: Action now, then Coming up, then Leaving at the next update. One dot per Loop day; hover a dot for the step and date.</span></div></li>
 <li><span class="n">6</span><div><b>My Engaged Builders</b><span>Builders who engaged with you, and builders you already own that engage (they never enter the Rough). In order: "Answer to unlock a slot", "Answered · the slot opens at the next update", <b>Active Projects</b> (a live project you haven't ruled out; "still looking for financing" first), then "No active project".</span></div></li>
-<li><span class="n">7</span><div><b>Project Status strip</b><span>The Loop for this builder: six call and email icons for Days 1, 3, 5, 6, 8 and 10.</span></div></li>
-<li><span class="n">8</span><div><b>Headline box</b><span>Lots, project, stage and date, address. The ✕ on the map = the project; small rings = our markets.</span></div></li>
-<li><span class="n">9</span><div><b>1 · Call result</b><span>"Log a call" opens with a click. Pick one: Connected, Voicemail, Gatekeeper, No answer, Not interested, Callback.</span></div></li>
-<li><span class="n">10</span><div><b>2 · Who you spoke to</b><span>The company's contacts, or Admin for the front desk. Then 3 · Notes (optional, no phones or emails).</span></div></li>
-<li><span class="n">11</span><div><b>PUSH Call Log</b><span>Sends result and notes to HubSpot as you, on the right company and contact. Failed? "Retry HubSpot". Wrong button? <b>Undo</b> shows on the card the same day.</span></div></li>
-<li><span class="n">12</span><div><b>Open in HubSpot · Mark called · Next builder</b><span>Always at the bottom. "Mark called" is only a reminder in your browser.</span></div></li>
+<li><span class="n">7</span><div><b>Project Status strip</b><span>The Loop for this builder: six call and email icons for Days 1, 3, 5, 6, 8 and 10. Green = done.</span></div></li>
+<li><span class="n">8</span><div><b>Bad lead</b><span>This builder should not be on your list. Pick one reason; it leaves your list at once. See below.</span></div></li>
+<li><span class="n">9</span><div><b>Headline box</b><span>Lots, project, stage and date, county and market. The ✕ on the map = the project; small rings = market airports. Open map and Street View open the site.</span></div></li>
+<li><span class="n">10</span><div><b>1 · Call result</b><span>"Log a call" opens with a click. Pick one: Connected, Voicemail, Gatekeeper, No answer, Not interested, Callback.</span></div></li>
+<li><span class="n">11</span><div><b>2 · Who you spoke to</b><span>The company's contacts, or Admin for the front desk. Then 3 · Notes (optional, no phones or emails).</span></div></li>
+<li><span class="n">12</span><div><b>PUSH Call Log</b><span>Sends result and notes to HubSpot as you, on the right company and contact. Failed? "Retry HubSpot". Wrong button? <b>Undo</b> shows on the card the same day.</span></div></li>
+<li><span class="n">13</span><div><b>Suggested email</b><span>The email you owe this builder next, written for this project. See below.</span></div></li>
+<li><span class="n">14</span><div><b>Open in HubSpot · Mark called · Next builder</b><span>Always at the bottom. "Mark called" is only a reminder in your browser. On an engaged builder the middle button is "Save to unlock a slot".</span></div></li>
 </ol>
 </div>
-<div class="note">Scroll the right panel for the rest: <b>The builder</b> (other projects, how they fund today), <b>Our history</b>, <b>Who to call</b>, then the grey <b>county box</b>. Under the lists, <b>Rules in force</b> opens the rules the app runs on today.<br><br><b>Disqualified in HubSpot?</b> If HubSpot marks a builder Disqualified and Ryan released it to you anyway, the project details open with a notice: read the HubSpot notes for the reason before you call.</div>
+<div class="note">Scroll the right panel for the rest: the call window bar, <b>The builder</b> (other projects, how they fund today), <b>Our history</b>, <b>Who to call</b>, then the grey <b>county box</b>. Under the lists, <b>Rules in force</b> opens the rules the app runs on today.<br><br><b>Disqualified in HubSpot?</b> If HubSpot marks a builder Disqualified and Ryan released it to you anyway, the project details open with a notice: read the HubSpot notes for the reason before you call.<br><br><b>Flags to confirm on the call.</b> Some cards say what is not on record. An address marked <b>(no house number)</b>: confirm the site. A yellow note <b>Confirm they build homes</b>: we found no proof yet. Ask on the call.</div>
+
+<h3 style="margin-top:28px">Suggested email: edit, copy, send</h3>
+<div class="cols">
+<div class="frame"><img src="img/email.png" alt="Suggested email: Loop Email 3 for Sommerset Pond, choices A Detailed, B Concise, C Warm, editable subject and body, Copy email" width="1500" height="918"></div>
+<div class="card"><h3>The email you owe next</h3><p>Under "Log a call" every card has the Loop email you owe this builder next (Email 1, 2 or 3), or a check-in for an engaged builder, filled in for this project.</p><p>Pick <b>A Detailed</b>, <b>B Concise</b> or <b>C Warm</b> (top right). Edit the subject and body, then <b>Copy email</b> and send it from your own mailbox. Switching choice drops edits you haven't copied.</p><p>On Email 1 the box reminds you: <b>CC Ryan on this first email</b>. He follows up the next day.</p></div>
+</div>
+
+<h3 style="margin-top:28px">Bad lead: send a builder back</h3>
+<div class="cols">
+<div class="frame"><img src="img/badlead.png" alt="Why is this a bad lead? Eight reasons, an optional note, Send to Ryan and Cancel" width="1500" height="620"></div>
+<div class="card"><h3>What happens</h3><p>Press <b>Bad lead</b>, pick one reason (Too late, No address, No date, No contact, Wrong company, Not a builder, Too large, Other), add what you saw if you like, then <b>Send to Ryan</b>.</p><p>The card leaves your list at once and waits, folded, under <b>Sent back as Bad lead</b> (Undo is there). The slot refills at the next morning update. Ryan reviews every one on his GTM page.</p></div>
+</div>
 
 <h3 style="margin-top:28px">When a builder engages: the Quick check</h3>
 <p>A connected call or a reply moves the builder to My Engaged Builders. Its slot opens only after you answer the Quick check. The check belongs to one project: a builder with two projects gets one answer for each, and Edit keeps the earlier answers.</p>
 <div class="shot">
-<div class="frame"><img src="img/quickcheck.png" alt="Call Sheets, Mike's list with the Quick check open for an engaged builder" width="2880" height="1800">
-<span class="pin" style="left:42.3%;top:79.7%">1</span><span class="pin" style="left:84.4%;top:63.3%">2</span><span class="pin" style="left:68.3%;top:66.3%">3</span><span class="pin" style="left:86.0%;top:92.4%">4</span></div>
+<div class="frame"><img src="img/quickcheck.png" alt="Call Sheets, Mike's list with the Quick check open for Giddens Homes; numbered callouts 1 to 5" width="2880" height="1800">
+<span class="pin" style="left:31.5%;top:69.6%">1</span><span class="pin" style="left:46.8%;top:60.3%">2</span><span class="pin" style="left:46.8%;top:63.4%">3</span><span class="pin" style="left:86.0%;top:93.2%">4</span><span class="pin" style="left:10.0%;top:75.3%">5</span></div>
 <ol class="key">
-<li><span class="n">1</span><div><b>Answer to unlock a slot</b><span>Engaged builders waiting on your Quick check: a red edge and a red “Answer”.</span></div></li>
-<li><span class="n">2</span><div><b>Project, Lots, Stage</b><span>Theirs, right or Not theirs; the lot count is right or Fix the count; the stage is right or a Fix, or Not asked. <b>Fix: Already built</b> drops that project everywhere.</span></div></li>
-<li><span class="n">3</span><div><b>Financing lined up?</b><span>Not asked, Not yet, still looking, Yes, lined up, or Self-funded. For the first two a loan kind opens. Our loan check is graded from your answer.</span></div></li>
-<li><span class="n">4</span><div><b>Save to unlock a slot</b><span>Turns on once every row is answered. The slot opens at the next update and refills from the Allocation Pool.</span></div></li>
+<li><span class="n">1</span><div><b>Answer to unlock a slot</b><span>Engaged builders waiting on your Quick check: a red edge and a red "Answer".</span></div></li>
+<li><span class="n">2</span><div><b>Project, Lots, Stage</b><span>Change only what you discussed. Theirs, right or Not theirs; the lot count right or Fix the count; the stage right or a Fix, or Not asked. <b>Fix: Already built</b> drops that project everywhere.</span></div></li>
+<li><span class="n">3</span><div><b>Financing lined up?</b><span>Not asked, Not yet, still looking, Yes, lined up, or Self-funded. Our loan check is graded from your answer. Only "Yes, lined up" rules the project out; Self-funded stays a live lead.</span></div></li>
+<li><span class="n">4</span><div><b>Save to unlock a slot</b><span>At the bottom of the card. The slot opens at the next update and refills from the Allocation Pool.</span></div></li>
+<li><span class="n">5</span><div><b>Active Projects</b><span>After you answer, a builder with a live project you haven't ruled out stays here, "still looking" first.</span></div></li>
 </ol>
 </div>
 
 <h3 style="margin-top:28px">What happens after you log a call</h3>
-<p>The list changes at once. The slot itself opens at the next update: the 6:02 am weekday run, or any rebuild that republishes the apps, such as the Pick release run Ryan starts (about 20 minutes).</p>
-<div class="cols">
-<div class="frame"><img src="img/answered.png" alt="My Engaged Builders: Answer to unlock a slot, then Answered, the slot opens at the next update" width="1230" height="474"></div>
-<div class="frame"><img src="img/leaving.png" alt="The Rough: Action now, Coming up, then Leaving at the next update with one builder marked not interested" width="1230" height="692"></div>
-</div>
+<p>The list changes at once. The slot itself opens at the next update: the 6:02 am weekday run or a Data refresh (every 2 hours on weekdays, 7:37 am to 5:37 pm ET), or the Pick release run Ryan starts (about 20 minutes).</p>
 <div class="cols">
 <div class="card"><h3>Connected, a reply or a meeting</h3><p>The builder moves to <b>Answer to unlock a slot</b>, marked "Answer · confirms next update". Save the Quick check and it moves to <b>Answered · the slot opens at the next update</b>.</p></div>
 <div class="card"><h3>Saved answers stay visible</h3><p>Open the builder to see what you answered. <b>Edit</b> reopens the Quick check if something was wrong.</p></div>
@@ -204,28 +220,31 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <tr><td>Who</td><td>You</td><td>Ryan sends; you make sure it goes</td><td>You</td><td>You</td><td>You</td><td>You</td></tr></tbody>
 </table></div>
 <div class="cols">
+<div class="card"><h3>The dots, in one place</h3><p>Press <b>Key</b> (top right of Call Sheets):</p><img src="img/key.png" alt="Key: done on pace, missed or done late, Day 1 email sent no call logged, not yet, not live yet (CEO reply), win: project submission this week" width="580" height="340" style="max-width:290px;width:100%;height:auto"></div>
 <div class="card"><h3>Day 1 without a call?</h3><p>An email alone fills Day 1 but its dot stays half green: "no call logged". Log the call with PUSH Call Log.</p></div>
-<div class="card"><h3>How a builder leaves the Rough</h3><p>They engage (then the Quick check), you disqualify, they give a callback date, or the Loop ends. No reply: eligible again after 2 quiet weeks.</p></div>
+<div class="card"><h3>How a builder leaves the Rough</h3><p>They engage (then the Quick check), you disqualify, you mark them a Bad lead, they give a callback date, or the Loop ends. No reply: eligible again after 2 quiet weeks.</p></div>
 <div class="card"><h3>A builder you already own</h3><p>If a builder you own engages, it never enters the Rough. It goes straight to your My Engaged Builders.</p></div>
-<div class="card"><h3>How you earn builders</h3><p>Each builder who engages earns a refill of that slot, once you save the Quick check. The Rough stays at 25. Engage more, see more new projects.</p></div>
+<div class="card"><h3>How you earn builders</h3><p>Each builder who engages earns a refill of that slot, once you save the Quick check. The Rough stays at 40. Engage more, see more new projects.</p></div>
 </div>
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
 <h2>Allocation Pool: where your builders come from</h2>
-<p>Builders reach the Pool only through Ryan's Signal Radar. Each lead gets a web presence check, then a loan check, and enters the Pool only when HubSpot holds its company, a contact and a Lead. <b>Ryan picks and releases on the GTM app.</b> Your Allocation tab is view-only: you see the Pool and what is released to you. The screen below is Ryan's view in the GTM app.</p>
+<p>Every builder in the Pool has been checked: project, timing, loan and contact. <b>Ryan picks and releases on the GTM app.</b> Your Allocation tab is view-only: you see the Pool and what is released to you. The screen below is Ryan's view in the GTM app.</p>
 <div class="shot">
-<div class="frame"><img src="img/allocation.png" alt="Allocation Pool tab in the GTM app with Weaver Homes open; numbered callouts 1 to 8" width="2880" height="1800">
-<span class="pin" style="left:51.7%;top:6.6%">1</span><span class="pin" style="left:76.4%;top:13.9%">2</span><span class="pin" style="left:28.9%;top:25.0%">3</span><span class="pin" style="left:13.6%;top:36.0%">4</span><span class="pin" style="left:37.4%;top:39.7%">5</span><span class="pin" style="left:44.8%;top:43.4%">6</span><span class="pin" style="left:81.0%;top:24.9%">7</span><span class="pin" style="left:75.6%;top:30.9%">8</span></div>
+<div class="frame"><img src="img/allocation.png" alt="Allocation Pool tab in the GTM app with MTY Builders open; numbered callouts 1 to 10" width="2880" height="1800">
+<span class="pin" style="left:52.9%;top:3.3%">1</span><span class="pin" style="left:77.0%;top:3.4%">2</span><span class="pin" style="left:80.5%;top:8.0%">3</span><span class="pin" style="left:24.5%;top:17.6%">4</span><span class="pin" style="left:13.4%;top:50.8%">5</span><span class="pin" style="left:34.5%;top:51.0%">6</span><span class="pin" style="left:40.0%;top:51.0%">7</span><span class="pin" style="left:82.0%;top:17.6%">8</span><span class="pin" style="left:47.0%;top:23.4%">9</span><span class="pin" style="left:45.3%;top:73.9%">10</span></div>
 <ol class="key">
 <li><span class="n">1</span><div><b>Tab bar</b><span>Numbered in funnel order with a stage word: 3 Allocation Pool · Qualified Leads. The pale yellow tabs and GTM Strategist are Ryan's, in the GTM app only.</span></div></li>
-<li><span class="n">2</span><div><b>Slot count</b><span>Per rep: slots in use of 40, then how many are late (red), suggested by the Pool (no slot until Ryan releases them) and waiting on a Quick check.</span></div></li>
-<li><span class="n">3</span><div><b>The Rough · to allocate</b><span>Builders checked and ready, not yet dealt. When Ryan has picks waiting, a <b>Release</b> button appears here (GTM app).</span></div></li>
-<li><span class="n">4</span><div><b>Groups</b><span>Priority Projects, Priority UNCLEAR, Priority LOAN IN PLACE (shows the lender), Allocated. A lead held for "Needs review: web presence" waits on the Signal Radar, not here.</span></div></li>
-<li><span class="n">5</span><div><b>Loan check</b><span>CLEAR = no construction loan found on these lots. NO DATA = nothing on record to check. See the colour key below.</span></div></li>
-<li><span class="n">6</span><div><b>Pick: B = Ben, M = Mike</b><span>Dashed = picked, not released. Solid = released; lands on your Call Sheets after the Pick release run.</span></div></li>
-<li><span class="n">7</span><div><b>Project Status chips</b><span>Allocated or not, the loan check, and warnings such as <span class="chip c-amb">LLC NAME: CHECK PARENT</span>.</span></div></li>
-<li><span class="n">8</span><div><b>Ben takes it · Mike takes it · Pass</b><span>Ryan's buttons, on the GTM app only. Keys B, M, P do the same. Pressing <b>Release</b> starts the Pick release run: fresh HubSpot pull, Rough rebuilt, picks loaded, both apps republished, about 20 minutes. If a step fails nothing publishes and the 6:02 am run is the backstop.</span></div></li>
+<li><span class="n">2</span><div><b>Data health</b><span>On Ryan's GTM app it also counts Elementix checks due and Keenan's sheet, so it can read "1 needs attention" while HubSpot is fresh. Click it for the detail.</span></div></li>
+<li><span class="n">3</span><div><b>Slot count</b><span>Per rep: slots in use of 40, then how many are late (red). Hover for open slots, Pool suggestions and Quick checks waiting.</span></div></li>
+<li><span class="n">4</span><div><b>The Rough · to allocate</b><span>Builders checked and ready, not yet dealt. When Ryan has picks waiting, a <b>Release</b> button appears here (GTM app).</span></div></li>
+<li><span class="n">5</span><div><b>Groups</b><span>Priority Projects, Priority UNCLEAR, Priority LOAN IN PLACE (shows the lender), Allocated. Builders still being checked are not shown here.</span></div></li>
+<li><span class="n">6</span><div><b>Loan check</b><span>CLEAR = no construction loan found on these lots. UNCLEAR = a loan on or near the site, type unreadable: ask how they fund it. See the colour key below.</span></div></li>
+<li><span class="n">7</span><div><b>Pick: B = Ben, M = Mike</b><span>Dashed = picked, not released. Solid = released; lands on your Call Sheets after the Pick release run.</span></div></li>
+<li><span class="n">8</span><div><b>Project Status chips</b><span>Allocated or not, the loan check, and warnings such as <span class="chip c-amb">LLC NAME: CHECK PARENT</span>.</span></div></li>
+<li><span class="n">9</span><div><b>Ben takes it · Mike takes it · Pass</b><span>Ryan's buttons, on the GTM app only. Keys B, M, P do the same. Pressing <b>Release</b> starts the Pick release run: fresh HubSpot pull, Rough rebuilt, picks loaded, both apps republished, about 20 minutes. If a step fails nothing publishes and the next run is the backstop.</span></div></li>
+<li><span class="n">10</span><div><b>Loan check detail</b><span>The four checks behind the result: who borrowed, loans since the filing, is a loan on this site, and its kind.</span></div></li>
 </ol>
 </div>
 </div></section>
@@ -233,22 +252,23 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <section class="band"><div class="wrap">
 <h2>Scoreboard: how we're doing</h2>
 <div class="cols">
-<div class="card"><h3>The score is the top of the funnel</h3><p>A new builder engaged is +1. A Project submission is +3: it counts when the project enters New Submission, and drops if the deal is lost or put on HOLD before Capital Review. Capital Review and Deals score nothing, and so do calls and emails. Each week is a level: the most points wins it, and 4 levels make a round.</p></div>
-<div class="card"><h3>Three views</h3><p>Every number comes from HubSpot. Switch Team / Ben / Mike, and <b>This week</b> (the game and the Loop steps), <b>Pipeline</b> (open deals by stage) or <b>Relationships</b> (companies each rep owns at Engaged or later). The funnel view (Flow) is a page in Ryan's GTM app.</p></div>
+<div class="card"><h3>The score is the top of the funnel</h3><p>Ben vs Mike, one week at a time. A new builder engaged is <b>+100,000</b>. A Project submission is <b>+300,000</b> and earns a gold ★ win. Calls, emails, Capital Review and Deals score 0. Each week's winner earns a coin.</p></div>
+<div class="card"><h3>Three views</h3><p>Every number comes from HubSpot. Switch Team / Ben / Mike, and <b>This week</b> (the game, the week's effort and the 2027 Q1 goals), <b>Pipeline</b> (open deals by stage) or <b>Relationships</b> (companies each rep owns at Engaged or later). The funnel view (Flow) is a page in Ryan's GTM app.</p></div>
 </div>
 <div class="shot">
-<div class="frame"><img src="img/scoreboard.png" alt="Scoreboard tab, This week view: level banner, points, This week table, the goal and Needs attention; numbered callouts 1 to 9" width="2880" height="4528">
-<span class="pin" style="left:72.0%;top:4.2%">1</span><span class="pin" style="left:88.5%;top:4.2%">2</span><span class="pin" style="left:24.0%;top:8.8%">3</span><span class="pin" style="left:20.5%;top:13.4%">4</span><span class="pin" style="left:12.5%;top:24.6%">5</span><span class="pin" style="left:12.5%;top:31.8%">6</span><span class="pin" style="left:20.5%;top:41.7%">7</span><span class="pin" style="left:25.0%;top:55.6%">8</span><span class="pin" style="left:17.0%;top:82.8%">9</span></div>
+<div class="frame"><img src="img/scoreboard.png" alt="Scoreboard tab, This week view: week banner, scores, weeks, This week, 2027 Q1 goals; numbered callouts 1 to 10" width="2880" height="5274">
+<span class="pin" style="left:72.0%;top:5.6%">1</span><span class="pin" style="left:88.0%;top:5.6%">2</span><span class="pin" style="left:32.0%;top:7.5%">3</span><span class="pin" style="left:16.5%;top:21.5%">4</span><span class="pin" style="left:17.5%;top:27.6%">5</span><span class="pin" style="left:12.5%;top:44.7%">6</span><span class="pin" style="left:35.0%;top:47.6%">7</span><span class="pin" style="left:35.0%;top:64.5%">8</span><span class="pin" style="left:11.0%;top:83.2%">9</span><span class="pin" style="left:40.0%;top:92.5%">10</span></div>
 <ol class="key">
 <li><span class="n">1</span><div><b>Whose numbers</b><span>Team, Ben or Mike.</span></div></li>
 <li><span class="n">2</span><div><b>Which view</b><span>This week, Pipeline or Relationships.</span></div></li>
-<li><span class="n">3</span><div><b>Level banner</b><span>Which level of 4, its dates, days left, and who leads.</span></div></li>
-<li><span class="n">4</span><div><b>Score this level</b><span>Per rep, in the arcade band: New builder engaged ×100,000, Project submission ×300,000.</span></div></li>
-<li><span class="n">5</span><div><b>The levels</b><span>Past weeks (Warm-up) with their winner, this level (Stage 1), the stages still to play.</span></div></li>
-<li><span class="n">6</span><div><b>Scoring key</b><span>+100,000 engaged, +300,000 submission; Capital Review, Deals, calls and emails score 0.</span></div></li>
-<li><span class="n">7</span><div><b>This week</b><span>Per rep: Loop steps done of due so far, calls, emails, meetings, touches over 10 days, and a To do line with links.</span></div></li>
-<li><span class="n">8</span><div><b>The goal</b><span>The round goal per rep, with the weekly floor, submissions, late Loop steps and open Rough slots.</span></div></li>
-<li><span class="n">9</span><div><b>Needs attention</b><span>Most urgent first. Open "Names and what to do" to see who acts: Reps, Ryan or Ron. The 2-week effort calendar sits under "Daily effort and the Rough".</span></div></li>
+<li><span class="n">3</span><div><b>Week banner</b><span>Which week, its dates and days left.</span></div></li>
+<li><span class="n">4</span><div><b>Total score and this week</b><span>Per rep: total score, then this week's new builders engaged and Project submissions with their points. A submission shows ★ win.</span></div></li>
+<li><span class="n">5</span><div><b>The weeks</b><span>Each week's winner (coin), with engaged and projects per rep. The current week is lit; next weeks say "Ready?".</span></div></li>
+<li><span class="n">6</span><div><b>Scoring line</b><span>+100,000 a new builder engaged, +300,000 a Project submission; calls, emails, Capital Review and Deals score 0.</span></div></li>
+<li><span class="n">7</span><div><b>This week</b><span>Per rep: Loop steps done of due, calls, emails, meetings, touches by day for 2 weeks, and this round's progress. The round goal: 8 new builders engaged each by Jan 10.</span></div></li>
+<li><span class="n">8</span><div><b>2027 Q1 goals</b><span>From Justin's 2027 model: 20 Project submissions a month for the team (10 per rep), which needs about 120 engaged builders a month. Month-by-month targets by week.</span></div></li>
+<li><span class="n">9</span><div><b>Today's pace</b><span>This week so far against the Q1 weekly goal, per rep and for the team.</span></div></li>
+<li><span class="n">10</span><div><b>Detail</b><span>Open for engaged builders by name and week, daily effort, engagement rate and cadence.</span></div></li>
 </ol>
 </div>
 </div></section>
@@ -258,7 +278,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <div class="scroll"><table>
 <thead><tr><th>You see</th><th>It means</th></tr></thead>
 <tbody>
-<tr><td><span class="chip" style="background:#9cc8f5;color:#fff">Plan (r)</span> <span class="chip" style="background:#5aa6ee;color:#fff">Plan (a)</span> <span class="chip" style="background:#1f7fde;color:#fff">Plat (r)</span> <span class="chip" style="background:#0a5fc0;color:#fff">Plat (a)</span> <span class="chip" style="background:#004080;color:#fff">Building</span></td><td>Stage bar: plan in review, plan approved, plat in review, plat approved/recorded, building. A longer, darker bar = further along. Plat (a) = finished lots, construction loan now.</td></tr>
+<tr><td><span class="chip" style="background:#8a91a0;color:#fff">Plan (r)</span> <span class="chip" style="background:#7a8191;color:#fff">Plan (a)</span> <span class="chip" style="background:#6a7182;color:#fff">Plat (r)</span> <span class="chip" style="background:#5e6575;color:#fff">Plat (a)</span> <span class="chip" style="background:#343946;color:#fff">Building</span></td><td>Stage bar: plan in review, plan approved, plat in review, plat approved/recorded, building. A longer, darker bar = further along. Plat (a) = finished lots, construction loan now.</td></tr>
 <tr><td><span class="chip c-blue">● CLEAR</span></td><td>Loan check found no construction loan covering these lots.</td></tr>
 <tr><td><span class="chip c-pale">ENTITY MATCH</span> <span class="chip c-pale">NO ADDRESS</span> <span class="chip c-pale">LOAN INTEL</span></td><td>Passed the loan check with a note: matched by entity, no address to check, or a loan elsewhere worth asking about.</td></tr>
 <tr><td><span class="chip c-amb">● UNCLEAR</span></td><td>A loan sits on or near the site; its type is unreadable. Ask how they fund it.</td></tr>
@@ -266,10 +286,12 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <tr><td><span class="chip c-amb">● personal email: ask for the company email</span></td><td>Only a Gmail, Yahoo or internet-provider address is on record.</td></tr>
 <tr><td><span class="dot" style="background:#A6DCC0;border:1.5px solid #2E8B5E"></span><span class="dot" style="background:#F3B2AC;border:1.5px solid #C0392B"></span><span class="dot" style="background:linear-gradient(90deg,#A6DCC0 50%,transparent 50%);border:1.5px solid #2E8B5E"></span><span class="dot" style="border:1.5px solid #9aa4b2"></span><span class="dot" style="background:#d1d5db"></span></td><td>Loop dots: done on pace · missed or done late · Day 1 email, no call logged · not yet · CEO reply not live yet.</td></tr>
 <tr><td><b>16</b> of 40 · <span style="color:#C0392B;font-weight:700">2 late</span></td><td>Slot count (Call Sheets and Allocation Pool): slots in use of 40; red = late. Hover for open, suggested and waiting.</td></tr>
-<tr><td><span class="chip" style="background:#0073E6;color:#fff">17 lots</span></td><td>Lots on this project.</td></tr>
-<tr><td><b style="color:#111317">✕</b> on a map</td><td>Where the project is. Small rings with airport codes (CLT, RDU, IAH, AUS, ATL) are our markets.</td></tr>
-<tr><td><span class="chip" style="background:#F7941D;color:#000">HubSpot Refresh</span></td><td>Re-reads HubSpot for your cards now.</td></tr>
-<tr><td><span class="chip c-blue">✓ Data OK</span> <span class="chip c-amb">! 1 needs attention</span> <span class="chip c-red">Refresh failed</span></td><td>Data health (top right). It judges the build, not the clock: it fails when a pull is missing or the build is from an earlier day (ET), and warns when the oldest pull is more than 1 hour older than the build. If it stays, tell Ryan.</td></tr>
+<tr><td><span class="chip c-amb">★ win</span></td><td>A Project submission this week (Scoreboard and the Key).</td></tr>
+<tr><td><span class="chip" style="background:#343946;color:#fff">17 lots</span></td><td>Lots on this project.</td></tr>
+<tr><td><b style="color:var(--ink)">✕</b> on a map</td><td>Where the project is. Small rings with airport codes (CLT, RDU, IAH, AUS, ATL, DFW and others) mark the markets. Every metro Keenan loads is in scope.</td></tr>
+<tr><td><span class="chip" style="background:#0062C4;color:#fff">HubSpot Refresh</span></td><td>Re-reads HubSpot for your cards now.</td></tr>
+<tr><td><span class="chip c-blue">✓ Data OK</span> <span class="chip c-amb">! 1 needs attention</span> <span class="chip c-red">Refresh failed</span></td><td>Data health (top right). It shows the last HubSpot refresh: blue ✓ up to 2 hours old, yellow ! over 2 hours, red × when a pull is missing today or the build is from an earlier day (ET). Refreshes run every 2 hours on weekdays. If it stays yellow or red, tell Ryan.</td></tr>
+<tr><td>(no house number) <span class="chip c-amb">Confirm they build homes</span></td><td>Something is not on record. Confirm it with the builder on the call.</td></tr>
 <tr><td><span class="chip c-amb">Disqualified in HubSpot</span></td><td>HubSpot marks this builder Disqualified but Ryan released it to you. Read the HubSpot notes for the reason before you call.</td></tr>
 </tbody></table></div>
 </div></section>
@@ -284,10 +306,10 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <p>Each box is one step and who owns it. Your step is in yellow.</p>
 <div class="flow">
 <div class="st"><span class="who">Keenan</span><b>County filings</b><span>Builders and projects sheet: plats, plans, leads</span></div>
-<div class="st"><span class="who">Claude · 6:02 am</span><b>Morning run</b><span>Pulls HubSpot, ranks builders, runs loan checks (weekdays)</span></div>
-<div class="st"><span class="who">Ryan</span><b>Signal Radar</b><span>The only door for leads: web presence, then loan check, then contact. Release creates the HubSpot company, contact and Lead</span></div>
+<div class="st"><span class="who">Claude · 6:02 am</span><b>Morning run</b><span>Pulls HubSpot, ranks builders, runs every gate and check (weekdays); a Data refresh every 2 hours after</span></div>
+<div class="st"><span class="who">Ryan</span><b>Signal Radar</b><span>The only door for leads: company named, address, timely, homebuilder, loan check, contact. Release creates the HubSpot company, contact and Lead</span></div>
 <div class="st"><span class="who">Ryan</span><b>Allocation Pool</b><span>Ryan picks and releases in the GTM app; a Pick release run loads them</span></div>
-<div class="st"><span class="who">Reps</span><b>Call Sheets</b><span>Call, PUSH Call Log to HubSpot, answer the Quick check</span></div>
+<div class="st"><span class="who">Reps</span><b>Call Sheets</b><span>Call, PUSH Call Log to HubSpot, send the Suggested email, answer the Quick check, mark Bad leads</span></div>
 <div class="st"><span class="who">Claude</span><b>Scoreboard + GTM Strategist</b><span>Reads HubSpot, lists decisions and HubSpot fixes</span></div>
 <div class="st ron"><span class="who">Ron · Fri 3 pm</span><b>HubSpot Implementation</b><span>Makes the week's changes; next run checks them</span></div>
 </div>
@@ -296,20 +318,23 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
 <h2>The GTM Strategist page (sales manager's dashboard)</h2>
-<p>Ryan's page in the GTM app, shared with you for the HubSpot Implementation list. It holds his decisions, your list and the rules in force, each with its data date and source. Below: the parts that matter to you, cut from one long page (top, Rules in force, and the foot).</p>
+<p>Ryan's page in the GTM app, shared with you for the HubSpot Implementation list. It holds his decisions, your list and the rules in force, each with its data date and source. Below: the parts that matter to you, cut from one long page (top, Rules in force, and the foot; dashed lines mark the cuts).</p>
 <div class="shot">
-<div class="frame"><img src="img/gtm.png" alt="GTM Strategist page: Rough size, decisions, HubSpot Implementation, Rules in force, Friday clean-up and County filings; numbered callouts 1 to 9" width="2880" height="5686">
-<span class="pin" style="left:11.1%;top:6.4%">1</span><span class="pin" style="left:13.1%;top:11.7%">2</span><span class="pin" style="left:19.9%;top:26.6%">3</span><span class="pin" style="left:41.0%;top:28.6%">4</span><span class="pin" style="left:54.5%;top:28.6%">5</span><span class="pin" style="left:12.6%;top:54.8%">6</span><span class="pin" style="left:54.0%;top:56.8%">7</span><span class="pin" style="left:26.5%;top:85.3%">8</span><span class="pin" style="left:25.5%;top:89.9%">9</span></div>
+<div class="frame"><img src="img/gtm.png" alt="GTM Strategist page: Bad leads, Rep feedback, Rough size, decisions, HubSpot Implementation, Rules in force, Waiting on Keenan, Friday clean-up and County filings; numbered callouts 1 to 12" width="2880" height="7970">
+<span class="pin" style="left:17.5%;top:4.9%">1</span><span class="pin" style="left:19.8%;top:13.6%">2</span><span class="pin" style="left:9.8%;top:36.4%">3</span><span class="pin" style="left:12.6%;top:40.2%">4</span><span class="pin" style="left:19.4%;top:55.5%">5</span><span class="pin" style="left:37.5%;top:57.2%">6</span><span class="pin" style="left:60.0%;top:57.2%">7</span><span class="pin" style="left:13.0%;top:67.3%">8</span><span class="pin" style="left:96.5%;top:69.5%">9</span><span class="pin" style="left:16.8%;top:76.0%">10</span><span class="pin" style="left:25.5%;top:86.8%">11</span><span class="pin" style="left:24.5%;top:92.5%">12</span></div>
 <ol class="key">
-<li><span class="n">1</span><div><b>Rough size</b><span>Slots per rep (25 today). Ryan changes it here; it applies at the next 6:02 am run and is logged on the Rules timeline.</span></div></li>
-<li><span class="n">2</span><div><b>Your decisions</b><span>Ryan's list: only items the Strategist has a recommendation on.</span></div></li>
-<li><span class="n">3</span><div><b>HubSpot Implementation</b><span class="ron-line"><b>Your list.</b> One line per change: what, since when, source.</span></div></li>
-<li><span class="n">4</span><div><b>Status</b><span><span class="chip c-todo">To do</span> <span class="chip c-done">Done</span> or Blocked (with who it waits on). Done items drop off the next Friday.</span></div></li>
-<li><span class="n">5</span><div><b>Checked in HubSpot</b><span>The morning run re-reads HubSpot, read-only. If a fix is already true, it isn't on your list.</span></div></li>
-<li><span class="n">6</span><div><b>Rules in force</b><span>One line per settled or trial decision, with its id (D-001 to D-035 today). Reps see the same list on Call Sheets.</span></div></li>
-<li><span class="n">7</span><div><b>Ron tag</b><span>Marks the rules that are your HubSpot rules: company, contact and Lead creates, owners.</span></div></li>
-<li><span class="n">8</span><div><b>Friday clean-up</b><span>Builders Ryan passed on; he keeps or clears each pass.</span></div></li>
-<li><span class="n">9</span><div><b>County filings</b><span>How fresh Keenan's plat data is, by county.</span></div></li>
+<li><span class="n">1</span><div><b>Bad leads</b><span>Builders a rep sent back. Ryan presses Agree (stays held with the rep's reason) or Disagree (back to the Allocation Pool).</span></div></li>
+<li><span class="n">2</span><div><b>Rep feedback → gates</b><span>Where the reps' Quick check answers disagree with a gate. Nothing changes without Ryan's yes.</span></div></li>
+<li><span class="n">3</span><div><b>Rough size</b><span>Slots per rep (40 today). Ryan changes it here; it applies at the next 6:02 am run and is logged on the Rules timeline.</span></div></li>
+<li><span class="n">4</span><div><b>Your decisions</b><span>Ryan's list: only items the Strategist has a recommendation on.</span></div></li>
+<li><span class="n">5</span><div><b>HubSpot Implementation</b><span><b>Your list.</b> One line per change: what, since when, source.</span></div></li>
+<li><span class="n">6</span><div><b>Status</b><span><span class="chip c-todo">To do</span> <span class="chip c-done">Done</span> or Blocked (with who it waits on). Done items drop off the next Friday.</span></div></li>
+<li><span class="n">7</span><div><b>Checked in HubSpot</b><span>The morning run re-reads HubSpot, read-only. If a fix is already true, it isn't on your list.</span></div></li>
+<li><span class="n">8</span><div><b>Rules in force</b><span>One line per settled or trial decision, with its id (D-001 to D-104 today). Reps see the same list on Call Sheets.</span></div></li>
+<li><span class="n">9</span><div><b>Ron tag</b><span>Marks the rules that are your HubSpot rules: company, contact and Lead creates, owners.</span></div></li>
+<li><span class="n">10</span><div><b>Waiting on Keenan</b><span>Facts only Keenan can add (lat/long, parcel number) and the reps' Quick check fixes.</span></div></li>
+<li><span class="n">11</span><div><b>Friday clean-up</b><span>Builders Ryan passed on; he keeps or clears each pass.</span></div></li>
+<li><span class="n">12</span><div><b>County filings</b><span>How fresh Keenan's plat data is, by county.</span></div></li>
 </ol>
 </div>
 </div></section>
@@ -324,7 +349,6 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <li>Before a bulk change, export the records you'll touch, so it can be undone.</li>
 <li>Work every <span class="chip c-todo">To do</span>. Urgent items are flagged.</li>
 <li>If you can't finish one, tell Ryan who it waits on: it shows as Blocked.</li>
-<li>Check the Scoreboard "Needs attention" blocks: "Names and what to do" shows which ones name you.</li>
 </ul>
 </div>
 <div class="card">
@@ -348,4 +372,4 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <div class="note">Agents never send an email, place a call or contact a builder, lender or rep. Agents never update, delete or merge a Lead, and never change any other field. Every HubSpot write beyond the rows above comes to you as one line: builder, what to change, why.</div>
 </div></section>
 
-<footer class="band"><div class="wrap">Screens from the Dec 15, 2026 build. Phones and emails are blurred in this guide. Questions or something looks wrong: tell Ryan.</div></footer>
+<footer class="band"><div class="wrap">Screens from the Dec 22, 2026 build. Phones and emails are blurred in this guide. Questions or something looks wrong: tell Ryan.</div></footer>
