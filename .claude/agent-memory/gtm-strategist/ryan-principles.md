@@ -2636,3 +2636,7 @@ Became: D-103, built by the New lead processing thread.
 - Counts since 2026-12-15: commits blocked by the contact scrub 0; builds where pii_tracked fired 0 of 8; refresh pushes refused by the cloud permission check 3 today (7:37, 9:37, 1:37), each leaving main's publish ledger behind the live pages so the next refresh stopped.
 - Asked A (keep D-037; the Data refresh pushes run files and the publish ledger first, the Master Leads and Market Data tables second) or B (keep as is; trunk fixes the ledger by hand). Ryan: "A".
 - Became: D-037 settled; data-refresh.md step 6.3 is two commits and two pushes; a refused push is named in the final line, never worked around.
+
+## 2026-12-22 · One agent owns "every check ran": Builder Prioritization and Processing
+Said (to the New lead processing thread): "But why wouldn't checks run? Who is in charge of making sure all checks are run?" Then, on the proposal that the Data refresh own it: "The data refresh is a process, it's not an agent". Asked A (a new Lead Processing agent) / B (GTM Strategist) / C (Builder Prioritization): "C - the agent should be Builder Prioritization and Processing now."
+Became: D-NEW-processing. The agent keeps its id; it is renamed and made accountable for checks not run = 0, working the one check list after every gate run.

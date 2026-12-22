@@ -93,6 +93,8 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
    `runs/<today>/coverage.json`. Any `alert` line is the first line of Ryan's note, in plain words with the lead, the
    check and its owner; `ladder.amber` rows (a check not run two gate runs in a row) follow it under Blocked / flagged.
    No `coverage.json`, or `coverage.py --health` exits 1: the first line is "lead checks were not counted today".
+   The agent accountable for the count reaching 0 is Builder Prioritization and Processing (D-NEW-processing): send it
+   "processing" after every gate run and carry its one-line report; you alert Ryan, it runs the checks.
 1. **Read yesterday's results.** From HubSpot: calls, emails, replies, lifecycle-stage
    changes and deal-stage changes since the previous run (find the previous run folder
    under `runs/`). From `runs/<previous>/`: what each agent produced and flagged.
