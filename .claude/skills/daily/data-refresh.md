@@ -117,7 +117,7 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
    A `STOPPED <key>` line (failed build, view not the ledger's, or an outside publish live) stops **that page only**: the
    apps and other pages still publish, no alert beyond the final line, which names it ("Lead gates stopped: <reason>").
 3. One commit, one push, each git command alone (Ryan, 2026-12-22: "A and drop the sensitive data gate. Remove that. We
-   will add back in at a later date"; D-NEW-pushgate). Five refresh pushes in a row (7:37 AM to 3:37 PM) were refused by the
+   will add back in at a later date"; D-106). Five refresh pushes in a row (7:37 AM to 3:37 PM) were refused by the
    cloud permission check as "Sensitive Information Leakage", the 3:37 one with the lead tables already left out. Each
    refused call chained git with other commands (`&&`, `|`). `git add`, `git commit`, `git pull` and `git push` are on the
    allow list in `.claude/settings.json`, so run each as **its own Bash call**, with nothing chained before or after it:

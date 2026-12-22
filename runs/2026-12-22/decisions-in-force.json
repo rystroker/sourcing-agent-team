@@ -531,8 +531,8 @@
    "line": "Every Elementix loan check reads loans recorded from 3 months before the project's filing date onward; one window for board rows, Radar leads and re-checks. The four checks and the 75% drop rule are unchanged (D-105)"
   },
   {
-   "id": "D-NEW-pushgate",
-   "line": "The Data refresh commits its run files and the Master Leads and Market Data tables in one commit and pushes to main, each git command as its own call on the settings allow list (git add, commit, pull, push), so the cloud permission check's sensitive-data judgment no longer gates the push. Removed for now; to be added back later (open item OI-24). The pre-commit contact tokenizing stays. Supersedes the two-commit split in D-037 (D-NEW-pushgate)"
+   "id": "D-106",
+   "line": "The Data refresh commits its run files and the Master Leads and Market Data tables in one commit and pushes to main, each git command as its own call on the settings allow list (git add, commit, pull, push), so the cloud permission check's sensitive-data judgment no longer gates the push. Removed for now; to be added back later (open item OI-24). The pre-commit contact tokenizing stays. Supersedes the two-commit split in D-037 (D-106)"
   }
  ]
 }
