@@ -7,7 +7,7 @@ memory: project
 color: blue
 disallowedTools: Agent
 tools:  # allowlist (harness-paper check, Ryan 2026-11-29); connector writes are also denied in .claude/settings.json
-  - WebSearch   # the web / builder check is this agent's since 2026-12-22 (D-NEW-processing)
+  - WebSearch   # the web / builder check is this agent's since 2026-12-22 (D-104)
   - WebFetch
   - Bash
   - Read
@@ -33,7 +33,7 @@ and `reference/hubspot.md` first.
 
 Two jobs. The Call List (below), and **Processing**.
 
-## Processing: every lead through every check (D-NEW-processing)
+## Processing: every lead through every check (D-104)
 
 Ryan, 2026-12-21: "any time new leads are loaded, I need to be able to wake up in the morning, with each and every one of
 them processed and run through all gates." 2026-12-22: "But why wouldn't checks run? Who is in charge of making sure all

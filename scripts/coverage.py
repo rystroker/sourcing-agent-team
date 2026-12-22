@@ -23,7 +23,7 @@ FREE = ("entity_named", "address", "timely", "homebuilder", "project")     # a h
 CHECKS = {"not_financed": "loan screen", "homebuilder": "web / builder check", "theirs": "site-owner check",
           "contact_on_file": "contact check", "paid_lookup": "contact lookup", "hubspot": "HubSpot read-back"}
 UNRUN = re.compile(r"\bnot run\b|not checked yet(?!: checked)|not read back yet|no evidence yet|not checked$", re.I)
-# One agent is accountable for every check running (Ryan, 2026-12-22, D-NEW-processing): Builder Prioritization and
+# One agent is accountable for every check running (Ryan, 2026-12-22, D-104): Builder Prioritization and
 # Processing. OWNER says what each check waits on; HOW is the step on its list (runs/<d>/processing-todo.csv).
 ACCOUNTABLE = "Builder Prioritization and Processing"
 OWNER = {"loan screen": f"{ACCOUNTABLE} (Elementix loan check)", "web / builder check": f"{ACCOUNTABLE} (web lookup)",
@@ -215,7 +215,7 @@ def alert(c, prev):
 
 
 def todo(c):
-    """The one check list (D-NEW-processing): one row per lead and check not run, plus each overdue loan re-check, with how
+    """The one check list (D-104): one row per lead and check not run, plus each overdue loan re-check, with how
     to run it. The Builder Prioritization and Processing agent works it until it is empty."""
     out = [{"id": u["id"], "builder": u["builder"], "project": u["project"], "check": k, "how": HOW.get(k, ""),
             "runs_not_run": u.get("runs", 1), "since": u.get("since", "")} for u in c.get("unrun", []) for k in u["checks"]]

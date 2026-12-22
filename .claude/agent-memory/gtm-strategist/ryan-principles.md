@@ -2639,4 +2639,4 @@ Became: D-103, built by the New lead processing thread.
 
 ## 2026-12-22 · One agent owns "every check ran": Builder Prioritization and Processing
 Said (to the New lead processing thread): "But why wouldn't checks run? Who is in charge of making sure all checks are run?" Then, on the proposal that the Data refresh own it: "The data refresh is a process, it's not an agent". Asked A (a new Lead Processing agent) / B (GTM Strategist) / C (Builder Prioritization): "C - the agent should be Builder Prioritization and Processing now."
-Became: D-NEW-processing. The agent keeps its id; it is renamed and made accountable for checks not run = 0, working the one check list after every gate run.
+Became: D-104. The agent keeps its id; it is renamed and made accountable for checks not run = 0, working the one check list after every gate run.
