@@ -5,9 +5,9 @@
 "stages": {
 "Worked": 113,
 "Not a fit": 143,
-"Checking": 160,
+"Checking": 152,
 "Ready": 0,
-"Pool": 1,
+"Pool": 9,
 "Needs contact": 2
 },
 "web_presence": {
@@ -231,7 +231,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -560,10 +560,10 @@
 "order": 1,
 "date": "2026-09-28",
 "lots": 5,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -996,7 +996,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -1290,8 +1290,8 @@
 "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
@@ -1382,10 +1382,10 @@
 "order": 1,
 "date": "2026-08-06",
 "lots": 6,
-"stage": "Checking",
-"pattern": "web presence not checked yet",
-"owner": "Claude",
-"next": "web lookup on the next release run, then the loan check",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1559,9 +1559,9 @@
 "date": "2026-08-06",
 "lots": 12,
 "stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4412,7 +4412,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -4740,10 +4740,10 @@
 "order": 3,
 "date": "2026-07-20",
 "lots": 6,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"stage": "Pool",
+"pattern": "loan UNCLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4797,10 +4797,10 @@
 "order": 3,
 "date": "2026-07-15",
 "lots": 56,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4970,10 +4970,10 @@
 "order": 3,
 "date": "2026-07-02",
 "lots": 8,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"stage": "Pool",
+"pattern": "loan UNCLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5265,9 +5265,9 @@
 "date": "2026-07-01",
 "lots": 19,
 "stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5995,7 +5995,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -6084,10 +6084,10 @@
 "order": 4,
 "date": "2026-12-03",
 "lots": 5,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"stage": "Pool",
+"pattern": "loan NO ADDRESS",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7267,10 +7267,10 @@
 "order": 4,
 "date": "2026-10-05",
 "lots": 33,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7622,10 +7622,10 @@
 "order": 4,
 "date": "2026-09-24",
 "lots": 6,
-"stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"stage": "Pool",
+"pattern": "loan UNCLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
