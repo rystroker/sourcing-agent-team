@@ -58,3 +58,5 @@ Update: 2026-12-21 ~17:40 ET data refresh (requested, not committed). Tails from
 Update: 2026-12-21 ~18:40 ET data-refresh step 3 (requested, not committed). Globals/X/C3/ARM-E/R full, tails from 12-14/17; harvested by scratchpad script (B1/B4 new-id check must compare the id column, index 2). No new B1/B4 ids. CB1 still rejected.
 
 Update: last run **2026-12-22** (Tuesday, unattended cloud run ~05:45 ET; previous 2026-12-21). WSTART 2026-10-26, CSTART 2026-12-14. cp -r 12-21 raw, tails from 12-16/18, globals in full. No new company ids.
+
+Update: 2026-12-22 ~06:15 ET data-refresh step 3 (requested, not committed). Current queries re-run and harvested by script; no row changed except EM Dec (Michael 40, Ben 32). Harvest trap: row results with "Activity [hs_object_id]" and "Company [hs_object_id]" share a property name, so map columns by full header first. All-arm tails can be queried without the long IN list and filtered to the arm ids in code.
