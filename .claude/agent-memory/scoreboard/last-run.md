@@ -60,3 +60,5 @@ Update: 2026-12-21 ~18:40 ET data-refresh step 3 (requested, not committed). Glo
 Update: last run **2026-12-22** (Tuesday, unattended cloud run ~05:45 ET; previous 2026-12-21). WSTART 2026-10-26, CSTART 2026-12-14. cp -r 12-21 raw, tails from 12-16/18, globals in full. No new company ids.
 
 Update: 2026-12-22 ~06:35 ET data refresh (requested, not committed). Globals/X/C3/ARM/CB1 in full, tails from 12-17 (weeks from 12-14), B footers by LIMIT 1; every screen input unchanged.
+
+Update: 2026-12-22 ~06:50 ET second data refresh (requested, not committed). All current queries re-run and harvested by script from the own subagent jsonl; no screen input changed.
