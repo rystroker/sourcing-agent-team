@@ -2626,3 +2626,4 @@ Became: a new thread ("Rough to 40") builds it: the slot size parameter, every r
 ## 2026-12-22 · Wake County gets loan checks
 Said: on the 19 overdue Elementix re-checks, "but remember if there is any value of running a Wake County check"; the trunk found Elementix lists Wake County LIVE (1,937,103 documents, latest 2026-12-17, 91% entity coverage), so the November rule "Wake County has no mortgage records" is stale. Asked A (drop the Wake rule, run all 19 re-checks, loan-screen every Wake builder in a Rough or on the Radar) / B (run the 19 only): "a".
 Became: D-NEW-wakescreen, built by the New lead processing thread.
+- Rough to 40 go-live (43 open slots, 15 builders ready in the Pool): A 40 tonight, slots fill as Ryan releases / B keep 25 until the Pool can fill 40 / C 30 now: "A" → merges after the 5:37 PM refresh (D-062); D-NEW-rough40 supersedes D-016.
