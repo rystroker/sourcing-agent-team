@@ -709,9 +709,9 @@ def pl_loan_screens(date):
 
 def pl_loan_gate(r, ls):
     """The loan gate for a Projects & land row from its loan screen (same four checks as the call list; drop only when open
-    construction loans cover 3/4 of the lots), or None when it was never screened. Wake has no mortgage records: pass."""
+    construction loans cover 3/4 of the lots), or None when it was never screened. A county the rules list as having no mortgage records passes."""
     if (r.get("county") or "").strip() in (_P.get("loan_screen") or {}).get("counties_without_mortgage_data", []):
-        return {"result": "pass", "why": "no mortgage records (Wake County)"}
+        return {"result": "pass", "why": f"no mortgage records ({r['county'].strip()} County)"}
     if not ls:
         return None
     st, dec = (ls.get("status_code") or "").strip().upper(), (ls.get("decision") or "").strip().lower()
@@ -1010,7 +1010,7 @@ def self_test():
     assert pl_loan_gate({"county": "Harris"}, {"status_code": "CLEAR", "decision": "keep"})["result"] == "pass"
     assert pl_loan_gate({"county": "Harris"}, {"decision": "drop", "loan_kind": "construction", "still_open": "yes"})["result"] == "fail"
     assert pl_loan_gate({"county": "Harris"}, {"decision": "drop", "loan_kind": "lot_or_land"})["result"] == "unknown"
-    assert pl_loan_gate({"county": "Wake"}, None)["result"] == "pass"
+    assert pl_loan_gate({"county": "Wake"}, None) is None   # Wake is screened like any county (Ryan, 2026-12-22)
     ov = overlay_findings({"latest_lot_purchase_on": "not yet"}, {"latest_lot_purchase_on": "2026-11-02"})
     assert ov["latest_lot_purchase_on"] == "2026-11-02" and overlay_findings({"first_lot_deed_on": "2026-05-01"}, {"first_lot_deed_on": "2025-01-01"})["first_lot_deed_on"] == "2026-05-01"
     print("gates self-test: 49 passed")

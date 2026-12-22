@@ -40,14 +40,14 @@ def pkey(builder_id, project):
 
 def loan_of(key, county, loans):
     """The loan screen for one Projects row (decisions-loan.csv): its status code, else keep/drop/unsure as CLEAR /
-    LOAN IN PLACE / UNCLEAR; Wake County has no mortgage records (NO DATA); none = not run."""
+    LOAN IN PLACE / UNCLEAR; NO DATA = the check found no records to read; none = not run."""
     r = loans.get(key)
     if r:
         sc = (r.get("status_code") or "").strip().upper()
         if sc:
             return sc
         return {"keep": "CLEAR", "drop": "LOAN IN PLACE", "unsure": "UNCLEAR"}.get((r.get("decision") or "").strip(), "")
-    return "NO DATA" if (county or "").strip().lower() == "wake" else ""
+    return ""   # Wake is screened like every county (Ryan, 2026-12-22): no record = not run
 
 
 def project_row(c, today, of, reg):
@@ -156,7 +156,7 @@ def self_test():
     g4 = {**g, "homebuilder": ("fail", "land developer"), "reachable": ("unknown", "no contact")}
     assert stop_of(g4)[0] == "Real homebuilder"
     assert pkey("B1", "Oak Ridge, Phase 2") == pkey("B1", "oak ridge phase 2")
-    assert loan_of("x", "Wake", {}) == "NO DATA" and loan_of("k", "", {"k": {"decision": "drop"}}) == "LOAN IN PLACE"
+    assert loan_of("x", "Wake", {}) == "" and loan_of("k", "", {"k": {"decision": "drop"}}) == "LOAN IN PLACE"
     print("projects_funnel self-test: PASS")
     return 0
 

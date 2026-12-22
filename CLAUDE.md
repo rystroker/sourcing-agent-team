@@ -202,7 +202,7 @@ Finding: both reps log emails and almost no calls; HubSpot cannot say whether ca
   LOAN INTEL or UNCLEAR (`scripts/unlock_queue.py`; Ryan, 2026-12-09, 2026-12-17, 2026-12-21; D-070, D-097, D-098), with no
   daily cap (D-093); every unlock is logged by `scripts/tool_guard.py`.
   Still no contact → the Signal Radar "Needs contact" group, not Allocation. Skip Tracing at large stays on hold.
-- Wake County has no mortgage records: its builders rank and are eligible, flagged "no mortgage data".
+- Wake County is loan-screened like every county (Elementix carries its mortgages; Ryan, 2026-12-22, D-NEW-wakescreen). A check that finds no records to read still passes flagged NO DATA.
 
 **The Rough, the Corral and the Loop**
 

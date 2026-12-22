@@ -235,10 +235,8 @@
   },
   "drop_if_recorded_on_or_after": "entered_stage_on",
   "no_address_check": "builder",
-  "counties_without_mortgage_data": [
-   "Wake"
-  ],
-  "flag_text": "loan screen not possible (Wake)",
+  "counties_without_mortgage_data": [],
+  "flag_text": "loan screen not possible (no mortgage records for this county)",
   "match_min_confidence": 0.8,
   "state_by_county": {
    "York": "SC",

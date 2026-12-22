@@ -517,6 +517,10 @@
   {
    "id": "D-101",
    "line": "The D-100 two-signal homebuilder test stays off (backtest 2026-12-21: 11 of 111 known builders pass, 2 of 21 known non-builders; the numbers go to Keenan for the parent-builder mapping). Short term: a lead stopped at the homebuilder gate for lack of proof passes, flagged for the rep with what is missing, when county records show 1+ builder signal or research reads the company as a homebuilder or developer; evidence against still holds. Review after 2 weeks: reps' 'Not a builder' marks on flagged leads (D-101; trial, review 2027-01-04)"
+  },
+  {
+   "id": "D-NEW-wakescreen",
+   "line": "Wake County gets the loan check like every county (Elementix lists Wake NC live: 1,937,103 documents, latest recording 2026-12-17, 91% entity coverage). rules loan_screen.counties_without_mortgage_data is empty; every Wake builder in a Rough or on the Radar is screened with the same four checks; the weekly re-check is part of the one check list. A check that finds no records to read still passes, flagged NO DATA (D-NEW-wakescreen)"
   }
  ]
 }

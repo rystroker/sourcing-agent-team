@@ -17,7 +17,8 @@ import csv, datetime as dt, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEENAN = "Keenan's sheet notes (reference/keenan-sheet.md)"
-NO_MORTGAGES = {"Wake"}                                  # reference/keenan-sheet.md, "Known gaps"
+NO_MORTGAGES = set(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules", "prioritization.json"),
+                                   encoding="utf-8"))["loan_screen"]["counties_without_mortgage_data"])   # the one home (rules); empty since 2026-12-22
 FEW_PERMITS = {"Chatham", "Franklin", "York", "Union"}   # same
 STALE_DAYS = 90
 STEP_LABEL = {"plan_filed": "plan filed, in review", "plan_approved": "plan approved", "plat_in_review": "plat in review",
@@ -121,6 +122,7 @@ def _test():
                           "approver": {"text": "A", "source_url": "https://a"}, "bonding": {"text": "B", "source_url": "http://bad"},
                           "steps": {"plat_in_review": {"text": "R", "source_url": "https://r"}}}}
     _DATA = {"Wake": {"filings": 10, "plats_waiting": 4, "plats_undated": 1}}
+    NO_MORTGAGES.add("Wake")   # the note still works for any county the rules list (none since 2026-12-22)
     w = info("Wake County", "plat in review")
     assert w["lead"]["text"] == "R" and w["step_label"] == "plat in review", w
     assert [n["text"] for n in w["notes"]] == ["A", "S"], w["notes"]          # http source dropped; state rule inherited

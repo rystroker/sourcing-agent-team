@@ -170,8 +170,8 @@ only that the project exists and its stage; that answer, then a dated record, re
    floor). No entity, unplaceable same-county loans, or a bank facility in the metro inside
    12 months with no site check = `unsure`, with what would settle it. Write one row per
    candidate to `runs/<today>/decisions-loan.csv` (columns as in
-   `scripts/build_call_list.py`, plus `loan_kind` and `still_open`; `method` = v3). Wake County rows cannot be screened (no mortgage
-   records): they rank and are eligible, each flagged "no mortgage data" (Ryan, 2026-12-01). Mortgage data has three uses (`CLAUDE.md` ground rule 3, D-032): this decision, and the
+   `scripts/build_call_list.py`, plus `loan_kind` and `still_open`; `method` = v3). Wake County rows are screened like every county
+   (Elementix carries Wake mortgages; Ryan, 2026-12-22). Mortgage data has three uses (`CLAUDE.md` ground rule 3, D-032): this decision, and the
    "loan intel" flag the brief carries to the rep. It is never in a why-sentence and never orders rows. The daily `countyName` filter on Elementix mortgage
    calls returns nothing even when loans exist; filter by date and bounds instead.
 5. **Build.** `scripts/build_call_list.py --date <today> --markets <...>` (no `--cap`: the daily cap is retired,

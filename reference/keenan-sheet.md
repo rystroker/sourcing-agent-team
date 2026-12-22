@@ -10,7 +10,7 @@ for the counties loaded, plus recorded mortgages and deeds from Elementix.
 Counties covered: Charlotte (10), Houston (5), Raleigh area (9), Austin (Williamson only),
 Atlanta (Forsyth only). DFW and Tampa are not loaded.
 
-Known gaps: Wake County has no recorded mortgage data. Some counties publish few or no
+Known gaps: the sheet itself has no mortgage data for Wake County (Elementix does; Wake is loan-screened since 2026-12-22). Some counties publish few or no
 building permits (Chatham, Franklin, York, Union), so stage there is read from sales.
 
 ## Projects & land tab (columns A..W, in order)
@@ -74,7 +74,7 @@ pct_lots_planned_platted, pct_building, pct_stalled, projects_all, lots_all, fir
 Any non-blank `excluded` value drops the builder. No exceptions.
 
 ## What the sheet's Definitions tab already says (read it before asking Keenan for anything)
-- **Known gaps:** Wake County has no recorded mortgage data. Some counties publish few or no building permits (Chatham, Franklin, York, Union named),
+- **Known gaps:** the sheet has no mortgage data for Wake County (Elementix does; Wake is loan-screened since 2026-12-22). Some counties publish few or no building permits (Chatham, Franklin, York, Union named),
   so stage there is read from sales; 506 rows carry the note `no permits on record; stage from sales`.
 - **Builder land** is parcels of 2.5 to 50 acres owned by a home builder, with no building and not subdivided. Common areas, HOA, exempt,
   commercial and condo land uses are already left out.
@@ -97,5 +97,5 @@ Any non-blank `excluded` value drops the builder. No exceptions.
   row; they are kept and flagged "not on Builders tab".
 - No per-project loan column. Prioritization screens each candidate project through
   Elementix (search the `builder_entity`, check mortgages recorded against that entity or
-  the parcel) and drops financed projects. Wake County cannot be screened: flag, don't drop.
+  the parcel) and drops financed projects. Wake County is screened through Elementix like every county (Ryan, 2026-12-22).
 - No daily filings feed. "New filing" = a row not present at the previous run.
