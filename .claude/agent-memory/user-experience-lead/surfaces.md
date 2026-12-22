@@ -128,3 +128,6 @@ Changed: 10 stale items, 5 images retaken (blurred, pins re-placed), no claude.a
 
 ## Gate check 2026-12-21: "Confirm they build homes" (call-sheet card, brief, Signal Radar Web column; D-101) (self-check only; independent review owed)
 Draft, not yet reviewed. Unflagged cards' data unchanged (scratch build). Open: load_approved.py and the board's web hold still stop "no website" leads at release; Signal Explorer's Web column unchanged.
+
+## Gate check 2026-12-22: Signal Radar lead-check chip, yield signs on not-run checks, contact wording (self-check only; independent review owed)
+Draft, not yet reviewed; branch claude/new-lead-processing-d091, not committed, not published. Scratch build light/dark/390px: pass. Open: release.md re-runs gates.py without coverage.py, so the chip reads "not counted yet" after a release; coverage.json of 2026-12-22 in the checkout predates the gate-run stamp (re-run scripts/coverage.py before the next build).

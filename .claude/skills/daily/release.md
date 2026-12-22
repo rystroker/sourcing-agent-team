@@ -54,7 +54,7 @@ a possible duplicate). A builder Ryan already released keeps its place; its gap 
 ## 3. Load, then ③ paid contacts
 - `python3 -I scripts/leads.py --date <today>` and `python3 -I scripts/gates.py --date <today>` (the gate engine, live: the
   one gating process; Ryan, 2026-12-16), then `python3 -I scripts/load_approved.py --date <today> --merge` (a lead the
-  engine holds is never loaded), `leads.py` and `gates.py` again, then `python3 -I scripts/unlock_queue.py --date <today>`:
+  engine holds is never loaded), `leads.py` and `gates.py` again, then `python3 -I scripts/coverage.py --date <today>` (after every gate run, or the Radar chip reads "Lead checks not counted yet") and `python3 -I scripts/unlock_queue.py --date <today>`:
   the queue holds only leads the engine puts at step "paid lookup": approved by Ryan, every gate passes, no contact on
   file ("the last step before It can be released to the Allocation Pool"), never one already looked up.
 - For each queued lead (no daily cap since 2026-12-21; ledger and guard `scripts/tool_guard.py`): Elementix `search` (entity) → `get_entity_associated_people`
