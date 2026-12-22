@@ -2645,3 +2645,7 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 - Asked A (read loans from 24 months before the filing date) or B (filing date forward), after two re-checks (LKI Realty, SFA Caywood) found loans recorded just before the filing that the first checks missed.
 - Ryan: "Then read loans 3 months before the data and after" (date).
 - Became: D-105; rules `loan_screen.read_from_months_before_filing` = 3 (logged); the agent's loan method and the one check list say so. The Builder Prioritization and Processing thread wires it into the workers.
+
+## 2026-12-22 · An agent audits first and crystallizes its goal before it builds
+- Ryan, on the Builder Prioritization and Processing thread's build plan: "The agent is supposed to first audit the entire process and have its goal crystallized."
+- Became: that thread stopped building; step 0 is a one-sentence goal with its score, a full audit of the lead process (each step: who runs it, failure visible or silent, evidence), and ranked gaps, in research/bpp-agent/audit-2026-12-22.md. Building waits for Ryan's go. Standing rule for any new agent thread: audit and goal first.
