@@ -5,6 +5,16 @@ Ryan, 2026-12-22: "Go on Part 2 of the BPP deep audit (still no fixes)." Measure
 files, the GTM app db (`data_refreshes`, `loan_requests`), scheduled-task definitions, run session events, HubSpot
 (read-only search on 4 builders). No fixes; "what would have to be true" is one line per root cause.
 
+**Independent verification (trunk's fresh agent, 2026-12-22):** 7 of 10 claims confirmed as written, and 5 of 5 random
+trace rows matched `gates.json`. Corrected here:
+- Grand Homes and Shaddock Homes: no paid lookup was bought. The miss is blank `hubspot_company_ids` in their registry
+  rows, while `call-list.csv` already carries the ids.
+- RC4 restated: the gates do not read every qualifying project row. "Builder's best project" explains only the Call List.
+- Refused pushes: the cause is unknown. The lead tables are not named as the trigger, because b38013b carried
+  `leads.csv` and pushed fine.
+- consolidated.csv is 670 rows, not 688.
+- Of the 134 never-gated records, 7 are sites gated under another builder name (now named).
+
 Files beside this one:
 
 | File | Rows | What |
@@ -21,8 +31,8 @@ Files beside this one:
 | Possible HubSpot duplicate, waiting on Ryan | 4 | JS Development / Envision (since 12-17, release doc 12-17 1:55 PM ET); Marquis Homes & Co, William Ryan Homes Texas x2 (release doc 12-21 9:33 PM ET) | RC5 identity |
 | Lead not created after approval | 2 | HAT GROUP, Moody Built Homes: company and contact in HubSpot, approved 12-21 evening, Lead missing | RC6 no owner / limit |
 | No company in HubSpot | 1 | SFA Caywood No 2 (approved 12-17); the funnel log also puts it on the Radar ("no website found") the same day | RC6, RC7 |
-| No usable contact after the paid lookup | 8 | lookup outcome bad_email 7, no_officer 1 (Hills of Kingswood 6A); Cates and Dickerson are mapped to HubSpot companies with 0 contacts; the others are not in HubSpot by name | RC6 (no owner, no limit) |
-| **No usable contact, but HubSpot has one** | 2 builders, 3 leads (Grand Homes x2, Shaddock Homes x1) | HubSpot holds "Grand Homes" (id 45216075059, 14 contacts, owner Ben; the name ends in a carriage return) and "Shaddock Homes" (id 30637509730, 10 contacts). The builder registry holds no HubSpot id for either, so the gate reads "none on file (HubSpot checked first)" and a paid lookup ran. Grand Homes owned by Ben should also have been stopped as a worked builder | RC5 identity |
+| No usable contact after the contact lookup | 8 | lookup outcome bad_email 7, no_officer 1 (Hills of Kingswood 6A); Cates and Dickerson are mapped to HubSpot companies with 0 contacts; the others are not in HubSpot by name | RC6 (no owner, no limit) |
+| **No usable contact, but HubSpot has one** | 2 builders, 3 leads (Grand Homes x2, Shaddock Homes x1) | HubSpot holds "Grand Homes" (id 45216075059, 14 contacts, owner Ben; the name ends in a carriage return) and "Shaddock Homes" (id 30637509730, 10 contacts). The gate reads "none on file (HubSpot checked first)": `call-list.csv` already carries those ids, but the registry rows (Bcd08fade, B94932147) have blank `hubspot_company_ids`. No paid lookup was bought (lookup ledger "no paid call"; no row in `elementix-unlocks.csv`). Grand Homes owned by Ben should also have been stopped as a worked builder | RC5 identity |
 | Plus 2 read-backs never run (counted as "not run") | 2 | Keystone · Mayes Meadows, Plattner · Giordano. The gate says Needs HubSpot (not read back); the funnel log says Needs contact (Keystone, 12-18 / 12-21 / 12-22) and Needs email (Plattner) | RC7 two records |
 
 Needs contact 11 = 8 with no contact anywhere + 3 whose builder HubSpot already holds. Needs HubSpot 7 = 4 + 2 + 1.
@@ -31,13 +41,24 @@ Per-lead detail: `not-in-pool-2026-12-22.csv`.
 ## 2. The 134 records that never reached the gates
 
 - **Mechanism (code, not inference):** the gate engine reads three inputs only:
-  - `call-list.csv`, one row per builder (`gates.ranked_rows`);
-  - `data/sheet-<d>/consolidated.csv` (`gates.sheet_rows`, 688 rows);
-  - the Radar leads.
+  - `call-list.csv`, the builder's best row (`gates.ranked_rows`);
+  - `data/sheet-<d>/consolidated.csv` (`gates.sheet_rows`, 670 rows), a narrow list, not the full project table
+    (`projects.csv` / `candidates.csv`);
+  - the Radar leads (`leads.json`).
+  73 of the 308 "other project" rows are gated because they appear on that list; the rest are not.
 - **Where the 134 sit:** all 134 are "other project" (133) or "stale filing" (1) rows of `candidates.csv`, and **none
   is in any of the three inputs** (checked: 134 of 134).
-- **Their builders:** 129 have their best project gated, mostly held at timely, so the builder is judged on one project
-  while its other filings never get a gate row.
+- **Their builders:** 129 have another project gated, mostly held at timely, but these filings never get a gate row of
+  their own. 7 of the 134 sites do have a gate row under a different builder name (multi-builder sites):
+  - Brookline Homes · Cramerton Mills (gated as Thomas Construction & Restoration);
+  - Brookline Homes · Eagle Park (as Madison Simmons Homes);
+  - First America Homes · Granger Pines (as Signorelli Company);
+  - ICG Homes · Earp Farm West (as Ken Harvey Homes);
+  - NW Lake Wylie · Overlake (as Evans Coghill Homes II);
+  - Peachtree Residential · South Shores (as NW Lake Wylie);
+  - Terrenos Houston · Lincoln Park (as Savannah Plantation Homes).
+
+  All 7 are held at timely.
 - **Window:** 7 are in or near their call window (`facts.window` order 1–2):
   - Hopper Communities: Mountain Park Village, plan approved 12 days ago; BUCKLEY TERRACES, 25 days; Hollis Road Site, in review;
   - JR Homes · Chestnut Hill;
@@ -68,7 +89,7 @@ Full register: `failures-2026-12-15-to-22.csv`. Each row names its source: lock 
 | RC1 A run's record (publish ledger) reaches main only by a later push that can fail, and any publisher outside it stops the next run | F05, F08–F10, F17–F22 (10) | 8 | 2 | 0 directly; all apps lag main |
 | RC2 Work owned by no run: checks and steps that live only in prose or in another runbook | F02–F04, F16, F23–F25 (7) | 3 | 4 | 3 not run + 11 stale loan checks + 8 Pool leads (F16) |
 | RC3 Code or output format merged without a rehearsal on live data | F06, F07, F11, F12, F15 (5) | 5 | 0 | 4 Rough builders nearly dropped (F11) |
-| RC4 The gate takes one row per builder plus one list, not every project | F30 (standing) | 0 | 0 | **134 records, 7 in window** |
+| RC4 The gates do not read every qualifying project row (only a narrow consolidated list, call-list best rows and the leads) | F30 (standing) | 0 | 0 | **134 records, 7 in window** |
 | RC5 Builder identity by name, through a registry with gaps and unresolved duplicates | F28 (part), F29 | 0 | 0 | 7 (4 duplicates, 3 Grand / Shaddock) |
 | RC6 States with no owner and no time limit (needs HubSpot per lead, needs contact, waiting) | F28 (part) | 0 | 0 | 22 (14 waiting + 8 needs contact) + 3 needs HubSpot = 25 |
 | RC7 Two records of one fact (lead placement: funnel log vs gate run; Rough: rough-state vs funnel log) | F27 | 1 standing gate block | 0 | 3 leads + 4 Rough builders |
@@ -82,16 +103,17 @@ Outside dependencies, named:
 | Keenan's lead feed / Market Data load | F13, F31 | text encoding reached the page; no path for a new load since 12-20 |
 | Elementix | F26 | a coverage assumption ("Wake has no mortgage records") was written as a rule and never re-tested: 26 checks never run |
 | HubSpot | F01, F28 | results in a shape the harvest cannot read; possible duplicates that only Ryan can settle |
-| Cloud permission check | F17, F20 (then F18, F19, F21, F22) | judged the commit carrying lead contacts a leak; not deterministic (the same command pushed at 6:39 and 6:55 AM) |
+| Cloud permission check | F17, F20 (then F18, F19, F21, F22) | denied as "Sensitive Information Leakage", no other reason given; cause unknown. Not deterministic: b38013b (6:39 AM) pushed fine with the same kind of commit, including `data/master-leads/leads.csv` |
 
 ### Five whys, top three
 
 - **RC4 (134 never gated).** Why no gate row?
   - Not in any gate input.
-  - Inputs are the Call List and the consolidated list.
-  - The Call List is built one row per builder (`is_builder_best`) for ranking.
-  - The gate engine was bolted onto the ranking output (D-048 "one path") instead of the project table.
-  - **Design flaw:** the unit of gating is the builder's best project, but the spec's unit is every project.
+  - The inputs are the consolidated list, the Call List's best rows and the leads.
+  - The consolidated list is a narrow subset of the project table. The Call List's builder-best rule only explains why
+    the Call List adds no other projects.
+  - The gate engine reads these lists (D-048 "one path"), not the full project table.
+  - **Design flaw:** the gates' project source is not every qualifying project row, but the spec's unit is every project.
 - **RC6 (25 stuck, no owner).** Why do they sit?
   - Their state has no next step.
   - Needs contact, waiting and per-lead Needs HubSpot were defined as places to wait, not as work with an owner.
@@ -100,7 +122,7 @@ Outside dependencies, named:
 - **RC1 (10 failures).** Why did the 9:37 run stop?
   - Main's ledger lacked the 7:37 rows.
   - The 7:37 push was refused.
-  - The commit carried lead contact tables, and the cloud check judged it a leak.
+  - The cloud check judged the commit "Sensitive Information Leakage" (cause unknown; the same kind of commit passed at 6:39 AM).
   - The proof of a publish lives only in git, written after the publish.
   - **Design flaw:** the run's record depends on a later, refusable step, and the next run trusts only that record.
 
@@ -111,7 +133,7 @@ Outside dependencies, named:
 | S1 | Push refused after a publish | main lags the live pages; next refresh stops | none: "NOT PUSHED" sits in a `done` doc |
 | S2 | A new load is never gated | records sit in Market Data | none (no load trigger, no morning check) |
 | S3 | A builder's other projects | never gated (RC4) | none |
-| S4 | Builder not in the registry | "none on file", paid lookup bought, worked builder not stopped (RC5) | none |
+| S4 | Builder's registry row has no HubSpot id | "none on file" though HubSpot has contacts; worked builder not stopped (RC5) | none |
 | S5 | A check worked only in prose | stays "not run" | coverage count: warning level "lead"; ladder push after 24 h, read only by the Strategist and health check |
 | S6 | The BPP agent not invoked | the check list is never worked | none |
 | S7 | Needs HubSpot, per lead | waits for days (since 12-17) | none per lead; only a release doc 30+ min |
@@ -126,7 +148,7 @@ Outside dependencies, named:
 
 | Rank | Root cause | Leads | Failures (runs + hand fixes) | What would have to be true |
 |---|---|---|---|---|
-| 1 | RC4 gating unit is the builder, not the project | 134 | 0 | every qualifying project row in the Market Data table gets its own gate row |
+| 1 | RC4 the gates do not read every qualifying project row | 134 | 0 | every qualifying project row in the Market Data table gets its own gate row |
 | 2 | RC6 waiting states with no owner or limit | 25 | 0 | every non-terminal state has an owner, a time limit and an alert |
 | 3 | RC2 work owned by no run | 22 | 7 | every check and step is a scheduled script or agent step with a completion record |
 | 4 | RC8 outside sources unchecked at entry | 14 | 4 | each outside source is checked when it is read (shape, coverage, encoding, freshness) |
