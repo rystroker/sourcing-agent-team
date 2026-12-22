@@ -160,3 +160,19 @@ Outside dependencies, named:
 
 Counts overlap where a lead has two causes (Grand Homes: RC5, and RC6 once mapped). The not-in-Pool CSV gives each
 lead one primary cause.
+
+## Addendum: the 3:37 PM Data refresh (Ryan sent this session, 2026-12-22)
+
+Session `session_0126ACQm9U4oZGUdREmzWRix`. Read from its events: final result, permission denials, subagent prompts.
+
+| Finding | Evidence | Changes |
+|---|---|---|
+| **The split push (D-037) did not prevent the refusal.** Only the run files were committed (125 staged; Master Leads and Market Data tables left out), and the commit and push were still denied as "Sensitive Information Leakage" | the session's permission denial on its commit-and-push command; final line "push a refused (ledger rows not on main)" | F32. RC1 now 11 failures. Confirms the cause is not the lead tables |
+| **The BPP agent was invoked for the first time** (subagent `builder-prioritization`, "BPP processing 2026-12-22", 3:42 PM). It was told to run the check list, with HubSpot read-only | Agent tool call in the session | Corrects §3: "Processing never ran" was true until 3:42 PM. Its outcome is not in the events read; the final line still reports "2 leads held" |
+| **A HubSpot pull failed and the run went on.** `company-match/names` exceeded the result size twice; the company-match build then printed "ok … 346 builders; linked 342" | pull subagent report; refresh_today output | F33; new silent point S14 below |
+| **The company match covers only "actionable" builders** (Roughs, Allocation leads, the board: 346). Grand Homes and Shaddock Homes are not among them, so HubSpot is never asked about them and their registry rows stay blank | `runs/2026-12-22/raw/company-match/plan.json` builders; `pull_company_match.py` docstring | Sharpens RC5: the contact check reads a registry that the company match never fills for gate-run builders outside that set |
+
+| # | Point | What happens | Alert today |
+|---|---|---|---|
+| S14 | A scripted HubSpot pull fails (result too large) | the run continues; its build reports ok | none |
+| S15 | Every scheduled refresh since 7:37 AM (5 of 5) | 3 published but their push was refused (7:37, 1:37, 3:37); 2 were blocked as a result (9:37, 11:37) | "NOT PUSHED" / "push a refused" text only |
