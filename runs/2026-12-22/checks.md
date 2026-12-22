@@ -52,8 +52,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
-| Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | FAIL | 13 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
+| Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | FAIL | 3 |
 
 ## One home per fact: Rough, arms, sheets
 
@@ -69,34 +69,28 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Funnel log: the one record; the Rough view and Rough log match it
 
-- Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
 - Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
 - Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
 - Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
-- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 - Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
-- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 - Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 
 ## One build: published apps match a fresh build
 
 - gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
 
+## Ledger views: every view's totals equal the Project Ledger's (D-067)
+
+- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-22T10:45:55Z; the ledger is at 2026-12-22T11:25:54Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
+
 ## Coverage: every lead that passes the free gates has every check run, or a named reason (D-091)
 
-- Bridgeport Homes · ATLANTIS HOMEBUYERS LLC (MIN/A) (pi_raleigh:11517041): HubSpot read-back not run; owner: Radar release run
-- AZ Homes LLC (Mohammad Albitar) · MDA Development (pi:10025647): HubSpot read-back not run; owner: Radar release run
-- SFA Caywood No 2 LLC · Caywood Park replat no 1 (pi:10022686): HubSpot read-back not run; owner: Radar release run
 - Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC · Shaw Ridge III (pi_raleigh:24075137): web / builder check not run; owner: web lookup worker
 - Keystone Custom Homes (Evans Coghill Homes) · Mayes Meadows Ph 2 (Sub-Infra/BMP) (pi:1674735): HubSpot read-back not run; owner: Radar release run
-- BP Acquisition Co LLC (Devin Solow) · 2600 Duke Homestead (pi_raleigh:24071085): HubSpot read-back not run; owner: Radar release run
-- LKI Realty (Troy Knight) · 7235 THERMAL FDP (pi:2709688): HubSpot read-back not run; owner: Radar release run
 - Plattner Custom Builders · Giordano (pi:1674966): HubSpot read-back not run; owner: Radar release run
-- BP Acquisition Co LLC (Devin Solow) · 2938 Ch Rd PL Revisions (pi_raleigh:24070961): HubSpot read-back not run; owner: Radar release run
-- Marquis Homes & Co · Clemons Falls Subdivision (pi_raleigh:508144): HubSpot read-back not run; owner: Radar release run
-- R & A Custom Builders LLC · Liberty Green (pi:10025281): HubSpot read-back not run; owner: Radar release run
-- Rea Farms Construction · Rea Farms Major Infrastructure (pi:1650324): HubSpot read-back not run; owner: Radar release run
-- JSII Builders LLC · Reid Rd / Tuckaway Rd Lots # 1-6 (pi:4934479): HubSpot read-back not run; owner: Radar release run
 
 ## Publish gate
 

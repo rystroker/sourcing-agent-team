@@ -231,7 +231,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -996,7 +996,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -1290,8 +1290,8 @@
 "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -4412,7 +4412,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -5995,7 +5995,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
