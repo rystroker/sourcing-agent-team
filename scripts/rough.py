@@ -20,7 +20,7 @@ Writes: runs/<date>/rough-state.json, runs/<date>/rough-status.md   (--out-dir t
         data/events/funnel.csv              one rough_record event per slot, exit, removal or rep setting that changed
 
 RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth; README "The Rough")
-  * Slots: rules daily_cap.hand_per_rep_per_loop per rep (25 from 2026-12-10 mid-day, Ryan "now"; 15 before). A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
+  * Slots: rules daily_cap.hand_per_rep_per_loop per rep (40 from 2026-12-23, Ryan 2026-12-21; 25 from 2026-12-10 mid-day, Ryan "now"; 15 before). A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
     on or after its entry, or a HubSpot lifecycle of Engaged or later: it moves to My Projects, Ryan 2026-12-04), is DISQUALIFIED, gets a CALLBACK date (CB1), or FINISHES its 6
     touches (Control arm also leaves when its 15-business-day window closes). Activity dated on or before the run date
     counts (Ryan, 2026-12-10: a mid-day rebuild shows today's engagements); the freed slot refills through the Pool.

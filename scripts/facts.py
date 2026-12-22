@@ -517,7 +517,7 @@ def rough_view_path(date):
 
 
 def rough_size():
-    """Slots per rep in the Rough: rules daily_cap.hand_per_rep_per_loop, the one home (Ryan, 2026-12-10: 15 -> 25).
+    """Slots per rep in the Rough: rules daily_cap.hand_per_rep_per_loop, the one home (Ryan, 2026-12-10: 15 -> 25; 2026-12-21: 25 -> 40).
     Every page and script reads it here; none carries its own number."""
     return int(RULES["daily_cap"]["hand_per_rep_per_loop"])
 

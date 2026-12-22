@@ -83,7 +83,7 @@ Without these, a low share of builders becoming Project submissions cannot be tr
 
 | Step | Who | How it works today | Module that replaces the manual part | Owner | State |
 |---|---|---|---|---|---|
-| 1. Who to call | Agents | The Rough: up to 25 per rep (15 until 2026-12-10), refilled from the Allocation Pool on Ryan's release | The Rough and its refill | Architecture thread | Live 2026-12-02 |
+| 1. Who to call | Agents | The Rough: up to 40 per rep (15 until 2026-12-10, 25 until 2026-12-23), refilled from the Allocation Pool on Ryan's release | The Rough and its refill | Architecture thread | Live 2026-12-02 |
 | 2. Reach the decision maker | Ron, agents | HubSpot contacts; Ron's lookup list | Contact lookup | Ron's thread | On hold; list with Ron |
 | 3. Facts right | Keenan | The sheet; our stopgap loan check | Keenan's data: counties, plat dates, mortgage data, parent-builder map | Keenan | Handed off 2026-12-01 |
 | 4. Work the Loop and log it | Rep | Ron's HubSpot sequence | The Loop in HubSpot | Ron | Being built 2026-12-01 |

@@ -157,13 +157,18 @@
    "pattern": "shared app's db collection `picks`|picks.{0,40}1MxkQPm8jLbTLzwjgRJqPz",
    "allow_if": "retired|GTM app",
    "why": "Lead Ledger chunk 4 (Ryan, 2026-12-14: \"the sourcing app should be a reflection of the GTM Strategy App\"): picks are made, released and stored on the GTM app only; the Sourcing app mirrors them read-only"
+  },
+  {
+   "pattern": "Rough (of|is|stays at) 25\\b|25 active at a time|up to 25 per rep",
+   "allow_if": "until 2026-12-23|25 from 2026-12-10|was 25|25 until",
+   "why": "The Rough is 40 per rep from 2026-12-23 (Ryan, 2026-12-21: \"the Rough needs to be increased in size to 40\"); its size lives in rules daily_cap.hand_per_rep_per_loop"
   }
  ],
  "rules_must_match": [
   {
    "rules_path": "daily_cap.hand_per_rep_per_loop",
-   "equals": 25,
-   "why": "Rough of 25 (Outreach Alignment meeting, 2026-12-10; was 15 from Ryan, 2026-11-28)"
+   "equals": 40,
+   "why": "Rough of 40 (Ryan, 2026-12-21: \"the Rough needs to be increased in size to 40\"; 25 from 2026-12-10, 15 from 2026-11-28)"
   },
   {
    "rules_path": "daily_cap.cap_retired.value",
@@ -194,7 +199,7 @@
  "required": [
   {
    "file": "CLAUDE.md",
-   "text": "25 active at a time, rolling"
+   "text": "40 active at a time, rolling"
   },
   {
    "file": "CLAUDE.md",
@@ -202,11 +207,11 @@
   },
   {
    "file": ".claude/agents/gtm-strategist.md",
-   "text": "a Rough of 25 builders per rep, rolling"
+   "text": "a Rough of 40 builders per rep, rolling"
   },
   {
    "file": ".claude/agents/scoreboard.md",
-   "text": "The Rough (25 builders per rep, rolling"
+   "text": "The Rough (40 builders per rep, rolling"
   },
   {
    "file": "CLAUDE.md",

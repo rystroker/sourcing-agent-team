@@ -245,7 +245,7 @@ MODULE_CSS = """
 #m-{m} .mh-subrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}#m-{m} .mh-subrow .mh-help{flex:0 1 auto}
 #m-{m} .mh-subrow .mh-help[open]{flex:1 0 100%}
 #m-{m} .rs{display:grid;gap:6px}
-/* Ryan, 2026-12-06: "line up the status meters on both pages": one grid for Allocation and Call Sheets; the dots column fits the Rough size (25 from 2026-12-10) */
+/* Ryan, 2026-12-06: "line up the status meters on both pages": one grid for Allocation and Call Sheets; the dots column fits the Rough size (rules; 40 from 2026-12-23) */
 #m-{m} .rs-row{display:grid;grid-template-columns:76px max-content 330px;align-items:center;column-gap:10px;font-size:13px;color:var(--k-text-2);white-space:nowrap}
 #m-{m} .rs-row .k-rep{justify-self:start}#m-{m} .rs-row .rs-span{grid-column:2 / 4;overflow:hidden;text-overflow:ellipsis}
 #m-{m} .rs-dots{display:inline-flex;gap:3px}
@@ -275,7 +275,7 @@ CS_CSS = """
 #m-call-sheets #viewing{order:3}
 #m-call-sheets .mh-subrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}#m-call-sheets .mh-subrow .mh-help{flex:0 1 auto}#m-call-sheets .mh-subrow .mh-help[open]{flex:1 0 100%}
 #m-call-sheets .mhead{align-items:flex-start;padding-top:12px;padding-bottom:12px}
-/* Ryan, 2026-12-18: the band under the tabs is one row, about a quarter of its old height: [rep switch] [HubSpot Refresh + status] ... [Key] [The Rough n of 25 · n late] */
+/* Ryan, 2026-12-18: the band under the tabs is one row, about a quarter of its old height: [rep switch] [HubSpot Refresh + status] ... [Key] [The Rough n of <size> · n late] */
 #m-call-sheets .mhead{flex-wrap:nowrap;align-items:center;gap:8px 14px;padding-top:5px;padding-bottom:5px;margin-bottom:12px}
 #m-call-sheets .mhead .mh-r{display:contents}#m-call-sheets .mhead:has(.ltl-key) .mh-l{order:2;flex:0 0 auto;margin-left:auto;container-type:normal}
 #m-call-sheets .mhead .mh-rc{order:1;display:flex;align-items:center;gap:6px 14px;min-width:0}#m-call-sheets .mhead .mh-r .meter{order:3;display:flex;min-width:0}
@@ -286,7 +286,7 @@ CS_CSS = """
 #m-call-sheets .mhead .rs-num{flex-direction:row!important;align-items:baseline;gap:8px}#m-call-sheets .mhead .rs-num .rs-n b{font-size:20px}#m-call-sheets .mhead .rs-num .rs-l,#m-call-sheets .mhead .rs-num .rs-lt{font-size:13px}
 @media (max-width:900px){#m-call-sheets .mhead{flex-wrap:wrap}#m-call-sheets .mhead:has(.ltl-key) .mh-l{margin-left:0}#m-call-sheets .mhead .mh-rc{flex-wrap:wrap}#m-call-sheets .mhead .mh-r .meter{order:2}#m-call-sheets .mhead:has(.ltl-key) .mh-l{order:3}
 #m-call-sheets .mhead .swb,#m-call-sheets .mhead .mh-r .rfb{min-height:44px}#m-call-sheets .mhead .mh-r .fresh .rf-msg{white-space:normal}}#m-call-sheets .swb{background:none;cursor:pointer}#m-call-sheets .sw{display:inline-flex}
-/* Ryan, 2026-12-18 ("a"): Allocation's band is one row too, the same height as Call Sheets, so the grey area starts at the same y on both tabs: [date · HubSpot as of] ... [Key] [Ben n of 25 · late] [Mike ...] */
+/* Ryan, 2026-12-18 ("a"): Allocation's band is one row too, the same height as Call Sheets, so the grey area starts at the same y on both tabs: [date · HubSpot as of] ... [Key] [Ben n of <size> · late] [Mike ...] */
 #m-allocation .mhead.mh-al{flex-wrap:nowrap;align-items:center;gap:8px 14px;padding-top:5px;padding-bottom:5px;margin-bottom:12px}
 #m-allocation .mh-al .mh-l{flex:1 1 auto;min-width:0}#m-allocation .mh-al .mh-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #m-allocation .mh-al .mh-r{margin-left:auto;flex:0 0 auto;flex-wrap:nowrap}#m-allocation .mhead.mh-al .mh-r .bar{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 14px}

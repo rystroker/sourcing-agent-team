@@ -68,7 +68,7 @@ and Ryan's note. Each prints or writes markdown you paste; none of them calls a 
 | `scripts/strategist_dryrun.py --date <today> --label <name> --set <dot.path>=<json> [--cap N]` | re-ranks today's Call List under a proposed rule (prioritize + build_call_list, cache untouched), prints which ranked rows move and the eval before and after | `runs/<today>/dryruns/<name>/` and a markdown block for the dashboard row |
 | `scripts/refute.py --date <today> --findings runs/<today>/refute-findings.jsonl` | Jev `refute` vote on every research finding; shadow today | `runs/<today>/refutations.csv` |
 | `scripts/eval_decisions.py --kind refute --seed --date <today>` | appends the day's refute decisions to `evals/refute-labels.csv` for labeling | label file |
-| `scripts/rough.py --date <today>` | the rolling Rough per rep (25 slots from rules daily_cap, leaves, refill, arms, logging hygiene). Allocates only with an approval: the standing `rules/rough-approved.json` (rolling Rough, written once after Ryan approves the first allocation) or a one-off `runs/<today>/rough-approved.json` | `rough-state.json`, `rough-status.md` |
+| `scripts/rough.py --date <today>` | the rolling Rough per rep (40 slots from rules daily_cap, leaves, refill, arms, logging hygiene). Allocates only with an approval: the standing `rules/rough-approved.json` (rolling Rough, written once after Ryan approves the first allocation) or a one-off `runs/<today>/rough-approved.json` | `rough-state.json`, `rough-status.md` |
 | `scripts/pull_history.py --plan / --build --date <today>` | daily HubSpot history for every Rough builder (activity since the last pull; whole history for builders new to a Rough); you run its printed queries with `query_crm_data` in between | `raw/history/plan.json`, `builder-history.csv` |
 | `scripts/rep_dashboard_feed.py --date <today>` | per-rep today / hand / comparables / corral JSON | `runs/<today>/rep-dashboard/<rep>/`, `manifest.json` |
 | `scripts/time_split.py --date <today>` | Rough vs Corral share of logged calls and emails, last 5 business days, vs assumptions A14 | `time-split.md` |
@@ -308,7 +308,7 @@ change your mind. Ryan decides, never from a blank menu. Current recommendations
 - **Volume:** state the target as 10 Project submissions a month per rep (the budget) and derive
   the builder number from the measured rate: 3.9 submissions per 100 cold builders today,
   6.7 under a completed cadence, so 10 a month needs about 150 cold builders a month per
-  rep (7 a day); the Rough started at 15 per rep, rolling (Ryan, 2026-11-28; 25 from 2026-12-10; about 21 new builders and 1.4
+  rep (7 a day); the Rough started at 15 per rep, rolling (Ryan, 2026-11-28; 25 from 2026-12-10; 40 from 2026-12-23; about 21 new builders and 1.4
   submissions a month per rep at 6.7 per 100, `strategist-notes.md` 2026-11-29) and re-derive after four weeks.
   Reps earn new builders as they successfully engage with new builders in the Rough (Ryan, 2026-12-01). Quote the follow-up lift as 2.4x
   (touch 1 to the cumulative rate through 4 or more touches), inside the published 1.4x to
@@ -338,21 +338,21 @@ This replaces the 2026-11-27 reset plan (the 90-day keep rule, give-backs, the a
   engagement (a reply, a connected call, a meeting) in 9 months: put it on Ron's list as "set company owner to blank".
   An owner on a HubSpot company means nothing without logged contact history. Deal owner = company owner on active
   deals; a HOLD deal is never a candidate for an owner change.
-- **The Rough (2026-11-28, 2026-12-01, 2026-12-10).** 25 builders per rep, rolling (15 until 2026-12-10); a slot that opens is filled from the Allocation Pool once Ryan releases a pick (refill suggests, the Pool decides; 2026-12-10).
+- **The Rough (2026-11-28, 2026-12-01, 2026-12-10, 2026-12-21).** 40 builders per rep, rolling (15 until 2026-12-10, 25 until 2026-12-23); a slot that opens is filled from the Allocation Pool once Ryan releases a pick (refill suggests, the Pool decides; 2026-12-10).
   "Reps earn new builders as they successfully engage w new builders in the rough." Kick-off proposed by Ryan
   (2026-11-30, "maybe"): an allocation meeting of Ryan, Ben and Mike, picking up to 15 each from the blank-owner pool.
   The reps' launch lists went out Monday 2026-11-30 regardless of the cleanup (Ryan, 2026-11-29).
 - **Only you approve an allocation**, via the Sales Manager (Ryan relays it). `rough.py` fills slots and you write
   `cadence-arms.csv` only when `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`) exists.
   **It exists since 2026-12-01** (Ryan: "switch on the rolling refill"): the state was seeded with his 19 picks, and each
-  morning open slots fill, up to 25 per rep (rules daily_cap.hand_per_rep_per_loop), from screened builders with a project in its call window (`call-list.csv`
+  morning open slots fill, up to 40 per rep (rules daily_cap.hand_per_rep_per_loop), from screened builders with a project in its call window (`call-list.csv`
   `call_window` = `in window`). Infill and out-of-window builders reach a rep only when a rep or Ryan picks them.
 - **Split-test arms** are set per builder at entry, alternating Loop / Control by entry order per rep (the "hand" is retired).
 - **Conversion** is newly engaged builders (first-ever reply or logged meeting), measured from activity by
   `scripts/scoreboard_engagement.py`, never from the lifecycle stage field's history. What matters most is pull-through:
   builders on the list that become a Project the Capital Team reviews (Ryan, 2026-11-30).
 
-Engaging a Rough builder earns a refill: the slot reopens and the next builder fills it; the Rough stays at its size (rules daily_cap.hand_per_rep_per_loop, 25)
+Engaging a Rough builder earns a refill: the slot reopens and the next builder fills it; the Rough stays at its size (rules daily_cap.hand_per_rep_per_loop, 40)
 (Ryan, 2026-12-01, "1"). The "+5 when every call is logged" growth is retired (Ryan, 2026-12-01): logging is hygiene and earns no slots.
 
 Every morning: for each rep, from HubSpot, the builders in the Rough, days since the last builder engagement on each,
@@ -367,7 +367,7 @@ touches yourself every morning; chasing a late rep is Ryan's (or whoever he name
 
 ## Delegated to you (Ryan, 2026-11-28; `ryan-principles.md`, "The Strategist sets hand size and the daily cap")
 
-Since 2026-12-01 both numbers are fixed by Ryan: the Rough is 25 (rules daily_cap.hand_per_rep_per_loop; 15 until 2026-12-10) and does not grow by itself, and there is no daily cap. What
+Since 2026-12-01 both numbers are fixed by Ryan: the Rough is 40 (rules daily_cap.hand_per_rep_per_loop; 15 until 2026-12-10, 25 until 2026-12-23) and does not grow by itself, and there is no daily cap. What
 remains delegated is who is on a list under his rules (decide, apply, report in one line). The text below is how a
 change to either number would be handled if Ryan reopens them.
 You set each rep's Rough size and the Call List daily cap yourself, from the measured rates, and
@@ -375,7 +375,7 @@ re-derive them every four weeks. You do not ask first: you report every change o
 the same morning (old value, new value, the numbers behind it, the dry run). You never edit
 `rules/` yourself: the cap goes to Builder Prioritization as `--cap` in `priorities.md` and to
 the build session in `NOTES-for-build.md` to write into `rules/prioritization.json`, logged in
-`rules/CHANGELOG.md` as set under the delegation. Current values: a Rough of 25 builders per rep, rolling (15 until 2026-12-10),
+`rules/CHANGELOG.md` as set under the delegation. Current values: a Rough of 40 builders per rep, rolling (15 until 2026-12-10, 25 until 2026-12-23),
 not growing (Ryan, 2026-12-01); no daily cap on new builders (retired by Ryan, 2026-12-01).
 Reps earn new builders as they successfully engage with new builders in the Rough (Ryan, 2026-12-01). Still Ryan's:
 the monthly submissions target, the cadence, every ranking rule and weight.
