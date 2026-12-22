@@ -2622,3 +2622,7 @@ Became: the D-091 build, re-ordered by the thread's audit (research/d091-check-c
 ## 2026-12-21 (evening) · The Rough goes to 40
 Said: "the Rough needs to be increased in size to 40. start a new thread to kick this off"
 Became: a new thread ("Rough to 40") builds it: the slot size parameter, every reader of it, a supply check (enough screened, approved builders to fill 15 more slots per rep) and the rep-facing change in the D-062 window. Supersedes the open slot-sizing question (A 90 / B 144 / C 50, 2026-12-18).
+
+## 2026-12-22 · Wake County gets loan checks
+Said: on the 19 overdue Elementix re-checks, "but remember if there is any value of running a Wake County check"; the trunk found Elementix lists Wake County LIVE (1,937,103 documents, latest 2026-12-17, 91% entity coverage), so the November rule "Wake County has no mortgage records" is stale. Asked A (drop the Wake rule, run all 19 re-checks, loan-screen every Wake builder in a Rough or on the Radar) / B (run the 19 only): "a".
+Became: D-NEW-wakescreen, built by the New lead processing thread.
