@@ -162,7 +162,16 @@
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_contact_info",
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_contact_status",
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_entity_associated_people",
-      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_company_people"
+      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_company_people",
+      "ArtifactData",
+      "ArtifactComments",
+      "Artifact",
+      "mcp__claude-code-remote__fire_trigger",
+      "mcp__claude-code-remote__send_message",
+      "mcp__claude-code-remote__send_later",
+      "mcp__claude-code-remote__get_trigger",
+      "mcp__claude-code-remote__list_events",
+      "mcp__claude-code-remote__get_session"
     ]
   },
   "hooks": {
