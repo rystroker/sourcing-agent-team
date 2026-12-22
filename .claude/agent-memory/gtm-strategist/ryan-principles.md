@@ -2631,3 +2631,8 @@ Became: D-103, built by the New lead processing thread.
 ## 2026-12-22 · "Stop asking me permission"
 - Ryan, in the main trunk thread, after several tool approval prompts (run-queue lock writes, refresh fires): "Stop asking me permission".
 - Became: `.claude/settings.json` allows, without a prompt, the app database (`ArtifactData`), artifact reads and comments, and the routine tools the trunk uses (fire_trigger, send_message, send_later, get_trigger, list_events, get_session). Ground rules 1 and 2 and every deny rule stay as they are.
+
+## 2026-12-22 · D-037 trial review: "A"
+- Counts since 2026-12-15: commits blocked by the contact scrub 0; builds where pii_tracked fired 0 of 8; refresh pushes refused by the cloud permission check 3 today (7:37, 9:37, 1:37), each leaving main's publish ledger behind the live pages so the next refresh stopped.
+- Asked A (keep D-037; the Data refresh pushes run files and the publish ledger first, Keenan's lead tables second) or B (keep as is; trunk fixes the ledger by hand). Ryan: "A".
+- Became: D-037 settled; data-refresh.md step 6.3 is two commits and two pushes; a refused push is named in the final line, never worked around.

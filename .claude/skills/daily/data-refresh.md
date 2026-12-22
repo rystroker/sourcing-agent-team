@@ -116,9 +116,17 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
    4. `python3 -I scripts/publish_ledger.py --record --app <key> --file <that file> --version vN --artifact-version … --thread "Data refresh"`.
    A `STOPPED <key>` line (failed build, view not the ledger's, or an outside publish live) stops **that page only**: the
    apps and other pages still publish, no alert beyond the final line, which names it ("Lead gates stopped: <reason>").
-3. `git add -A data runs/<today>`, then `python3 -I lib/pii.py --clean-staged` (any phone or email becomes a token; never a blocked commit); `git ls-files -ci --exclude-standard` must print nothing. Commit
-   "Data refresh: full HubSpot refresh (GTM vN / Reps vM)"; push to main (retry 4 times; on a non-fast-forward,
-   `git pull --no-rebase origin main`, then push).
+3. Two commits, two pushes (Ryan, 2026-12-22, D-037 review "A": a refused push must never stop the next refresh).
+   On a non-fast-forward, `git pull --no-rebase origin main`, then push; retry network errors 4 times.
+   a. **Run files first:** `git add -A -- data runs/<today> ':!data/master-leads' ':!data/market-data' ':!data/workbook'`,
+      then `python3 -I lib/pii.py --clean-staged` (any phone or email becomes a token; never a blocked commit);
+      `git ls-files -ci --exclude-standard` must print nothing. Commit "Data refresh: full HubSpot refresh (GTM vN / Reps vM)"
+      (it carries `data/publish-ledger.csv`); push to main.
+   b. **Keenan's lead tables second** (D-083: they hold his contacts): `git add -A data/master-leads data/market-data
+      data/workbook`; if anything is staged, commit "Data refresh: Master Leads and Market Data tables" and push.
+   If either push is refused (the cloud permission check, not a git error), do not retry it another way: write
+   "push <a|b> refused" in the lock doc's `result` and the final line, and go on to step 7. A refused (a) means the next
+   refresh stops at the ledger check, so the main trunk records the live pages from a read (publish_ledger.py --record).
 
 ## 7. Close
 - Lock doc: `status: "done"`, `done_at`, `result`: "Badge green: oldest pull <time> ET (GTM vN / Reps vM)".
