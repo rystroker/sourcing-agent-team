@@ -1,4 +1,4 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('62906387557','61846616676','62247136864','20622672555','62356544840','62356547696','62640898333','35907423085','44395542278','44398484906','62247134311','22740024412') GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: none [2026-12-21 ~15:55 ET data refresh step 3: re-run live, rows harvested from the tool results by script]
+# footer: none [2026-12-22 ~06:49 ET data refresh: re-run live, harvested by script]
 Company [hs_object_id]	Company name [name]	Count
 # empty

@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled] [2026-12-18 ~12:0x ET data-refresh: tail from 2026-12-15 re-pulled live]
-# footer: Showing 182 of 182 total results. [2026-12-22 ~06:34 ET data refresh: re-run live, harvested by script]
+# footer: Showing 182 of 182 total results. [2026-12-22 ~06:49 ET data refresh: re-run live, harvested by script]
 Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
 Unassigned	121404466704	2026-11-18	Unassigned
 Unassigned	121941920342	2026-11-23	Unassigned
@@ -174,12 +174,12 @@ Veer Development	123629929800	2026-12-15	61770317589
 TruForge Homes	123618409122	2026-12-15	62139887013
 Impression Homes (Charlotte NC)	123692288009	2026-12-15	62356610688
 Mangum Design-Build	123749260614	2026-12-16	62640651127
+Gracepoint Homes	123889824883	2026-12-17	35147584072
+Banner Residential	123838109083	2026-12-17	38656436226
+Equilibrium Advisory Partners, LLC	123838109083	2026-12-17	58534812567
 Dalamar Homes	124061215362	2026-12-21	22831272813
 Dalamar Homes	124118156955	2026-12-21	22831272813
 Scott Communities	124006411860	2026-12-18	31385767760
-Gracepoint Homes	123889824883	2026-12-17	35147584072
-Banner Residential	123838109083	2026-12-17	38656436226
 Bridgetower	124013285790	2026-12-19	45228462596
-Equilibrium Advisory Partners, LLC	123838109083	2026-12-17	58534812567
 L&L Construction Group	124132570274	2026-12-21	59071986784
 Nova Casa	124132570274	2026-12-21	60516665646
