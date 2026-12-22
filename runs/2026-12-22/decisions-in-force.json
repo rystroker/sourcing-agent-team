@@ -517,6 +517,10 @@
   {
    "id": "D-102",
    "line": "The Rough is 40 builders per rep, rolling; Ryan changes it on the GTM tab. Open slots fill only from builders Ryan releases on the Allocation Pool; no gate is relaxed to fill them (D-102)"
+  },
+  {
+   "id": "D-103",
+   "line": "Wake County gets the loan check like every county (Elementix lists Wake NC live: 1,937,103 documents, latest recording 2026-12-17, 91% entity coverage). rules loan_screen.counties_without_mortgage_data is empty; every Wake builder in a Rough or on the Radar is screened with the same four checks; the weekly re-check is part of the one check list. A check that finds no records to read still passes, flagged NO DATA (D-103)"
   }
  ]
 }

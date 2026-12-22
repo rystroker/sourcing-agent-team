@@ -238,8 +238,8 @@ def elementix(date, run):
     blocking = [r for r in queue if r["blocking"] == "yes"]
     due = [r for r in queue if r["blocking"] != "yes"]
     status = "fail" if blocking else "warn" if due else "ok"
-    detail = ([f"The other {nodata} are in Wake County, which has no mortgage data on record."] if nodata and len(checked) + nodata == len(cards)
-              else [f"{nodata} are in Wake County, which has no mortgage data on record."] if nodata else [])
+    detail = ([f"The other {nodata} are in a county with no mortgage data on record."] if nodata and len(checked) + nodata == len(cards)
+              else [f"{nodata} are in a county with no mortgage data on record."] if nodata else [])
     detail.append(f"Checks dated {min(checked).strftime('%b %-d')} to {max(checked).strftime('%b %-d')}." if checked else "No check dates on record.")
     detail += [f"Due: {r['builder']} · {r['why']}" for r in (blocking + due)[:6]]
     return {"status": status, "n_due": len(due), "n_blocking": len(blocking), "headline": (f"{len(blocking)} Priority project{'s' if len(blocking) != 1 else ''} not checked" if blocking else

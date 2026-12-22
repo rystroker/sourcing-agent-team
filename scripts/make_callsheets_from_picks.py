@@ -236,9 +236,6 @@ def polish(c, name):
     for k in ("spoke", "attempt"):
         if c.get(k):
             c[k] = dict(c[k], gist=re.sub(r"\byou recommends\b", "you recommend", c[k]["gist"]))
-    if "Wake" in (c.get("market") or "") and "no mortgage data" not in (c.get("fund") or "").lower():
-        c["fund"] = re.sub(r"^Loans not checked for this project\. Ask how they fund it\.$", "No mortgage data for Wake County. Ask how they fund it.", c["fund"])
-        c["fund"] = re.sub(r"^Loans not checked for this project\.", "No mortgage data for Wake County.", c["fund"])
     c["note"] = (c.get("note") or "").replace(" cannot be loan-screened", ": mortgage check not possible")
     # UX Lead gate 2026-12-02: instruction wording restated as facts (Ryan: "don't tell them what to say")
     FACTS = (("; confirm he runs the NC company.", "; not confirmed that he runs the NC company."), (": confirm he runs the NC company.", "; not confirmed that he runs the NC company."),

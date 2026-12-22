@@ -85,7 +85,7 @@ def status_code(result, res, t):
     if result == "CLEAR":
         return "CLEAR"
     if result == "NO DATA":
-        return "NO DATA"   # Wake County: no mortgage records; its own code (rules intake.placement.unlock_loan_results)
+        return "NO DATA"   # the check found no records to read; its own code (rules intake.placement.unlock_loan_results)
     txt = ((res.get("lender") or "") + " " + (res.get("note") or "")).lower()
     if "cannot match builder entity" in txt or "match not confirmed" in txt or "entity not found" in txt:
         return "ENTITY MATCH"

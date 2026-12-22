@@ -157,7 +157,7 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    (`rules/prioritization.json` `loan_screen.refresh`). Screen each with the four checks (who, where, still open, kind;
    construction loans on 3/4 of the lots drop it), READING the loans, not only counting them; append or replace its row in
    `runs/<today>/decisions-loan.csv` (source "Elementix, checked <today>") and its plain two lines and fix in
-   `runs/<today>/loan-clarity.csv`. Then rebuild the board. Wake County is exempt (no mortgage data). `check_run.py`
+   `runs/<today>/loan-clarity.csv`. Then rebuild the board. Wake County is screened like every county (Ryan, 2026-12-22). `check_run.py`
    "Elementix" fails while a Priority project has no usable screen, and nothing is republished (1c). This applies
    whenever Keenan's new leads or a midday update add Priority projects, not only in the morning.
 1a6. **Web presence, a check inside gate 2 (Ryan, 2026-12-11: "go to the website, determine that it's a builder, determine

@@ -16,7 +16,7 @@ check_run "coverage" lists every unrun check and every unaccounted record (level
 publish; the alert ladder reads coverage.json). Until every stage carries market_id (audit leak 8) the load's records
 are matched by site code + builder + project name; that line of the count says so.
 """
-import argparse, collections, csv, json, os, re, sys
+import glob, argparse, collections, csv, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FREE = ("entity_named", "address", "timely", "homebuilder", "project")     # a hold here ends the lead's checks
@@ -109,6 +109,49 @@ def count(date, root=ROOT, run=None):
                        "matched_by": "site code + builder + project name (market_id is not carried yet)"}
     for k in ("states", "held", "waiting", "unrun_by_check"):
         out[k] = dict(out[k])
+    out["rechecks_due"] = rechecks_due(date, root, run)
+    out["alert"] = alert(out, previous(date, root, run))
+    return out
+
+
+JUMP = 5   # a rise of this many "check not run" rows over the last count is an alert (trunk, 2026-12-22: 13 not run alerted nobody)
+
+
+def rechecks_due(date, root=ROOT, run=None):
+    """Loan re-checks that are overdue on the board's Priority projects (rules loan_screen.refresh; D-NEW-wakescreen: the
+    weekly re-check is on the one check list, so a morning that skips it is counted here)."""
+    run = run or os.path.join(root, "runs", date)
+    if not os.path.exists(os.path.join(run, "launch", "allocation.html")):
+        return []
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python3 -I: the script folder is not on the path
+        import board_loan_queue as Q
+        return [{"builder": r["builder"], "project": r["project"], "why": r["why"], "blocking": r["blocking"]} for r in Q.queue(date, run)]
+    except Exception as e:   # the count never fails the run over the queue; it says so
+        return [{"builder": "", "project": "", "why": f"re-check queue unreadable: {e}", "blocking": "no"}]
+
+
+def previous(date, root=ROOT, run=None):
+    """The count before this one: this run's coverage.json as it stands (an earlier count today), else the newest earlier day's."""
+    here = os.path.join(run or os.path.join(root, "runs", date), "coverage.json")
+    ps = [here] if os.path.exists(here) else []
+    ps += sorted((q for q in glob.glob(os.path.join(root, "runs", "*", "coverage.json")) if q.split(os.sep)[-2] < date), reverse=True)[:1]
+    for q in ps:
+        try:
+            return json.load(open(q, encoding="utf-8"))
+        except Exception:
+            continue
+    return {}
+
+
+def alert(c, prev):
+    """Reasons to alert Ryan now, [] when none: a jump in rows with a check not run, or loan re-checks overdue."""
+    out = []
+    was, now = len(prev.get("unrun") or []), len(c["unrun"])
+    if prev.get("ran") and now - was >= JUMP:
+        out.append(f"checks not run rose from {was} to {now}: " + ", ".join(f"{k} {v}" for k, v in sorted(c["unrun_by_check"].items())))
+    if c.get("rechecks_due"):
+        out.append(f"{len(c['rechecks_due'])} loan re-check{'s' if len(c['rechecks_due']) != 1 else ''} overdue (Elementix)")
     return out
 
 
@@ -131,6 +174,10 @@ def line(c):
     L = c.get("load") or {}
     if L:
         head += f" · load of {L['batch']}: {L['records']} records = {L['gated']} gated + {L['dropped_with_a_label']} dropped with a label + {len(L['no_row'])} with no row"
+    if c.get("rechecks_due"):
+        head += f" · {len(c['rechecks_due'])} loan re-checks overdue"
+    if c.get("alert"):
+        head += " · ALERT: " + "; ".join(c["alert"])
     return head
 
 
@@ -148,7 +195,11 @@ def self_test():
         "a web check that ran and was inconclusive is a call for a person, not an unrun check"
     assert classify(row("waiting on homebuilder", homebuilder=G(result="flag", why="web not checked yet: not checked yet")))[0] == "unrun"
     assert classify(row("Needs HubSpot", hubspot=G(result="flag", why="Needs HubSpot: not read back yet")))[0] == "unrun"
-    print("coverage self-test: 8 passed")
+    c13 = {"unrun": [{}] * 13, "unrun_by_check": {"HubSpot read-back": 12, "web / builder check": 1}, "rechecks_due": []}
+    assert alert(c13, {"ran": True, "unrun": [{}] * 7})[0].startswith("checks not run rose from 7 to 13"), "2026-12-22: 7 -> 13 alerted nobody"
+    assert alert(c13, {"ran": True, "unrun": [{}] * 10}) == [] and alert(c13, {}) == [], "a small rise, or no earlier count, is no alert"
+    assert alert({**c13, "rechecks_due": [{}] * 19}, {"ran": True, "unrun": [{}] * 13}) == ["19 loan re-checks overdue (Elementix)"]
+    print("coverage self-test: 11 passed")
     return 0
 
 

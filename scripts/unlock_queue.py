@@ -77,7 +77,7 @@ def queue(rows, facts, have, allowed, in_hs=lambda r: False, web=lambda r: "unkn
         out.append({"id": r["id"], "builder": r.get("builder", ""), "project": r.get("project", ""), "metro": r.get("metro", ""),
                     "window": r.get("window", ""), "_order": int(r.get("order") or 9), "_web": F.web_last(web(r)), "_at": approved.get(r["id"], ""), "loan": loan, "suggest": r.get("suggest", ""),
                     "why": "no contact on record; loan " + loan + {"NO ADDRESS": " (no address: plan stage, waiting on Keenan's APN)",
-                                                                   "NO DATA": " (Wake County: no mortgage records; last in line)"}.get(loan, "")})
+                                                                   "NO DATA": " (no mortgage records found; last in line)"}.get(loan, "")})
     # the list's order is the priority (Ryan, 2026-12-09: "we would deprioritize no data"): CLEAR, NO ADDRESS, then NO DATA
     # web: a builder with no website (only freemail, no company domain) sorts last inside its loan and window group
     # (Ryan, 2026-12-10; rules intake.web_presence: a fact that lowers rank, never a gate)

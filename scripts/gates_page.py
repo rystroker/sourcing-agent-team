@@ -424,7 +424,7 @@ def gate_docs():
          "gaps": "County portals block automated reads, so a count not in the Signal Explorer is not searched for."},
         {"id": "loan", "name": "Loan check",
          "q": "Is the project not already financed?",
-         "pass": f"CLEAR: no open construction loans covering {cov}%+ of its lots. NO DATA (Wake County, no mortgage records) "
+         "pass": f"CLEAR: no open construction loans covering {cov}%+ of its lots. NO DATA (the check found no records to read) "
                  "passes, flagged. NO ADDRESS passes, flagged; the rep confirms the site (D-051). LOAN INTEL (lot, land, A&D, tract "
                  "or bank-line loan, no construction loan on the site) passes, flagged. UNCLEAR (a loan on or near the site, type "
                  "unreadable) passes, flagged; the rep asks about financing on the call (D-072). Neither buys a paid contact lookup.",

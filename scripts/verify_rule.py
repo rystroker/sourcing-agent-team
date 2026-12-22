@@ -238,7 +238,7 @@ def verdict_for(row, facts, date=None):
 
 # ------------------------------------------------------------------ the one engine: the 6 gates (PLAN.md section 11)
 GATES = [g["id"] for g in _P["intake"]["gates"]]   # the 6 gates, in order (rules intake.gates)
-_PASS_LOANS = ("CLEAR", "NO DATA")               # NO DATA: Wake County has no mortgage records; eligible, flagged
+_PASS_LOANS = ("CLEAR", "NO DATA")               # NO DATA: the check found no records to read; eligible, flagged
 _UNKNOWN_LOANS = ("NO ADDRESS", "UNCLEAR", "ENTITY MATCH", "LOAN INTEL", "NOT RUN", "NOT CHECKED", "")
 
 
@@ -404,7 +404,7 @@ def gates(row, facts, today=None, contact=None, tie=None):
     if loan == "LOAN IN PLACE":
         out["not_financed"] = ("fail", "open construction loans cover 75%+ of the lots")
     elif loan in _PASS_LOANS:
-        out["not_financed"] = ("pass", "loan check CLEAR" if loan == "CLEAR" else "no mortgage records (Wake County)")
+        out["not_financed"] = ("pass", "loan check CLEAR" if loan == "CLEAR" else "loan check NO DATA: no mortgage records found")
     else:
         out["not_financed"] = ("unknown", "loan check " + (loan.lower() if loan else "not run"))
     # 6 reachable: a deliverable email or a working phone for a decision maker
