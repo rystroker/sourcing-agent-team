@@ -189,3 +189,13 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-21T21:49:39Z,AO-B892fe4b9-S-48257-00772,ASTORIA HOMES,created,30632096256,152439935527,,,create_lead,,616196588571
 2026-12-21T21:49:45Z,AO-B9a642bd6-S-13121-00117,BROCK BUILT HOMES LLC,verified,39089794099,260968408668,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196585996
 2026-12-21T21:49:45Z,AO-B892fe4b9-S-48257-00772,ASTORIA HOMES,verified,30632096256,152439935527,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196588571
+2026-12-22T02:40:39Z,B4538e20a,Marquis Homes & Co,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-21",create_company,,
+2026-12-22T02:40:40Z,B66ba7f5a,AZ Homes LLC (Mohammad Albitar),intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-21",create_company,,
+2026-12-22T02:40:40Z,B6d1581c2,Rea Farms Construction,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-21",create_company,,
+2026-12-22T02:40:40Z,B8bb5d37d,LKI Realty,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-21",create_company,,
+2026-12-22T02:40:40Z,B90f7eb9e,BP Acquisition Co,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-21",create_company,,
+2026-12-22T02:40:40Z,Bad32990f,JSII Builders,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-21",create_company,,
+2026-12-22T02:40:40Z,Bbb060b67,Bridgeport Homes,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-21",create_company,,
+2026-12-22T02:40:40Z,Be51ab708,Moody Built Homes,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-21",create_company,,
+2026-12-22T02:40:40Z,Bf27b2502,"William Ryan Homes Texas, Inc.",intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-21",create_company,,
+2026-12-22T02:40:40Z,Bff6efc43,HAT GROUP LLC,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-21",create_company,,
