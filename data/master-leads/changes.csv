@@ -9136,3 +9136,41 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-22T10:45:59Z,2026-12-22,L-000904,loan_note,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Summit Terrace): Call List loan screen 2026-12-21: yes; p_financed 0.5; prior 0.15 for plat; +0.35 for 252 days,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Summit Terrace): Call List loan screen 2026-12-22: yes; p_financed 0.5; prior 0.15 for plat; +0.35 for 253 days,master_leads.py,source changed
 2026-12-22T10:45:59Z,2026-12-22,L-000905,loan_note,"loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development, LLC): Call List loan screen 2026-12-21: yes; p_financed 0.23; prior 0.15 for plan_bonding; +0.08 for 151 days","loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development, LLC): Call List loan screen 2026-12-22: yes; p_financed 0.23; prior 0.15 for plan_bonding; +0.08 for 152 days",master_leads.py,source changed
 2026-12-22T10:45:59Z,2026-12-22,L-000906,loan_checked_on,2026-12-21,2026-12-22,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000184,source,Radar,Radar + Call List,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000184,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000184,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000199,source,Radar,Radar + Call List,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000199,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000199,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000237,source,Radar,Radar + Call List,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000237,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000237,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000281,source,Radar,Radar + Call List,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000281,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000281,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000447,source,Radar,Radar + Call List,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000447,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000447,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000539,source,Radar,Radar + Call List,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000539,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000539,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000540,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000540,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000544,source,Radar,Radar + Call List,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000544,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000544,status,Needs HubSpot,In the Pool,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000695,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000695,status,With a rep before (Mike),With Ben now,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000695,rep,Mike,Ben,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000699,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000699,status,With a rep before (Ben),With Ben now,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000700,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000700,status,With a rep before (Ben),With Ben now,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000735,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000735,status,With a rep before (Ben),With Ben now,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000736,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000736,status,With a rep before (Ben),With Ben now,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000737,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000737,status,With a rep before (Ben),With Ben now,master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000747,furthest_gate,Rep before,Rep (Mike),master_leads.py,source changed
+2026-12-22T11:34:58Z,2026-12-22,L-000747,status,With a rep before (Mike),With Mike now,master_leads.py,source changed

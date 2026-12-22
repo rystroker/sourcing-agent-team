@@ -1,6 +1,6 @@
 {
 "date": "2026-12-22",
-"built_at": "2026-12-22T11:25:54Z",
+"built_at": "2026-12-22T11:34:50Z",
 "rules_hash": "0446edce2f8b",
 "mode": "live",
 "leads": 871,
@@ -296,7 +296,7 @@
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "theirs": "parcel owner SHARONDA LACY not tied to the builder",
-"contact_on_file": "every email flagged",
+"contact_on_file": "none on file (HubSpot checked first)",
 "paid_lookup": "lookup done: bad_email"
 },
 "gates": {
@@ -330,7 +330,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "every email flagged"
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "flag",
@@ -1170,7 +1170,7 @@
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045",
-"contact_on_file": "every email flagged"
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
@@ -1203,7 +1203,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "every email flagged"
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -1541,7 +1541,7 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "a phone on file"
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -5090,7 +5090,7 @@
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
-"contact_on_file": "every email flagged",
+"contact_on_file": "none on file (HubSpot checked first)",
 "paid_lookup": "lookup done: bad_email"
 },
 "gates": {
@@ -5124,7 +5124,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "every email flagged"
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "flag",
@@ -6911,7 +6911,7 @@
 "sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"contact_on_file": "every email flagged"
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
@@ -6944,7 +6944,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "every email flagged"
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",

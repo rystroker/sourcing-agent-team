@@ -164,17 +164,7 @@
     },
     {
      "result": "fail",
-     "why": "filed over 24 months ago (2022-12-02)",
-     "n": 2
-    },
-    {
-     "result": "fail",
      "why": "filed over 24 months ago (2022-06-21)",
-     "n": 2
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2022-04-22)",
      "n": 2
     },
     {
@@ -224,6 +214,11 @@
     },
     {
      "result": "fail",
+     "why": "filed over 24 months ago (2022-04-22)",
+     "n": 2
+    },
+    {
+     "result": "fail",
      "why": "filed over 24 months ago (2010-02-04)",
      "n": 2
     },
@@ -235,6 +230,11 @@
     {
      "result": "fail",
      "why": "filed over 24 months ago (2024-02-02)",
+     "n": 2
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2022-12-02)",
      "n": 2
     },
     {
@@ -394,27 +394,12 @@
     },
     {
      "result": "fail",
-     "why": "in review over 12 months (filed 2025-07-15)",
-     "n": 1
-    },
-    {
-     "result": "fail",
      "why": "plat 18 months old, nothing started",
      "n": 1
     },
     {
      "result": "fail",
-     "why": "plan approved 2025-10-22, over 12 months ago (est. from the 2025-06-01",
-     "n": 1
-    },
-    {
-     "result": "fail",
      "why": "plan approved 2025-09-25, over 12 months ago (est. from the 2025-05-05",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2024-11-19)",
      "n": 1
     },
     {
@@ -430,11 +415,6 @@
     {
      "result": "fail",
      "why": "filed over 24 months ago (2024-10-07)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2024-09-16)",
      "n": 1
     },
     {
@@ -495,11 +475,6 @@
     {
      "result": "fail",
      "why": "filed over 24 months ago (2023-10-24)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2023-08-15)",
      "n": 1
     },
     {
@@ -574,11 +549,6 @@
     },
     {
      "result": "fail",
-     "why": "filed over 24 months ago (2022-05-02)",
-     "n": 1
-    },
-    {
-     "result": "fail",
      "why": "filed over 24 months ago (2022-03-18)",
      "n": 1
     },
@@ -595,11 +565,6 @@
     {
      "result": "fail",
      "why": "filed over 24 months ago (2021-12-16)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2021-12-02)",
      "n": 1
     },
     {
@@ -625,11 +590,6 @@
     {
      "result": "fail",
      "why": "filed over 24 months ago (2021-10-08)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2021-10-04)",
      "n": 1
     },
     {
@@ -690,11 +650,6 @@
     {
      "result": "fail",
      "why": "filed over 24 months ago (2019-11-13)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2019-10-18)",
      "n": 1
     },
     {
@@ -974,11 +929,6 @@
     },
     {
      "result": "fail",
-     "why": "filed over 24 months ago (2001-12-13)",
-     "n": 1
-    },
-    {
-     "result": "fail",
      "why": "filed over 24 months ago (1962-11-27)",
      "n": 1
     },
@@ -1040,11 +990,6 @@
     {
      "result": "fail",
      "why": "filed over 24 months ago (2020-10-19)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2021-09-16)",
      "n": 1
     },
     {
@@ -1164,37 +1109,7 @@
     },
     {
      "result": "fail",
-     "why": "filed over 24 months ago (2021-07-29)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2017-12-08)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2023-04-26)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2023-03-29)",
-     "n": 1
-    },
-    {
-     "result": "fail",
      "why": "filed over 24 months ago (2024-03-04)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2017-03-08)",
-     "n": 1
-    },
-    {
-     "result": "fail",
-     "why": "filed over 24 months ago (2018-06-26)",
      "n": 1
     },
     {
@@ -1240,6 +1155,91 @@
     {
      "result": "fail",
      "why": "filed over 24 months ago (2023-12-18)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "in review over 12 months (filed 2025-07-15)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "plan approved 2025-10-22, over 12 months ago (est. from the 2025-06-01",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-11-19)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-09-16)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2023-08-15)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2022-05-02)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2021-12-02)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2021-10-04)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2019-10-18)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2001-12-13)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2021-09-16)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2021-07-29)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2017-12-08)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2023-04-26)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2023-03-29)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2017-03-08)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2018-06-26)",
      "n": 1
     },
     {
@@ -18146,45 +18146,6 @@
    }
   },
   {
-   "id": "S-48257-00693|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_id": "B880edc0d",
-   "project": "Brookville Estates Ph 2",
-   "county": "Kaufman",
-   "metro": "Dallas",
-   "lots": "15",
-   "source": "Projects & land",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "address check not run yet",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 57 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "15 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-48121-02624|Grand Homes",
    "builder": "Grand Homes",
    "builder_id": "Bcd08fade",
@@ -19550,45 +19511,6 @@
    }
   },
   {
-   "id": "S-48491-00258|Risewell Homes",
-   "builder": "Risewell Homes",
-   "builder_id": "Bd87d8f9f",
-   "project": "Bluffview",
-   "county": "Williamson",
-   "metro": "Austin",
-   "lots": "20",
-   "source": "Projects & land",
-   "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: web: hubspot domain",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "201 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "pass",
-     "why": "20 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a deliverable email on record"
-    }
-   }
-  },
-  {
    "id": "S-48257-00772|ASTORIA HOMES",
    "builder": "ASTORIA HOMES",
    "builder_id": "B892fe4b9",
@@ -19862,84 +19784,6 @@
    }
   },
   {
-   "id": "S-37101-10198|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Sommerset Pond",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "21",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plat 12 months old, nothing started",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plat 12 months old, nothing started"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "21 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-48339-00354|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_id": "B880edc0d",
-   "project": "Copia Pines",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": "36",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plat 12 months old, nothing started",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plat 12 months old, nothing started"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "36 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-48491-00129|Stylecraft",
    "builder": "Stylecraft",
    "builder_id": "B96c805de",
@@ -20174,84 +20018,6 @@
    }
   },
   {
-   "id": "S-37101-10133|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Longleaf Village",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "34",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plat 16 months old, nothing started",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plat 16 months old, nothing started"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "34 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-48339-00092|Partners in Building",
-   "builder": "Partners in Building",
-   "builder_id": "B29458e4b",
-   "project": "Two Step Farm",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": "28",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plat 17 months old, nothing started",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plat 17 months old, nothing started"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "pass",
-     "why": "28 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-10171|NEW HOME INC LLC",
    "builder": "NEW HOME INC LLC",
    "builder_id": "B74410a88",
@@ -20314,45 +20080,6 @@
     "project": {
      "result": "pass",
      "why": "50 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "P-37119-00097|Northway Homes",
-   "builder": "Northway Homes",
-   "builder_id": "B0936e829",
-   "project": "Northway at Kentberry",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": "11",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "in review over 12 months (filed 2025-07-15)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "in review over 12 months (filed 2025-07-15)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "11 lots"
     },
     "not_financed": {
      "result": "pass",
@@ -20482,45 +20209,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "P-37119-00091|Northway Homes",
-   "builder": "Northway Homes",
-   "builder_id": "B0936e829",
-   "project": "Northway at Grier Meadows",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": "72",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plan approved 2025-10-22, over 12 months ago (est. from the 2025-06-01 filing; Site work permitted); plat not on record",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plan approved 2025-10-22, over 12 months ago (est. from the 2025-06-01 filing; Site work permitted); plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "72 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -20954,45 +20642,6 @@
    }
   },
   {
-   "id": "S-48201-00979|Risewell Homes",
-   "builder": "Risewell Homes",
-   "builder_id": "Bd87d8f9f",
-   "project": "Tidwell Landing South",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "19",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plat 23 months old, nothing started",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plat 23 months old, nothing started"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "pass",
-     "why": "19 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a deliverable email on record"
-    }
-   }
-  },
-  {
    "id": "S-37097-00178|Mcgee Huntley",
    "builder": "Mcgee Huntley",
    "builder_id": "B2fe7e858",
@@ -21071,45 +20720,6 @@
    }
   },
   {
-   "id": "S-48339-00047|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_id": "B880edc0d",
-   "project": "The Highlands",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": "21",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plat 23 months old, nothing started",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plat 23 months old, nothing started"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "21 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-48201-00673|Contempo Builder",
    "builder": "Contempo Builder",
    "builder_id": "B9f862d06",
@@ -21145,45 +20755,6 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-48201-01022|Risewell Homes",
-   "builder": "Risewell Homes",
-   "builder_id": "Bd87d8f9f",
-   "project": "Tidwell Landing North",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "28",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plat 24 months old, nothing started",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plat 24 months old, nothing started"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "pass",
-     "why": "28 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a deliverable email on record"
     }
    }
   },
@@ -21340,45 +20911,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-48039-00086|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Riverwood Ranch North",
-   "county": "Brazoria",
-   "metro": "Houston",
-   "lots": "5",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "5 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -22865,45 +22397,6 @@
    }
   },
   {
-   "id": "S-37071-00133|Northway Homes",
-   "builder": "Northway Homes",
-   "builder_id": "B0936e829",
-   "project": "Northway @ Huffstettler",
-   "county": "Gaston",
-   "metro": "Charlotte",
-   "lots": "8",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "8 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37071-00140|BELMONT RESIDENTIAL LLC",
    "builder": "BELMONT RESIDENTIAL LLC",
    "builder_id": "B82daa727",
@@ -23095,45 +22588,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37071-00008|Northway Homes",
-   "builder": "Northway Homes",
-   "builder_id": "B0936e829",
-   "project": "Jenkins Heights",
-   "county": "Gaston",
-   "metro": "Charlotte",
-   "lots": "6",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "6 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -23528,45 +22982,6 @@
    }
   },
   {
-   "id": "S-37101-10077|JSJ Builders",
-   "builder": "JSJ Builders",
-   "builder_id": "B45a411c2",
-   "project": "Emily Gardens Ph 2B",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "38",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "38 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37183-45029|McKee Homes",
    "builder": "McKee Homes",
    "builder_id": "B5c33c373",
@@ -23645,84 +23060,6 @@
    }
   },
   {
-   "id": "S-37101-10027|JSJ Builders",
-   "builder": "JSJ Builders",
-   "builder_id": "B45a411c2",
-   "project": "Buckhead Ph 1",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "31",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "31 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37063-05051|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_id": "B880edc0d",
-   "project": "Townes On Leesville",
-   "county": "Durham",
-   "metro": "Raleigh",
-   "lots": "23",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "23 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-00198|TLE Homes",
    "builder": "TLE Homes",
    "builder_id": "Bbda1e686",
@@ -23746,84 +23083,6 @@
     "project": {
      "result": "pass",
      "why": "21 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-05150|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Kamdon Ranch Ph 2B",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "18",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "18 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-10148|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Maggie Way Ph 3C",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "16",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "16 lots"
     },
     "not_financed": {
      "result": "unknown",
@@ -23879,45 +23138,6 @@
    }
   },
   {
-   "id": "S-37101-10037|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Carolina Landing Ph 3",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "11",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "11 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-00093|Fleming Homes",
    "builder": "Fleming Homes",
    "builder_id": "B2c8fe2da",
@@ -23953,45 +23173,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-10175|JSJ Builders",
-   "builder": "JSJ Builders",
-   "builder_id": "B45a411c2",
-   "project": "Peedin Ridge",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "11",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "11 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -24074,45 +23255,6 @@
    }
   },
   {
-   "id": "S-37101-10194|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Riverwood Ranch Phases 2A,2B And 2D",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "10",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "10 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-10210|HOMES BY DICKERSON INC",
    "builder": "HOMES BY DICKERSON INC",
    "builder_id": "Bd00698cb",
@@ -24171,45 +23313,6 @@
     "homebuilder": {
      "result": "unknown",
      "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "pass",
-     "why": "9 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-10106|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Hickory Hills Sect 4",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "9",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
     },
     "project": {
      "result": "pass",
@@ -24304,45 +23407,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37063-05046|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_id": "B880edc0d",
-   "project": "Stonewood Ii",
-   "county": "Durham",
-   "metro": "Raleigh",
-   "lots": "7",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "7 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -24659,45 +23723,6 @@
    }
   },
   {
-   "id": "S-37101-10174|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Pate Landing",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "5",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "5 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-05261|CARROLL CONSTRUCTION HOMES",
    "builder": "CARROLL CONSTRUCTION HOMES",
    "builder_id": "B52b6b612",
@@ -24772,45 +23797,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-13117-00112|Rockhaven Homes",
-   "builder": "Rockhaven Homes",
-   "builder_id": "Ba0d239e9",
-   "project": "Etowah Landing Ph 1a",
-   "county": "Forsyth",
-   "metro": "Atlanta",
-   "lots": "91",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "91 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a deliverable email on record"
     }
    }
   },
@@ -25045,45 +24031,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-48339-00088|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_id": "B880edc0d",
-   "project": "Colton",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": "8",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2024-11-19)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2024-11-19)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "8 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -25345,84 +24292,6 @@
     "project": {
      "result": "pass",
      "why": "85 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-48339-00364|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_id": "B880edc0d",
-   "project": "Madeley Creek Preserve",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": "9",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2024-09-16)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2024-09-16)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "9 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-10062|JSJ Builders",
-   "builder": "JSJ Builders",
-   "builder_id": "B45a411c2",
-   "project": "Earp Farm East",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "13",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2024-09-03)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2024-09-03)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "13 lots"
     },
     "not_financed": {
      "result": "unknown",
@@ -26063,45 +24932,6 @@
    }
   },
   {
-   "id": "S-37101-05167|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Marin Woods Ph 1",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "14",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2023-08-15)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2023-08-15)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "14 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-48201-01071|City Choice Homes",
    "builder": "City Choice Homes",
    "builder_id": "B69d36a9e",
@@ -26320,45 +25150,6 @@
     "project": {
      "result": "pass",
      "why": "11 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-05230|JSJ Builders",
-   "builder": "JSJ Builders",
-   "builder_id": "B45a411c2",
-   "project": "Powhatan Rd Tract",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "7",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2022-12-02)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2022-12-02)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "7 lots"
     },
     "not_financed": {
      "result": "unknown",
@@ -26804,84 +25595,6 @@
    }
   },
   {
-   "id": "S-48201-01636|Riverway Homes",
-   "builder": "Riverway Homes",
-   "builder_id": "B94a0886e",
-   "project": "Hardy Views",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "6",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2022-05-02)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2022-05-02)"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "pass",
-     "why": "6 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-05652|Family Building Company",
-   "builder": "Family Building Company",
-   "builder_id": "B3275de00",
-   "project": "S & B Real Estate Ventures Llc",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "9",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2022-04-22)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2022-04-22)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 62 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "9 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-45091-00107|Hopper Communities",
    "builder": "Hopper Communities",
    "builder_id": "Babe56c25",
@@ -27194,45 +25907,6 @@
    }
   },
   {
-   "id": "S-48339-00248|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_id": "B880edc0d",
-   "project": "Timber Hollow",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": "10",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2021-12-02)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2021-12-02)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "10 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-48201-01143|Arcada Homes LLC",
    "builder": "Arcada Homes LLC",
    "builder_id": "B5a3abb6f",
@@ -27424,45 +26098,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-48201-01518|MTY Builders",
-   "builder": "MTY Builders",
-   "builder_id": "Bb3db7a5f",
-   "project": "Paul Quinn Crossing",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "6",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2021-10-04)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2021-10-04)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: local builder, 83 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "6 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -28075,45 +26710,6 @@
     "project": {
      "result": "pass",
      "why": "25 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-05092|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "East River Ph 1",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "15",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2019-10-18)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2019-10-18)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "15 lots"
     },
     "not_financed": {
      "result": "unknown",
@@ -30704,84 +29300,6 @@
    }
   },
   {
-   "id": "S-37071-00012|Northway Homes",
-   "builder": "Northway Homes",
-   "builder_id": "B0936e829",
-   "project": "Florida Avenue",
-   "county": "Gaston",
-   "metro": "Charlotte",
-   "lots": "4",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "4 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37071-00019|Northway Homes",
-   "builder": "Northway Homes",
-   "builder_id": "B0936e829",
-   "project": "Hemlock Avenue",
-   "county": "Gaston",
-   "metro": "Charlotte",
-   "lots": "4",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "4 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37071-00008|Better Path Homes",
    "builder": "Better Path Homes",
    "builder_id": "Be2e846d3",
@@ -30977,45 +29495,6 @@
    }
   },
   {
-   "id": "S-37071-00016|Northway Homes",
-   "builder": "Northway Homes",
-   "builder_id": "B0936e829",
-   "project": "Lithuim",
-   "county": "Gaston",
-   "metro": "Charlotte",
-   "lots": "4",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "4 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37071-00018|Better Path Homes",
    "builder": "Better Path Homes",
    "builder_id": "Be2e846d3",
@@ -31168,45 +29647,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37071-00010|Northway Homes",
-   "builder": "Northway Homes",
-   "builder_id": "B0936e829",
-   "project": "Ohio Avenue",
-   "county": "Gaston",
-   "metro": "Charlotte",
-   "lots": "3",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "3 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -31636,45 +30076,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37097-00062|Exeter Building Company",
-   "builder": "Exeter Building Company",
-   "builder_id": "B0ecd7459",
-   "project": "Davidson Pond",
-   "county": "Iredell",
-   "metro": "Charlotte",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2021-12-20)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2021-12-20)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: contact email; Builders tab: regional builder, 103 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -32303,45 +30704,6 @@
    }
   },
   {
-   "id": "S-37119-00719|Four Corners of Charlotte",
-   "builder": "Four Corners of Charlotte",
-   "builder_id": "B9064c11c",
-   "project": "VALLEYDALE / PLEASANTGROVE",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: web: hubspot domain",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "226 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37179-00063|JR Homes",
    "builder": "JR Homes",
    "builder_id": "B48c49282",
@@ -32537,45 +30899,6 @@
    }
   },
   {
-   "id": "S-48039-00087|Cross Custom Homes",
-   "builder": "Cross Custom Homes",
-   "builder_id": "B8eea6d28",
-   "project": "Rodeo Palms",
-   "county": "Brazoria",
-   "metro": "Houston",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2001-12-13)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2001-12-13)"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-48039-00039|DSW Homes",
    "builder": "DSW Homes",
    "builder_id": "B8ddc9e3d",
@@ -32747,45 +31070,6 @@
     "timely": {
      "result": "pass",
      "why": "229 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-48157-00229|Partners in Building",
-   "builder": "Partners in Building",
-   "builder_id": "B29458e4b",
-   "project": "Orchid Estates",
-   "county": "Fort Bend",
-   "metro": "Houston",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: web: hubspot domain",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "227 days past typical first permit, no permit on record"
     },
     "homebuilder": {
      "result": "unknown",
@@ -33122,201 +31406,6 @@
    }
   },
   {
-   "id": "P-48201-00093|Robuck Homes",
-   "builder": "Robuck Homes",
-   "builder_id": "B712d0d52",
-   "project": "Gardenlight City Place Sec 1",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "208",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2022-12-02)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2022-12-02)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1241 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "208 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "P-48201-00254|Robuck Homes",
-   "builder": "Robuck Homes",
-   "builder_id": "B712d0d52",
-   "project": "Gardenlight City Place Sec 3",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "94",
-   "source": "Projects & land",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check not run",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 65 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1241 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "94 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "P-48201-00203|Robuck Homes",
-   "builder": "Robuck Homes",
-   "builder_id": "B712d0d52",
-   "project": "Midline Sec 10",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "90",
-   "source": "Projects & land",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check not run",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-12-14 (8 days ago) (est. from the 2026-07-24 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1241 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "90 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "P-48201-00259|Robuck Homes",
-   "builder": "Robuck Homes",
-   "builder_id": "B712d0d52",
-   "project": "Midline Sec 14",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "54",
-   "source": "Projects & land",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check unclear",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 76 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1241 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "54 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check unclear"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "P-48201-00202|Robuck Homes",
-   "builder": "Robuck Homes",
-   "builder_id": "B712d0d52",
-   "project": "Midline Sec 9",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "37",
-   "source": "Projects & land",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check not run",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-12-14 (8 days ago) (est. from the 2026-07-24 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1241 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "37 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-48201-00250|ADELAIDE INTERESTS LTD",
    "builder": "ADELAIDE INTERESTS LTD",
    "builder_id": "B4cb8f12c",
@@ -33430,45 +31519,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-48201-00017|MTY Builders",
-   "builder": "MTY Builders",
-   "builder_id": "Bb3db7a5f",
-   "project": "Highland Heights Annex",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2021-09-16)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2021-09-16)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: local builder, 83 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -34955,84 +33005,6 @@
    }
   },
   {
-   "id": "S-37085-10338|Family Building Company",
-   "builder": "Family Building Company",
-   "builder_id": "B3275de00",
-   "project": "Plat 2023-578 (Fayetteville)",
-   "county": "Harnett",
-   "metro": "Raleigh",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plat 19 months old, nothing started",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plat 19 months old, nothing started"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 62 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "P-37101-10042|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Maggie Way Phase 3C Subdivision ( Lot #239)",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "",
-   "source": "Projects & land",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-05-31 (205 days ago) (est. from the 2026-01-08 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "P-37101-05021|Fischer Homes",
    "builder": "Fischer Homes",
    "builder_id": "B273d8932",
@@ -35068,84 +33040,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-05002|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Academy Pointe Ph 2",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2021-07-29)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2021-07-29)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-00003|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Albany Acres Sec. 1",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -35189,84 +33083,6 @@
    }
   },
   {
-   "id": "S-37101-05005|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Ashcroft Ph 2",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "4",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2017-12-08)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2017-12-08)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "4 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-05011|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Ashcroft Sec 2 Ph 1A",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "4",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2023-04-26)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2023-04-26)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "4 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-10012|American Homesmith",
    "builder": "American Homesmith",
    "builder_id": "Bd59be7ee",
@@ -35306,45 +33122,6 @@
    }
   },
   {
-   "id": "S-37101-10255|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Carlton Square",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "4",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "4 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-05072|KL FLOWERS PLANTATION LLC",
    "builder": "KL FLOWERS PLANTATION LLC",
    "builder_id": "B7f48f7a1",
@@ -35380,84 +33157,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-00083|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Crystal Springs Ph 1B",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "3",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "3 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-00084|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Crystal Springs Ph 2",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "4",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "4 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -35540,45 +33239,6 @@
    }
   },
   {
-   "id": "S-37101-10291|JSJ Builders",
-   "builder": "JSJ Builders",
-   "builder_id": "B45a411c2",
-   "project": "Emily Gardens Ph 1 Sec 2",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "3",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plat 13 months old, nothing started",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plat 13 months old, nothing started"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "3 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-10293|WEAVER HOMES",
    "builder": "WEAVER HOMES",
    "builder_id": "B7fe0eea9",
@@ -35618,45 +33278,6 @@
    }
   },
   {
-   "id": "S-37101-00099|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Everwood Ph 3",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "3",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2023-03-29)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2023-03-29)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "3 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-05104|National Home Corporation",
    "builder": "National Home Corporation",
    "builder_id": "Bb3c1eee0",
@@ -35692,45 +33313,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-00401|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Harvest Ridge Ph 2",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -35809,45 +33391,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-10112|JSJ Builders",
-   "builder": "JSJ Builders",
-   "builder_id": "B45a411c2",
-   "project": "Howell Farm",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "4",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "4 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -36359,45 +33902,6 @@
    }
   },
   {
-   "id": "S-37101-10159|JSJ Builders",
-   "builder": "JSJ Builders",
-   "builder_id": "B45a411c2",
-   "project": "Nolan Park Commons",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "4",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "4 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-05554|Chesapeake Homes",
    "builder": "Chesapeake Homes",
    "builder_id": "Becd7ccb8",
@@ -36433,45 +33937,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-05196|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Oakfield Llc",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -36554,45 +34019,6 @@
    }
   },
   {
-   "id": "S-37101-00193|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Preserve Ph 2",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "4",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "4 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-10184|GLENWOOD HOMES LLC",
    "builder": "GLENWOOD HOMES LLC",
    "builder_id": "Bdd652918",
@@ -36632,45 +34058,6 @@
    }
   },
   {
-   "id": "S-37101-10192|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_id": "Bceeccc27",
-   "project": "Riverwood Athletic Club Alpine Valley Ph 6A3",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2017-03-08)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2017-03-08)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-00206|CARROLL CONSTRUCTION HOMES",
    "builder": "CARROLL CONSTRUCTION HOMES",
    "builder_id": "B52b6b612",
@@ -36706,45 +34093,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-00211|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Stafford Branch S/D",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2018-06-26)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2018-06-26)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -36862,84 +34210,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-10221|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Water View Landing",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "S-37101-00272|Scott Lee Homes",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Weddington",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -37685,45 +34955,6 @@
    }
   },
   {
-   "id": "S-48121-03448|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_id": "B880edc0d",
-   "project": "Tradition Central Phase 1B",
-   "county": "Denton",
-   "metro": "Dallas",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "S-48121-02429|Risland Homes",
    "builder": "Risland Homes",
    "builder_id": "Bb77d8fb3",
@@ -37798,45 +35029,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-48257-00705|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_id": "B880edc0d",
-   "project": "Lovers Landing",
-   "county": "Kaufman",
-   "metro": "Dallas",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2024-01-31)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2024-01-31)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -38149,6 +35341,2814 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
+    }
+   }
+  },
+  {
+   "id": "S-48257-00693|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_id": "B880edc0d",
+   "project": "Brookville Estates Ph 2",
+   "county": "Kaufman",
+   "metro": "Dallas",
+   "lots": "15",
+   "source": "Projects & land",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "address check not run yet",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 57 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "15 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48491-00258|Risewell Homes",
+   "builder": "Risewell Homes",
+   "builder_id": "Bd87d8f9f",
+   "project": "Bluffview",
+   "county": "Williamson",
+   "metro": "Austin",
+   "lots": "20",
+   "source": "Projects & land",
+   "stop": "Real homebuilder",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: web: hubspot domain",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "201 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "pass",
+     "why": "20 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a deliverable email on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10198|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Sommerset Pond",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "21",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plat 12 months old, nothing started",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plat 12 months old, nothing started"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "21 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48339-00354|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_id": "B880edc0d",
+   "project": "Copia Pines",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": "36",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plat 12 months old, nothing started",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plat 12 months old, nothing started"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "36 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10133|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Longleaf Village",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "34",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plat 16 months old, nothing started",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plat 16 months old, nothing started"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "34 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48339-00092|Partners in Building",
+   "builder": "Partners in Building",
+   "builder_id": "B29458e4b",
+   "project": "Two Step Farm",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": "28",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plat 17 months old, nothing started",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plat 17 months old, nothing started"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "pass",
+     "why": "28 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "P-37119-00097|Northway Homes",
+   "builder": "Northway Homes",
+   "builder_id": "B0936e829",
+   "project": "Northway at Kentberry",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": "11",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "in review over 12 months (filed 2025-07-15)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "in review over 12 months (filed 2025-07-15)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "11 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "P-37119-00091|Northway Homes",
+   "builder": "Northway Homes",
+   "builder_id": "B0936e829",
+   "project": "Northway at Grier Meadows",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": "72",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plan approved 2025-10-22, over 12 months ago (est. from the 2025-06-01 filing; Site work permitted); plat not on record",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plan approved 2025-10-22, over 12 months ago (est. from the 2025-06-01 filing; Site work permitted); plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "72 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48201-00979|Risewell Homes",
+   "builder": "Risewell Homes",
+   "builder_id": "Bd87d8f9f",
+   "project": "Tidwell Landing South",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "19",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plat 23 months old, nothing started",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plat 23 months old, nothing started"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "pass",
+     "why": "19 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a deliverable email on record"
+    }
+   }
+  },
+  {
+   "id": "S-48339-00047|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_id": "B880edc0d",
+   "project": "The Highlands",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": "21",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plat 23 months old, nothing started",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plat 23 months old, nothing started"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "21 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48201-01022|Risewell Homes",
+   "builder": "Risewell Homes",
+   "builder_id": "Bd87d8f9f",
+   "project": "Tidwell Landing North",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "28",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plat 24 months old, nothing started",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plat 24 months old, nothing started"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "pass",
+     "why": "28 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a deliverable email on record"
+    }
+   }
+  },
+  {
+   "id": "S-48039-00086|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Riverwood Ranch North",
+   "county": "Brazoria",
+   "metro": "Houston",
+   "lots": "5",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "5 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37071-00133|Northway Homes",
+   "builder": "Northway Homes",
+   "builder_id": "B0936e829",
+   "project": "Northway @ Huffstettler",
+   "county": "Gaston",
+   "metro": "Charlotte",
+   "lots": "8",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "8 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37071-00008|Northway Homes",
+   "builder": "Northway Homes",
+   "builder_id": "B0936e829",
+   "project": "Jenkins Heights",
+   "county": "Gaston",
+   "metro": "Charlotte",
+   "lots": "6",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "6 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10077|JSJ Builders",
+   "builder": "JSJ Builders",
+   "builder_id": "B45a411c2",
+   "project": "Emily Gardens Ph 2B",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "38",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "38 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10027|JSJ Builders",
+   "builder": "JSJ Builders",
+   "builder_id": "B45a411c2",
+   "project": "Buckhead Ph 1",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "31",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "31 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37063-05051|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_id": "B880edc0d",
+   "project": "Townes On Leesville",
+   "county": "Durham",
+   "metro": "Raleigh",
+   "lots": "23",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "23 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-05150|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Kamdon Ranch Ph 2B",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "18",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "18 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10148|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Maggie Way Ph 3C",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "16",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "16 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10037|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Carolina Landing Ph 3",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "11",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "11 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10175|JSJ Builders",
+   "builder": "JSJ Builders",
+   "builder_id": "B45a411c2",
+   "project": "Peedin Ridge",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "11",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "11 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10194|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Riverwood Ranch Phases 2A,2B And 2D",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "10",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "10 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10106|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Hickory Hills Sect 4",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "9",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "9 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37063-05046|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_id": "B880edc0d",
+   "project": "Stonewood Ii",
+   "county": "Durham",
+   "metro": "Raleigh",
+   "lots": "7",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "7 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10174|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Pate Landing",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "5",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "5 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-13117-00112|Rockhaven Homes",
+   "builder": "Rockhaven Homes",
+   "builder_id": "Ba0d239e9",
+   "project": "Etowah Landing Ph 1a",
+   "county": "Forsyth",
+   "metro": "Atlanta",
+   "lots": "91",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "91 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a deliverable email on record"
+    }
+   }
+  },
+  {
+   "id": "S-48339-00088|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_id": "B880edc0d",
+   "project": "Colton",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": "8",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2024-11-19)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-11-19)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "8 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48339-00364|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_id": "B880edc0d",
+   "project": "Madeley Creek Preserve",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": "9",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2024-09-16)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-09-16)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "9 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10062|JSJ Builders",
+   "builder": "JSJ Builders",
+   "builder_id": "B45a411c2",
+   "project": "Earp Farm East",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "13",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2024-09-03)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-09-03)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "13 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-05167|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Marin Woods Ph 1",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "14",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2023-08-15)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2023-08-15)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "14 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-05230|JSJ Builders",
+   "builder": "JSJ Builders",
+   "builder_id": "B45a411c2",
+   "project": "Powhatan Rd Tract",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "7",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2022-12-02)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2022-12-02)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "7 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48201-01636|Riverway Homes",
+   "builder": "Riverway Homes",
+   "builder_id": "B94a0886e",
+   "project": "Hardy Views",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "6",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2022-05-02)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2022-05-02)"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "pass",
+     "why": "6 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-05652|Family Building Company",
+   "builder": "Family Building Company",
+   "builder_id": "B3275de00",
+   "project": "S & B Real Estate Ventures Llc",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "9",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2022-04-22)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2022-04-22)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 62 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "9 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48339-00248|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_id": "B880edc0d",
+   "project": "Timber Hollow",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": "10",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2021-12-02)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2021-12-02)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "10 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48201-01518|MTY Builders",
+   "builder": "MTY Builders",
+   "builder_id": "Bb3db7a5f",
+   "project": "Paul Quinn Crossing",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "6",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2021-10-04)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2021-10-04)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: local builder, 83 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "6 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-05092|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "East River Ph 1",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "15",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2019-10-18)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2019-10-18)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "15 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37071-00012|Northway Homes",
+   "builder": "Northway Homes",
+   "builder_id": "B0936e829",
+   "project": "Florida Avenue",
+   "county": "Gaston",
+   "metro": "Charlotte",
+   "lots": "4",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "4 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37071-00019|Northway Homes",
+   "builder": "Northway Homes",
+   "builder_id": "B0936e829",
+   "project": "Hemlock Avenue",
+   "county": "Gaston",
+   "metro": "Charlotte",
+   "lots": "4",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "4 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37071-00016|Northway Homes",
+   "builder": "Northway Homes",
+   "builder_id": "B0936e829",
+   "project": "Lithuim",
+   "county": "Gaston",
+   "metro": "Charlotte",
+   "lots": "4",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "4 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37071-00010|Northway Homes",
+   "builder": "Northway Homes",
+   "builder_id": "B0936e829",
+   "project": "Ohio Avenue",
+   "county": "Gaston",
+   "metro": "Charlotte",
+   "lots": "3",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 606 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "3 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37097-00062|Exeter Building Company",
+   "builder": "Exeter Building Company",
+   "builder_id": "B0ecd7459",
+   "project": "Davidson Pond",
+   "county": "Iredell",
+   "metro": "Charlotte",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2021-12-20)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2021-12-20)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: contact email; Builders tab: regional builder, 103 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37119-00719|Four Corners of Charlotte",
+   "builder": "Four Corners of Charlotte",
+   "builder_id": "B9064c11c",
+   "project": "VALLEYDALE / PLEASANTGROVE",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Real homebuilder",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: web: hubspot domain",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "226 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48039-00087|Cross Custom Homes",
+   "builder": "Cross Custom Homes",
+   "builder_id": "B8eea6d28",
+   "project": "Rodeo Palms",
+   "county": "Brazoria",
+   "metro": "Houston",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2001-12-13)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2001-12-13)"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48157-00229|Partners in Building",
+   "builder": "Partners in Building",
+   "builder_id": "B29458e4b",
+   "project": "Orchid Estates",
+   "county": "Fort Bend",
+   "metro": "Houston",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Real homebuilder",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: web: hubspot domain",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "227 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "P-48201-00093|Robuck Homes",
+   "builder": "Robuck Homes",
+   "builder_id": "B712d0d52",
+   "project": "Gardenlight City Place Sec 1",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "208",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2022-12-02)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2022-12-02)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1241 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "208 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "P-48201-00254|Robuck Homes",
+   "builder": "Robuck Homes",
+   "builder_id": "B712d0d52",
+   "project": "Gardenlight City Place Sec 3",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "94",
+   "source": "Projects & land",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check not run",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 65 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1241 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "94 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "P-48201-00203|Robuck Homes",
+   "builder": "Robuck Homes",
+   "builder_id": "B712d0d52",
+   "project": "Midline Sec 10",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "90",
+   "source": "Projects & land",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check not run",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-12-14 (8 days ago) (est. from the 2026-07-24 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1241 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "90 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "P-48201-00259|Robuck Homes",
+   "builder": "Robuck Homes",
+   "builder_id": "B712d0d52",
+   "project": "Midline Sec 14",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "54",
+   "source": "Projects & land",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check unclear",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 76 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1241 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "54 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check unclear"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "P-48201-00202|Robuck Homes",
+   "builder": "Robuck Homes",
+   "builder_id": "B712d0d52",
+   "project": "Midline Sec 9",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "37",
+   "source": "Projects & land",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check not run",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-12-14 (8 days ago) (est. from the 2026-07-24 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1241 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "37 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48201-00017|MTY Builders",
+   "builder": "MTY Builders",
+   "builder_id": "Bb3db7a5f",
+   "project": "Highland Heights Annex",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2021-09-16)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2021-09-16)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: local builder, 83 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37085-10338|Family Building Company",
+   "builder": "Family Building Company",
+   "builder_id": "B3275de00",
+   "project": "Plat 2023-578 (Fayetteville)",
+   "county": "Harnett",
+   "metro": "Raleigh",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plat 19 months old, nothing started",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plat 19 months old, nothing started"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 62 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "P-37101-10042|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Maggie Way Phase 3C Subdivision ( Lot #239)",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "",
+   "source": "Projects & land",
+   "stop": "Real project",
+   "stop_result": "unknown",
+   "stop_why": "lot count not on record",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-05-31 (205 days ago) (est. from the 2026-01-08 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "unknown",
+     "why": "lot count not on record"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-05002|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Academy Pointe Ph 2",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2021-07-29)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2021-07-29)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-00003|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Albany Acres Sec. 1",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-05005|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Ashcroft Ph 2",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "4",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2017-12-08)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2017-12-08)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "4 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-05011|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Ashcroft Sec 2 Ph 1A",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "4",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2023-04-26)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2023-04-26)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "4 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10255|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Carlton Square",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "4",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "4 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-00083|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Crystal Springs Ph 1B",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "3",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "3 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-00084|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Crystal Springs Ph 2",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "4",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "4 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10291|JSJ Builders",
+   "builder": "JSJ Builders",
+   "builder_id": "B45a411c2",
+   "project": "Emily Gardens Ph 1 Sec 2",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "3",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plat 13 months old, nothing started",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plat 13 months old, nothing started"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "3 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-00099|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Everwood Ph 3",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "3",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2023-03-29)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2023-03-29)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "3 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-00401|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Harvest Ridge Ph 2",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10112|JSJ Builders",
+   "builder": "JSJ Builders",
+   "builder_id": "B45a411c2",
+   "project": "Howell Farm",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "4",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "4 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10159|JSJ Builders",
+   "builder": "JSJ Builders",
+   "builder_id": "B45a411c2",
+   "project": "Nolan Park Commons",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "4",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 971 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "4 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-05196|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Oakfield Llc",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-00193|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Preserve Ph 2",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "4",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "4 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10192|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_id": "Bceeccc27",
+   "project": "Riverwood Athletic Club Alpine Valley Ph 6A3",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2017-03-08)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2017-03-08)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1387 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-00211|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Stafford Branch S/D",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2018-06-26)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2018-06-26)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-10221|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Water View Landing",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-00272|Scott Lee Homes",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Weddington",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 2350 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48121-03448|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_id": "B880edc0d",
+   "project": "Tradition Central Phase 1B",
+   "county": "Denton",
+   "metro": "Dallas",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48257-00705|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_id": "B880edc0d",
+   "project": "Lovers Landing",
+   "county": "Kaufman",
+   "metro": "Dallas",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2024-01-31)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-01-31)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 1120 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   }

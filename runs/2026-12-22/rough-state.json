@@ -38,10 +38,10 @@
   "mike: South Creek Construction is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: TruForge Homes is past day 10 with 4 of 6 live Loop steps (still in its slot)",
-  "refill suggests, the Pool decides: ben 1 suggested on the Allocation Pool, waiting for Ryan's release"
+  "refill suggests, the Pool decides: mike 4; ben 1 suggested on the Allocation Pool, waiting for Ryan's release"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "3ae7f56827bf11ec6eebd8a1cb5e7c7395a396fdd0caa25fbb0ec33446b858b1",
+  "builder-history.csv": "c0bbe82ac1c8c97f511ee80f9a71a1f9ab9d162c8abb9f6a66927c0b9fd542eb",
   "launch/engage-checks.json": "3bc5a3a97c7f0f6cc50c4daecff29f9cffc03010b9ccedc5e2dbb8aa8681f34e",
   "rough-activity-hubspot.csv": "6b25becaafdcf4d909dd0fcf840a62c5462945516915fa41fb442298d4070a57"
  },
@@ -9761,7 +9761,48 @@
      "why": "rules size 25 (was 15)"
     }
    ],
-   "suggested": []
+   "suggested": [
+    {
+     "builder": "Bridgeport Homes",
+     "company_id": "",
+     "key": "NL-9599FAA8|Bridgeport Homes",
+     "lots": "5",
+     "pick": "Mike",
+     "project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
+     "rank": 1,
+     "why": "plat recorded 2026-09-28 (85 days ago), 5 lots, no construction loan on record"
+    },
+    {
+     "builder": "JSII Builders",
+     "company_id": "",
+     "key": "NL-EF7499BF|JSII Builders",
+     "lots": "6",
+     "pick": "Mike",
+     "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
+     "rank": 2,
+     "why": "plan filed 2026-09-24 (89 days ago), 6 lots"
+    },
+    {
+     "builder": "LKI Realty",
+     "company_id": "",
+     "key": "NL-E914BCFD|LKI Realty",
+     "lots": "56",
+     "pick": "Mike",
+     "project": "7235 THERMAL FDP",
+     "rank": 3,
+     "why": "plan filed 2026-07-15 (160 days ago), 56 lots, no construction loan on record"
+    },
+    {
+     "builder": "BP Acquisition Co",
+     "company_id": "",
+     "key": "NL-B07FCDA0|BP Acquisition Co",
+     "lots": "6",
+     "pick": "Mike",
+     "project": "2600 Duke Homestead",
+     "rank": 4,
+     "why": "plan filed 2026-07-20 (155 days ago), 6 lots"
+    }
+   ]
   }
  },
  "rules": {
