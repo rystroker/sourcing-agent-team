@@ -738,6 +738,15 @@ def check_coverage(run, root):
     return ([f"coverage: {why}: run scripts/coverage.py --date {d}"] if why else []) + CV.findings(d, root, run)
 
 
+def check_processing(run, root):
+    """D-104 (Ryan, 2026-12-22: "The data refresh is a process. It can't be accountable"): while runs/<d>/processing-todo.csv
+    lists a check not run, the Builder Prioritization and Processing agent must have worked it: its processing-report.json
+    covers exactly this todo and names why each row is still not run and who it waits on (scripts/coverage.py --report)."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import coverage as CV
+    return CV.report_findings(run)
+
+
 def check_pulls(run, root):
     """Systems plan step 4 (Ryan, 2026-12-09: "Pulls are scripts with schemas; nothing typed by hand"): every pulled file in
     the run matches its schema in schemas/pulls/, and a pull that was planned (raw/<pull>/plan.json) was built."""
@@ -1544,7 +1553,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("one_resolver", "One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry", check_one_resolver),
           ("ledger_table", "Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger", check_ledger_table),
           ("views_agree", "Ledger views: every view's totals equal the Project Ledger's (D-067)", check_views_agree),
-          ("coverage", "Coverage: every lead that passes the free gates has every check run, or a named reason (D-091)", check_coverage)]
+          ("coverage", "Coverage: every lead that passes the free gates has every check run, or a named reason (D-091)", check_coverage),
+          ("processing", "Processing: the agent worked today's check list and named why and who for every check still not run (D-104)", check_processing)]
 
 
 def run_checks(run, root, only=None):
@@ -1740,6 +1750,11 @@ def self_test():
     _gj["rows"].append({"id": "planted:unrun", "builder": "Planted Builder", "project": "Planted", "step": "held: not_financed",
                         "gates": {"not_financed": {"result": "held", "why": "loan screen not run (held until screened)"}}})
     json.dump(_gj, open(_gp, "w"))
+    with open(os.path.join(tmp, "processing-todo.csv"), "w", newline="") as _f:   # plant: a check list nobody worked (D-104)
+        _f.write("id,builder,project,check,how,runs_not_run,since\nplanted:unrun,Planted Builder,Planted,loan screen,x,1,\n")
+    _pr = os.path.join(tmp, "processing-report.json")
+    if os.path.exists(_pr):
+        os.remove(_pr)
     json.dump({"leads": [{"id": "planted", "builder": "Planted Builder", "stage": "Pool", "unlock": None, "was": {},   # plant: a Pool lead
                           "gates": {"timely": {"result": "fail", "why": "already building"}}}]},                      # with a failed gate
                                                                                                                           # and no web_presence

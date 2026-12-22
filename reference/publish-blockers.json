@@ -58,6 +58,12 @@
    "level": "lead",
    "what": "check_run coverage (D-091): a lead that passed the free gates has a check that never ran, or a loaded record has no gate row; listed as a warning with the check and its owner, never a stop of the publish (the alert ladder reads runs/<d>/coverage.json)",
    "refresh": false
+  },
+  "processing": {
+   "level": "lead",
+   "what": "check_run processing (D-104): processing-todo.csv lists a check not run and the Builder Prioritization and Processing agent has not reported on it (no processing-report.json for this todo), or a row still not run has no reason and owner; a warning, never a stop of the publish",
+   "owner": "Builder Prioritization and Processing",
+   "refresh": false
   }
  },
  "_refresh_mode": "Ryan, 2026-12-16 ('yes, execute all five changes'; cc as the systems engineer): the Data refresh runs its own short list. With refresh_today.py --mode refresh, only items marked refresh: true and the check_run keys in refresh_blocks can stop it; they cover the 3 dangers: bad data, a contact leak, overwriting someone's work. Every other finding is a warning for the morning run.",

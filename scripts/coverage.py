@@ -10,6 +10,11 @@ Every row of the gate run is in exactly one state:
 and every record of the newest Market Data load has a row in the gate run or a labeled drop by the prioritizer.
 
     python3 -I scripts/coverage.py --date 2026-12-21     writes runs/<date>/coverage.json, prints the count
+    python3 -I scripts/coverage.py --date <d> --todo     also writes runs/<date>/processing-todo.csv, the one check list
+    python3 -I scripts/coverage.py --date <d> --report --by "<agent run>" [--why runs/<d>/processing-why.csv]
+        the Builder Prioritization and Processing agent ends every processing pass with this: it recounts, rewrites the
+        todo with what is still not run, and writes runs/<date>/processing-report.json (score: checks not run; target 0).
+        processing-why.csv (id, check, why, waits_on) names why each row still not run is not run and who it waits on.
     python3 -I scripts/coverage.py --test
 
 check_run "coverage" lists every unrun check and every unaccounted record (level "lead": a warning, never a stop of the
@@ -252,6 +257,61 @@ def findings(date, root=ROOT, run=None):
     return bad
 
 
+TODO_FIELDS = ["id", "builder", "project", "check", "how", "runs_not_run", "since"]
+
+
+def todo_key(rows):
+    """sha256 of the todo's identity (id, builder, project, check), order-free: the per-run columns do not count."""
+    import hashlib
+    keys = sorted("|".join((r.get(k) or "") for k in ("id", "builder", "project", "check")) for r in rows)
+    return hashlib.sha256("\n".join(keys).encode()).hexdigest()[:16]
+
+
+def read_todo(run):
+    p = os.path.join(run, "processing-todo.csv")
+    if not os.path.exists(p):
+        return None
+    return list(csv.DictReader(open(p, encoding="utf-8")))
+
+
+def report(before, after, why, by, at):
+    """Pure. The processing report (D-104): what the pass worked, what is still not run and why. score = checks not run."""
+    k = lambda r: (r.get("id") or "", r.get("builder") or "", r.get("project") or "", r.get("check") or "")
+    after_keys = {k(r) for r in after}
+    W = {((w.get("id") or ""), (w.get("check") or "")): w for w in why}
+    still = []
+    for r in after:
+        w = W.get((r.get("id") or "", r.get("check") or "")) or {}
+        still.append({**{f: r.get(f, "") for f in ("id", "builder", "project", "check")},
+                      "why": (w.get("why") or "").strip(), "waits_on": (w.get("waits_on") or "").strip()})
+    return {"at": at, "by": by, "score": len(after), "score_line": f"checks not run = {len(after)} (target 0)",
+            "before": len(before), "worked": [dict((f, r.get(f, "")) for f in ("id", "builder", "project", "check"))
+                                              for r in before if k(r) not in after_keys],
+            "still_not_run": still, "todo_key": todo_key(after)}
+
+
+def report_findings(run):
+    """check_run "processing" (D-104): the todo is empty, or the agent's report covers exactly this todo and names
+    why each row is still not run and who it waits on. -> [finding]."""
+    T = read_todo(run)
+    if not T:
+        return []
+    rp = os.path.join(run, "processing-report.json")
+    n = len(T)
+    if not os.path.exists(rp):
+        return [f"processing: {n} check(s) on processing-todo.csv and no processing report: send the Builder Prioritization and "
+                f"Processing agent \"processing {os.path.basename(run.rstrip('/'))}\" (D-104)"]
+    try:
+        R = json.load(open(rp, encoding="utf-8"))
+    except ValueError as e:
+        return [f"processing: processing-report.json unreadable: {e}"]
+    if R.get("todo_key") != todo_key(T):
+        return [f"processing: processing-todo.csv changed after the last processing report ({R.get('at', '?')}): "
+                f"{n} check(s) not worked; send the agent \"processing {os.path.basename(run.rstrip('/'))}\" (D-104)"]
+    return [f"processing: {r['builder'] or '(no builder)'} · {r['project']} ({r['id']}): {r['check']} still not run and no reason or owner named"
+            for r in R.get("still_not_run", []) if not (r.get("why") and r.get("waits_on"))]
+
+
 def line(c):
     if not c.get("ran"):
         return f"COVERAGE {c['date']}: NOT RUN ({c['why']})"
@@ -304,7 +364,24 @@ def self_test():
               "rechecks_due": [{"builder": "C", "project": "Q", "why": "last checked 2026-12-10", "blocking": "no"}]})
     assert [t["check"] for t in T] == ["loan screen", "HubSpot read-back", "loan re-check"] and all(t["how"] for t in T), "one row per lead and check, each with how to run it"
     assert all(v.startswith(ACCOUNTABLE) for v in OWNER.values()) and set(OWNER) <= set(HOW), "one accountable agent; every check has a how"
-    print("coverage self-test: 19 passed")
+    import tempfile
+    B = [{"id": "a", "builder": "B", "project": "P", "check": "loan screen"}, {"id": "b", "builder": "C", "project": "Q", "check": "web / builder check"}]
+    R = report(B, B[1:], [{"id": "b", "check": "web / builder check", "why": "no website found", "waits_on": "Keenan"}], "t", "now")
+    assert R["score"] == 1 and [w["id"] for w in R["worked"]] == ["a"] and R["still_not_run"][0]["waits_on"] == "Keenan", "the report says what was worked and what waits on whom"
+    assert todo_key(B) == todo_key(list(reversed(B))) == todo_key([dict(r, runs_not_run="9") for r in B]), "the todo key ignores order and per-run columns"
+    with tempfile.TemporaryDirectory() as d:
+        wr = lambda rows: (lambda f: (csv.DictWriter(f, fieldnames=TODO_FIELDS, extrasaction="ignore").writeheader(),
+                                      csv.DictWriter(f, fieldnames=TODO_FIELDS, extrasaction="ignore").writerows(rows), f.close()))(open(os.path.join(d, "processing-todo.csv"), "w", newline=""))
+        assert report_findings(d) == [], "no todo file: nothing owed"
+        wr([]); assert report_findings(d) == [], "an empty todo: nothing owed"
+        wr(B); assert "no processing report" in report_findings(d)[0], "a todo with no report fails"
+        json.dump(report(B, B, [], "t", "now"), open(os.path.join(d, "processing-report.json"), "w"))
+        assert len(report_findings(d)) == 2 and all("no reason" in f for f in report_findings(d)), "a row left without why and owner fails"
+        json.dump(report(B, B, [dict(r, why="w", waits_on="o") for r in B], "t", "now"), open(os.path.join(d, "processing-report.json"), "w"))
+        assert report_findings(d) == [], "every row still not run has a why and an owner: pass"
+        wr(B + [{"id": "c", "builder": "D", "project": "R", "check": "contact check"}])
+        assert "changed after the last processing report" in report_findings(d)[0], "a new todo row after the report fails until the agent runs"
+    print("coverage self-test: 27 passed")
     return 0
 
 
@@ -312,6 +389,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date"); ap.add_argument("--test", action="store_true")
     ap.add_argument("--todo", action="store_true", help="also write runs/<date>/processing-todo.csv: the one check list")
+    ap.add_argument("--report", action="store_true", help="end of a processing pass: recount, rewrite the todo, write processing-report.json")
+    ap.add_argument("--by", help="who ran the pass (with --report)")
+    ap.add_argument("--why", help="CSV id,check,why,waits_on for each row still not run (with --report)")
     ap.add_argument("--health", action="store_true", help="exit 1 when the count is missing or behind today's gate run")
     a = ap.parse_args()
     if a.test:
@@ -322,13 +402,26 @@ def main():
         return 1 if why else 0
     c = count(a.date)
     c["line"] = line(c)
+    c["checks_not_run"] = len(todo(c)) if c.get("ran") else None   # the agent's daily score (D-104): target 0
     json.dump(c, open(os.path.join(ROOT, "runs", a.date, "coverage.json"), "w", encoding="utf-8"), indent=1)
-    if a.todo:
+    run = os.path.join(ROOT, "runs", a.date)
+    before = (read_todo(run) or []) if a.report else []
+    if a.todo or a.report:
         T = todo(c) if c.get("ran") else []
-        with open(os.path.join(ROOT, "runs", a.date, "processing-todo.csv"), "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=["id", "builder", "project", "check", "how", "runs_not_run", "since"])
+        with open(os.path.join(run, "processing-todo.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=TODO_FIELDS)
             w.writeheader(); w.writerows(T)
         print(f"PROCESSING {a.date}: {len(T)} check(s) to run ({ACCOUNTABLE}); runs/{a.date}/processing-todo.csv")
+    if a.report:
+        why = list(csv.DictReader(open(a.why, encoding="utf-8"))) if a.why and os.path.exists(a.why) else []
+        at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        R = report(before, T, why, a.by or ACCOUNTABLE, at)
+        json.dump(R, open(os.path.join(run, "processing-report.json"), "w", encoding="utf-8"), indent=1)
+        print(f"PROCESSING REPORT {a.date}: worked {len(R['worked'])} of {R['before']}; SCORE {R['score_line']}")
+        for r in R["still_not_run"]:
+            print(f"  still not run: {r['builder'] or '(no builder)'} · {r['project']}: {r['check']}; why: {r['why'] or 'NOT GIVEN'}; waits on: {r['waits_on'] or 'NOT GIVEN'}")
+    else:
+        print(f"SCORE {a.date} ({ACCOUNTABLE}): checks not run = {c['checks_not_run']} (target 0)")
     print(c["line"])
     for u in c.get("unrun", [])[:40]:
         print(f"  not run: {u['builder'] or '(no builder)'} · {u['project']}: {', '.join(u['checks'])} (owner: {u['owner']})")
