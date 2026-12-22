@@ -89,6 +89,10 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
    writes `runs/<today>/jev-doctor.json`. If `ok` is false, it is the first line of Blocked
    / flagged in every file you write today and the first line of Ryan's note: every typed
    decision will dry-run to a person until the key is fixed. Carry on regardless.
+   **Lead coverage (D-091 rule 6).** After the last `gates.py`: `python3 -I scripts/coverage.py --date <today>`, then read
+   `runs/<today>/coverage.json`. Any `alert` line is the first line of Ryan's note, in plain words with the lead, the
+   check and its owner; `ladder.amber` rows (a check not run two gate runs in a row) follow it under Blocked / flagged.
+   No `coverage.json`, or `coverage.py --health` exits 1: the first line is "lead checks were not counted today".
 1. **Read yesterday's results.** From HubSpot: calls, emails, replies, lifecycle-stage
    changes and deal-stage changes since the previous run (find the previous run folder
    under `runs/`). From `runs/<previous>/`: what each agent produced and flagged.

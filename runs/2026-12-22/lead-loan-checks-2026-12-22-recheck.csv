@@ -1,0 +1,7 @@
+id,result,lender,checked_on,note
+pi:10025647,CLEAR,,2026-12-22,"Entity found, 0 loans, site address checked with no mortgage recorded"
+pi:2709688,UNCLEAR,,2026-12-22,"One open Builders Capital loan recorded 2026-05-27 on 7235 Thermal Rd itself; the record carries no construction label (kind inferred from the lender alias) and the lead lists 56 lots, so 75% coverage is not shown. Open Builders Capital loan on the project address itself; the address is a single hom"
+pi:1650324,NO ADDRESS,,2026-12-22,"Entity found, 0 loans; no address or coordinates so no site-level check"
+pi:10025281,NO ADDRESS,,2026-12-22,"Entity found, 0 loans; no address or coordinates for Liberty Green so no site-level check"
+pi_raleigh:24071085,UNCLEAR,,2026-12-22,Open private-money refinance covers all six project addresses but the record does not say whether it is a construction loan
+pi:4934479,UNCLEAR,,2026-12-22,Two open i Fund Cities loans on the Reid Rd tract next to the lead address; kind and lots covered are not on record
