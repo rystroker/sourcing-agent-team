@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-21T21:54:41Z",
+  "fired_by": "Release doc release-2026-12-21T15:16:20.903Z (redo step 4: Astoria, Brock Built, Plattner) + paid contact lookups",
+  "key": "cl:S-13121-00117|BROCK BUILT HOMES LLC,cl:S-48257-00772|ASTORIA HOMES,paid-lookups-2145Z,pi:1674966",
+  "kind": "release",
+  "requested_at": "2026-12-21T21:44:29Z",
+  "result": "2 more to Allocation (Brock Built, Astoria: Leads created and read back) · 9 of 10 now in Allocation · 1 needs an email (Plattner: the gate engine does not queue it for the D-099 lookup; main trunk) · contact lookups for 8 leads: 4 at your approval with a contact (AZ Homes, Rea Farms Construction, HAT Group, Moody Built), 4 need a contact (CR 1306 & 0, J Veitch, David Lindsey: phones found, no deliverable email; Hills of Kingswood 6A: no officer on record) · 5 paid unlocks, 2 free re-reads · pushed to main",
+  "since": "2026-12-21T21:44:29Z",
+  "status": "done"
+}

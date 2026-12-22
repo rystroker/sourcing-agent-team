@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-18T10:50:27Z",
+  "fired_by": "Daily run 2026-12-18",
+  "key": "",
+  "kind": "daily",
+  "requested_at": "2026-12-18T10:34:34Z",
+  "result": "APPS NOT PUBLISHED: check_run publish gate (One door 6, Ledger table 1); main trunk thread",
+  "since": "2026-12-18T10:34:34Z",
+  "status": "blocked"
+}

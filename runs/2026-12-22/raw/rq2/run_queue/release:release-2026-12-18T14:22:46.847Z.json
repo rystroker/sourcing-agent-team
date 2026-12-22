@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-18T14:59:54Z",
+  "fired_by": "Release doc release-2026-12-18T14:22:46.847Z",
+  "key": "pl:S-37135-00029|GARMAN HOMES LLC,pl:S-48491-00134|GFO Home",
+  "kind": "release",
+  "requested_at": "2026-12-18T14:54:03Z",
+  "result": "2 to Allocation (GFO Home, Garman Homes: HubSpot Leads created and read back) · not worked, outside this doc: 22 ready HubSpot rows (8 contacts, 7 company owners, 7 Lead owners) · pushed to main",
+  "since": "2026-12-18T14:54:03Z",
+  "status": "done"
+}

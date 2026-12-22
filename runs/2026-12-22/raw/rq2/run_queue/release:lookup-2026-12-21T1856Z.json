@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-21T20:15:06Z",
+  "fired_by": "Radar release, paid contact lookups (no release doc)",
+  "key": "pl:S-37101-10148|CATES BUILDING INC,pl:S-37101-10210|HOMES BY DICKERSON INC,pl:S-48085-04339|William Ryan Homes Texas Inc.,pl:S-48121-02416|William Ryan Homes Texas Inc.",
+  "kind": "release",
+  "requested_at": "2026-12-21T20:07:47Z",
+  "result": "Contact lookups, 5 leads: 2 to Allocation (Biltmore: contact linked, Lead created; Stonemanor: Lead created) · 2 at your approval with a contact (William Ryan Homes Texas x2, 1 lookup) · 2 need a contact (Cates Building, Homes by Dickerson: phones found, no deliverable email) · 3 paid unlocks, 1 free re-read · Biltmore on-file email: differs · pushed to main",
+  "since": "2026-12-21T20:07:47Z",
+  "status": "done"
+}
