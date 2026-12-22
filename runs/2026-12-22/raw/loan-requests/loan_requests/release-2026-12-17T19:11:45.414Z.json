@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-17T19:11:45.414Z",
+  "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+  "done_at": "2026-12-17T19:14:41Z",
+  "group": "Release",
+  "group_by": "Release",
+  "ids": [
+    "pi:10024355",
+    "pi:10022365",
+    "pi_raleigh:1454113",
+    "pi:1674735",
+    "pi_raleigh:477677"
+  ],
+  "kind": "release",
+  "result": "0 new to Allocation: same 5 leads as the 2:01 pm release · 3 already on Allocation (Adeo Homes, Marbella Homes, Marquis Homes: HubSpot company, contact and Lead on the ledger as read back at 2:01 pm) · 1 needs HubSpot (JS Development / Envision: possible duplicate of Envision Homes 30377209750, for Ryan: link or new) · 1 needs a contact per the engine (Keystone Custom Homes: no paid lookup run; HubSpot company 36527865891, Ben's, already holds contacts) · pushed to branch release/2026-12-17, not main",
+  "results": {
+    "pi:10022365": "Allocation: already there; HubSpot company 62907190587 and Lead 615910592844 (read back at the 2:01 pm release); loan CLEAR",
+    "pi:10024355": "Allocation: already there; HubSpot company 35140590456 and Lead 615623467302 (read back at the 2:01 pm release); loan UNCLEAR (Prosperity Bank)",
+    "pi:1674735": "Radar: needs a contact per the engine; unchanged since the 2:01 pm release. No paid lookup run: HubSpot company 36527865891 (owner Ben) already holds contacts the contact pull missed",
+    "pi_raleigh:1454113": "Allocation: already there; HubSpot company 62906387557 and Lead 615910592845 (read back at the 2:01 pm release); loan NO DATA",
+    "pi_raleigh:477677": "Radar: needs HubSpot; unchanged since the 2:01 pm release. Possible duplicate of Envision Homes 30377209750 (owner Ben); Ryan: link or new company"
+  },
+  "run": "session_0126ACQmx21qJ9cR54uguRw8",
+  "started_at": "2026-12-17T19:12:40Z",
+  "status": "done"
+}

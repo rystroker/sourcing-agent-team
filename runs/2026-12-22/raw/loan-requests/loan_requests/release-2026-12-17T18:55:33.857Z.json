@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-17T18:55:33.857Z",
+  "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+  "done_at": "2026-12-17T19:01:39Z",
+  "group": "Release",
+  "group_by": "Release",
+  "ids": [
+    "pi:10024355",
+    "pi:10022365",
+    "pi_raleigh:1454113",
+    "pi:1674735",
+    "pi_raleigh:477677"
+  ],
+  "kind": "release",
+  "result": "3 to Allocation (Adeo Homes, Marbella Homes, Marquis Homes: HubSpot company, contact and Lead read back) · 1 needs HubSpot (JS Development / Envision: possible duplicate of Envision Homes 30377209750, for Ryan: link or new) · 1 needs a contact per the engine (Keystone Custom Homes: no paid lookup run, HubSpot company 36527865891, Ben's, already holds 4 contacts with email) · pushed to branch release/2026-12-17, not main",
+  "results": {
+    "pi:10022365": "Allocation: HubSpot company 62907190587, contact and Lead 615910592844 created and read back; loan CLEAR",
+    "pi:10024355": "Allocation: contact and Lead 615623467302 created on HubSpot company 35140590456 and read back; loan UNCLEAR (Prosperity Bank). Flag: Elementix marks the email risky",
+    "pi:1674735": "Radar: needs a contact per the engine; no paid lookup run: HubSpot company 36527865891 (owner Ben) already holds 4 contacts with email, 2 with a phone. The contact pull missed them",
+    "pi_raleigh:1454113": "Allocation: HubSpot company 62906387557, contact and Lead 615910592845 created and read back; loan NO DATA",
+    "pi_raleigh:477677": "Radar: needs HubSpot. Possible duplicate of Envision Homes 30377209750 (owner Ben); Ryan: link or new company"
+  },
+  "run": "session_0126ACQmkmqQbXrZqcC8kx4B",
+  "started_at": "2026-12-17T18:55:50Z",
+  "status": "done"
+}

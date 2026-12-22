@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-22T02:45:35Z",
+  "fired_by": "Release doc release-2026-12-22T02:33:38.886Z",
+  "key": " Inc., Inc.,pi:10025281,pi:10025647,pi:1650324,pi:2709688,pi:4934479,pi_raleigh:11517041,pi_raleigh:24070961,pi_raleigh:24071085,pi_raleigh:508144,pl:S-48085-04339|William Ryan Homes Texas,pl:S-48121-02416|William Ryan Homes Texas,pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC,pl:land:stewart-estates-ph-2|Moody Built Homes",
+  "kind": "release",
+  "requested_at": "2026-12-22T02:34:04Z",
+  "result": "8 of 13 to Allocation · 5 need HubSpot (3 for Ryan: possible duplicate; 2 land leads: no Lead planned, main trunk) · pushed to main",
+  "since": "2026-12-22T02:34:04Z",
+  "status": "done"
+}

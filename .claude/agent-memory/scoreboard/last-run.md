@@ -56,3 +56,5 @@ Update: 2026-12-21 ~15:45 ET data-refresh step 3 (requested, not committed). All
 Update: 2026-12-21 ~17:40 ET data refresh (requested, not committed). Tails from 12-14 and globals/X re-run live, harvested by script from the subagent jsonl (parse results[].content after 'Dataset TSV:'). No new B1/B4 ids.
 
 Update: 2026-12-21 ~18:40 ET data-refresh step 3 (requested, not committed). Globals/X/C3/ARM-E/R full, tails from 12-14/17; harvested by scratchpad script (B1/B4 new-id check must compare the id column, index 2). No new B1/B4 ids. CB1 still rejected.
+
+Update: last run **2026-12-22** (Tuesday, unattended cloud run ~05:45 ET; previous 2026-12-21). WSTART 2026-10-26, CSTART 2026-12-14. cp -r 12-21 raw, tails from 12-16/18, globals in full. No new company ids.

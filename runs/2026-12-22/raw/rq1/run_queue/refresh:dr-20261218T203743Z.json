@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-18T20:48:09Z",
+  "fired_by": "Data refresh (scheduled)",
+  "key": "",
+  "kind": "refresh",
+  "requested_at": "2026-12-18T20:37:53Z",
+  "result": "DATA REFRESH PUBLISHED: GTM v188 / Reps v239 / Lead gates v46, oldest pull 3:40 PM ET, 1 lead-level item held, 8 of 8 published today",
+  "since": "2026-12-18T20:37:53Z",
+  "status": "done"
+}

@@ -1,0 +1,10 @@
+{
+  "done_at": "2026-12-21T15:47:44Z",
+  "fired_by": "Release doc release-2026-12-21T15:16:20.903Z (redo steps 3-4)",
+  "key": "cl:S-13015-00006|KM Homes,cl:S-13121-00117|BROCK BUILT HOMES LLC,cl:S-48201-00509|STONEMANOR HOMES,cl:S-48251-00704|BILTMORE HOMES,cl:S-48257-00772|ASTORIA HOMES,pi:10009978,pi:1674966,pl:S-48085-04246|First Texas Homes,pl:S-48085-04278|First Texas Homes,pl:S-48121-02620|First Texas Homes",
+  "kind": "release",
+  "requested_at": "2026-12-21T15:43:06Z",
+  "result": "5 in Allocation (unchanged) · redo moved 0 more · 4 need HubSpot (3: contacts are in HubSpot but the board pull skips those companies; 1: project row missing from consolidated.csv; main trunk) · 1 needs an email (Ryan's call) · no HubSpot write, no paid lookup · pushed to main",
+  "since": "2026-12-21T15:43:06Z",
+  "status": "done"
+}

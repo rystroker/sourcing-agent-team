@@ -1,0 +1,73 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-22",
+ "due": [
+  {
+   "builder": "Hopper Communities",
+   "filing": "plan filed 2026-09-30 (83 days ago)",
+   "kind": "email",
+   "project": "Sam Newell PCO Concept Plan",
+   "step": "Day 6 Email 2"
+  },
+  {
+   "builder": "Mangum Design-Build",
+   "filing": "plan filed 2026-10-06 (77 days ago)",
+   "kind": "call",
+   "project": "800 STRADELLA RD RALEIGH 27614",
+   "step": "Day 5 follow-up call"
+  }
+ ],
+ "overdue": [
+  {
+   "builder": "Hopper Communities",
+   "filing": "plan filed 2026-09-30 (83 days ago)",
+   "kind": "call",
+   "project": "Sam Newell PCO Concept Plan",
+   "step": "Day 5 follow-up call, 1 business day late"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "filing": "plat recorded 2026-07-16 (159 days ago)",
+   "kind": "call",
+   "project": "Milton West",
+   "step": "Day 5 follow-up call, 10 business days late"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "filing": "plat recorded 2026-07-16 (159 days ago)",
+   "kind": "email",
+   "project": "Milton West",
+   "step": "Day 6 Email 2, 9 business days late"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "filing": "plat recorded 2026-07-16 (159 days ago)",
+   "kind": "call",
+   "project": "Milton West",
+   "step": "Day 8 follow-up call, 7 business days late"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "filing": "plat recorded 2026-07-16 (159 days ago)",
+   "kind": "email",
+   "project": "Milton West",
+   "step": "Day 10 Email 3, 5 business days late"
+  },
+  {
+   "builder": "TruForge Homes",
+   "filing": "plat recorded 2026-08-24 (120 days ago)",
+   "kind": "call",
+   "project": "Olympia & Wright at Wilkinson (141 Wilkinson Ct SE)",
+   "step": "Day 8 follow-up call, 4 business days late"
+  },
+  {
+   "builder": "TruForge Homes",
+   "filing": "plat recorded 2026-08-24 (120 days ago)",
+   "kind": "email",
+   "project": "Olympia & Wright at Wilkinson (141 Wilkinson Ct SE)",
+   "step": "Day 10 Email 3, 2 business days late"
+  }
+ ],
+ "sample": false
+}

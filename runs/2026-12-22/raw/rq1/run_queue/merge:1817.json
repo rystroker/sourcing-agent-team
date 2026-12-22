@@ -1,0 +1,10 @@
+{
+  "finished_at": "2026-12-17T23:24:00Z",
+  "fired_by": "main trunk: Ryan 'merge held-triage and publish the Lead gates page now'",
+  "key": "",
+  "kind": "merge",
+  "requested_at": "2026-12-17T23:17:00Z",
+  "result": "main 41a3945b: held-triage (Lead gates docs) + page rebuilt; Lead gates v36",
+  "since": "2026-12-17T23:17:00Z",
+  "status": "done"
+}

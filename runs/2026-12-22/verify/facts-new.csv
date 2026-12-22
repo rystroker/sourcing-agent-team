@@ -1,0 +1,3 @@
+id,builder,loan_result,hs_lifecycle,hs_owner,hs_engaged,hs_lost_deal,hs_owner_left,builder_role,product,stage_is_plan_or_plat,lots_found,has_contact,source
+pi_raleigh:484350,CLEAR CONSTRUCTION GROUP LLC,CLEAR,lead,,no,no,no,unknown,unknown,yes,5,yes,"Elementix + HubSpot read-only, 2026-12-22 (re-read of the 2026-12-09 four checks: no new loan since)"
+pi_raleigh:11271190,LAMCO CUSTOM BUILDERS LLC,CLEAR,lead,,no,no,no,unknown,unknown,yes,19,yes,"Elementix + HubSpot read-only, 2026-12-22 (re-read of the 2026-12-09 four checks: no new loan since)"

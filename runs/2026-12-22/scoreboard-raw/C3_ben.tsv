@@ -1,0 +1,6 @@
+# query: C3 ben [pulled 2026-12-17]
+# footer: Showing 3 of 1370 total results. [2026-12-22 05:4x ET: re-run live, harvested by script]
+Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
+Dalamar Homes	124134408021	2026-12-21	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20
+Gracepoint Homes	123890105991	2026-12-17	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
+Gracepoint Homes	123886630561	2026-12-17	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20

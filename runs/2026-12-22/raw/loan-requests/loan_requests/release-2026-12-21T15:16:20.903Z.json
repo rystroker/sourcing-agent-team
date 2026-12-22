@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-21T15:16:20.903Z",
+  "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+  "done_at": "2026-12-21T21:54:50Z",
+  "group": "Release",
+  "group_by": "Release",
+  "ids": [
+    "pi:1674966",
+    "pi:10009978",
+    "cl:S-13121-00117|BROCK BUILT HOMES LLC",
+    "cl:S-13015-00006|KM Homes",
+    "cl:S-48257-00772|ASTORIA HOMES",
+    "cl:S-48251-00704|BILTMORE HOMES",
+    "pl:S-48121-02620|First Texas Homes",
+    "pl:S-48085-04278|First Texas Homes",
+    "pl:S-48085-04246|First Texas Homes",
+    "cl:S-48201-00509|STONEMANOR HOMES"
+  ],
+  "kind": "release",
+  "result": "2 more to Allocation (Brock Built, Astoria: Leads created and read back) · 9 of 10 now in Allocation · 1 needs an email (Plattner: the gate engine does not queue it for the D-099 lookup; main trunk) · contact lookups for 8 leads: 4 at your approval with a contact (AZ Homes, Rea Farms Construction, HAT Group, Moody Built), 4 need a contact (CR 1306 & 0, J Veitch, David Lindsey: phones found, no deliverable email; Hills of Kingswood 6A: no officer on record) · 5 paid unlocks, 2 free re-reads · pushed to main",
+  "results": {
+    "cl:S-13015-00006|KM Homes": "Allocation Pool: HubSpot Lead 616196479744 created and read back (filing date not on record); company 29263974914, contact linked; owner blank",
+    "cl:S-13121-00117|BROCK BUILT HOMES LLC": "Allocation Pool: HubSpot Lead 616196585996 created and read back (filing date not on record); company 39089794099, contact linked; owner blank",
+    "cl:S-48201-00509|STONEMANOR HOMES": "Allocation Pool: HubSpot Lead 616195780687 created and read back; company 43372527259, contact linked; owner blank",
+    "cl:S-48251-00704|BILTMORE HOMES": "Allocation Pool: HubSpot Lead 616196545090 created and read back; company 30638721835, contact linked; owner blank",
+    "cl:S-48257-00772|ASTORIA HOMES": "Allocation Pool: HubSpot Lead 616196588571 created and read back (filing date not on record); company 30632096256, contact linked; owner blank",
+    "pi:10009978": "Allocation Pool: HubSpot Lead 616196484025 created and read back (plat recorded 2026-11-12); company 19797255012, contact linked; owner blank; loan check UNCLEAR",
+    "pi:1674966": "Needs email: a phone is on file, no deliverable email. D-099 allows a paid lookup for the email, but the gate engine does not put this lead at the paid lookup step (it reads 'contact already on file'), so none was bought. Fix: main trunk (gate engine); loan check CLEAR",
+    "pl:S-48085-04246|First Texas Homes": "Allocation Pool: HubSpot Lead 616196485513 created and read back (plat recorded 2026-08-13); company 25816061981, contact linked; owner blank",
+    "pl:S-48085-04278|First Texas Homes": "Allocation Pool: HubSpot Lead 616196482978 created and read back (plat recorded 2026-08-20); company 25816061981, contact linked; owner blank",
+    "pl:S-48121-02620|First Texas Homes": "Allocation Pool: HubSpot Lead 616195703911 created and read back (plat recorded 2026-07-28); company 25816061981, contact linked; owner blank"
+  },
+  "run": "session_0126ACQm6GafAiRjo4p6DgSq",
+  "started_at": "2026-12-21T21:45:10Z",
+  "status": "done"
+}

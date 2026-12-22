@@ -1,0 +1,121 @@
+{
+ "GTM gate feedback": {
+  "as_of": "2026-12-22T10:45:55Z",
+  "by_gate": {
+   "timely": {
+    "flag": 2,
+    "held": 546,
+    "pass": 323
+   }
+  },
+  "projects": 871,
+  "rules_hash": "0446edce2f8b"
+ },
+ "Held view": {
+  "as_of": "2026-12-22T10:45:55Z",
+  "projects": 871,
+  "rules_hash": "0446edce2f8b",
+  "steps": {
+   "Needs HubSpot": 17,
+   "Needs contact": 11,
+   "Pool": 10,
+   "held: address": 37,
+   "held: allocated": 15,
+   "held: entity_named": 60,
+   "held: homebuilder": 99,
+   "held: project": 71,
+   "held: timely": 536,
+   "waiting on homebuilder": 2,
+   "waiting on project, theirs": 2,
+   "waiting on theirs": 11
+  }
+ },
+ "Lead gates page": {
+  "after": 27,
+  "as_of": "2026-12-22T10:45:55Z",
+  "by_gate": {
+   "address": {
+    "held": 50,
+    "pass": 821
+   },
+   "allocated": {
+    "held": 15
+   },
+   "approval": {
+    "pass": 28
+   },
+   "contact_on_file": {
+    "flag": 484,
+    "pass": 387
+   },
+   "enrolled": {},
+   "entity_named": {
+    "held": 60,
+    "pass": 811
+   },
+   "homebuilder": {
+    "flag": 173,
+    "held": 222,
+    "pass": 476
+   },
+   "hubspot": {
+    "flag": 17,
+    "pass": 11
+   },
+   "not_financed": {
+    "flag": 36,
+    "held": 441,
+    "pass": 394
+   },
+   "owner_set": {},
+   "paid_lookup": {
+    "flag": 11,
+    "pass": 3
+   },
+   "project": {
+    "flag": 12,
+    "held": 233,
+    "pass": 626
+   },
+   "theirs": {
+    "flag": 249,
+    "held": 3,
+    "pass": 619
+   },
+   "timely": {
+    "flag": 2,
+    "held": 546,
+    "pass": 323
+   }
+  },
+  "passed": 35,
+  "projects": 871,
+  "ready": 0,
+  "rules_hash": "0446edce2f8b"
+ },
+ "Signal Explorer tabs": {
+  "as_of": "2026-12-22T10:45:55Z",
+  "held": 818,
+  "held_allocated": 135,
+  "held_other": 0,
+  "held_tab": 683,
+  "lead_builders": 559,
+  "lead_status": {
+   "held": 683,
+   "needs": 28,
+   "pool": 10,
+   "ready": 0,
+   "waiting": 15,
+   "with a rep before": 109,
+   "with a rep now": 136
+  },
+  "leads": 981,
+  "with_rep": 245
+ },
+ "Signal Radar": {
+  "as_of": "2026-12-22T10:45:55Z",
+  "ready": 0,
+  "rules_hash": "0446edce2f8b",
+  "step_mismatch": 0
+ }
+}

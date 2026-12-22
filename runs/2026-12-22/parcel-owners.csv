@@ -1,0 +1,2 @@
+id,parcel_id,parcel_match,owner_name,owner_type,owner_entity_id,owner_people,owner_since,deed_url,parcel_address,checked_on,parcel_lat,parcel_lon,parcel_county
+pi:10312983,7bb4bc9b-e473-51f5-948a-ae954c7ff114,exact,TISA JONES,PERSON,b940f983-2ac1-5715-b9e4-b34df5697828,TISA JONES|JAMES JONES,2022-11-14,https://app.elementix.com/documents/deed/cbcc93f5-2683-4b55-aa5c-e2a7fde60d59,"1100 WANDERING BROOK ST, MAGNOLIA, TX 77354",2026-12-22,30.222845,-95.781296,Montgomery County|TX

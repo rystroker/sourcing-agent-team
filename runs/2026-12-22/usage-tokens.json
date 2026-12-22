@@ -1,0 +1,8 @@
+{"date": "2026-12-22", "agents": [
+ {"agent": "builder-prioritization", "model": "sonnet", "step": "call list", "tokens": 210475},
+ {"agent": "scoreboard", "model": "sonnet", "step": "scoreboard + calendar", "tokens": 196269},
+ {"agent": "pull worker", "model": "haiku", "step": "rough-activity pull", "tokens": 100799},
+ {"agent": "pull worker", "model": "haiku", "step": "history/board/my-projects pull", "tokens": 189424},
+ {"agent": "pull worker", "model": "haiku", "step": "my-projects deals pull", "tokens": 97848},
+ {"agent": "builder-prioritization", "model": "sonnet", "step": "held research", "tokens": 238420}
+]}

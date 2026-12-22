@@ -173,3 +173,38 @@ date,lead_id,builder,project,stage,detail,source
 2026-12-16,x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),Providence Road Subdivision,in Rough,Ben's Rough and Call Sheet: Providence Road Subdivision,runs/2026-12-18/rough-state.json
 2026-12-18,pl:S-37135-00029|GARMAN HOMES LLC,GARMAN HOMES LLC,Tupelo Junction South Ph3,approved,approved on the Signal Radar,runs/2026-12-20/radar-triage.json
 2026-12-18,pl:S-48491-00134|GFO Home,GFO Home,Lariat Secs,approved,approved on the Signal Radar,runs/2026-12-20/radar-triage.json
+2026-12-21,cl:S-13015-00006|KM Homes,KM Homes,Heritage River,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-21,cl:S-13121-00117|BROCK BUILT HOMES LLC,BROCK BUILT HOMES LLC,The Gathering Ph 2,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-21,cl:S-48201-00509|STONEMANOR HOMES,STONEMANOR HOMES,Sur,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-21,cl:S-48251-00704|BILTMORE HOMES,BILTMORE HOMES,Sunset Ridge Addn Ph 1,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-21,cl:S-48257-00772|ASTORIA HOMES,ASTORIA HOMES,Heartland Ph 25,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-21,pi:10009978,MTY Builders,Aurora Fields,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-09,pi:10009978,MTY Builders,Aurora Fields,loan checked,UNCLEAR,runs/2026-12-22/radar-loaded.json
+2026-12-22,pi:10009978,MTY Builders,Aurora Fields,on Allocation,approved and loan check UNCLEAR,runs/2026-12-22/radar-loaded.json
+2026-12-22,pi:10025281,R & A Custom Builders LLC,Liberty Green,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-14,pi:10025281,R & A Custom Builders LLC,Liberty Green,loan checked,NO ADDRESS,runs/2026-12-22/radar-loaded.json
+2026-12-22,pi:10025647,AZ Homes LLC (Mohammad Albitar),MDA Development,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-09,pi:10025647,AZ Homes LLC (Mohammad Albitar),MDA Development,loan checked,CLEAR,runs/2026-12-22/radar-loaded.json
+2026-12-22,pi:1650324,Rea Farms Construction,Rea Farms Major Infrastructure,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-14,pi:1650324,Rea Farms Construction,Rea Farms Major Infrastructure,loan checked,CLEAR,runs/2026-12-22/radar-loaded.json
+2026-12-21,pi:1674966,Plattner Custom Builders,Giordano,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-09,pi:1674966,Plattner Custom Builders,Giordano,loan checked,CLEAR,runs/2026-12-22/radar-loaded.json
+2026-12-22,pi:2709688,LKI Realty (Troy Knight),7235 THERMAL FDP,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-10,pi:2709688,LKI Realty (Troy Knight),7235 THERMAL FDP,loan checked,CLEAR,runs/2026-12-22/radar-loaded.json
+2026-12-22,pi:4934479,JSII Builders LLC,Reid Rd / Tuckaway Rd Lots # 1-6,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-14,pi:4934479,JSII Builders LLC,Reid Rd / Tuckaway Rd Lots # 1-6,loan checked,UNCLEAR,runs/2026-12-22/radar-loaded.json
+2026-12-22,pi_raleigh:11517041,Bridgeport Homes,ATLANTIS HOMEBUYERS LLC (MIN/A),approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-21,pi_raleigh:11517041,Bridgeport Homes,ATLANTIS HOMEBUYERS LLC (MIN/A),loan checked,CLEAR,runs/2026-12-22/radar-loaded.json
+2026-12-22,pi_raleigh:24070961,BP Acquisition Co LLC (Devin Solow),2938 Ch Rd PL Revisions,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-09,pi_raleigh:24070961,BP Acquisition Co LLC (Devin Solow),2938 Ch Rd PL Revisions,loan checked,UNCLEAR,runs/2026-12-22/radar-loaded.json
+2026-12-22,pi_raleigh:24071085,BP Acquisition Co LLC (Devin Solow),2600 Duke Homestead,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-09,pi_raleigh:24071085,BP Acquisition Co LLC (Devin Solow),2600 Duke Homestead,loan checked,UNCLEAR,runs/2026-12-22/radar-loaded.json
+2026-12-22,pi_raleigh:508144,Marquis Homes & Co,Clemons Falls Subdivision,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-10,pi_raleigh:508144,Marquis Homes & Co,Clemons Falls Subdivision,loan checked,NO DATA,runs/2026-12-22/radar-loaded.json
+2026-12-21,pl:S-48085-04246|First Texas Homes,First Texas Homes,The Villages Of Hurricane Creek Phase 3 (Can),approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-21,pl:S-48085-04278|First Texas Homes,First Texas Homes,The Bluffs Phase 1B (Ccl),approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-22,"pl:S-48085-04339|William Ryan Homes Texas, Inc.","William Ryan Homes Texas, Inc.",Ten Mile Creek Phase 2 (Ccl),approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-22,"pl:S-48121-02416|William Ryan Homes Texas, Inc.","William Ryan Homes Texas, Inc.",Tradition Central Phase 3B,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-21,pl:S-48121-02620|First Texas Homes,First Texas Homes,Sutton Fields East Phase 2,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-22,pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC,HAT GROUP LLC,AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-22,pl:land:stewart-estates-ph-2|Moody Built Homes,Moody Built Homes,Stewart Estates Ph 2,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
