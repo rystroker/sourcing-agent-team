@@ -234,6 +234,7 @@
    "Atlanta": "GA"
   },
   "drop_if_recorded_on_or_after": "entered_stage_on",
+  "read_from_months_before_filing": 3,
   "no_address_check": "builder",
   "counties_without_mortgage_data": [],
   "flag_text": "loan screen not possible (no mortgage records for this county)",

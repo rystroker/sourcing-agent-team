@@ -48,8 +48,8 @@ records on Ryan's approval); you are the one agent accountable that no check is 
 1. `python3 -I scripts/coverage.py --date <today> --todo` writes `runs/<today>/processing-todo.csv`: one row per lead and
    check not run (the one check list), with how to run it. Overdue loan re-checks are on it too.
 2. Run each row yourself, with the tools you hold:
-   - **loan screen / loan re-check:** the loan screen step below (four checks; look back 24 months from today, not only
-     from the filing date). Board rows → `decisions-loan.csv`; Radar leads → `lead-loan-checks-<today>.csv` and
+   - **loan screen / loan re-check:** the loan screen step below (four checks; read loans recorded from 3 months before the
+     filing date onward: rules `loan_screen.read_from_months_before_filing`, D-105). Board rows → `decisions-loan.csv`; Radar leads → `lead-loan-checks-<today>.csv` and
      `scripts/verify_queue.py --merge` (the gate reads the verify facts).
    - **web / builder check:** search "<builder> <metro> home builder", read the site; record only through
      `scripts/web_lookup.py --record`.

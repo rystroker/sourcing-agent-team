@@ -569,6 +569,7 @@
       }
      }
     },
+    "read_from_months_before_filing": {"type": "integer", "minimum": 0, "maximum": 36},
     "drop_if_recorded_on_or_after": {
      "type": "string",
      "minLength": 1

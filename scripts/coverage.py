@@ -30,7 +30,7 @@ OWNER = {"loan screen": f"{ACCOUNTABLE} (Elementix loan check)", "web / builder 
          "site-owner check": f"{ACCOUNTABLE} (Elementix parcel owner)", "contact check": f"{ACCOUNTABLE} (HubSpot pull)",
          "contact lookup": f"{ACCOUNTABLE} (paid Elementix lookup, at the release)",
          "HubSpot read-back": f"{ACCOUNTABLE} (HubSpot read-back, at the release)"}
-HOW = {"loan screen": "Elementix loan check, four checks, 24-month lookback; Radar lead: lead-loan-checks-<date>.csv then verify_queue.py --merge; board row: decisions-loan.csv",
+HOW = {"loan screen": "Elementix loan check, four checks, loans from 3 months before the filing (D-105); Radar lead: lead-loan-checks-<date>.csv then verify_queue.py --merge; board row: decisions-loan.csv",
        "loan re-check": "Elementix loan check again (the stored result is older than rules loan_screen.refresh allows)",
        "web / builder check": "search the builder, read its site; record with web_lookup.py --record",
        "site-owner check": "Elementix parcel owner; merge with verify_queue.py --merge",

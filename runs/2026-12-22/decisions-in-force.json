@@ -525,6 +525,10 @@
   {
    "id": "D-104",
    "line": "One agent is accountable for every lead running through every gate and check (loan, web, site owner, contact lookup, HubSpot read-back): Builder Prioritization and Processing (agent id builder-prioritization). It works the one check list (coverage.py --todo, processing-todo.csv) after any load, in the morning run, every Data refresh and every release, until checks not run = 0; a row it cannot run keeps its row with a named reason and owner. Its score is the count on the Signal Radar chip (D-104)"
+  },
+  {
+   "id": "D-105",
+   "line": "Every Elementix loan check reads loans recorded from 3 months before the project's filing date onward; one window for board rows, Radar leads and re-checks. The four checks and the 75% drop rule are unchanged (D-105)"
   }
  ]
 }
