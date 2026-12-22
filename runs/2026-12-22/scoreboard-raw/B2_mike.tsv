@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2025-09-01' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 131 of 131 total results. (live footer total re-read with LIMIT 1; saved rows kept) [2026-12-21 ~15:55 ET data refresh step 3: re-run live, rows harvested from the tool results by script]
+# footer: Showing 131 of 131 total results. [2026-12-22 ~06:49 ET data refresh: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2025-07-29T16:17:23.461Z	Unassigned
 hubspot, inc.	2025-07-29T13:44:45.085Z	6915359374

@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-16' [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled] [2026-12-18 ~12:0x ET data-refresh: tail from 2026-12-15 re-pulled live]
-# footer: Showing 37 of 37 total results. [2026-12-22 ~06:34 ET data refresh: re-run live, harvested by script]
+# footer: Showing 37 of 37 total results. [2026-12-22 ~06:49 ET data refresh: re-run live, harvested by script]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call outcome [hs_call_disposition]	Company [hs_object_id]
 NEW HOME INC LLC	122446465864	2026-12-02	73a0d17f-1163-4015-bdd5-ec830791da20	19238114686
 NEW HOME INC LLC	122446242652	2026-12-02	b2cf5968-551e-4856-9783-52b3da59a7d0	19238114686
@@ -35,6 +35,6 @@ Veer Development	123678654845	2026-12-15	b2cf5968-551e-4856-9783-52b3da59a7d0	61
 TruForge Homes	123677314144	2026-12-15	b2cf5968-551e-4856-9783-52b3da59a7d0	62139887013
 Impression Homes (Charlotte NC)	123685274752	2026-12-15	b2cf5968-551e-4856-9783-52b3da59a7d0	62356610688
 Mangum Design-Build	123802073755	2026-12-16	b2cf5968-551e-4856-9783-52b3da59a7d0	62640651127
-Dalamar Homes	124134408021	2026-12-21	73a0d17f-1163-4015-bdd5-ec830791da20	22831272813
 Gracepoint Homes	123886630561	2026-12-17	73a0d17f-1163-4015-bdd5-ec830791da20	35147584072
 Gracepoint Homes	123890105991	2026-12-17	b2cf5968-551e-4856-9783-52b3da59a7d0	35147584072
+Dalamar Homes	124134408021	2026-12-21	73a0d17f-1163-4015-bdd5-ec830791da20	22831272813
