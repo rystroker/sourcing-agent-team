@@ -66,9 +66,26 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-10",
-"web": "hold",
-"where": "Radar",
-"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"site_code": "NL-8566F5E4",
+"builder_on_board": "SFA Caywood No 2",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
 },
 {
 "id": "pi:10024355",
@@ -85,6 +102,42 @@
 "hubspot": {
 "company_id": "35140590456",
 "lead_id": "615623467302",
+"missing": []
+}
+},
+{
+"id": "pi:10025281",
+"builder": "R & A Custom Builders LLC",
+"project": "Liberty Green",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check NO ADDRESS",
+"site_code": "NL-23D5FDA8",
+"builder_on_board": "R & A Custom Builders",
+"hubspot": {
+"company_id": "62640651126",
+"lead_id": "614810970531",
+"missing": []
+}
+},
+{
+"id": "pi:10025647",
+"builder": "AZ Homes LLC (Mohammad Albitar)",
+"project": "MDA Development",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-14880E32",
+"builder_on_board": "AZ Homes",
+"hubspot": {
+"company_id": "63013362701",
+"lead_id": "616196260669",
 "missing": []
 }
 },
@@ -183,6 +236,24 @@
 ]
 },
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:1650324",
+"builder": "Rea Farms Construction",
+"project": "Rea Farms Major Infrastructure",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-29744DDF",
+"builder_on_board": "Rea Farms Construction",
+"hubspot": {
+"company_id": "63013546554",
+"lead_id": "616196629288",
+"missing": []
+}
 },
 {
 "id": "pi:1650362",
@@ -313,6 +384,24 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
+"id": "pi:2709688",
+"builder": "LKI Realty (Troy Knight)",
+"project": "7235 THERMAL FDP",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-E914BCFD",
+"builder_on_board": "LKI Realty",
+"hubspot": {
+"company_id": "63013236075",
+"lead_id": "616196629289",
+"missing": []
+}
+},
+{
 "id": "pi:2712501",
 "builder": "Northway Homes",
 "project": "Blacksmith Simple EC plan",
@@ -332,6 +421,24 @@
 ]
 },
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi:4934479",
+"builder": "JSII Builders LLC",
+"project": "Reid Rd / Tuckaway Rd Lots # 1-6",
+"loan": "UNCLEAR",
+"lender": "i Fund Cities (private money)",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-EF7499BF",
+"builder_on_board": "JSII Builders",
+"hubspot": {
+"company_id": "63013362702",
+"lead_id": "616196255812",
+"missing": []
+}
 },
 {
 "id": "pi:6591897",
@@ -374,6 +481,24 @@
 ]
 },
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:11517041",
+"builder": "Bridgeport Homes",
+"project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-21",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-9599FAA8",
+"builder_on_board": "Bridgeport Homes",
+"hubspot": {
+"company_id": "63031526761",
+"lead_id": "616196258085",
+"missing": []
+}
 },
 {
 "id": "pi_raleigh:11517480",
@@ -476,6 +601,42 @@
 ]
 },
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:24070961",
+"builder": "BP Acquisition Co LLC (Devin Solow)",
+"project": "2938 Ch Rd PL Revisions",
+"loan": "UNCLEAR",
+"lender": "Sage Credit Investment Partners $460,729 and $469,986; Douglas Solow $128,000 (BP CH RD AH LP)",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-2D407E47",
+"builder_on_board": "BP Acquisition Co",
+"hubspot": {
+"company_id": "63013599244",
+"lead_id": "616196265326",
+"missing": []
+}
+},
+{
+"id": "pi_raleigh:24071085",
+"builder": "BP Acquisition Co LLC (Devin Solow)",
+"project": "2600 Duke Homestead",
+"loan": "UNCLEAR",
+"lender": "Sage Credit Investment Partners $2,050,000 (BP Acquisition Co LLC)",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-B07FCDA0",
+"builder_on_board": "BP Acquisition Co",
+"hubspot": {
+"company_id": "63013599244",
+"lead_id": "616196629291",
+"missing": []
+}
 },
 {
 "id": "pi_raleigh:2502283",
@@ -672,6 +833,34 @@
 ]
 },
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:508144",
+"builder": "Marquis Homes & Co",
+"project": "Clemons Falls Subdivision",
+"loan": "NO DATA",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check NO DATA; HubSpot is missing its company, contact, lead: possible duplicate: contact 271076225310 (same person, email and phone) already on company 62906387557 Marquis Homes / Snyder Hankins Custom Homes; Ryan: link or new company",
+"site_code": "NL-05784EB7",
+"builder_on_board": "Marquis Homes & Co",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Ryan: link or new",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
 },
 {
 "id": "pi_raleigh:6699335",

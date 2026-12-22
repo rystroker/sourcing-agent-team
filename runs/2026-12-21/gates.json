@@ -1,6 +1,6 @@
 {
 "date": "2026-12-21",
-"built_at": "2026-12-21T23:35:13Z",
+"built_at": "2026-12-22T02:44:34Z",
 "rules_hash": "0446edce2f8b",
 "mode": "live",
 "leads": 871,
@@ -10,12 +10,11 @@
 "held: project": 71,
 "held: entity_named": 60,
 "held: address": 37,
+"Pool": 18,
 "held: allocated": 15,
-"your approval": 13,
 "Needs contact": 11,
 "waiting on theirs": 11,
-"Pool": 10,
-"Needs HubSpot": 4,
+"Needs HubSpot": 9,
 "waiting on project, theirs": 2,
 "waiting on homebuilder": 2
 },
@@ -44,13 +43,13 @@
 "flag": 12
 },
 "not_financed": {
-"pass": 397,
-"flag": 33,
+"pass": 398,
+"flag": 32,
 "held": 441
 },
 "theirs": {
-"flag": 251,
-"pass": 617,
+"flag": 249,
+"pass": 619,
 "held": 3
 },
 "contact_on_file": {
@@ -58,19 +57,19 @@
 "pass": 385
 },
 "paid_lookup": {
-"n/a": 853,
+"n/a": 855,
 "flag": 11,
-"pass": 7
+"pass": 5
 },
 "approval": {
 "n/a": 828,
-"wait": 28,
-"pass": 15
+"pass": 28,
+"wait": 15
 },
 "hubspot": {
-"n/a": 856,
-"flag": 4,
-"pass": 11
+"n/a": 843,
+"pass": 19,
+"flag": 9
 },
 "owner_set": {
 "n/a": 871
@@ -80,10 +79,9 @@
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 17,
-"lookup: today yes -> engine no": 3
+"suggest: today no -> engine yes": 17
 },
-"unexplained": 3,
+"unexplained": 0,
 "rows": [
 {
 "id": "pi:10017471",
@@ -700,11 +698,9 @@
 "id": "pi_raleigh:11517041",
 "builder": "Bridgeport Homes",
 "project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
-"evidence": {
-"not_financed": "loan check not checked"
-},
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -727,8 +723,8 @@
 "why": "5 lots"
 },
 "not_financed": {
-"result": "flag",
-"why": "loan check not checked"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -743,12 +739,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -760,7 +756,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-22T02:33:29.257Z"
 },
 {
 "id": "pi:10025232",
@@ -1642,8 +1638,8 @@
 "id": "pi:10025647",
 "builder": "AZ Homes LLC (Mohammad Albitar)",
 "project": "MDA Development",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -1676,19 +1672,19 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "pass",
-"why": "lookup done: found"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -1700,7 +1696,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-22T02:33:31.571Z"
 },
 {
 "id": "pi:10026167",
@@ -1849,7 +1845,7 @@
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
 "theirs": "no exact parcel: near 1421 CAYWOOD LN, HOUSTON, TX 77055",
-"hubspot": "Needs HubSpot: not read back yet"
+"hubspot": "Needs HubSpot: company, contact, lead"
 },
 "gates": {
 "entity_named": {
@@ -1894,7 +1890,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"why": "Needs HubSpot: company, contact, lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -5500,11 +5496,9 @@
 "id": "pi_raleigh:24071085",
 "builder": "BP Acquisition Co LLC (Devin Solow)",
 "project": "2600 Duke Homestead",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
-"evidence": {
-"theirs": "address check not run yet"
-},
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -5531,8 +5525,8 @@
 "why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner BP ACQUISITION CO LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -5543,12 +5537,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -5560,14 +5554,14 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-22T02:33:32.974Z"
 },
 {
 "id": "pi:2709688",
 "builder": "LKI Realty (Troy Knight)",
 "project": "7235 THERMAL FDP",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "evidence": {
 "theirs": "no exact parcel: 7235 THERMAL FDP, Mecklenburg County, NC"
 },
@@ -5609,12 +5603,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -5626,7 +5620,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-22T02:33:33.538Z"
 },
 {
 "id": "pi:6724854",
@@ -5767,11 +5761,9 @@
 "id": "pi_raleigh:24070961",
 "builder": "BP Acquisition Co LLC (Devin Solow)",
 "project": "2938 Ch Rd PL Revisions",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
-"evidence": {
-"theirs": "address check not run yet"
-},
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -5798,8 +5790,8 @@
 "why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner BP CH RD AH LP is the builder (registry)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -5810,12 +5802,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -5827,7 +5819,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-22T02:33:34.070Z"
 },
 {
 "id": "pi_raleigh:484100",
@@ -6103,10 +6095,11 @@
 "id": "pi_raleigh:508144",
 "builder": "Marquis Homes & Co",
 "project": "Clemons Falls Subdivision",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"theirs": "no exact parcel: CREEDMOOR RD, Wake County, NC (no house number)"
+"theirs": "no exact parcel: CREEDMOOR RD, Wake County, NC (no house number)",
+"hubspot": "Needs HubSpot: company, contact, lead"
 },
 "gates": {
 "entity_named": {
@@ -6146,12 +6139,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -6163,7 +6156,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-22T02:33:34.553Z"
 },
 {
 "id": "pi_raleigh:2573986",
@@ -7048,8 +7041,8 @@
 "id": "pi:10025281",
 "builder": "R & A Custom Builders LLC",
 "project": "Liberty Green",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -7089,12 +7082,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -7106,7 +7099,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-22T02:33:32.261Z"
 },
 {
 "id": "pi:10027385",
@@ -8395,8 +8388,8 @@
 "id": "pi:1650324",
 "builder": "Rea Farms Construction",
 "project": "Rea Farms Major Infrastructure",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -8429,19 +8422,19 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "pass",
-"why": "lookup done: found"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -8453,7 +8446,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-22T02:33:30.761Z"
 },
 {
 "id": "pi:4934505",
@@ -8798,8 +8791,8 @@
 "id": "pi:4934479",
 "builder": "JSII Builders LLC",
 "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "evidence": {
 "theirs": "no exact parcel: near 916 JASON LYLE DR, York County, SC"
 },
@@ -8841,12 +8834,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -8858,7 +8851,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-22T02:33:29.938Z"
 },
 {
 "id": "pi_raleigh:15734853",
@@ -41413,7 +41406,7 @@
 "metro": "Dallas",
 "lots": null,
 "rank": "",
-"company_id": "",
+"company_id": "63013488520",
 "approved_at": "",
 "county": "Collin",
 "type": "Lead (filing)",
@@ -41569,7 +41562,7 @@
 "metro": "Dallas",
 "lots": null,
 "rank": "",
-"company_id": "",
+"company_id": "63013488520",
 "approved_at": "",
 "county": "Collin",
 "type": "Lead (filing)",
@@ -41640,19 +41633,21 @@
 "id": "pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC",
 "builder": "HAT GROUP LLC",
 "project": "AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Dallas",
 "lots": 10,
 "rank": "",
-"company_id": "",
-"approved_at": "",
+"company_id": "63013488520",
+"approved_at": "2026-12-22T02:33:35.537Z",
 "county": "Collin",
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
-"evidence": {},
+"evidence": {
+"hubspot": "Needs HubSpot: contact, Lead"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -41691,12 +41686,12 @@
 "why": "lookup done: found"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -42691,19 +42686,21 @@
 "id": "pl:S-48085-04339|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Ten Mile Creek Phase 2 (Ccl)",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04339",
 "metro": "Dallas",
 "lots": 11,
 "rank": "",
 "company_id": "",
-"approved_at": "",
+"approved_at": "2026-12-22T02:33:35.991Z",
 "county": "Collin",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
-"evidence": {},
+"evidence": {
+"hubspot": "Needs HubSpot: company, contact, Lead"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -42742,12 +42739,12 @@
 "why": "lookup done: found"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -42982,19 +42979,21 @@
 "id": "pl:S-48121-02416|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Tradition Central Phase 3B",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02416",
 "metro": "Dallas",
 "lots": 12,
 "rank": "",
 "company_id": "",
-"approved_at": "",
+"approved_at": "2026-12-22T02:33:36.386Z",
 "county": "Denton",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
-"evidence": {},
+"evidence": {
+"hubspot": "Needs HubSpot: company, contact, Lead"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -43033,12 +43032,12 @@
 "why": "lookup done: found"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -44357,19 +44356,21 @@
 "id": "pl:land:stewart-estates-ph-2|Moody Built Homes",
 "builder": "Moody Built Homes",
 "project": "Stewart Estates Ph 2",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
 "lots": 6,
 "rank": "",
-"company_id": "",
-"approved_at": "",
+"company_id": "63013599245",
+"approved_at": "2026-12-22T02:33:35.064Z",
 "county": "Coweta",
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
-"evidence": {},
+"evidence": {
+"hubspot": "Needs HubSpot: contact, Lead"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -44408,12 +44409,12 @@
 "why": "lookup done: found"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -63007,7 +63008,7 @@
 "site_code": "S-37119-00746",
 "metro": "Charlotte",
 "lots": 53,
-"rank": "36",
+"rank": "40",
 "company_id": "17254256248",
 "approved_at": "",
 "evidence": {

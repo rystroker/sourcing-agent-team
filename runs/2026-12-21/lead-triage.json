@@ -564,9 +564,9 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Verify",
-"loan": "UNCLEAR",
-"loan_note": "checked 2026-12-10",
-"loan_detail": "no Elementix entity 'Bridgeport Homes' in NC (match_entity none); not in HubSpot by name search",
+"loan": "CLEAR",
+"loan_note": "checked 2026-12-21",
+"loan_detail": "No loan at site or in map box since 2025; Bridgeport Homes LLC bought it 2026-10-16, no mortgage recorded. Its other loans are elsewhere, mostly United Bank; Atlantis none in Harnett since 2025.",
 "lots_source": "Keenan's sheet",
 "verify": "Approve",
 "verify_fixes": "",
@@ -575,11 +575,12 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -1393,11 +1394,12 @@
 "phone": true,
 "email": true,
 "src": [
+"HubSpot",
 "Elementix"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -1570,10 +1572,14 @@
 "Keenan"
 ]
 },
-"placed": "Radar",
-"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
-"hs_missing": [],
-"placed_fix": "",
+"placed": "Needs HubSpot",
+"placed_why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"hs_missing": [
+"company",
+"contact",
+"lead"
+],
+"placed_fix": "Strategist",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4711,11 +4717,12 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check UNCLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -4769,11 +4776,12 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -4946,11 +4954,12 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check UNCLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -5252,10 +5261,14 @@
 "Keenan"
 ]
 },
-"placed": "",
-"placed_why": "",
-"hs_missing": [],
-"placed_fix": "",
+"placed": "Needs HubSpot",
+"placed_why": "approved, loan check NO DATA; HubSpot is missing its company, contact, lead: possible duplicate: contact 271076225310 (same person, email and phone) already on company 62906387557 Marquis Homes / Snyder Hankins Custom Homes; Ryan: link or new company",
+"hs_missing": [
+"company",
+"contact",
+"lead"
+],
+"placed_fix": "Ryan: link or new",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6065,8 +6078,8 @@
 "Elementix"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check NO ADDRESS",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -7215,11 +7228,12 @@
 "phone": true,
 "email": true,
 "src": [
+"HubSpot",
 "Elementix"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -7568,11 +7582,12 @@
 "phone": true,
 "email": true,
 "src": [
-"Keenan"
+"Keenan",
+"HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved and loan check UNCLEAR",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",

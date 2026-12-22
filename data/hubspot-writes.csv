@@ -232,3 +232,17 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-22T02:43:11Z,AO-Bbb060b67-NL-9599FAA8,Bridgeport Homes,intent,63031526761,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
 2026-12-22T02:43:12Z,AO-B90f7eb9e-NL-2D407E47,BP Acquisition Co,intent,63013599244,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
 2026-12-22T02:43:12Z,AO-B90f7eb9e-NL-B07FCDA0,BP Acquisition Co,intent,63013599244,,,"create_lead: live duplicate search to run, then write; plan 2026-12-21",create_lead,,
+2026-12-22T02:43:42Z,AO-B66ba7f5a-NL-14880E32,AZ Homes,created,63013362701,271322777095,,,create_lead,,616196260669
+2026-12-22T02:43:42Z,AO-B6d1581c2-NL-29744DDF,Rea Farms Construction,created,63013546554,271298901166,,,create_lead,,616196629288
+2026-12-22T02:43:42Z,AO-B8bb5d37d-NL-E914BCFD,LKI Realty,created,63013236075,271322790954,,,create_lead,,616196629289
+2026-12-22T02:43:42Z,AO-Bad32990f-NL-EF7499BF,JSII Builders,created,63013362702,271322788741,,,create_lead,,616196255812
+2026-12-22T02:43:42Z,AO-Bbb060b67-NL-9599FAA8,Bridgeport Homes,created,63031526761,271298898721,,,create_lead,,616196258085
+2026-12-22T02:43:42Z,AO-B90f7eb9e-NL-2D407E47,BP Acquisition Co,created,63013599244,271322777096,,,create_lead,,616196265326
+2026-12-22T02:43:42Z,AO-B90f7eb9e-NL-B07FCDA0,BP Acquisition Co,created,63013599244,271322777096,,,create_lead,,616196629291
+2026-12-22T02:43:50Z,AO-B66ba7f5a-NL-14880E32,AZ Homes,verified,63013362701,271322777095,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196260669
+2026-12-22T02:43:51Z,AO-B6d1581c2-NL-29744DDF,Rea Farms Construction,verified,63013546554,271298901166,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196629288
+2026-12-22T02:43:51Z,AO-B8bb5d37d-NL-E914BCFD,LKI Realty,verified,63013236075,271322790954,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196629289
+2026-12-22T02:43:51Z,AO-Bad32990f-NL-EF7499BF,JSII Builders,verified,63013362702,271322788741,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196255812
+2026-12-22T02:43:51Z,AO-Bbb060b67-NL-9599FAA8,Bridgeport Homes,verified,63031526761,271298898721,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196258085
+2026-12-22T02:43:51Z,AO-B90f7eb9e-NL-2D407E47,BP Acquisition Co,verified,63013599244,271322777096,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196265326
+2026-12-22T02:43:51Z,AO-B90f7eb9e-NL-B07FCDA0,BP Acquisition Co,verified,63013599244,271322777096,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196629291

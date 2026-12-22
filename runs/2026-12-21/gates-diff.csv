@@ -1,10 +1,8 @@
 id,builder,project,what,gate,today,engine,engine_reason,explained
 pi_raleigh:11517041,Bridgeport Homes,ATLANTIS HOMEBUYERS LLC (MIN/A),suggest,approval,no,yes,passes every gate before approval,yes
 pi:10025647,AZ Homes LLC (Mohammad Albitar),MDA Development,suggest,approval,no,yes,passes every gate before approval,yes
-pi:10025647,AZ Homes LLC (Mohammad Albitar),MDA Development,lookup,paid_lookup,yes,no,lookup done: found,no
 pi:10026167,LEMA Properties LP,Napoleon Gardens,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10022686,SFA Caywood No 2 LLC,Caywood Park replat no 1,suggest,approval,no,yes,passes every gate before approval,yes
-pi_raleigh:477419,CR 1306 & 0 LLC (project LLC),1306 Creech Road Homes,lookup,paid_lookup,yes,no,lookup done: bad_email,no
 pi:1674735,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:10699066,Tiara Homes,Hickory Mountain Reserve First Plat 7-27-2026,suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:24071085,BP Acquisition Co LLC (Devin Solow),2600 Duke Homestead,suggest,approval,no,yes,passes every gate before approval,yes
@@ -15,7 +13,6 @@ pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),Randall Farms 
 pi_raleigh:508144,Marquis Homes & Co,Clemons Falls Subdivision,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10025281,R & A Custom Builders LLC,Liberty Green,suggest,approval,no,yes,passes every gate before approval,yes
 pi:1650324,Rea Farms Construction,Rea Farms Major Infrastructure,suggest,approval,no,yes,passes every gate before approval,yes
-pi:1650324,Rea Farms Construction,Rea Farms Major Infrastructure,lookup,paid_lookup,yes,no,lookup done: found,no
 pi:4934479,JSII Builders LLC,Reid Rd / Tuckaway Rd Lots # 1-6,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10025501,MX4 Real Estate & Investments Group / MX4 Construction,Oasis Residences,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10009978,MTY Builders,Aurora Fields,suggest,approval,no,yes,passes every gate before approval,yes

@@ -5,15 +5,15 @@
 "stages": {
 "Worked": 113,
 "Not a fit": 143,
-"Checking": 160,
+"Checking": 152,
 "Ready": 0,
-"Pool": 1,
+"Pool": 9,
 "Needs contact": 2
 },
 "web_presence": {
 "yes": 144,
-"no": 21,
-"unknown": 254
+"no": 24,
+"unknown": 251
 },
 "leads": [
 {
@@ -560,10 +560,10 @@
 "order": 1,
 "date": "2026-09-28",
 "lots": 5,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -578,8 +578,8 @@
 "why": "5 lots"
 },
 "not_financed": {
-"result": "unknown",
-"why": "loan check not checked"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -591,8 +591,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "no data"
+"value": "no",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -601,8 +601,8 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
-"loan": "UNCLEAR",
+"placed": "Allocation",
+"loan": "CLEAR",
 "checks": []
 }
 },
@@ -1382,10 +1382,10 @@
 "order": 1,
 "date": "2026-08-06",
 "lots": 6,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1409,7 +1409,7 @@
 },
 "reachable": {
 "result": "pass",
-"why": "a phone on record"
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -1423,7 +1423,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -1559,9 +1559,9 @@
 "date": "2026-08-06",
 "lots": 12,
 "stage": "Checking",
-"pattern": "Needs review: web presence",
-"owner": "Ryan",
-"next": "review the web lookup: release it anyway, or Not a fit",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1599,7 +1599,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Radar",
+"placed": "Needs HubSpot",
 "loan": "CLEAR",
 "checks": []
 }
@@ -3347,7 +3347,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -4740,10 +4740,10 @@
 "order": 3,
 "date": "2026-07-20",
 "lots": 6,
-"stage": "Checking",
-"pattern": "LOAN_UNCLEAR",
-"owner": "Claude",
-"next": "Read the loan record: on this project's lots, and what kind (Claude)",
+"stage": "Pool",
+"pattern": "loan UNCLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4762,8 +4762,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner BP ACQUISITION CO LLC is the builder (registry)"
 },
 "reachable": {
 "result": "pass",
@@ -4771,8 +4771,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "no data"
+"value": "no",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -4781,7 +4781,7 @@
 "verify": "Clear path",
 "codes": "LOAN_UNCLEAR",
 "fixes": "Read the loan record: on this project's lots, and what kind (Claude)",
-"placed": "",
+"placed": "Allocation",
 "loan": "UNCLEAR",
 "checks": []
 }
@@ -4797,10 +4797,10 @@
 "order": 3,
 "date": "2026-07-15",
 "lots": 56,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4838,7 +4838,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": []
 }
@@ -4970,10 +4970,10 @@
 "order": 3,
 "date": "2026-07-02",
 "lots": 8,
-"stage": "Checking",
-"pattern": "LOAN_UNCLEAR",
-"owner": "Claude",
-"next": "Read the loan record: on this project's lots, and what kind (Claude)",
+"stage": "Pool",
+"pattern": "loan UNCLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4992,8 +4992,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner BP CH RD AH LP is the builder (registry)"
 },
 "reachable": {
 "result": "pass",
@@ -5001,8 +5001,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "no data"
+"value": "no",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -5011,7 +5011,7 @@
 "verify": "Clear path",
 "codes": "LOAN_UNCLEAR",
 "fixes": "Read the loan record: on this project's lots, and what kind (Claude)",
-"placed": "",
+"placed": "Allocation",
 "loan": "UNCLEAR",
 "checks": []
 }
@@ -5305,7 +5305,7 @@
 "verify": "Reconsider",
 "codes": "NOT_A_BUILDER",
 "fixes": "",
-"placed": "",
+"placed": "Needs HubSpot",
 "loan": "NO DATA",
 "checks": []
 }
@@ -6084,10 +6084,10 @@
 "order": 4,
 "date": "2026-12-03",
 "lots": 5,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan NO ADDRESS",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6125,7 +6125,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
+"placed": "Allocation",
 "loan": "NO ADDRESS",
 "checks": [
 "no contact on record"
@@ -7267,10 +7267,10 @@
 "order": 4,
 "date": "2026-10-05",
 "lots": 33,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7294,7 +7294,7 @@
 },
 "reachable": {
 "result": "pass",
-"why": "a phone on record"
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -7308,7 +7308,7 @@
 "verify": "Reconsider",
 "codes": "NOT_A_BUILDER",
 "fixes": "",
-"placed": "",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -7622,10 +7622,10 @@
 "order": 4,
 "date": "2026-09-24",
 "lots": 6,
-"stage": "Checking",
-"pattern": "LOAN_UNCLEAR",
-"owner": "Claude",
-"next": "Read the loan record: on this project's lots, and what kind (Claude)",
+"stage": "Pool",
+"pattern": "loan UNCLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7663,7 +7663,7 @@
 "verify": "Clear path",
 "codes": "LOAN_UNCLEAR",
 "fixes": "Read the loan record: on this project's lots, and what kind (Claude)",
-"placed": "",
+"placed": "Allocation",
 "loan": "UNCLEAR",
 "checks": []
 }

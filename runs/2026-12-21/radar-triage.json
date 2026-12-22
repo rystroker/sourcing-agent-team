@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-21T21:44:48Z",
+ "pulled": "2026-12-22T02:34:25Z",
  "source": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S triage",
  "docs": [
   {
@@ -91,6 +91,22 @@
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "pi:10025281",
+   "decision": "Approve",
+   "builder": "R & A Custom Builders LLC",
+   "project": "Liberty Green",
+   "at": "2026-12-22T02:33:32.261Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi:10025647",
+   "decision": "Approve",
+   "builder": "AZ Homes LLC (Mohammad Albitar)",
+   "project": "MDA Development",
+   "at": "2026-12-22T02:33:31.571Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pi:10025658",
    "decision": "Approve",
    "builder": "SKYLINE HOME BUILDERS LLC",
@@ -155,6 +171,14 @@
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "pi:1650324",
+   "decision": "Approve",
+   "builder": "Rea Farms Construction",
+   "project": "Rea Farms Major Infrastructure",
+   "at": "2026-12-22T02:33:30.761Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pi:1650362",
    "decision": "Approve",
    "builder": "Four Corners of Charlotte",
@@ -211,11 +235,27 @@
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "pi:2709688",
+   "decision": "Approve",
+   "builder": "LKI Realty (Troy Knight)",
+   "project": "7235 THERMAL FDP",
+   "at": "2026-12-22T02:33:33.538Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pi:2712501",
    "decision": "Approve",
    "builder": "Northway Homes",
    "project": "Blacksmith Simple EC plan",
    "at": "2026-12-07T11:23:19.694Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi:4934479",
+   "decision": "Approve",
+   "builder": "JSII Builders LLC",
+   "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
+   "at": "2026-12-22T02:33:29.938Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
@@ -248,6 +288,14 @@
    "builder": "LAMCO CUSTOM BUILDERS LLC",
    "project": "Bella Brook Place",
    "at": "2026-12-16T17:10:00Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:11517041",
+   "decision": "Approve",
+   "builder": "Bridgeport Homes",
+   "project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
+   "at": "2026-12-22T02:33:29.257Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
@@ -296,6 +344,22 @@
    "builder": "Family Building Company",
    "project": "Subdivision - Regulated SUB26-0062",
    "at": "2026-12-07T11:23:30.977Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:24070961",
+   "decision": "Approve",
+   "builder": "BP Acquisition Co LLC (Devin Solow)",
+   "project": "2938 Ch Rd PL Revisions",
+   "at": "2026-12-22T02:33:34.070Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:24071085",
+   "decision": "Approve",
+   "builder": "BP Acquisition Co LLC (Devin Solow)",
+   "project": "2600 Duke Homestead",
+   "at": "2026-12-22T02:33:32.974Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
@@ -395,6 +459,14 @@
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "pi_raleigh:508144",
+   "decision": "Approve",
+   "builder": "Marquis Homes & Co",
+   "project": "Clemons Falls Subdivision",
+   "at": "2026-12-22T02:33:34.553Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pi_raleigh:6699335",
    "decision": "Approve",
    "builder": "SHAIL CONSTRUCTION LLC",
@@ -427,6 +499,22 @@
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "pl:S-48085-04339|William Ryan Homes Texas, Inc.",
+   "decision": "Approve",
+   "builder": "William Ryan Homes Texas, Inc.",
+   "project": "Ten Mile Creek Phase 2 (Ccl)",
+   "at": "2026-12-22T02:33:35.991Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pl:S-48121-02416|William Ryan Homes Texas, Inc.",
+   "decision": "Approve",
+   "builder": "William Ryan Homes Texas, Inc.",
+   "project": "Tradition Central Phase 3B",
+   "at": "2026-12-22T02:33:36.386Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pl:S-48121-02620|First Texas Homes",
    "decision": "Approve",
    "builder": "First Texas Homes",
@@ -440,6 +528,22 @@
    "builder": "GFO Home",
    "project": "Lariat Secs",
    "at": "2026-12-18T14:22:44.267Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC",
+   "decision": "Approve",
+   "builder": "HAT GROUP LLC",
+   "project": "AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY",
+   "at": "2026-12-22T02:33:35.537Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pl:land:stewart-estates-ph-2|Moody Built Homes",
+   "decision": "Approve",
+   "builder": "Moody Built Homes",
+   "project": "Stewart Estates Ph 2",
+   "at": "2026-12-22T02:33:35.064Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
