@@ -118,7 +118,7 @@ JUMP = 5   # a rise of this many "check not run" rows over the last count is an 
 
 
 def rechecks_due(date, root=ROOT, run=None):
-    """Loan re-checks that are overdue on the board's Priority projects (rules loan_screen.refresh; D-NEW-wakescreen: the
+    """Loan re-checks that are overdue on the board's Priority projects (rules loan_screen.refresh; D-103: the
     weekly re-check is on the one check list, so a morning that skips it is counted here)."""
     run = run or os.path.join(root, "runs", date)
     if not os.path.exists(os.path.join(run, "launch", "allocation.html")):
