@@ -264,7 +264,7 @@
   },
   {
    "id": "D-037",
-   "line": "HubSpot is the only store of builder phones and emails. Tracked files hold tokens ([phone:<hash>] / [email:<domain>:<hash>], lib/pii.py); pages read the values live from HubSpot (Kit.who). The build redacts before the apps embed data (refresh_today --redact-run); the commit step redacts staged files (pii.py --clean-staged) instead of blocking; check_run pii_tracked covers every tracked file; tool_guard blocks force-adds. Supersedes contacts_git. Git history is not rewritten (Ryan, 2026-12-15: \"A\"). Review 2026-12-22 (Ryan: \"A\"): kept; 0 commits blocked by the contact scrub, pii_tracked 0 of 8 builds. The Data refresh pushes in two commits (run files and publish ledger first, Keenan's lead tables second) so a push the cloud permission check refuses never stops the next refresh (D-037)"
+   "line": "HubSpot is the only store of builder phones and emails. Tracked files hold tokens ([phone:<hash>] / [email:<domain>:<hash>], lib/pii.py); pages read the values live from HubSpot (Kit.who). The build redacts before the apps embed data (refresh_today --redact-run); the commit step redacts staged files (pii.py --clean-staged) instead of blocking; check_run pii_tracked covers every tracked file; tool_guard blocks force-adds. Supersedes contacts_git. Git history is not rewritten (Ryan, 2026-12-15: \"A\"). Review 2026-12-22 (Ryan: \"A\"): kept; 0 commits blocked by the contact scrub, pii_tracked 0 of 8 builds. The Data refresh pushes in two commits (run files and publish ledger first, the Master Leads and Market Data tables second) so a push the cloud permission check refuses never stops the next refresh (D-037)"
   },
   {
    "id": "D-038",

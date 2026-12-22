@@ -122,7 +122,7 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
       then `python3 -I lib/pii.py --clean-staged` (any phone or email becomes a token; never a blocked commit);
       `git ls-files -ci --exclude-standard` must print nothing. Commit "Data refresh: full HubSpot refresh (GTM vN / Reps vM)"
       (it carries `data/publish-ledger.csv`); push to main.
-   b. **Keenan's lead tables second** (D-083: they hold his contacts): `git add -A data/master-leads data/market-data
+   b. **Master Leads and Market Data tables second** (the lead data effort Matt, Keenan and Trevor own; D-083: they hold lead contacts): `git add -A data/master-leads data/market-data
       data/workbook`; if anything is staged, commit "Data refresh: Master Leads and Market Data tables" and push.
    If either push is refused (the cloud permission check, not a git error), do not retry it another way: write
    "push <a|b> refused" in the lock doc's `result` and the final line, and go on to step 7. A refused (a) means the next
