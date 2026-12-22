@@ -2,13 +2,13 @@
  "date": "2026-12-22",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "21008a00a7ff901fd494d3b5c486424eb139808a5b340d9365a3fac9e02f3595",
-  "gtm-app.html": "90d9743758636da4e925e550bd45e73b9b56e5b336acbad00d758ea73052dfc2"
+  "app.html": "aad20ce460bdea7df85132c9a458da6a293936fa8eae7cf02ff088f469710588",
+  "gtm-app.html": "c43a5eff754bcbd80e19fbef5339de623c83ba3f60aa5062b13b99355de92ffd"
  },
  "held": [
   {
    "id": "health:elementix",
-   "what": "Elementix: Run the 16 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+   "what": "Elementix: Run the 19 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
   },
   {
    "id": "radar_web",

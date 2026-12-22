@@ -27,14 +27,29 @@
    "JSII Builders LLC \u00b7 Reid Rd / Tuckaway Rd Lots # 1-6 (pi:4934479): HubSpot read-back not run; owner: Radar release run"
   ],
   "dates": [
-   "Priority project with no date: Giddens Homes \u00b7 Scofield Farms Phase 2 (group 1)"
+   "Priority project with no date: Giddens Homes \u00b7 Scofield Farms Phase 2 (group 1)",
+   "Priority project with no date: Evans Coghill Homes \u00b7 The Childers Subdivision (group 1)"
   ],
   "decisions": [],
   "elementix": [],
   "engage": [],
   "engaged_effort": [],
-  "facts": [],
-  "funnel": [],
+  "facts": [
+   "Arthur Rutenberg Homes franchise (ben's Rough) is a held name",
+   "Evans Coghill Homes (ben's Rough) is a held name",
+   "PINNACLE HOMES USA (ben's Rough) is a held name",
+   "SSC (mike's Rough) is a held name"
+  ],
+  "funnel": [
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json"
+  ],
   "gtm": [],
   "health": [],
   "health_time": [],

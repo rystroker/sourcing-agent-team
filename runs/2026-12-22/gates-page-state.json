@@ -1665,7 +1665,7 @@
 ]
 }
 },
-"built_at": "2026-12-22 05:50 ET",
+"built_at": "2026-12-22 06:20 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
@@ -2128,8 +2128,8 @@
 "cl:S-37119-00635|Accent Homes",
 "cl:S-37037-00054|HOMES BY DICKERSON INC",
 "cl:S-48339-00232|J. Patrick Homes",
-"cl:S-37101-05310|McKee Homes",
 "cl:S-13117-00185|Suwanee Preserve",
+"cl:S-37101-05310|McKee Homes",
 "cl:S-48339-00082|Sanders Custom Builder",
 "cl:S-45091-00059|Homes by Christopher",
 "cl:S-48039-00043|CW-Audubon LLC",
@@ -2816,8 +2816,8 @@
 },
 "not_financed": {
 "held": 441,
-"flag": 33,
-"pass": 397,
+"flag": 36,
+"pass": 394,
 "held_ids": [
 "pi:10025650",
 "pi:10083176",
@@ -3264,8 +3264,8 @@
 },
 "theirs": {
 "held": 3,
-"flag": 251,
-"pass": 617,
+"flag": 249,
+"pass": 619,
 "held_ids": [
 "pi_raleigh:10639138",
 "pi:1649947",
@@ -3274,25 +3274,25 @@
 },
 "contact_on_file": {
 "held": 0,
-"flag": 486,
-"pass": 385,
+"flag": 484,
+"pass": 387,
 "held_ids": []
 },
 "paid_lookup": {
 "held": 0,
 "flag": 11,
-"pass": 7,
+"pass": 3,
 "held_ids": []
 },
 "approval": {
 "held": 0,
 "flag": 0,
-"pass": 15,
+"pass": 28,
 "held_ids": []
 },
 "hubspot": {
 "held": 0,
-"flag": 4,
+"flag": 17,
 "pass": 11,
 "held_ids": []
 },
@@ -3321,16 +3321,16 @@
 "cl:S-48339-00082|Newmark Homes",
 "cl:S-37085-00039|NEW HOME INC LLC",
 "cl:S-37085-05091|Ascot Homes",
+"cl:S-37119-00746|Four Corners of Charlotte",
 "cl:S-37183-05033|Massengill Design-Build",
 "cl:S-37037-00068|TRIPLE A HOMES INC",
 "cl:S-37183-15049|Baker Residential",
 "cl:S-37025-00078|Niblock Homes",
 "cl:S-37119-00549|DESIGNER CONSTRUCTION",
-"cl:S-48121-02520|Impression Homes LLC (NC; Stephen Terpak)",
-"cl:S-37119-00746|Four Corners of Charlotte"
+"cl:S-48121-02520|Impression Homes LLC (NC; Stephen Terpak)"
 ]
 }
 },
-"built_at": "2026-12-21 18:38 ET"
+"built_at": "2026-12-22 05:50 ET"
 }
 }

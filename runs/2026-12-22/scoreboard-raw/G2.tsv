@@ -1,5 +1,5 @@
 # query: G2 WSTART=2026-10-19 WSTART=2026-10-26 [re-pulled 2026-12-21]
-# footer: none [2026-12-22 05:4x ET: re-run live, harvested by script]
+# footer: none [2026-12-22 ~06:15 ET data-refresh step 3: re-run live, harvested by script]
 week	owner	count
 2026-10-26	Ben Conte (404745642)	1
 2026-10-26	Michael Lipman (81820750)	0

@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled] [2026-12-18 ~12:0x ET data-refresh: tail from 2026-12-15 re-pulled live]
-# footer: Showing 242 of 242 total results. [2026-12-22 05:4x ET: re-run live, harvested by script] tail from 2026-12-18 merged
+# footer: Showing 242 of 242 total results. [2026-12-22 ~06:15 ET data-refresh step 3: re-run live, harvested by script]
 Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
 Unassigned	121993711109	2026-11-24	Unassigned
 Unassigned	122002812544	2026-11-24	Unassigned
@@ -224,22 +224,22 @@ SHAIL CONSTRUCTION LLC	123444080166	2026-12-14	62356544840
 Exeter Building Company	123441511855	2026-12-14	62356547696
 Giddens Homes	123682697903	2026-12-15	62640898333
 Unassigned	123893124370	2026-12-17	Unassigned
-Unassigned	124060166806	2026-12-21	Unassigned
 Anchor Loans	123889260349	2026-12-17	17682212985
-JWB Real Estate Capital	124060280640	2026-12-21	29263973687
 Lock 7 Development	123888497932	2026-12-17	29862442061
 SOUTHERN IMPRESSION HOMES	123821063082	2026-12-17	35907423085
 Judd Builders	123889307038	2026-12-17	42501060609
 JK Equities	123821063082	2026-12-17	44395542278
 The Cape Companies	123821063082	2026-12-17	44398484906
 Executive Construction Homes	123889260349	2026-12-17	53509263397
-The Beach Company	124131481212	2026-12-21	55375878957
-Avenue One	124060280640	2026-12-21	60370376830
 Executive Construction Homes	123889260349	2026-12-17	60790990962
-Durham Building Co LLC	123986262189	2026-12-18	61846616928
 Giddens Homes	123831097225	2026-12-17	62640898333
 Giddens Homes	123832748716	2026-12-17	62640898333
+Unassigned	124060166806	2026-12-21	Unassigned
+JWB Real Estate Capital	124060280640	2026-12-21	29263973687
+The Beach Company	124131481212	2026-12-21	55375878957
+Sylvan Road	124140067085	2026-12-21	57101812655
+Avenue One	124060280640	2026-12-21	60370376830
+Durham Building Co LLC	123986262189	2026-12-18	61846616928
 Giddens Homes	124129749924	2026-12-21	62640898333
 Giddens Homes	124132068180	2026-12-21	62640898333
 Marquis Homes	123952428931	2026-12-18	62906387557
-Sylvan Road	124140067085	2026-12-21	57101812655
