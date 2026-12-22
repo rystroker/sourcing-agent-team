@@ -733,7 +733,9 @@ def check_coverage(run, root):
     import coverage as CV
     if not os.path.exists(os.path.join(run, "gates.json")):
         return []   # a run before the gate engine (2026-12-15) has no gate run to count
-    return CV.findings(os.path.basename(run.rstrip("/")), root, run)
+    d = os.path.basename(run.rstrip("/"))
+    why = CV.stale(d, root, run)   # the count itself must have run on today's gate run (alert ladder, D-091 rule 6)
+    return ([f"coverage: {why}: run scripts/coverage.py --date {d}"] if why else []) + CV.findings(d, root, run)
 
 
 def check_pulls(run, root):

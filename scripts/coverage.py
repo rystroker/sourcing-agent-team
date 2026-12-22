@@ -16,7 +16,7 @@ check_run "coverage" lists every unrun check and every unaccounted record (level
 publish; the alert ladder reads coverage.json). Until every stage carries market_id (audit leak 8) the load's records
 are matched by site code + builder + project name; that line of the count says so.
 """
-import glob, argparse, collections, csv, json, os, re, sys
+import glob, datetime as dt, argparse, collections, csv, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FREE = ("entity_named", "address", "timely", "homebuilder", "project")     # a hold here ends the lead's checks
@@ -65,7 +65,7 @@ def load_records(date, root=ROOT):
                    for r in csv.DictReader(open(mp, encoding="utf-8")) if r["market_id"] in ids]
 
 
-def count(date, root=ROOT, run=None):
+def count(date, root=ROOT, run=None, now=None):
     run = run or os.path.join(root, "runs", date)
     gp = os.path.join(run, "gates.json")
     if not os.path.exists(gp):
@@ -110,8 +110,49 @@ def count(date, root=ROOT, run=None):
     for k in ("states", "held", "waiting", "unrun_by_check"):
         out[k] = dict(out[k])
     out["rechecks_due"] = rechecks_due(date, root, run)
-    out["alert"] = alert(out, previous(date, root, run))
+    prev = previous(date, root, run)
+    out["gates_built_at"] = json.load(open(gp, encoding="utf-8")).get("built_at", "")
+    out["counted_at"] = now or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    carry(out, prev)
+    out["ladder"] = ladder(out)
+    out["alert"] = alert(out, prev)
     return out
+
+
+AMBER_RUNS, PUSH_HOURS = 2, 24   # the alert ladder (D-091 rule 6): amber after 2 counts in a row, to Ryan after 24 hours
+
+
+def carry(c, prev):
+    """Each not-run row keeps how long it has been not run: `runs` (gate runs counted in a row) and `since` (first count
+    that saw it), carried from the count before by lead id. A second count of the same gate run adds no run."""
+    was = {u.get("id"): u for u in (prev.get("unrun") or []) if u.get("id")}
+    # a count written before the ladder existed has no gate-run stamp: not a run to add
+    same = not prev.get("gates_built_at") or prev.get("gates_built_at") == c.get("gates_built_at")
+    for u in c["unrun"]:
+        w = was.get(u["id"]) or {}
+        u["runs"] = (w.get("runs") or 1) + (0 if same else 1) if w else 1
+        u["since"] = w.get("since") or c["counted_at"]
+
+
+def hours(a, b):
+    f = lambda x: dt.datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ")
+    try:
+        return (f(b) - f(a)).total_seconds() / 3600
+    except Exception:
+        return 0.0
+
+
+def ladder(c):
+    """{"amber": [...], "push": [...]}: not-run rows by rung. amber = not run for AMBER_RUNS gate runs in a row (the Radar
+    chip and the first line of the Strategist's note); push = not run for PUSH_HOURS or more, or a whole check down
+    (JUMP or more rows waiting on the same check): Ryan is told now."""
+    row = lambda u: {"id": u["id"], "builder": u["builder"], "project": u["project"], "checks": u["checks"], "owner": u["owner"],
+                     "runs": u["runs"], "hours": round(hours(u["since"], c["counted_at"]), 1)}
+    down = {k for k, v in c["unrun_by_check"].items() if v >= JUMP}
+    push = [row(u) for u in c["unrun"] if hours(u["since"], c["counted_at"]) >= PUSH_HOURS or down & set(u["checks"])]
+    ids = {u["id"] for u in push}
+    return {"amber": [row(u) for u in c["unrun"] if u["runs"] >= AMBER_RUNS and u["id"] not in ids], "push": push,
+            "checks_down": sorted(down)}
 
 
 JUMP = 5   # a rise of this many "check not run" rows over the last count is an alert (trunk, 2026-12-22: 13 not run alerted nobody)
@@ -152,7 +193,31 @@ def alert(c, prev):
         out.append(f"checks not run rose from {was} to {now}: " + ", ".join(f"{k} {v}" for k, v in sorted(c["unrun_by_check"].items())))
     if c.get("rechecks_due"):
         out.append(f"{len(c['rechecks_due'])} loan re-check{'s' if len(c['rechecks_due']) != 1 else ''} overdue (Elementix)")
+    L = c.get("ladder") or {}
+    for k in L.get("checks_down", []):
+        out.append(f"{k}: {c['unrun_by_check'][k]} leads waiting on it (the check looks down)")
+    old = [u for u in L.get("push", []) if u["hours"] >= PUSH_HOURS]
+    if old:
+        out.append(f"{len(old)} lead{'s' if len(old) != 1 else ''} with a check not run for {PUSH_HOURS}+ hours: "
+                   + "; ".join(f"{u['builder'] or u['project']} ({', '.join(u['checks'])}; owner: {u['owner']})" for u in old[:5]))
     return out
+
+
+def stale(date, root=ROOT, run=None):
+    """Why the count is missing or behind the gate run, "" when it is current (the health check reads this)."""
+    run = run or os.path.join(root, "runs", date)
+    gp, cp = os.path.join(run, "gates.json"), os.path.join(run, "coverage.json")
+    if not os.path.exists(gp):
+        return "no gate run today"
+    if not os.path.exists(cp):
+        return "the coverage count did not run after today's gate run"
+    try:
+        c, g = json.load(open(cp, encoding="utf-8")), json.load(open(gp, encoding="utf-8"))
+    except Exception as e:
+        return f"coverage.json or gates.json unreadable: {e}"
+    if c.get("gates_built_at") != g.get("built_at", ""):
+        return f"the coverage count is behind the gate run (counted {c.get('gates_built_at') or 'an older run'}, gates built {g.get('built_at', '')})"
+    return ""
 
 
 def findings(date, root=ROOT, run=None):
@@ -199,22 +264,45 @@ def self_test():
     assert alert(c13, {"ran": True, "unrun": [{}] * 7})[0].startswith("checks not run rose from 7 to 13"), "2026-12-22: 7 -> 13 alerted nobody"
     assert alert(c13, {"ran": True, "unrun": [{}] * 10}) == [] and alert(c13, {}) == [], "a small rise, or no earlier count, is no alert"
     assert alert({**c13, "rechecks_due": [{}] * 19}, {"ran": True, "unrun": [{}] * 13}) == ["19 loan re-checks overdue (Elementix)"]
-    print("coverage self-test: 11 passed")
+    mk = lambda at, built, un, prev: (lambda c: (carry(c, prev), c.update(ladder=ladder(c)), c)[-1])(
+        {"unrun": [dict(u) for u in un], "unrun_by_check": collections.Counter(k for u in un for k in u["checks"]),
+         "counted_at": at, "gates_built_at": built, "rechecks_due": []})
+    U = [{"id": "a", "builder": "B", "project": "P", "checks": ["HubSpot read-back"], "owner": "Radar release run"}]
+    c1 = mk("2026-12-22T10:00:00Z", "g1", U, {})
+    assert c1["unrun"][0]["runs"] == 1 and c1["ladder"] == {"amber": [], "push": [], "checks_down": []}, "first sight: no rung"
+    c1b = mk("2026-12-22T10:05:00Z", "g1", U, c1)
+    assert c1b["unrun"][0]["runs"] == 1, "a second count of the same gate run is not a second run"
+    c2 = mk("2026-12-22T12:00:00Z", "g2", U, c1b)
+    assert [u["id"] for u in c2["ladder"]["amber"]] == ["a"] and not c2["ladder"]["push"], "two gate runs in a row: amber"
+    c3 = mk("2026-12-23T10:30:00Z", "g3", U, c2)
+    assert [u["id"] for u in c3["ladder"]["push"]] == ["a"] and not c3["ladder"]["amber"] and "24+ hours" in alert(c3, c2)[0], "24 hours: Ryan is told"
+    c4 = mk("2026-12-22T10:00:00Z", "g1", [dict(U[0], id=str(i)) for i in range(5)], {})
+    assert c4["ladder"]["checks_down"] == ["HubSpot read-back"] and len(c4["ladder"]["push"]) == 5 and "looks down" in alert(c4, {})[0]
+    assert mk("2026-12-23T12:00:00Z", "g4", [], c3)["ladder"]["push"] == [], "a check that ran leaves the ladder"
+    print("coverage self-test: 17 passed")
     return 0
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date"); ap.add_argument("--test", action="store_true")
+    ap.add_argument("--health", action="store_true", help="exit 1 when the count is missing or behind today's gate run")
     a = ap.parse_args()
     if a.test:
         return self_test()
+    if a.health:
+        why = stale(a.date)
+        print(f"coverage: {why}" if why else "coverage: current")
+        return 1 if why else 0
     c = count(a.date)
     c["line"] = line(c)
     json.dump(c, open(os.path.join(ROOT, "runs", a.date, "coverage.json"), "w", encoding="utf-8"), indent=1)
     print(c["line"])
     for u in c.get("unrun", [])[:40]:
         print(f"  not run: {u['builder'] or '(no builder)'} · {u['project']}: {', '.join(u['checks'])} (owner: {u['owner']})")
+    for k, word in (("push", "TELL RYAN NOW"), ("amber", "amber")):
+        for u in (c.get("ladder") or {}).get(k, []):
+            print(f"  {word}: {u['builder'] or '(no builder)'} · {u['project']}: {', '.join(u['checks'])} not run for {u['runs']} run(s), {u['hours']} h (owner: {u['owner']})")
     for m in (c.get("load") or {}).get("no_row", []):
         print(f"  no row: {m['market_id']} {m['builder'] or '(no builder)'} · {m['project']}")
     return 0

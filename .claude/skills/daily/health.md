@@ -20,6 +20,10 @@ to run; fire it in this check and say so in the report.
 ## 3. Runs and publishes
 - `ArtifactData list` GTM `data_refreshes`: today's docs. Alert on a `blocked` doc newer than the last `done`, or (8 AM to
   6 PM) no `done` refresh in the last 2.5 hours.
+- **Coverage (D-091 rule 6):** `python3 -I scripts/coverage.py --date <today> --health` on `origin/main`'s run folder: exit 1
+  = alert ("the coverage count did not run" or "is behind the gate run"). Then read `runs/<today>/coverage.json`: any
+  `alert` line, or any `ladder.push` row, is an alert to Ryan with the lead, the check and its owner; `ladder.amber` rows
+  go in the report.
 - `loan_requests` (kind release) and `pick_releases`: alert on `requested` 30+ minutes or `blocked` today.
 - `git log origin/main -1 --format=%ci` vs the newest `data/publish-ledger.csv` row's commit: main has non-run commits
   newer than the last publish = "merged, not live yet" (name the commits; the next Data refresh publishes them).
