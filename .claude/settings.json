@@ -171,7 +171,10 @@
       "mcp__claude-code-remote__send_later",
       "mcp__claude-code-remote__get_trigger",
       "mcp__claude-code-remote__list_events",
-      "mcp__claude-code-remote__get_session"
+      "mcp__claude-code-remote__get_session",
+      "mcp__claude-code-remote__create_session",
+      "mcp__claude-code-remote__list_sessions",
+      "mcp__claude-code-remote__list_triggers"
     ]
   },
   "hooks": {
