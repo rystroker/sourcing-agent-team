@@ -1,5 +1,5 @@
-# query: SELECT DATE_TRUNC(hs_v2_date_entered_1158225589, 'MONTH'), COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225589 >= '2026-01-01' GROUP BY DATE_TRUNC(hs_v2_date_entered_1158225589, 'MONTH') [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]
-# footer: none [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]
+# query: SELECT DATE_TRUNC(hs_v2_date_entered_1158225589, 'MONTH'), COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225589 >= '2026-01-01' GROUP BY DATE_TRUNC(hs_v2_date_entered_1158225589, 'MONTH') [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
+# footer: none [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
 Date entered "LOI Issued (Builder Deal Pipeline)" [hs_v2_date_entered_1158225589]	(Count) Deals [count]
 2026-01-01	2
 2026-02-01	5

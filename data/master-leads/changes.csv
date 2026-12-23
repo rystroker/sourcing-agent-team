@@ -9699,3 +9699,16 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-23T14:44:49Z,2026-12-23,L-000846,loan_note,Call List loan screen 2026-12-23: unsure; p_financed 0.6; prior 0.05 for plan_review; +0.06 for 176 days; screen unsure: Radar lead pi_raleigh:19399255: loan check NO ADDRESS 2026-12-17;,Call List loan screen 2026-12-23: unsure; p_financed 0.6; prior 0.05 for plan_review; +0.06 for 176 days; screen unsure: Radar lead pi_raleigh:19399255: loan check NO ADDRESS 2026-12-23;,master_leads.py,source changed
 2026-12-23T14:44:49Z,2026-12-23,L-000860,loan_note,Call List loan screen 2026-12-23: unsure; p_financed 0.6; prior 0.1 for plan; +0.03 for 70 days; screen unsure: Radar lead pi_raleigh:1454113: loan check NO DATA 2026-12-10;,Call List loan screen 2026-12-23: unsure; p_financed 0.6; prior 0.1 for plan; +0.03 for 70 days; screen unsure: Radar lead pi_raleigh:1454113: loan check NO DATA 2026-12-23;,master_leads.py,source changed
 2026-12-23T14:44:49Z,2026-12-23,L-000894,loan_note,Call List loan screen 2026-12-23: unsure; p_financed 0.6; prior 0.1 for plan; +0.08 for 183 days; screen unsure: Radar lead pi_raleigh:2502283: loan check UNCLEAR 2026-12-17; United Community B,Call List loan screen 2026-12-23: unsure; p_financed 0.6; prior 0.1 for plan; +0.08 for 183 days; screen unsure: Radar lead pi_raleigh:2502283: loan check UNCLEAR 2026-12-23; United Community B,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000023,market_stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000053,stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000053,market_stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000074,market_stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000166,market_stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000220,market_stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000310,market_stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000484,market_stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000502,market_stage,Plat in review,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000685,stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000685,market_stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000798,stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T16:46:18Z,2026-12-23,L-000798,market_stage,Plan filed,Plat recorded,master_leads.py,source changed

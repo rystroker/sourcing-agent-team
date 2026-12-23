@@ -1,2 +1,2 @@
-# query: SELECT hs_object_id, name, hubspot_owner_id, callback_date, call_outcome FROM COMPANY WHERE hubspot_owner_id = '404745642' AND callback_date >= '2026-12-14' AND callback_date <= '2026-12-27' [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]
+# query: SELECT hs_object_id, name, hubspot_owner_id, callback_date, call_outcome FROM COMPANY WHERE hubspot_owner_id = '404745642' AND callback_date >= '2026-12-14' AND callback_date <= '2026-12-27' [2026-12-23 data refresh step 3, 11:43 ET: re-run, property still does not exist]
 # error: property callback_date does not exist on COMPANY
