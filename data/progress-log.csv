@@ -208,3 +208,25 @@ date,lead_id,builder,project,stage,detail,source
 2026-12-21,pl:S-48121-02620|First Texas Homes,First Texas Homes,Sutton Fields East Phase 2,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
 2026-12-22,pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC,HAT GROUP LLC,AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
 2026-12-22,pl:land:stewart-estates-ph-2|Moody Built Homes,Moody Built Homes,Stewart Estates Ph 2,approved,approved on the Signal Radar,runs/2026-12-22/radar-triage.json
+2026-12-21,cl:S-13015-00006_KM_Homes,KM Homes,Heritage River,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-21,cl:S-13121-00117_BROCK_BUILT_HOMES_LLC,BROCK BUILT HOMES LLC,The Gathering Ph 2,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-21,cl:S-48201-00509_STONEMANOR_HOMES,STONEMANOR HOMES,Sur,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-21,cl:S-48251-00704_BILTMORE_HOMES,BILTMORE HOMES,Sunset Ridge Addn Ph 1,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-21,cl:S-48257-00772_ASTORIA_HOMES,ASTORIA HOMES,Heartland Ph 25,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-23,pi:10025281,R & A Custom Builders LLC,Liberty Green,on Allocation,approved and loan check NO ADDRESS,runs/2026-12-23/radar-loaded.json
+2026-12-23,pi:10025647,AZ Homes LLC (Mohammad Albitar),MDA Development,on Allocation,approved and loan check CLEAR,runs/2026-12-23/radar-loaded.json
+2026-12-23,pi:1650324,Rea Farms Construction,Rea Farms Major Infrastructure,on Allocation,approved and loan check NO ADDRESS,runs/2026-12-23/radar-loaded.json
+2026-12-23,pi:2709688,LKI Realty (Troy Knight),7235 THERMAL FDP,on Allocation,approved and loan check UNCLEAR,runs/2026-12-23/radar-loaded.json
+2026-12-23,pi:4934479,JSII Builders LLC,Reid Rd / Tuckaway Rd Lots # 1-6,on Allocation,approved and loan check UNCLEAR,runs/2026-12-23/radar-loaded.json
+2026-12-23,pi_raleigh:11517041,Bridgeport Homes,ATLANTIS HOMEBUYERS LLC (MIN/A),on Allocation,approved and loan check CLEAR,runs/2026-12-23/radar-loaded.json
+2026-12-23,pi_raleigh:24070961,BP Acquisition Co LLC (Devin Solow),2938 Ch Rd PL Revisions,on Allocation,approved and loan check UNCLEAR,runs/2026-12-23/radar-loaded.json
+2026-12-23,pi_raleigh:24071085,BP Acquisition Co LLC (Devin Solow),2600 Duke Homestead,on Allocation,approved and loan check UNCLEAR,runs/2026-12-23/radar-loaded.json
+2026-12-18,pl:S-37135-00029_GARMAN_HOMES_LLC,GARMAN HOMES LLC,Tupelo Junction South Ph3,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-21,pl:S-48085-04246_First_Texas_Homes,First Texas Homes,The Villages Of Hurricane Creek Phase 3 (Can),approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-21,pl:S-48085-04278_First_Texas_Homes,First Texas Homes,The Bluffs Phase 1B (Ccl),approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-22,pl:S-48085-04339_William_Ryan_Homes_Texas__Inc.,"William Ryan Homes Texas, Inc.",Ten Mile Creek Phase 2 (Ccl),approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-22,pl:S-48121-02416_William_Ryan_Homes_Texas__Inc.,"William Ryan Homes Texas, Inc.",Tradition Central Phase 3B,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-21,pl:S-48121-02620_First_Texas_Homes,First Texas Homes,Sutton Fields East Phase 2,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-18,pl:S-48491-00134_GFO_Home,GFO Home,Lariat Secs,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-22,pl:land:aero-country-east-addition-phases-4-5-mckinney_HAT_GROUP_LLC,HAT GROUP LLC,AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-22,pl:land:stewart-estates-ph-2_Moody_Built_Homes,Moody Built Homes,Stewart Estates Ph 2,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json

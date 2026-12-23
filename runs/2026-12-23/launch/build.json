@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-23",
+ "built_by": "scripts/make_app.py",
+ "outputs": {
+  "app.html": "8ac5be506b0a6332d1acaa85e7d90a72baa56490824a132727801781cb092713",
+  "gtm-app.html": "e366cf84e292297977f764a91d8630bff0595336174ba2f228007ca1fc4170d4"
+ },
+ "held": [
+  {
+   "id": "health:elementix",
+   "what": "Elementix: Run the 22 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+  },
+  {
+   "id": "web_queue",
+   "what": "Web presence: look up 1 builder(s) and record each with scripts/web_lookup.py --record (queue: runs/2026-12-23/web-lookup-queue.csv; daily SKILL step 1a6)"
+  }
+ ]
+}

@@ -1,0 +1,349 @@
+{
+"date": "2026-12-23",
+"days": [
+"2026-12-09",
+"2026-12-10",
+"2026-12-11",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-21",
+"2026-12-22"
+],
+"holidays": {},
+"source": {
+"effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
+"wins": "HubSpot query_crm_data, read-only",
+"wins_pulled_at": "2026-12-23T10:38:06+00:00"
+},
+"reps": {
+"ben": {
+"2026-12-09": {
+"calls": 0,
+"emails": 1,
+"replies": 0,
+"meetings": 1,
+"wins": [
+{
+"kind": "capital_review",
+"name": "TNGCommunities_CeresChattahoochee_ATL",
+"hubspot_name": "TNGCommunities_CeresChattahoochee_ATL",
+"tracked": true
+}
+]
+},
+"2026-12-10": {
+"calls": 6,
+"emails": 13,
+"replies": 1,
+"meetings": 1,
+"wins": [
+{
+"kind": "engaged",
+"name": "Partners in Building",
+"hubspot_name": "Partners in Building",
+"tracked": false
+},
+{
+"kind": "engaged",
+"name": "Concept Eight",
+"hubspot_name": "Concept Eight",
+"tracked": false
+},
+{
+"kind": "engaged",
+"name": "Sangster Investments, LLC",
+"hubspot_name": "Sangster Investments, LLC",
+"tracked": false
+},
+{
+"kind": "engaged",
+"name": "Level Up Contracting",
+"hubspot_name": "Level Up Contracting",
+"tracked": false
+}
+]
+},
+"2026-12-11": {
+"calls": 1,
+"emails": 0,
+"replies": 1,
+"meetings": 1,
+"wins": [
+{
+"kind": "submitted",
+"name": "DalamarHomes_BorrowingBase",
+"hubspot_name": "DalamarHomes_BorrowingBase",
+"tracked": true
+}
+]
+},
+"2026-12-14": {
+"calls": 0,
+"emails": 3,
+"replies": 6,
+"meetings": 2,
+"wins": [
+{
+"kind": "engaged",
+"name": "KINGER DEVELOPMENT & INVESTMENTS LLC",
+"hubspot_name": "KINGER DEVELOPMENT & INVESTMENTS LLC",
+"tracked": false
+}
+]
+},
+"2026-12-15": {
+"calls": 11,
+"emails": 12,
+"replies": 6,
+"meetings": 3,
+"wins": [
+{
+"kind": "engaged",
+"name": "Skyline Homes",
+"hubspot_name": "Skyline Homes",
+"tracked": false
+}
+]
+},
+"2026-12-16": {
+"calls": 5,
+"emails": 6,
+"replies": 2,
+"meetings": 0,
+"wins": []
+},
+"2026-12-17": {
+"calls": 2,
+"emails": 2,
+"replies": 5,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Oakwood Strategic Capital LLC",
+"hubspot_name": "Oakwood Strategic Capital LLC",
+"tracked": false
+},
+{
+"kind": "engaged",
+"name": "Brookridge Capital",
+"hubspot_name": "Brookridge Capital",
+"tracked": false
+},
+{
+"kind": "submitted",
+"name": "Banner_Ridgeville_CHS",
+"hubspot_name": "Banner_Ridgeville_CHS",
+"tracked": true
+},
+{
+"kind": "submitted",
+"name": "TSGResidential_DavidsonCarwash_CLT",
+"hubspot_name": "TSGResidential_DavidsonCarwash_CLT",
+"tracked": true
+},
+{
+"kind": "capital_review",
+"name": "Banner_Ridgeville_CHS",
+"hubspot_name": "Banner_Ridgeville_CHS",
+"tracked": true
+},
+{
+"kind": "capital_review",
+"name": "TSGResidential_DavidsonCarwash_CLT",
+"hubspot_name": "TSGResidential_DavidsonCarwash_CLT",
+"tracked": true
+}
+]
+},
+"2026-12-18": {
+"calls": 0,
+"emails": 1,
+"replies": 22,
+"meetings": 3,
+"wins": []
+},
+"2026-12-21": {
+"calls": 1,
+"emails": 3,
+"replies": 15,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "JWB Real Estate Capital",
+"hubspot_name": "JWB Real Estate Capital",
+"tracked": false
+},
+{
+"kind": "submitted",
+"name": "ScottCommunities_RanchoCabrilloPH1J_PHX",
+"hubspot_name": "ScottCommunities_RanchoCabrilloPH1J_PHX",
+"tracked": true
+}
+]
+},
+"2026-12-22": {
+"calls": 6,
+"emails": 5,
+"replies": 32,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Adeo Homes",
+"hubspot_name": "Adeo Homes",
+"tracked": false
+}
+]
+}
+},
+"mike": {
+"2026-12-09": {
+"calls": 2,
+"emails": 3,
+"replies": 1,
+"meetings": 0,
+"wins": []
+},
+"2026-12-10": {
+"calls": 1,
+"emails": 4,
+"replies": 0,
+"meetings": 2,
+"wins": [
+{
+"kind": "engaged",
+"name": "Viera Builders",
+"hubspot_name": "Viera Builders",
+"tracked": false
+}
+]
+},
+"2026-12-11": {
+"calls": 0,
+"emails": 1,
+"replies": 0,
+"meetings": 0,
+"wins": [
+{
+"kind": "submitted",
+"name": "WickendenPartners_Facility_CLT",
+"hubspot_name": "WickendenPartners_Facility_CLT",
+"tracked": true
+},
+{
+"kind": "capital_review",
+"name": "WickendenPartners_Facility_CLT",
+"hubspot_name": "WickendenPartners_Facility_CLT",
+"tracked": true
+},
+{
+"kind": "capital_review",
+"name": "HDI_VCI_KNX",
+"hubspot_name": "HDI_VCI_KNX",
+"tracked": true
+}
+]
+},
+"2026-12-14": {
+"calls": 5,
+"emails": 9,
+"replies": 1,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "River North Real Estate Partners",
+"hubspot_name": "River North Real Estate Partners",
+"tracked": false
+},
+{
+"kind": "engaged",
+"name": "Exeter Building Company",
+"hubspot_name": "Exeter Building Company",
+"tracked": false
+}
+]
+},
+"2026-12-15": {
+"calls": 1,
+"emails": 6,
+"replies": 1,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Celestial Fund",
+"hubspot_name": "Celestial Fund",
+"tracked": false
+},
+{
+"kind": "submitted",
+"name": "Kinger_Alderwood_CLT",
+"hubspot_name": "Kinger_Alderwood_CLT",
+"tracked": true
+}
+]
+},
+"2026-12-16": {
+"calls": 1,
+"emails": 10,
+"replies": 2,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Giddens Homes",
+"hubspot_name": "Giddens Homes",
+"tracked": false
+},
+{
+"kind": "submitted",
+"name": "HDI_VCI_KNX",
+"hubspot_name": "HDI_VCI_KNX",
+"tracked": true
+}
+]
+},
+"2026-12-17": {
+"calls": 0,
+"emails": 7,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-12-18": {
+"calls": 0,
+"emails": 2,
+"replies": 1,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Material Capital Partners",
+"hubspot_name": "Material Capital Partners",
+"tracked": false
+}
+]
+},
+"2026-12-21": {
+"calls": 0,
+"emails": 6,
+"replies": 1,
+"meetings": 0,
+"wins": []
+},
+"2026-12-22": {
+"calls": 1,
+"emails": 6,
+"replies": 1,
+"meetings": 0,
+"wins": []
+}
+}
+}
+}

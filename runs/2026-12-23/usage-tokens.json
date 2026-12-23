@@ -1,0 +1,7 @@
+{"date": "2026-12-23", "agents": [
+ {"agent": "builder-prioritization", "model": "sonnet", "step": "call list, gates, held research, coverage", "tokens": 350337},
+ {"agent": "scoreboard", "model": "sonnet", "step": "scoreboard + calendar + engagement rate", "tokens": 193175},
+ {"agent": "pull worker", "model": "haiku", "step": "rough-activity pull", "tokens": 97175},
+ {"agent": "pull worker", "model": "haiku", "step": "history/my-projects pulls (2 stages)", "tokens": 107884},
+ {"agent": "pull worker", "model": "haiku", "step": "company-match pull", "tokens": 225465}
+]}

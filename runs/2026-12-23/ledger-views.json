@@ -1,0 +1,60 @@
+{
+ "GTM gate feedback": {
+  "as_of": "2026-12-23T10:41:32Z",
+  "by_gate": {
+   "timely": {
+    "flag": 2,
+    "held": 546,
+    "pass": 324
+   }
+  },
+  "projects": 872,
+  "rules_hash": "0446edce2f8b"
+ },
+ "Held view": {
+  "as_of": "2026-12-23T10:41:32Z",
+  "projects": 872,
+  "rules_hash": "0446edce2f8b",
+  "steps": {
+   "Needs HubSpot": 6,
+   "Needs contact": 11,
+   "Pool": 9,
+   "held: address": 37,
+   "held: allocated": 14,
+   "held: entity_named": 60,
+   "held: homebuilder": 100,
+   "held: project": 71,
+   "held: timely": 536,
+   "paid lookup": 1,
+   "waiting on homebuilder": 2,
+   "waiting on project, theirs": 2,
+   "waiting on theirs": 11,
+   "your approval": 12
+  }
+ },
+ "Signal Explorer tabs": {
+  "as_of": "2026-12-23T10:41:32Z",
+  "held": 818,
+  "held_allocated": 135,
+  "held_other": 0,
+  "held_tab": 683,
+  "lead_builders": 559,
+  "lead_status": {
+   "held": 683,
+   "needs": 16,
+   "pool": 9,
+   "ready": 12,
+   "waiting": 16,
+   "with a rep before": 122,
+   "with a rep now": 123
+  },
+  "leads": 981,
+  "with_rep": 245
+ },
+ "Signal Radar": {
+  "as_of": "2026-12-23T10:41:32Z",
+  "ready": 12,
+  "rules_hash": "0446edce2f8b",
+  "step_mismatch": 0
+ }
+}

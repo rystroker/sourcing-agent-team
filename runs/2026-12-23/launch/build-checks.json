@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-23",
+ "findings": {
+  "ack_ryan": [],
+  "blockers": [],
+  "briefs": [],
+  "build": [
+   "gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py"
+  ],
+  "call_list": [],
+  "card_link": [],
+  "contact_record": [],
+  "county": [],
+  "coverage": [
+   "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC \u00b7 Shaw Ridge III (pi_raleigh:24075137): web / builder check not run; owner: Builder Prioritization and Processing (web lookup)",
+   "Keystone Custom Homes (Evans Coghill Homes) \u00b7 Mayes Meadows Ph 2 (Sub-Infra/BMP) (pi:1674735): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)",
+   "Plattner Custom Builders \u00b7 Giordano (pi:1674966): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)"
+  ],
+  "dates": [
+   "Priority project with no date: Giddens Homes \u00b7 Scofield Farms Phase 2 (group 1.5)"
+  ],
+  "decisions": [],
+  "elementix": [],
+  "engage": [],
+  "engaged_effort": [],
+  "facts": [],
+  "funnel": [],
+  "gtm": [],
+  "health": [],
+  "health_time": [],
+  "held_off": [],
+  "hubspot": [],
+  "hubspot_link": [],
+  "lead_door": [],
+  "leads": [],
+  "ledger_table": [],
+  "loop": [],
+  "meter": [],
+  "not_theirs": [],
+  "note": [
+   "priorities.md not produced"
+  ],
+  "old_run_write": [],
+  "one_door": [],
+  "one_resolver": [],
+  "one_row": [],
+  "pii_tracked": [],
+  "pool_hubspot": [],
+  "pool_link": [],
+  "pulls": [],
+  "release_stale": [],
+  "ron": [
+   "ron-hubspot.md not produced"
+  ],
+  "rough": [],
+  "rules": [],
+  "run_status": [],
+  "schema": [],
+  "scoreboard": [],
+  "standards": [],
+  "touches": [],
+  "triage": [],
+  "views_agree": [
+   "Lead gates: not built from today's ledger (Lead gates page not recorded); run python3 -I scripts/gates_page.py --date 2026-12-23 and publish runs/2026-12-23/lead-gates.html to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc"
+  ],
+  "web": [],
+  "web_hold": []
+ }
+}
