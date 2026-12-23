@@ -1,0 +1,228 @@
+tab,builder,project,field,page_value,ml_value
+tab3,TruForge Homes,Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),builder,TruForge Homes,TruForge Homes (Gaddis Bros Property Holdings)
+tab3,TruForge Homes,Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),address,Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),"141 Wilkinson Ct SE, Concord, NC"
+tab3,TruForge Homes,Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),loan_check,CLEAR,Not run
+tab3,TruForge Homes,Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),contact names (count/same),1 names,2 names
+tab3,Ascot Homes,The Haven,contact names (count/same),2 names,0 names
+tab3,NEW HOME INC LLC,Milton West,builder,New Home Inc,NEW HOME INC LLC
+tab3,NEW HOME INC LLC,Milton West,loan_check,CLEAR,Unclear
+tab3,NEW HOME INC LLC,Milton West,contact names (count/same),5 names,0 names
+tab3,AZ Homes,MDA Development,builder,AZ Homes,AZ Homes LLC (Mohammad Albitar)
+tab3,Marquis Homes / Snyder Hankins Custom Homes,Averette Reserve Subdivision,loan_check,NO DATA,Unclear
+tab3,Gracepoint Homes,Kresston Sec 14,contact names (count/same),2 names,0 names
+tab3,Risewell Homes,The Canopies Sec 6,contact names (count/same),9 names,0 names
+tab3,WEAVER HOMES,"Sandhills Real Estate Development, LLC",stage,Plat in review,Plan filed
+tab3,WEAVER HOMES,"Sandhills Real Estate Development, LLC",contact names (count/same),2 names,0 names
+tab3,DURHAM BUILDING CO LLC,Preston Avenue Subdivision,stage,Plat in review,Plan filed
+tab3,DURHAM BUILDING CO LLC,Preston Avenue Subdivision,stage_date (month),Apr 2026,Jan 2024
+tab3,DURHAM BUILDING CO LLC,Preston Avenue Subdivision,contact names (count/same),1 names,0 names
+tab3,America Intownhomes,Mid Lane Reserve,stage,Plat in review,Plan filed
+tab3,America Intownhomes,Mid Lane Reserve,loan_check,CLEAR,Unclear
+tab3,America Intownhomes,Mid Lane Reserve,contact names (count/same),2 names,0 names
+tab3,Raleigh Custom Homes,2101 RESERVE LN RALEIGH 27606,builder,Raleigh Custom Homes,Raleigh Custom Homes Inc.
+tab3,Raleigh Custom Homes,2101 RESERVE LN RALEIGH 27606,loan_check,CLEAR,Not run
+tab3,Raleigh Custom Homes,2101 RESERVE LN RALEIGH 27606,contact names (count/same),2 names,0 names
+tab3,Evans Coghill Homes,The Childers Subdivision,stage,Plan approved,Plat in review
+tab3,Evans Coghill Homes,The Childers Subdivision,stage_date (month),≈ Nov 2026 (est.),Jun 2026
+tab3,Evans Coghill Homes,The Childers Subdivision,address,,"13419 HUNTERSVILLE-CONCORD RD, Mecklenburg County, NC"
+tab3,Mangum Design-Build,800 STRADELLA RD RALEIGH 27614,address,,"5901 TOWER GROVE DR, Wake County, NC"
+tab3,Mangum Design-Build,800 STRADELLA RD RALEIGH 27614,loan_check,ENTITY MATCH,Clear
+tab3,Mangum Design-Build,800 STRADELLA RD RALEIGH 27614,contact names (count/same),1 names,0 names
+tab3,South Creek Construction,Bailey's Forest Ph 1 Map 1,builder,South Creek Construction,South Creek Construction (Bluestream Partners)
+tab3,South Creek Construction,Bailey's Forest Ph 1 Map 1,loan_check,CLEAR,Not run
+tab3,South Creek Construction,Bailey's Forest Ph 1 Map 1,contact names (count/same),1 names,2 names
+tab3,Veer Homes,Aria Townes (Sardis Road),loan_check,NO ADDRESS,Clear
+tab3,Veer Homes,Aria Townes (Sardis Road),contact names (count/same),3 names,2 names
+tab3,Four Corners of Charlotte,Hirva Rose,loan_check,NO ADDRESS,Not run
+tab3,Four Corners of Charlotte,Hirva Rose,contact names (count/same),1 names,0 names
+tab3,Rockhaven Homes,Etowah Landing Phase 3,contact names (count/same),9 names,0 names
+tab3,Hopper Communities,Sam Newell PCO Concept Plan,loan_check,NO ADDRESS,Unclear
+tab3,Hopper Communities,Sam Newell PCO Concept Plan,contact names (count/same),1 names,0 names
+tab3,Partners in Building,Deer Run Estates,contact names (count/same),10 names,0 names
+tab3,SHAIL CONSTRUCTION,DSLC - Carolina Pines Multi-Family,builder,Shail Construction,SHAIL CONSTRUCTION LLC
+tab3,SHAIL CONSTRUCTION,DSLC - Carolina Pines Multi-Family,loan_check,CLEAR,Not run
+tab3,SHAIL CONSTRUCTION,DSLC - Carolina Pines Multi-Family,contact names (count/same),1 names,0 names
+tab3,Family Building Company,Subdivision - Regulated SUB26-0062,loan_check,NO ADDRESS,Unclear
+tab3,Family Building Company,Subdivision - Regulated SUB26-0062,contact names (count/same),1 names,0 names
+tab3,SSC,Roberta Road Townhomes (2615 Roberta Rd),builder,Ssc,SSC LLC (owner-builder; Stancil Services)
+tab3,SSC,Roberta Road Townhomes (2615 Roberta Rd),address,Roberta Road Townhomes (2615 Roberta Rd),"2615 Roberta Rd, Concord, NC"
+tab3,SSC,Roberta Road Townhomes (2615 Roberta Rd),loan_check,CLEAR,Not run
+tab3,TRIPLE A HOMES INC,Summit Terrace,builder,Triple A Homes,TRIPLE A HOMES INC
+tab3,TRIPLE A HOMES INC,Summit Terrace,contact names (count/same),7 names,0 names
+tab3,Caruso Homes,Copia Pines,(no ML row),key=S-48339-00354|Caruso Homes,
+tab3,Baker Residential,Parc At Bradley Farm,loan_check,LOAN INTEL,Clear
+tab3,Baker Residential,Parc At Bradley Farm,contact names (count/same),2 names,0 names
+tab3,Niblock Homes,Cordera,contact names (count/same),5 names,0 names
+tab3,Bridgeport Homes,ATLANTIS HOMEBUYERS LLC (MIN/A),contact names (count/same),1 names,2 names
+tab3,Speight Built,6812 BRIXLEY CIR RALEIGH 27614,builder,Speight Built,"Speight Built, Llc"
+tab3,Speight Built,6812 BRIXLEY CIR RALEIGH 27614,loan_check,CLEAR,Not run
+tab3,Speight Built,6812 BRIXLEY CIR RALEIGH 27614,contact names (count/same),1 names,0 names
+tab3,Rea Farms Construction,Rea Farms Major Infrastructure,lat/lon,,"35.0503,-80.7790"
+tab3,Rea Farms Construction,Rea Farms Major Infrastructure,loan_check,NO ADDRESS,No data
+tab3,Rea Farms Construction,Rea Farms Major Infrastructure,contact names (count/same),1 names,0 names
+tab3,R & A Custom Builders,Liberty Green,builder,R & A Custom Builders,R & A Custom Builders LLC
+tab3,R & A Custom Builders,Liberty Green,lat/lon,,"29.7879,-95.3227"
+tab3,R & A Custom Builders,Liberty Green,loan_check,NO ADDRESS,Clear
+tab3,R & A Custom Builders,Liberty Green,contact names (count/same),1 names,2 names
+tab3,Marbella Homes,Winzer Heights,builder,Marbella Homes,Marbella Homes LLC (Nidal Abuata)
+tab3,Marbella Homes,Winzer Heights,loan_check,UNCLEAR,Not run
+tab3,Marbella Homes,Winzer Heights,contact names (count/same),1 names,2 names
+tab3,MTY Builders,Aurora Fields,contact names (count/same),2 names,0 names
+tab3,Giddens Homes,Scofield Farms Phase 2,stage,Plan approved,Plat in review
+tab3,Giddens Homes,Scofield Farms Phase 2,stage_date (month),≈ Dec 2026 (est.),Oct 2026
+tab3,Giddens Homes,Scofield Farms Phase 2,address,,"near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626"
+tab3,Giddens Homes,Scofield Farms Phase 2,loan_check,UNCLEAR,Clear
+tab3,Giddens Homes,Scofield Farms Phase 2,contact names (count/same),2 names,0 names
+tab3,Cross Custom Homes,FULSHEAR ROSE ESTATES,contact names (count/same),2 names,0 names
+tab3,Scott Lee Homes,Big Pine 2,address,,"no street address on record; site at 35.59596, -78.48801"
+tab3,Scott Lee Homes,Big Pine 2,contact names (count/same),1 names,0 names
+tab3,Arthur Rutenberg Homes franchise,Ferguson Farms Farmhouse Cluster - Future Lot 9,builder,Arthur Rutenberg Homes franchise,Arthur Rutenberg Homes franchise (Monterey Bay Construction)
+tab3,Arthur Rutenberg Homes franchise,Ferguson Farms Farmhouse Cluster - Future Lot 9,loan_check,UNCLEAR,Not run
+tab3,Arthur Rutenberg Homes franchise,Ferguson Farms Farmhouse Cluster - Future Lot 9,contact names (count/same),2 names,2 names
+tab3,BP Acquisition Co,2600 Duke Homestead,builder,BP Acquisition Co,BP Acquisition Co LLC (Devin Solow)
+tab3,BP Acquisition Co,2600 Duke Homestead,contact names (count/same),1 names,2 names
+tab3,LKI Realty,7235 THERMAL FDP,builder,LKI Realty,LKI Realty (Troy Knight)
+tab3,JSII Builders,Reid Rd / Tuckaway Rd Lots # 1-6,builder,JSII Builders,JSII Builders LLC
+tab3,PINNACLE HOMES USA,Providence Road Subdivision,builder,Pinnacle Homes Usa,PINNACLE HOMES USA LLC (owner is the builder)
+tab3,PINNACLE HOMES USA,Providence Road Subdivision,stage_date (month),No date on record,
+tab3,PINNACLE HOMES USA,Providence Road Subdivision,contact names (count/same),3 names,1 names
+tab3,CMC Enterprises,Highland Crossing replat no 1,builder,CMC Enterprises,CMC Enterprises Inc (Sandy Leonard)
+tab3,CMC Enterprises,Highland Crossing replat no 1,stage_date (month),No date on record,Nov 2026
+tab3,CMC Enterprises,Highland Crossing replat no 1,address,,"5417 SAMROSE DR, HOUSTON, TX 77091"
+tab3,CMC Enterprises,Highland Crossing replat no 1,loan_check,,Not run
+tab3,CMC Enterprises,Highland Crossing replat no 1,contact names (count/same),3 names,2 names
+tab3,"BUILD RALEIGH, LLC",DSLC- POWELL COTTAGE COURT,contact names (count/same),1 names,0 names
+tab3,RiverWILD,Sommerset Pond,(no ML row),key=S-37101-10198|RiverWILD,
+tab4,RiverWILD,Sommerset Pond,(no ML row),key=S-37101-10133|RiverWILD,
+tab4,Caruso Homes,Copia Pines,(no ML row),key=S-37097-00111|Caruso Homes,
+tab4,Ascot Homes,The Haven,loan_check,UNCLEAR,Clear
+tab4,Ascot Homes,The Haven,contact names (count/same),2 names,0 names
+tab4,America Intownhomes,Mid Lane Reserve,stage,Plat in review,Plan filed
+tab4,America Intownhomes,Mid Lane Reserve,address,"Not on record (plan filed). Map searches Mid Ln, Houston, TX 77027",
+tab4,America Intownhomes,Mid Lane Reserve,contact names (count/same),2 names,0 names
+tab4,"BUILD RALEIGH, LLC",DSLC- POWELL COTTAGE COURT,address,"Not on record (plan filed). Map searches the project name in Wake County, NC",
+tab4,"BUILD RALEIGH, LLC",DSLC- POWELL COTTAGE COURT,loan_check,NO DATA,Clear
+tab4,"BUILD RALEIGH, LLC",DSLC- POWELL COTTAGE COURT,contact names (count/same),1 names,0 names
+tab4,South Creek Construction,Bailey's Forest Ph 1 Map 1,builder,South Creek Construction,South Creek Construction (Bluestream Partners)
+tab4,South Creek Construction,Bailey's Forest Ph 1 Map 1,loan_check,CLEAR,Not run
+tab4,South Creek Construction,Bailey's Forest Ph 1 Map 1,contact names (count/same),1 names,2 names
+tab4,CMC Homes,Highland Crossing replat no 1,(no ML row),key=None,
+tab4,WEAVER HOMES,"Sandhills Real Estate Development, LLC",stage,Plat in review,Plan filed
+tab4,WEAVER HOMES,"Sandhills Real Estate Development, LLC",address,"Not on record (plan filed). Map searches the project name in Harnett County, NC",
+tab4,WEAVER HOMES,"Sandhills Real Estate Development, LLC",contact names (count/same),2 names,0 names
+tab4,SSC,Roberta Road Townhomes (2615 Roberta Rd),builder,SSC,SSC LLC (owner-builder; Stancil Services)
+tab4,SSC,Roberta Road Townhomes (2615 Roberta Rd),address,"Roberta Road Townhomes (2615 Roberta Rd), Cabarrus County, NC","2615 Roberta Rd, Concord, NC"
+tab4,SSC,Roberta Road Townhomes (2615 Roberta Rd),loan_check,UNCLEAR,Not run
+tab4,Four Corners of Charlotte,Hirva Rose,address,"Not on record (plan filed). Map searches the project name in Mecklenburg County, NC",no address on record (see source link)
+tab4,Four Corners of Charlotte,Hirva Rose,loan_check,CLEAR,Not run
+tab4,Four Corners of Charlotte,Hirva Rose,contact names (count/same),1 names,0 names
+tab4,Baker Residential,Parc At Bradley Farm,address,"613 CABLE CT, Wake County, NC",613 CABLE CT
+tab4,Baker Residential,Parc At Bradley Farm,loan_check,NO DATA,Clear
+tab4,Baker Residential,Parc At Bradley Farm,contact names (count/same),2 names,0 names
+tab4,Scott Lee Homes,Big Pine 2,address,"No street address on record; map pin from the county record (Johnston County, NC)","no street address on record; site at 35.59596, -78.48801"
+tab4,Marquis Homes / Snyder Hankins Custom Homes,Averette Reserve Subdivision,loan_check,NO DATA,Unclear
+tab4,DURHAM BUILDING CO LLC,Preston Avenue Subdivision,stage,Plat in review,Plan filed
+tab4,DURHAM BUILDING CO LLC,Preston Avenue Subdivision,stage_date (month),Apr 2026,Jan 2024
+tab4,DURHAM BUILDING CO LLC,Preston Avenue Subdivision,address,"Not on record (plan filed). Map searches Preston Ave, Durham, NC 27705",
+tab4,DURHAM BUILDING CO LLC,Preston Avenue Subdivision,loan_check,UNCLEAR,Clear
+tab4,DURHAM BUILDING CO LLC,Preston Avenue Subdivision,contact names (count/same),2 names,0 names
+tab4,PresPro Homes & Neighborhoods,Kasen Bluff,address,"487 KACYS WAY PL SE, Cabarrus County, NC",487 KACYS WAY PL SE
+tab4,PresPro Homes & Neighborhoods,Kasen Bluff,contact names (count/same),3 names,0 names
+tab4,City Choice Homes,Tanglewood Manor,stage,Plat in review,Plan filed
+tab4,City Choice Homes,Tanglewood Manor,stage_date (month),Jul 2026,Feb 2026
+tab4,City Choice Homes,Tanglewood Manor,address,"Not on record (plan filed). Map searches the project name in Harris County, TX",
+tab4,City Choice Homes,Tanglewood Manor,loan_check,not screened,No data
+tab4,City Choice Homes,Tanglewood Manor,rep,Mike,Ben
+tab4,City Choice Homes,Tanglewood Manor,contact names (count/same),3 names,0 names
+tab4,Kinger Development Group (Kinger Homes),Dan Hood Subdivision,builder,Kinger Development Group (Kinger Homes),Kinger Homes
+tab4,Kinger Development Group (Kinger Homes),Dan Hood Subdivision,loan_check,not screened,Clear
+tab4,Kinger Development Group (Kinger Homes),Dan Hood Subdivision,contact names (count/same),0 names,2 names
+tab4,Exeter Building Company,ROSEWOOD ESTATES,loan_check,not screened,Clear
+tab4,Northway Homes,Blacksmith Simple EC plan,address,"Not on record (plan filed). Map searches the project name in Mecklenburg County, NC",no address on record (see source link)
+tab4,Northway Homes,Blacksmith Simple EC plan,loan_check,not screened,Unclear
+tab4,Northway Homes,Blacksmith Simple EC plan,contact names (count/same),2 names,0 names
+tab4,Giddens Homes,Scofield Farms Phase 2,stage,Plan approved,Plat in review
+tab4,Giddens Homes,Scofield Farms Phase 2,stage_date (month),≈ Dec 2026 (est.),Oct 2026
+tab4,Giddens Homes,Scofield Farms Phase 2,address,"Not on record (plan filed). Map searches the project name in Williamson County, TX","near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626"
+tab4,NEW HOME INC LLC,Milton West,builder,New Home Inc,NEW HOME INC LLC
+tab4,NEW HOME INC LLC,Milton West,contact names (count/same),5 names,0 names
+tab4,TruForge Homes,Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),builder,TruForge Homes,TruForge Homes (Gaddis Bros Property Holdings)
+tab4,TruForge Homes,Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),address,"Olympia & Wright at Wilkinson (141 Wilkinson Ct SE), Cabarrus County, NC","141 Wilkinson Ct SE, Concord, NC"
+tab4,TruForge Homes,Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),loan_check,UNCLEAR,Not run
+tab4,Hopper Communities,Sam Newell PCO Concept Plan,address,"Not on record (plan filed). Map searches Sam Newell Rd, Matthews, NC 28105",
+tab4,Hopper Communities,Sam Newell PCO Concept Plan,loan_check,not screened,Unclear
+tab4,Hopper Communities,Sam Newell PCO Concept Plan,contact names (count/same),1 names,0 names
+tab4,Mangum Design-Build,800 STRADELLA RD RALEIGH 27614,address,"Not on record (plan filed). Map searches the project name in Wake County, NC","5901 TOWER GROVE DR, Wake County, NC"
+tab4,Mangum Design-Build,800 STRADELLA RD RALEIGH 27614,loan_check,not screened,Clear
+tab4,Gracepoint Homes,Kresston Sec 14,contact names (count/same),2 names,0 names
+tab4,Risewell Homes,The Canopies Sec 6,contact names (count/same),5 names,0 names
+tab4,Niblock Homes,Cordera,address,"244 COLTON PL NE, Cabarrus County, NC",244 COLTON PL NE
+tab4,Niblock Homes,Cordera,loan_check,not screened,Clear
+tab4,Niblock Homes,Cordera,contact names (count/same),5 names,0 names
+tab4,Arthur Rutenberg Homes franchise,Ferguson Farms Farmhouse Cluster - Future Lot 9,builder,Arthur Rutenberg Homes franchise,Arthur Rutenberg Homes franchise (Monterey Bay Construction)
+tab4,Arthur Rutenberg Homes franchise,Ferguson Farms Farmhouse Cluster - Future Lot 9,loan_check,UNCLEAR,Not run
+tab4,Arthur Rutenberg Homes franchise,Ferguson Farms Farmhouse Cluster - Future Lot 9,contact names (count/same),1 names,2 names
+tab4,Pinnacle Homes USA,Providence Road Subdivision,builder,Pinnacle Homes USA,PINNACLE HOMES USA LLC (owner is the builder)
+tab4,Pinnacle Homes USA,Providence Road Subdivision,stage_date (month),No date on record,
+tab4,Pinnacle Homes USA,Providence Road Subdivision,address,"Not on record (plan filed). Map searches the project name in Union County, NC",
+tab4,Pinnacle Homes USA,Providence Road Subdivision,loan_check,UNCLEAR,Not run
+tab4,Pinnacle Homes USA,Providence Road Subdivision,contact names (count/same),1 names,1 names
+tab4,Evans Coghill Homes,The Childers Subdivision,stage,Plan approved,Plat in review
+tab4,Evans Coghill Homes,The Childers Subdivision,stage_date (month),≈ Nov 2026 (est.),Jun 2026
+tab4,Evans Coghill Homes,The Childers Subdivision,address,"Not on record (plan filed). Map searches the project name in Mecklenburg County, NC","13419 HUNTERSVILLE-CONCORD RD, Mecklenburg County, NC"
+tab4,Evans Coghill Homes,The Childers Subdivision,contact names (count/same),0 names,2 names
+tab4,Partners in Building,Deer Run Estates,address,"No street address on record; map pin from the county record (Fort Bend County, TX)","3103 Bowser RD, Weston Lakes, TX 77441"
+tab4,Partners in Building,Deer Run Estates,contact names (count/same),5 names,0 names
+tab4,Marbella Homes LLC,Winzer Heights,builder,Marbella Homes LLC,Marbella Homes LLC (Nidal Abuata)
+tab4,Marbella Homes LLC,Winzer Heights,loan_check,UNCLEAR,Not run
+tab4,Marbella Homes LLC,Winzer Heights,contact names (count/same),0 names,2 names
+tab4,Family Building Company,Subdivision - Regulated SUB26-0062,address,"Not on record (plan filed). Map searches the project name in Orange County, NC",no address on record (see source link)
+tab4,TRIPLE A HOMES INC,Summit Terrace,builder,Triple A Homes,TRIPLE A HOMES INC
+tab4,TRIPLE A HOMES INC,Summit Terrace,address,"100 Southbury DR, Chatham County, NC",100 Southbury DR
+tab4,TRIPLE A HOMES INC,Summit Terrace,contact names (count/same),3 names,0 names
+tab4,Veer Homes,Aria Townes (Sardis Road),address,"Not on record (plan filed). Map searches the project name in Mecklenburg County, NC",no address on record (see source link)
+tab4,Adeo Homes,Braeswood Park Estate,builder,Adeo Homes,Adeo Homes LLC
+tab4,Copper Builders,The Grove At Gordon St/Ph01-04,stage,Building,Plat recorded
+tab4,Copper Builders,The Grove At Gordon St/Ph01-04,address,"512 101 GORDON ST, Durham County, NC",512 101 GORDON ST
+tab4,Copper Builders,The Grove At Gordon St/Ph01-04,lat/lon,"35.9950,-78.9100","35.9951,-78.9100"
+tab4,Copper Builders,The Grove At Gordon St/Ph01-04,rep,Ben,
+tab4,Copper Builders,The Grove At Gordon St/Ph01-04,contact names (count/same),1 names,0 names
+tab4,Ben Stout Construction,Sandhills Real Estate Development,stage,Plat in review,Plan filed
+tab4,Ben Stout Construction,Sandhills Real Estate Development,address,"Not on record (plan filed). Map searches the project name in Harnett County, NC",
+tab4,Ben Stout Construction,Sandhills Real Estate Development,loan_check,not screened,Clear
+tab4,Ben Stout Construction,Sandhills Real Estate Development,contact names (count/same),2 names,0 names
+tab4,JSJ Builders,Earp Farm East Subdivision ( Lots # 1 thru 13 ),address,"No street address on record; map pin from the county record (Johnston County, NC)","no street address on record; site at 35.65583, -78.30926"
+tab4,JSJ Builders,Earp Farm East Subdivision ( Lots # 1 thru 13 ),loan_check,not screened,Clear
+tab4,JSJ Builders,Earp Farm East Subdivision ( Lots # 1 thru 13 ),contact names (count/same),2 names,0 names
+tab4,DSLD Homes,Two Step Farm,lots,2,186
+tab4,DSLD Homes,Two Step Farm,stage_date (month),Mar 2025,Sep 2025
+tab4,DSLD Homes,Two Step Farm,lat/lon,"30.2613,-95.5958","30.2684,-95.6173"
+tab4,DSLD Homes,Two Step Farm,rep,Ben,
+tab4,DSLD Homes,Two Step Farm,contact names (count/same),2 names,0 names
+tab4,Stoneworks,Walthall Manors,stage,Plat in review,Plan filed
+tab4,Stoneworks,Walthall Manors,address,"Not on record (plan filed). Map searches the project name in Harris County, TX",
+tab4,Stoneworks,Walthall Manors,loan_check,not screened,No data
+tab4,Stoneworks,Walthall Manors,contact names (count/same),2 names,0 names
+tab4,JR Homes,McKee Road Subdivision,stage,Plan approved,Plan filed
+tab4,JR Homes,McKee Road Subdivision,stage_date (month),≈ Jul 2026 (est.),Feb 2026
+tab4,JR Homes,McKee Road Subdivision,address,"Not on record (plan filed). Map searches the project name in Mecklenburg County, NC",
+tab4,JR Homes,McKee Road Subdivision,loan_check,not screened,Unclear
+tab4,JR Homes,McKee Road Subdivision,contact names (count/same),2 names,0 names
+tab4,Riverway Homes,Thornton Oaks,(no ML row),key=S-48201-01201|Riverway Homes,
+tab4,Concept 8 Llc,DSLC - 1017 TRAILWOOD SUBDIVISION,address,"1017 Trailwood Dr, Raleigh, NC 27606",
+tab4,Concept 8 Llc,DSLC - 1017 TRAILWOOD SUBDIVISION,loan_check,not screened,Clear
+tab4,Concept 8 Llc,DSLC - 1017 TRAILWOOD SUBDIVISION,contact names (count/same),3 names,0 names
+tab4,DESIGNER CONSTRUCTION,GLENWOOD DRIVE SITE,address,"No street address on record; map pin from the county record (Mecklenburg County, NC)",
+tab4,DESIGNER CONSTRUCTION,GLENWOOD DRIVE SITE,loan_check,not screened,Clear
+tab4,DESIGNER CONSTRUCTION,GLENWOOD DRIVE SITE,contact names (count/same),1 names,0 names
+tab4,Level Up Contracting,82 Sumner Ave Townhomes,address,"82 Sumner Ave Townhomes, Cabarrus County, NC","82 Sumner Ave, Concord, NC"
+tab4,Level Up Contracting,82 Sumner Ave Townhomes,loan_check,not screened,Clear
+tab4,Level Up Contracting,82 Sumner Ave Townhomes,rep,Ben,Mike
+tab4,Sangster Investments,Church Street N Townhomes (unit 5),address,"Church Street N Townhomes (unit 5), Cabarrus County, NC",Church Street N Townhomes (unit 5)
+tab4,Sangster Investments,Church Street N Townhomes (unit 5),loan_check,not screened,Unclear
+tab4,Kinger Development Group (Kinger Homes),Dan Hood Subdivision,builder,Kinger Development Group (Kinger Homes),Kinger Homes
+tab4,Kinger Development Group (Kinger Homes),Dan Hood Subdivision,loan_check,not screened,Clear
+tab4,Kinger Development Group (Kinger Homes),Dan Hood Subdivision,rep,Ben,Mike
+tab4,Kinger Development Group (Kinger Homes),Dan Hood Subdivision,contact names (count/same),0 names,2 names
+tab4,Robuck Homes,Summerdale II,loan_check,not screened,Clear
+tab4,Skyline Home Builders,Cullen Living,builder,Skyline Home Builders,SKYLINE HOME BUILDERS LLC

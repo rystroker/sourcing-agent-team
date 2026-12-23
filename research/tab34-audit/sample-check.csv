@@ -1,0 +1,127 @@
+lead,tab,field,page_value,master_leads_value,result
+Rea Farms Construction,tab3,lead id / source id,—,L-000237 / pi:1650324,—
+Rea Farms Construction,tab3,builder,Rea Farms Construction,Rea Farms Construction,match
+Rea Farms Construction,tab3,project,Rea Farms Major Infrastructure,Rea Farms Major Infrastructure,match
+Rea Farms Construction,tab3,site_code,NL-29744DDF,NL-29744DDF,match
+Rea Farms Construction,tab3,market,Charlotte,Charlotte,match
+Rea Farms Construction,tab3,county,Mecklenburg,Mecklenburg,match
+Rea Farms Construction,tab3,lots,33,33,match
+Rea Farms Construction,tab3,stage,Plan in review,Plan filed (market_stage: Plan approved),match
+Rea Farms Construction,tab3,stage date,Oct 2026,2026-10-05,match
+Rea Farms Construction,tab3,address,(blank),no address on record (see source link),match (none on record)
+Rea Farms Construction,tab3,lat/lon,,"35.05027,-80.77896",MISMATCH
+Rea Farms Construction,tab3,loan check,NO ADDRESS,No data,MISMATCH
+Rea Farms Construction,tab3,loan check source/date,"Elementix, checked 2026-12-23",Gate run 2026-12-22,DIFFERENT SOURCE
+Rea Farms Construction,tab3,hubspot company id,63013546554,63013546554,match
+Rea Farms Construction,tab3,rep,(none),(none),match
+Rea Farms Construction,tab3,group / status,Priority Projects,In the Pool · Pool,different vocabulary
+Rea Farms Construction,tab3,web,no · web lookup: no website found,Web (2026-12-16): no site found; builder not confirmed (Claude),partial
+Rea Farms Construction,tab3,"contacts (names compared, not shown)",1 names,0 names; ML has none,MISMATCH
+NEW HOME INC LLC,tab3,lead id / source id,—,L-000870 / cl:S-37085-00039|NEW HOME INC LLC,—
+NEW HOME INC LLC,tab3,builder,New Home Inc,NEW HOME INC LLC,MISMATCH (display name)
+NEW HOME INC LLC,tab3,project,Milton West,Milton West,match
+NEW HOME INC LLC,tab3,site_code,S-37085-00039,S-37085-00039,match
+NEW HOME INC LLC,tab3,market,Raleigh,Raleigh,match
+NEW HOME INC LLC,tab3,county,Harnett,Harnett,match
+NEW HOME INC LLC,tab3,lots,24,24,match
+NEW HOME INC LLC,tab3,stage,Platted,Plat recorded (market_stage: Plat recorded),match
+NEW HOME INC LLC,tab3,stage date,Jul 2026,2026-07-16,match
+NEW HOME INC LLC,tab3,address,"108 KNOTTS LOOP LILLINGTON, NC 27546","108 KNOTTS LOOP LILLINGTON, NC 27546",match
+NEW HOME INC LLC,tab3,lat/lon,"35.38804,-78.82272","35.3880428,-78.82272",match
+NEW HOME INC LLC,tab3,loan check,CLEAR,Unclear,MISMATCH
+NEW HOME INC LLC,tab3,loan check source/date,"Elementix, checked 2026-12-17",Gate run 2026-12-23,DIFFERENT SOURCE
+NEW HOME INC LLC,tab3,hubspot company id,19238114686,19238114686,match
+NEW HOME INC LLC,tab3,rep,Ben,Ben,match
+NEW HOME INC LLC,tab3,group / status,Priority Projects,With Ben now · Rep (Ben),different vocabulary
+NEW HOME INC LLC,tab3,web,yes · known to us (HubSpot relationship),,partial
+NEW HOME INC LLC,tab3,"contacts (names compared, not shown)",5 names,0 names; ML has none,MISMATCH
+NEW HOME INC LLC,tab4,lead id / source id,—,L-000870 / cl:S-37085-00039|NEW HOME INC LLC,—
+NEW HOME INC LLC,tab4,builder,New Home Inc,NEW HOME INC LLC,MISMATCH (display name)
+NEW HOME INC LLC,tab4,project,Milton West,Milton West,match
+NEW HOME INC LLC,tab4,site_code,S-37085-00039,S-37085-00039,match
+NEW HOME INC LLC,tab4,market,Raleigh,Raleigh,match
+NEW HOME INC LLC,tab4,county,Harnett,Harnett,match
+NEW HOME INC LLC,tab4,lots,24,24,match
+NEW HOME INC LLC,tab4,stage,Platted,Plat recorded (market_stage: Plat recorded),match
+NEW HOME INC LLC,tab4,stage date,Jul 2026,2026-07-16,match
+NEW HOME INC LLC,tab4,address,"108 KNOTTS LOOP LILLINGTON, NC 27546","108 KNOTTS LOOP LILLINGTON, NC 27546",match
+NEW HOME INC LLC,tab4,lat/lon,"35.38804,-78.82272","35.3880428,-78.82272",match
+NEW HOME INC LLC,tab4,loan check,UNCLEAR,Unclear,match
+NEW HOME INC LLC,tab4,loan check source/date,Rough slot flag (rough-state.json),Gate run 2026-12-23,DIFFERENT SOURCE
+NEW HOME INC LLC,tab4,hubspot company id,19238114686,19238114686,match
+NEW HOME INC LLC,tab4,rep,Ben,Ben,match
+NEW HOME INC LLC,tab4,group / status,In the window,With Ben now · Rep (Ben),different vocabulary
+NEW HOME INC LLC,tab4,web,(not shown on tab 4),,n/a
+NEW HOME INC LLC,tab4,"contacts (names compared, not shown)",5 names,0 names; ML has none,MISMATCH
+Evans Coghill Homes,tab3,lead id / source id,—,L-000699 / pi:1676325,—
+Evans Coghill Homes,tab3,builder,Evans Coghill Homes,Evans Coghill Homes,match
+Evans Coghill Homes,tab3,project,The Childers Subdivision,The Childers Subdivision,match
+Evans Coghill Homes,tab3,site_code,NL-29529308,NL-29529308,match
+Evans Coghill Homes,tab3,market,Charlotte,Charlotte,match
+Evans Coghill Homes,tab3,county,Mecklenburg,Mecklenburg,match
+Evans Coghill Homes,tab3,lots,13,13,match
+Evans Coghill Homes,tab3,stage,Plan approved,Plat in review (market_stage: Plat in review),MISMATCH
+Evans Coghill Homes,tab3,stage date,≈ Nov 2026 (est.),2026-06-12,MISMATCH
+Evans Coghill Homes,tab3,address,(blank),"13419 HUNTERSVILLE-CONCORD RD, Mecklenburg County, NC",MISMATCH
+Evans Coghill Homes,tab3,lat/lon,,,both blank
+Evans Coghill Homes,tab3,loan check,CLEAR,Clear,match
+Evans Coghill Homes,tab3,loan check source/date,"Elementix, checked 2026-12-22",Call List 2026-12-11,DIFFERENT SOURCE
+Evans Coghill Homes,tab3,hubspot company id,,,match
+Evans Coghill Homes,tab3,rep,Ben,Ben,match
+Evans Coghill Homes,tab3,group / status,Priority Projects,With Ben now · Rep (Ben),different vocabulary
+Evans Coghill Homes,tab3,web,yes · web lookup,Web (2026-12-11): site https://www.keystonecustomhome.com/blog/keystone-custom-homes-expands-into-the-carolinas/; builds,partial
+Evans Coghill Homes,tab3,"contacts (names compared, not shown)",2 names,2 names; same names,match
+Evans Coghill Homes,tab4,lead id / source id,—,L-000699 / pi:1676325,—
+Evans Coghill Homes,tab4,builder,Evans Coghill Homes,Evans Coghill Homes,match
+Evans Coghill Homes,tab4,project,The Childers Subdivision,The Childers Subdivision,match
+Evans Coghill Homes,tab4,site_code,(no key on card),NL-29529308,MISMATCH
+Evans Coghill Homes,tab4,market,Charlotte,Charlotte,match
+Evans Coghill Homes,tab4,county,Mecklenburg,Mecklenburg,match
+Evans Coghill Homes,tab4,lots,13,13,match
+Evans Coghill Homes,tab4,stage,Plan approved,Plat in review (market_stage: Plat in review),MISMATCH
+Evans Coghill Homes,tab4,stage date,≈ Nov 2026 (est.),2026-06-12,MISMATCH
+Evans Coghill Homes,tab4,address,"Not on record (plan filed). Map searches the project name in Mecklenburg County, NC","13419 HUNTERSVILLE-CONCORD RD, Mecklenburg County, NC",MISMATCH
+Evans Coghill Homes,tab4,lat/lon,,,both blank
+Evans Coghill Homes,tab4,loan check,CLEAR,Clear,match
+Evans Coghill Homes,tab4,loan check source/date,Rough slot flag (rough-state.json),Call List 2026-12-11,DIFFERENT SOURCE
+Evans Coghill Homes,tab4,hubspot company id,,,match
+Evans Coghill Homes,tab4,rep,Ben,Ben,match
+Evans Coghill Homes,tab4,group / status,In the window,With Ben now · Rep (Ben),different vocabulary
+Evans Coghill Homes,tab4,web,(not shown on tab 4),Web (2026-12-11): site https://www.keystonecustomhome.com/blog/keystone-custom-homes-expands-into-the-carolinas/; builds,n/a
+Evans Coghill Homes,tab4,"contacts (names compared, not shown)",0 names,2 names; different names,MISMATCH
+DSLD Homes,tab4,lead id / source id,—,L-000334 / cl:S-48339-00092|DSLD Homes,—
+DSLD Homes,tab4,builder,DSLD Homes,DSLD Homes,match
+DSLD Homes,tab4,project,Two Step Farm,Two Step Farm,match
+DSLD Homes,tab4,site_code,S-48039-00094,S-48339-00092,MISMATCH (stale key on card)
+DSLD Homes,tab4,market,Houston,Houston,match
+DSLD Homes,tab4,county,Montgomery,Montgomery,match
+DSLD Homes,tab4,lots,2,186,MISMATCH
+DSLD Homes,tab4,stage,Platted,Plat recorded (market_stage: Building),match
+DSLD Homes,tab4,stage date,Mar 2025,2025-09-24,MISMATCH
+DSLD Homes,tab4,address,"10902 MULE ALLEY WAY, MONTGOMERY TX 77316","10902 MULE ALLEY WAY, MONTGOMERY TX 77316",match
+DSLD Homes,tab4,lat/lon,"30.26127,-95.5958","30.2683705,-95.6172537",MISMATCH
+DSLD Homes,tab4,loan check,not screened,Not run,match
+DSLD Homes,tab4,loan check source/date,Rough slot flag (rough-state.json), ,DIFFERENT SOURCE
+DSLD Homes,tab4,hubspot company id,18925512234,18925512234,match
+DSLD Homes,tab4,rep,Ben,(none),MISMATCH
+DSLD Homes,tab4,group / status,Probably too late,Held: 1 Timely · Timely · held,different vocabulary
+DSLD Homes,tab4,web,(not shown on tab 4),,n/a
+DSLD Homes,tab4,"contacts (names compared, not shown)",2 names,0 names; ML has none,MISMATCH
+City Choice Homes,tab4,lead id / source id,—,L-000764 / cl:P-48201-00141|City Choice Homes,—
+City Choice Homes,tab4,builder,City Choice Homes,City Choice Homes,match
+City Choice Homes,tab4,project,Tanglewood Manor,Tanglewood Manor,match
+City Choice Homes,tab4,site_code,P-48201-00141,P-48201-00141,match
+City Choice Homes,tab4,market,Houston,Houston,match
+City Choice Homes,tab4,county,Harris,Harris,match
+City Choice Homes,tab4,lots,55,55,match
+City Choice Homes,tab4,stage,Plat in review,Plan filed (market_stage: Plat in review),MISMATCH
+City Choice Homes,tab4,stage date,Jul 2026 (plat review),2026-02-06,MISMATCH
+City Choice Homes,tab4,address,"Not on record (plan filed). Map searches the project name in Harris County, TX",(blank),match (none on record)
+City Choice Homes,tab4,lat/lon,,,both blank
+City Choice Homes,tab4,loan check,not screened,No data,MISMATCH
+City Choice Homes,tab4,loan check source/date,Rough slot flag (rough-state.json),Gate run 2026-12-23,DIFFERENT SOURCE
+City Choice Homes,tab4,hubspot company id,36267256757,36267256757,match
+City Choice Homes,tab4,rep,Mike,Ben,MISMATCH
+City Choice Homes,tab4,group / status,In the window,With a rep before (Ben) · Rep before,different vocabulary
+City Choice Homes,tab4,web,(not shown on tab 4),,n/a
+City Choice Homes,tab4,"contacts (names compared, not shown)",3 names,0 names; ML has none,MISMATCH
