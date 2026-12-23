@@ -64,3 +64,5 @@ Update: 2026-12-22 ~06:35 ET data refresh (requested, not committed). Globals/X/
 Update: last run **2026-12-23** (Wednesday, unattended cloud run; previous 2026-12-22). WSTART 2026-10-26, CSTART 2026-12-14. Tails from 2026-12-18. Overdue Loop flags computed for the first time (yesterday's Rough + today's K pulls, scripts/loop.py).
 
 Update: 2026-12-23 ~14:50 ET data refresh (requested, not committed). Globals/X/C3/ARM-M/D and RWh/MWf in full, tails from 12-18 (weeks from 12-14), B1/B4/EM by LIMIT 1 footer; harvest script filtered transcript results by timestamp. CB1 still rejected.
+
+Update: 2026-12-23 ~15:45 ET data refresh (requested, not committed). Current queries re-run live, harvested by script from the own subagent jsonl; no data change since 14:51. CB1 still rejected.

@@ -63,3 +63,5 @@ Full SQL, one per metric, is in `reference/scoreboard-queries.md` (the contract)
 - 2026-12-22 refresh: harvest script matched SQL to file by rules and merged tails in one pass (58 queries, 3 batches of about 20, none failed besides CB1).
 
 - 2026-12-23: scoreboard-deals/submitted result is too big for the context (error message), but pull_queue --harvest still reads it. Calendar wins.json `day` must be ISO (the tool's formatted date is m/d/yy). Loop overdue: run loop.assign on loop-arm slots of the previous rough-state plus new K1/K2 rows.
+
+- 2026-12-23: with about 50 queries in one batch roughly 10 failed with "Unknown RPC service error"; retry in batches of 3 to 5. E2 with a `>=` date can also return the prior day (timezone): filter rows by date when merging. A row-level DEAL pull can come back as JSON records without the company id (ARM-D).
