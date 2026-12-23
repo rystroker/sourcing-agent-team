@@ -1127,7 +1127,7 @@ HX_CSS = (# Ryan, 2026-12-18: "show me which gate, and then group the specific i
           "#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
           "#sx-held table.hx-p th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line);position:static}"
           "#sx-held table.hx-p td{padding:4px 8px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-          "#sx-held .hx-pw{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}#sx-held .hx-pie{flex:none;width:96px;height:96px;border-radius:50%;border:1px solid var(--line)}#sx-held .hx-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 320px;min-width:0}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held table.hx-p td.hx-rf{white-space:normal;max-width:420px;font-size:12.5px}#sx-held table.hx-p .clr{color:var(--muted)}#sx-held tr.hx-r{cursor:pointer}#sx-held tr.hx-r:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}#sx-held tr.hx-r .cx{all:unset;cursor:pointer;color:var(--muted);display:inline-block;width:14px;transition:transform .15s}#sx-held tr.hx-r.open .cx{transform:rotate(90deg)}#sx-held tr.hx-sub>td{white-space:normal!important;max-width:none!important;overflow:visible!important;padding:6px 0 12px}#sx-held .hx-led{margin:6px 0 8px;font-size:13px;color:var(--muted)}#sx-held .sx-r{font-weight:600;margin-right:4px}#sx-held .sx-pass{color:var(--accent)}#sx-held .sx-held{color:var(--debt)}#sx-held .sx-flag,#sx-held .sx-unknown{color:var(--warn)}#sx-held .hx-led b{color:var(--fg)}")
+          "#sx-held .hx-pw{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}#sx-held .hx-pie{flex:none;width:96px;height:96px;border-radius:50%;border:1px solid var(--line)}#sx-held .hx-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 320px;min-width:0}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held table.hx-p td.hx-rf{white-space:normal;max-width:420px;font-size:12.5px}#sx-held table.hx-p .clr{color:var(--muted)}#sx-held tr.hx-r{cursor:pointer}#sx-held tr.hx-r:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}#sx-held tr.hx-r .cx{all:unset;cursor:pointer;color:var(--muted);display:inline-block;width:14px;transition:transform .15s}#sx-held tr.hx-r.open .cx{transform:rotate(90deg)}#sx-held tr.hx-sub>td{white-space:normal!important;max-width:none!important;overflow:visible!important;padding:6px 0 12px}#sx-held .hx-led{margin:6px 0 8px;font-size:13px;color:var(--muted)}#sx-held .sx-r{font-weight:600;margin-right:4px}#sx-held .sx-pass{color:var(--accent)}#sx-held .sx-held{color:var(--debt)}#sx-held .sx-flag,#sx-held .sx-unknown{color:var(--warn)}#sx-held .hx-led b{color:var(--fg)}#sx-held .pill.hx-nr{color:var(--warn);border-color:var(--warn)}")
 
 
 def held_table(date, live=None, leads=None):
@@ -1158,8 +1158,13 @@ def held_table(date, live=None, leads=None):
                                  "lots": y["lots"], "filed": y["filed"]} for y in extra], live or []) if extra else []
     ex = {id(y): len(tab) + k for k, y in enumerate(extra)}
     xi = {id(y): T[y["id"]] if y["id"] in T else ex[id(y)] for y in flat}
-    G = [[s["label"], x["label"], x.get("missing", ""), x.get("sources", []),
-          [[y["builder"], y["project"], y["market"], y["lots"], y["filed"], y["rep"], y["why"], y.get("research", ""), xi[id(y)], y.get("stage", "")] for y in x["rows"]]]
+    # Ryan, 2026-12-23: "run every Elementix and web search first": the pie and the pills show only who can fill what our
+    # searches did not find (fill); a search still owed is a check not run (g[5]), never a resolve; g[6] = searches that ran.
+    RAN = {"elementix": "Elementix", "web": "web"}
+    G = [[s["label"], x["label"], x.get("missing", ""), x.get("fill", x.get("sources", [])),
+          [[y["builder"], y["project"], y["market"], y["lots"], y["filed"], y["rep"], y["why"], y.get("research", ""), xi[id(y)], y.get("stage", ""),
+            1 if y.get("owed") else 0] for y in x["rows"]],
+          x.get("not_run", 0), [RAN[k] for k in x.get("sources", []) if k in RAN]]
          for s in res["sections"] for x in s["groups"]]
     L = res.get("ledger") or {}
     nh = sum((L.get("not_held") or {}).values()) + L.get("passed", 0) + L.get("not_held_with_rep", 0)
@@ -1168,7 +1173,7 @@ def held_table(date, live=None, leads=None):
     led = (f'<p class="hx-led" id="hx-led">Project Ledger, as of {e(LV.stamp(date)[0])}: <b>{L.get("projects", 0)}</b> projects = '
            f'<b>{L.get("held", 0)}</b> held + <b>{nh}</b> not held. Held = <b>{L.get("shown", 0)}</b> here + <b>{L.get("held_with_rep", 0)}</b> with a rep '
            f'(now or before; left out). {"Matches the ledger." if ok else "<b>Does not match the ledger: tell the trunk.</b>"}</p>') if L else ""
-    SL = res.get("source_labels") or HG.SOURCES
+    SL = res.get("fill_labels") or HG.FILL
     # Ryan, 2026-12-23: "The Held at Gate tab should replace this section with a pie chart, showing the count of leads with
     # those issues" and "Instead of 'who can find it' swap to 'Specific Data Missing that can allow the Lead to pass the gate'".
     # The pie's legend keeps the filter: each label is a button (All, then one per kind of missing data).
@@ -1185,7 +1190,7 @@ def held_table(date, live=None, leads=None):
           for s in res["sections"]}
     return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, by gate" hidden><div class="gtool"><h2 title="Every project pushed back at a gate: one block per gate, in the order the gates run, with the specific issues it holds leads on, what would clear each and the specific data missing that can allow the lead to pass the gate. Projects that passed every gate, and projects allocated to a rep (now or before, on the ledger), are left out. Fix a whole issue, never one builder.">Held at a gate</h2>'
             '<span class="cnt" id="hx-n"></span><div class="hx-pw"><div class="hx-pie" id="hx-pie" role="img"></div><div class="hx-who" role="group" aria-label="Specific data missing that can allow the lead to pass the gate"><span class="hx-lbl">Specific data missing that can allow the lead to pass the gate:</span>' + chips + '</div></div>'
-            '<span class="hint">The pie shows how many held leads each kind of missing data could let pass (a lead can need more than one, so slices can overlap). Click a label to show only those issues; click an issue to see its leads.</span></div>'
+            '<span class="hint">We run every Elementix and web search first. The pie counts only what those searches did not find, by who can fill it; a lead whose search has not run yet is on the Processing to-do, not in the pie. Click a label to show only those issues; click an issue to see its leads.</span></div>'
             + led + '<div class="hx-gates" id="hx-b"></div></section>'
             '<script>(()=>{const G=' + json.dumps(G, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
             + ';const X=(window.SXX||[]).concat(' + json.dumps(X, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
@@ -1201,8 +1206,8 @@ def held_table(date, live=None, leads=None):
             '+(po?`<tr class="sub hx-sub"><td colspan="${x.u?9:10}" data-xd="${r[8]}"></td></tr>`:"")}).join("")}</tbody></table></div>`}'
             'function issue(x){const g=x.g,o=open.has(x.i);return `<div class="hx-is"><div class="hx-row"><button type="button" class="hx-it" data-i="${x.i}" aria-expanded="${o}"><span class="hx-c" aria-hidden="true">▸</span><span>${E(g[1])}</span></button>'
             '<span class="hx-n" title="${x.r.length} ${pl(x.r.length)}">${x.r.length}</span><div class="clr"><span class="hx-k">What would clear it</span>${E(g[2]||"Nothing: outside the buy box")}</div>'
-            '<div class="hx-w"><span class="hx-k">Specific data missing that can allow the lead to pass the gate</span>${g[3].length?g[3].map(k=>`<span class="pill hs-new">${E(SL[k]||k)}</span>`).join(""):\'<span class="clr">No one: it stays held</span>\'}</div></div>${o?leads(x):""}</div>`}'
-            'function gate(k,xs,tot){xs.sort((a,c)=>c.r.length-a.r.length||a.g[1].localeCompare(c.g[1]));const d=xs.filter(x=>x.g[3].length),f=xs.filter(x=>!x.g[3].length);'
+            '<div class="hx-w"><span class="hx-k">Specific data missing that can allow the lead to pass the gate</span>${g[6].length?`<span class="clr">${E(g[6].join(" and "))} searched: did not clear it</span> `:""}${g[3].length?g[3].map(k=>`<span class="pill hs-new">${E(SL[k]||k)}</span>`).join(""):(g[5]?"":\'<span class="clr">No one: it stays held</span>\')}${x.r.some(r=>r[10])?` <span class="pill hx-nr">${x.r.filter(r=>r[10]).length} not searched yet: on the Processing to-do</span>`:""}</div></div>${o?leads(x):""}</div>`}'
+            'function gate(k,xs,tot){xs.sort((a,c)=>c.r.length-a.r.length||a.g[1].localeCompare(c.g[1]));const d=xs.filter(x=>x.g[3].length||x.g[5]),f=xs.filter(x=>!x.g[3].length&&!x.g[5]);'
             'const gn=sum(xs),fn=sum(f),pc=tot?gn*100/tot:0,ps=pc>0&&pc<1?"under 1%":Math.round(pc)+"%",m=GM[k]||[k,"",99],sh=SHUT.has(k),fo=FIN.has(k);'
             'return `<section class="hx-gb" aria-label="${E(m[0])}"><button type="button" class="hx-gh" data-g="${E(k)}" aria-expanded="${!sh}"><span class="hx-c" aria-hidden="true">▸</span>'
             '<span class="hx-gt"><b>${E(m[0])}</b><span class="hx-q">${E(m[1])}</span></span><span class="hx-gn"><b>${gn}</b> ${pl(gn)} held here · ${ps} of ${src?"these":"held"}</span>'
@@ -1210,7 +1215,7 @@ def held_table(date, live=None, leads=None):
             '${sh?"":`<div class="hx-body"><div class="hx-row hx-hd" aria-hidden="true"><span>Issue</span><span>Leads</span><span>What would clear it</span><span>Specific data missing that can allow the lead to pass the gate</span></div>${d.map(issue).join("")}'
             '${fn?`<div class="hx-fin"><button type="button" class="hx-ft" data-f="${E(k)}" aria-expanded="${fo}"><span class="hx-c" aria-hidden="true">▸</span> No data can qualify these (outside the buy box) · ${fn} ${pl(fn)}</button>${fo?f.map(issue).join(""):""}</div>`:""}</div>`}</section>`}'
             'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g),u:new Set(g[4].map(y=>y[6])).size===1})).filter(x=>x.r.length);'
-            'const sn={"":0};V.filter(x=>x.g[3].length).forEach(x=>{sn[""]+=x.r.length;x.g[3].forEach(k=>sn[k]=(sn[k]||0)+x.r.length)});'
+            'const sn={"":0};V.filter(x=>x.g[3].length).forEach(x=>{const m=x.r.filter(r=>!r[10]).length;sn[""]+=m;x.g[3].forEach(k=>sn[k]=(sn[k]||0)+m)});'
             'document.querySelectorAll("#sx-held [data-sn]").forEach(s=>s.textContent=sn[s.dataset.sn]||0);'
             'const PK=Object.keys(SL),PT=PK.reduce((a,k)=>a+(sn[k]||0),0),pe=document.getElementById("hx-pie");if(pe){let a=0;const st=PK.map((k,i)=>{const v=sn[k]||0,f=PT?v*360/PT:0,c=PC[i%PC.length],r=`${c} ${a.toFixed(1)}deg ${(a+f).toFixed(1)}deg`;a+=f;return r});'
             'pe.style.background=PT?`conic-gradient(${st.join(",")})`:"var(--line)";pe.setAttribute("aria-label",PK.map(k=>`${SL[k]}: ${sn[k]||0}`).join("; "))}'

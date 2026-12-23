@@ -41,7 +41,30 @@ HOW = {"loan screen": "Elementix loan check, four checks, loans from 3 months be
        "site-owner check": "Elementix parcel owner; merge with verify_queue.py --merge",
        "contact check": "HubSpot pull (pull_queue.py), then leads.py and gates.py",
        "contact lookup": "paid Elementix lookup, only for rows in unlock-queue.csv",
-       "HubSpot read-back": "load_approved.py --date <date> --merge (reads company, contact and Lead back); a missing record is created at Ryan's release"}
+       "HubSpot read-back": "load_approved.py --date <date> --merge (reads company, contact and Lead back); a missing record is created at Ryan's release",
+       "held search (Elementix)": "held_research_queue.py --date <date> writes the batch; work it read only per reference/held-research-brief.md; then held_research_merge.py --date <date> and gates.py",
+       "held search (web)": "held_research_queue.py --date <date> writes the batch; search the builder per reference/held-research-brief.md; then held_research_merge.py --date <date> and gates.py"}
+OWNER.update({"held search (Elementix)": f"{ACCOUNTABLE} (Elementix search on a held lead)", "held search (web)": f"{ACCOUNTABLE} (web search on a held lead)"})
+SEARCH = {"elementix": "held search (Elementix)", "web": "held search (web)"}
+
+
+def held_searches(date, root=ROOT):
+    """{gate id: [check names]} for held leads whose Elementix or web search has not run (Ryan, 2026-12-23: "run every Elementix
+    and web search first"; held_groups.owed). Counted only while rules fixes.processing_step is on (the Processing step works
+    them); {} otherwise, and for a test root."""
+    if root != ROOT:
+        return {}
+    try:
+        P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
+        if not ((P.get("fixes") or {}).get("processing_step") or {}).get("on"):
+            return {}
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import held_groups as HG
+        H = HG.load(date) or {}
+    except Exception:
+        return {}
+    return {y["id"]: [SEARCH[k] for k in y.get("owed") or [] if k in SEARCH]
+            for sct in H.get("sections", []) for g in sct["groups"] for y in g["rows"] if any(k in SEARCH for k in y.get("owed") or [])}
 norm = lambda s: re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
@@ -97,6 +120,17 @@ def count(date, root=ROOT, run=None, now=None):
         elif st == "waiting":
             out["waiting"][det] += 1
         elif st == "unrun":
+            for u in un:
+                out["unrun_by_check"][u] += 1
+            out["unrun"].append({"id": r.get("id", ""), "builder": r.get("builder", ""), "project": r.get("project", ""),
+                                 "checks": un, "owner": "; ".join(sorted({OWNER.get(u, "") for u in un}))})
+    hs = held_searches(date, root)   # a held lead whose search has not run is a check not run, not a hold (Job 1)
+    for r in rows:
+        un = hs.get(r.get("id", ""))
+        if un and classify(r)[0] == "held":
+            out["states"]["held"] -= 1
+            out["states"]["unrun"] += 1
+            out["held"][classify(r)[1]] -= 1
             for u in un:
                 out["unrun_by_check"][u] += 1
             out["unrun"].append({"id": r.get("id", ""), "builder": r.get("builder", ""), "project": r.get("project", ""),
