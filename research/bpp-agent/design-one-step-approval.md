@@ -375,14 +375,18 @@ to a query.
 | 4 | SLA approval → Pool. **Ryan, 2026-12-23: "b"**: the target stays the next refresh; the alert fires at 24 hours, not 2 | §10, §5 |
 | 5 | Cutover. **Ryan, 2026-12-23: "b"**: switch right away once built and rehearsed on a worktree; no shadow run | §11 |
 | 6 | Pool supply alert. **Ryan, 2026-12-23: "b for now"**: no alert; count kept in the Job 1 report; on the Later list | §13 |
-| 7 | Auto-approve rule written, off by default, with its follow-up plan (turned on later only by Ryan) | §14 |
-| 8 | One daily approval digest at 8:00 AM ET with 4 facts per lead | §16, §17 |
-| 9 | Approve = deal to a rep (allocation rule proposes the rep; Ryan can switch). Re-approves CLAUDE.md Allocation, D-102, the Pool door (D-048 / D-053) and D-028's "yes" | §18 |
-| 10 | Reject with one reason replaces Hold; reasons feed Job 2 | §19 |
-| 11 | Approval scorecard by weekly cohort after 2 weeks | §20 |
+| 7 | Auto-approve: **not now, on the Later list** (Ryan: "approve all", sheet 7-12) | §14 |
+| 8 | **The 4 facts on the existing Ready list, best first; no digest or push** ("approve all") | §16, §17 |
+| 9 | **Approve = deal to a rep: owning rep first, else the rep with more open slots; shown before the tap; Ryan can switch** ("approve all"; D-NEW-dealonapprove) | §18 |
+| 10 | **Reject replaces Hold, reason optional** ("approve all"; D-NEW-rejectreason) | §19 |
+| 11 | Approval scorecard: **report only, no alert** ("approve all") | §20 |
 
 Wording only, no re-approval: D-096, D-053's "Release" word, D-066 (routine renamed). In scope already: §7 one writer,
 §8 idempotency key, §12 order, §15 days-to-sheet (audit and reporting).
+
+| 12 | Company-match auto-link **only above 0.85 AND with an identity match**, from day 1; else Ryan's pick from the top 3; weekly wrong-link check ("approve all"; D-NEW-companymatch) | §3 |
+
+**All 12 decided (2026-12-23).** Ryan approved the fix plan the same day ("approve all", including the GO).
 
 ## Later (not in this build)
 
@@ -391,4 +395,5 @@ Wording only, no re-approval: D-096, D-053's "Release" word, D-066 (routine rena
 | Undo after HubSpot records exist (records kept, lead back to ready, re-approval reuses them) | Ryan, 2026-12-23: "Decision 3 is a complicated decision - I don't need this functionality right now" |
 | Pool supply alert (§13) | Ryan, 2026-12-23 (decision 6): "b for now" |
 | Shadow run before cutover | Ryan, 2026-12-23 (decision 5): "b", switch right away |
-| Auto-approve turned on (§14) | written off by default; only with Ryan's yes after its follow-up plan |
+| Auto-approve (§14) | not written now (Ryan, "approve all" on recommendation 7); revisit with the approval scorecard |
+| 8:00 AM digest and push (§16) | recommendation 8: the 4 facts go on the existing Ready list instead |
