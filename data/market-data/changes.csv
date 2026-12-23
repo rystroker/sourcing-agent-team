@@ -9206,3 +9206,15 @@ recorded_at,date,market_id,field,old,new,by,cause
 2026-12-23T14:41:35Z,2026-12-23,jax_dec23:248565921:ici-homes,note,"Jacksonville research (Keenan, 2026-12-23): SilverLeaf (Hutson) · stage on the sheet: land bought (new) · size: large regional (large regional) · No mortgages since 2024 — self-funded · FLAG: ICI Homes large regional per instructions (same group as Jax Construction Holdings at EverRange). · 3 permit groups","lead stage: Plan approved; dated by SJRWMD ERP permit 99446-159 (2026-08-17); Jacksonville research (Keenan, 2026-12-23): SilverLeaf (Hutson) · stage on the sheet: land bought (new) · size: large regional (large regional) · No mortgages since 2024 — self-funded · FLAG: ICI Homes large regional per instructions (same group as Jax Construction Holdings at EverRange). · 3 permit groups",market_data.py,table rebuilt
 2026-12-23T14:41:35Z,2026-12-23,jax_dec23:248565921:ici-homes,type,Lead (filing),Project (plan filed),market_data.py,table rebuilt
 2026-12-23T14:41:35Z,2026-12-23,jax_dec23:248565921:ici-homes,plan_approved_source,,SJRWMD ERP permit 99446-159: decision Approval 2026-08-17,market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16403481,stage_on_source,Plan filed,"Lots planned or platted, no homes started",market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16403481,note,,lead stage: Plans in review; dated by McKinney case 26-0084R (2026-07-13);,market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16403481,type,Lead (filing),Project (plan filed),market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16403481,plan_filed_source,,"McKinney planning and zoning case 26-0084R: filed 2026-07-13, not yet approved",market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16403474,stage_on_source,Plan filed,"Lots planned or platted, no homes started",market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16403474,note,,lead stage: Plans in review; dated by McKinney case 26-0093R (2026-07-20);,market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16403474,type,Lead (filing),Project (plan filed),market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16403474,plan_filed_source,,"McKinney planning and zoning case 26-0093R: filed 2026-07-20, not yet approved",market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16402363,stage_on_source,Plan filed,"Lots planned or platted, no homes started",market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16402363,note,,lead stage: Plans in review; dated by McKinney case 26-0107R (2026-08-17);,market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16402363,type,Lead (filing),Project (plan filed),market_data.py,table rebuilt
+2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16402363,plan_filed_source,,"McKinney planning and zoning case 26-0107R: filed 2026-08-17, not yet approved",market_data.py,table rebuilt
