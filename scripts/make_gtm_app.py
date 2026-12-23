@@ -234,7 +234,7 @@ const tlBand=v=>v==null?4:v>=0&&v<=TLW?0:v<0&&v>=-TLW?1:v>TLW?2:3;
 /* Ryan, 2026-12-18: "the signal radar should only have one row per lead. remove the second rows that show the detail":
    the stage-and-Timely line (2026-12-17) moves from its own row to this cell's hover */
 function tlHtml(r){const t=r.tl||[null,"",""],v=t[0],b=tlBand(v),tip=[t[2],r.tl_line].filter(Boolean).join(" · ");
-return `<span class="tg-tlv tg-tl${b}" tabindex="0" role="img" aria-label="${e((v==null?"No date":(v>=0?v+" days to the financing need":(-v)+" days past the financing need"))+" ("+t[1]+"). "+tip)}" title="${e(tip)}">${v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v)}</span>`}
+return `<span class="tg-tlv tg-tl${b}" tabindex="0" role="img" aria-label="${e((v==null?(t[3]||"No date"):(v>=0?v+" days to the financing need":(-v)+" days past the financing need"))+" ("+t[1]+"). "+tip)}" title="${e(tip)}">${v==null?(t[3]?`<small style="display:inline-block;white-space:normal;line-height:1.15;font-size:11.5px">${e(t[3])}</small>`:"—"):(v>0?"+":v<0?"−":"")+Math.abs(v)}</span>`}
 /* Ryan, 2026-12-14: "split the Project Type from the Timeline, and make it a label with a color": Construction (plat, blue) or
    Development (plan, purple), the call sheets' plat / plan colors. Ryan, 2026-12-15 (comment: "change the color of these labels
    to two different shades of grey"; "A"): Construction dark grey with white text, Development light grey with dark text */
@@ -358,8 +358,10 @@ def timeline(r, date, timing=None):
     if not t:
         loan = "Construction" if lab.lower().startswith("plat") else "Development"
         return [None, loan, f"No filing date on record ({lab or 'filing not on record'})"]
-    if not t.get("need_on"):
-        return [None, t["kind"], t["basis"]]
+    if not t.get("need_on"):   # no financing estimate by rule; the cell shows the dated fact the gate has (Garman Ponder,
+        # 2026-12-23: "Lots bought 11-24", not a blank), never an invented date
+        short = f'{t["label"]} {t["date"][5:10]}' if t.get("label") and (t.get("date") or "")[:10].count("-") == 2 else ""
+        return [None, t["kind"], t["basis"], short]
     days = (_dt.date.fromisoformat(t["need_on"]) - _dt.date.fromisoformat(date)).days
     return [days, t["kind"], t["basis"]]
 
