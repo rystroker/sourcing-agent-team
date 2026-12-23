@@ -1401,5 +1401,45 @@
   "excludes_project": [
    "Already built"
   ]
+ },
+ "fixes": {
+  "job1_scores": {
+   "on": true,
+   "hand_fix_paths": [
+    "runs/",
+    "data/publish-ledger.csv",
+    "data/verify/",
+    "data/events/",
+    "data/sheet-",
+    "data/signal-explorer/",
+    "data/registry/"
+   ],
+   "hand_fix_exclude": [
+    "decisions-in-force.json",
+    "/dryruns/"
+   ],
+   "run_commit_patterns": [
+    "^Data refresh",
+    "^Daily run",
+    "^Pick release",
+    "^Radar release",
+    "^Release \\d",
+    "^Release intents",
+    "^Format publish",
+    "^Merge",
+    "^Sunday prep"
+   ],
+   "baseline": "research/bpp-agent/job1-baseline-2026-12-23.json",
+   "targets": {
+    "checks_not_run": 0,
+    "pool_share": 1.0,
+    "hand_fixes_day": 0,
+    "hold_weekdays": 5,
+    "by": "2027-01-15"
+   }
+  },
+  "processing_step": {
+   "on": false
+  }
  }
 }

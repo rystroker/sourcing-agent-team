@@ -51,3 +51,19 @@ Fix 8 waits on Matt, Keenan and Trevor.
 | 8 | a planted load on a Saturday starts the chain and is gated by morning |
 | 9 | a branch with a planted crash (the D-088 `_F` bug) is HOLD at the desk |
 | 10 | the trace's totals reconcile; the hand-fix count for 12-22 is 5 |
+
+## How fixes ship (Ryan, 2026-12-23: "add all 6 to the plan"; GTM Strategist's conditions)
+
+| # | Rule | How |
+|---|---|---|
+| 1 | Every fix ships behind an on/off switch | `rules/prioritization.json` `fixes.<name>.on`, changed only through `scripts/rules_log.py --add` (logged with Ryan's words). Off = the code path is skipped, so turning one off takes a minute |
+| 2 | One fix goes live per day | a fix merges with its switch off; it is turned on the next weekday morning only after the Job 1 scores from the previous refreshes are checked (no score worse than the day before) |
+| 3 | Fix 1 runs count-only first | for its first day, the gate run reads every project row but only reports how many of the 134 would pass each gate (`research/bpp-agent/fix1-count-<date>.md`); no lead reaches the Ready list until Ryan has seen the count |
+| 4 | Baseline before any fix | `scripts/process_audit.py --date 2026-12-23 --score` saved as `research/bpp-agent/job1-baseline-2026-12-23.json` |
+| 5 | Fix 1's new in-window leads go first on the Ready list | leads newly gated by fix 1 that pass and sit in their call window (7 today) sort ahead of the rest, then best first (urgency score) |
+| 6 | Weekly note to Ryan, Fridays | the 3 Job 1 scores, trend vs the baseline, and what shipped that week (the Strategist writes it from `job1-score.json`) |
+| 7 | Success = targets with a date | checks not run 0; passed-every-gate leads in the Pool 100% (baseline 50%); hand fixes 0 (7 since 12-15). Each held for 5 consecutive weekdays by **2027-01-15**. Review date in `data/decisions.csv` |
+| 8 | Reps are not disrupted | Approve = deal to a rep (fix 2) respects the 40-slot Rough (D-102), the Loop / Control split-test arms and the engaged-owner rules. Anything a fix would move off a rep's Rough is listed for Ryan first, never moved silently |
+| 9 | The Strategist's morning note leads with the Job 1 scores | and with any fix switch that is turned off |
+
+Sign-off: the GTM Strategist owns the plan (conditions 7 to 9).
