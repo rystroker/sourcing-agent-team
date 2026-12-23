@@ -24,6 +24,10 @@ to run; fire it in this check and say so in the report.
   = alert ("the coverage count did not run" or "is behind the gate run"). Then read `runs/<today>/coverage.json`: any
   `alert` line, or any `ladder.push` row, is an alert to Ryan with the lead, the check and its owner; `ladder.amber` rows
   go in the report.
+- Uploads (Ryan, 2026-12-23: "any time Keenan uploads new leads, thats the beginning of the entire process"):
+  `python3 -I scripts/load_watch.py --date <today>`. An upload line marked `OVERDUE` (not through the gates 2 hours after
+  it landed; the first table build of 2026-12-18 is not an upload) = alert, naming the upload date, the count not through
+  and the hours since it landed; who fixes it: the BPP agent (load mode in the next Data refresh, or fire it now).
 - `loan_requests` (kind release) and `pick_releases`: alert on `requested` 30+ minutes or `blocked` today.
 - `git log origin/main -1 --format=%ci` vs the newest `data/publish-ledger.csv` row's commit: main has non-run commits
   newer than the last publish = "merged, not live yet" (name the commits; the next Data refresh publishes them).

@@ -1810,6 +1810,77 @@ def gtm_page(date):
             + decisions_section(date) + funnel_section(date) + intel_section(date) + rough_log_section(date) + rules_timeline_section() + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
 
 
+# Ryan, 2026-12-23: "why don't you add a tab that guides him how to best add leads?", "In fact, make it \"Step 0\"";
+# "any time Keenan uploads new leads, thats the beginning of the entire process". Wording: User Experience Lead review
+# 2026-12-23 (research/bpp-agent/plan-step0-load-trigger.md). The counts come from runs/<d>/load-watch.json, written by
+# scripts/load_watch.py --write (the one writer); this page only reads it.
+STEP0_CSS = """
+#s0 .s0-rule{font:600 17px var(--k-f-body);margin:0 0 4px}#s0 .s0-sub{color:var(--k-text-2);margin:0 0 4px}
+#s0 td.n,#s0 th.n{text-align:right;font-variant-numeric:tabular-nums}#s0 ol{margin:6px 0 0 18px;padding:0}#s0 ol li{margin:0 0 4px}
+#s0 .s0-alarm{margin:0 0 12px}#s0 code{font:500 13px var(--k-f-mono,monospace)}
+"""
+S0_COLS = [("Uploaded", ""), ("Added", "n"), ("Held at a gate", "n"), ("Waiting on data", "n"), ("Needs contact or HubSpot", "n"),
+           ("Ready for your approval", "n"), ("In the Pool", "n"), ("Not through the gates", "n"), ("Status", "")]
+S0_LINES = {"Held at a gate": ["Held at a gate", "Outside the buy box", "Already worked or not a fit"],
+            "Waiting on data": ["Waiting on data", "Waiting on a check"],
+            "Needs contact or HubSpot": ["Waiting on a contact", "Approved, waiting on HubSpot"],
+            "Ready for your approval": ["Ready for your approval"], "In the Pool": ["In the Allocation Pool", "Allocated to a rep"],
+            "Not through the gates": ["Not through the gates yet"]}
+S0_TEMPLATE = [("builder", "required", "The company on the filing. No builder named: held until a deed names one"),
+               ("project", "required", "The lead's name everywhere"),
+               ("county, metro", "required", "Market and loan check"),
+               ("stage, type", "required", "Plan filed, plan approved, plat in review or plat recorded"),
+               ("plan_filed_on / plan_approved_on / plat_recorded_on (or signal_date)", "required", "No date: the lead can't be timed"),
+               ("source", "required", "Permit or record number: every fact names its source"),
+               ("lots", "strongly wanted", "5+ lots is the buy box; blank is held"),
+               ("address, or lat and lon", "strongly wanted", "No location: held, and no loan check"),
+               ("site_code or parcel_apn", "when you have it", "Matches the lead to the county record"),
+               ("builder_entity", "when you have it", "The LLC on the filing; helps the loan check"),
+               ("contact_1_name, contact_1_phones, contact_1_emails", "when you have it", "Skips a paid contact lookup")]
+S0_AVOID = [("A row with no builder", "it is held until a deed names the buyer"),
+            ("A filing with no date", "it can't be timed, so it never reaches a call window"),
+            ("Rows already building homes", "projects already building are not prioritized"),
+            ("Editing an old row for a new phase", "add a new row, so the history stays clean")]
+
+
+def step0_page(date):
+    e = lambda v: html.escape(str(v if v is not None else ""))
+    p = os.path.join(ROOT, "runs", date, "load-watch.json")
+    W = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {"loads": [], "built_at": ""}
+    rows, fix, alarms = [], [], []
+    for L in sorted(W.get("loads") or [], key=lambda x: x["load"], reverse=True):
+        ln = L.get("lines") or {}
+        cnt = {k: sum(ln.get(x, 0) for x in v) for k, v in S0_LINES.items()}
+        bulk = L["records"] > 1000   # the 2026-12-18 first build of the table, not an upload of new leads
+        st = ('<span class="k-chip" data-tone="ok">Through the gates</span>' if not L.get("pending") else
+              '<span class="k-chip" data-tone="bad">Not through the gates after 2 hours</span>' if L.get("overdue") and not bulk else
+              '<span class="k-chip" data-tone="warn">In progress</span>' if not bulk else
+              '<span class="k-chip">First build of the table: gated as fixes land</span>')
+        rows.append(f'<tr><td>{e(L["load"])}{" (first build)" if bulk else ""}</td><td class="n">{L["records"]:,}</td>'
+                    + "".join(f'<td class="n">{cnt[k]:,}</td>' for k, _ in S0_COLS[2:-1]) + f"<td>{st}</td></tr>")
+        if L.get("pending") and L.get("overdue") and not bulk:
+            alarms.append(f'{L["pending"]} leads from {e(L["load"])} not through the gates after 2 hours')
+        if not bulk:
+            fix += [(L["load"], r["reason"], r["records"]) for r in (L.get("reasons") or []) if r["reason"].startswith("no builder")]
+    alarm = "".join(f'<p class="s0-alarm"><span class="k-chip" data-tone="bad">{a}</span></p>' for a in alarms)
+    asof = W.get("built_at", "")
+    table = ('<div class="k-tw"><table class="k-table"><thead><tr>' + "".join(f'<th class="{c}">{e(h)}</th>' for h, c in S0_COLS) + "</tr></thead><tbody>"
+             + ("".join(rows) or f'<tr><td colspan="{len(S0_COLS)}">No uploads in the last 14 days.</td></tr>') + "</tbody></table></div>")
+    fixes = ("".join(f"<li>{e(d)}: {n} {'lead' if n == 1 else 'leads'} with {e(r)}. Add the builder in your workbook and upload again.</li>" for d, r, n in fix))
+    tmpl = "".join(f"<tr><td><code>{e(c)}</code></td><td>{e(n)}</td><td>{e(w)}</td></tr>" for c, n, w in S0_TEMPLATE)
+    avoid = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in S0_AVOID)
+    return (f"<style>{STEP0_CSS}</style>\n<div id=\"s0\">"
+            '<header class="mhead"><div class="mh-l"><h1>Step 0 · Add leads</h1><p>Where every lead starts: Keenan uploads, the gates run.</p></div></header>\n'
+            f'<section class="card"><p class="s0-rule">Every upload goes through the gates. Approval is Ryan\u2019s.</p>'
+            f'<p class="s0-sub">From Mon 12-28 an upload starts the run by itself at the next Data refresh (within 2 hours on weekdays). Until then it goes through the gates at the next morning run.</p></section>\n'
+            f'<section class="card" id="s0-uploads"><h2>Your uploads</h2>{alarm}<p class="note">As of {e(asof or "not built")}. Each row is one upload; the counts add up to Added.</p>{table}'
+            + (f'<h3>Fix in your workbook</h3><ul>{fixes}</ul>' if fixes else "") + "</section>\n"
+            '<section class="card"><h2>What you do</h2><ol><li>Add one row per project in your workbook.</li>'
+            '<li>Tell Claude \u201cupload these leads\u201d.</li><li>Check <b>Your uploads</b> above.</li></ol></section>\n'
+            f'<section class="card"><h2>Columns</h2><p class="note">Your workbook\u2019s own headers.</p><div class="k-tw"><table class="k-table"><thead><tr><th>Column</th><th>Needed</th><th>Why</th></tr></thead><tbody>{tmpl}</tbody></table></div></section>\n'
+            f'<section class="card"><h2>Avoid</h2><div class="k-tw"><table class="k-table"><thead><tr><th>Avoid</th><th>Because</th></tr></thead><tbody>{avoid}</tbody></table></div></section></div>')
+
+
 GTM_BTN_CSS = """
 .appbar .gtmbtn{display:inline-flex;align-items:center;align-self:stretch;min-height:56px;padding:0 14px;border-radius:0;background:#E4E7EC;color:#111317;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent}
 .appbar .gtmbtn:hover{background:#D5D9E0}.appbar .gtmbtn[aria-current=page]{border-bottom-color:#111317}
@@ -1822,10 +1893,11 @@ GTM_BTN_CSS = """
 @media(min-width:701px) and (max-width:1240px){.appbar{flex-wrap:nowrap}.appbar nav{flex:1 1 auto;overflow-x:auto;scrollbar-width:none}.appbar nav::-webkit-scrollbar{display:none}.appbar nav a{flex:0 0 auto}}
 .appbar nav a[data-m=radar] .sn,.appbar nav a[data-m=explorer] .sn{background:#FFFFFF}
 /* Ryan, 2026-12-07: the GTM-only tabs share one fill, so every such tab is GTM-only. Light grey since 2026-12-15 (Ryan: "for the my private app, change those yellows to light grey"; yellow now means a win) */
-.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{background:#E4E7EC;color:#111317;border-radius:0;margin:0;align-self:stretch;display:inline-flex;align-items:center;padding:0 14px;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent}
-.appbar nav a[data-m=radar]:hover,.appbar nav a[data-m=explorer]:hover{background:#D5D9E0}
-.appbar nav a[data-m=radar][aria-current=page],.appbar nav a[data-m=explorer][aria-current=page]{border-bottom-color:#111317;color:#111317!important;background:#E4E7EC!important}
-.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{color:#111317!important}
+.appbar nav a[data-m=step0],.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{background:#E4E7EC;color:#111317;border-radius:0;margin:0;align-self:stretch;display:inline-flex;align-items:center;padding:0 14px;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent}
+.appbar nav a[data-m=step0]:hover,.appbar nav a[data-m=radar]:hover,.appbar nav a[data-m=explorer]:hover{background:#D5D9E0}
+.appbar nav a[data-m=step0][aria-current=page],.appbar nav a[data-m=radar][aria-current=page],.appbar nav a[data-m=explorer][aria-current=page]{border-bottom-color:#111317;color:#111317!important;background:#E4E7EC!important}
+.appbar nav a[data-m=step0],.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{color:#111317!important}
+.appbar nav a[data-m=step0] .sn{background:#FFFFFF}.appbar nav a[data-m=step0]+a[data-m=explorer]{box-shadow:inset 1px 0 0 #C9CED8}
 @media(max-width:700px){.appbar .gtmbtn{order:2}.appbar nav{overflow-x:auto;flex-wrap:nowrap}.appbar nav a{flex:0 0 auto}}
 """
 
@@ -1841,7 +1913,7 @@ def build(date, out_dir=None):
     _prt = (json.load(open(_prt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(_prt) else ""
     mods_def = [(m, l, s.replace(_ECK, 'let ECKA={};(async()=>{try{const c=window.claude;const db=null;').replace('PRT=/*PRT*/""', "PRT=" + json.dumps(_prt)) if m == "allocation" else s)
                 for m, l, s in mods_def]
-    mods_def += [("radar", "Signal Radar", signal_radar_page(date)), ("explorer", "Signal Explorer", radar_page(date)), ("gtm", "GTM Strategist", gtm_page(date))]
+    mods_def += [("step0", "Add Leads", step0_page(date)), ("radar", "Signal Radar", signal_radar_page(date)), ("explorer", "Signal Explorer", radar_page(date)), ("gtm", "GTM Strategist", gtm_page(date))]
     links, css, mods, js = [A.UI.FONTS], [A.kit_css(), A.SHELL_CSS, A.NAV_CSS, GTM_BTN_CSS], [], []
     logo = None
     for mid, label, s in mods_def:
@@ -1852,9 +1924,10 @@ def build(date, out_dir=None):
     order = ["explorer", "radar", "allocation", "call-sheets", "scoreboard"]  # funnel order, left to right (Ryan, 2026-12-11)
     # Ryan, 2026-12-14: "Hide the Flow tab, put a link to it in the header of the signal radar tab": Flow keeps its page
     # (#flow), reached from the Signal Radar header, not the tab bar
-    hidden = {"gtm", "flow"}
+    hidden = {"gtm", "flow", "step0"}   # step0 is linked first, by hand (above)
     labels = {m: l for m, l, _ in mods_def}
-    nav = "".join(A.nav_link(m, labels[m]) for m in order if m in labels) + "".join(A.nav_link(m, l) for m, l, _ in mods_def if m not in order and m not in hidden)
+    s0 = '<a href="#step0" data-m="step0" class="stg"><span class="sn">0</span><span class="sl">Add Leads<small>New Uploads</small></span></a>'   # Ryan: "make it \"Step 0\""
+    nav = s0 + "".join(A.nav_link(m, labels[m]) for m in order if m in labels) + "".join(A.nav_link(m, l) for m, l, _ in mods_def if m not in order and m not in hidden)
     boot = ('{show(location.hash.slice(1)||"explorer");scrollTo(0,0)}\n'   # Ryan, 2026-12-17: open on the Signal Explorer
             'addEventListener("hashchange",()=>requestAnimationFrame(()=>scrollTo(0,0)));')  # a tab id can match an element id (the Radar's #radar)
     page = ("<meta charset=\"utf-8\">\n<title>GTM Strategist</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n" + "\n".join(links) +
@@ -1866,7 +1939,7 @@ def build(date, out_dir=None):
             '<a class="gtmbtn stg" href="#gtm" data-m="gtm"><span class="sl">GTM Strategist<small>RevOps</small></span></a></header>\n' + "\n".join(mods) +
             "\n<script>\n" + A.UI.KIT_JS + "\n" + A.HEALTH_JS.replace("__HEALTH__", A._health(run)) + "\n" +
             A.SHELL_JS.replace("__IDS__", json.dumps(ids)).replace("try{localStorage.setItem(\"app-module\",id)}catch(_){}", "") +
-            "\n" + A.BAND_JS + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
+            "\n" + A.BAND_JS.replace("const B={", 'const B={"step0":"New Uploads",', 1) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(out_dir or os.path.join(run, "launch"), "gtm-app.html")
     open(out, "w", encoding="utf-8").write(page)
     return out

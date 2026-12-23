@@ -573,6 +573,10 @@
   {
    "id": "D-115",
    "line": "The naming gate on ranked projects (Projects & land and consolidated rows) reads the builder entity, the lot-deed buyer and the plat owner, as on lead-tab leads (D-058 path) (D-115)"
+  },
+  {
+   "id": "D-NEW-step0",
+   "line": "Every Keenan upload starts the whole machine: the Data refresh runs the load chain when an upload landed after the day's sheet folder (scripts/load_watch.py --due; switch fixes.load_trigger, on 2026-12-28); the Step 0 tab (Add Leads) shows each upload's receipt; the health check alerts at 2 h. Fix 1 (every project row gated) goes live 2026-12-25 without waiting for Ryan to see the count (condition 3 waived for this work); one switch per weekday after the scores check (condition 2 kept, GTM Strategist) (D-NEW-step0)"
   }
  ]
 }

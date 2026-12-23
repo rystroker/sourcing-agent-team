@@ -1,0 +1,126 @@
+{
+ "date": "2026-12-23",
+ "built_at": "2026-12-23T19:02:07Z",
+ "alert_hours": 2,
+ "loads": [
+  {
+   "load": "2026-12-18",
+   "landed_at": "2026-12-18T17:31:31Z",
+   "records": 8325,
+   "reached": 8187,
+   "pending": 138,
+   "overdue": true,
+   "lines": {
+    "In the Allocation Pool": 9,
+    "Allocated to a rep": 12,
+    "Approved, waiting on HubSpot": 4,
+    "Ready for your approval": 8,
+    "Waiting on a check": 2,
+    "Waiting on data": 13,
+    "Waiting on a contact": 9,
+    "Held at a gate": 896,
+    "Outside the buy box": 7003,
+    "Already worked or not a fit": 231,
+    "Not through the gates yet": 138
+   },
+   "reasons": [
+    {
+     "reason": "outside lot band",
+     "records": 4064
+    },
+    {
+     "reason": "stage not a fit",
+     "records": 2597
+    },
+    {
+     "reason": "homes mostly permitted",
+     "records": 339
+    },
+    {
+     "reason": "timely: call window: not in a window",
+     "records": 143
+    },
+    {
+     "reason": "not read by the gate run yet",
+     "records": 138
+    },
+    {
+     "reason": "timely: call window: infill (infill: no filing in its window)",
+     "records": 117
+    },
+    {
+     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
+     "records": 69
+    }
+   ]
+  },
+  {
+   "load": "2026-12-20",
+   "landed_at": "2026-12-20T18:15:58Z",
+   "records": 36,
+   "reached": 36,
+   "pending": 0,
+   "overdue": false,
+   "lines": {
+    "Allocated to a rep": 2,
+    "Ready for your approval": 5,
+    "Waiting on data": 1,
+    "Waiting on a contact": 2,
+    "Held at a gate": 26
+   },
+   "reasons": [
+    {
+     "reason": "timely: call window: not in a window",
+     "records": 6
+    },
+    {
+     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
+     "records": 4
+    },
+    {
+     "reason": "timely: already building (not prioritized)",
+     "records": 4
+    },
+    {
+     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
+     "records": 2
+    },
+    {
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "records": 2
+    },
+    {
+     "reason": "timely: plat 35 months old, nothing started",
+     "records": 1
+    },
+    {
+     "reason": "project: 3 lots (buy box 5+)",
+     "records": 1
+    }
+   ]
+  },
+  {
+   "load": "2026-12-23",
+   "landed_at": "2026-12-23T14:35:04Z",
+   "records": 33,
+   "reached": 0,
+   "pending": 33,
+   "overdue": true,
+   "lines": {
+    "Not through the gates yet": 33
+   },
+   "reasons": [
+    {
+     "reason": "not read by the gate run yet",
+     "records": 25
+    },
+    {
+     "reason": "no builder named",
+     "records": 8
+    }
+   ]
+  }
+ ],
+ "pending_loads": 2,
+ "overdue": true
+}

@@ -827,6 +827,9 @@ def run(date, write=True):
     src_ = contact_sources(date)
     res += pl_results(date, APR, src_)   # all 318 Projects & land rows (Ryan, 2026-12-16, "A")
     res += ranked_results(date, APR, src_)   # one door: ranked projects through the same gates (no diffs: no "today" path for them)
+    import gate_every_project as GEP   # fix 1 (rules fixes.gate_every_project, mode "live"): every other qualifying project row
+    if GEP.is_live():
+        res += GEP.live_rows(date, res, APR, src_)
     apply_allocation(res, date)
     import datetime as _dt   # the one "as of" stamp: funnel.qualified carries it onto the ledger (detail.as_of, D-067)
     built = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
