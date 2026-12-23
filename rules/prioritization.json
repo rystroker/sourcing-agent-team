@@ -1446,6 +1446,10 @@
   },
   "master_leads_foundation": {
    "on": false
+  },
+  "gate_every_project": {
+   "on": false,
+   "mode": "count_only"
   }
  }
 }
