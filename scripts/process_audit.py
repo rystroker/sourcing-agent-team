@@ -309,6 +309,8 @@ def self_test():
                   ("a dry run is not", not is_hand_fix("Alert ladder", ["runs/2026-12-22/dryruns/x/input.csv"], C)),
                   ("the release run's own commit is not", not is_hand_fix("Release 9:45pm ET: 8 to Allocation", ["runs/2026-12-22/a.csv"], C)),
                   ("a thread's 'Release re-checks' commit is", is_hand_fix("Release re-checks a loan result", ["data/verify/facts.csv", "runs/x/y.csv"], C))]
+        MR = metrics_rows({"computed_at": "t", "checks_not_run": 2, "pool_share": 0.38, "gate_rows_by_state": {"pool": 9}}, "2026-12-23", "abc")
+        cases += [("daily metrics: one row per metric, stamped with the rules", any(r["metric"] == "leads_pool" and r["value"] == 9 for r in MR) and all(r["rules"] == "abc" for r in MR))]
         ok = True
         for name, good in cases:
             print(("PASS " if good else "FAIL ") + name)
@@ -362,12 +364,40 @@ def score(date, root=ROOT):
     out = {"date": date, "computed_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "checks_not_run": J["checks_not_run"], "passed_every_gate": J["passed_every_gate"], "in_pool": J["in_pool"],
            "pool_share": J["pool_share"], "approved_past_24h_no_reason": past24, "hand_fixes": len(hf), "hand_fix_commits": hf,
-           "never_gated": T["records_by_state"].get("never_gated", 0), "switches": switches, "targets": cfg.get("targets", {})}
+           "never_gated": T["records_by_state"].get("never_gated", 0), "gate_rows_by_state": T["gate_rows_by_state"],
+           "switches": switches, "targets": cfg.get("targets", {})}
     share = f"{round(100 * J['pool_share'])}%" if J["pool_share"] is not None else "n/a"
     out["line"] = (f"JOB 1 {date}: checks not run {J['checks_not_run']} (target 0) · in the Pool {J['in_pool']} of {J['passed_every_gate']} "
                    f"passed ({share}; target 100%) · hand fixes {len(hf)} (target 0) · approved past 24 h {past24}"
                    + ("" if all(switches.values()) else " · switched off: " + ", ".join(k for k, v in switches.items() if not v)))
     return out
+
+
+METRIC_COLS = ["date", "metric", "value", "rules", "computed_at"]
+
+
+def metrics_rows(S, date, rules):
+    """Pure. One row per metric for the day, as computed that day (Ryan, 2026-12-23: "keep in mind that the GTM Strategist
+    may need certain histories of metrics")."""
+    keys = ("checks_not_run", "passed_every_gate", "in_pool", "pool_share", "hand_fixes", "approved_past_24h_no_reason", "never_gated")
+    out = [{"date": date, "metric": k, "value": "" if S.get(k) is None else S[k], "rules": rules, "computed_at": S["computed_at"]} for k in keys]
+    out += [{"date": date, "metric": f"leads_{k}", "value": v, "rules": rules, "computed_at": S["computed_at"]}
+            for k, v in sorted((S.get("gate_rows_by_state") or {}).items())]
+    return out
+
+
+def record_metrics(S, date, root=ROOT):
+    """data/metrics/daily.csv: earlier days are never touched; a re-run the same day replaces only that day's rows."""
+    import hashlib
+    p = os.path.join(root, "data", "metrics", "daily.csv")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    rules = hashlib.sha256(open(os.path.join(root, "rules", "prioritization.json"), "rb").read()).hexdigest()[:12]
+    old = [r for r in csv.DictReader(open(p, encoding="utf-8"))] if os.path.exists(p) else []
+    keep = [r for r in old if r["date"] != date]
+    new = metrics_rows(S, date, rules)
+    with open(p, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, METRIC_COLS, lineterminator="\n"); w.writeheader(); w.writerows(keep + new)
+    return len(new)
 
 
 def main():
@@ -388,6 +418,10 @@ def main():
             return 0
         S = score(a.date)
         json.dump(S, open(os.path.join(ROOT, "runs", a.date, "job1-score.json"), "w", encoding="utf-8"), indent=1)
+        import master_leads as ML
+        if ML.foundation_on():
+            n = record_metrics(S, a.date)
+            print(f"  daily metrics: {n} values stored for {a.date} -> data/metrics/daily.csv")
         if a.baseline:
             json.dump(S, open(os.path.join(a.out, f"job1-baseline-{a.date}.json"), "w", encoding="utf-8"), indent=1)
         print(S["line"])

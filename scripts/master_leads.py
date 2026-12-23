@@ -28,6 +28,31 @@ COLS = ["lead_id", "source", "source_id", "market_id", "builder", "builder_id", 
         "contact_2_name", "contact_2_title", "contact_2_phones", "contact_2_emails"]
 CONTACT_COLS = COLS[-8:]   # Keenan's contacts for the lead, from its Market Data record (Ryan, 2026-12-18: kept in the repo)
 CHANGE_COLS = ["recorded_at", "date", "lead_id", "field", "old", "new", "by", "cause"]
+# Master Leads foundation (Ryan, 2026-12-23: "C but start right now"; research/bpp-agent/master-leads-columns.md). Behind
+# rules fixes.master_leads_foundation: while it is off the table, its schema and its change log are exactly as before.
+FOUNDATION_COLS = ["timing_step", "timing_step_on", "timing_basis", "need_on", "kind", "flags", "hubspot_contact_id",
+                   "contact_quality", "homes_permitted", "homes_sold", "loan_record_id"]
+FOUNDATION_CHANGE_COLS = ["writer", "rules"]
+LOAN_COLS = ["loan_record_id", "subject", "checked_on", "source", "result", "kind", "still_open", "lots_financed", "lender",
+             "confidence", "note"]
+
+
+def foundation_on(root=None):
+    try:
+        R_ = json.load(open(os.path.join(root or ROOT, "rules", "prioritization.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return bool(((R_.get("fixes") or {}).get("master_leads_foundation") or {}).get("on"))
+
+
+def active_cols(on=None):
+    return COLS + FOUNDATION_COLS if (foundation_on() if on is None else on) else COLS
+
+
+def owners(schema=None):
+    """{column: its one writer} from schemas/master_leads.schema.json (the column-ownership map)."""
+    S = schema or json.load(open(SCHEMA, encoding="utf-8"))
+    return {c["name"]: c.get("owner", "") for c in S["columns"]}
 # the ledger's gates in the order the engine runs them; names as on the Lead gates page, no numbers
 GATES = [("entity_named", "Company named"), ("address", "Address"), ("timely", "Timely"), ("homebuilder", "Homebuilder"),
          ("project", "Project"), ("not_financed", "Not financed"), ("theirs", "Owns the land"),
@@ -420,20 +445,97 @@ def build(date, ids=None, route=None, home=None):
         for k in CONTACT_COLS:
             r[k] = m.get(k, "")
     meta["market_columns_from"] = route
+    if foundation_on():
+        fill_foundation(rows, G, M, loan_records(date))
     return rows, meta
+
+
+def _first(sid, G):
+    for i in (sid or "").split("; "):
+        if i in G:
+            return G[i]
+    return None
+
+
+CONTACT_WORD = {"a HubSpot contact": "HubSpot contact", "a phone on file": "phone on file (Keenan's tab)",
+                "a deliverable email on file": "email on file (Keenan's tab)", "found by the paid lookup (Elementix)": "paid lookup found one"}
+
+
+def fill_foundation(rows, G, M, records):
+    """The foundation columns, copied from their one writer's output (never computed here): the gate run's timing record
+    and flags (gates.py), the contact check's result, Keenan's Market Data facts, the latest loan-check record."""
+    latest = {}
+    for r in records:
+        if r["subject"] not in latest or (r["checked_on"], r["loan_record_id"]) > (latest[r["subject"]]["checked_on"], latest[r["subject"]]["loan_record_id"]):
+            latest[r["subject"]] = r
+    for r in rows:
+        g = _first(r.get("source_id", ""), G) or {}
+        t = g.get("timing") or {}
+        r["timing_step"], r["timing_step_on"] = t.get("label", ""), t.get("date", "")
+        r["timing_basis"] = ("est." if "est" in (t.get("label") or "").lower() else "recorded") if t.get("date") else ""
+        r["need_on"], r["kind"] = t.get("need_on", ""), t.get("kind", "")
+        G_ = g.get("gates") or {}
+        r["flags"] = " | ".join(f"{k}: {(v.get('why') or '')[:80]}" for k, v in G_.items()
+                                if v.get("result") == "flag" or str(v.get("why", "")).startswith("FLAG"))
+        cw = ((G_.get("contact_on_file") or {}).get("why") or "")
+        r["contact_quality"] = CONTACT_WORD.get(cw, "none on file" if cw.startswith("none on file") else ("every email flagged" if cw == "every email flagged" else ""))
+        r["hubspot_contact_id"] = ""   # written by the release (processing) read-back once it records contact ids per Lead
+        m = M.get(r.get("market_id", "")) or {}
+        r["homes_permitted"], r["homes_sold"] = m.get("homes_permitted", ""), m.get("homes_sold", "")
+        keys = [i for i in (r.get("source_id") or "").split("; ") if i]
+        if r.get("site_code"):
+            keys.append(f"{r['site_code']}|{r.get('builder', '')}")
+        hit = [latest[k] for k in keys if k in latest]
+        r["loan_record_id"] = max(hit, key=lambda x: (x["checked_on"], x["loan_record_id"]))["loan_record_id"] if hit else ""
+
+
+def loan_records(date, root=None):
+    """Every loan check on record up to date, one row per check (append-only table data/master-leads/loan-checks.csv):
+    Radar leads from runs/*/lead-loan-checks-*.csv, board rows from runs/*/decisions-loan.csv (a row carried from an
+    earlier day is the same check, dated the first day it appears). D-032 use (c): kept to learn loan timing."""
+    import hashlib
+    root = root or ROOT
+    seen, out = set(), []
+    def add(subject, d, src, result, kind="", still="", lots="", lender="", conf="", note=""):
+        body = "|".join([subject, result, kind, still, lots, lender, note[:200]])
+        rid = "LC-" + hashlib.sha1(body.encode()).hexdigest()[:10]
+        if rid in seen:
+            return
+        seen.add(rid)
+        out.append({"loan_record_id": rid, "subject": subject, "checked_on": d, "source": src, "result": result, "kind": kind,
+                    "still_open": still, "lots_financed": lots, "lender": lender, "confidence": conf, "note": note[:200]})
+    files = sorted(glob.glob(os.path.join(root, "runs", "*", "lead-loan-checks-*.csv")) + glob.glob(os.path.join(root, "runs", "*", "decisions-loan.csv")),
+                   key=lambda f: (f.split(os.sep)[-2], f))
+    for f in files:
+        d = f.split(os.sep)[-2]
+        if d > date:
+            continue
+        rel = os.path.relpath(f, root)
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            if os.path.basename(f) == "decisions-loan.csv":
+                if r.get("key"):
+                    add(r["key"], d, rel, (r.get("status_code") or r.get("decision") or "").strip(), (r.get("loan_kind") or "").strip(),
+                        (r.get("still_open") or "").strip(), (r.get("lots_financed") or "").strip(), "", (r.get("confidence") or "").strip(),
+                        (r.get("reason") or "").strip())
+            elif r.get("id"):
+                add(r["id"], (r.get("checked_on") or d)[:10], rel, (r.get("result") or "").strip(), lender=(r.get("lender") or "").strip(),
+                    note=(r.get("note") or "").strip())
+    return out
 
 
 CAUSES = ("source changed", "table rebuilt", "column added")
 
 
-def diff(old, new, date, now, cols=None, key="lead_id", by="master_leads.py", label="lead", cause=""):
+def diff(old, new, date, now, cols=None, key="lead_id", by="master_leads.py", label="lead", cause="", owner=None, rules=""):
     """Change rows between two tables (lists of dicts keyed by `key`). cause says why the rows differ: the source changed,
     or the table was rebuilt from the same source by changed code or rules. A column new to the table is one row
     ("column added"), not one per record."""
     cols = cols or COLS
     O, N = {r[key]: r for r in old}, {r[key]: r for r in new}
     out = []
-    mk = lambda i, f, a, b, c=None: {"recorded_at": now, "date": date, key: i, "field": f, "old": a, "new": b, "by": by, "cause": cause if c is None else c}
+    mk = lambda i, f, a, b, c=None: dict({"recorded_at": now, "date": date, key: i, "field": f, "old": a, "new": b, "by": by,
+                                          "cause": cause if c is None else c},
+                                         **({"writer": owner.get(f, by), "rules": rules} if owner is not None else {}))
     fresh = [f for f in cols[1:] if old and f not in old[0]]
     for f in fresh:
         out.append(mk("*", f, "", f"(column added; filled on {sum(1 for r in new if r.get(f))} of {len(new)})", "column added"))
@@ -502,7 +604,21 @@ def write(rows, meta, home=HOME, now=None):
     if old and "source_id" not in old[0] and reg:   # the table before leads had their own id: its lead_id was the source id
         old = [dict(r, source_id=r["lead_id"], source=r.get("sources", ""), lead_id=reg.get(r["lead_id"].split("; ")[0], r["lead_id"])) for r in old]
     meta["source_stamp"] = "|".join(str(meta.get(k, "")) for k in ("ledger_as_of", "rules_hash", "market_built_at"))
-    ch = diff(old, rows, meta["date"], now, cause=cause_of(home, meta["source_stamp"]))
+    on = foundation_on()
+    cols = active_cols(on)
+    ch = diff(old, rows, meta["date"], now, cols=cols, cause=cause_of(home, meta["source_stamp"]),
+              owner=owners() if on else None, rules=meta.get("rules_hash", ""))
+    if on:   # the loan-check table only grows: a check, once recorded, is never edited or removed
+        lp_ = os.path.join(home, "loan-checks.csv")
+        have = {r["loan_record_id"] for r in _read(lp_)}
+        fresh = [r for r in loan_records(meta["date"]) if r["loan_record_id"] not in have]
+        newf = not os.path.exists(lp_)
+        with open(lp_, "a", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, LOAN_COLS, lineterminator="\n")
+            if newf:
+                w.writeheader()
+            w.writerows(fresh)
+        meta["loan_checks_added"] = len(fresh)
     if reg is not None:   # the registry only grows: an id, once given, stays with its source ids
         had = load_ids(home)
         first = {r["source_id"]: r["first_seen"] for r in _read(os.path.join(home, "ids.csv"))}
@@ -512,10 +628,10 @@ def write(rows, meta, home=HOME, now=None):
             for s, i in sorted({**reg, **had}.items(), key=lambda kv: (kv[1], kv[0])):
                 w.writerow([i, s, first.get(s, meta["date"])])
     with open(lp, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, COLS, lineterminator="\n", extrasaction="ignore")
+        w = csv.DictWriter(f, cols, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
-    append_changes(cp, CHANGE_COLS, ch)
+    append_changes(cp, CHANGE_COLS + (FOUNDATION_CHANGE_COLS if on else []), ch)
     json.dump(dict(meta, built_at=now, changes=len(ch)), open(os.path.join(home, "meta.json"), "w", encoding="utf-8"), indent=1)
     return len(ch)
 
@@ -539,7 +655,9 @@ def check(date, home=HOME):
     bad += schema_problems(stored)
     if len(stored) + meta["merged_same_site"] != meta["ledger_leads"]:
         bad.append(f"leads.csv has {len(stored)} leads + {meta['merged_same_site']} folded, the Project Ledger {meta['ledger_leads']}")
-    n = len([c for c in diff(stored, rows, date, "")])
+    n = len([c for c in diff(stored, rows, date, "", cols=active_cols())])
+    if foundation_on():
+        bad += ownership_problems(home)
     if n:
         bad.append(f"leads.csv is behind the files it is built from: {n} differences (run master_leads.py --date {date})")
     return bad
@@ -548,15 +666,51 @@ def check(date, home=HOME):
 SCHEMA = os.path.join(ROOT, "schemas", "master_leads.schema.json")
 
 
+def ownership_problems(home=HOME, schema=None):
+    """The column-ownership map (Ryan, 2026-12-23: "add all 6 to the design"): every column has one writer, every change
+    row that names a writer names that column's owner, and the change log and loan-check table only grow (compared with
+    the committed copies)."""
+    import subprocess
+    O, bad = owners(schema), []
+    for r in _read(os.path.join(home, "changes.csv")):
+        w, f = (r.get("writer") or "").strip(), r.get("field", "")
+        if w and f in O and w != O[f]:
+            bad.append(f"changes.csv: {f} written by {w!r}, its owner is {O[f]!r}")
+            break
+    for name in ("changes.csv", "loan-checks.csv"):
+        p = os.path.join(home, name)
+        rel = os.path.relpath(p, ROOT)
+        old = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True, text=True)
+        if old.returncode == 0 and os.path.exists(p):
+            cur = open(p, encoding="utf-8").read()
+            o = old.stdout
+            # a header that gained columns is allowed (rows below it unchanged); otherwise the old file must be a prefix
+            ob, cb = o.split("\n", 1)[1] if "\n" in o else "", cur.split("\n", 1)[1] if "\n" in cur else ""
+            if not cur.startswith(o) and not cb.startswith(_strip_cols(ob, o, cur)):
+                bad.append(f"{name}: a committed row was changed or removed (append-only)")
+    return bad
+
+
+def _strip_cols(old_body, old, cur):
+    """The committed rows as they read once new columns were appended to the header (blank values added at the end)."""
+    oh, ch = old.split("\n", 1)[0].split(","), cur.split("\n", 1)[0].split(",")
+    extra = len(ch) - len(oh)
+    if extra <= 0 or ch[:len(oh)] != oh:
+        return old_body
+    return "".join(l + "," * extra + "\n" for l in old_body.splitlines())
+
+
 def schema_problems(rows, schema=None):
     """Problems against schemas/master_leads.schema.json: a column the schema lacks or the table lacks, a value off a
     column's list, a date or number that is not one."""
     S = schema or json.load(open(SCHEMA, encoding="utf-8"))
-    names = [c["name"] for c in S["columns"]]
+    on = foundation_on()
+    cols_ = [c for c in S["columns"] if on or not c.get("foundation")]
+    names, want = [c["name"] for c in cols_], active_cols(on)
     bad = []
-    if names != COLS:
-        bad.append("schema columns differ from the table's: " + ", ".join(sorted(set(names) ^ set(COLS)) or ["order"]))
-    for c in S["columns"]:
+    if names != want:
+        bad.append("schema columns differ from the table's: " + ", ".join(sorted(set(names) ^ set(want)) or ["order"]))
+    for c in cols_:
         vals = [r.get(c["name"], "") for r in rows if r.get(c["name"], "") != ""]
         if not c.get("owner"):
             bad.append(f"{c['name']}: no owner")
