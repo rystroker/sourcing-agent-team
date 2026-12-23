@@ -1,7 +1,7 @@
-# How to add leads (draft tab for Keenan; BPP, 2026-12-23)
+# Step 0: Add leads (draft app tab for Keenan; BPP, 2026-12-23)
 
 Ryan, 2026-12-23: "any time Keenan uploads new leads, thats the beginning of the entire process"; "why don't you add a
-tab that guides him how to best add leads?" Draft content for that tab. Wording: User Experience Lead review. Columns:
+tab that guides him how to best add leads?"; "In fact, make it \"Step 0\"". Tab name: **Step 0: Add leads**, first in the app, before the Lead gates. Draft content for that tab. Wording: User Experience Lead review. Columns:
 Matt, Keenan and Trevor sign off (they own the load, D-083, D-094). Nothing here is live yet.
 
 ## The one rule
@@ -35,7 +35,7 @@ the same day. You never need to tell anyone.
 
 Any tab name works: the system reads every row, not a list of tabs (fix 1).
 
-## The load receipt (what you see after each upload)
+## The load receipt (live on the tab: Keenan's last upload)
 
 | Line | Example (12-23 load) |
 |---|---|
