@@ -111,3 +111,19 @@ Readers: tab 3 = Allocation (`allocation.html`); tab 4 = Call Sheets (`make_laun
 
 None of Ryan's (structure only), with one exception: dropping `status` once tabs 3 and 4 read Master Leads changes a
 column Ryan may read. That is flagged for the build.
+
+## Approved design additions (Ryan, 2026-12-23: "add all 6 to the design"; "keep in mind that the GTM Strategist may need certain histories of metrics")
+
+Design only. It builds after fix 1, per the fix plan, each part behind a `fixes` switch, one live per day.
+
+| # | Addition | How it works | Test before go |
+|---|---|---|---|
+| 1 | **Every write is an event in the changes log** | `data/master-leads/changes.csv` (columns exist: recorded_at, date, lead_id, field, old, new, by, cause) gains `rules` (the rules hash of the run) and `writer` (the script or check, e.g. `gates.py:timely`). Append-only: rows are never edited or deleted | a rebuild that changes 3 fields appends exactly 3 rows; an edit to an old row fails check_run |
+| 2 | **"As of" read** | `master_leads.py --as-of <date>` replays the changes log up to that date and rebuilds the table as it stood. Funnel and conversion read for any day, with no stored copies | the rebuild as of 12-23 equals the 12-23 table, field for field |
+| 3 | **Daily metrics table** | `data/metrics/daily.csv`, one row per date × metric: Job 1 scores, funnel counts by stage, filing → call sheet days (median and slowest), checks not run, Pool supply count, with the rules version. Each value is stored as computed that day, so a trend stays true after a rule changes. Written once a day by the morning run; a re-run that day replaces only that day's rows | the 12-23 row equals `job1-baseline-2026-12-23.json`; a planted rules change does not alter yesterday's stored values |
+| 4 | **Loan checks in their own append-only table** | `data/master-leads/loan-checks.csv`: one row per check (loan_record_id, lead_id, checked_on, source, result, kind, lender, confidence, still_open, lots_financed, note). The lead row holds `loan_check`, `loan_checked_on` and `loan_record_id` of the latest check. Serves D-032 use (c), learning: loan dates and kinds kept to calibrate the call window | two checks on one lead give two rows; the lead row points at the newer one |
+| 5 | **Column-ownership map** | `schemas/master_leads.schema.json` gains `owner` per column (its one writer, e.g. `timing_*` → `gates.py:timely`; `loan_*` → the loan check; `rep` → `rough.py`). check_run "ml_owner" fails the build when a changes-log row for a column names another writer | a planted write to `timing_step` by `master_leads.py` alone fails the check |
+| 6 | **Builder-level and loan fields are joined when a page is built, never copied** | pages join the registry (by `builder_id`) and the loan table (by `loan_record_id`). No builder or loan detail field exists on a lead row | a page build with the registry and loan table present shows the same values as today's sources; grep shows no builder field in `leads.csv` |
+
+**For Ryan later:** retire `status`. It repeats `furthest_gate` ("Held: 1 Timely" vs "Timely · held"); a page can build it
+from `furthest_gate`, `held_reason` and `rep`. Ask once tabs 3 and 4 read Master Leads.
