@@ -98,6 +98,16 @@ TRIAGE_JS = r"""
 (function(){const T=__TRIAGE__,R=T.rows,root=document.getElementById("triage");if(!root)return;
 const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const did=k=>String(k).replace(/[^A-Za-z0-9_.~:@+-]/g,"_").slice(0,200);
+/* D-108 (Ryan, 2026-12-23: "the cutoff for bringing in the manager is 85%"; "build the match picker today, don't wait"):
+   a HubSpot company match under 0.85, or with no identity signal, waits for the sales manager's pick. One tap per builder:
+   one of the top candidates, or Create new. Saved to the app's store (company_picks); the next run records it
+   (scripts/company_match.py --apply) and the release links or creates. A pick can be changed until that run records it. */
+const PK=T.picks||[];let CP={};
+function pickHtml(){if(!PK.length)return "";const left=PK.filter(p=>!CP[p.b]).length;
+return `<div class="tg-pk"><h3>Pick the HubSpot company <span>${left} of ${PK.length} waiting on the sales manager</span></h3><p class="tg-pkh">The match is under 85% sure, so the sales manager chooses here. Tap the record that is this builder, or Create new.</p>${PK.map(p=>{const ch=CP[p.b]||"";
+return `<div class="tg-pki"><div class="tg-pkb"><b>${e(p.b)}</b><small>${p.n} lead${p.n===1?"":"s"} · ${e(p.why)}</small></div><div class="tg-pkc">${p.c.map(c=>`<button type="button" class="tg-pkx" data-pick="${e(p.b)}" data-cid="${e(c[0])}" aria-pressed="${ch===c[0]}"><b>${e(c[1])}</b> <span class="tg-pks">${Math.round(c[2]*100)}% sure</span><small>${e([c[3],c[4]].filter(Boolean).join(" · "))}${c[5]?" · "+e(c[5]):""}</small></button><a class="k-link tg-pkl" href="${e(c[6])}" target="_blank" rel="noopener">Open in HubSpot</a>`).join("")}
+<button type="button" class="tg-pkx tg-pkn" data-pick="${e(p.b)}" data-cid="new" aria-pressed="${ch==="new"}"><b>Create new</b><small>none of these is this builder</small></button></div></div>`}).join("")}</div>`}
+function drawPicks(){const el=root.querySelector(".tg-picks");if(el)el.innerHTML=`<style>.tg-pk{border:1px solid var(--k-line,#ddd);border-radius:8px;padding:10px 12px;margin:0 0 12px}.tg-pk h3{margin:0 0 2px;font-size:15px}.tg-pk h3 span{font-weight:400;color:var(--k-text-2);font-size:13px;margin-left:6px}.tg-pkh{margin:0 0 8px;color:var(--k-text-2);font-size:13px}.tg-pki{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 0;border-top:1px solid var(--k-line,#eee)}.tg-pkb{flex:1 1 220px;min-width:0}.tg-pkb small{display:block;color:var(--k-text-2)}.tg-pkc{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;flex:2 1 420px}.tg-pkx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--k-line,#ccc);background:none;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer;max-width:340px}.tg-pkx small{color:var(--k-text-2);font-size:12px}.tg-pkx[aria-pressed=true]{border-color:var(--k-action);background:var(--k-action-soft)}.tg-pks{font-size:12px;color:var(--k-text-2)}.tg-pkl{font-size:12px;align-self:center;margin-right:8px}</style>${pickHtml()}`}
 /* Ryan, 2026-12-18: "I only need an approve button right now. remove the others." Hold / Not a fit stay in V so a call
    saved earlier still reads as Held / Not a fit in Opportunity Status; only Approve is drawn */
 /* Ryan, 2026-12-18 ("there should be no open items showing in the signal radar. If the gates are followed, all checks
@@ -289,7 +299,7 @@ if(lab==="Your call"){const p=c.querySelector("[aria-pressed=true]");return (p?p
 return (c.textContent||"").trim().toLowerCase()||null}
 function sortRows(a){if(SRT.c<0)return a;const K=new Map(a.map(r=>[r.id,sortKey(r,SRT.c)]));
 return a.slice().sort((x,y)=>{const p=K.get(x.id),q=K.get(y.id);if(p==null||q==null)return (p==null)-(q==null);return (p<q?-1:p>q?1:0)*SRT.d})}
-function draw(){const all=R.filter(r=>!OFF(r)).length,dec=k=>R.filter(r=>D[r.id]===k&&!OFF(r)).length;
+function draw(){drawPicks();const all=R.filter(r=>!OFF(r)).length,dec=k=>R.filter(r=>D[r.id]===k&&!OFF(r)).length;
 const mets=[...new Set(R.filter(r=>inView(r,view)).map(r=>r.metro))].sort();
 const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});G.forEach(g=>{g.rows=sortRows(g.rows)});
 const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].rows.length||String(a[0]).localeCompare(b[0]));
@@ -306,6 +316,10 @@ root.querySelector(".tg-body").innerHTML=`<style>.tg-bg{display:inline-flex;flex
 ${body||`<tr><td colspan="11">${view==="Needs HubSpot"?"None waiting on HubSpot.":view==="Contact"?"None waiting on a contact.":view==="Approve"?`No lead has passed every gate yet. ${R.filter(r=>inView(r,"Verify")).length} waiting on data are in the background line.`:"No leads here."}</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+if(b.dataset.pick){const bd=b.dataset.pick,cid=b.dataset.cid,p=PK.find(x=>x.b===bd)||{c:[]},c=p.c.find(x=>x[0]===cid);if(!DB){msg("A pick needs the saved store, which is not available here; tell Claude in chat instead.");return}
+const was=CP[bd];CP[bd]=cid;draw();DB.collection("company_picks").doc(did("pick-"+bd)).set({builder:bd,choice:cid,name:c?c[1]:"",score:c?c[2]:null,at:new Date().toISOString(),by:UID})
+.then(()=>msg(cid==="new"?`${bd}: a new HubSpot company will be created at the next run.`:`${bd}: linked to ${c?c[1]:cid} at the next run.`))
+.catch(er=>{if(was)CP[bd]=was;else delete CP[bd];draw();msg("The pick was not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.sort!=null){const i=+b.dataset.sort;SRT=SRT.c!==i?{c:i,d:1}:SRT.d>0?{c:i,d:-1}:{c:4,d:1};draw();return}
 if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
 if(b.dataset.lim){lim[b.dataset.lim]=1e9;draw();return}if(b.dataset.shut){shut[b.dataset.shut]=!shut[b.dataset.shut];draw();return}
@@ -338,11 +352,23 @@ const t=setTimeout(()=>msg("Saved choices have not loaded yet."),10000);DB=db;
 db.collection("triage").onSnapshot(sn=>{clearTimeout(t);D={};OV={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.id==="string"&&x.decision in V)D[x.id]=x.decision;if(typeof x.id==="string"&&x.override==="web")OV[x.id]=1});
 draw();msg("")},
 er=>{clearTimeout(t);msg("Saved choices are unavailable ("+((er&&er.code)||"error")+"); choices stay in this browser.")});
+db.collection("company_picks").onSnapshot(sn=>{CP={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof x.choice==="string")CP[x.builder]=x.choice});draw()},()=>{});
 db.collection("loan_requests").onSnapshot(sn=>{Q={};REL=null;LIVE=[];sn.docs.forEach(d=>{const x=d.data()||{};if(x.kind==="release"&&(x.status==="requested"||x.status==="running")&&Array.isArray(x.ids)&&Date.now()-Date.parse(x.started_at||x.at||0)<36e5)LIVE.push(x);if(x.status==="requested"&&Array.isArray(x.ids))x.ids.forEach(i=>{if(typeof i==="string")Q[i]=x.at||"1"});
 if(x.kind==="release"&&x.results&&typeof x.results==="object")Object.keys(x.results).forEach(k=>{if(typeof x.results[k]==="string")RES[k]=x.results[k].slice(0,120)});
 if(x.kind==="release"&&typeof x.at==="string"&&(!REL||x.at>REL.at))REL={status:String(x.status||""),at:x.at,started_at:typeof x.started_at==="string"?x.started_at:"",done_at:typeof x.done_at==="string"?x.done_at:"",result:typeof x.result==="string"?x.result.slice(0,200):""}});draw()},()=>{})}catch(_){msg("Choices are saved in this browser only.")}})();
 })();
 """
+
+
+def company_picks(date):
+    """The HubSpot company matches waiting on the sales manager (D-108; Ryan, 2026-12-23: "the cutoff for bringing in the
+    manager is 85%"; "build the match picker today, don't wait"): runs/<d>/company-picks.json (scripts/company_match.py)."""
+    p = os.path.join(ROOT, "runs", date, "company-picks.json")
+    if not os.path.exists(p):
+        return []
+    return [{"b": x["builder"], "why": x.get("why", ""), "n": len(x.get("lead_ids") or []),
+             "c": [[c["company_id"], c["name"], c["score"], c.get("owner", ""), c.get("state", ""), "; ".join(c.get("facts") or []), c.get("url", "")]
+                   for c in x.get("candidates") or []]} for x in json.load(open(p, encoding="utf-8")).get("picks", [])]
 
 
 def timeline(r, date, timing=None):
@@ -591,10 +617,10 @@ def triage_section(date):
     # background line (held, waiting); the title names the tab
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Signal Radar <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2>'
             f'{coverage_chip(cov)}</div>'
-            '<div class="tg-body"></div><p class="tg-msg"></p></div></section>')
+            '<div class="tg-picks"></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-029)
     task = (json.load(open(rt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(rt) else ""
-    js = TRIAGE_JS.replace("__TLW__", str(int(F.RULES["call_window"]["lead_days"]))).replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c, "task": task}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
+    js = TRIAGE_JS.replace("__TLW__", str(int(F.RULES["call_window"]["lead_days"]))).replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c, "task": task, "picks": company_picks(date)}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
     return head, js
 
 

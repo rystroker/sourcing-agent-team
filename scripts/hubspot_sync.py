@@ -142,6 +142,15 @@ def _n(v):
     return v if "@" in v else (d[-10:] if len(d) >= 10 else "")
 
 
+def picked_new(builder):
+    """True when the sales manager picked "Create new" for this builder (D-108; data/registry/company-picks.csv, written by
+    scripts/company_match.py --apply): a possible duplicate the release run found no longer holds the create."""
+    p = os.path.join(ROOT, "data", "registry", "company-picks.csv")
+    k = RC.key_of(builder)
+    return os.path.exists(p) and any(r.get("choice") == "new" and RC.key_of(r.get("builder", "")) == k
+                                     for r in csv.DictReader(open(p, encoding="utf-8")))
+
+
 def held_dupes():
     """{builder: 'company ids (why)'} for pairs scripts/dedupe.py holds and nobody has settled (data/registry)."""
     ev = os.path.join(ROOT, "data", "registry", "dupe-evidence.csv")
@@ -248,7 +257,7 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
         owner = owners.get(rep, "") if rel else ""
         dup = held_dupes().get(b) if not cid else None
         _lc = L.get(k) or {}
-        if not cid and not dup and _lc.get("status") == "failed" and _fix(_lc.get("note"))[1].startswith("Ryan"):
+        if not cid and not dup and _lc.get("status") == "failed" and _fix(_lc.get("note"))[1].startswith("Ryan") and not picked_new(b):
             dup = re.sub(r"^possible duplicate:\s*", "", _lc.get("note", ""))   # a live duplicate search already found it (JS / Envision): Ryan links or creates
         if dup:   # scripts/dedupe.py holds a "same builder?" pair: no create until a person settles it
             ops.append({"op": "create_company", "key": k, "builder": b, "status": "held", "why": "possible duplicate: " + dup})
