@@ -63,3 +63,5 @@ Full SQL, one per metric, is in `reference/scoreboard-queries.md` (the contract)
 - 2026-12-22 refresh: harvest script matched SQL to file by rules and merged tails in one pass (58 queries, 3 batches of about 20, none failed besides CB1).
 
 - 2026-12-23: scoreboard-deals/submitted result is too big for the context (error message), but pull_queue --harvest still reads it. Calendar wins.json `day` must be ISO (the tool's formatted date is m/d/yy). Loop overdue: run loop.assign on loop-arm slots of the previous rough-state plus new K1/K2 rows.
+
+- 2026-12-23 second refresh: harvest.py approach worked (subagent jsonl, match SQL to '# query:' line). Before build, keep the short header names on D3, D4, D5, D6, G2, G2d (copy line from the previous file) or the build crashes at D4. Batches of 30+ parallel queries gave 'Unknown RPC service error' on about 12; retry in batches of 4.
