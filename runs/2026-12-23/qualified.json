@@ -1262,7 +1262,7 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: no evidence yet",
-     "n": 66
+     "n": 81
     },
     {
      "result": "fail",
@@ -1275,14 +1275,9 @@
      "n": 33
     },
     {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan",
-     "n": 20
-    },
-    {
      "result": "unknown",
      "why": "builder not confirmed: lean: only land / A&D loans on record",
-     "n": 19
+     "n": 22
     },
     {
      "result": "fail",
@@ -1290,14 +1285,14 @@
      "n": 7
     },
     {
-     "result": "unknown",
-     "why": "builder not confirmed: web: web lookup",
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder · disagrees with Keenan",
      "n": 5
     },
     {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on",
-     "n": 4
+     "result": "unknown",
+     "why": "builder not confirmed: web: web lookup",
+     "n": 5
     },
     {
      "result": "fail",
@@ -1317,6 +1312,11 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: web: web lookup; lean: only land / A&D loans on",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on",
      "n": 1
     },
     {
@@ -2149,16 +2149,16 @@
    "lots": 33,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 23 days to typical first permit"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -2188,16 +2188,16 @@
    "lots": 16,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 23 days to typical first permit"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -2734,16 +2734,16 @@
    "lots": "",
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "19 days past typical first permit, no permit on record"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "unknown",
@@ -3202,16 +3202,16 @@
    "lots": 7,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plat in review 2026-09-15 (review date equals the filing date: confirm with Keenan), recording est. 2026-10-09: in the window, 45 days to typical first permit"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -3397,16 +3397,16 @@
    "lots": 27,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plat in review 2026-08-06 (review date equals the filing date: confirm with Keenan), recording est. 2026-08-30: in the window, 5 days to typical first permit"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -3709,16 +3709,16 @@
    "lots": "",
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plan approved 2026-11-13 (40 days ago); AD&C typically closes at approval; plat not on record"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "unknown",
@@ -5230,16 +5230,16 @@
    "lots": 16,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: lean: only land / A&D loans on record",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plan approved 2026-07-01 (175 days ago); AD&C typically closes at approval; plat not on record"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: lean: only land / A&D loans on record"
     },
     "project": {
      "result": "pass",
@@ -5932,16 +5932,16 @@
    "lots": 23,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-01-25"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -6010,16 +6010,16 @@
    "lots": 5,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-01-25"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -6049,16 +6049,16 @@
    "lots": 7,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-01-25"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -6127,16 +6127,16 @@
    "lots": 20,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: lean: only land / A&D loans on record",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "opens 2027-01-25"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: lean: only land / A&D loans on record"
     },
     "project": {
      "result": "pass",
@@ -6556,16 +6556,16 @@
    "lots": "",
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 64 days to typical approval"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "unknown",
@@ -6634,16 +6634,16 @@
    "lots": "",
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 64 days to typical approval"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "unknown",
@@ -6751,16 +6751,16 @@
    "lots": 51,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 57 days to typical approval"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -7531,16 +7531,16 @@
    "lots": 81,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: lean: only land / A&D loans on record",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "still in review, 10 days past typical approval"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: lean: only land / A&D loans on record"
     },
     "project": {
      "result": "pass",
@@ -7687,16 +7687,16 @@
    "lots": 7,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "still in review, 24 days past typical approval"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -7882,16 +7882,16 @@
    "lots": "",
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "still in review, 38 days past typical approval"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "unknown",
@@ -7999,16 +7999,16 @@
    "lots": 8,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "still in review, 53 days past typical approval"
     },
     "homebuilder": {
-     "result": "fail",
-     "why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
     },
     "project": {
      "result": "pass",
@@ -35152,7 +35152,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: web lookup"
     },
     "project": {
      "result": "unknown",
@@ -35269,7 +35269,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: web lookup"
     },
     "project": {
      "result": "unknown",

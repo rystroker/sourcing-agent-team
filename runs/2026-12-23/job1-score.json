@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-23",
+ "computed_at": "2026-12-23T19:58:48Z",
+ "checks_not_run": 2,
+ "passed_every_gate": 24,
+ "in_pool": 9,
+ "pool_share": 0.375,
+ "approved_past_24h_no_reason": 4,
+ "hand_fixes": 4,
+ "hand_fix_commits": [
+  {
+   "commit": "e96fdc4",
+   "subject": "Rebuild 2026-12-23 sheet snapshot from today's workbook copy: Keenan's 32 Jacksonville rows + 1 new-phase row now reach the gate engine (refresh showed 0 of 33 gated)",
+   "files": [
+    "data/sheet-2026-12-23/consolidated-meta.json",
+    "data/sheet-2026-12-23/consolidated.csv"
+   ]
+  },
+  {
+   "commit": "5be5840",
+   "subject": "WIP: load receipt, fix 1 live path, Step 0 tab (rehearsal pending)",
+   "files": [
+    "research/bpp-agent/plan-step0-load-trigger.md",
+    "runs/2026-12-23/load-watch.json",
+    "scripts/gate_every_project.py",
+    "scripts/load_watch.py",
+    "scripts/make_gtm_app.py"
+   ]
+  },
+  {
+   "commit": "294bfdf",
+   "subject": "Gate fixes from Keenan's package, approved by Ryan 2026-12-23 (items 1-6)",
+   "files": [
+    ".claude/agent-memory/gtm-strategist/ryan-principles.md",
+    ".githooks/pre-commit",
+    "data/decisions.csv",
+    "data/lot-estimates.csv",
+    "reference/decisions.md"
+   ]
+  },
+  {
+   "commit": "e091366",
+   "subject": "Auto-sync from local sessions 2026-12-23 11:00",
+   "files": [
+    "data/sheet-2026-12-23/projects.csv"
+   ]
+  }
+ ],
+ "never_gated": 134,
+ "gate_rows_by_state": {
+  "gated:held": 824,
+  "ready": 21,
+  "allocated": 14,
+  "needs_contact": 11,
+  "gated:waiting": 20,
+  "pool": 9,
+  "needs_hubspot": 4,
+  "gated:not_run": 2
+ },
+ "switches": {
+  "job1_scores": true,
+  "processing_step": false,
+  "master_leads_foundation": false,
+  "gate_every_project": false,
+  "load_trigger": false
+ },
+ "targets": {
+  "checks_not_run": 0,
+  "pool_share": 1.0,
+  "hand_fixes_day": 0,
+  "hold_weekdays": 5,
+  "by": "2027-01-15"
+ },
+ "line": "JOB 1 2026-12-23: checks not run 2 (target 0) \u00b7 in the Pool 9 of 24 passed (38%; target 100%) \u00b7 hand fixes 4 (target 0) \u00b7 approved past 24 h 4 \u00b7 switched off: processing_step, master_leads_foundation, gate_every_project, load_trigger"
+}

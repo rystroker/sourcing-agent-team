@@ -1,25 +1,27 @@
 {
  "date": "2026-12-23",
  "ran": true,
- "rows": 872,
+ "rows": 905,
  "states": {
-  "held": 819,
-  "ready": 37,
-  "waiting": 14,
+  "held": 838,
+  "ready": 45,
+  "waiting": 20,
   "unrun": 2
  },
  "held": {
-  "homebuilder": 101,
-  "entity_named": 60,
-  "project": 71,
+  "homebuilder": 99,
+  "entity_named": 62,
+  "project": 83,
   "allocated": 14,
   "address": 37,
-  "timely": 536
+  "timely": 543
  },
  "waiting": {
   "theirs": 11,
   "project, theirs": 2,
-  "homebuilder": 1
+  "homebuilder": 2,
+  "timely, homebuilder": 4,
+  "timely": 1
  },
  "unrun_by_check": {
   "HubSpot read-back": 2
@@ -33,7 +35,7 @@
     "HubSpot read-back"
    ],
    "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "runs": 11,
+   "runs": 16,
    "since": "2026-12-23T10:39:44Z"
   },
   {
@@ -44,187 +46,21 @@
     "HubSpot read-back"
    ],
    "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "runs": 11,
+   "runs": 16,
    "since": "2026-12-23T10:39:44Z"
   }
  ],
  "load": {
   "batch": "2026-12-23",
   "records": 33,
-  "gated": 0,
+  "gated": 33,
   "dropped_with_a_label": 0,
-  "no_row": [
-   {
-    "market_id": "jax_dec23:351556401:amco-group-llc",
-    "builder": "AMCO GROUP LLC",
-    "project": "Main Street Subdivision"
-   },
-   {
-    "market_id": "jax_dec23:248578737:artisan-builder-group-llc",
-    "builder": "Artisan Builder Group LLC",
-    "project": "Eden Butler Estates"
-   },
-   {
-    "market_id": "jax_dec23:287949377:ashley-homes",
-    "builder": "Ashley Homes",
-    "project": "St. Augustine Shores Unit 7"
-   },
-   {
-    "market_id": "jax_dec23:248577249:cortez-pointe-inc",
-    "builder": "Cortez Pointe Inc",
-    "project": "Aveline Trail"
-   },
-   {
-    "market_id": "jax_dec23:299752241:dostie-homes-llc",
-    "builder": "Dostie Homes LLC",
-    "project": "EverRange (Parcels 26B/18)"
-   },
-   {
-    "market_id": "jax_dec23:335655329:intact-construction-management-group-llc",
-    "builder": "Intact Construction Management Group LLC",
-    "project": "Holland Walk Subdivision"
-   },
-   {
-    "market_id": "jax_dec23:240359489:new-atlantic-builders-inc",
-    "builder": "New Atlantic Builders Inc",
-    "project": "Kingsley Estates"
-   },
-   {
-    "market_id": "jax_dec23:299752241:providence-construction-co",
-    "builder": "Providence Construction Co",
-    "project": "EverRange (Parcels 26B/18)"
-   },
-   {
-    "market_id": "jax_dec23:279908625:riverside-homes-of-north-florida",
-    "builder": "Riverside Homes of North Florida",
-    "project": "EverRange (fka Ranger Station)"
-   },
-   {
-    "market_id": "jax_dec23:299752241:riverside-homes-of-north-florida",
-    "builder": "Riverside Homes of North Florida",
-    "project": "EverRange (Parcels 26B/18)"
-   },
-   {
-    "market_id": "jax_dec23:279729527:seda-construction",
-    "builder": "SEDA Construction",
-    "project": "Southwind Plantation Phase 2"
-   },
-   {
-    "market_id": "jax_dec23:246735217:seda-construction",
-    "builder": "SEDA Construction",
-    "project": "Sandy Lake Preserve (fka Steven Pass / Nassauville SD)"
-   },
-   {
-    "market_id": "jax_dec23:237417729:ici-homes",
-    "builder": "ICI Homes",
-    "project": "Seven Pines"
-   },
-   {
-    "market_id": "jax_dec23:332075681:no-builder",
-    "builder": "",
-    "project": "Richardson Townhomes; Firestone Townhomes"
-   },
-   {
-    "market_id": "jax_dec23:240359489:corner-lot-development-group-llc",
-    "builder": "Corner Lot Development Group LLC",
-    "project": "Barnwell Estates"
-   },
-   {
-    "market_id": "jax_dec23:282231825:freedom-development-group-llc",
-    "builder": "Freedom Development Group LLC",
-    "project": "Olive's Walk Subdivision"
-   },
-   {
-    "market_id": "jax_dec23:314573265:moss-investments-of-jax-llc",
-    "builder": "MOSS INVESTMENTS OF JAX LLC",
-    "project": "Moss Pointe Subdivision"
-   },
-   {
-    "market_id": "jax_dec23:296359585:semanik-investment-corp",
-    "builder": "Semanik Investment Corp",
-    "project": "Woodridge Phase II"
-   },
-   {
-    "market_id": "jax_dec23:232643361:no-builder",
-    "builder": "",
-    "project": "EverRange (Parcels 18 & 20)"
-   },
-   {
-    "market_id": "jax_dec23:351556305:no-builder",
-    "builder": "",
-    "project": "Lofton Creek Reserve"
-   },
-   {
-    "market_id": "jax_dec23:263283841:no-builder",
-    "builder": "",
-    "project": "James Point Townhomes"
-   },
-   {
-    "market_id": "jax_dec23:306177281:no-builder",
-    "builder": "",
-    "project": "Natures Pass Single Family Subdivision"
-   },
-   {
-    "market_id": "jax_dec23:295644881:no-builder",
-    "builder": "",
-    "project": "Saratoga Springs Ph 1B/1C; Peter's Creek"
-   },
-   {
-    "market_id": "jax_dec23:240032033:214-farm-llc",
-    "builder": "214 FARM LLC",
-    "project": "PDP5 / Honey Branch Farms / RiverPointe"
-   },
-   {
-    "market_id": "jax_dec23:233424017:435-clark-road-holdings-llc",
-    "builder": "435 Clark Road Holdings LLC",
-    "project": "Clark Road Townhomes"
-   },
-   {
-    "market_id": "jax_dec23:290097201:peter-okonkwo",
-    "builder": "Peter Okonkwo",
-    "project": "Knotah Road Residential Subdivision"
-   },
-   {
-    "market_id": "jax_dec23:248579105:ponce-landing-of-st-aug-beach",
-    "builder": "Ponce Landing of St Aug Beach",
-    "project": "812 A1A Beach Blvd Townhomes"
-   },
-   {
-    "market_id": "jax_dec23:232330481:rls-wildlight-llc",
-    "builder": "RLS Wildlight LLC",
-    "project": "Wildlight"
-   },
-   {
-    "market_id": "jax_dec23:248564481:no-builder",
-    "builder": "",
-    "project": "Ward's Creek - Bocage"
-   },
-   {
-    "market_id": "jax_dec23:311713633:no-builder",
-    "builder": "",
-    "project": "Ortega River Townhome Development"
-   },
-   {
-    "market_id": "jax_dec23:299752241:ici-homes",
-    "builder": "ICI Homes",
-    "project": "EverRange (Parcels 26B/18)"
-   },
-   {
-    "market_id": "jax_dec23:248565921:ici-homes",
-    "builder": "ICI Homes",
-    "project": "SilverLeaf"
-   },
-   {
-    "market_id": "newphase_dec23:ponder-1400:garman",
-    "builder": "GARMAN HOMES LLC",
-    "project": "Ponder (Ponder Lake Pkwy 1352-1412 section)"
-   }
-  ],
+  "no_row": [],
   "matched_by": "site code + builder + project name (market_id is not carried yet)"
  },
  "rechecks_due": [],
- "gates_built_at": "2026-12-23T16:45:53Z",
- "counted_at": "2026-12-23T16:45:56Z",
+ "gates_built_at": "2026-12-23T19:58:33Z",
+ "counted_at": "2026-12-23T19:58:34Z",
  "ladder": {
   "amber": [
    {
@@ -235,8 +71,8 @@
      "HubSpot read-back"
     ],
     "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-    "runs": 11,
-    "hours": 6.1
+    "runs": 16,
+    "hours": 9.3
    },
    {
     "id": "pi:1674966",
@@ -246,13 +82,14 @@
      "HubSpot read-back"
     ],
     "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-    "runs": 11,
-    "hours": 6.1
+    "runs": 16,
+    "hours": 9.3
    }
   ],
   "push": [],
   "checks_down": []
  },
  "alert": [],
- "line": "COVERAGE 2026-12-23: 872 in = 37 ready + 819 held (reason) + 14 waiting (owner) + 2 with a check not run \u00b7 load of 2026-12-23: 33 records = 0 gated + 0 dropped with a label + 33 with no row"
+ "line": "COVERAGE 2026-12-23: 905 in = 45 ready + 838 held (reason) + 20 waiting (owner) + 2 with a check not run \u00b7 load of 2026-12-23: 33 records = 33 gated + 0 dropped with a label + 0 with no row",
+ "checks_not_run": 2
 }

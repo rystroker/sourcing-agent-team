@@ -1,5 +1,5 @@
-# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
-# footer: none [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
+# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction [2026-12-23 data refresh, 14:51 ET: re-run live, harvested by script]
+# footer: none [2026-12-23 data refresh, 14:51 ET: re-run live, harvested by script]
 Activity date [hs_timestamp]	Call direction [hs_call_direction]	(Count) Calls [count]
 2026-10-05	Outbound (OUTBOUND)	0
 2026-10-06	Outbound (OUTBOUND)	0

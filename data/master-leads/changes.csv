@@ -9712,3 +9712,166 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-23T16:46:18Z,2026-12-23,L-000685,market_stage,Plan filed,Plat recorded,master_leads.py,source changed
 2026-12-23T16:46:18Z,2026-12-23,L-000798,stage,Plan filed,Plat recorded,master_leads.py,source changed
 2026-12-23T16:46:18Z,2026-12-23,L-000798,market_stage,Plan filed,Plat recorded,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000908,furthest_gate,Project · held,Homebuilder · waiting,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000908,status,Held: 3 Project,Waiting on data,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000908,held_reason,Not a qualifying project,,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000908,held_detail,lot count not on record (Signal Explorer; returns when the filing changes),,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000908,loan_check,Not run,Clear,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000908,loan_source,,Gate run,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000908,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000908,web,,Web (2026-12-23): site not confirmed; builder not confirmed (BPP),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000912,furthest_gate,Project · held,,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000912,status,Held: 3 Project,Waiting on data,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000912,held_reason,Not a qualifying project,,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000912,held_detail,lot count not on record (Signal Explorer; returns when the filing changes),,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000912,loan_check,Not run,Loan intel,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000912,loan_source,,Gate run,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000912,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000912,web,,Web (2026-12-23): site https://directresidentialcommunities.com/; builds homes (BPP),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000918,furthest_gate,Project · held,,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000918,status,Held: 3 Project,Waiting on data,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000918,held_reason,Not a qualifying project,,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000918,held_detail,lot count not on record (Signal Explorer; returns when the filing changes),,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000918,loan_check,Not run,Loan intel,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000918,loan_source,,Gate run,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000918,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000918,web,,Web (2026-12-23): site https://mylabbhome.com/; builds homes (BPP),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000980,furthest_gate,Company named · held,Project · held,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000980,status,Held: Company named,Held: 3 Project,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000980,held_reason,No company named,Not a qualifying project,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000980,held_detail,no company named (returns when a lot deed records the buyer),lot count not on record (Signal Explorer; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000062,held_detail,not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000062,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000063,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000063,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000079,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000136,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000136,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000156,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000158,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000158,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000163,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000168,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000178,furthest_gate,Homebuilder · held,Project · held,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000178,status,Held: 2 Homebuilder,Held: 3 Project,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000178,held_reason,Homebuilder not confirmed,Not a qualifying project,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000178,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,lot count not on record (search done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000178,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000194,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000194,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000202,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000205,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000215,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000238,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000254,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000939,stage,,Plan filed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000939,stage_on_source,Lead (filing),Project (plan filed),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000940,stage,,Plan filed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000940,stage_on_source,Lead (filing),Project (plan filed),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000949,stage,,Plan filed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000949,stage_on_source,Lead (filing),Project (plan filed),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000273,held_detail,not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000273,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000274,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000275,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000275,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000277,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000278,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000280,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000289,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000292,held_detail,not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000292,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000297,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000297,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000305,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000308,furthest_gate,Homebuilder · held,Your approval · waiting,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000308,status,Held: 2 Homebuilder,Ready for your approval,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000308,held_reason,Homebuilder not confirmed,,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000308,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000308,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000312,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000318,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000319,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000319,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000322,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000325,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000328,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000328,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000346,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000354,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000355,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000355,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000356,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000356,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000357,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000357,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000362,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000381,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000399,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000400,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000405,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000409,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000411,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000425,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000435,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000437,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000463,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000470,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000493,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000983,(lead added),, | EverRange (Parcels 18 & 20),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000984,(lead added),, | James Point Townhomes,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000985,(lead added),, | Lofton Creek Reserve,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000986,(lead added),, | Natures Pass Single Family Subdivision,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000987,(lead added),, | Ortega River Townhome Development,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000988,(lead added),, | Richardson Townhomes; Firestone Townhomes,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000989,(lead added),, | Saratoga Springs Ph 1B/1C; Peter's Creek,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000990,(lead added),, | Ward's Creek - Bocage,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000991,(lead added),,214 FARM LLC | PDP5 / Honey Branch Farms / RiverPointe,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000992,(lead added),,435 Clark Road Holdings LLC | Clark Road Townhomes,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000993,(lead added),,AMCO GROUP LLC | Main Street Subdivision,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000994,(lead added),,Artisan Builder Group LLC | Eden Butler Estates,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000995,(lead added),,Ashley Homes | St. Augustine Shores Unit 7,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000996,(lead added),,Corner Lot Development Group LLC | Barnwell Estates,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000997,(lead added),,Cortez Pointe Inc | Aveline Trail,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000998,(lead added),,Dostie Homes LLC | EverRange (Parcels 26B/18),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000999,(lead added),,Freedom Development Group LLC | Olive's Walk Subdivision,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001000,(lead added),,ICI Homes | EverRange (Parcels 26B/18),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001001,(lead added),,ICI Homes | Seven Pines,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001002,(lead added),,ICI Homes | SilverLeaf,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001003,(lead added),,Intact Construction Management Group LLC | Holland Walk Subdivision,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001004,(lead added),,MOSS INVESTMENTS OF JAX LLC | Moss Pointe Subdivision,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001005,(lead added),,New Atlantic Builders Inc | Kingsley Estates,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001006,(lead added),,Peter Okonkwo | Knotah Road Residential Subdivision,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001007,(lead added),,Ponce Landing of St Aug Beach | 812 A1A Beach Blvd Townhomes,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001008,(lead added),,Providence Construction Co | EverRange (Parcels 26B/18),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001009,(lead added),,Riverside Homes of North Florida | EverRange (fka Ranger Station),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001010,(lead added),,Riverside Homes of North Florida | EverRange (Parcels 26B/18),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001011,(lead added),,RLS Wildlight LLC | Wildlight,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001012,(lead added),,SEDA Construction | Sandy Lake Preserve (fka Steven Pass / Nassauville SD),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001013,(lead added),,SEDA Construction | Southwind Plantation Phase 2,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001014,(lead added),,Semanik Investment Corp | Woodridge Phase II,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000523,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000524,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000533,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000562,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000564,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000567,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000568,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000582,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000582,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-001015,(lead added),,GARMAN HOMES LLC | Ponder (Ponder Lake Pkwy 1352-1412 section),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000596,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000599,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000600,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000615,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000635,held_detail,not: web lookup says not a homebuilder · disagrees with Keenan,builder not confirmed (research done; returns when the filing changes),master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000635,web,Web (2026-12-17): site not confirmed; not a homebuilder,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000637,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000638,web,Web (2026-12-14): site not confirmed; builder not confirmed (sonnet),Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000640,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000662,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000663,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000664,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000669,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000680,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T19:58:41Z,2026-12-23,L-000683,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed

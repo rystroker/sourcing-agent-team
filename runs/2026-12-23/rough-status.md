@@ -4,8 +4,8 @@ Approved by Ryan Stroker (2026-12-01). Activity: ok. Only activity dated before 
 
 | Rep | Slots used / allowed | Left today | Filled today (initial / refilled) | Calls logged (15 bd) | Plays on time (15 bd) | Growth check |
 |---|---|---|---|---|---|---|
-| Michael Lipman | 17 / 40 | none | 0 (0 / 0) | 4 of 22 | 9 of 45 (20%) | the Rough stays at 40 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
-| Ben Conte | 19 / 40 | Adeo Homes (engaged: moves to My Projects) | 0 (0 / 0) | 16 of 28 | 28 of 56 (50%) | the Rough stays at 40 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
+| Ben Conte | 20 / 40 | Adeo Homes (engaged: moves to My Projects) | 1 (1 / 0) | 16 of 28 | 28 of 56 (50%) | the Rough stays at 40 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
+| Michael Lipman | 18 / 40 | none | 1 (1 / 0) | 4 of 22 | 9 of 45 (20%) | the Rough stays at 40 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
 
 Window for the growth check: 2026-12-02 to 2026-12-22. Ceiling 115 (rules daily_cap.hand_ceiling).
 Definitions: a play is on time when its Loop step is done on or before its due business day; every call must be logged with a disposition.
@@ -24,14 +24,15 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)
 - ben: TruForge Homes is past day 10 with 4 of 6 live Loop steps (still in its slot)
 - refill suggests, the Pool decides: mike 4; ben 1 suggested on the Allocation Pool, waiting for Ryan's release
-
-### Michael Lipman: refills today
-
-- none
-
-Locked: waiting on Michael Lipman's engagement check (Call Sheets tab):
-- slot 16: Giddens Homes (engaged; locked since 2026-12-17)
+- board picks loaded on Ryan's word (2026-12-23): 2 change(s)
 
 ### Ben Conte: refills today
 
-- none
+- slot 12: AZ Homes (control; MDA Development; Houston / Harris)
+
+### Michael Lipman: refills today
+
+- slot 8: Bridgeport Homes (loop; ATLANTIS HOMEBUYERS LLC (MIN/A); Raleigh / Harnett)
+
+Locked: waiting on Michael Lipman's engagement check (Call Sheets tab):
+- slot 16: Giddens Homes (engaged; locked since 2026-12-17)

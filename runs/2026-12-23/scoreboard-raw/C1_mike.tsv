@@ -1,5 +1,5 @@
-# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
-# footer: none [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
+# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction [2026-12-23 data refresh, 14:51 ET: re-run live, harvested by script]
+# footer: none [2026-12-23 data refresh, 14:51 ET: re-run live, harvested by script]
 Activity date [hs_timestamp]	Call direction [hs_call_direction]	(Count) Calls [count]
 2026-10-05	Unassigned	0
 2026-10-05	Inbound (INBOUND)	0
@@ -223,21 +223,9 @@ Activity date [hs_timestamp]	Call direction [hs_call_direction]	(Count) Calls [c
 2026-12-17	Unassigned	0
 2026-12-17	Inbound (INBOUND)	1
 2026-12-17	Outbound (OUTBOUND)	0
-2026-12-18	Unassigned	0
-2026-12-18	Inbound (INBOUND)	0
 2026-12-18	Outbound (OUTBOUND)	0
-2026-12-19	Unassigned	0
-2026-12-19	Inbound (INBOUND)	0
 2026-12-19	Outbound (OUTBOUND)	0
-2026-12-20	Unassigned	0
-2026-12-20	Inbound (INBOUND)	0
 2026-12-20	Outbound (OUTBOUND)	0
-2026-12-21	Unassigned	0
-2026-12-21	Inbound (INBOUND)	0
 2026-12-21	Outbound (OUTBOUND)	0
-2026-12-22	Unassigned	0
-2026-12-22	Inbound (INBOUND)	0
 2026-12-22	Outbound (OUTBOUND)	1
-2026-12-23	Unassigned	0
-2026-12-23	Inbound (INBOUND)	0
 2026-12-23	Outbound (OUTBOUND)	0

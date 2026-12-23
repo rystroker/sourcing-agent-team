@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "built_at": "2026-12-23T19:02:07Z",
+ "built_at": "2026-12-23T19:58:49Z",
  "alert_hours": 2,
  "loads": [
   {
@@ -14,11 +14,11 @@
     "In the Allocation Pool": 9,
     "Allocated to a rep": 12,
     "Approved, waiting on HubSpot": 4,
-    "Ready for your approval": 8,
+    "Ready for your approval": 9,
     "Waiting on a check": 2,
     "Waiting on data": 13,
     "Waiting on a contact": 9,
-    "Held at a gate": 896,
+    "Held at a gate": 895,
     "Outside the buy box": 7003,
     "Already worked or not a fit": 231,
     "Not through the gates yet": 138
@@ -49,8 +49,8 @@
      "records": 117
     },
     {
-     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
-     "records": 69
+     "reason": "homebuilder: builder not confirmed (research done; returns when the filing changes)",
+     "records": 72
     }
    ]
   },
@@ -63,19 +63,15 @@
    "overdue": false,
    "lines": {
     "Allocated to a rep": 2,
-    "Ready for your approval": 5,
-    "Waiting on data": 1,
+    "Ready for your approval": 7,
+    "Waiting on data": 2,
     "Waiting on a contact": 2,
-    "Held at a gate": 26
+    "Held at a gate": 23
    },
    "reasons": [
     {
      "reason": "timely: call window: not in a window",
      "records": 6
-    },
-    {
-     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
-     "records": 4
     },
     {
      "reason": "timely: already building (not prioritized)",
@@ -86,15 +82,19 @@
      "records": 2
     },
     {
-     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
      "records": 2
+    },
+    {
+     "reason": "timely: already building: 93 of 128 lots already permitted",
+     "records": 1
     },
     {
      "reason": "timely: plat 35 months old, nothing started",
      "records": 1
     },
     {
-     "reason": "project: 3 lots (buy box 5+)",
+     "reason": "address: no location on record (no street address or lat/long; returns when Keenan adds one)",
      "records": 1
     }
    ]
@@ -103,24 +103,32 @@
    "load": "2026-12-23",
    "landed_at": "2026-12-23T14:35:04Z",
    "records": 33,
-   "reached": 0,
-   "pending": 33,
-   "overdue": true,
+   "reached": 33,
+   "pending": 0,
+   "overdue": false,
    "lines": {
-    "Not through the gates yet": 33
+    "Ready for your approval": 5,
+    "Waiting on data": 5,
+    "Held at a gate": 23
    },
    "reasons": [
     {
-     "reason": "not read by the gate run yet",
-     "records": 25
+     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
+     "records": 13
     },
     {
-     "reason": "no builder named",
-     "records": 8
+     "reason": "timely: already building (not prioritized)",
+     "records": 7
+    },
+    {
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "records": 3
     }
    ]
   }
  ],
- "pending_loads": 2,
- "overdue": true
+ "pending_loads": 1,
+ "overdue": true,
+ "sheet_built_at": "2026-12-23T10:34:24Z",
+ "due": []
 }

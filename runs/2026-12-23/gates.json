@@ -1,86 +1,90 @@
 {
 "date": "2026-12-23",
-"built_at": "2026-12-23T16:45:53Z",
-"rules_hash": "0446edce2f8b",
+"built_at": "2026-12-23T19:58:33Z",
+"rules_hash": "9d27cf0801c2",
 "mode": "live",
-"leads": 872,
+"leads": 905,
 "steps": {
-"held: timely": 536,
-"held: homebuilder": 101,
-"held: project": 71,
-"held: entity_named": 60,
+"held: timely": 543,
+"held: homebuilder": 99,
+"held: project": 83,
+"held: entity_named": 62,
 "held: address": 37,
+"your approval": 15,
 "held: allocated": 14,
-"your approval": 13,
 "Needs contact": 11,
 "waiting on theirs": 11,
 "Pool": 9,
 "Needs HubSpot": 6,
+"paid lookup": 6,
+"waiting on timely, homebuilder": 4,
 "waiting on project, theirs": 2,
-"waiting on homebuilder": 1
+"waiting on homebuilder": 2,
+"waiting on timely": 1
 },
 "by_gate": {
 "entity_named": {
-"pass": 812,
-"held": 60
+"pass": 843,
+"held": 62
 },
 "address": {
-"pass": 822,
+"pass": 855,
 "held": 50
 },
 "timely": {
-"pass": 324,
-"held": 546,
-"flag": 2
+"pass": 330,
+"held": 554,
+"flag": 21
 },
 "homebuilder": {
-"held": 230,
-"pass": 472,
-"flag": 170
+"held": 228,
+"pass": 485,
+"flag": 192
 },
 "project": {
-"pass": 627,
-"held": 233,
+"pass": 646,
+"held": 247,
 "flag": 12
 },
 "not_financed": {
-"pass": 384,
+"pass": 397,
 "flag": 25,
-"held": 463
+"held": 483
 },
 "theirs": {
 "flag": 250,
-"pass": 619,
+"pass": 652,
 "held": 3
 },
 "contact_on_file": {
-"flag": 482,
-"pass": 390
+"flag": 514,
+"pass": 391
 },
 "paid_lookup": {
-"n/a": 858,
+"n/a": 885,
 "flag": 11,
-"pass": 3
+"pass": 3,
+"wait": 6
 },
 "approval": {
-"n/a": 830,
+"n/a": 855,
 "pass": 15,
-"wait": 27
+"wait": 35
 },
 "hubspot": {
-"n/a": 857,
+"n/a": 890,
 "pass": 9,
 "flag": 6
 },
 "owner_set": {
-"n/a": 872
+"n/a": 905
 },
 "enrolled": {
-"n/a": 872
+"n/a": 905
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 18,
+"suggest: today no -> engine yes": 19,
 "pool: today yes -> engine no": 1
 },
 "unexplained": 0,
@@ -844,7 +848,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-17 + 120 days (typical first permit) = 2027-01-15. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -862,7 +866,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -908,8 +912,8 @@
 "id": "pi:10023629",
 "builder": "Chapter Investments HTX V LLC (plat owner)",
 "project": "Chapter at Bland replat no 1",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plat recorded",
 "date": "2026-09-17",
@@ -917,9 +921,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-17 + 120 days (typical first permit) = 2027-01-15. Medians from Keenan's sheet"
 },
-"evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -934,8 +936,8 @@
 "why": "in the window, 23 days to typical first permit"
 },
 "homebuilder": {
-"result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"result": "pass",
+"why": "FLAG builder not confirmed: confirm they build homes · county records: 2 construction loans"
 },
 "project": {
 "result": "pass",
@@ -955,11 +957,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at homebuilder"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -1959,7 +1961,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-06 + 120 days (typical first permit) = 2026-12-04. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: near 14409 MAELINE ST, HOUSTON, TX 77039",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -1979,7 +1981,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "held",
@@ -2855,7 +2857,7 @@
 "basis": "Estimate, not a recorded date: plat in review 2026-09-15 + 24 days to record + 120 days (typical first permit) = 2027-02-06. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: COUNTY ROAD 330, GRANGER, TX 76530 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -2874,7 +2876,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -3229,7 +3231,7 @@
 "basis": "Estimate, not a recorded date: plat in review 2026-08-06 + 24 days to record + 120 days (typical first permit) = 2026-12-28. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner PATRICK DREWS & AMY DREWS not tied to the builder"
 },
 "gates": {
@@ -3247,7 +3249,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -3826,7 +3828,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-13: development financing is needed at approval = 2026-11-13. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: 1204 UNIVERSITY DR, Durham County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -3846,7 +3848,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "held",
@@ -6729,7 +6731,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-01: development financing is needed at approval = 2026-07-01. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: near 221 BISHOP BLVD, HUTTO, TX 78634",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6748,7 +6750,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -8067,7 +8069,7 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8085,7 +8087,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -8216,7 +8218,7 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8235,7 +8237,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -8291,7 +8293,7 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8310,7 +8312,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -8440,7 +8442,7 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8458,7 +8460,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -9259,7 +9261,7 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-10-05 + 143 days (typical approval) = 2027-02-25. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: near 6310 PARK SOUTH DR CHARLOTTE, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -9279,7 +9281,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "held",
@@ -9396,8 +9398,8 @@
 "id": "pi:4934505",
 "builder": "Homegrown Outdoor Services LLC",
 "project": "2470000054 Gillespie - Invitation Lane",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder+ projectx not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plan filed",
 "date": "2026-10-05",
@@ -9406,7 +9408,6 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-10-05 + 143 days (typical approval) = 2027-02-25. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: SIERRA RD, York County, SC (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -9425,8 +9426,8 @@
 "why": "in the window, 64 days to typical approval"
 },
 "homebuilder": {
-"result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"result": "pass",
+"why": "FLAG builder not confirmed: confirm they build homes · county records: 1 lot takedowns"
 },
 "project": {
 "result": "held",
@@ -9446,11 +9447,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at homebuilder"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -9631,7 +9632,7 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-09-28 + 143 days (typical approval) = 2027-02-18. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -9649,7 +9650,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -11127,7 +11128,7 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-07-23 + 143 days (typical approval) = 2026-12-13. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -11146,7 +11147,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -11427,7 +11428,7 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-07-09 + 143 days (typical approval) = 2026-11-29. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -11445,7 +11446,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -11799,7 +11800,7 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-06-25 + 143 days (typical approval) = 2026-11-15. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan check not checked"
 },
@@ -11818,7 +11819,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "held",
@@ -12022,7 +12023,7 @@
 "basis": "Estimate, not a recorded date: plan filed 2026-06-10 + 143 days (typical approval) = 2026-10-31. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: STANCIL FARM RD, Wake County, NC (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -12041,7 +12042,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -44655,7 +44656,7 @@
 "company_id": "63013488520",
 "approved_at": "",
 "county": "Collin",
-"type": "Lead (filing)",
+"type": "Project (plan filed)",
 "prioritizer": "dropped: outside_lot_band",
 "timing": null,
 "evidence": {
@@ -44733,7 +44734,7 @@
 "company_id": "",
 "approved_at": "",
 "county": "Collin",
-"type": "Lead (filing)",
+"type": "Project (plan filed)",
 "prioritizer": "dropped: outside_lot_band",
 "timing": null,
 "evidence": {
@@ -44812,7 +44813,7 @@
 "company_id": "63013488520",
 "approved_at": "",
 "county": "Collin",
-"type": "Lead (filing)",
+"type": "Project (plan filed)",
 "prioritizer": "dropped: outside_lot_band",
 "timing": null,
 "evidence": {
@@ -47010,7 +47011,13 @@
 "county": "Tarrant",
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-09-17",
+"need_on": "2027-01-15",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-09-17 + 120 days (typical first permit) = 2027-01-15. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "stalled on the county record (Project (subdivided) / Stalled)",
 "homebuilder": "web not checked yet: not checked yet",
@@ -47255,7 +47262,13 @@
 "county": "Tarrant",
 "type": "Project (subdivided)",
 "prioritizer": "dropped: stage_not_a_fit",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-02-17",
+"need_on": "2026-06-17",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-02-17 + 120 days (typical first permit) = 2026-06-17. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "stalled on the county record (Project (subdivided) / Stalled)",
 "homebuilder": "web not checked yet: not checked yet",
@@ -47415,7 +47428,13 @@
 "county": "Tarrant",
 "type": "Project (subdivided)",
 "prioritizer": "dropped: outside_lot_band",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2025-06-23",
+"need_on": "2025-10-21",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2025-06-23 + 120 days (typical first permit) = 2025-10-21. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "stalled on the county record",
 "homebuilder": "web not checked yet: not checked yet",
@@ -47874,8 +47893,8 @@
 "id": "pl:land:rockwell-farms-ph-4|Labb Homes",
 "builder": "Labb Homes",
 "project": "Rockwell Farms Ph 4",
-"step": "held: project",
-"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -47894,9 +47913,6 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-16 + 120 days (typical first permit) = 2026-11-13. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
-"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -47913,16 +47929,16 @@
 "why": "in window: 40 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
-"result": "held",
-"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+"result": "pass",
+"why": "est. 5 lots (10.7 ac plat; research range ~5-12 lots (low end used); the rep confirms on the first call)"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
 },
 "theirs": {
 "result": "pass",
@@ -47933,12 +47949,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "held at project"
+"result": "wait",
+"why": "eligible: every gate passes, none on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at project"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -48036,8 +48052,8 @@
 "id": "pl:land:senators-ridge-ph-4|Bamford & Co",
 "builder": "Bamford & Co",
 "project": "Senators Ridge Ph 4",
-"step": "held: project",
-"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -48056,9 +48072,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-03-20 + 120 days (typical first permit) = 2026-07-18. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
-"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -48076,15 +48090,15 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: not checked yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
-"result": "held",
-"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+"result": "pass",
+"why": "est. 5 lots (12.75 ac plat; earlier-phase lots list at about 2.2 ac each; the rep confirms on the first call)"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -48096,11 +48110,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at project"
+"why": "waits until every gate passes: homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at project"
+"why": "not reachable yet"
 },
 "hubspot": {
 "result": "n/a",
@@ -48281,8 +48295,8 @@
 "id": "pl:land:cash-s-crossing-ph-1|Direct Residential Communities",
 "builder": "Direct Residential Communities",
 "project": "Cash's Crossing Ph 1",
-"step": "held: project",
-"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -48301,9 +48315,6 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-14 + 120 days (typical first permit) = 2027-02-11. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "web not checked yet: not checked yet",
-"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -48320,16 +48331,16 @@
 "why": "in window: in the window, 50 days to typical first permit"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: not checked yet"
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
 },
 "project": {
-"result": "held",
-"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+"result": "pass",
+"why": "est. 20 lots (townhome plat; the builder's $5.3M lot purchase 2026-10-29 (at or under $265k a lot = 20+); the rep confirms on the first call)"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
 },
 "theirs": {
 "result": "pass",
@@ -48340,12 +48351,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "held at project"
+"result": "wait",
+"why": "eligible: every gate passes, none on file"
 },
 "approval": {
-"result": "n/a",
-"why": "held at project"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -48526,8 +48537,8 @@
 "id": "pl:land:barton-creek-holden-hills-ph-1|",
 "builder": "",
 "project": "Barton Creek Holden Hills Ph 1",
-"step": "held: entity_named",
-"sig": "entity_namedx address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Austin",
@@ -48540,7 +48551,6 @@
 "prioritizer": "",
 "timing": null,
 "evidence": {
-"entity_named": "no company named (returns when a lot deed records the buyer)",
 "timely": "not in today's prioritizer output",
 "homebuilder": "web not checked yet: not checked yet",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -48549,8 +48559,8 @@
 },
 "gates": {
 "entity_named": {
-"result": "held",
-"why": "no company named (returns when a lot deed records the buyer)"
+"result": "pass",
+"why": "named: KCP HOLDEN HILLS I LLC (type unknown)"
 },
 "address": {
 "result": "pass",
@@ -48582,11 +48592,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "held at project"
 },
 "approval": {
 "result": "n/a",
-"why": "held at entity_named"
+"why": "held at project"
 },
 "hubspot": {
 "result": "n/a",
@@ -48667,6 +48677,2609 @@
 "approval": {
 "result": "n/a",
 "why": "held at entity_named"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:main-street-subdivision|AMCO GROUP LLC",
+"builder": "AMCO GROUP LLC",
+"project": "Main Street Subdivision",
+"step": "waiting on timely, homebuilder",
+"sig": "entity_named+ address+ timely? homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: AMCO GROUP LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.29675, -81.97766"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: checked: no website of its own confirmed"
+},
+"project": {
+"result": "pass",
+"why": "est. 15 lots (7.1 ac; research range ~15-25 lots (low end used); the rep confirms on the first call)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "waits until every gate passes: timely, homebuilder"
+},
+"approval": {
+"result": "n/a",
+"why": "not reachable yet"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:eden-butler-estates|Artisan Builder Group LLC",
+"builder": "Artisan Builder Group LLC",
+"project": "Eden Butler Estates",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 6,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Clay",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "already building (not prioritized)",
+"homebuilder": "web not checked yet: not checked yet",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Artisan Builder Group LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 29.99871, -81.68530"
+},
+"timely": {
+"result": "held",
+"why": "already building (not prioritized)"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "pass",
+"why": "6 lots"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:st-augustine-shores-unit-7|Ashley Homes",
+"builder": "Ashley Homes",
+"project": "St. Augustine Shores Unit 7",
+"step": "waiting on timely",
+"sig": "entity_named+ address+ timely? homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 98,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "St. Johns",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Ashley Homes"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 29.79792, -81.29082"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "98 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "waits until every gate passes: timely"
+},
+"approval": {
+"result": "n/a",
+"why": "not reachable yet"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:aveline-trail|Cortez Pointe Inc",
+"builder": "Cortez Pointe Inc",
+"project": "Aveline Trail",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Cortez Pointe Inc"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.32767, -81.47495"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:everrange-parcels-26b-18|Dostie Homes LLC",
+"builder": "Dostie Homes LLC",
+"project": "EverRange (Parcels 26B/18)",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 22,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": {
+"label": "Lots bought",
+"date": "2026-10-20",
+"need_on": "",
+"kind": "Construction",
+"basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
+},
+"evidence": {
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Dostie Homes LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.11463, -81.48339"
+},
+"timely": {
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-10-20 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "22 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "wait",
+"why": "eligible: every gate passes, none on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:holland-walk-subdivision|Intact Construction Management Group LLC",
+"builder": "Intact Construction Management Group LLC",
+"project": "Holland Walk Subdivision",
+"step": "waiting on timely, homebuilder",
+"sig": "entity_named+ address+ timely? homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 28,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Nassau",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Intact Construction Management Group LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.65197, -81.94498"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: checked: no website of its own confirmed"
+},
+"project": {
+"result": "pass",
+"why": "28 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "waits until every gate passes: timely, homebuilder"
+},
+"approval": {
+"result": "n/a",
+"why": "not reachable yet"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:kingsley-estates|New Atlantic Builders Inc",
+"builder": "New Atlantic Builders Inc",
+"project": "Kingsley Estates",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 7,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Nassau",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "already building (not prioritized)",
+"homebuilder": "web not checked yet: not checked yet",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: New Atlantic Builders Inc"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.62541, -81.51683"
+},
+"timely": {
+"result": "held",
+"why": "already building (not prioritized)"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "pass",
+"why": "7 lots"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:everrange-parcels-26b-18|Providence Construction Co",
+"builder": "Providence Construction Co",
+"project": "EverRange (Parcels 26B/18)",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 38,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": {
+"label": "Lots bought",
+"date": "2026-10-20",
+"need_on": "",
+"kind": "Construction",
+"basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
+},
+"evidence": {
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Providence Construction Co"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.11463, -81.48339"
+},
+"timely": {
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-10-20 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "38 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "wait",
+"why": "eligible: every gate passes, none on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:everrange-fka-ranger-station|Riverside Homes of North Florida",
+"builder": "Riverside Homes of North Florida",
+"project": "EverRange (fka Ranger Station)",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 175,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "already building (not prioritized)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Riverside Homes of North Florida"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.11227, -81.47542"
+},
+"timely": {
+"result": "held",
+"why": "already building (not prioritized)"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "175 lots"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:everrange-parcels-26b-18|Riverside Homes of North Florida",
+"builder": "Riverside Homes of North Florida",
+"project": "EverRange (Parcels 26B/18)",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 41,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": {
+"label": "Lots bought",
+"date": "2026-10-20",
+"need_on": "",
+"kind": "Construction",
+"basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
+},
+"evidence": {
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Riverside Homes of North Florida"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.11463, -81.48339"
+},
+"timely": {
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-10-20 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "41 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "wait",
+"why": "eligible: every gate passes, none on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:southwind-plantation-phase-2|SEDA Construction",
+"builder": "SEDA Construction",
+"project": "Southwind Plantation Phase 2",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "St. Johns",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: SEDA Construction"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 29.91293, -81.44903"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:sandy-lake-preserve-fka-steven-pass-nassauville-sd|SEDA Construction",
+"builder": "SEDA Construction",
+"project": "Sandy Lake Preserve (fka Steven Pass / Nassauville SD)",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 34,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Nassau",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "already building (not prioritized)",
+"homebuilder": "web not checked yet: not checked yet",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: SEDA Construction"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.60135, -81.51387"
+},
+"timely": {
+"result": "held",
+"why": "already building (not prioritized)"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "pass",
+"why": "34 lots"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:seven-pines|ICI Homes",
+"builder": "ICI Homes",
+"project": "Seven Pines",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 177,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "already building (not prioritized)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: ICI Homes"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.24407, -81.50097"
+},
+"timely": {
+"result": "held",
+"why": "already building (not prioritized)"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "177 lots"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:richardson-townhomes-firestone-townhomes|",
+"builder": "",
+"project": "Richardson Townhomes; Firestone Townhomes",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: PEPAJ PROPERTIES LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.38226, -81.72986"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:barnwell-estates|Corner Lot Development Group LLC",
+"builder": "Corner Lot Development Group LLC",
+"project": "Barnwell Estates",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 14,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Nassau",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "already building (not prioritized)",
+"homebuilder": "web not checked yet: not checked yet",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Corner Lot Development Group LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.62541, -81.51683"
+},
+"timely": {
+"result": "held",
+"why": "already building (not prioritized)"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "pass",
+"why": "14 lots"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:olive-s-walk-subdivision|Freedom Development Group LLC",
+"builder": "Freedom Development Group LLC",
+"project": "Olive's Walk Subdivision",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Freedom Development Group LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.24267, -81.81293"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:moss-pointe-subdivision|MOSS INVESTMENTS OF JAX LLC",
+"builder": "MOSS INVESTMENTS OF JAX LLC",
+"project": "Moss Pointe Subdivision",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: MOSS INVESTMENTS OF JAX LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.23926, -81.72830"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:woodridge-phase-ii|Semanik Investment Corp",
+"builder": "Semanik Investment Corp",
+"project": "Woodridge Phase II",
+"step": "waiting on timely, homebuilder",
+"sig": "entity_named+ address+ timely? homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 11,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "St. Johns",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Semanik Investment Corp"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 29.80195, -81.32352"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: checked: no website of its own confirmed"
+},
+"project": {
+"result": "pass",
+"why": "11 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "waits until every gate passes: timely, homebuilder"
+},
+"approval": {
+"result": "n/a",
+"why": "not reachable yet"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:everrange-parcels-18-20|",
+"builder": "",
+"project": "EverRange (Parcels 18 & 20)",
+"step": "held: entity_named",
+"sig": "entity_namedx address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"entity_named": "no company named (returns when a lot deed records the buyer)",
+"timely": "already building (not prioritized)",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "held",
+"why": "no company named (returns when a lot deed records the buyer)"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.14226, -81.47841"
+},
+"timely": {
+"result": "held",
+"why": "already building (not prioritized)"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at entity_named"
+},
+"approval": {
+"result": "n/a",
+"why": "held at entity_named"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:lofton-creek-reserve|",
+"builder": "",
+"project": "Lofton Creek Reserve",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Nassau",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: POND 900 LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.64017, -81.57999"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:james-point-townhomes|",
+"builder": "",
+"project": "James Point Townhomes",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: JAMES POINT LLP"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.24615, -81.80163"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:natures-pass-single-family-subdivision|",
+"builder": "",
+"project": "Natures Pass Single Family Subdivision",
+"step": "held: entity_named",
+"sig": "entity_namedx address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Clay",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"entity_named": "no company named (returns when a lot deed records the buyer)",
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "held",
+"why": "no company named (returns when a lot deed records the buyer)"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.07870, -81.91754"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at entity_named"
+},
+"approval": {
+"result": "n/a",
+"why": "held at entity_named"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:saratoga-springs-ph-1b-1c-peter-s-creek|",
+"builder": "",
+"project": "Saratoga Springs Ph 1B/1C; Peter's Creek",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Clay",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: SRTG DEV OWNER LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 29.99451, -81.74206"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:pdp5-honey-branch-farms-riverpointe|214 FARM LLC",
+"builder": "214 FARM LLC",
+"project": "PDP5 / Honey Branch Farms / RiverPointe",
+"step": "held: project",
+"sig": "entity_named+ address+ timely+ homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "St. Johns",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": {
+"label": "Lots bought",
+"date": "2026-08-12",
+"need_on": "",
+"kind": "Construction",
+"basis": "Lot purchase 2026-08-12 on the county record; no plat date, so no financing estimate"
+},
+"evidence": {
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: 214 FARM LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 29.90319, -81.53053"
+},
+"timely": {
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-08-12 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:clark-road-townhomes|435 Clark Road Holdings LLC",
+"builder": "435 Clark Road Holdings LLC",
+"project": "Clark Road Townhomes",
+"step": "waiting on timely, homebuilder",
+"sig": "entity_named+ address+ timely? homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 54,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: 435 Clark Road Holdings LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.41489, -81.65969"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: checked: no website of its own confirmed"
+},
+"project": {
+"result": "pass",
+"why": "54 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "waits until every gate passes: timely, homebuilder"
+},
+"approval": {
+"result": "n/a",
+"why": "not reachable yet"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:knotah-road-residential-subdivision|Peter Okonkwo",
+"builder": "Peter Okonkwo",
+"project": "Knotah Road Residential Subdivision",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Peter Okonkwo"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.13733, -81.55861"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:812-a1a-beach-blvd-townhomes|Ponce Landing of St Aug Beach",
+"builder": "Ponce Landing of St Aug Beach",
+"project": "812 A1A Beach Blvd Townhomes",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "St. Johns",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Ponce Landing of St Aug Beach"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 29.83995, -81.26528"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:wildlight|RLS Wildlight LLC",
+"builder": "RLS Wildlight LLC",
+"project": "Wildlight",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Nassau",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "already building (not prioritized)",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: RLS Wildlight LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.63500, -81.63373"
+},
+"timely": {
+"result": "held",
+"why": "already building (not prioritized)"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:ward-s-creek-bocage|",
+"builder": "",
+"project": "Ward's Creek - Bocage",
+"step": "held: entity_named",
+"sig": "entity_namedx address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "St. Johns",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"entity_named": "no company named (returns when a lot deed records the buyer)",
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "held",
+"why": "no company named (returns when a lot deed records the buyer)"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 29.98651, -81.55278"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at entity_named"
+},
+"approval": {
+"result": "n/a",
+"why": "held at entity_named"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:ortega-river-townhome-development|",
+"builder": "",
+"project": "Ortega River Townhome Development",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder? projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Lead (filing)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"homebuilder": "web not checked yet: not checked yet",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: PORT 32 ORTEGA LAND HOLDING LLC"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.27840, -81.71431"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "flag",
+"why": "web not checked yet: not checked yet"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:everrange-parcels-26b-18|ICI Homes",
+"builder": "ICI Homes",
+"project": "EverRange (Parcels 26B/18)",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": 29,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "Duval",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": {
+"label": "Lots bought",
+"date": "2026-10-20",
+"need_on": "",
+"kind": "Construction",
+"basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
+},
+"evidence": {
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: ICI Homes"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 30.11463, -81.48339"
+},
+"timely": {
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-10-20 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "29 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "wait",
+"why": "eligible: every gate passes, none on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:silverleaf|ICI Homes",
+"builder": "ICI Homes",
+"project": "SilverLeaf",
+"step": "held: project",
+"sig": "entity_named+ address+ timely? homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Jacksonville",
+"lots": null,
+"rank": "",
+"company_id": "",
+"approved_at": "",
+"county": "St. Johns",
+"type": "Project (plan filed)",
+"prioritizer": "",
+"timing": null,
+"evidence": {
+"timely": "not in today's prioritizer output",
+"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
+"contact_on_file": "none on file (HubSpot checked first)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: ICI Homes"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 29.97951, -81.51200"
+},
+"timely": {
+"result": "flag",
+"why": "not in today's prioritizer output"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "held",
+"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at project"
+},
+"approval": {
+"result": "n/a",
+"why": "held at project"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:land:ponder-ponder-lake-pkwy-1352-1412-section|GARMAN HOMES LLC",
+"builder": "GARMAN HOMES LLC",
+"project": "Ponder (Ponder Lake Pkwy 1352-1412 section)",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"origin": "projects & land",
+"site_code": "",
+"metro": "Raleigh",
+"lots": 12,
+"rank": "",
+"company_id": "19100250774",
+"approved_at": "",
+"county": "Wake",
+"type": "Project (subdivided)",
+"prioritizer": "",
+"timing": {
+"label": "Lots bought",
+"date": "2026-11-24",
+"need_on": "",
+"kind": "Construction",
+"basis": "Lot purchase 2026-11-24 on the county record; no plat date, so no financing estimate"
+},
+"evidence": {},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: GARMAN HOMES LLC"
+},
+"address": {
+"result": "pass",
+"why": "1400 PONDER LAKE PKWY, WENDELL, NC 27591"
+},
+"timely": {
+"result": "pass",
+"why": "Lots bought, no plat date: lot purchase 2026-11-24 on the county record; no plat date and no home permit on record (confirm the lots are finished)"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "12 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "contact already on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
@@ -53910,7 +56523,13 @@
 "rank": "next 25",
 "company_id": "30637509730",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-07-24",
+"need_on": "2026-11-21",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-07-24 + 120 days (typical first permit) = 2026-11-21. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -54062,7 +56681,13 @@
 "rank": "next 27",
 "company_id": "36283905572",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-10-27",
+"need_on": "2027-02-24",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-10-27 + 120 days (typical first permit) = 2027-02-24. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -54372,7 +56997,13 @@
 "rank": "next 31",
 "company_id": "35140277872",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2025-03-25",
+"need_on": "2025-07-23",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2025-03-25 + 120 days (typical first permit) = 2025-07-23. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -54445,7 +57076,13 @@
 "rank": "next 32",
 "company_id": "29725107572",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-02-12",
+"need_on": "2026-06-12",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-02-12 + 120 days (typical first permit) = 2026-06-12. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -54518,7 +57155,13 @@
 "rank": "next 33",
 "company_id": "30624970337",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-04-07",
+"need_on": "2026-08-05",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-04-07 + 120 days (typical first permit) = 2026-08-05. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -54672,7 +57315,13 @@
 "rank": "next 35",
 "company_id": "31650919268",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-10-30",
+"need_on": "2027-02-27",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-10-30 + 120 days (typical first permit) = 2027-02-27. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -54826,7 +57475,13 @@
 "rank": "next 37",
 "company_id": "",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-10-30",
+"need_on": "2027-02-27",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-10-30 + 120 days (typical first permit) = 2027-02-27. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "web not checked yet: not checked yet",
@@ -54901,7 +57556,13 @@
 "rank": "next 38",
 "company_id": "",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-10-30",
+"need_on": "2027-02-27",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-10-30 + 120 days (typical first permit) = 2027-02-27. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "web not checked yet: not checked yet",
@@ -54976,7 +57637,13 @@
 "rank": "next 39",
 "company_id": "55836257702",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-07-07",
+"need_on": "2026-11-04",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-07-07 + 120 days (typical first permit) = 2026-11-04. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -58771,7 +61438,13 @@
 "rank": "",
 "company_id": "55829078567",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-06-26",
+"need_on": "2026-10-24",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-06-26 + 120 days (typical first permit) = 2026-10-24. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
@@ -59087,7 +61760,13 @@
 "rank": "",
 "company_id": "",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2026-11-16",
+"need_on": "2027-03-16",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2026-11-16 + 120 days (typical first permit) = 2027-03-16. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: infill (infill: no filing in its window)",
 "homebuilder": "held name (not a builder, or not yet mapped)",
@@ -60266,7 +62945,13 @@
 "rank": "",
 "company_id": "",
 "approved_at": "",
-"timing": null,
+"timing": {
+"label": "Plat recorded",
+"date": "2022-11-17",
+"need_on": "2023-03-17",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2022-11-17 + 120 days (typical first permit) = 2023-03-17. Medians from Keenan's sheet"
+},
 "evidence": {
 "timely": "call window: not in a window",
 "homebuilder": "web not checked yet: not checked yet",
@@ -67193,7 +69878,7 @@
 "site_code": "S-37119-00746",
 "metro": "Charlotte",
 "lots": 53,
-"rank": "43",
+"rank": "45",
 "company_id": "17254256248",
 "approved_at": "",
 "timing": null,

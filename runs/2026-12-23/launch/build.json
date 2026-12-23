@@ -2,13 +2,7 @@
  "date": "2026-12-23",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "adf0cd93e1ef9b55332b6d833c551e1f67922102bb03ebcb8573b8f815932e40",
-  "gtm-app.html": "8a0bfa7f3fe97edf558651eb694dd6a55f4ecd3d9677c1e26a828dd2fcf71c85"
- },
- "held": [
-  {
-   "id": "web_queue",
-   "what": "Web presence: look up 1 builder(s) and record each with scripts/web_lookup.py --record (queue: runs/2026-12-23/web-lookup-queue.csv; daily SKILL step 1a6)"
-  }
- ]
+  "app.html": "e94d27a3744792e1618f980ba571b48ec1992ce5b50a76485b018ae18eed159f",
+  "gtm-app.html": "bed13e6f7ceb791105e37988defae32558b68955bfb4e6faf5f930fee66cb05d"
+ }
 }

@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-23T19:57:57Z",
+ "by": "Data refresh",
+ "score": 2,
+ "score_line": "checks not run = 2 (target 0)",
+ "before": 2,
+ "worked": [],
+ "still_not_run": [
+  {
+   "id": "pi:1674735",
+   "builder": "Keystone Custom Homes (Evans Coghill Homes)",
+   "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
+   "check": "HubSpot read-back",
+   "why": "Approved and loan check CLEAR, but no phone or email on Keenan's tab, in HubSpot or from the earlier Elementix lookup, so there is no company-contact-Lead record to read back; no contact lookup or HubSpot create in this pass",
+   "waits_on": "Ryan's release (Strategist runs it); needs a contact first"
+  },
+  {
+   "id": "pi:1674966",
+   "builder": "Plattner Custom Builders",
+   "project": "Giordano",
+   "check": "HubSpot read-back",
+   "why": "Approved and loan check CLEAR, but phone only (no deliverable email on record), so HubSpot cannot hold the contact and there is nothing to read back; no HubSpot create in this pass",
+   "waits_on": "Ryan's release (Strategist runs it); needs a good email first"
+  }
+ ],
+ "todo_key": "efcaf249e01b6b32"
+}
