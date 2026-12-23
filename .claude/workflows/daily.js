@@ -4,6 +4,7 @@ export const meta = {
   whenToUse: 'The /daily morning run once README.md marks this script ready. Pass args {date: "YYYY-MM-DD", notes: "..."}.',
   phases: [
     { title: 'Prioritize and score', detail: 'builder-prioritization and scoreboard run side by side' },
+    { title: 'Processing', detail: 'builder-prioritization works the check list until checks not run = 0 (D-104)' },
     { title: 'Contacts and briefs', detail: 'one skip-trace then one brief per new builder, no barrier' },
     { title: 'Merge', detail: 'cheap merge of per-builder files into contacts.md and briefs/INDEX.md' },
     { title: 'Strategist', detail: 'priorities, Ron list, conversion read, dashboard' },
@@ -56,6 +57,14 @@ if (!callList) throw new Error('Call List failed; nothing to prepare')
 const builders = callList.newBuilders || []
 log(`${builders.length} new builders today; ${(callList.flagged || []).length} flagged`)
 
+phase('Processing')
+// D-104 (Ryan, 2026-12-22: "The data refresh is a process. It can't be accountable"): one agent works every check not run.
+// The agent runs coverage.py --todo itself; check_run "processing" fails a run whose check list has no report.
+const processing = await agent(
+  `processing ${date}: run python3 -I scripts/coverage.py --date ${date} --todo, then work ${runDir}/processing-todo.csv and the daily research queue ("Waiting on data" leads in ${runDir}/gates.json, verify_queue.py --area-todo) per your Processing section, and end with coverage.py --report. Return the report path, your SCORE line as summary, and one flagged line per check still not run (lead, check, why, who it waits on).`,
+  { agentType: 'builder-prioritization', phase: 'Processing', label: 'processing', schema: SHORT })
+if (!processing) log('Processing failed: check_run "processing" will list the unworked check list')
+
 phase('Contacts and briefs')
 // Paused Workers are data in rules/workers.json (Ryan, 2026-12-01: "pause sending the Briefs until we've refined the templates").
 // While outreach_prep.paused is true this phase must not run; the script is an unrun draft and has no file read, so it stops here.
@@ -77,6 +86,7 @@ const merged = await agent(
 
 phase('Strategist')
 const results = {
+  processing: processing ? { path: processing.path, score: processing.summary, flagged: processing.flagged } : 'processing failed',
   callList: { path: callList.path, counts: callList.counts, flagged: callList.flagged, newBuilders: builders.length },
   scoreboard: scoreboard ? { path: scoreboard.path, headline: scoreboard.summary, flagged: scoreboard.flagged } : 'scoreboard failed',
   prepared: prepared.filter(Boolean).map(p => p.summary),

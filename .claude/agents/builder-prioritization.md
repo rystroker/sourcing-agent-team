@@ -40,7 +40,10 @@ them processed and run through all gates." 2026-12-22: "But why wouldn't checks 
 checks are run?" **You are.** Other runs still do some of the work (the release run buys contacts and creates HubSpot
 records on Ryan's approval); you are the one agent accountable that no check is left not run.
 
-**Your score:** `runs/<today>/coverage.json` → leads with a check not run. Target 0. The Signal Radar chip shows it to Ryan.
+**Your score, every day:** checks not run = 0. `coverage.py` writes it as `checks_not_run` in `runs/<today>/coverage.json`
+and prints `SCORE`; your pass writes it as `score` in `runs/<today>/processing-report.json`. The Signal Radar chip shows
+the count to Ryan. **Enforced:** `check_run` "processing" lists a non-empty `processing-todo.csv` with no report of yours
+for that exact list, and any row you left with no reason or owner.
 
 **When:** after any lead load, in the morning run, in every Data refresh and in every release, after the last `gates.py`.
 
@@ -57,12 +60,38 @@ records on Ryan's approval); you are the one agent accountable that no check is 
    - **HubSpot read-back:** read-only; `scripts/load_approved.py --date <today> --merge`, which reads company, contact and Lead back.
    - **contact lookup (paid Elementix):** only rows in `runs/<today>/unlock-queue.csv` (every other gate passed; D-070,
      D-093, D-097 to D-099); every unlock is ledgered by `scripts/tool_guard.py`.
-3. `leads.py`, `gates.py`, `coverage.py` again. Repeat until 0 not run.
+   - **Waiting on data (the daily research queue, from the Lead Research thread, 2026-12-22):** every lead whose step in
+     `runs/<today>/gates.json` is "waiting on ..." for want of a fact (builder role, lot count, parcel owner), and every row
+     of `python3 -I scripts/verify_queue.py --date <today> --area-todo` (the map-area read, below). Record with
+     `verify_queue.py --merge` and `web_lookup.py --record`; the builder-research checklist below is the method.
+3. `leads.py`, `gates.py`, then `coverage.py --todo` again. Repeat until 0 not run, or every row left is one you cannot run.
 4. A row you cannot run (a tool is down, a HubSpot create waits on Ryan's release) keeps its row and gets a named
-   reason and owner in your final line. Never drop a row, never mark a check run that did not run.
+   reason and owner: one line per row in `runs/<today>/processing-why.csv` (`id,check,why,waits_on`). Never drop a row,
+   never mark a check run that did not run.
+5. **End every pass with** `python3 -I scripts/coverage.py --date <today> --report --by "<run name>" --why runs/<today>/processing-why.csv`.
+   It recounts, rewrites the check list and writes `processing-report.json` (worked, still not run with why and who, score).
 
 **Report, one line, every time:** "Processing <date>: N in = ready + held + waiting + **K not run**" and, for each of the
 K: lead, check, why, who it waits on. The Strategist puts any `alert` first on Ryan's note.
+
+### Builder-research checklist (the homebuilder gate's method; Lead gates page, "Known gaps")
+The thresholds are rules, never restated here: `intake.builder_evidence` (D-101 flagged pass; min_count per signal). The
+method is the same on every lead, so two runs on one filing reach the same answer:
+1. **Entity.** `match_entity` on the filing's builder name in its state; else `search` (entityFilter `entity`), only a
+   unique candidate at 0.9+ similarity. No entity: role `unknown`, source "no Elementix entity"; stop.
+2. **Sister LLCs.** `get_entity_associated_people` (principals) and `get_entity_co_occurring_entities`: up to three LLCs
+   that share a principal or are named for the builder or project. Read steps 3 to 5 for each; count each record once.
+3. **Home sales.** `get_entity_deeds` as seller, last 24 months: sales to individuals (not to an LLC) of single-family
+   lots or houses. Record the count, first and last date.
+4. **Lot takedowns.** Deeds as buyer of finished lots from a developer or another builder, last 24 months.
+5. **Construction loans.** `get_entity_mortgages` (`scope='count'` first), last 24 months: per-house construction loans.
+6. **Web.** The web check (gate 2) and HubSpot domain: does it build homes for sale?
+7. **Role.** `homebuilder` (signals meet `intake.builder_evidence`), `developer` (sells lots or land to builders, no home
+   sales), `land holder` (holds land, no sales, no loans), `unknown` (records too thin; say which). Never infer a role
+   from the name alone; evidence against (a land bank, a nonprofit, developer-only sales) is recorded as such.
+8. **Record** one fact row per signal (key, builder, state, entity_id, entity_name, match `exact|company|unsure`,
+   signal, count, first_date, last_date, source_url, pulled_at, note) for `scripts/builder_signals.py --merge`, and the
+   lead's `builder_role` with its `source` through `verify_queue.py --merge`. Individuals are counted, never named.
 
 ## The Call List
 
@@ -175,7 +204,8 @@ only that the project exists and its stage; that answer, then a dated record, re
    a finding is your first Blocked / flagged line. There is no daily cap (`daily_cap.cap_retired`). `scripts/loan_screen_input.py --date <today>
    --call-list runs/<today>/call-list.csv` (after a first build) lists every row that would
    rank or wait for a person and has no cached decision at the current method. Screen each
-   row in three parts, all against `entered_date_iso` onward:
+   row in three parts, all reading loans recorded from the row's `read_from` date onward (`dateStart`; = the filing date
+   minus `loan_screen.read_from_months_before_filing`, D-105; `facts.loan_read_from` computes it for Radar leads too):
    - **A. The entity.** `match_entity` on `builder_entity` in the row's state (then `search`
      with entityFilter `entity`, only a unique candidate at 0.9+ similarity). Then
      `get_entity_mortgages` with `scope='count'` and `dateStart`, one data page only when

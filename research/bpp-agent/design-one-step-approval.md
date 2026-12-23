@@ -1,5 +1,8 @@
 # Design: one-step approval (Approve is Ryan's only step)
 
+**Status, 2026-12-23:** Ryan said "ok" to the design going ahead (design). Decision 1 (Approve alone launches the chain)
+and decision 2 (company-match confidence, 0.85) approved; decisions 3 to 11 open. Nothing is built.
+
 Ryan, 2026-12-23: "have the agent design the one-step approval process". On the Signal Radar he presses Approve on each
 lead, then "Release N approvals to Allocation": "these have all been Approved… why am I being asked to release". DESIGN
 ONLY: nothing here is built. Measured against `research/bpp-agent/process-spec.md`.
@@ -24,7 +27,7 @@ ready ──Approve (triage doc)──► approved, idle            ready ──
 | process-spec state | Change |
 |---|---|
 | `ready` | unchanged (Ryan's pace) |
-| *(new)* `approved:queued` | replaces today's unnamed "approved, not released" wait. Owner: BPP agent (D-104). Limit: picked up within 2 hours on weekdays (the next Data refresh), else by the next morning run. Alert: past 2 refreshes |
+| *(new)* `approved:queued` | replaces today's unnamed "approved, not released" wait. Owner: BPP agent (D-104). Target: picked up by the next Data refresh (2 hours on weekdays), else by the next morning run. Alert: 24 hours after approval (Ryan, 2026-12-23 (decision 4, "b"): alert at 24 hours) |
 | *(removed)* release | the Release button, the `loan_requests` doc of kind `release` and Ryan's second press go away |
 | `needs_hubspot` | split by reason, each with an owner, a deadline and an alert (§5) |
 | `needs_contact` after approval | should not happen: the paid lookup already runs before approval (D-070, D-097, D-098). A case that slips through (e.g. Keystone) is owned by the BPP agent, which reads the contacts on the linked HubSpot company first |
@@ -41,32 +44,74 @@ ready ──Approve (triage doc)──► approved, idle            ready ──
 | Idempotency | Already built for the release and kept: an intent row in `data/hubspot-writes.csv` before every write, pushed first; a live duplicate search before every create; `signal_id` unique per Lead; read-back after every write; resume of a dead run's intents by a duplicate search first ("never write twice", release.md step 4.4). A second run on the same queue plans zero new writes. `load_approved --merge` is idempotent |
 | Approval mid-run | The run snapshots `triage` at start (`radar-triage.json` `pulled`). An Approve after that waits for the next run; the debounce fires it 15 minutes later |
 | Undo before pickup | The doc's decision is cleared and the lead returns to `ready`. Nothing was written |
-| Undo after HubSpot records exist | Records are never deleted or merged (ground rule 2). The lead leaves the Pool and returns to `ready`, shown as "HubSpot records kept: approve again to reuse them". A later Approve links them (duplicate check finds them) instead of creating new ones |
+| Undo after pickup | None (Ryan, decision 3: "I don't need this functionality right now"). A mistaken lead is handled by Reject or Bad lead later; records are never deleted |
 | Undo after a rep has it | The button is disabled: the Rough is changed only through `rough_remove.py` (app-threads "no hand edits") |
 
-## 3. HubSpot duplicates: a written company-match rule
+## 3. HubSpot company match: a confidence score, the agent picks above 0.85 (Ryan's decision 2)
 
-Today a "possible duplicate" waits on the Radar for Ryan's link-or-new call (D-035, release.md step 4.3). On 2026-12-22:
-JS Development / Envision since 12-17; Marquis Homes & Co and William Ryan Homes Texas x2 since 12-21. Proposed rule,
-applied in order, first match wins. It records `linked_by_rule: R<n>` in `data/hubspot-writes.csv`:
+Ryan, 2026-12-23 (decision 2 of 11; D-NEW-companymatch): "yes, the agent picks when the confidence level its above 85%.
+Otherwise it gives the sales manager the functionality to choose between the choices that it presents as the highest
+likely options."
 
-| # | Rule | Action |
+**How it works**
+- **Candidates:** for each approved lead's builder, every HubSpot company the match finds (registry ids plus a read-only
+  name search).
+- **Score:** each candidate gets a confidence from 0 to 1, the sum of its signals, capped at 1.
+- **Above 0.85:** the agent links automatically. The link is logged in `data/hubspot-writes.csv` with the score and its signals.
+- **0.85 or below:** the lead waits in **"needs your pick"**. Ryan sees the top candidates (at most 3, ranked), each with
+  its score and the 2 or 3 facts behind it, plus **"create new"**, and chooses with one tap. The tap is stored in
+  `data/registry/dupe-verdicts.csv` (same / different), so it trains the score.
+- **Ron's Friday list** keeps only merge candidates (two records of one builder). Agents never merge.
+- **The threshold** is a rule: `intake.hubspot_gate.company_match.auto_link_min = 0.85` in `rules/prioritization.json`,
+  logged with `scripts/rules_log.py` with Ryan's words when built.
+
+| Signal | Adds | Source |
 |---|---|---|
-| R1 | The registry already ties the builder to one company (`registry.best_company`: a "chosen" lookup row, the rep-owned record, latest activity) | link |
-| R2 | Exactly one company whose normalized name equals the builder's (case, punctuation, LLC / Inc / Co, trailing whitespace and carriage returns removed: "Grand Homes\r" = "Grand Homes") in the project's state | link |
-| R3 | Two or more R2 hits in the state, exactly one owned by an active rep | link to the rep's record; the others go on Ron's Friday list as merge candidates (no merge by agents) |
-| R4 | Two or more R2 hits, no rep owner, one with contacts and logged activity, the rest empty | link to the active one; the others go on Ron's list |
-| R5 | A name hit only in another state | link when its domain or a contact's email domain matches the lead's; else create a new company and add a Ron line ("possible cross-state twin") |
-| R6 | True conflict: hits owned by two different active reps; a hit whose domain or officer contradicts the lead; a name shared by different builders (the registry's held names) | the lead waits in `needs_hubspot:conflict`, owner Ron, on his Friday list, deadline that Friday 3 PM ET |
+| Registry tie (a person chose this record: lookup "chosen", a same verdict, or the rep-owned record already linked) | +0.60 | `data/registry/` |
+| Identity match: the company's domain equals the builder's own website from the web check, a contact's email domain does, or an Elementix officer of the builder's entity is a contact on the company | +0.40 | web lookups, HubSpot, Elementix (read-only) |
+| Exact normalized name (case, punctuation, carriage returns removed) | +0.35 | HubSpot name |
+| Core name (LLC / Inc / Homes / Builders removed) equal, not exact | +0.20 | HubSpot name |
+| Same state as the project | +0.30 | HubSpot state; Market Data county |
+| Other state | −0.40 | as above |
+| Owned by an active rep | +0.15 | HubSpot owner; `rules/team.json` |
+| Activity logged in the last 12 months | +0.10 | HubSpot |
+| The builder's name appears in the company domain | +0.25 | HubSpot domain |
+| Ryan or a rep said "different" for this pair | the candidate is removed | `dupe-verdicts.csv` |
 
-Precondition (from the audit, RC5): the company match must cover every approved lead's builder and every gate-run builder,
-not only the 346 "actionable" ones (`pull_company_match.py`). Its failed pulls must stop the step and say so (audit F33).
+**Calibration on the pairs already labeled** (`research/bpp-agent/calibrate_company_match.py`, output
+`company-match-calibration.csv`):
+- 17 labeled pairs exist: 11 same / different verdicts, 5 records set aside as wrong, 1 chosen. All are hard,
+  ambiguous cases; the 367 unambiguous single matches carry no label.
+- Scored without the registry-tie and identity signals (not in that data), 2 pairs pass 0.85. 1 is right (Skyline);
+  1 is **wrong**: "Stylecraft" vs Stylecraft Builders TX, the same name in the same state but a different builder.
+- **Precision at 0.85 on the hard cases: 1 of 2.** Name, state, owner and activity alone do not tell two same-named
+  builders apart.
+
+**So, design (keeps Ryan's 0.85):**
+- **Auto-link** also requires an identity signal, either a registry tie or an identity match. A candidate with only
+  name, state and activity signals goes to Ryan's pick, whatever its score. That rule would have sent Stylecraft to
+  Ryan.
+- **Before auto-link goes on:** with no shadow run (decision 5), the labels come from Ryan's live picks and the
+  existing verdicts. Precision at 0.85 is reported on at least 50 labeled pairs. Auto-link stays off until precision is 0.95 or higher.
+  The 0.95 bar is a proposed target; Ryan sets it.
+
+**Failure state:** `needs_hubspot:your_pick`, owner Ryan, shown in the 8:00 AM digest (§16). Alert in the Strategist's
+note after 2 digests unanswered.
+
+**Precondition** (from the audit, RC5): the company match must cover every approved lead's builder and every gate-run
+builder, not only the 346 "actionable" ones (`pull_company_match.py`). A failed pull must stop the step and say so
+(audit F33).
+
+**Tests:**
+- Rerun the calibration on the live labels (Ryan's picks): precision at 0.85 is reported, with Stylecraft-type cases routed to the pick.
+- The 4 leads waiting on Ryan today (JS Development / Envision, Marquis, William Ryan x2) each show their top 3 with scores.
+- Grand Homes ("Grand Homes\r", 14 contacts) scores above 0.85 only once its registry tie exists.
 
 ### Decisions touched
 
 | Decision | Today | Change | Needs Ryan's re-approval |
 |---|---|---|---|
-| D-029 / D-035 `leads.release_chain` | Approve then press Release; a possible duplicate waits for Ryan's link-or-new | Approve alone launches the chain; duplicates follow R1–R6, only R6 conflicts wait (on Ron's list) | **yes** |
+| D-029 / D-035 `leads.release_chain` | Approve then press Release; a possible duplicate waits for Ryan's link-or-new | Approve alone launches the chain | **approved 2026-12-23** (D-NEW-onestep) |
 | D-096 `process.publishing` | a release fires the Data refresh | unchanged in substance ("a processing run fires the refresh"); wording only | no (wording) |
 | D-053 `intake.one_file` | "its Release creates its HubSpot Lead" | "its approval creates…" | no (wording) |
 | D-066 `operations.release_to_main` | release pushes to main | the same for the renamed routine, each git command alone (D-106) | no |
@@ -74,8 +119,8 @@ not only the 346 "actionable" ones (`pull_company_match.py`). Its failed pulls m
 | D-070, D-097, D-098, D-099 paid lookups before approval | unchanged | — | no |
 | D-028 owner changes only on Ryan's yes | unchanged (Leads and companies are created owner blank) | — | no |
 | D-104 BPP accountable for every check | extends to "approved:queued" until Pool or a named reason | — | no (in scope) |
-| R1–R6 company-match rule | not written | new rule in `rules/prioritization.json` (`intake.hubspot_gate.company_match`), logged via `rules_log.py` | **yes** (new rule) |
-| Undo after records exist (records kept, lead back to ready) | not defined | new | **yes** |
+| Company-match confidence, auto-link above 0.85 | not written | `intake.hubspot_gate.company_match.auto_link_min` 0.85; below it, Ryan picks from the top 3 | **approved 2026-12-23** (D-NEW-companymatch) |
+| Undo after records exist | not defined | not built; on the Later list (decision 3) | answered: "not now" |
 
 ## 4. Guardrails kept
 
@@ -91,7 +136,7 @@ not only the 346 "actionable" ones (`pull_company_match.py`). Its failed pulls m
 
 | State | Owner | Maximum time | Alert when exceeded |
 |---|---|---|---|
-| `approved:queued` | BPP agent | 2 hours on weekdays; next morning run otherwise | health check line; the Strategist's note; push to Ryan after 24 h (as the D-091 ladder does) |
+| `approved:queued` | BPP agent | target: the next refresh (2 hours on weekdays), else the next morning run | at 24 hours: health check line, the Strategist's note and a push to Ryan (decision 4, "b") |
 | `processing` (run died) | BPP agent | 60 minutes (run-queue lock limit) | run-queue `--health` (exists) |
 | `needs_hubspot:write_refused` (Ron item 17, permission) | Ron | his next Friday list | Monday health line if still open |
 | `needs_hubspot:readback_mismatch` | BPP agent, then Ron | next processing run; then the Friday list | as above |
@@ -100,7 +145,7 @@ not only the 346 "actionable" ones (`pull_company_match.py`). Its failed pulls m
 | `gated:held` after a re-check | terminal, with its reason | — | — |
 
 Job 1 scores (`scripts/process_audit.py`) then read:
-- **Approved → Pool:** approved leads in the Pool ÷ approved leads past their maximum time. Target: 100% within limits.
+- **Approved → Pool:** approved leads reaching the Pool by the next refresh (target), and approved leads still out of the Pool after 24 hours with no named reason (alert; target 0).
 - **Checks not run:** unchanged.
 - **Hand fixes:** a Release press no longer exists to count. Any hand create or hand ledger record still counts.
 
@@ -151,41 +196,50 @@ and that state equals `gates.json` step (zero disagreements). Grep shows no othe
 **Test:** run the processing plan twice on the same queue: the second plan has 0 creates. Plant an intent left by a dead
 run: the resume path finds the record and marks it linked.
 
-## 9. Undo semantics (systems engineer)
+## 9. Undo semantics (systems engineer; Ryan's decision 3)
+
+Ryan, 2026-12-23 (decision 3): "Decision 3 is a complicated decision - I don't need this functionality right now".
 
 | When Ryan presses undo | Result |
 |---|---|
-| before pickup (inside the 15-minute debounce, or before the next run) | the decision is cancelled; nothing was written; lead back to `ready` |
-| after HubSpot records exist | the lead leaves the Pool, back to `ready` marked "HubSpot records kept". Records are never deleted or merged (ground rule 2). A later Approve links them |
-| after the lead is on a rep's Rough (see section 18) | undo is disabled; the rep's Bad lead button or `rough_remove.py` is the path |
+| before pickup (inside the 15-minute window) | the decision is cancelled; nothing was written; lead back to `ready` |
+| after pickup (the processing run has started or HubSpot records exist) | **no undo.** The button reads "Approved ✓ (processing)" and cannot be pressed. A mistaken lead is handled later by Reject (§19) or the rep's Bad lead button (D-085). HubSpot records are never deleted (ground rule 2) |
 
-**Test:** three replayed triage exports (undo before pickup, after creates, after Rough). The first plans 0 writes. The
-second shows the lead back to `ready` with its HubSpot ids kept and no delete op in the plan. The third shows the button
-disabled in the built page.
+"Undo after records exist" is on the Later list below.
 
-## 10. SLA: approval → Pool within one Data refresh cycle (systems engineer)
+**Test:** two replayed triage exports. Undo before pickup: the run plans 0 writes. Undo pressed after pickup: the
+built page shows the button disabled, and the run's plan is unchanged.
 
-- **Limit:** 2 hours on weekdays (refreshes every 2 hours from 7:37 AM to 5:37 PM ET). An approval after 5:37 PM or on a
-  weekend: by the next morning run, or the Sunday prep refresh.
+## 10. SLA: approval → Pool, alert at 24 hours (systems engineer; Ryan's decision 4)
+
+Ryan, 2026-12-23 (decision 4, A 2 hours / B 24 hours): "b".
+
+- **Target:** an approved lead reaches the Pool by the next Data refresh: 2 hours on weekdays (refreshes every 2 hours
+  from 7:37 AM to 5:37 PM ET). An approval after 5:37 PM or on a weekend: by the next morning run or the Sunday prep refresh.
 - **Measured** by `scripts/process_audit.py`: approval time (`triage.at`) to the first funnel `placed: Allocation` event.
-- **Alert:** an approved lead past its limit and not in the Pool, with no named reason, goes in the health check and the
-  Strategist's note. After 24 hours it is a push to Ryan (D-091 ladder).
-- **Job 1 score:** approved → Pool inside the limit, % (target 100%). Leads waiting with a named reason and owner (§5)
-  are counted apart from misses.
+- **Alert at 24 hours:** an approved lead still not in the Pool 24 hours after approval, with no named reason and owner
+  (§5), goes to the health check, the Strategist's note and a push to Ryan. Missing the 2-hour target alone is only
+  reported in the daily score, not alerted.
+- **Job 1 score:**
+  - share of approvals in the Pool by the next refresh (target 100%);
+  - count of approvals out of the Pool past 24 hours with no named reason (target 0).
+  - Leads waiting with a named reason and owner are counted apart.
 
-**Test:** on the trace script, replay 12-17 to 12-22 approvals. The 9 approved leads short of the Pool all show as overdue
-with their reason; a lead with a reason and owner shows as waiting, not as a miss.
+**Test:** replay 12-17 to 12-22 approvals through the trace script. The 9 approved leads short of the Pool show as past
+24 hours (alert) with their reasons. A lead approved 3 hours ago is a missed target in the score but raises no alert.
 
-## 11. Shadow run, 2–3 days, then cut over (systems engineer)
+## 11. Cutover: switch right away (systems engineer; Ryan's decision 5)
 
-- **During the shadow:** today's Release path stays live. After each real release, the new path computes, without
-  writing, what it would have done. It reads the same triage snapshot and runs `release_creates.py --plan` and
-  `load_approved --merge` on a worktree copy.
-- **Comparison:** `research/bpp-agent/shadow-<date>.csv`, one row per lead: old outcome, new outcome, match.
-- **Cutover:** only after 2 consecutive weekdays (at least 10 approvals) with zero mismatches. Every mismatch is either
-  explained by an approved design change (R1–R6 linking a duplicate the old path sent to Ryan) or fixed. Ryan says go.
+Ryan, 2026-12-23 (decision 5, A after a clean 2-day shadow / B switch right away): "b".
 
-**Test:** the shadow itself. A mismatch without an approved explanation blocks the cutover.
+- **No shadow run.** Once built, the new path is rehearsed on a worktree of the day's run (D-091 rule 6: the 7 tests
+  in §6, HubSpot read-only). Then it merges, and the Release button is removed in the same merge.
+- **Watching the first live runs:** the 24-hour alert (§10, decision 4) and the Job 1 scores (approvals in the Pool by
+  the next refresh; past 24 hours with no named reason, target 0).
+- **The company-match auto-link** still waits for its precision bar (§3, decision 12). Until then every match at or
+  below the bar, or without an identity signal, goes to Ryan's pick.
+
+**Test:** the worktree rehearsal itself. A failure in any of the 7 tests is a hold.
 
 ## 12. Approvals shown best first (GTM Strategist)
 
@@ -198,15 +252,10 @@ with their reason; a lead with a reason and owner shows as waiting, not as a mis
 **Test:** for today's ready list, the order on the page equals `master_ranking.csv` rank order for the same builders
 (zero inversions).
 
-## 13. Pool supply alert (GTM Strategist)
+## 13. Pool supply count, no alert for now (GTM Strategist; Ryan's decision 6)
 
-- **Rule:** when ready-to-allocate leads (Pool, not yet dealt) are fewer than the open Rough slots (40 per rep, D-102,
-  minus filled), alert with the gap: "Pool 15 vs 43 open slots: short 28". Today's numbers are 15 builders offered and
-  43 open (Ben 20/40, Mike 17/40).
-- **Where:** the Strategist's note, the GTM tab and the Job 2 inputs. Pushed to Ryan only when the gap grows 2 days in a row.
-
-**Test:** compute from `pool.json` and `rough-state.json` on 12-22: the alert shows a gap of 28. With a planted Pool of 50,
-no alert.
+Ryan, 2026-12-23 (decision 6): "b for now". No alert. The Job 1 report keeps the count, ready-to-allocate leads vs
+open Rough slots (today 15 vs 43), as a number only. The alert is on the Later list.
 
 ## 14. Auto-approve: later, only with Ryan's yes, off by default (GTM Strategist)
 
@@ -320,17 +369,31 @@ to a query.
 
 | # | Decision | Changes |
 |---|---|---|
-| 1 | Approve alone launches the chain; the Release button goes (D-029 / D-035 re-worded) | §1, §2 |
-| 2 | Duplicates follow the written R1–R6 rule; only true conflicts wait, on Ron's Friday list | §3 |
-| 3 | Undo after HubSpot records exist: records kept, lead back to ready, re-approval reuses them | §9 |
-| 4 | SLA: approval → Pool within one refresh cycle (2 h), alert when missed | §10 |
-| 5 | Cutover only after a clean 2-day shadow run | §11 |
-| 6 | Pool supply alert when the Pool is smaller than the open Rough slots | §13 |
-| 7 | Auto-approve rule written, off by default, with its follow-up plan (turned on later only by Ryan) | §14 |
-| 8 | One daily approval digest at 8:00 AM ET with 4 facts per lead | §16, §17 |
-| 9 | Approve = deal to a rep (allocation rule proposes the rep; Ryan can switch). Re-approves CLAUDE.md Allocation, D-102, the Pool door (D-048 / D-053) and D-028's "yes" | §18 |
-| 10 | Reject with one reason replaces Hold; reasons feed Job 2 | §19 |
-| 11 | Approval scorecard by weekly cohort after 2 weeks | §20 |
+| 1 | Approve alone launches the chain; the Release button goes (D-029 / D-035 re-worded). **Ryan, 2026-12-23: "yes, approve alone launches the chain"** (D-NEW-onestep) | §1, §2 |
+| 2 | Company match by confidence: the agent links above 0.85, else Ryan picks from the top 3. **Ryan, 2026-12-23: "yes, the agent picks when the confidence level its above 85%..."** (D-NEW-companymatch) | §3 |
+| 3 | Undo after HubSpot records exist. **Ryan, 2026-12-23: "Decision 3 is a complicated decision - I don't need this functionality right now"**: no undo after pickup; on the Later list | §9 |
+| 4 | SLA approval → Pool. **Ryan, 2026-12-23: "b"**: the target stays the next refresh; the alert fires at 24 hours, not 2 | §10, §5 |
+| 5 | Cutover. **Ryan, 2026-12-23: "b"**: switch right away once built and rehearsed on a worktree; no shadow run | §11 |
+| 6 | Pool supply alert. **Ryan, 2026-12-23: "b for now"**: no alert; count kept in the Job 1 report; on the Later list | §13 |
+| 7 | Auto-approve: **not now, on the Later list** (Ryan: "approve all", sheet 7-12) | §14 |
+| 8 | **The 4 facts on the existing Ready list, best first; no digest or push** ("approve all") | §16, §17 |
+| 9 | **Approve = deal to a rep: owning rep first, else the rep with more open slots; shown before the tap; Ryan can switch** ("approve all"; D-NEW-dealonapprove) | §18 |
+| 10 | **Reject replaces Hold, reason optional** ("approve all"; D-NEW-rejectreason) | §19 |
+| 11 | Approval scorecard: **report only, no alert** ("approve all") | §20 |
 
 Wording only, no re-approval: D-096, D-053's "Release" word, D-066 (routine renamed). In scope already: §7 one writer,
 §8 idempotency key, §12 order, §15 days-to-sheet (audit and reporting).
+
+| 12 | Company-match auto-link **only above 0.85 AND with an identity match**, from day 1; else Ryan's pick from the top 3; weekly wrong-link check ("approve all"; D-NEW-companymatch) | §3 |
+
+**All 12 decided (2026-12-23).** Ryan approved the fix plan the same day ("approve all", including the GO).
+
+## Later (not in this build)
+
+| Item | Why later |
+|---|---|
+| Undo after HubSpot records exist (records kept, lead back to ready, re-approval reuses them) | Ryan, 2026-12-23: "Decision 3 is a complicated decision - I don't need this functionality right now" |
+| Pool supply alert (§13) | Ryan, 2026-12-23 (decision 6): "b for now" |
+| Shadow run before cutover | Ryan, 2026-12-23 (decision 5): "b", switch right away |
+| Auto-approve (§14) | not written now (Ryan, "approve all" on recommendation 7); revisit with the approval scorecard |
+| 8:00 AM digest and push (§16) | recommendation 8: the 4 facts go on the existing Ready list instead |

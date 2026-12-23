@@ -89,6 +89,17 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
    writes `runs/<today>/jev-doctor.json`. If `ok` is false, it is the first line of Blocked
    / flagged in every file you write today and the first line of Ryan's note: every typed
    decision will dry-run to a person until the key is fixed. Carry on regardless.
+   **Job 1 scores lead Ryan's note** (Ryan, 2026-12-23: "add all 6 to the plan"; fix plan conditions 7 and 9).
+   `python3 -I scripts/process_audit.py --date <today> --score` writes `runs/<today>/job1-score.json`. Its `line` is the
+   first line of Ryan's note, after any Jev failure:
+   - checks not run;
+   - passed-every-gate leads in the Pool;
+   - hand fixes;
+   - approved leads past 24 hours.
+   Next to it: the trend vs the baseline (`research/bpp-agent/job1-baseline-2026-12-23.json`) and any switch under
+   `rules/prioritization.json` `fixes` that is turned off. Targets by 2027-01-15, each held 5 weekdays: 0, 100%, 0.
+   **Fridays**, one weekly note to Ryan: the Job 1 scores of each weekday, the trend vs the baseline, and the fixes that
+   went live that week (one per day, each behind its switch).
    **Lead coverage (D-091 rule 6).** After the last `gates.py`: `python3 -I scripts/coverage.py --date <today>`, then read
    `runs/<today>/coverage.json`. Any `alert` line is the first line of Ryan's note, in plain words with the lead, the
    check and its owner; `ladder.amber` rows (a check not run two gate runs in a row) follow it under Blocked / flagged.

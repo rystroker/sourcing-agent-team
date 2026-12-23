@@ -8,7 +8,14 @@ Alocation pool". This script is that audit's Part 1 and, later, the Job 1 score.
 
     python3 -I scripts/process_audit.py --date 2026-12-22          writes research/bpp-agent/trace-<date>.csv, -totals.md, -totals.json
     python3 -I scripts/process_audit.py --date 2026-12-22 --out DIR
+    python3 -I scripts/process_audit.py --date 2026-12-23 --score   the daily Job 1 scores -> runs/<date>/job1-score.json
+    python3 -I scripts/process_audit.py --date 2026-12-23 --score --baseline   also research/bpp-agent/job1-baseline-<date>.json
     python3 -I scripts/process_audit.py --test
+
+Job 1 scores (fix 10; Ryan, 2026-12-23: "add all 6 to the plan"; switch rules fixes.job1_scores.on):
+  checks not run (target 0) · passed every gate and in the Pool, share (target 100%) · hand fixes that day (target 0):
+  a commit on main that writes run data (rules fixes.job1_scores.hand_fix_paths) and was not made by a scheduled run
+  (run_commit_patterns) · approved leads short of the Pool past 24 hours with no named reason (decision 4, target 0).
 
 Reads (never writes): data/market-data/market.csv and changes.csv (the loaded records), runs/<d>/candidates.csv (the
 prioritizer), runs/<d>/leads.json (labels before the gates), every runs/2026-12-*/gates.json up to <d> (the gate history),
@@ -294,6 +301,14 @@ def self_test():
         cases += [("the gate-row sum reconciles", "5 in = " in txt and "MISMATCH" not in txt),
                   ("the record sum reconciles", f"{len(M)} records = " in txt and txt.split(f"{len(M)} records = ")[1].split("\n")[0].endswith(f"= {len(M)}")),
                   ("job 1 pool share", T["job1"]["in_pool"] == 2 and T["job1"]["passed_every_gate"] == 4)]
+        C = {"hand_fix_paths": ["runs/", "data/publish-ledger.csv"], "hand_fix_exclude": ["decisions-in-force.json", "/dryruns/"],
+             "run_commit_patterns": [r"^Data refresh", r"^Merge", r"^Release \d"]}
+        cases += [("a ledger record by hand is a hand fix", is_hand_fix("Publish ledger: record live", ["data/publish-ledger.csv"], C)),
+                  ("a scheduled refresh is not", not is_hand_fix("Data refresh: full HubSpot refresh", ["runs/2026-12-22/a.csv"], C)),
+                  ("a decision render is not", not is_hand_fix("D-105: ...", ["runs/2026-12-22/decisions-in-force.json", "data/decisions.csv"], C)),
+                  ("a dry run is not", not is_hand_fix("Alert ladder", ["runs/2026-12-22/dryruns/x/input.csv"], C)),
+                  ("the release run's own commit is not", not is_hand_fix("Release 9:45pm ET: 8 to Allocation", ["runs/2026-12-22/a.csv"], C)),
+                  ("a thread's 'Release re-checks' commit is", is_hand_fix("Release re-checks a loan result", ["data/verify/facts.csv", "runs/x/y.csv"], C))]
         ok = True
         for name, good in cases:
             print(("PASS " if good else "FAIL ") + name)
@@ -302,15 +317,83 @@ def self_test():
         return 0 if ok else 1
 
 
+def job1_cfg(root=ROOT):
+    R = json.load(open(os.path.join(root, "rules", "prioritization.json"), encoding="utf-8"))
+    return (R.get("fixes") or {}).get("job1_scores") or {}, {k: bool(v.get("on")) for k, v in (R.get("fixes") or {}).items()}
+
+
+def is_hand_fix(subject, paths, cfg):
+    """Pure. A commit is a hand fix when it writes run data and no scheduled run made it."""
+    if any(re.match(p, subject) for p in cfg.get("run_commit_patterns", [])):
+        return False
+    hit = [p for p in paths if any(p.startswith(h) for h in cfg.get("hand_fix_paths", []))
+           and not any(x in p for x in cfg.get("hand_fix_exclude", []))]
+    return bool(hit)
+
+
+def hand_fixes(date, cfg, root=ROOT):
+    """Commits on the checked-out branch during the US Eastern day <date> that are hand fixes: [{commit, subject, files}]."""
+    import subprocess
+    d = dt.date.fromisoformat(date)
+    since, until = f"{d.isoformat()}T05:00:00Z", f"{(d + dt.timedelta(days=1)).isoformat()}T05:00:00Z"
+    out = subprocess.run(["git", "log", "--no-merges", f"--since={since}", f"--until={until}", "--name-only", "--format=@@%h|%s"],
+                         cwd=root, capture_output=True, text=True).stdout
+    res, cur = [], None
+    for line in out.splitlines():
+        if line.startswith("@@"):
+            h, _, subj = line[2:].partition("|")
+            cur = {"commit": h, "subject": subj, "files": []}
+            res.append(cur)
+        elif line.strip() and cur is not None:
+            cur["files"].append(line.strip())
+    return [dict(c, files=c["files"][:5]) for c in res if is_hand_fix(c["subject"], c["files"], cfg)]
+
+
+def score(date, root=ROOT):
+    """The Job 1 scores for one run date, from the trace and git. -> dict (written to runs/<date>/job1-score.json)."""
+    cfg, switches = job1_cfg(root)
+    D = load(date, root)
+    rows, today = trace(D)
+    T = totals(rows, today, date)
+    J = T["job1"]
+    G = T["gate_rows_by_state_status"]
+    past24 = G.get("needs_hubspot / overdue", 0)
+    hf = hand_fixes(date, cfg, root)
+    out = {"date": date, "computed_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "checks_not_run": J["checks_not_run"], "passed_every_gate": J["passed_every_gate"], "in_pool": J["in_pool"],
+           "pool_share": J["pool_share"], "approved_past_24h_no_reason": past24, "hand_fixes": len(hf), "hand_fix_commits": hf,
+           "never_gated": T["records_by_state"].get("never_gated", 0), "switches": switches, "targets": cfg.get("targets", {})}
+    share = f"{round(100 * J['pool_share'])}%" if J["pool_share"] is not None else "n/a"
+    out["line"] = (f"JOB 1 {date}: checks not run {J['checks_not_run']} (target 0) · in the Pool {J['in_pool']} of {J['passed_every_gate']} "
+                   f"passed ({share}; target 100%) · hand fixes {len(hf)} (target 0) · approved past 24 h {past24}"
+                   + ("" if all(switches.values()) else " · switched off: " + ", ".join(k for k, v in switches.items() if not v)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date"); ap.add_argument("--out", default=os.path.join(ROOT, "research", "bpp-agent"))
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--score", action="store_true", help="the daily Job 1 scores -> runs/<date>/job1-score.json")
+    ap.add_argument("--baseline", action="store_true", help="with --score: also save research/bpp-agent/job1-baseline-<date>.json")
     a = ap.parse_args()
     if a.test:
         return self_test()
     if not a.date:
         ap.error("--date")
+    if a.score:
+        cfg, _ = job1_cfg()
+        if not cfg.get("on"):
+            print("JOB 1: scores switched off (rules fixes.job1_scores.on)")
+            return 0
+        S = score(a.date)
+        json.dump(S, open(os.path.join(ROOT, "runs", a.date, "job1-score.json"), "w", encoding="utf-8"), indent=1)
+        if a.baseline:
+            json.dump(S, open(os.path.join(a.out, f"job1-baseline-{a.date}.json"), "w", encoding="utf-8"), indent=1)
+        print(S["line"])
+        for c in S["hand_fix_commits"]:
+            print(f"  hand fix: {c['commit']} {c['subject'][:90]}")
+        return 0
     D = load(a.date)
     rows, today = trace(D)
     cols = ["state", "status", "status_why", "market_id", "record_type", "source_tab", "metro", "county", "builder", "project",

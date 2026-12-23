@@ -52,11 +52,14 @@ def cached(x):
     return (bool(c) and c.get("method", "v1") >= a.method) or x["key"] in prev_done
 skipped = [x for x in sel if cached(x)]
 sel = [x for x in sel if not cached(x)]
-cols = ["key","tier","builder","builder_entity","metro","county","state","project","site_code","type","entered_date_iso","lots_n","parcel_apn","address","lat","lon"]
+import sys; sys.path.insert(0, os.path.join(ROOT, "scripts")); import facts
+# read_from = the Elementix dateStart: filing date minus loan_screen.read_from_months_before_filing (D-105)
+cols = ["key","tier","builder","builder_entity","metro","county","state","project","site_code","type","entered_date_iso","read_from","lots_n","parcel_apn","address","lat","lon"]
 out = a.out or os.path.join(ROOT, "runs", a.date, "loan-screen-input.csv")
 with open(out, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader()
     for x in sel:
+        x["read_from"] = facts.loan_read_from(x.get("entered_date_iso") or "")
         x["state"] = ls.get("state_by_county", {}).get(x["county"].strip(), ls["state_by_metro"][x["metro"].strip()])
         w.writerow(x)
 print(f"{len(sel)} rows to screen ({len(skipped)} already decided: cache or {prev_name or 'no previous'} decisions-loan.csv) -> {os.path.relpath(out, ROOT)}")
