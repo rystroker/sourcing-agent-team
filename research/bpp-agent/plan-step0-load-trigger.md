@@ -31,3 +31,23 @@ Design Agent, the GTM Strategist and run this to full completion and publishm, w
 2. UI: Step 0 placement, wording, what Keenan must see at a glance?
 3. GTM Strategist: Ryan's "without any approvals from me" vs the fix plan's conditions (one fix live per weekday;
    fix 1 count seen by Ryan before live; reps not disrupted). What ships live today, what stays behind a switch?
+
+## Reviews (2026-12-23) and what changed
+
+| Reviewer | Verdict | Taken |
+|---|---|---|
+| Systems Engineer | chunk 2 not needed for uploads: the 12-23 cause is the morning sheet folder, written before the upload; rewrite it (`market_data.py --emit-sheet --force`) and the existing gates read any new tab. Cap re-fires. Weekend: run the Data refresh 7 days, not a new task. Keenan's session likely can't fire another account's task | load mode = emit --force + lead_triage + prioritize; `load_watch.py --due` (due only when the upload landed after the folder); `market_data.py` prints a LOAD line; fix 1 kept as its own fix, computed from the run's own rows (no flapping); weekend cron = trunk |
+| User Experience Lead | tab "0 · Add Leads", band "New Uploads"; "upload" throughout; Keenan's headers; counts add up to Added; "Fix in your workbook"; alarm chip; Keenan can't open Ryan's private app | all taken; Keenan's access = trunk question |
+| GTM Strategist | publish today; switches on automatically after each scores check, one per weekday: Processing 12-24, fix 1 live 12-25, upload trigger 12-28; condition 3 waived, condition 2 kept; rehearsal must show rep files unchanged | schedule adopted; D-NEW-step0 |
+
+## Rehearsal (worktree of 12-23)
+
+| Check | Result |
+|---|---|
+| Load chain on the 12-23 upload | 33 of 33 reached the gates (14 held timely, 8 project, 8 not run loan, 3 no builder named) |
+| Existing rows changed by the upload | 3 (Dallas land rows, still held, at project instead of timely) |
+| Rep files (rough-state, cadence-arms, call-list) | unchanged |
+| Same-day rerun | 0 new ledger events |
+| Switches off: gate rows vs base | 0 of 872 differ |
+| Fix 1 live | +163 rows, 0 duplicate ids, rerun stable; Caruso Copia Pines held "allocated" (already with a rep) |
+| Self-tests | gates, gate_every_project, load_watch, market_data, rules_log, check_run --test, check_alignment: pass. check_run on 12-23: the 3 blocks seen on base (not from this work) |
