@@ -2678,3 +2678,4 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 
 ## 2026-12-23 · One-step approval: decisions 1–11 (design d29d6c62)
 - Decision 1, Approve alone launches the D-035 chain and the Release button goes (changes D-029/D-035): "yes, approve alone launches the chain". Recorded on the BPP branch as D-NEW-onestep.
+- Decision 2, HubSpot company match: "yes, the agent picks when the confidence level its above 85%. Otherwise it gives the sales manager the functionality to choose between the choices that it presents as the highest likely options." Became (design): auto-link above 0.85 match confidence; otherwise Ryan picks with one tap from the top ranked candidates (with scores and facts) or "create new"; threshold in rules (logged). D-NEW-companymatch on the BPP branch. (Ryan also replied "adhd" to a long version of this question: keep decision questions to 3 bullets.)
