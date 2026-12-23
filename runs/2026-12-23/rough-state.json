@@ -43,7 +43,7 @@
  ],
  "inputs_sha256": {
   "builder-history.csv": "a8bb1f82df006ad235b1b29cc298e334fa64dd00fc11b1df07523c5c599ed3b7",
-  "launch/engage-checks.json": "a93c40a6031e8a8fda7a76d1fc5cd7811e03ff31d7375d05f8f671d704530604",
+  "launch/engage-checks.json": "9760a42f76d1d2f71d36ef2116990bfb249efd9972126083ed4cea856d51b3b8",
   "rough-activity-hubspot.csv": "7526eb596cab6254a20f492699f74711831873b97f6fd664fbc7fee94319996c"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-23)",
@@ -4023,7 +4023,7 @@
      "emails": 0,
      "entered": "2026-12-23",
      "entry_offer": {
-      "at": "2026-12-23T20:43:43Z",
+      "at": "2026-12-23T22:44:00Z",
       "company_id": "63013362701",
       "hold": "allocated: current (ben)",
       "key": "NL-14880E32|AZ Homes LLC (Mohammad Albitar)",
@@ -8632,7 +8632,7 @@
      "emails": 0,
      "entered": "2026-12-23",
      "entry_offer": {
-      "at": "2026-12-23T20:43:43Z",
+      "at": "2026-12-23T22:44:00Z",
       "company_id": "63031526761",
       "hold": "allocated: current (mike)",
       "key": "NL-9599FAA8|Bridgeport Homes",

@@ -9881,3 +9881,15 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-23T20:43:36Z,2026-12-23,L-000544,furthest_gate,Pool,Rep (Mike),master_leads.py,source changed
 2026-12-23T20:43:36Z,2026-12-23,L-000544,status,In the Pool,With Mike now,master_leads.py,source changed
 2026-12-23T20:43:36Z,2026-12-23,L-000544,rep,,Mike,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-000912,furthest_gate,,Contact on file · needed,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-000912,status,Waiting on data,Needs contact,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-000918,furthest_gate,,Contact on file · needed,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-000918,status,Waiting on data,Needs contact,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-000998,furthest_gate,,Your approval · waiting,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-000998,status,Waiting on data,Ready for your approval,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-001000,furthest_gate,,Your approval · waiting,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-001000,status,Waiting on data,Ready for your approval,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-001008,furthest_gate,,Your approval · waiting,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-001008,status,Waiting on data,Ready for your approval,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-001010,furthest_gate,,Your approval · waiting,master_leads.py,source changed
+2026-12-23T22:43:39Z,2026-12-23,L-001010,status,Waiting on data,Ready for your approval,master_leads.py,source changed

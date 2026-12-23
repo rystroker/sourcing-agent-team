@@ -1,6 +1,6 @@
 {
 "date": "2026-12-23",
-"built_at": "2026-12-23T20:42:19Z",
+"built_at": "2026-12-23T22:41:59Z",
 "rules_hash": "9d27cf0801c2",
 "mode": "live",
 "leads": 905,
@@ -10,13 +10,12 @@
 "held: project": 83,
 "held: entity_named": 62,
 "held: address": 37,
-"your approval": 15,
+"your approval": 19,
 "held: allocated": 14,
-"Needs contact": 11,
+"Needs contact": 13,
 "waiting on theirs": 11,
 "Pool": 9,
 "Needs HubSpot": 6,
-"paid lookup": 6,
 "waiting on timely, homebuilder": 4,
 "waiting on project, theirs": 2,
 "waiting on homebuilder": 2,
@@ -57,19 +56,18 @@
 "held": 3
 },
 "contact_on_file": {
-"flag": 514,
-"pass": 391
+"flag": 510,
+"pass": 395
 },
 "paid_lookup": {
 "n/a": 885,
-"flag": 11,
-"pass": 3,
-"wait": 6
+"flag": 13,
+"pass": 7
 },
 "approval": {
-"n/a": 855,
+"n/a": 857,
 "pass": 15,
-"wait": 35
+"wait": 33
 },
 "hubspot": {
 "n/a": 890,
@@ -47893,8 +47891,8 @@
 "id": "pl:land:rockwell-farms-ph-4|Labb Homes",
 "builder": "Labb Homes",
 "project": "Rockwell Farms Ph 4",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -47913,7 +47911,8 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-16 + 120 days (typical first permit) = 2026-11-13. Medians from Keenan's sheet"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"paid_lookup": "lookup done: no_officer"
 },
 "gates": {
 "entity_named": {
@@ -47949,12 +47948,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "flag",
+"why": "lookup done: no_officer"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "needs contact: the paid lookup found none (no_officer)"
 },
 "hubspot": {
 "result": "n/a",
@@ -48295,8 +48294,8 @@
 "id": "pl:land:cash-s-crossing-ph-1|Direct Residential Communities",
 "builder": "Direct Residential Communities",
 "project": "Cash's Crossing Ph 1",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -48315,7 +48314,8 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-14 + 120 days (typical first permit) = 2027-02-11. Medians from Keenan's sheet"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"paid_lookup": "lookup done: no_officer"
 },
 "gates": {
 "entity_named": {
@@ -48351,12 +48351,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "flag",
+"why": "lookup done: no_officer"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "needs contact: the paid lookup found none (no_officer)"
 },
 "hubspot": {
 "result": "n/a",
@@ -49006,8 +49006,8 @@
 "id": "pl:land:everrange-parcels-26b-18|Dostie Homes LLC",
 "builder": "Dostie Homes LLC",
 "project": "EverRange (Parcels 26B/18)",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -49025,9 +49025,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -49058,12 +49056,12 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
 "result": "wait",
@@ -49242,8 +49240,8 @@
 "id": "pl:land:everrange-parcels-26b-18|Providence Construction Co",
 "builder": "Providence Construction Co",
 "project": "EverRange (Parcels 26B/18)",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -49261,9 +49259,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -49294,12 +49290,12 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
 "result": "wait",
@@ -49400,8 +49396,8 @@
 "id": "pl:land:everrange-parcels-26b-18|Riverside Homes of North Florida",
 "builder": "Riverside Homes of North Florida",
 "project": "EverRange (Parcels 26B/18)",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -49419,9 +49415,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -49452,12 +49446,12 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
 "result": "wait",
@@ -51061,8 +51055,8 @@
 "id": "pl:land:everrange-parcels-26b-18|ICI Homes",
 "builder": "ICI Homes",
 "project": "EverRange (Parcels 26B/18)",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -51080,9 +51074,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -51113,12 +51105,12 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
 "result": "wait",

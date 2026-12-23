@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2025-09-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 446 of 446 total results. [2026-12-23 step 3, 09:41 ET: live total 446 confirmed by LIMIT 1; rows unchanged]
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2025-09-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name [2026-12-23 step 3 data refresh, 17:42 ET: re-run live, harvested by script]
+# footer: Showing 446 of 446 total results. [2026-12-23 step 3 data refresh, 17:42 ET: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2025-09-02T16:16:34.127Z	Unassigned
 svn® international corp	2026-04-29T21:20:58.858Z	9127636591
@@ -400,7 +400,7 @@ soundbuilt northwest llc	2026-05-08T15:45:40.149Z	54830306720
 stepping stone homes	2026-05-08T13:29:30.272Z	54835537078
 jlm living	2026-07-10T14:38:04.361Z	55106750210
 pinnacle homes	2026-09-21T17:43:58.076Z	55326415926
-giampaolo investments limited	2026-05-28T15:01:42.236Z	55340617018
+triple m metal	2026-05-28T15:01:42.236Z	55340617018
 partnerbuilt	2026-05-29T13:58:52.717Z	55354433167
 bws	2026-05-29T13:46:05.927Z	55354814333
 sitewire	2026-06-10T17:06:33.922Z	55543254914

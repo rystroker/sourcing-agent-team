@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-01-01' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 382 of 382 total results. [2026-12-23 step 3, 09:41 ET: live total 382 confirmed by LIMIT 1; rows unchanged]
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-01-01' GROUP BY COMPANY.hs_object_id, COMPANY.name [2026-12-23 step 3 data refresh, 17:42 ET: re-run live, harvested by script]
+# footer: Showing 382 of 382 total results. [2026-12-23 step 3 data refresh, 17:42 ET: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2024-06-24T15:03:37.653Z	Unassigned
 svn® international corp	2024-07-11T18:30:49.522Z	9127636591

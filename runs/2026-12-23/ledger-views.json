@@ -1,6 +1,6 @@
 {
  "GTM gate feedback": {
-  "as_of": "2026-12-23T19:58:33Z",
+  "as_of": "2026-12-23T22:41:59Z",
   "by_gate": {
    "timely": {
     "flag": 21,
@@ -12,12 +12,12 @@
   "rules_hash": "9d27cf0801c2"
  },
  "Held view": {
-  "as_of": "2026-12-23T19:58:33Z",
+  "as_of": "2026-12-23T22:41:59Z",
   "projects": 905,
   "rules_hash": "9d27cf0801c2",
   "steps": {
    "Needs HubSpot": 6,
-   "Needs contact": 11,
+   "Needs contact": 13,
    "Pool": 9,
    "held: address": 37,
    "held: allocated": 14,
@@ -25,18 +25,17 @@
    "held: homebuilder": 99,
    "held: project": 83,
    "held: timely": 543,
-   "paid lookup": 6,
    "waiting on homebuilder": 2,
    "waiting on project, theirs": 2,
    "waiting on theirs": 11,
    "waiting on timely": 1,
    "waiting on timely, homebuilder": 4,
-   "your approval": 15
+   "your approval": 19
   }
  },
  "Lead gates page": {
   "after": 15,
-  "as_of": "2026-12-23T19:58:33Z",
+  "as_of": "2026-12-23T22:41:59Z",
   "by_gate": {
    "address": {
     "held": 50,
@@ -49,8 +48,8 @@
     "pass": 15
    },
    "contact_on_file": {
-    "flag": 514,
-    "pass": 391
+    "flag": 510,
+    "pass": 395
    },
    "enrolled": {},
    "entity_named": {
@@ -73,8 +72,8 @@
    },
    "owner_set": {},
    "paid_lookup": {
-    "flag": 11,
-    "pass": 3
+    "flag": 13,
+    "pass": 7
    },
    "project": {
     "flag": 12,
@@ -94,11 +93,11 @@
   },
   "passed": 44,
   "projects": 905,
-  "ready": 15,
+  "ready": 19,
   "rules_hash": "9d27cf0801c2"
  },
  "Signal Explorer tabs": {
-  "as_of": "2026-12-23T19:58:33Z",
+  "as_of": "2026-12-23T22:41:59Z",
   "held": 838,
   "held_allocated": 135,
   "held_other": 0,
@@ -106,10 +105,10 @@
   "lead_builders": 579,
   "lead_status": {
    "held": 703,
-   "needs": 16,
+   "needs": 18,
    "pool": 7,
-   "ready": 15,
-   "waiting": 26,
+   "ready": 19,
+   "waiting": 20,
    "with a rep before": 104,
    "with a rep now": 143
   },
@@ -117,8 +116,8 @@
   "with_rep": 247
  },
  "Signal Radar": {
-  "as_of": "2026-12-23T19:58:33Z",
-  "ready": 15,
+  "as_of": "2026-12-23T22:41:59Z",
+  "ready": 19,
   "rules_hash": "9d27cf0801c2",
   "step_mismatch": 0
  }

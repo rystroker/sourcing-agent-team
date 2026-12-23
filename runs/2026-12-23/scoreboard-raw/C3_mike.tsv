@@ -1,5 +1,5 @@
-# query: SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' ORDER BY hs_timestamp DESC LIMIT 3 [2026-12-23 data refresh, 15:43 ET: re-run live, harvested by script]
-# footer: Showing 3 of 51 total results. [2026-12-23 data refresh, 15:43 ET: re-run live, harvested by script]
+# query: SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' ORDER BY hs_timestamp DESC LIMIT 3 [2026-12-23 step 3 data refresh, 17:42 ET: re-run live, harvested by script]
+# footer: Showing 3 of 51 total results. [2026-12-23 step 3 data refresh, 17:42 ET: re-run live, harvested by script]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
 ICI Homes	124177189381	2026-12-22	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
 Giddens Homes	123876336418	2026-12-17	Inbound (INBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7

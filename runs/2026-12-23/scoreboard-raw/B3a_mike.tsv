@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2025-09-01' AND hs_timestamp < '2026-02-01' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 206 of 206 total results. [2026-12-23 step 3, 09:41 ET: live total 206 confirmed by LIMIT 1; rows unchanged]
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2025-09-01' AND hs_timestamp < '2026-02-01' GROUP BY COMPANY.hs_object_id, COMPANY.name [2026-12-23 step 3 data refresh, 17:42 ET: re-run live, harvested by script]
+# footer: Showing 206 of 206 total results. [2026-12-23 step 3 data refresh, 17:42 ET: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2025-09-02T17:01:19.385Z	Unassigned
 roofstock	2025-11-18T20:36:34.196Z	9127659191

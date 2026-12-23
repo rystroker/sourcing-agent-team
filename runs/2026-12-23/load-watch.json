@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "built_at": "2026-12-23T20:43:29Z",
+ "built_at": "2026-12-23T22:44:01Z",
  "alert_hours": 2,
  "loads": [
   {
@@ -63,9 +63,9 @@
    "overdue": false,
    "lines": {
     "Allocated to a rep": 2,
-    "Ready for your approval": 7,
+    "Ready for your approval": 5,
     "Waiting on data": 2,
-    "Waiting on a contact": 2,
+    "Waiting on a contact": 4,
     "Held at a gate": 23
    },
    "reasons": [
@@ -78,11 +78,11 @@
      "records": 4
     },
     {
-     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
+     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
      "records": 2
     },
     {
-     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
+     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
      "records": 2
     },
     {
@@ -90,11 +90,11 @@
      "records": 1
     },
     {
-     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "reason": "timely: plat 29 months old, nothing started",
      "records": 1
     },
     {
-     "reason": "timely: plat 35 months old, nothing started",
+     "reason": "address: no location on record (no street address or lat/long; returns when Keenan adds one)",
      "records": 1
     }
    ]

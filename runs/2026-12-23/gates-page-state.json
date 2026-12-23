@@ -1680,14 +1680,14 @@
 },
 "contact_on_file": {
 "held": 0,
-"flag": 514,
-"pass": 391,
+"flag": 510,
+"pass": 395,
 "held_ids": []
 },
 "paid_lookup": {
 "held": 0,
-"flag": 11,
-"pass": 3,
+"flag": 13,
+"pass": 7,
 "held_ids": []
 },
 "approval": {
@@ -1736,7 +1736,7 @@
 ]
 }
 },
-"built_at": "2026-12-23 15:50 ET",
+"built_at": "2026-12-23 17:49 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
@@ -3473,6 +3473,6 @@
 ]
 }
 },
-"built_at": "2026-12-23 15:02 ET"
+"built_at": "2026-12-23 15:50 ET"
 }
 }
