@@ -2671,3 +2671,7 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 - Ryan: "the timeline column on the signal radar is blank on more than half of these projects" → "what is the plan to improve the timing column?" → asked how a systems engineer would improve it (A all 6 / B three) → "a".
 - Also: "'Keenan's Projects & land rows' doesn't exist" (pl: leads come from the Signal Explorer / Market Data feed); and "ok" to the one-step approval design.
 - Became: a fix-plan item for the Builder Prioritization and Processing agent (design only until the fix plan is approved): the Timely gate writes one timing record per lead that every page reads; one function; recomputed each run; a reason instead of "—"; no-date leads go to a data-gap queue owned by Keenan's feed; golden test cases; a check_run contradiction check.
+
+## 2026-12-23 · Messages between threads: always allowed, visible on both sides
+- Ryan: "always allow claude to send a message to another session - just make sure that I am able to see that note on both sessions".
+- Became: send_message stays on the allow list (no prompt); every thread's reply quotes any message it sent, with the target thread's name (reference/app-threads.md "Messages between threads").

@@ -90,3 +90,9 @@ A rebuild reads copies of the app dbs. Before any mid-day rebuild: ArtifactData 
 to `runs/<today>/launch/engage-checks.json` and `picks.json` (`{"docs": [...]}`), then `rough.py`, `load_picks.py
 --released-only --apply` (set `loaded_at` in the db, pinned), `funnel.py --sync`, then `refresh_today.py`. refresh_today
 prints this under BEFORE YOU PUBLISH when either copy is older than an hour.
+
+## Messages between threads (Ryan, 2026-12-23)
+"always allow claude to send a message to another session - just make sure that I am able to see that note on both sessions".
+- `send_message` to another session never asks for permission (`.claude/settings.json` allow list).
+- The receiving session shows the note as its own turn. The sending session shows it too: every reply that sent a message
+  quotes it in full (or its key lines if long), with the target thread's name, under "Sent to <thread>".
