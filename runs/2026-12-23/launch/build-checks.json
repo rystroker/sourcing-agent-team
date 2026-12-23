@@ -12,19 +12,39 @@
   "contact_record": [],
   "county": [],
   "coverage": [
-   "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC \u00b7 Shaw Ridge III (pi_raleigh:24075137): web / builder check not run; owner: Builder Prioritization and Processing (web lookup)",
    "Keystone Custom Homes (Evans Coghill Homes) \u00b7 Mayes Meadows Ph 2 (Sub-Infra/BMP) (pi:1674735): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)",
    "Plattner Custom Builders \u00b7 Giordano (pi:1674966): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)"
   ],
   "dates": [
+   "Priority project with no date: Evans Coghill Homes \u00b7 The Childers Subdivision (group 1)",
    "Priority project with no date: Giddens Homes \u00b7 Scofield Farms Phase 2 (group 1.5)"
   ],
   "decisions": [],
   "elementix": [],
   "engage": [],
   "engaged_effort": [],
-  "facts": [],
-  "funnel": [],
+  "facts": [
+   "Arthur Rutenberg Homes franchise (ben's Rough) is a held name",
+   "Evans Coghill Homes (ben's Rough) is a held name",
+   "PINNACLE HOMES USA (ben's Rough) is a held name",
+   "Niblock Homes (ben's Rough) is a held name",
+   "Risewell Homes (ben's Rough) is a held name",
+   "SSC (mike's Rough) is a held name"
+  ],
+  "funnel": [
+   "Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json"
+  ],
   "gtm": [],
   "health": [],
   "health_time": [],
@@ -37,9 +57,7 @@
   "loop": [],
   "meter": [],
   "not_theirs": [],
-  "note": [
-   "priorities.md not produced"
-  ],
+  "note": [],
   "old_run_write": [],
   "one_door": [],
   "one_resolver": [],
@@ -49,9 +67,7 @@
   "pool_link": [],
   "pulls": [],
   "release_stale": [],
-  "ron": [
-   "ron-hubspot.md not produced"
-  ],
+  "ron": [],
   "rough": [],
   "rules": [],
   "run_status": [],

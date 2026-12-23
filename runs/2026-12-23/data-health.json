@@ -1,17 +1,17 @@
 {
  "date": "2026-12-23",
- "built_at": "2026-12-23T10:45:56Z",
+ "built_at": "2026-12-23T12:47:18Z",
  "built_on_et": "2026-12-23",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-23T10:38:56Z",
+   "at": "2026-12-23T12:41:30Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 5:38 AM ET",
+   "headline": "Last refresh 7:41 AM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 5:39 AM ET",
-    "Scoreboard: pulled 5:38 AM ET",
-    "My Projects: pulled 5:44 AM ET",
+    "Allocation and Call Sheets: pulled 7:41 AM ET",
+    "Scoreboard: pulled 7:45 AM ET",
+    "My Projects: pulled 7:41 AM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -94,17 +94,17 @@
   },
   "elementix": {
    "status": "warn",
-   "n_due": 22,
+   "n_due": 24,
    "n_blocking": 0,
-   "headline": "22 checks due",
+   "headline": "24 checks due",
    "detail": [
     "Checks dated Dec 7 to Dec 22.",
     "Due: Marquis Homes / Snyder Hankins Custom Homes \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-10",
     "Due: Gracepoint Homes \u00b7 last checked 2026-12-14: re-check after 7 days",
+    "Due: Risewell Homes \u00b7 last checked 2026-12-09: re-check after 7 days",
     "Due: Raleigh Custom Homes \u00b7 last checked 2026-12-07: re-check after 7 days",
     "Due: Mangum Design-Build \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-22",
-    "Due: South Creek Construction \u00b7 last checked 2026-12-14: re-check after 7 days",
-    "Due: Four Corners of Charlotte \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-17"
+    "Due: South Creek Construction \u00b7 last checked 2026-12-14: re-check after 7 days"
    ],
    "oldest": "2026-12-07",
    "label": "Elementix",
@@ -114,7 +114,7 @@
     "allocation"
    ],
    "affects_text": "loan checks on Allocation",
-   "fix": "Run the 22 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+   "fix": "Run the 24 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
   }
  },
  "history": [

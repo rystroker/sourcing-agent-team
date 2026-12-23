@@ -1,10 +1,10 @@
 {
  "date": "2026-12-23",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-23T10:41:32Z",
+ "as_of": "2026-12-23T12:43:57Z",
  "rules_hash": "0446edce2f8b",
  "steps": {
-  "held: homebuilder": 100,
+  "held: homebuilder": 101,
   "held: entity_named": 60,
   "Needs contact": 11,
   "held: project": 71,
@@ -15,14 +15,13 @@
   "held: address": 37,
   "held: timely": 536,
   "waiting on project, theirs": 2,
-  "waiting on homebuilder": 2,
-  "paid lookup": 1,
-  "your approval": 12
+  "your approval": 13,
+  "waiting on homebuilder": 1
  },
  "gates_rows": 872,
- "not_in_pool": 695,
- "held": 683,
- "passed": 12,
+ "not_in_pool": 697,
+ "held": 684,
+ "passed": 13,
  "held_allocated": 135,
  "held_other": 0,
  "allocated_left_out": {
@@ -31,26 +30,25 @@
  },
  "ledger": {
   "projects": 872,
-  "held": 818,
+  "held": 819,
   "held_with_rep": 135,
-  "shown": 683,
+  "shown": 684,
   "not_held": {
    "Needs contact": 11,
    "waiting on theirs": 11,
    "Pool": 9,
    "Needs HubSpot": 5,
    "waiting on project, theirs": 2,
-   "waiting on homebuilder": 2,
-   "paid lookup": 1
+   "waiting on homebuilder": 1
   },
-  "passed": 12,
+  "passed": 13,
   "not_held_with_rep": 1
  },
  "by_who": {
   "Keenan's sheet data": 72,
   "A rule change (Ryan)": 118,
   "Research a thread can do": 35,
-  "Stays held": 458
+  "Stays held": 459
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -7000,7 +6998,7 @@
   {
    "gate": "homebuilder",
    "label": "Homebuilder",
-   "held": 96,
+   "held": 97,
    "groups": [
     {
      "label": "Builder not confirmed (research done)",
@@ -7702,6 +7700,19 @@
        "research": "Web (2026-12-17): site not confirmed; builder not confirmed"
       },
       {
+       "id": "pi_raleigh:24075137",
+       "builder": "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC",
+       "project": "Shaw Ridge III",
+       "market": "Raleigh",
+       "lots": "60",
+       "filed": "2026-11-17",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "builder not confirmed (research done; returns when the filing changes)",
+       "research": "Elementix: Lennar Carolinas LLC (builder); 10 lots bought since 2023; latest lot buy 2026-10-20; address found · Web (2026-12-23): site not confirmed; builder not confirmed"
+      },
+      {
        "id": "pi_raleigh:484345",
        "builder": "Waypoint Builders (Andrew Thompson)",
        "project": "DSLC - BROOKLYN TOWNES",
@@ -7728,7 +7739,7 @@
        "research": "Elementix: White Oak Estates LLC (other); 0 homes sold since 2023; 1 lots bought since 2023; latest lot buy 2024-04-03; address found · Web (2026-12-17): site not confirmed; builder not confirmed"
       }
      ],
-     "count": 55
+     "count": 56
     },
     {
      "label": "Web says not a homebuilder; Keenan says builder",

@@ -3,6 +3,18 @@
   "status": "pass",
   "message": "reps: live page is v267 as published by Data refresh 3:37 (push refused; trunk recorded from live read) (2026-12-22T21:22:30Z)",
   "live_sha256": "2365389ec91ce9e54929e5ea15887c25c4a6efb54420ece2b39a756f9d1e31d6",
-  "checked_utc": "2026-12-23T10:52:01Z"
+  "checked_utc": "2026-12-23T12:47:01Z"
+ },
+ "gtm": {
+  "status": "pass",
+  "message": "gtm: live page is v217 as published by Data refresh 3:37 (push refused; trunk recorded from live read) (2026-12-22T21:22:29Z)",
+  "live_sha256": "21c672633aee0cb051d6a0abe5277001740840a52783cde53dd1aaf675b33ef2",
+  "checked_utc": "2026-12-23T12:47:01Z"
+ },
+ "gates": {
+  "status": "pass",
+  "message": "gates: live page is v68 as published by Data refresh 3:37 (push refused; trunk recorded from live read) (2026-12-22T21:22:31Z)",
+  "live_sha256": "d7afad5732ca6e5b1b68f7794aed12190cabf729141666f8acf0dff57cae2924",
+  "checked_utc": "2026-12-23T12:48:51Z"
  }
 }

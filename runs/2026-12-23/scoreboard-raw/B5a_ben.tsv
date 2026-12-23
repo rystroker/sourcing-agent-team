@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-01-01' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 382 of 382 total results. (live footer total re-read with LIMIT 1; saved rows kept) [2026-12-22 ~06:49 ET data refresh: re-run live, harvested by script]
+# footer: Showing 382 of 382 total results. [2026-12-23 mid-day data refresh 07:45 ET: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2024-06-24T15:03:37.653Z	Unassigned
 svn® international corp	2024-07-11T18:30:49.522Z	9127636591
@@ -224,6 +224,7 @@ anderson homes	2024-12-10T15:42:57.520Z	26330717268
 precipice properties group	2024-12-10T19:20:55.648Z	26884699806
 right time homes	2024-12-11T18:44:42.771Z	26932648011
 i fund cities	2025-01-21T18:52:56.242Z	27098610571
+#1 cash flow source	2024-11-05T18:45:01.761Z	28248535662
 woodbrook capital	2025-01-21T22:18:25.634Z	28259648953
 bobby hite	2025-01-08T22:14:53.969Z	28274383877
 swart realty and investments	2025-01-16T14:51:26.906Z	28669781651

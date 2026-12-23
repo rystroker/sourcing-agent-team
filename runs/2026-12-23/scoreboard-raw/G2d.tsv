@@ -1,5 +1,5 @@
-# query: SELECT DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id, COUNT(*) FROM COMPANY WHERE hs_v2_date_entered_salesqualifiedlead >= '2026-11-01' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id [rows before 2026-10-05 dropped; rows from 2026-11-30 re-pulled 2026-12-02] [rows from 2026-11-30 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [rows from 2026-12-04 re-pulled 2026-12-11] [rows from 2026-12-01 re-pulled 2026-12-11 refresh]
-# footer: none [2026-12-23 cloud run: re-run live, harvested by script]
+# query: SELECT DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id, COUNT(*) FROM COMPANY WHERE hs_v2_date_entered_salesqualifiedlead >= '2026-11-01' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id
+# footer: none [2026-12-23 mid-day data refresh 07:45 ET: re-run live, harvested by script]
 day	owner	count
 2026-11-01	Ben Conte (404745642)	0
 2026-11-01	Michael Lipman (81820750)	0
@@ -91,19 +91,19 @@ day	owner	count
 2026-12-14	Michael Lipman (81820750)	2
 2026-12-15	Ben Conte (404745642)	1
 2026-12-15	Michael Lipman (81820750)	1
-2026-12-16	Michael Lipman (81820750)	1
 2026-12-16	Ben Conte (404745642)	0
+2026-12-16	Michael Lipman (81820750)	1
 2026-12-17	Ben Conte (404745642)	2
 2026-12-17	Michael Lipman (81820750)	0
-2026-12-18	Michael Lipman (81820750)	1
 2026-12-18	Ben Conte (404745642)	0
-2026-12-19	Michael Lipman (81820750)	0
+2026-12-18	Michael Lipman (81820750)	1
 2026-12-19	Ben Conte (404745642)	0
-2026-12-20	Michael Lipman (81820750)	0
+2026-12-19	Michael Lipman (81820750)	0
 2026-12-20	Ben Conte (404745642)	0
-2026-12-21	Michael Lipman (81820750)	0
+2026-12-20	Michael Lipman (81820750)	0
 2026-12-21	Ben Conte (404745642)	1
-2026-12-22	Michael Lipman (81820750)	0
+2026-12-21	Michael Lipman (81820750)	0
 2026-12-22	Ben Conte (404745642)	1
-2026-12-23	Michael Lipman (81820750)	0
+2026-12-22	Michael Lipman (81820750)	0
 2026-12-23	Ben Conte (404745642)	0
+2026-12-23	Michael Lipman (81820750)	0

@@ -10,12 +10,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
 | The Rough | pass | 0 |
-| Strategist: Ron's list | FAIL | 1 |
-| Strategist: note and dashboard | FAIL | 1 |
-| One home per fact: Rough, arms, sheets | pass | 0 |
+| Strategist: Ron's list | pass | 0 |
+| Strategist: note and dashboard | pass | 0 |
+| One home per fact: Rough, arms, sheets | FAIL | 6 |
 | HubSpot fresh: history and board pulled today | pass | 0 |
 | Elementix: every Priority project loan-screened | pass | 0 |
-| Priority dates: every Priority project dated | FAIL | 1 |
+| Priority dates: every Priority project dated | FAIL | 2 |
 | County notes: every fact sourced, under 90 days old | pass | 0 |
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
@@ -23,7 +23,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
-| Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
+| Funnel log: the one record; the Rough view and Rough log match it | FAIL | 12 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | FAIL | 1 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
@@ -53,19 +53,36 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
 | Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
-| Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | FAIL | 3 |
+| Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | FAIL | 2 |
 
-## Strategist: Ron's list
+## One home per fact: Rough, arms, sheets
 
-- ron-hubspot.md not produced
-
-## Strategist: note and dashboard
-
-- priorities.md not produced
+- Arthur Rutenberg Homes franchise (ben's Rough) is a held name
+- Evans Coghill Homes (ben's Rough) is a held name
+- PINNACLE HOMES USA (ben's Rough) is a held name
+- Niblock Homes (ben's Rough) is a held name
+- Risewell Homes (ben's Rough) is a held name
+- SSC (mike's Rough) is a held name
 
 ## Priority dates: every Priority project dated
 
+- Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 - Priority project with no date: Giddens Homes · Scofield Farms Phase 2 (group 1.5)
+
+## Funnel log: the one record; the Rough view and Rough log match it
+
+- Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log
+- Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
+- Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
+- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
+- Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
+- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
+- Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json
+- Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
 
 ## One build: published apps match a fresh build
 
@@ -77,15 +94,13 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Coverage: every lead that passes the free gates has every check run, or a named reason (D-091)
 
-- Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC · Shaw Ridge III (pi_raleigh:24075137): web / builder check not run; owner: Builder Prioritization and Processing (web lookup)
 - Keystone Custom Homes (Evans Coghill Homes) · Mayes Meadows Ph 2 (Sub-Infra/BMP) (pi:1674735): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)
 - Plattner Custom Builders · Giordano (pi:1674966): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)
 
 ## Publish gate
 
-Baseline: 2026-12-22 (a build published that day, per the ledger).
+Baseline: /home/user/sourcing-agent-team/runs/2026-12-23/launch/build-checks.live.json.
 
-Rule: no_regression; flags never block (county, coverage, dates, hubspot_link, touches, views_agree).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, coverage, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, views_agree, web, web_hold).
 
-- BLOCKS: ron: 1 new finding(s), e.g. ron-hubspot.md not produced
-- BLOCKS: note: 1 new finding(s), e.g. priorities.md not produced
+- Nothing blocks the publish.

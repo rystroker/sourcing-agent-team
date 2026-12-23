@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]
-# footer: Showing 26 of 26 total results. [2026-12-23 cloud run: re-run live, harvested by script]
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name
+# footer: Showing 26 of 26 total results. [2026-12-23 mid-day data refresh 07:45 ET: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 raleigh custom homes inc	2026-12-16T17:54:48.430Z	17254262139
 new home inc llc	2026-12-02T14:36:05.601Z	19238114686
@@ -11,6 +11,7 @@ precision custom homes	2026-12-03T20:54:35.503Z	31197305698
 jr homes of alabama llc	2026-12-02T16:35:10.152Z	31650454351
 cross custom homes	2026-12-15T16:04:55.767Z	31664329076
 partners in building	2026-12-10T17:04:59.521Z	35134229784
+marbella homes	2026-12-22T18:10:24.894Z	35140590456
 gracepoint homes	2026-12-17T20:56:11.168Z	35147584072
 riverway homes	2026-12-07T23:20:14.859Z	36311530405
 concept eight	2026-12-10T15:30:46.636Z	39089794103
@@ -25,5 +26,4 @@ truforge homes	2026-12-07T22:42:01.741Z	62139887013
 level up contracting	2026-12-10T17:32:47.835Z	62247088476
 impression homes (charlotte nc)	2026-12-15T18:26:16.770Z	62356610688
 mangum design-build	2026-12-16T18:26:57.225Z	62640651127
-marbella homes	2026-12-22T18:10:24.894Z	35140590456
 adeo homes	2026-12-22T17:51:51.907Z	62907190587

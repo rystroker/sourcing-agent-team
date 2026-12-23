@@ -1,5 +1,5 @@
-# query: G1 [pulled 2026-12-14]
-# footer: none [2026-12-23 cloud run: re-run live, harvested by script]
+# query: SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' GROUP BY hubspot_owner_id
+# footer: none [2026-12-23 mid-day data refresh 07:45 ET: re-run live, harvested by script]
 Company owner [hubspot_owner_id]	(Count) Companies [count]
 Ben Conte (404745642)	35
 Unassigned	27

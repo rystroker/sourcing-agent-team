@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2025-09-01' AND hs_timestamp < '2026-02-01' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 206 of 206 total results. [2026-12-22 ~06:49 ET data refresh: re-run live, harvested by script]
+# footer: Showing 206 of 206 total results. [2026-12-23 mid-day data refresh 07:45 ET: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2025-09-02T17:01:19.385Z	Unassigned
 roofstock	2025-11-18T20:36:34.196Z	9127659191
@@ -7,7 +7,6 @@ second avenue	2025-09-17T16:27:22.634Z	17236335528
 resicap	2025-10-01T18:21:05.828Z	17236479575
 amherst residential	2025-11-24T18:38:28.535Z	17236568448
 ile homes	2025-09-25T13:45:57.478Z	17236611680
-impression homes llc	2025-12-10T18:31:33.740Z	17254236760
 mcguinn homes	2025-10-01T14:57:56.497Z	17682212997
 a1 home builders	2025-09-10T15:27:51.682Z	17703713297
 leoterra development	2025-10-29T17:11:22.805Z	17703985219
@@ -207,3 +206,4 @@ avenue one	2025-09-02T17:31:00Z	60370376830
 creative homes	2025-10-17T16:11:21.018Z	60370385689
 baker residential of the carolinas	2025-09-24T18:00:12.255Z	60502219407
 sydes communities	2025-11-20T18:12:57.308Z	61434790416
+impression homes	2025-12-10T18:31:33.740Z	62362748263

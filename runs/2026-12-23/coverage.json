@@ -3,13 +3,13 @@
  "ran": true,
  "rows": 872,
  "states": {
-  "held": 818,
+  "held": 819,
   "ready": 37,
   "waiting": 14,
-  "unrun": 3
+  "unrun": 2
  },
  "held": {
-  "homebuilder": 100,
+  "homebuilder": 101,
   "entity_named": 60,
   "project": 71,
   "allocated": 14,
@@ -22,21 +22,9 @@
   "homebuilder": 1
  },
  "unrun_by_check": {
-  "web / builder check": 1,
   "HubSpot read-back": 2
  },
  "unrun": [
-  {
-   "id": "pi_raleigh:24075137",
-   "builder": "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC",
-   "project": "Shaw Ridge III",
-   "checks": [
-    "web / builder check"
-   ],
-   "owner": "Builder Prioritization and Processing (web lookup)",
-   "runs": 4,
-   "since": "2026-12-23T10:39:44Z"
-  },
   {
    "id": "pi:1674735",
    "builder": "Keystone Custom Homes (Evans Coghill Homes)",
@@ -45,7 +33,7 @@
     "HubSpot read-back"
    ],
    "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "runs": 4,
+   "runs": 6,
    "since": "2026-12-23T10:39:44Z"
   },
   {
@@ -56,7 +44,7 @@
     "HubSpot read-back"
    ],
    "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "runs": 4,
+   "runs": 6,
    "since": "2026-12-23T10:39:44Z"
   }
  ],
@@ -68,22 +56,144 @@
   "no_row": [],
   "matched_by": "site code + builder + project name (market_id is not carried yet)"
  },
- "rechecks_due": [],
- "gates_built_at": "2026-12-23T10:45:01Z",
- "counted_at": "2026-12-23T10:45:09Z",
+ "rechecks_due": [
+  {
+   "builder": "Marquis Homes / Snyder Hankins Custom Homes",
+   "project": "Averette Reserve Subdivision",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-10",
+   "blocking": "no"
+  },
+  {
+   "builder": "Gracepoint Homes",
+   "project": "Kresston Sec 14",
+   "why": "last checked 2026-12-14: re-check after 7 days",
+   "blocking": "no"
+  },
+  {
+   "builder": "Raleigh Custom Homes",
+   "project": "2101 RESERVE LN RALEIGH 27606",
+   "why": "last checked 2026-12-07: re-check after 7 days",
+   "blocking": "no"
+  },
+  {
+   "builder": "Mangum Design-Build",
+   "project": "800 STRADELLA RD RALEIGH 27614",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
+   "blocking": "no"
+  },
+  {
+   "builder": "South Creek Construction",
+   "project": "Bailey's Forest Ph 1 Map 1",
+   "why": "last checked 2026-12-14: re-check after 7 days",
+   "blocking": "no"
+  },
+  {
+   "builder": "Four Corners of Charlotte",
+   "project": "Hirva Rose",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-17",
+   "blocking": "no"
+  },
+  {
+   "builder": "Impression Homes",
+   "project": "The Reserve At Smith Circle",
+   "why": "last checked 2026-12-14: re-check after 7 days",
+   "blocking": "no"
+  },
+  {
+   "builder": "Rockhaven Homes",
+   "project": "Etowah Landing Phase 3",
+   "why": "last checked 2026-12-14: re-check after 7 days",
+   "blocking": "no"
+  },
+  {
+   "builder": "Hopper Communities",
+   "project": "Sam Newell PCO Concept Plan",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
+   "blocking": "no"
+  },
+  {
+   "builder": "Partners in Building",
+   "project": "Deer Run Estates",
+   "why": "last checked 2026-12-14: re-check after 7 days",
+   "blocking": "no"
+  },
+  {
+   "builder": "SHAIL CONSTRUCTION",
+   "project": "DSLC - Carolina Pines Multi-Family",
+   "why": "last checked 2026-12-09: re-check after 7 days",
+   "blocking": "no"
+  },
+  {
+   "builder": "Family Building Company",
+   "project": "Subdivision - Regulated SUB26-0062",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-17",
+   "blocking": "no"
+  },
+  {
+   "builder": "Speight Built",
+   "project": "6812 BRIXLEY CIR RALEIGH 27614",
+   "why": "last checked 2026-12-09: re-check after 7 days",
+   "blocking": "no"
+  },
+  {
+   "builder": "Rea Farms Construction",
+   "project": "Rea Farms Major Infrastructure",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
+   "blocking": "no"
+  },
+  {
+   "builder": "R & A Custom Builders",
+   "project": "Liberty Green",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
+   "blocking": "no"
+  },
+  {
+   "builder": "Marbella Homes",
+   "project": "Winzer Heights",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-14",
+   "blocking": "no"
+  },
+  {
+   "builder": "MTY Builders",
+   "project": "Aurora Fields",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-09",
+   "blocking": "no"
+  },
+  {
+   "builder": "Cross Custom Homes",
+   "project": "FULSHEAR ROSE ESTATES",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-17",
+   "blocking": "no"
+  },
+  {
+   "builder": "Scott Lee Homes",
+   "project": "Big Pine 2",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-17",
+   "blocking": "no"
+  },
+  {
+   "builder": "BP Acquisition Co",
+   "project": "2600 Duke Homestead",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
+   "blocking": "no"
+  },
+  {
+   "builder": "LKI Realty",
+   "project": "7235 THERMAL FDP",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
+   "blocking": "no"
+  },
+  {
+   "builder": "JSII Builders",
+   "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
+   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
+   "blocking": "no"
+  }
+ ],
+ "gates_built_at": "2026-12-23T12:43:57Z",
+ "counted_at": "2026-12-23T12:43:57Z",
  "ladder": {
   "amber": [
-   {
-    "id": "pi_raleigh:24075137",
-    "builder": "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC",
-    "project": "Shaw Ridge III",
-    "checks": [
-     "web / builder check"
-    ],
-    "owner": "Builder Prioritization and Processing (web lookup)",
-    "runs": 4,
-    "hours": 0.1
-   },
    {
     "id": "pi:1674735",
     "builder": "Keystone Custom Homes (Evans Coghill Homes)",
@@ -92,8 +202,8 @@
      "HubSpot read-back"
     ],
     "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-    "runs": 4,
-    "hours": 0.1
+    "runs": 6,
+    "hours": 2.1
    },
    {
     "id": "pi:1674966",
@@ -103,13 +213,15 @@
      "HubSpot read-back"
     ],
     "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-    "runs": 4,
-    "hours": 0.1
+    "runs": 6,
+    "hours": 2.1
    }
   ],
   "push": [],
   "checks_down": []
  },
- "alert": [],
- "line": "COVERAGE 2026-12-23: 872 in = 37 ready + 818 held (reason) + 14 waiting (owner) + 3 with a check not run \u00b7 load of 2026-12-20: 36 records = 36 gated + 0 dropped with a label + 0 with no row"
+ "alert": [
+  "22 loan re-checks overdue (Elementix)"
+ ],
+ "line": "COVERAGE 2026-12-23: 872 in = 37 ready + 819 held (reason) + 14 waiting (owner) + 2 with a check not run \u00b7 load of 2026-12-20: 36 records = 36 gated + 0 dropped with a label + 0 with no row \u00b7 22 loan re-checks overdue \u00b7 ALERT: 22 loan re-checks overdue (Elementix)"
 }

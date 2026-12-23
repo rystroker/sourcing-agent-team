@@ -1,24 +1,23 @@
 {
 "date": "2026-12-23",
-"built_at": "2026-12-23T10:45:01Z",
+"built_at": "2026-12-23T12:43:57Z",
 "rules_hash": "0446edce2f8b",
 "mode": "live",
 "leads": 872,
 "steps": {
 "held: timely": 536,
-"held: homebuilder": 100,
+"held: homebuilder": 101,
 "held: project": 71,
 "held: entity_named": 60,
 "held: address": 37,
 "held: allocated": 14,
-"your approval": 12,
+"your approval": 13,
 "Needs contact": 11,
 "waiting on theirs": 11,
 "Pool": 9,
 "Needs HubSpot": 6,
 "waiting on project, theirs": 2,
-"waiting on homebuilder": 2,
-"paid lookup": 1
+"waiting on homebuilder": 1
 },
 "by_gate": {
 "entity_named": {
@@ -35,9 +34,9 @@
 "flag": 2
 },
 "homebuilder": {
-"held": 229,
+"held": 230,
 "pass": 472,
-"flag": 171
+"flag": 170
 },
 "project": {
 "pass": 627,
@@ -59,10 +58,9 @@
 "pass": 391
 },
 "paid_lookup": {
-"n/a": 857,
+"n/a": 858,
 "flag": 11,
-"pass": 3,
-"wait": 1
+"pass": 3
 },
 "approval": {
 "n/a": 830,
@@ -3401,10 +3399,10 @@
 "id": "pi_raleigh:24075137",
 "builder": "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC",
 "project": "Shaw Ridge III",
-"step": "waiting on homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed: no evidence yet",
+"homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3421,8 +3419,8 @@
 "why": "plan approved 2026-11-17 (36 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed: no evidence yet"
+"result": "held",
+"why": "builder not confirmed (research done; returns when the filing changes)"
 },
 "project": {
 "result": "pass",
@@ -3442,11 +3440,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until every gate passes: homebuilder"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -31023,8 +31021,8 @@
 "id": "pl:S-48491-00134|GFO Home",
 "builder": "GFO Home",
 "project": "Lariat Secs",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48491-00134",
 "metro": "Austin",
@@ -31070,8 +31068,8 @@
 "why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: completes the contact (no phone on file) and checks the email on file"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "wait",

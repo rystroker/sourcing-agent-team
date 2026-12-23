@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-01-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 37 of 37 total results. [2026-12-22 ~06:49 ET data refresh: re-run live, harvested by script]
+# footer: Showing 37 of 37 total results. [2026-12-23 mid-day data refresh 07:45 ET: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2026-02-18T15:39:06.176Z	Unassigned
 mandrake capital partners, llc	2026-02-18T15:48:14.457Z	9127659193

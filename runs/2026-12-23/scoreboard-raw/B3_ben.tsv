@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2025-09-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 446 of 446 total results. [2026-12-22 ~06:49 ET data refresh: re-run live, harvested by script]
+# footer: Showing 446 of 446 total results. [2026-12-23 mid-day data refresh 07:45 ET: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2025-09-02T16:16:34.127Z	Unassigned
 svn® international corp	2026-04-29T21:20:58.858Z	9127636591
@@ -68,7 +68,6 @@ caruso homes	2025-09-17T13:15:52.011Z	21136298077
 blandford homes	2025-09-02T12:42:06.972Z	21136307526
 corner lot development group	2026-04-21T21:37:15.460Z	21136339248
 newstar asset management	2026-05-08T14:25:07.248Z	21136354897
-beauxwright	2026-03-27T17:53:37.485Z	61846631462
 shelton mcnally real estate partners	2025-09-02T17:39:04.969Z	21136397202
 watermark	2025-09-02T20:04:41.104Z	21136410667
 eaglewood homes	2025-10-21T13:44:19.765Z	21136486262
@@ -204,7 +203,6 @@ cross custom homes	2025-09-24T15:55:34.507Z	31664329076
 castle homes.pro llc	2026-06-23T20:31:08.233Z	31666338442
 keystone homes, inc.	2026-06-11T19:50:32.120Z	31671475613
 silver leaf homes	2025-09-09T19:50:24.751Z	31699371566
-riverwild	2026-06-23T17:47:23.244Z	31952098156
 mcbride builders	2026-09-14T13:19:42.234Z	32042852180
 hillman home building	2026-06-23T20:29:51.070Z	32129939482
 ernest homes	2025-09-11T17:53:15.956Z	32133780550
@@ -319,7 +317,7 @@ phillips builders	2025-10-07T18:32:11.775Z	41047850029
 lenox west capital	2025-10-08T19:10:34.722Z	41225112879
 cook residential	2025-09-18T15:02:00.760Z	41280998433
 owais developments	2025-10-06T16:58:23.377Z	41298787344
-your business	2025-10-14T12:55:50.469Z	41413477293
+Unassigned	2025-10-14T12:55:50.469Z	41413477293
 old town design group	2025-10-22T14:40:32.114Z	42249812647
 jim chapman construction group	2025-10-23T13:54:03.112Z	42367825785
 stock develepment	2026-05-08T16:03:57.510Z	42407164206
@@ -341,7 +339,6 @@ o'brien homes	2026-07-07T14:40:06.271Z	44484316706
 swenson	2026-07-17T14:48:16.803Z	44489690688
 pratt home builders	2026-02-09T20:43:51.484Z	44825106325
 sunrise homes inc	2026-03-27T15:59:31.395Z	44952823959
-impression homes	2026-04-27T17:42:51.319Z	44952823968
 summit homes	2025-10-22T18:38:43.505Z	44952823971
 acre	2026-03-24T21:49:40.888Z	45061345710
 windmill homes	2025-10-22T17:45:59.871Z	45215956094
@@ -447,3 +444,6 @@ avenue one	2026-03-10T20:43:00Z	60370376830
 creative homes	2026-04-27T15:45:53.424Z	60370385689
 landon custom homes	2026-04-29T15:27:57.930Z	60498016276
 wolfe development	2025-10-30T14:26:19.980Z	60822885422
+beauxwright	2026-03-27T17:53:37.485Z	61846631462
+impression homes	2026-04-27T17:42:51.319Z	62362748263
+riverwild	2026-06-23T17:47:23.244Z	62362749024

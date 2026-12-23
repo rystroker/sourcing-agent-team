@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-02-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 412 of 412 total results. [2026-12-22 ~06:49 ET data refresh: re-run live, harvested by script]
+# footer: Showing 412 of 412 total results. [2026-12-23 mid-day data refresh 07:45 ET: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2026-02-04T16:17:17Z	Unassigned
 hankin & pack	2026-07-14T20:44:08.135Z	9127645833
@@ -15,7 +15,6 @@ rithm	2026-06-08T17:53:06.714Z	17236736609
 progress residential	2026-04-03T18:04:08.075Z	17237327970
 piedmont residential	2026-08-19T01:44:44Z	17253890422
 dickerson homes llc	2026-07-13T21:17:49.165Z	17254208291
-impression homes llc	2026-05-12T15:59:56.350Z	17254236760
 davidson college	2026-06-10T17:58:28.651Z	17413142877
 avalonbay communities	2026-02-26T16:21:12.027Z	17413170769
 bbl building company	2026-05-07T18:10:40.695Z	17681389749
@@ -259,7 +258,7 @@ kenco communities	2026-07-22T14:31:55.914Z	42518921867
 granite risk management	2026-07-21T17:55:20.859Z	43219961433
 modern edge homes	2026-08-05T17:47:57.569Z	43333448741
 highpointe communities	2026-04-06T15:51:22.083Z	43393890626
-costar group	2026-05-05T13:26:54.492Z	43829474224
+costar	2026-05-05T13:26:54.492Z	43829474224
 linnane homes	2026-07-28T15:09:31.780Z	43834258358
 azure northwest homes	2026-05-12T16:06:52.506Z	44381603241
 jk equities	2026-03-19T21:00:13.572Z	44395542278
@@ -272,7 +271,7 @@ ashburn homes incorporated	2026-06-29T18:21:45.592Z	44952637344
 sk group usa	2026-05-11T20:25:29.023Z	44962515299
 madison realty capital	2026-02-25T15:32:20.575Z	44999342352
 acre	2026-03-24T20:55:38.225Z	45061345710
-Unassigned	2026-08-19T01:44:44Z	45061717308
+piedmont	2026-08-19T01:44:44Z	45061717308
 pioneer homes	2026-05-12T15:02:37.778Z	45215956085
 nexmetro communities	2026-05-13T17:10:31.886Z	45219356210
 angle homes	2026-05-08T15:02:58.897Z	45227688844
@@ -365,7 +364,7 @@ drb group	2026-05-14T20:19:15.325Z	55930360911
 marketplace capital	2026-06-24T17:36:59.301Z	55999753293
 mirage homes	2026-07-06T18:32:21.520Z	56002854440
 luxor homes	2026-07-06T18:26:48.585Z	56006619464
-weaver homes	2026-07-28T17:14:17.109Z	56012774916
+weaver homes (mars, pa)	2026-07-28T17:14:17.109Z	56012774916
 davidson homes	2026-07-27T16:28:29.211Z	56020387355
 castle creek homes	2026-07-27T19:41:03.755Z	56026413057
 intracorp	2026-06-24T18:55:14.161Z	56243666338
@@ -387,7 +386,6 @@ joeris general contractors, llc	2026-07-23T18:08:59.304Z	56946542952
 harding homes	2026-03-30T15:28:14.984Z	56950213490
 gem venture partners	2026-07-27T14:10:20.355Z	57026417563
 sylvan road	2026-03-12T20:49:32.161Z	57101812655
-weaver companies	2026-07-28T17:09:20.113Z	57101861239
 gulf bay builders	2026-07-28T18:35:32Z	57101862970
 savalex homes, llc	2026-07-30T21:02:40.252Z	57131677822
 sanctuary title	2026-07-28T20:50:42.192Z	57134919035
@@ -413,3 +411,5 @@ red seal homes	2026-07-06T18:19:35.559Z	60370446904
 cerberus capital management	2026-07-24T16:20:41.485Z	60370509670
 casa fresca-cool house	2026-06-09T20:49:16.487Z	60502158891
 baker residential of the carolinas	2026-02-26T17:28:31.640Z	60502219407
+weaver homes	2026-07-28T17:09:20.113Z	61859839855
+impression homes	2026-05-12T15:59:56.350Z	62362748263

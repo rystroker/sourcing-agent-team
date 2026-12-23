@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-23",
+ "baseline": "/home/user/sourcing-agent-team/runs/2026-12-23/launch/build-checks.live.json",
+ "would_block": [
+  {
+   "check": "facts",
+   "count": 6,
+   "first": "Arthur Rutenberg Homes franchise (ben's Rough) is a held name"
+  },
+  {
+   "check": "funnel",
+   "count": 12,
+   "first": "Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log"
+  }
+ ]
+}
