@@ -2666,3 +2666,16 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 - On the Signal Radar showing 13 leads both "Approved" and offered again by "Release 13 approvals to Allocation": "these have all been 'Approved'… Why am I being asked to 'release 13 approvals to allocation' as well. thats not intuitive to me" → "i want to fix the process, not the buttons or view" → "have the agent design the one-step approval process".
 - Became: the Builder Prioritization and Processing thread designs a process where Ryan's Approve is his only step and the agent carries approved leads through HubSpot to the Pool automatically (research/bpp-agent/design-one-step-approval.md). Design only; building waits for his approval of the design.
 - Then, asked whether to add the systems engineer's 5 (one writer per step, signal_id idempotency, undo never deletes, ≤2h approval-to-Pool SLA, 2–3 day shadow run) and the GTM Strategist's 4 (approvals in priority order, Pool-supply alert, auto-approve clean leads later with his yes, filing-to-call-sheet days) to the design (A all 9 / B engineer's 5 only): "a".
+
+## 2026-12-23 · Timing column: one timing record per lead
+- Ryan: "the timeline column on the signal radar is blank on more than half of these projects" → "what is the plan to improve the timing column?" → asked how a systems engineer would improve it (A all 6 / B three) → "a".
+- Also: "'Keenan's Projects & land rows' doesn't exist" (pl: leads come from the Signal Explorer / Market Data feed); and "ok" to the one-step approval design.
+- Became: a fix-plan item for the Builder Prioritization and Processing agent (design only until the fix plan is approved): the Timely gate writes one timing record per lead that every page reads; one function; recomputed each run; a reason instead of "—"; no-date leads go to a data-gap queue owned by Keenan's feed; golden test cases; a check_run contradiction check.
+
+## 2026-12-23 · Messages between threads: always allowed, visible on both sides
+- Ryan: "always allow claude to send a message to another session - just make sure that I am able to see that note on both sessions".
+- Became: send_message stays on the allow list (no prompt); every thread's reply quotes any message it sent, with the target thread's name (reference/app-threads.md "Messages between threads").
+
+## 2026-12-23 · One-step approval: decisions 1–11 (design d29d6c62)
+- Decision 1, Approve alone launches the D-035 chain and the Release button goes (changes D-029/D-035): "yes, approve alone launches the chain". Recorded on the BPP branch as D-NEW-onestep.
+- Decision 2, HubSpot company match: "yes, the agent picks when the confidence level its above 85%. Otherwise it gives the sales manager the functionality to choose between the choices that it presents as the highest likely options." Became (design): auto-link above 0.85 match confidence; otherwise Ryan picks with one tap from the top ranked candidates (with scores and facts) or "create new"; threshold in rules (logged). D-NEW-companymatch on the BPP branch. (Ryan also replied "adhd" to a long version of this question: keep decision questions to 3 bullets.)
