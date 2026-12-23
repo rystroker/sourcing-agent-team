@@ -372,6 +372,18 @@ def need_step(r, today, plat_on=None):
     if rv:
         return "Plat in review", rv.isoformat()
     return "", ""
+def loan_read_from(filed):
+    """D-105 (Ryan, 2026-12-22: "Then read loans 3 months before the data and after"): the first recording date an Elementix
+    loan check reads (its dateStart), = the project's filing date minus rules loan_screen.read_from_months_before_filing.
+    One window for board rows, Radar leads and re-checks. "" when the filing date is not on record."""
+    d = _d(filed) if isinstance(filed, str) else filed
+    if not d:
+        return ""
+    m = int(RULES["loan_screen"]["read_from_months_before_filing"])
+    y, mo = divmod(d.year * 12 + d.month - 1 - m, 12)
+    mo += 1
+    last = [31, 29 if (y % 4 == 0 and (y % 100 or y % 400 == 0)) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1]
+    return dt.date(y, mo, min(d.day, last)).isoformat()
 
 
 def _mo(d):
@@ -1030,6 +1042,11 @@ def self_test():
     eq(need_step({"type": "Project (plan filed)", "substage": "Plans in review", "entered_date_iso": "2026-11-01"}, t),
        ("Plan filed", "2026-11-01"), "F34: a plan in review is timed from its filing")
     eq(need_step({"stage": "Building homes", "entered_date_iso": "2026-01-01"}, t), ("", ""), "F34: building has no financing timing")
+    _m = int(RULES["loan_screen"]["read_from_months_before_filing"])
+    if _m == 3:
+        eq(loan_read_from("2026-05-31"), "2026-02-28", "D-105: 3 months before, clamped to the month's last day")
+        eq(loan_read_from("2026-02-10"), "2025-11-10", "D-105: across a year")
+    eq(loan_read_from(""), "", "D-105: no filing date, no window")
     print("facts self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

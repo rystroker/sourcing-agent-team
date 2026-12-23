@@ -738,12 +738,18 @@ def check_coverage(run, root):
     return ([f"coverage: {why}: run scripts/coverage.py --date {d}"] if why else []) + CV.findings(d, root, run)
 
 
+PROCESSING_FORCE = {"on": None}   # self-test only: run the check whatever the switch says
+
+
 def check_processing(run, root):
     """D-104 (Ryan, 2026-12-22: "The data refresh is a process. It can't be accountable"): while runs/<d>/processing-todo.csv
     lists a check not run, the Builder Prioritization and Processing agent must have worked it: its processing-report.json
     covers exactly this todo and names why each row is still not run and who it waits on (scripts/coverage.py --report)."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import coverage as CV
+    rules = json.load(open(os.path.join(root or ROOT, "rules", "prioritization.json"), encoding="utf-8"))
+    if not (PROCESSING_FORCE["on"] or ((rules.get("fixes") or {}).get("processing_step") or {}).get("on")):
+        return []   # fix 3 ships behind its switch (Ryan, 2026-12-23: every fix ships behind a switch; one goes live per day)
     return CV.report_findings(run)
 
 
@@ -1750,6 +1756,7 @@ def self_test():
     _gj["rows"].append({"id": "planted:unrun", "builder": "Planted Builder", "project": "Planted", "step": "held: not_financed",
                         "gates": {"not_financed": {"result": "held", "why": "loan screen not run (held until screened)"}}})
     json.dump(_gj, open(_gp, "w"))
+    PROCESSING_FORCE["on"] = True
     with open(os.path.join(tmp, "processing-todo.csv"), "w", newline="") as _f:   # plant: a check list nobody worked (D-104)
         _f.write("id,builder,project,check,how,runs_not_run,since\nplanted:unrun,Planted Builder,Planted,loan screen,x,1,\n")
     _pr = os.path.join(tmp, "processing-report.json")
