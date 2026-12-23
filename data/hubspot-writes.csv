@@ -246,3 +246,4 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-22T02:43:51Z,AO-Bbb060b67-NL-9599FAA8,Bridgeport Homes,verified,63031526761,271298898721,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196258085
 2026-12-22T02:43:51Z,AO-B90f7eb9e-NL-2D407E47,BP Acquisition Co,verified,63013599244,271322777096,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196265326
 2026-12-22T02:43:51Z,AO-B90f7eb9e-NL-B07FCDA0,BP Acquisition Co,verified,63013599244,271322777096,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,616196629291
+2026-12-23T21:06:27Z,B8422161e,Chapter Investments HTX V,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-23",create_company,,
