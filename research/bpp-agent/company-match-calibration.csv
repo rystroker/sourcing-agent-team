@@ -1,0 +1,18 @@
+builder,company_id,company_name,builder_state,company_state,label,confidence,signals,auto_link
+SKYLINE HOME BUILDERS,39089917359,Skyline Homes,TX,TX,right,1.0,core_name +0.20 + same_state +0.30 + rep_owner +0.15 + recent_activity +0.10 + domain_names_builder +0.25,yes
+Stylecraft,31378098068,Stylecraft Builders,TX,TX,wrong,1.0,core_name +0.20 + same_state +0.30 + rep_owner +0.15 + recent_activity +0.10 + domain_names_builder +0.25,yes
+Concept 8 Llc,29863267955,Concept Builders Inc,NC,NC,wrong,0.55,same_state +0.30 + rep_owner +0.15 + recent_activity +0.10,no
+Prespro Homes,56006000259,PresPro Custom Homes,NC,NC,wrong,0.55,same_state +0.30 + domain_names_builder +0.25,no
+South Creek Construction,56020387354,South Creek Homes,,SC,wrong,0.45,core_name +0.20 + domain_names_builder +0.25,no
+PresPro Homes & Neighborhoods,56006000259,PresPro Custom Homes,NC,NC,wrong,0.3,same_state +0.30,no
+CMC Enterprises,20622672555,CMC Homes,,TX,right,0.25,rep_owner +0.15 + recent_activity +0.10,no
+CMC Enterprises Inc,20622672555,CMC Homes,,TX,right,0.25,rep_owner +0.15 + recent_activity +0.10,no
+JR Homes,31650454351,JR Homes of Alabama LLC,NC,GA,wrong,0.1,other_state -0.40 + rep_owner +0.15 + recent_activity +0.10 + domain_names_builder +0.25,no
+WEAVER HOMES,56012774916,"Weaver Homes (Mars, PA)",NC,PA,wrong,0.1,other_state -0.40 + rep_owner +0.15 + recent_activity +0.10 + domain_names_builder +0.25,no
+MX4 Real Estate & Investments Group / MX4 Construction,62356546316,MX4 Real Estate & Investments Group,TX,,right,0.0,none,no
+Impression Homes,44952823968,,NC,,wrong,0.0,none,no
+Impression Homes,17254236760,,NC,,wrong,0.0,none,no
+Impression Homes,35907423085,,NC,,wrong,0.0,none,no
+CW Audubon Two LLC,20360332371,,TX,,wrong,0.0,none,no
+CW Audubon Two LLC,20360501300,,TX,,wrong,0.0,none,no
+South Creek Construction (Bluestream Partners),56020387354,South Creek Homes,NC,SC,wrong,0.0,other_state -0.40,no

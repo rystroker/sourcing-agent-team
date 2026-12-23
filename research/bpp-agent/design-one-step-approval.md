@@ -1,5 +1,8 @@
 # Design: one-step approval (Approve is Ryan's only step)
 
+**Status, 2026-12-23:** Ryan said "ok" to the design going ahead (design). Decision 1 (Approve alone launches the chain)
+and decision 2 (company-match confidence, 0.85) approved; decisions 3 to 11 open. Nothing is built.
+
 Ryan, 2026-12-23: "have the agent design the one-step approval process". On the Signal Radar he presses Approve on each
 lead, then "Release N approvals to Allocation": "these have all been Approved… why am I being asked to release". DESIGN
 ONLY: nothing here is built. Measured against `research/bpp-agent/process-spec.md`.
@@ -44,29 +47,71 @@ ready ──Approve (triage doc)──► approved, idle            ready ──
 | Undo after HubSpot records exist | Records are never deleted or merged (ground rule 2). The lead leaves the Pool and returns to `ready`, shown as "HubSpot records kept: approve again to reuse them". A later Approve links them (duplicate check finds them) instead of creating new ones |
 | Undo after a rep has it | The button is disabled: the Rough is changed only through `rough_remove.py` (app-threads "no hand edits") |
 
-## 3. HubSpot duplicates: a written company-match rule
+## 3. HubSpot company match: a confidence score, the agent picks above 0.85 (Ryan's decision 2)
 
-Today a "possible duplicate" waits on the Radar for Ryan's link-or-new call (D-035, release.md step 4.3). On 2026-12-22:
-JS Development / Envision since 12-17; Marquis Homes & Co and William Ryan Homes Texas x2 since 12-21. Proposed rule,
-applied in order, first match wins. It records `linked_by_rule: R<n>` in `data/hubspot-writes.csv`:
+Ryan, 2026-12-23 (decision 2 of 11; D-NEW-companymatch): "yes, the agent picks when the confidence level its above 85%.
+Otherwise it gives the sales manager the functionality to choose between the choices that it presents as the highest
+likely options."
 
-| # | Rule | Action |
+**How it works**
+- **Candidates:** for each approved lead's builder, every HubSpot company the match finds (registry ids plus a read-only
+  name search).
+- **Score:** each candidate gets a confidence from 0 to 1, the sum of its signals, capped at 1.
+- **Above 0.85:** the agent links automatically. The link is logged in `data/hubspot-writes.csv` with the score and its signals.
+- **0.85 or below:** the lead waits in **"needs your pick"**. Ryan sees the top candidates (at most 3, ranked), each with
+  its score and the 2 or 3 facts behind it, plus **"create new"**, and chooses with one tap. The tap is stored in
+  `data/registry/dupe-verdicts.csv` (same / different), so it trains the score.
+- **Ron's Friday list** keeps only merge candidates (two records of one builder). Agents never merge.
+- **The threshold** is a rule: `intake.hubspot_gate.company_match.auto_link_min = 0.85` in `rules/prioritization.json`,
+  logged with `scripts/rules_log.py` with Ryan's words when built.
+
+| Signal | Adds | Source |
 |---|---|---|
-| R1 | The registry already ties the builder to one company (`registry.best_company`: a "chosen" lookup row, the rep-owned record, latest activity) | link |
-| R2 | Exactly one company whose normalized name equals the builder's (case, punctuation, LLC / Inc / Co, trailing whitespace and carriage returns removed: "Grand Homes\r" = "Grand Homes") in the project's state | link |
-| R3 | Two or more R2 hits in the state, exactly one owned by an active rep | link to the rep's record; the others go on Ron's Friday list as merge candidates (no merge by agents) |
-| R4 | Two or more R2 hits, no rep owner, one with contacts and logged activity, the rest empty | link to the active one; the others go on Ron's list |
-| R5 | A name hit only in another state | link when its domain or a contact's email domain matches the lead's; else create a new company and add a Ron line ("possible cross-state twin") |
-| R6 | True conflict: hits owned by two different active reps; a hit whose domain or officer contradicts the lead; a name shared by different builders (the registry's held names) | the lead waits in `needs_hubspot:conflict`, owner Ron, on his Friday list, deadline that Friday 3 PM ET |
+| Registry tie (a person chose this record: lookup "chosen", a same verdict, or the rep-owned record already linked) | +0.60 | `data/registry/` |
+| Identity match: the company's domain equals the builder's own website from the web check, a contact's email domain does, or an Elementix officer of the builder's entity is a contact on the company | +0.40 | web lookups, HubSpot, Elementix (read-only) |
+| Exact normalized name (case, punctuation, carriage returns removed) | +0.35 | HubSpot name |
+| Core name (LLC / Inc / Homes / Builders removed) equal, not exact | +0.20 | HubSpot name |
+| Same state as the project | +0.30 | HubSpot state; Market Data county |
+| Other state | −0.40 | as above |
+| Owned by an active rep | +0.15 | HubSpot owner; `rules/team.json` |
+| Activity logged in the last 12 months | +0.10 | HubSpot |
+| The builder's name appears in the company domain | +0.25 | HubSpot domain |
+| Ryan or a rep said "different" for this pair | the candidate is removed | `dupe-verdicts.csv` |
 
-Precondition (from the audit, RC5): the company match must cover every approved lead's builder and every gate-run builder,
-not only the 346 "actionable" ones (`pull_company_match.py`). Its failed pulls must stop the step and say so (audit F33).
+**Calibration on the pairs already labeled** (`research/bpp-agent/calibrate_company_match.py`, output
+`company-match-calibration.csv`):
+- 17 labeled pairs exist: 11 same / different verdicts, 5 records set aside as wrong, 1 chosen. All are hard,
+  ambiguous cases; the 367 unambiguous single matches carry no label.
+- Scored without the registry-tie and identity signals (not in that data), 2 pairs pass 0.85. 1 is right (Skyline);
+  1 is **wrong**: "Stylecraft" vs Stylecraft Builders TX, the same name in the same state but a different builder.
+- **Precision at 0.85 on the hard cases: 1 of 2.** Name, state, owner and activity alone do not tell two same-named
+  builders apart.
+
+**So, design (keeps Ryan's 0.85):**
+- **Auto-link** also requires an identity signal, either a registry tie or an identity match. A candidate with only
+  name, state and activity signals goes to Ryan's pick, whatever its score. That rule would have sent Stylecraft to
+  Ryan.
+- **Before go:** the shadow run (§11) labels every approved lead's pick, from Ryan's taps and the old Release path.
+  Precision at 0.85 is reported on at least 50 labeled pairs. Auto-link stays off until precision is 0.95 or higher.
+  The 0.95 bar is a proposed target; Ryan sets it.
+
+**Failure state:** `needs_hubspot:your_pick`, owner Ryan, shown in the 8:00 AM digest (§16). Alert in the Strategist's
+note after 2 digests unanswered.
+
+**Precondition** (from the audit, RC5): the company match must cover every approved lead's builder and every gate-run
+builder, not only the 346 "actionable" ones (`pull_company_match.py`). A failed pull must stop the step and say so
+(audit F33).
+
+**Tests:**
+- Rerun the calibration on the shadow labels: precision at 0.85 is reported, with Stylecraft-type cases routed to the pick.
+- The 4 leads waiting on Ryan today (JS Development / Envision, Marquis, William Ryan x2) each show their top 3 with scores.
+- Grand Homes ("Grand Homes\r", 14 contacts) scores above 0.85 only once its registry tie exists.
 
 ### Decisions touched
 
 | Decision | Today | Change | Needs Ryan's re-approval |
 |---|---|---|---|
-| D-029 / D-035 `leads.release_chain` | Approve then press Release; a possible duplicate waits for Ryan's link-or-new | Approve alone launches the chain; duplicates follow R1–R6, only R6 conflicts wait (on Ron's list) | **yes** |
+| D-029 / D-035 `leads.release_chain` | Approve then press Release; a possible duplicate waits for Ryan's link-or-new | Approve alone launches the chain | **approved 2026-12-23** (D-NEW-onestep) |
 | D-096 `process.publishing` | a release fires the Data refresh | unchanged in substance ("a processing run fires the refresh"); wording only | no (wording) |
 | D-053 `intake.one_file` | "its Release creates its HubSpot Lead" | "its approval creates…" | no (wording) |
 | D-066 `operations.release_to_main` | release pushes to main | the same for the renamed routine, each git command alone (D-106) | no |
@@ -74,7 +119,7 @@ not only the 346 "actionable" ones (`pull_company_match.py`). Its failed pulls m
 | D-070, D-097, D-098, D-099 paid lookups before approval | unchanged | — | no |
 | D-028 owner changes only on Ryan's yes | unchanged (Leads and companies are created owner blank) | — | no |
 | D-104 BPP accountable for every check | extends to "approved:queued" until Pool or a named reason | — | no (in scope) |
-| R1–R6 company-match rule | not written | new rule in `rules/prioritization.json` (`intake.hubspot_gate.company_match`), logged via `rules_log.py` | **yes** (new rule) |
+| Company-match confidence, auto-link above 0.85 | not written | `intake.hubspot_gate.company_match.auto_link_min` 0.85; below it, Ryan picks from the top 3 | **approved 2026-12-23** (D-NEW-companymatch) |
 | Undo after records exist (records kept, lead back to ready) | not defined | new | **yes** |
 
 ## 4. Guardrails kept
@@ -320,8 +365,8 @@ to a query.
 
 | # | Decision | Changes |
 |---|---|---|
-| 1 | Approve alone launches the chain; the Release button goes (D-029 / D-035 re-worded) | §1, §2 |
-| 2 | Duplicates follow the written R1–R6 rule; only true conflicts wait, on Ron's Friday list | §3 |
+| 1 | Approve alone launches the chain; the Release button goes (D-029 / D-035 re-worded). **Ryan, 2026-12-23: "yes, approve alone launches the chain"** (D-NEW-onestep) | §1, §2 |
+| 2 | Company match by confidence: the agent links above 0.85, else Ryan picks from the top 3. **Ryan, 2026-12-23: "yes, the agent picks when the confidence level its above 85%..."** (D-NEW-companymatch) | §3 |
 | 3 | Undo after HubSpot records exist: records kept, lead back to ready, re-approval reuses them | §9 |
 | 4 | SLA: approval → Pool within one refresh cycle (2 h), alert when missed | §10 |
 | 5 | Cutover only after a clean 2-day shadow run | §11 |

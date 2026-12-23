@@ -127,6 +127,10 @@
   {
    "id": "D-102",
    "line": "The Rough is 40 builders per rep, rolling; Ryan changes it on the GTM tab. Open slots fill only from builders Ryan releases on the Allocation Pool; no gate is relaxed to fill them (D-102)"
+  },
+  {
+   "id": "D-NEW-onestep",
+   "line": "Approve alone launches the D-035 chain (web, loan, paid contact for anything missed, HubSpot company + contact + Lead with duplicate check and read-back, then the Allocation Pool); the Release button and its release doc are removed. Design: research/bpp-agent/design-one-step-approval.md; not built until the remaining design decisions are answered (D-NEW-onestep)"
   }
  ],
  "all": [
@@ -533,6 +537,14 @@
   {
    "id": "D-106",
    "line": "The Data refresh commits its run files and the Master Leads and Market Data tables in one commit and pushes to main, each git command as its own call on the settings allow list (git add, commit, pull, push), so the cloud permission check's sensitive-data judgment no longer gates the push. Removed for now; to be added back later (open item OI-24). The pre-commit contact tokenizing stays. Supersedes the two-commit split in D-037 (D-106)"
+  },
+  {
+   "id": "D-NEW-onestep",
+   "line": "Approve alone launches the D-035 chain (web, loan, paid contact for anything missed, HubSpot company + contact + Lead with duplicate check and read-back, then the Allocation Pool); the Release button and its release doc are removed. Design: research/bpp-agent/design-one-step-approval.md; not built until the remaining design decisions are answered (D-NEW-onestep)"
+  },
+  {
+   "id": "D-NEW-companymatch",
+   "line": "Each candidate HubSpot company gets a match confidence (0-1) from its signals; above 0.85 the agent links it (logged with score and signals); at or below, the lead waits in 'needs your pick' with the top 3 candidates (score and facts) plus 'create new' for Ryan's one-tap choice. Ron's Friday list keeps only merge candidates; agents never merge. Threshold rules intake.hubspot_gate.company_match.auto_link_min = 0.85 when built. Design proposes an identity signal (registry tie or domain / officer match) also be required for an auto-link, and auto-link stays off until precision >= 0.95 on 50+ labeled pairs (calibration on the 17 hard labeled pairs: 1 of 2 right at 0.85) (D-NEW-companymatch)"
   }
  ]
 }

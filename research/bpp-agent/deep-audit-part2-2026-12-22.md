@@ -177,13 +177,16 @@ Session `session_0126ACQm9U4oZGUdREmzWRix`. Read from its events: final result, 
 | S14 | A scripted HubSpot pull fails (result too large) | the run continues; its build reports ok | none |
 | S15 | Every scheduled refresh since 7:37 AM (5 of 5) | 3 published but their push was refused (7:37, 1:37, 3:37); 2 were blocked as a result (9:37, 11:37) | "NOT PUSHED" / "push a refused" text only |
 
-## Addendum: blank Timeline on the Signal Radar (Ryan, 2026-12-23: "the timeline column on the signal radar is blank on more than half of these projects")
+## Addendum: blank Timeline on the Signal Radar
+
+Wording corrected 2026-12-23: there is no "Projects & land" tab. `pl:` leads come from the Signal Explorer (Keenan's Market Data feed).
+ (Ryan, 2026-12-23: "the timeline column on the signal radar is blank on more than half of these projects")
 
 | Measure (2026-12-22 data, rows rebuilt as `make_gtm_app.triage_section` builds them) | Rows |
 |---|---|
 | Radar rows with a gate row | 328 |
 | … from Keenan's lead tabs (`pi:`) | 306: Timeline shown on all 306 |
-| … from Projects & land / the Call List (`pl:` / `cl:`, added by `explorer_radar_rows`) | 22 |
+| … from the Signal Explorer (Keenan's Market Data feed; `pl:`) or the Call List (`cl:`), added by `explorer_radar_rows` | 22 |
 | … of those, Timeline blank ("—") while the Timely gate **passed with a timing** | **16** |
 | … of those 16, labeled "Development" while the gate's reason cites a plat or first permit (should read Construction) | **16** |
 
