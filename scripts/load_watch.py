@@ -67,6 +67,22 @@ def reason(t):
     return ""
 
 
+def sheet_built_at(date, root=ROOT):
+    """When the day's sheet folder (what the gate run reads) was written: data/sheet-<d>/raw/meta.json pulled_at, or ""."""
+    p = os.path.join(root, "data", "sheet-" + date, "raw", "meta.json")
+    try:
+        return json.load(open(p, encoding="utf-8")).get("pulled_at", "") or ""
+    except (OSError, ValueError):
+        return ""
+
+
+def due(S, built_at):
+    """The loads the load chain should run for now: pending, and landed after the day's sheet folder was written (the
+    12-23 cause: the morning folder predates the upload). Once the folder is rewritten a still-pending load is not due
+    again (no re-fire loop, Systems Engineer 2026-12-23); it stays on the alarm with its reasons."""
+    return [s for s in S if s["pending"] and s["landed_at"] and (not built_at or s["landed_at"] > built_at)]
+
+
 def status(date, trace_rows=None, changes=CHANGES, now=None):
     """[{load, landed_at, records, reached, pending: [market_id...], overdue}] for loads in the lookback window."""
     if trace_rows is None:
@@ -117,6 +133,8 @@ def self_test():
     t("a record with no row is pending", S["2026-12-23"]["pending"] == ["c"])
     t("pending over 2 hours is overdue", S["2026-12-23"]["overdue"] and not S["2026-12-20"]["overdue"])
     t("receipt lines in the app's words", S["2026-12-23"]["lines"] == {"Outside the buy box": 1, "Not through the gates yet": 1})
+    t("due: landed after the sheet folder", [x["load"] for x in due(list(S.values()), "2026-12-23T10:00:00Z")] == ["2026-12-23"])
+    t("not due once the folder is rewritten", due(list(S.values()), "2026-12-23T16:00:00Z") == [])
     t("a load after the run date is not read", status("2026-12-21", tr, p, now)[0]["load"] == "2026-12-20" and len(status("2026-12-21", tr, p, now)) == 1)
     return ok
 
@@ -127,17 +145,21 @@ def main():
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--write", action="store_true", help="write the load receipt runs/<date>/load-watch.json")
+    ap.add_argument("--due", action="store_true", help="exit 2 only when the load chain should run now (see due())")
     a = ap.parse_args()
     if a.test:
         sys.exit(0 if self_test() else 1)
     S = status(a.date)
     pend = [s for s in S if s["pending"]]
+    built = sheet_built_at(a.date)
+    D = due(S, built)
     if a.write:
         d = os.path.join(ROOT, "runs", a.date)
         os.makedirs(d, exist_ok=True)
         json.dump({"date": a.date, "built_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "alert_hours": ALERT_HOURS, "loads": [dict(s, pending=len(s["pending"])) for s in S],
-                   "pending_loads": len(pend), "overdue": any(s["overdue"] for s in S)},
+                   "pending_loads": len(pend), "overdue": any(s["overdue"] for s in S), "sheet_built_at": built,
+                   "due": [s["load"] for s in D]},
                   open(os.path.join(d, "load-watch.json"), "w", encoding="utf-8"), indent=1)
     if a.json:
         print(json.dumps({"date": a.date, "loads": [dict(s, pending=len(s["pending"]), pending_ids=s["pending"][:50]) for s in S],
@@ -146,9 +168,10 @@ def main():
         for s in S:
             mark = "PENDING" + (" (OVERDUE, > 2 h)" if s["overdue"] else "") if s["pending"] else "done"
             print(f"load {s['load']} (landed {s['landed_at'] or 'n/r'}): {s['reached']} of {s['records']} reached the gates · {mark}")
-        print(("START THE LOAD CHAIN: " + ", ".join(s["load"] for s in pend) +
-               " (research/bpp-agent/design-load-trigger.md)") if pend else "no load pending")
-    sys.exit(2 if pend else 0)
+        print(("LOAD DUE: " + ", ".join(s["load"] for s in D) + f" landed after the sheet folder (written {built or 'never'}): "
+               "run the load chain (data-refresh.md step 2, load mode)") if D else
+              ("pending, not due (sheet folder already rewritten; on the alarm): " + ", ".join(s["load"] for s in pend)) if pend else "no load pending")
+    sys.exit(2 if (D if a.due else pend) else 0)
 
 
 if __name__ == "__main__":

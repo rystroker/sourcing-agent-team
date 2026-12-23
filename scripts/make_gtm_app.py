@@ -1864,7 +1864,7 @@ def step0_page(date):
     return (f"<style>{STEP0_CSS}</style>\n<div id=\"s0\">"
             '<header class="mhead"><div class="mh-l"><h1>Step 0 · Add leads</h1><p>Where every lead starts: Keenan uploads, the gates run.</p></div></header>\n'
             f'<section class="card"><p class="s0-rule">Every upload goes through the gates. Approval is Ryan\u2019s.</p>'
-            f'<p class="s0-sub">A new upload starts the run automatically once the upload trigger is on (switch <code>fixes.load_trigger</code>); until then the next Data refresh picks it up.</p></section>\n'
+            f'<p class="s0-sub">From Mon 12-28 an upload starts the run by itself at the next Data refresh (within 2 hours on weekdays). Until then it goes through the gates at the next morning run.</p></section>\n'
             f'<section class="card" id="s0-uploads"><h2>Your uploads</h2>{alarm}<p class="note">As of {e(asof or "not built")}. Each row is one upload; the counts add up to Added.</p>{table}'
             + (f'<h3>Fix in your workbook</h3><ul>{fixes}</ul>' if fixes else "") + "</section>\n"
             '<section class="card"><h2>What you do</h2><ol><li>Add one row per project in your workbook.</li>'
@@ -1931,7 +1931,7 @@ def build(date, out_dir=None):
             '<a class="gtmbtn stg" href="#gtm" data-m="gtm"><span class="sl">GTM Strategist<small>RevOps</small></span></a></header>\n' + "\n".join(mods) +
             "\n<script>\n" + A.UI.KIT_JS + "\n" + A.HEALTH_JS.replace("__HEALTH__", A._health(run)) + "\n" +
             A.SHELL_JS.replace("__IDS__", json.dumps(ids)).replace("try{localStorage.setItem(\"app-module\",id)}catch(_){}", "") +
-            "\n" + A.BAND_JS + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
+            "\n" + A.BAND_JS.replace("const B={", 'const B={"step0":"New Uploads",', 1) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(out_dir or os.path.join(run, "launch"), "gtm-app.html")
     open(out, "w", encoding="utf-8").write(page)
     return out

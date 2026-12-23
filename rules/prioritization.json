@@ -1450,6 +1450,9 @@
   "gate_every_project": {
    "on": false,
    "mode": "count_only"
+  },
+  "load_trigger": {
+   "on": false
   }
  }
 }

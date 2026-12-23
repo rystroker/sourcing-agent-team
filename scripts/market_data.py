@@ -581,6 +581,13 @@ def main():
 
     print(f"market_data {a.date}: {len(rows)} records from {meta['workbook_copy']} (workbook last edited {meta['workbook_last_edit']}); "
           f"tabs {meta['tab_rows']}; {n} change rows appended")
+    # Ryan, 2026-12-23: "any time Keenan uploads new leads, thats the beginning of the entire process". An upload is records
+    # added today; the next Data refresh runs the load chain for it (scripts/load_watch.py --due, data-refresh.md step 2)
+    added = sum(1 for r in csv.DictReader(open(os.path.join(ROOT, "data", "market-data", "changes.csv"), encoding="utf-8"))
+                if r.get("field") == "(record added)" and r.get("date") == (a.date or "")) if a.date else 0
+    if added:
+        print(f"LOAD {a.date}: {added} records added today. The next Data refresh gates them (load mode); "
+              "to start it now, fire the Data refresh (reference/data-refresh-task.json) with \"Data refresh: upload " + a.date + "\"")
     return 0
 
 
