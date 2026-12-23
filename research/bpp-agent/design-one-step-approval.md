@@ -91,8 +91,8 @@ likely options."
 - **Auto-link** also requires an identity signal, either a registry tie or an identity match. A candidate with only
   name, state and activity signals goes to Ryan's pick, whatever its score. That rule would have sent Stylecraft to
   Ryan.
-- **Before go:** the shadow run (§11) labels every approved lead's pick, from Ryan's taps and the old Release path.
-  Precision at 0.85 is reported on at least 50 labeled pairs. Auto-link stays off until precision is 0.95 or higher.
+- **Before auto-link goes on:** with no shadow run (decision 5), the labels come from Ryan's live picks and the
+  existing verdicts. Precision at 0.85 is reported on at least 50 labeled pairs. Auto-link stays off until precision is 0.95 or higher.
   The 0.95 bar is a proposed target; Ryan sets it.
 
 **Failure state:** `needs_hubspot:your_pick`, owner Ryan, shown in the 8:00 AM digest (§16). Alert in the Strategist's
@@ -103,7 +103,7 @@ builder, not only the 346 "actionable" ones (`pull_company_match.py`). A failed 
 (audit F33).
 
 **Tests:**
-- Rerun the calibration on the shadow labels: precision at 0.85 is reported, with Stylecraft-type cases routed to the pick.
+- Rerun the calibration on the live labels (Ryan's picks): precision at 0.85 is reported, with Stylecraft-type cases routed to the pick.
 - The 4 leads waiting on Ryan today (JS Development / Envision, Marquis, William Ryan x2) each show their top 3 with scores.
 - Grand Homes ("Grand Homes\r", 14 contacts) scores above 0.85 only once its registry tie exists.
 
@@ -228,16 +228,18 @@ Ryan, 2026-12-23 (decision 4, A 2 hours / B 24 hours): "b".
 **Test:** replay 12-17 to 12-22 approvals through the trace script. The 9 approved leads short of the Pool show as past
 24 hours (alert) with their reasons. A lead approved 3 hours ago is a missed target in the score but raises no alert.
 
-## 11. Shadow run, 2–3 days, then cut over (systems engineer)
+## 11. Cutover: switch right away (systems engineer; Ryan's decision 5)
 
-- **During the shadow:** today's Release path stays live. After each real release, the new path computes, without
-  writing, what it would have done. It reads the same triage snapshot and runs `release_creates.py --plan` and
-  `load_approved --merge` on a worktree copy.
-- **Comparison:** `research/bpp-agent/shadow-<date>.csv`, one row per lead: old outcome, new outcome, match.
-- **Cutover:** only after 2 consecutive weekdays (at least 10 approvals) with zero mismatches. Every mismatch is either
-  explained by an approved design change (R1–R6 linking a duplicate the old path sent to Ryan) or fixed. Ryan says go.
+Ryan, 2026-12-23 (decision 5, A after a clean 2-day shadow / B switch right away): "b".
 
-**Test:** the shadow itself. A mismatch without an approved explanation blocks the cutover.
+- **No shadow run.** Once built, the new path is rehearsed on a worktree of the day's run (D-091 rule 6: the 7 tests
+  in §6, HubSpot read-only). Then it merges, and the Release button is removed in the same merge.
+- **Watching the first live runs:** the 24-hour alert (§10, decision 4) and the Job 1 scores (approvals in the Pool by
+  the next refresh; past 24 hours with no named reason, target 0).
+- **The company-match auto-link** still waits for its precision bar (§3, decision 12). Until then every match at or
+  below the bar, or without an identity signal, goes to Ryan's pick.
+
+**Test:** the worktree rehearsal itself. A failure in any of the 7 tests is a hold.
 
 ## 12. Approvals shown best first (GTM Strategist)
 
@@ -250,15 +252,10 @@ Ryan, 2026-12-23 (decision 4, A 2 hours / B 24 hours): "b".
 **Test:** for today's ready list, the order on the page equals `master_ranking.csv` rank order for the same builders
 (zero inversions).
 
-## 13. Pool supply alert (GTM Strategist)
+## 13. Pool supply count, no alert for now (GTM Strategist; Ryan's decision 6)
 
-- **Rule:** when ready-to-allocate leads (Pool, not yet dealt) are fewer than the open Rough slots (40 per rep, D-102,
-  minus filled), alert with the gap: "Pool 15 vs 43 open slots: short 28". Today's numbers are 15 builders offered and
-  43 open (Ben 20/40, Mike 17/40).
-- **Where:** the Strategist's note, the GTM tab and the Job 2 inputs. Pushed to Ryan only when the gap grows 2 days in a row.
-
-**Test:** compute from `pool.json` and `rough-state.json` on 12-22: the alert shows a gap of 28. With a planted Pool of 50,
-no alert.
+Ryan, 2026-12-23 (decision 6): "b for now". No alert. The Job 1 report keeps the count, ready-to-allocate leads vs
+open Rough slots (today 15 vs 43), as a number only. The alert is on the Later list.
 
 ## 14. Auto-approve: later, only with Ryan's yes, off by default (GTM Strategist)
 
@@ -376,8 +373,8 @@ to a query.
 | 2 | Company match by confidence: the agent links above 0.85, else Ryan picks from the top 3. **Ryan, 2026-12-23: "yes, the agent picks when the confidence level its above 85%..."** (D-NEW-companymatch) | §3 |
 | 3 | Undo after HubSpot records exist. **Ryan, 2026-12-23: "Decision 3 is a complicated decision - I don't need this functionality right now"**: no undo after pickup; on the Later list | §9 |
 | 4 | SLA approval → Pool. **Ryan, 2026-12-23: "b"**: the target stays the next refresh; the alert fires at 24 hours, not 2 | §10, §5 |
-| 5 | Cutover only after a clean 2-day shadow run | §11 |
-| 6 | Pool supply alert when the Pool is smaller than the open Rough slots | §13 |
+| 5 | Cutover. **Ryan, 2026-12-23: "b"**: switch right away once built and rehearsed on a worktree; no shadow run | §11 |
+| 6 | Pool supply alert. **Ryan, 2026-12-23: "b for now"**: no alert; count kept in the Job 1 report; on the Later list | §13 |
 | 7 | Auto-approve rule written, off by default, with its follow-up plan (turned on later only by Ryan) | §14 |
 | 8 | One daily approval digest at 8:00 AM ET with 4 facts per lead | §16, §17 |
 | 9 | Approve = deal to a rep (allocation rule proposes the rep; Ryan can switch). Re-approves CLAUDE.md Allocation, D-102, the Pool door (D-048 / D-053) and D-028's "yes" | §18 |
@@ -392,4 +389,6 @@ Wording only, no re-approval: D-096, D-053's "Release" word, D-066 (routine rena
 | Item | Why later |
 |---|---|
 | Undo after HubSpot records exist (records kept, lead back to ready, re-approval reuses them) | Ryan, 2026-12-23: "Decision 3 is a complicated decision - I don't need this functionality right now" |
+| Pool supply alert (§13) | Ryan, 2026-12-23 (decision 6): "b for now" |
+| Shadow run before cutover | Ryan, 2026-12-23 (decision 5): "b", switch right away |
 | Auto-approve turned on (§14) | written off by default; only with Ryan's yes after its follow-up plan |

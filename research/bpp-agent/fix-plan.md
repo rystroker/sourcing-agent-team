@@ -19,7 +19,7 @@ and is checked by `scripts/process_audit.py`.
 | Rank | Fix | Root cause | Removes (leads / failures) | Ryan's decision needed |
 |---|---|---|---|---|
 | 1 | **Gate every qualifying project row.** The gates read the Signal Explorer's full project table (every Market Data project row that passes the prioritizer), not the narrow consolidated list plus each builder's best Call List row | RC4 | 134 records never gated (7 in their call window, e.g. Hopper Communities x3) | no: implements D-048 "one path for every lead" and D-091 |
-| 2 | **One-step approval** (`design-one-step-approval.md`): Approve alone runs the D-035 chain; company match by confidence; every waiting state gets an owner, a deadline and an alert; 2 h SLA approval → Pool; shadow run before cutover | RC6, RC5, RC7 | 25 leads in states with no owner or limit; 7 approved leads stuck short of the Pool; the Release press | decisions 1 and 2 **approved**; 3 to 11 open |
+| 2 | **One-step approval** (`design-one-step-approval.md`): Approve alone runs the D-035 chain; company match by confidence; every waiting state gets an owner, a deadline and an alert; approval → Pool by the next refresh, alert at 24 h; switch right away once rehearsed | RC6, RC5, RC7 | 25 leads in states with no owner or limit; 7 approved leads stuck short of the Pool; the Release press | decisions 1 and 2 **approved**; 3 to 11 open |
 | 3 | **Processing is a step, with a report and a score.** The agent is invoked whenever the check list is non-empty (Data refresh, morning run, release). `coverage.py --report` writes `processing-report.json` (worked, still not run with why and who, score). check_run "processing" lists a list with no report. Includes the daily research queue and stale loan re-checks (D-105 window: 3 months before filing) | RC2 | 3 checks not run; 11 stale loan checks found by hand; 4 hand fixes since 12-15 | no (D-104, D-105 in force). Built once, held on a local branch since 12-22 |
 | 4 | **Company match covers every gated builder, and a failed pull stops the step.** `pull_company_match.py` scope = every builder with a gate row (not only the 346 "actionable"); a pull that errors or is cut off (result too large) is paged or retried, else the step stops and says so | RC5, RC8 | 3 leads showing "no contact" though HubSpot holds 14 and 10 contacts (Grand Homes x2, Shaddock); F33 silent pull failure | no |
 | 5 | **One timing per lead** (`design-timing.md`): full record, every page reads it, no fallback, no "—", golden cases, check_run "timing" | RC7 | 16 blank Timelines (13 fixed on the branch); wrong Construction / Development labels | approved as a fix-plan item; the plan needs the go |
@@ -33,7 +33,7 @@ and is checked by `scripts/process_audit.py`.
 1. Fix 10 (the scores) and fix 3 (Processing) first, so every later fix is measured and every check list is worked.
 2. Fix 1 and fix 4 next (they feed fix 2).
 3. Fix 5 and fix 6.
-4. Fix 2, after its shadow run.
+4. Fix 2, cut over right away once rehearsed (decision 5: no shadow run).
 5. Fixes 7 to 9 in parallel.
 Fix 8 waits on Matt, Keenan and Trevor.
 
@@ -42,7 +42,7 @@ Fix 8 waits on Matt, Keenan and Trevor.
 | Fix | Rehearsal on a worktree of the day's run |
 |---|---|
 | 1 | gate run reads the full project table: the 134 get gate rows. Gate steps for the existing 871 are unchanged. The 7 in-window projects show their timing |
-| 2 | the 7 tests in the design's §6, plus the shadow run (§11) |
+| 2 | the 7 tests in the design's §6; then live, watched by the 24-hour alert and the Job 1 scores (decisions 4 and 5) |
 | 3 | a planted todo with no report fails check_run "processing"; the agent's pass writes a report whose score equals the recount |
 | 4 | Grand Homes and Shaddock get their HubSpot ids; a planted oversized pull stops the step with its reason |
 | 5 | golden cases; zero "—"; check_run "timing" catches a planted contradiction |
