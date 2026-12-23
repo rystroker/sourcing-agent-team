@@ -10,6 +10,7 @@ scripts/process_audit.py, one definition). Anything else is PENDING, and the fir
 
     python3 -I scripts/load_watch.py --date 2026-12-23          report; exit 2 when a load is pending, else 0
     python3 -I scripts/load_watch.py --date 2026-12-23 --json   the same as JSON (for runbooks and the health check)
+    python3 -I scripts/load_watch.py --date 2026-12-23 --write  also the load receipt runs/<d>/load-watch.json (Step 0 tab)
     python3 -I scripts/load_watch.py --test
 
 Who calls it (research/bpp-agent/design-load-trigger.md):
@@ -17,7 +18,7 @@ Who calls it (research/bpp-agent/design-load-trigger.md):
   2 Every scheduled run (morning run, each Data refresh, each health check) runs it first: a pending load = run the
     load chain now. This catches a load whose session did not fire the refresh.
   3 The health check alerts when a load is still pending 2 hours after it landed.
-Read-only: it writes nothing. Stdlib only."""
+Read-only, except --write (the receipt, one writer). Stdlib only."""
 import argparse, collections, csv, datetime as dt, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,12 +45,35 @@ def loads(changes=CHANGES):
     return out
 
 
+# The receipt's lines, in the app's words (Step 0 tab): trace state -> line
+BUCKET = {"pool": "In the Allocation Pool", "allocated": "Allocated to a rep", "needs_hubspot": "Approved, waiting on HubSpot",
+          "ready": "Ready for your approval", "gated:waiting": "Waiting on data", "gated:not_run": "Waiting on a check",
+          "needs_contact": "Waiting on a contact", "gated:held": "Held at a gate", "dropped": "Outside the buy box",
+          "stopped_labeled": "Already worked or not a fit", "never_gated": "Not through the gates yet", "no_row": "Not through the gates yet"}
+ORDER = ["In the Allocation Pool", "Allocated to a rep", "Approved, waiting on HubSpot", "Ready for your approval", "Waiting on a check",
+         "Waiting on data", "Waiting on a contact", "Held at a gate", "Outside the buy box", "Already worked or not a fit",
+         "Not through the gates yet"]
+
+
+def reason(t):
+    """One plain reason for a record: why it is held, dropped or not through yet (from the trace row)."""
+    st = t.get("state", "no_row")
+    if st in NOT_REACHED:
+        return "no builder named" if not (t.get("builder") or "").strip() else "not read by the gate run yet"
+    if st == "gated:held":
+        return (t.get("stopped_at") or "a gate") + ": " + (t.get("why") or "")[:90]
+    if st == "dropped":
+        return (t.get("status_why") or "").replace("_", " ")
+    return ""
+
+
 def status(date, trace_rows=None, changes=CHANGES, now=None):
     """[{load, landed_at, records, reached, pending: [market_id...], overdue}] for loads in the lookback window."""
     if trace_rows is None:
         import process_audit as PA
         trace_rows, _ = PA.trace(PA.load(date))
     state = {r.get("market_id"): r.get("state") for r in trace_rows if r.get("market_id")}
+    rows = {r.get("market_id"): r for r in trace_rows if r.get("market_id")}
     now = now or dt.datetime.now(dt.timezone.utc)
     d0 = dt.date.fromisoformat(date) - dt.timedelta(days=LOOKBACK_DAYS)
     out = []
@@ -61,8 +85,12 @@ def status(date, trace_rows=None, changes=CHANGES, now=None):
             age_h = (now - dt.datetime.fromisoformat(L["landed_at"].replace("Z", "+00:00"))).total_seconds() / 3600
         except ValueError:
             age_h = None
+        lines = collections.Counter(BUCKET.get(state.get(i, "no_row"), "Not through the gates yet") for i in L["records"])
+        why = collections.Counter(reason(rows.get(i) or {"state": "no_row", "builder": "?"}) for i in L["records"])
         out.append({"load": day, "landed_at": L["landed_at"], "records": len(L["records"]), "reached": len(L["records"]) - len(pend),
-                    "pending": pend, "overdue": bool(pend) and age_h is not None and age_h > ALERT_HOURS})
+                    "pending": pend, "overdue": bool(pend) and age_h is not None and age_h > ALERT_HOURS,
+                    "lines": {k: lines[k] for k in ORDER if lines.get(k)},
+                    "reasons": [{"reason": k, "records": n} for k, n in why.most_common(8) if k]})
     return out
 
 
@@ -88,6 +116,7 @@ def self_test():
     t("gated and labeled drop count as reached", S["2026-12-20"]["pending"] == [] and S["2026-12-23"]["reached"] == 1)
     t("a record with no row is pending", S["2026-12-23"]["pending"] == ["c"])
     t("pending over 2 hours is overdue", S["2026-12-23"]["overdue"] and not S["2026-12-20"]["overdue"])
+    t("receipt lines in the app's words", S["2026-12-23"]["lines"] == {"Outside the buy box": 1, "Not through the gates yet": 1})
     t("a load after the run date is not read", status("2026-12-21", tr, p, now)[0]["load"] == "2026-12-20" and len(status("2026-12-21", tr, p, now)) == 1)
     return ok
 
@@ -97,11 +126,19 @@ def main():
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--write", action="store_true", help="write the load receipt runs/<date>/load-watch.json")
     a = ap.parse_args()
     if a.test:
         sys.exit(0 if self_test() else 1)
     S = status(a.date)
     pend = [s for s in S if s["pending"]]
+    if a.write:
+        d = os.path.join(ROOT, "runs", a.date)
+        os.makedirs(d, exist_ok=True)
+        json.dump({"date": a.date, "built_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "alert_hours": ALERT_HOURS, "loads": [dict(s, pending=len(s["pending"])) for s in S],
+                   "pending_loads": len(pend), "overdue": any(s["overdue"] for s in S)},
+                  open(os.path.join(d, "load-watch.json"), "w", encoding="utf-8"), indent=1)
     if a.json:
         print(json.dumps({"date": a.date, "loads": [dict(s, pending=len(s["pending"]), pending_ids=s["pending"][:50]) for s in S],
                           "pending_loads": len(pend), "overdue": any(s["overdue"] for s in S)}, indent=1))

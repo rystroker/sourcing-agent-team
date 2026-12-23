@@ -34,12 +34,33 @@ def _iso(v):
     return m.group(1) if m else ""
 
 
-def ungated(date):
-    """The records with no gate row today, from the lead trace (scripts/process_audit.py, one definition):
-    state never_gated (passed the prioritizer, no gate row) and no_row (no row at any stage)."""
+def ungated(date, covered=None):
+    """The records with no gate row, by the lead trace's own rules (scripts/process_audit.py): state never_gated (passed
+    the prioritizer, no gate row) and no_row (no row at any stage).
+    covered=None: read today's gates.json through the trace (count-only).
+    covered=set of (builder, project) keys: the rows the gate run is building right now (live), so the live run never
+    reads its own output from the previous run (a row gated once would otherwise drop out and come back on alternate runs)."""
     import process_audit as PA
-    rows, _ = PA.trace(PA.load(date))
-    return [r for r in rows if r.get("state") in ("never_gated", "no_row")]
+    if covered is None:
+        rows, _ = PA.trace(PA.load(date))
+        return [r for r in rows if r.get("state") in ("never_gated", "no_row")]
+    D = PA.load(date)
+    projects = {p for _, p in covered}
+    out = []
+    for m in D["market"]:
+        k = (PA.norm(m["builder"]), PA.norm(m["project"]))
+        if k in covered or (not k[0] and k[1] in projects):
+            continue
+        c = D["cand"].get(k)
+        if c and c["section"] == "dropped":
+            continue
+        if c and c["section"] == "other project" and m["stage"] in PA.BY_RULE:
+            continue
+        if k in D["leads"] and D["leads"][k]["stage"] in ("Worked", "Not a fit"):
+            continue
+        out.append(dict(m, state="never_gated" if c else "no_row",
+                        load_date=(m.get("data_loaded_on") or "")[:10] or D["added"].get(m["market_id"], "")))
+    return out
 
 
 def workbook_rows(date):
@@ -77,11 +98,11 @@ def candidate_of(t, C, M, W):
     return r, c, ("workbook " + w.get("source_tab", "") if w else "market.csv only")
 
 
-def run(date):
-    import gates as G, facts as F
+def _leads(date, ts, live):
+    """Engine-shaped leads (gates.pl_lead, the Projects & land adapter) for the traced records ts, and their notes."""
+    import gates as G, facts as F, process_audit as PA
     G.RUN_DATE["d"] = date
     today, plat_on = dt.date.fromisoformat(date), F.plat_dates()
-    import process_audit as PA
     C = {}   # the trace's own key and rule: a non-dropped row wins (never_gated = passed the prioritizer)
     for c in csv.DictReader(open(os.path.join(ROOT, "runs", date, "candidates.csv"), encoding="utf-8")):
         k = (PA.norm(c["builder"]), PA.norm(c.get("project")))
@@ -95,8 +116,8 @@ def run(date):
     for g in (json.load(open(gp, encoding="utf-8")).get("rows") or []) if os.path.exists(gp) else []:
         if g.get("site_code"):
             gated_sites[g["site_code"]].add(g.get("builder", ""))
-    xs, meta = [], {}
-    for t in ungated(date):
+    xs, meta, seen = [], {}, set()
+    for t in ts:
         r, c, src = candidate_of(t, C, M, W)
         if not r or not (r.get("builder") or "").strip():
             meta["(no builder) " + t.get("market_id", "")] = {"trace": t, "source": src, "skipped": "no builder named"}
@@ -107,13 +128,38 @@ def run(date):
                                                          if (r.get("site_code") or "").strip() else None))
         if lg:
             x["gates"]["not_financed"] = lg
-        x["id"] = "fx1:" + x["id"][3:]   # its own id space while count-only: never confused with a live pl: row
-        x["origin"] = "fix1 count-only"
+        if not live:
+            x["id"] = "fx1:" + x["id"][3:]   # its own id space while count-only: never confused with a live pl: row
+        if x["id"] in seen:
+            continue   # one row per project id (two market records of the same site and builder)
+        seen.add(x["id"])
+        x["origin"] = "every project (fix 1)" if live else "fix1 count-only"
         xs.append(x)
         other = sorted(b for b in gated_sites.get(x["site_code"], ()) if b and F.bkey(b) != F.bkey(x["builder"]))
         meta[x["id"]] = {"trace": t, "source": src, "load": t.get("load_date", ""), "other_builder_gated": "; ".join(other)}
-    res = G.ranked_results(date, {}, None, xs=xs)   # no approvals: count-only never reads or writes a click
-    return res, meta
+    return xs, meta
+
+
+def run(date):
+    """Count-only: the ungated records through the same chain, with no approvals; nothing is written to gates.json."""
+    import gates as G
+    xs, meta = _leads(date, ungated(date), live=False)
+    return G.ranked_results(date, {}, None, xs=xs), meta
+
+
+def live_rows(date, res, APR, src):
+    """Live (fixes.gate_every_project.mode "live"; called by gates.run before apply_allocation): engine rows for every
+    qualifying project row the run has not already built, with Ryan's approvals read like any other row."""
+    import gates as G, process_audit as PA
+    have = {r["id"] for r in res}
+    covered = {(PA.norm(r.get("builder")), PA.norm(r.get("project"))) for r in res}
+    xs, _ = _leads(date, ungated(date, covered), live=True)
+    return G.ranked_results(date, APR, src, xs=[x for x in xs if x["id"] not in have])
+
+
+def is_live():
+    sw = switch()
+    return bool(sw.get("on")) and sw.get("mode") == "live"
 
 
 def step_of(r):
