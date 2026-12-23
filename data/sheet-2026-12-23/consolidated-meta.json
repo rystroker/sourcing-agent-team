@@ -1,10 +1,10 @@
 {
  "date": "2026-12-23",
- "rows": 670,
+ "rows": 703,
  "columns": 108,
  "source": "consolidated-projects-list.csv",
  "tab": "consolidated projects list",
- "tab_rows": 688,
+ "tab_rows": 721,
  "duplicates_merged": 18,
  "left_out": "contact phones and emails, site outline"
 }
