@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-23T12:43:57Z",
+ "as_of": "2026-12-23T14:44:14Z",
  "rules_hash": "0446edce2f8b",
  "steps": {
   "held: homebuilder": 101,
@@ -25,8 +25,8 @@
  "held_allocated": 135,
  "held_other": 0,
  "allocated_left_out": {
-  "with a rep now": 65,
-  "with a rep before": 71
+  "with a rep now": 74,
+  "with a rep before": 62
  },
  "ledger": {
   "projects": 872,

@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-23T12:41:30Z",
+ "_pulled_at": "2026-12-23T14:38:43Z",
  "_date": "2026-12-23",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -11981,12 +11981,26 @@
   "note": ""
  },
  "Victory Builders LLC": {
-  "hubspot_company_id": "53074102167",
+  "hubspot_company_id": "29916363872",
   "hubspot_company_name": "Victory Builders LLC",
-  "owner": "Michael Lipman",
-  "last_outreach": "2026-03-18",
+  "owner": "no owner",
+  "last_outreach": "",
   "open_or_past_deals": 0,
   "contacts": [
+   {
+    "id": "142658019720",
+    "name": "",
+    "title": "",
+    "phone": "[phone:9f995a7b4ff03a57]",
+    "email": ""
+   },
+   {
+    "id": "142658413607",
+    "name": "Todd Roose",
+    "title": "Construction Manager",
+    "phone": "[phone:f2d1c0b410131000]",
+    "email": ""
+   },
    {
     "id": "210107991874",
     "name": "Justin K",
@@ -12002,11 +12016,11 @@
     "email": "[email:victorybuilt.com:99554cf76ff493af]"
    },
    {
-    "id": "210111273140",
-    "name": "",
-    "title": "",
-    "phone": "",
-    "email": "[email:victorybuilt.com:6e759d92a6bf991a]"
+    "id": "152475096721",
+    "name": "Patrick Tyson",
+    "title": "Master Instructor",
+    "phone": "[phone:61a70abf5a951e37]",
+    "email": "[email:carolina.rr.com:1a57b87f89b4a249]"
    },
    {
     "id": "210095563109",
@@ -12016,8 +12030,8 @@
     "email": "[email:victorybuilt.com:9ad79afd2ced37b3]"
    }
   ],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 4,
+  "contacts_with_phone": 3,
+  "contacts_with_email_only": 3,
   "note": ""
  },
  "Vista Homes": {

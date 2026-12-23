@@ -33,7 +33,7 @@
     "HubSpot read-back"
    ],
    "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "runs": 6,
+   "runs": 9,
    "since": "2026-12-23T10:39:44Z"
   },
   {
@@ -44,154 +44,182 @@
     "HubSpot read-back"
    ],
    "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "runs": 6,
+   "runs": 9,
    "since": "2026-12-23T10:39:44Z"
   }
  ],
  "load": {
-  "batch": "2026-12-20",
-  "records": 36,
-  "gated": 36,
+  "batch": "2026-12-23",
+  "records": 32,
+  "gated": 0,
   "dropped_with_a_label": 0,
-  "no_row": [],
+  "no_row": [
+   {
+    "market_id": "jax_dec23:351556401:amco-group-llc",
+    "builder": "AMCO GROUP LLC",
+    "project": "Main Street Subdivision"
+   },
+   {
+    "market_id": "jax_dec23:248578737:artisan-builder-group-llc",
+    "builder": "Artisan Builder Group LLC",
+    "project": "Eden Butler Estates"
+   },
+   {
+    "market_id": "jax_dec23:287949377:ashley-homes",
+    "builder": "Ashley Homes",
+    "project": "St. Augustine Shores Unit 7"
+   },
+   {
+    "market_id": "jax_dec23:248577249:cortez-pointe-inc",
+    "builder": "Cortez Pointe Inc",
+    "project": "Aveline Trail"
+   },
+   {
+    "market_id": "jax_dec23:299752241:dostie-homes-llc",
+    "builder": "Dostie Homes LLC",
+    "project": "EverRange (Parcels 26B/18)"
+   },
+   {
+    "market_id": "jax_dec23:335655329:intact-construction-management-group-llc",
+    "builder": "Intact Construction Management Group LLC",
+    "project": "Holland Walk Subdivision"
+   },
+   {
+    "market_id": "jax_dec23:240359489:new-atlantic-builders-inc",
+    "builder": "New Atlantic Builders Inc",
+    "project": "Kingsley Estates"
+   },
+   {
+    "market_id": "jax_dec23:299752241:providence-construction-co",
+    "builder": "Providence Construction Co",
+    "project": "EverRange (Parcels 26B/18)"
+   },
+   {
+    "market_id": "jax_dec23:279908625:riverside-homes-of-north-florida",
+    "builder": "Riverside Homes of North Florida",
+    "project": "EverRange (fka Ranger Station)"
+   },
+   {
+    "market_id": "jax_dec23:299752241:riverside-homes-of-north-florida",
+    "builder": "Riverside Homes of North Florida",
+    "project": "EverRange (Parcels 26B/18)"
+   },
+   {
+    "market_id": "jax_dec23:279729527:seda-construction",
+    "builder": "SEDA Construction",
+    "project": "Southwind Plantation Phase 2"
+   },
+   {
+    "market_id": "jax_dec23:246735217:seda-construction",
+    "builder": "SEDA Construction",
+    "project": "Sandy Lake Preserve (fka Steven Pass / Nassauville SD)"
+   },
+   {
+    "market_id": "jax_dec23:237417729:ici-homes",
+    "builder": "ICI Homes",
+    "project": "Seven Pines"
+   },
+   {
+    "market_id": "jax_dec23:332075681:no-builder",
+    "builder": "",
+    "project": "Richardson Townhomes; Firestone Townhomes"
+   },
+   {
+    "market_id": "jax_dec23:240359489:corner-lot-development-group-llc",
+    "builder": "Corner Lot Development Group LLC",
+    "project": "Barnwell Estates"
+   },
+   {
+    "market_id": "jax_dec23:282231825:freedom-development-group-llc",
+    "builder": "Freedom Development Group LLC",
+    "project": "Olive's Walk Subdivision"
+   },
+   {
+    "market_id": "jax_dec23:314573265:moss-investments-of-jax-llc",
+    "builder": "MOSS INVESTMENTS OF JAX LLC",
+    "project": "Moss Pointe Subdivision"
+   },
+   {
+    "market_id": "jax_dec23:296359585:semanik-investment-corp",
+    "builder": "Semanik Investment Corp",
+    "project": "Woodridge Phase II"
+   },
+   {
+    "market_id": "jax_dec23:232643361:no-builder",
+    "builder": "",
+    "project": "EverRange (Parcels 18 & 20)"
+   },
+   {
+    "market_id": "jax_dec23:351556305:no-builder",
+    "builder": "",
+    "project": "Lofton Creek Reserve"
+   },
+   {
+    "market_id": "jax_dec23:263283841:no-builder",
+    "builder": "",
+    "project": "James Point Townhomes"
+   },
+   {
+    "market_id": "jax_dec23:306177281:no-builder",
+    "builder": "",
+    "project": "Natures Pass Single Family Subdivision"
+   },
+   {
+    "market_id": "jax_dec23:295644881:no-builder",
+    "builder": "",
+    "project": "Saratoga Springs Ph 1B/1C; Peter's Creek"
+   },
+   {
+    "market_id": "jax_dec23:240032033:214-farm-llc",
+    "builder": "214 FARM LLC",
+    "project": "PDP5 / Honey Branch Farms / RiverPointe"
+   },
+   {
+    "market_id": "jax_dec23:233424017:435-clark-road-holdings-llc",
+    "builder": "435 Clark Road Holdings LLC",
+    "project": "Clark Road Townhomes"
+   },
+   {
+    "market_id": "jax_dec23:290097201:peter-okonkwo",
+    "builder": "Peter Okonkwo",
+    "project": "Knotah Road Residential Subdivision"
+   },
+   {
+    "market_id": "jax_dec23:248579105:ponce-landing-of-st-aug-beach",
+    "builder": "Ponce Landing of St Aug Beach",
+    "project": "812 A1A Beach Blvd Townhomes"
+   },
+   {
+    "market_id": "jax_dec23:232330481:rls-wildlight-llc",
+    "builder": "RLS Wildlight LLC",
+    "project": "Wildlight"
+   },
+   {
+    "market_id": "jax_dec23:248564481:no-builder",
+    "builder": "",
+    "project": "Ward's Creek - Bocage"
+   },
+   {
+    "market_id": "jax_dec23:311713633:no-builder",
+    "builder": "",
+    "project": "Ortega River Townhome Development"
+   },
+   {
+    "market_id": "jax_dec23:299752241:ici-homes",
+    "builder": "ICI Homes",
+    "project": "EverRange (Parcels 26B/18)"
+   },
+   {
+    "market_id": "jax_dec23:248565921:ici-homes",
+    "builder": "ICI Homes",
+    "project": "SilverLeaf"
+   }
+  ],
   "matched_by": "site code + builder + project name (market_id is not carried yet)"
  },
- "rechecks_due": [
-  {
-   "builder": "Marquis Homes / Snyder Hankins Custom Homes",
-   "project": "Averette Reserve Subdivision",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-10",
-   "blocking": "no"
-  },
-  {
-   "builder": "Gracepoint Homes",
-   "project": "Kresston Sec 14",
-   "why": "last checked 2026-12-14: re-check after 7 days",
-   "blocking": "no"
-  },
-  {
-   "builder": "Raleigh Custom Homes",
-   "project": "2101 RESERVE LN RALEIGH 27606",
-   "why": "last checked 2026-12-07: re-check after 7 days",
-   "blocking": "no"
-  },
-  {
-   "builder": "Mangum Design-Build",
-   "project": "800 STRADELLA RD RALEIGH 27614",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
-   "blocking": "no"
-  },
-  {
-   "builder": "South Creek Construction",
-   "project": "Bailey's Forest Ph 1 Map 1",
-   "why": "last checked 2026-12-14: re-check after 7 days",
-   "blocking": "no"
-  },
-  {
-   "builder": "Four Corners of Charlotte",
-   "project": "Hirva Rose",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-17",
-   "blocking": "no"
-  },
-  {
-   "builder": "Impression Homes",
-   "project": "The Reserve At Smith Circle",
-   "why": "last checked 2026-12-14: re-check after 7 days",
-   "blocking": "no"
-  },
-  {
-   "builder": "Rockhaven Homes",
-   "project": "Etowah Landing Phase 3",
-   "why": "last checked 2026-12-14: re-check after 7 days",
-   "blocking": "no"
-  },
-  {
-   "builder": "Hopper Communities",
-   "project": "Sam Newell PCO Concept Plan",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
-   "blocking": "no"
-  },
-  {
-   "builder": "Partners in Building",
-   "project": "Deer Run Estates",
-   "why": "last checked 2026-12-14: re-check after 7 days",
-   "blocking": "no"
-  },
-  {
-   "builder": "SHAIL CONSTRUCTION",
-   "project": "DSLC - Carolina Pines Multi-Family",
-   "why": "last checked 2026-12-09: re-check after 7 days",
-   "blocking": "no"
-  },
-  {
-   "builder": "Family Building Company",
-   "project": "Subdivision - Regulated SUB26-0062",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-17",
-   "blocking": "no"
-  },
-  {
-   "builder": "Speight Built",
-   "project": "6812 BRIXLEY CIR RALEIGH 27614",
-   "why": "last checked 2026-12-09: re-check after 7 days",
-   "blocking": "no"
-  },
-  {
-   "builder": "Rea Farms Construction",
-   "project": "Rea Farms Major Infrastructure",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
-   "blocking": "no"
-  },
-  {
-   "builder": "R & A Custom Builders",
-   "project": "Liberty Green",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
-   "blocking": "no"
-  },
-  {
-   "builder": "Marbella Homes",
-   "project": "Winzer Heights",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-14",
-   "blocking": "no"
-  },
-  {
-   "builder": "MTY Builders",
-   "project": "Aurora Fields",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-09",
-   "blocking": "no"
-  },
-  {
-   "builder": "Cross Custom Homes",
-   "project": "FULSHEAR ROSE ESTATES",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-17",
-   "blocking": "no"
-  },
-  {
-   "builder": "Scott Lee Homes",
-   "project": "Big Pine 2",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-17",
-   "blocking": "no"
-  },
-  {
-   "builder": "BP Acquisition Co",
-   "project": "2600 Duke Homestead",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
-   "blocking": "no"
-  },
-  {
-   "builder": "LKI Realty",
-   "project": "7235 THERMAL FDP",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
-   "blocking": "no"
-  },
-  {
-   "builder": "JSII Builders",
-   "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
-   "why": "unsure: re-check every 1 day(s); last checked 2026-12-22",
-   "blocking": "no"
-  }
- ],
- "gates_built_at": "2026-12-23T12:43:57Z",
- "counted_at": "2026-12-23T12:43:57Z",
+ "rechecks_due": [],
+ "gates_built_at": "2026-12-23T14:51:23Z",
+ "counted_at": "2026-12-23T14:51:24Z",
  "ladder": {
   "amber": [
    {
@@ -202,8 +230,8 @@
      "HubSpot read-back"
     ],
     "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-    "runs": 6,
-    "hours": 2.1
+    "runs": 9,
+    "hours": 4.2
    },
    {
     "id": "pi:1674966",
@@ -213,15 +241,13 @@
      "HubSpot read-back"
     ],
     "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-    "runs": 6,
-    "hours": 2.1
+    "runs": 9,
+    "hours": 4.2
    }
   ],
   "push": [],
   "checks_down": []
  },
- "alert": [
-  "22 loan re-checks overdue (Elementix)"
- ],
- "line": "COVERAGE 2026-12-23: 872 in = 37 ready + 819 held (reason) + 14 waiting (owner) + 2 with a check not run \u00b7 load of 2026-12-20: 36 records = 36 gated + 0 dropped with a label + 0 with no row \u00b7 22 loan re-checks overdue \u00b7 ALERT: 22 loan re-checks overdue (Elementix)"
+ "alert": [],
+ "line": "COVERAGE 2026-12-23: 872 in = 37 ready + 819 held (reason) + 14 waiting (owner) + 2 with a check not run \u00b7 load of 2026-12-23: 32 records = 0 gated + 0 dropped with a label + 32 with no row"
 }

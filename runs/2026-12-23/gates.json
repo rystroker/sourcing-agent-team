@@ -1,6 +1,6 @@
 {
 "date": "2026-12-23",
-"built_at": "2026-12-23T12:43:57Z",
+"built_at": "2026-12-23T14:51:23Z",
 "rules_hash": "0446edce2f8b",
 "mode": "live",
 "leads": 872,
@@ -54,8 +54,8 @@
 "held": 3
 },
 "contact_on_file": {
-"flag": 481,
-"pass": 391
+"flag": 482,
+"pass": 390
 },
 "paid_lookup": {
 "n/a": 858,
@@ -46224,81 +46224,6 @@
 }
 },
 {
-"id": "cl:S-37119-00746|Four Corners of Charlotte",
-"builder": "Four Corners of Charlotte",
-"project": "LONG CREEK",
-"step": "held: allocated",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-37119-00746",
-"metro": "Charlotte",
-"lots": 53,
-"rank": "41",
-"company_id": "17254256248",
-"approved_at": "",
-"evidence": {
-"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Four Corners of Charlotte"
-},
-"address": {
-"result": "pass",
-"why": "coordinates only: 35.30768, -80.90848"
-},
-"timely": {
-"result": "pass",
-"why": "call window: in window"
-},
-"homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
-},
-"project": {
-"result": "pass",
-"why": "53 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan screen: no site-tied loan"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
-},
-"approval": {
-"result": "wait",
-"why": "ready for your approval"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-},
-"allocated": {
-"result": "held",
-"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
-}
-}
-},
-{
 "id": "cl:S-37119-00635|Accent Homes",
 "builder": "Accent Homes",
 "project": "TUCKASEEGEE TOWNS",
@@ -48399,7 +48324,7 @@
 "builder": "Victory Builders of America",
 "project": "Rural Buford / State Line",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-37179-00034",
 "metro": "Charlotte",
@@ -48408,7 +48333,8 @@
 "company_id": "53074102167",
 "approved_at": "",
 "evidence": {
-"timely": "call window: infill (infill: no filing in its window)"
+"timely": "call window: infill (infill: no filing in its window)",
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
@@ -48440,8 +48366,8 @@
 "why": "registry not-theirs applied upstream"
 },
 "contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
+"result": "flag",
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -63143,6 +63069,81 @@
 "enrolled": {
 "result": "n/a",
 "why": "after the owner is set"
+}
+}
+},
+{
+"id": "cl:S-37119-00746|Four Corners of Charlotte",
+"builder": "Four Corners of Charlotte",
+"project": "LONG CREEK",
+"step": "held: allocated",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"origin": "ranked",
+"site_code": "S-37119-00746",
+"metro": "Charlotte",
+"lots": 53,
+"rank": "41",
+"company_id": "17254256248",
+"approved_at": "",
+"evidence": {
+"allocated": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Four Corners of Charlotte"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 35.30768, -80.90848"
+},
+"timely": {
+"result": "pass",
+"why": "call window: in window"
+},
+"homebuilder": {
+"result": "pass",
+"why": "on the master ranking (a mapped builder)"
+},
+"project": {
+"result": "pass",
+"why": "53 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan screen: no site-tied loan"
+},
+"theirs": {
+"result": "pass",
+"why": "registry not-theirs applied upstream"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "contact already on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+},
+"allocated": {
+"result": "held",
+"why": "In Mike's Rough: already allocated (rep history kept, not re-queued)"
 }
 }
 }

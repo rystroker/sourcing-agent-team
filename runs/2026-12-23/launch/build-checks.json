@@ -13,7 +13,39 @@
   "county": [],
   "coverage": [
    "Keystone Custom Homes (Evans Coghill Homes) \u00b7 Mayes Meadows Ph 2 (Sub-Infra/BMP) (pi:1674735): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "Plattner Custom Builders \u00b7 Giordano (pi:1674966): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)"
+   "Plattner Custom Builders \u00b7 Giordano (pi:1674966): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)",
+   "Market Data record jax_dec23:351556401:amco-group-llc (AMCO GROUP LLC \u00b7 Main Street Subdivision), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:248578737:artisan-builder-group-llc (Artisan Builder Group LLC \u00b7 Eden Butler Estates), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:287949377:ashley-homes (Ashley Homes \u00b7 St. Augustine Shores Unit 7), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:248577249:cortez-pointe-inc (Cortez Pointe Inc \u00b7 Aveline Trail), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:299752241:dostie-homes-llc (Dostie Homes LLC \u00b7 EverRange (Parcels 26B/18)), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:335655329:intact-construction-management-group-llc (Intact Construction Management Group LLC \u00b7 Holland Walk Subdivision), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:240359489:new-atlantic-builders-inc (New Atlantic Builders Inc \u00b7 Kingsley Estates), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:299752241:providence-construction-co (Providence Construction Co \u00b7 EverRange (Parcels 26B/18)), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:279908625:riverside-homes-of-north-florida (Riverside Homes of North Florida \u00b7 EverRange (fka Ranger Station)), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:299752241:riverside-homes-of-north-florida (Riverside Homes of North Florida \u00b7 EverRange (Parcels 26B/18)), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:279729527:seda-construction (SEDA Construction \u00b7 Southwind Plantation Phase 2), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:246735217:seda-construction (SEDA Construction \u00b7 Sandy Lake Preserve (fka Steven Pass / Nassauville SD)), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:237417729:ici-homes (ICI Homes \u00b7 Seven Pines), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:332075681:no-builder (no builder \u00b7 Richardson Townhomes; Firestone Townhomes), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:240359489:corner-lot-development-group-llc (Corner Lot Development Group LLC \u00b7 Barnwell Estates), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:282231825:freedom-development-group-llc (Freedom Development Group LLC \u00b7 Olive's Walk Subdivision), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:314573265:moss-investments-of-jax-llc (MOSS INVESTMENTS OF JAX LLC \u00b7 Moss Pointe Subdivision), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:296359585:semanik-investment-corp (Semanik Investment Corp \u00b7 Woodridge Phase II), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:232643361:no-builder (no builder \u00b7 EverRange (Parcels 18 & 20)), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:351556305:no-builder (no builder \u00b7 Lofton Creek Reserve), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:263283841:no-builder (no builder \u00b7 James Point Townhomes), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:306177281:no-builder (no builder \u00b7 Natures Pass Single Family Subdivision), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:295644881:no-builder (no builder \u00b7 Saratoga Springs Ph 1B/1C; Peter's Creek), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:240032033:214-farm-llc (214 FARM LLC \u00b7 PDP5 / Honey Branch Farms / RiverPointe), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:233424017:435-clark-road-holdings-llc (435 Clark Road Holdings LLC \u00b7 Clark Road Townhomes), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:290097201:peter-okonkwo (Peter Okonkwo \u00b7 Knotah Road Residential Subdivision), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:248579105:ponce-landing-of-st-aug-beach (Ponce Landing of St Aug Beach \u00b7 812 A1A Beach Blvd Townhomes), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:232330481:rls-wildlight-llc (RLS Wildlight LLC \u00b7 Wildlight), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:248564481:no-builder (no builder \u00b7 Ward's Creek - Bocage), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:311713633:no-builder (no builder \u00b7 Ortega River Townhome Development), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:299752241:ici-homes (ICI Homes \u00b7 EverRange (Parcels 26B/18)), load of 2026-12-23: no row in the gate run and no labeled drop",
+   "Market Data record jax_dec23:248565921:ici-homes (ICI Homes \u00b7 SilverLeaf), load of 2026-12-23: no row in the gate run and no labeled drop"
   ],
   "dates": [
    "Priority project with no date: Evans Coghill Homes \u00b7 The Childers Subdivision (group 1)",
@@ -32,17 +64,17 @@
    "SSC (mike's Rough) is a held name"
   ],
   "funnel": [
-   "Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log",
    "Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log",
    "Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log",
-   "Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
    "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log",
    "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
-   "Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json",
-   "Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
    "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json",
    "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
    "Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
    "Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json"
   ],
   "gtm": [],
@@ -77,7 +109,7 @@
   "touches": [],
   "triage": [],
   "views_agree": [
-   "Lead gates: not built from today's ledger (Lead gates page not recorded); run python3 -I scripts/gates_page.py --date 2026-12-23 and publish runs/2026-12-23/lead-gates.html to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc"
+   "Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-23T12:43:57Z; the ledger is at 2026-12-23T14:44:14Z. Rebuild and republish it in the same run (scripts/lead_pages.py)"
   ],
   "web": [],
   "web_hold": []

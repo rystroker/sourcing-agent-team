@@ -414,8 +414,8 @@
   "Ben Conte": {
    "2025-05": [
     {
-     "company_id": "33361104817",
-     "date": "2025-05-14",
+     "company_id": "19401554541",
+     "date": "2025-05-19",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -426,14 +426,20 @@
      "owner": "Ben Conte"
     },
     {
+     "company_id": "33361104817",
+     "date": "2025-05-14",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
      "company_id": "34102494237",
      "date": "2025-05-24",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "19401554541",
-     "date": "2025-05-19",
+     "company_id": "29284564405",
+     "date": "2025-05-23",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -448,18 +454,12 @@
      "date": "2025-05-28",
      "by": "reply",
      "owner": "Ben Conte"
-    },
-    {
-     "company_id": "29284564405",
-     "date": "2025-05-23",
-     "by": "reply",
-     "owner": "Ben Conte"
     }
    ],
    "2025-06": [
     {
-     "company_id": "35423361899",
-     "date": "2025-06-25",
+     "company_id": "35042302096",
+     "date": "2025-06-16",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -470,8 +470,14 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "35042302096",
-     "date": "2025-06-16",
+     "company_id": "35423361899",
+     "date": "2025-06-25",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "34467421586",
+     "date": "2025-06-02",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -486,54 +492,18 @@
      "date": "2025-06-09",
      "by": "reply",
      "owner": "Ben Conte"
-    },
-    {
-     "company_id": "34467421586",
-     "date": "2025-06-02",
-     "by": "reply",
-     "owner": "Ben Conte"
     }
    ],
    "2025-07": [
     {
-     "company_id": "36604897204",
-     "date": "2025-07-22",
+     "company_id": "21136339248",
+     "date": "2025-07-18",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "35655628892",
-     "date": "2025-07-07",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "31699371566",
-     "date": "2025-07-16",
-     "by": "meeting",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "21136576369",
-     "date": "2025-07-21",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "36291507886",
-     "date": "2025-07-29",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "29214346911",
-     "date": "2025-07-02",
-     "by": "meeting",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "31384837891",
-     "date": "2025-07-15",
+     "company_id": "31414327639",
+     "date": "2025-07-03",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -544,13 +514,19 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "35972707756",
-     "date": "2025-07-10",
+     "company_id": "31384837891",
+     "date": "2025-07-15",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "21136339248",
+     "company_id": "36604897204",
+     "date": "2025-07-22",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "35668430620",
      "date": "2025-07-18",
      "by": "reply",
      "owner": "Ben Conte"
@@ -562,20 +538,8 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "31414327639",
-     "date": "2025-07-03",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
      "company_id": "35984110394",
      "date": "2025-07-10",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "35668430620",
-     "date": "2025-07-18",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -584,24 +548,48 @@
      "date": "2025-07-09",
      "by": "reply",
      "owner": "Ben Conte"
+    },
+    {
+     "company_id": "36291507886",
+     "date": "2025-07-29",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "35972707756",
+     "date": "2025-07-10",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "35655628892",
+     "date": "2025-07-07",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "21136576369",
+     "date": "2025-07-21",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "31699371566",
+     "date": "2025-07-16",
+     "by": "meeting",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "29214346911",
+     "date": "2025-07-02",
+     "by": "meeting",
+     "owner": "Ben Conte"
     }
    ],
    "2025-08": [
     {
-     "company_id": "31375001207",
+     "company_id": "38702401863",
      "date": "2025-08-26",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "25107117655",
-     "date": "2025-08-14",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "58470910489",
-     "date": "2025-08-22",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -612,14 +600,14 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "38702401863",
-     "date": "2025-08-26",
+     "company_id": "25107117655",
+     "date": "2025-08-14",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "30629169545",
-     "date": "2025-08-19",
+     "company_id": "30306322500",
+     "date": "2025-08-20",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -630,34 +618,28 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "30306322500",
-     "date": "2025-08-20",
+     "company_id": "30629169545",
+     "date": "2025-08-19",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "31375001207",
+     "date": "2025-08-26",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "58470910489",
+     "date": "2025-08-22",
      "by": "reply",
      "owner": "Ben Conte"
     }
    ],
    "2025-09": [
     {
-     "company_id": "22273101139",
-     "date": "2025-09-26",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "29279140932",
-     "date": "2025-09-24",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "31195592889",
-     "date": "2025-09-23",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "21136290917",
-     "date": "2025-09-23",
+     "company_id": "30626757918",
+     "date": "2025-09-03",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -668,20 +650,8 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "30626757918",
-     "date": "2025-09-03",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "39099211024",
-     "date": "2025-09-03",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "34939675561",
-     "date": "2025-09-19",
+     "company_id": "21136290917",
+     "date": "2025-09-23",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -696,17 +666,41 @@
      "date": "2025-09-19",
      "by": "reply",
      "owner": "Ben Conte"
-    }
-   ],
-   "2025-10": [
+    },
     {
-     "company_id": "39090660023",
-     "date": "2025-10-21",
+     "company_id": "34939675561",
+     "date": "2025-09-19",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "42249812647",
+     "company_id": "39099211024",
+     "date": "2025-09-03",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "31195592889",
+     "date": "2025-09-23",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "29279140932",
+     "date": "2025-09-24",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "22273101139",
+     "date": "2025-09-26",
+     "by": "reply",
+     "owner": "Ben Conte"
+    }
+   ],
+   "2025-10": [
+    {
+     "company_id": "42367825785",
      "date": "2025-10-23",
      "by": "reply",
      "owner": "Ben Conte"
@@ -718,14 +712,8 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "41280998433",
-     "date": "2025-10-28",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "37072038158",
-     "date": "2025-10-24",
+     "company_id": "35645638168",
+     "date": "2025-10-23",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -736,32 +724,38 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "59033801060",
-     "date": "2025-10-25",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
      "company_id": "35132683325",
      "date": "2025-10-06",
      "by": "meeting",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "36283905572",
-     "date": "2025-10-10",
+     "company_id": "39090660023",
+     "date": "2025-10-21",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "35645638168",
+     "company_id": "37072038158",
+     "date": "2025-10-24",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "41280998433",
+     "date": "2025-10-28",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "40592104965",
+     "date": "2025-10-06",
+     "by": "meeting",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "42249812647",
      "date": "2025-10-23",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "35628975158",
-     "date": "2025-10-29",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -772,15 +766,21 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "42367825785",
-     "date": "2025-10-23",
+     "company_id": "59033801060",
+     "date": "2025-10-25",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "40592104965",
-     "date": "2025-10-06",
-     "by": "meeting",
+     "company_id": "35628975158",
+     "date": "2025-10-29",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "36283905572",
+     "date": "2025-10-10",
+     "by": "reply",
      "owner": "Ben Conte"
     }
    ],
@@ -807,8 +807,8 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "22288524114",
-     "date": "2026-01-12",
+     "company_id": "18925512234",
+     "date": "2026-01-07",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -819,8 +819,8 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "18925512234",
-     "date": "2026-01-07",
+     "company_id": "22288524114",
+     "date": "2026-01-12",
      "by": "reply",
      "owner": "Ben Conte"
     }
@@ -867,14 +867,20 @@
    ],
    "2026-04": [
     {
-     "company_id": "54150679342",
-     "date": "2026-04-21",
+     "company_id": "53967565059",
+     "date": "2026-04-10",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "54589695543",
-     "date": "2026-04-29",
+     "company_id": "35655355307",
+     "date": "2026-04-02",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "54150679342",
+     "date": "2026-04-21",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -885,8 +891,8 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "53967565059",
-     "date": "2026-04-10",
+     "company_id": "54589695543",
+     "date": "2026-04-29",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -901,24 +907,12 @@
      "date": "2026-04-07",
      "by": "reply",
      "owner": "Ben Conte"
-    },
-    {
-     "company_id": "35655355307",
-     "date": "2026-04-02",
-     "by": "reply",
-     "owner": "Ben Conte"
     }
    ],
    "2026-05": [
     {
      "company_id": "42407164206",
      "date": "2026-05-08",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "22614221715",
-     "date": "2026-05-28",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -933,9 +927,27 @@
      "date": "2026-05-06",
      "by": "reply",
      "owner": "Ben Conte"
+    },
+    {
+     "company_id": "22614221715",
+     "date": "2026-05-28",
+     "by": "reply",
+     "owner": "Ben Conte"
     }
    ],
    "2026-06": [
+    {
+     "company_id": "37439644673",
+     "date": "2026-06-29",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
+     "company_id": "31605167498",
+     "date": "2026-06-05",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
     {
      "company_id": "55602296735",
      "date": "2026-06-16",
@@ -943,19 +955,13 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "35669621774",
-     "date": "2026-06-24",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "35666792453",
+     "company_id": "55836310336",
      "date": "2026-06-23",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "55836310336",
+     "company_id": "44374626072",
      "date": "2026-06-23",
      "by": "reply",
      "owner": "Ben Conte"
@@ -967,25 +973,19 @@
      "owner": "Ben Conte"
     },
     {
+     "company_id": "35669621774",
+     "date": "2026-06-24",
+     "by": "reply",
+     "owner": "Ben Conte"
+    },
+    {
      "company_id": "21136508973",
      "date": "2026-06-24",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "31605167498",
-     "date": "2026-06-05",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "37439644673",
-     "date": "2026-06-29",
-     "by": "reply",
-     "owner": "Ben Conte"
-    },
-    {
-     "company_id": "44374626072",
+     "company_id": "35666792453",
      "date": "2026-06-23",
      "by": "reply",
      "owner": "Ben Conte"
@@ -993,8 +993,8 @@
    ],
    "2026-07": [
     {
-     "company_id": "39085239640",
-     "date": "2026-07-07",
+     "company_id": "56848781414",
+     "date": "2026-07-23",
      "by": "reply",
      "owner": "Ben Conte"
     },
@@ -1005,8 +1005,8 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "56848781414",
-     "date": "2026-07-23",
+     "company_id": "39085239640",
+     "date": "2026-07-07",
      "by": "reply",
      "owner": "Ben Conte"
     }
@@ -1036,14 +1036,14 @@
      "owner": "Ben Conte"
     },
     {
-     "company_id": "60516665646",
-     "date": "2026-11-03",
+     "company_id": "36311530405",
+     "date": "2026-11-23",
      "by": "reply",
      "owner": "Ben Conte"
     },
     {
-     "company_id": "36311530405",
-     "date": "2026-11-23",
+     "company_id": "60516665646",
+     "date": "2026-11-03",
      "by": "reply",
      "owner": "Ben Conte"
     }
@@ -1069,14 +1069,14 @@
    "2025-07": [],
    "2025-08": [
     {
-     "company_id": "30624516100",
-     "date": "2025-08-07",
+     "company_id": "20622558468",
+     "date": "2025-08-11",
      "by": "reply",
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "37563742814",
-     "date": "2025-08-11",
+     "company_id": "30624516100",
+     "date": "2025-08-07",
      "by": "reply",
      "owner": "Michael Lipman"
     },
@@ -1093,7 +1093,7 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "20622558468",
+     "company_id": "37563742814",
      "date": "2025-08-11",
      "by": "reply",
      "owner": "Michael Lipman"
@@ -1101,26 +1101,14 @@
    ],
    "2025-09": [
     {
-     "company_id": "40531625853",
-     "date": "2025-09-29",
-     "by": "reply",
-     "owner": "Michael Lipman"
-    },
-    {
-     "company_id": "39562698582",
-     "date": "2025-09-17",
-     "by": "reply",
+     "company_id": "39739680635",
+     "date": "2025-09-25",
+     "by": "meeting",
      "owner": "Michael Lipman"
     },
     {
      "company_id": "38842182154",
      "date": "2025-09-08",
-     "by": "reply",
-     "owner": "Michael Lipman"
-    },
-    {
-     "company_id": "39483529883",
-     "date": "2025-09-26",
      "by": "reply",
      "owner": "Michael Lipman"
     },
@@ -1131,23 +1119,35 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "39739680635",
-     "date": "2025-09-25",
-     "by": "meeting",
+     "company_id": "39562698582",
+     "date": "2025-09-17",
+     "by": "reply",
+     "owner": "Michael Lipman"
+    },
+    {
+     "company_id": "39483529883",
+     "date": "2025-09-26",
+     "by": "reply",
+     "owner": "Michael Lipman"
+    },
+    {
+     "company_id": "40531625853",
+     "date": "2025-09-29",
+     "by": "reply",
      "owner": "Michael Lipman"
     }
    ],
    "2025-10": [],
    "2025-11": [
     {
-     "company_id": "29443980974",
-     "date": "2025-11-02",
+     "company_id": "44395542278",
+     "date": "2025-11-10",
      "by": "reply",
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "44395542278",
-     "date": "2025-11-10",
+     "company_id": "44055208012",
+     "date": "2025-11-06",
      "by": "reply",
      "owner": "Michael Lipman"
     },
@@ -1158,13 +1158,19 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "44055208012",
-     "date": "2025-11-06",
+     "company_id": "29443980974",
+     "date": "2025-11-02",
      "by": "reply",
      "owner": "Michael Lipman"
     }
    ],
    "2025-12": [
+    {
+     "company_id": "38548354919",
+     "date": "2025-12-18",
+     "by": "reply",
+     "owner": "Michael Lipman"
+    },
     {
      "company_id": "44398484906",
      "date": "2025-12-08",
@@ -1173,12 +1179,6 @@
     },
     {
      "company_id": "56950213490",
-     "date": "2025-12-18",
-     "by": "reply",
-     "owner": "Michael Lipman"
-    },
-    {
-     "company_id": "38548354919",
      "date": "2025-12-18",
      "by": "reply",
      "owner": "Michael Lipman"
@@ -1192,13 +1192,13 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "56632046600",
+     "company_id": "49216101554",
      "date": "2026-01-29",
      "by": "reply",
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "49216101554",
+     "company_id": "56632046600",
      "date": "2026-01-29",
      "by": "reply",
      "owner": "Michael Lipman"
@@ -1214,14 +1214,14 @@
    ],
    "2026-03": [
     {
-     "company_id": "22740024412",
-     "date": "2026-03-02",
+     "company_id": "52919695176",
+     "date": "2026-03-12",
      "by": "reply",
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "52919695176",
-     "date": "2026-03-12",
+     "company_id": "22740024412",
+     "date": "2026-03-02",
      "by": "reply",
      "owner": "Michael Lipman"
     },
@@ -1233,6 +1233,30 @@
     }
    ],
    "2026-04": [
+    {
+     "company_id": "59044914809",
+     "date": "2026-04-01",
+     "by": "reply",
+     "owner": "Michael Lipman"
+    },
+    {
+     "company_id": "53822259859",
+     "date": "2026-04-08",
+     "by": "reply",
+     "owner": "Michael Lipman"
+    },
+    {
+     "company_id": "22836300622",
+     "date": "2026-04-28",
+     "by": "reply",
+     "owner": "Michael Lipman"
+    },
+    {
+     "company_id": "42432143674",
+     "date": "2026-04-09",
+     "by": "reply",
+     "owner": "Michael Lipman"
+    },
     {
      "company_id": "49970878301",
      "date": "2026-04-06",
@@ -1246,43 +1270,13 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "22836300622",
-     "date": "2026-04-28",
-     "by": "reply",
-     "owner": "Michael Lipman"
-    },
-    {
      "company_id": "34487291161",
      "date": "2026-04-14",
-     "by": "reply",
-     "owner": "Michael Lipman"
-    },
-    {
-     "company_id": "59044914809",
-     "date": "2026-04-01",
-     "by": "reply",
-     "owner": "Michael Lipman"
-    },
-    {
-     "company_id": "42432143674",
-     "date": "2026-04-09",
-     "by": "reply",
-     "owner": "Michael Lipman"
-    },
-    {
-     "company_id": "53822259859",
-     "date": "2026-04-08",
      "by": "reply",
      "owner": "Michael Lipman"
     }
    ],
    "2026-05": [
-    {
-     "company_id": "20621793438",
-     "date": "2026-05-11",
-     "by": "reply",
-     "owner": "Michael Lipman"
-    },
     {
      "company_id": "54844706360",
      "date": "2026-05-08",
@@ -1290,8 +1284,8 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "18159736721",
-     "date": "2026-05-07",
+     "company_id": "29862442061",
+     "date": "2026-05-26",
      "by": "reply",
      "owner": "Michael Lipman"
     },
@@ -1302,13 +1296,25 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "29862442061",
-     "date": "2026-05-26",
+     "company_id": "18159736721",
+     "date": "2026-05-07",
+     "by": "reply",
+     "owner": "Michael Lipman"
+    },
+    {
+     "company_id": "20621793438",
+     "date": "2026-05-11",
      "by": "reply",
      "owner": "Michael Lipman"
     }
    ],
    "2026-06": [
+    {
+     "company_id": "20621719610",
+     "date": "2026-06-23",
+     "by": "reply",
+     "owner": "Michael Lipman"
+    },
     {
      "company_id": "42422196390",
      "date": "2026-06-25",
@@ -1316,7 +1322,7 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "20621719610",
+     "company_id": "21960431173",
      "date": "2026-06-23",
      "by": "reply",
      "owner": "Michael Lipman"
@@ -1326,18 +1332,12 @@
      "date": "2026-06-29",
      "by": "reply",
      "owner": "Michael Lipman"
-    },
-    {
-     "company_id": "21960431173",
-     "date": "2026-06-23",
-     "by": "reply",
-     "owner": "Michael Lipman"
     }
    ],
    "2026-07": [
     {
-     "company_id": "42518921867",
-     "date": "2026-07-22",
+     "company_id": "30779004963",
+     "date": "2026-07-08",
      "by": "reply",
      "owner": "Michael Lipman"
     },
@@ -1348,8 +1348,8 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "30779004963",
-     "date": "2026-07-08",
+     "company_id": "42518921867",
+     "date": "2026-07-22",
      "by": "reply",
      "owner": "Michael Lipman"
     }
@@ -1357,8 +1357,8 @@
    "2026-08": [],
    "2026-09": [
     {
-     "company_id": "54038777676",
-     "date": "2026-09-21",
+     "company_id": "21136298077",
+     "date": "2026-09-08",
      "by": "reply",
      "owner": "Michael Lipman"
     },
@@ -1369,8 +1369,8 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "21136298077",
-     "date": "2026-09-08",
+     "company_id": "54038777676",
+     "date": "2026-09-21",
      "by": "reply",
      "owner": "Michael Lipman"
     }
@@ -1398,14 +1398,14 @@
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "62640898333",
-     "date": "2026-12-16",
+     "company_id": "62356547696",
+     "date": "2026-12-14",
      "by": "reply",
      "owner": "Michael Lipman"
     },
     {
-     "company_id": "62356547696",
-     "date": "2026-12-14",
+     "company_id": "62640898333",
+     "date": "2026-12-16",
      "by": "reply",
      "owner": "Michael Lipman"
     }
@@ -1421,18 +1421,6 @@
      "owner": "Christopher Hubler"
     },
     {
-     "company_id": "35223729962",
-     "date": "2025-06-25",
-     "by": "reply",
-     "owner": "Christopher Hubler"
-    },
-    {
-     "company_id": "38548535619",
-     "date": "2025-06-24",
-     "by": "reply",
-     "owner": "Christopher Hubler"
-    },
-    {
      "company_id": "34941057148",
      "date": "2025-06-12",
      "by": "reply",
@@ -1445,6 +1433,18 @@
      "owner": "Christopher Hubler"
     },
     {
+     "company_id": "35223729962",
+     "date": "2025-06-25",
+     "by": "reply",
+     "owner": "Christopher Hubler"
+    },
+    {
+     "company_id": "38548535619",
+     "date": "2025-06-24",
+     "by": "reply",
+     "owner": "Christopher Hubler"
+    },
+    {
      "company_id": "37390266379",
      "date": "2025-06-04",
      "by": "meeting",
@@ -1453,8 +1453,8 @@
    ],
    "2025-07": [
     {
-     "company_id": "35678611865",
-     "date": "2025-07-03",
+     "company_id": "29263974691",
+     "date": "2025-07-01",
      "by": "reply",
      "owner": "Christopher Hubler"
     },
@@ -1465,25 +1465,7 @@
      "owner": "Christopher Hubler"
     },
     {
-     "company_id": "30622812007",
-     "date": "2025-07-04",
-     "by": "reply",
-     "owner": "Christopher Hubler"
-    },
-    {
-     "company_id": "35652759111",
-     "date": "2025-07-10",
-     "by": "reply",
-     "owner": "Christopher Hubler"
-    },
-    {
      "company_id": "36989462160",
-     "date": "2025-07-31",
-     "by": "reply",
-     "owner": "Christopher Hubler"
-    },
-    {
-     "company_id": "20622644258",
      "date": "2025-07-31",
      "by": "reply",
      "owner": "Christopher Hubler"
@@ -1491,6 +1473,12 @@
     {
      "company_id": "36956606800",
      "date": "2025-07-30",
+     "by": "reply",
+     "owner": "Christopher Hubler"
+    },
+    {
+     "company_id": "30622812007",
+     "date": "2025-07-04",
      "by": "reply",
      "owner": "Christopher Hubler"
     },
@@ -1507,33 +1495,39 @@
      "owner": "Christopher Hubler"
     },
     {
-     "company_id": "29263974691",
-     "date": "2025-07-01",
+     "company_id": "20622644258",
+     "date": "2025-07-31",
+     "by": "reply",
+     "owner": "Christopher Hubler"
+    },
+    {
+     "company_id": "35652759111",
+     "date": "2025-07-10",
+     "by": "reply",
+     "owner": "Christopher Hubler"
+    },
+    {
+     "company_id": "35678611865",
+     "date": "2025-07-03",
      "by": "reply",
      "owner": "Christopher Hubler"
     }
    ],
    "2025-08": [
     {
-     "company_id": "31379989834",
-     "date": "2025-08-22",
+     "company_id": "28686608824",
+     "date": "2025-08-15",
      "by": "meeting",
      "owner": "Christopher Hubler"
     },
     {
-     "company_id": "28686608824",
-     "date": "2025-08-15",
+     "company_id": "31379989834",
+     "date": "2025-08-22",
      "by": "meeting",
      "owner": "Christopher Hubler"
     }
    ],
    "2025-09": [
-    {
-     "company_id": "30751260271",
-     "date": "2025-09-04",
-     "by": "reply",
-     "owner": "Christopher Hubler"
-    },
     {
      "company_id": "60369826838",
      "date": "2025-09-25",
@@ -1541,8 +1535,8 @@
      "owner": "Christopher Hubler"
     },
     {
-     "company_id": "26884699806",
-     "date": "2025-09-04",
+     "company_id": "17254214663",
+     "date": "2025-09-30",
      "by": "reply",
      "owner": "Christopher Hubler"
     },
@@ -1553,14 +1547,20 @@
      "owner": "Christopher Hubler"
     },
     {
-     "company_id": "29955999753",
-     "date": "2025-09-08",
+     "company_id": "30751260271",
+     "date": "2025-09-04",
      "by": "reply",
      "owner": "Christopher Hubler"
     },
     {
-     "company_id": "17254214663",
-     "date": "2025-09-30",
+     "company_id": "26884699806",
+     "date": "2025-09-04",
+     "by": "reply",
+     "owner": "Christopher Hubler"
+    },
+    {
+     "company_id": "29955999753",
+     "date": "2025-09-08",
      "by": "reply",
      "owner": "Christopher Hubler"
     }
@@ -1637,14 +1637,14 @@
    ],
    "2026-04": [
     {
-     "company_id": "42514586447",
-     "date": "2026-04-29",
+     "company_id": "52185280931",
+     "date": "2026-04-04",
      "by": "reply",
      "owner": "Christopher Hubler"
     },
     {
-     "company_id": "52185280931",
-     "date": "2026-04-04",
+     "company_id": "42514586447",
+     "date": "2026-04-29",
      "by": "reply",
      "owner": "Christopher Hubler"
     },
@@ -1658,8 +1658,8 @@
    "2026-05": [],
    "2026-06": [
     {
-     "company_id": "31375000459",
-     "date": "2026-06-25",
+     "company_id": "39089794099",
+     "date": "2026-06-08",
      "by": "reply",
      "owner": "Christopher Hubler"
     },
@@ -1670,8 +1670,8 @@
      "owner": "Christopher Hubler"
     },
     {
-     "company_id": "39089794099",
-     "date": "2026-06-08",
+     "company_id": "31375000459",
+     "date": "2026-06-25",
      "by": "reply",
      "owner": "Christopher Hubler"
     }
@@ -1719,19 +1719,25 @@
   "Other owners": {
    "2025-05": [
     {
+     "company_id": "18004020007",
+     "date": "2025-05-06",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "18926179684",
+     "date": "2025-05-22",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
      "company_id": "18926215702",
      "date": "2025-05-20",
      "by": "reply",
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "18096107587",
-     "date": "2025-05-22",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "18926179684",
+     "company_id": "18925881734",
      "date": "2025-05-22",
      "by": "reply",
      "owner": "Audley Clarke"
@@ -1743,43 +1749,19 @@
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "18004020007",
-     "date": "2025-05-06",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "18925881734",
-     "date": "2025-05-22",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
      "company_id": "32448489233",
      "date": "2025-05-14",
      "by": "meeting",
      "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "18096107587",
+     "date": "2025-05-22",
+     "by": "reply",
+     "owner": "Audley Clarke"
     }
    ],
    "2025-06": [
-    {
-     "company_id": "19100172634",
-     "date": "2025-06-02",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "20621929346",
-     "date": "2025-06-25",
-     "by": "reply",
-     "owner": "Ryan Stroker"
-    },
-    {
-     "company_id": "35412075889",
-     "date": "2025-06-24",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
     {
      "company_id": "18926166355",
      "date": "2025-06-05",
@@ -1793,14 +1775,26 @@
      "owner": "Liam Baker"
     },
     {
+     "company_id": "20212839821",
+     "date": "2025-06-09",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
      "company_id": "29248721223",
      "date": "2025-06-26",
      "by": "reply",
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "20212839821",
-     "date": "2025-06-09",
+     "company_id": "20621929346",
+     "date": "2025-06-25",
+     "by": "reply",
+     "owner": "Ryan Stroker"
+    },
+    {
+     "company_id": "18600984383",
+     "date": "2025-06-04",
      "by": "reply",
      "owner": "Audley Clarke"
     },
@@ -1811,19 +1805,85 @@
      "owner": "Liam Baker"
     },
     {
+     "company_id": "19100172634",
+     "date": "2025-06-02",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
      "company_id": "17253967760",
      "date": "2025-06-05",
      "by": "reply",
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "18600984383",
-     "date": "2025-06-04",
+     "company_id": "35412075889",
+     "date": "2025-06-24",
      "by": "reply",
      "owner": "Audley Clarke"
     }
    ],
    "2025-07": [
+    {
+     "company_id": "58470907552",
+     "date": "2025-07-24",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "36258544131",
+     "date": "2025-07-21",
+     "by": "reply",
+     "owner": "Jeremy King"
+    },
+    {
+     "company_id": "36614341250",
+     "date": "2025-07-28",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "22270950982",
+     "date": "2025-07-08",
+     "by": "reply",
+     "owner": "Ryan Stroker"
+    },
+    {
+     "company_id": "31360553733",
+     "date": "2025-07-22",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "30631149941",
+     "date": "2025-07-28",
+     "by": "reply",
+     "owner": "Gavin OHara"
+    },
+    {
+     "company_id": "35406466052",
+     "date": "2025-07-24",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "30637509730",
+     "date": "2025-07-15",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "35476341570",
+     "date": "2025-07-07",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "35634229652",
+     "date": "2025-07-07",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
     {
      "company_id": "60370385575",
      "date": "2025-07-24",
@@ -1831,9 +1891,15 @@
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "35979927846",
-     "date": "2025-07-10",
-     "by": "meeting",
+     "company_id": "21136397204",
+     "date": "2025-07-30",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "29145542545",
+     "date": "2025-07-09",
+     "by": "reply",
      "owner": "Audley Clarke"
     },
     {
@@ -1843,16 +1909,40 @@
      "owner": "Severin Carlson"
     },
     {
-     "company_id": "35406466052",
-     "date": "2025-07-24",
+     "company_id": "35979927846",
+     "date": "2025-07-10",
+     "by": "meeting",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "33065207414",
+     "date": "2025-07-22",
      "by": "reply",
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "35634229652",
-     "date": "2025-07-07",
+     "company_id": "31380946806",
+     "date": "2025-07-17",
      "by": "reply",
      "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "45215956094",
+     "date": "2025-07-23",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "60369826655",
+     "date": "2025-07-22",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "60498016276",
+     "date": "2025-07-29",
+     "by": "reply",
+     "owner": "Gavin OHara"
     },
     {
      "company_id": "21136501884",
@@ -1867,100 +1957,10 @@
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "30631149941",
-     "date": "2025-07-28",
-     "by": "reply",
-     "owner": "Gavin OHara"
-    },
-    {
-     "company_id": "36614341250",
-     "date": "2025-07-28",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
      "company_id": "20621688636",
      "date": "2025-07-01",
      "by": "meeting",
      "owner": "Ryan Stroker"
-    },
-    {
-     "company_id": "31380946806",
-     "date": "2025-07-17",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "21136397204",
-     "date": "2025-07-30",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "22832083798",
-     "date": "2025-07-22",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "35476341570",
-     "date": "2025-07-07",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "22270950982",
-     "date": "2025-07-08",
-     "by": "reply",
-     "owner": "Ryan Stroker"
-    },
-    {
-     "company_id": "60498016276",
-     "date": "2025-07-29",
-     "by": "reply",
-     "owner": "Gavin OHara"
-    },
-    {
-     "company_id": "33065207414",
-     "date": "2025-07-22",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "45215956094",
-     "date": "2025-07-23",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "29145542545",
-     "date": "2025-07-09",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "58470907552",
-     "date": "2025-07-24",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "60369826655",
-     "date": "2025-07-22",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "30637509730",
-     "date": "2025-07-15",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "36258544131",
-     "date": "2025-07-21",
-     "by": "reply",
-     "owner": "Jeremy King"
     },
     {
      "company_id": "36259773990",
@@ -1969,7 +1969,7 @@
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "31360553733",
+     "company_id": "22832083798",
      "date": "2025-07-22",
      "by": "reply",
      "owner": "Audley Clarke"
@@ -1977,64 +1977,10 @@
    ],
    "2025-08": [
     {
-     "company_id": "28313974927",
-     "date": "2025-08-05",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "22673492890",
-     "date": "2025-08-06",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "28268337775",
-     "date": "2025-08-04",
-     "by": "reply",
-     "owner": "Gavin OHara"
-    },
-    {
-     "company_id": "30750538548",
-     "date": "2025-08-11",
-     "by": "reply",
-     "owner": "Max Weaver"
-    },
-    {
-     "company_id": "38254004567",
-     "date": "2025-08-18",
-     "by": "reply",
-     "owner": "Jeremy King"
-    },
-    {
-     "company_id": "59033800810",
-     "date": "2025-08-12",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "44952823971",
-     "date": "2025-08-07",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "37780333354",
-     "date": "2025-08-12",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
      "company_id": "17254208291",
      "date": "2025-08-04",
      "by": "reply",
      "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "59044701795",
-     "date": "2025-08-07",
-     "by": "meeting",
-     "owner": "Gavin OHara"
     },
     {
      "company_id": "37769568343",
@@ -2043,38 +1989,8 @@
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "37934897798",
-     "date": "2025-08-22",
-     "by": "reply",
-     "owner": "Gavin OHara"
-    },
-    {
-     "company_id": "20360293642",
-     "date": "2025-08-12",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "18926203530",
-     "date": "2025-08-11",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "39090536746",
-     "date": "2025-08-04",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "35251720628",
+     "company_id": "21136251686",
      "date": "2025-08-06",
-     "by": "reply",
-     "owner": "Audley Clarke"
-    },
-    {
-     "company_id": "21136486264",
-     "date": "2025-08-04",
      "by": "reply",
      "owner": "Audley Clarke"
     },
@@ -2091,34 +2007,106 @@
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "21136251686",
-     "date": "2025-08-06",
+     "company_id": "38254004567",
+     "date": "2025-08-18",
      "by": "reply",
-     "owner": "Audley Clarke"
+     "owner": "Jeremy King"
     },
     {
      "company_id": "36990700805",
      "date": "2025-08-05",
      "by": "reply",
      "owner": "Audley Clarke"
-    }
-   ],
-   "2025-09": [
+    },
     {
-     "company_id": "39292716814",
-     "date": "2025-09-16",
+     "company_id": "21136486264",
+     "date": "2025-08-04",
      "by": "reply",
      "owner": "Audley Clarke"
     },
     {
-     "company_id": "30761861236",
-     "date": "2025-09-02",
+     "company_id": "20360293642",
+     "date": "2025-08-12",
      "by": "reply",
-     "owner": "Jeremy King"
+     "owner": "Audley Clarke"
     },
     {
-     "company_id": "34478689710",
-     "date": "2025-09-15",
+     "company_id": "37934897798",
+     "date": "2025-08-22",
+     "by": "reply",
+     "owner": "Gavin OHara"
+    },
+    {
+     "company_id": "35251720628",
+     "date": "2025-08-06",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "22673492890",
+     "date": "2025-08-06",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "28268337775",
+     "date": "2025-08-04",
+     "by": "reply",
+     "owner": "Gavin OHara"
+    },
+    {
+     "company_id": "59044701795",
+     "date": "2025-08-07",
+     "by": "meeting",
+     "owner": "Gavin OHara"
+    },
+    {
+     "company_id": "37780333354",
+     "date": "2025-08-12",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "39090536746",
+     "date": "2025-08-04",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "44952823971",
+     "date": "2025-08-07",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "28313974927",
+     "date": "2025-08-05",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "59033800810",
+     "date": "2025-08-12",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "30750538548",
+     "date": "2025-08-11",
+     "by": "reply",
+     "owner": "Max Weaver"
+    },
+    {
+     "company_id": "18926203530",
+     "date": "2025-08-11",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    }
+   ],
+   "2025-09": [
+    {
+     "company_id": "21136564267",
+     "date": "2025-09-18",
      "by": "reply",
      "owner": "Audley Clarke"
     },
@@ -2129,8 +2117,20 @@
      "owner": "Ryan Stroker"
     },
     {
-     "company_id": "21136564267",
-     "date": "2025-09-18",
+     "company_id": "30761861236",
+     "date": "2025-09-02",
+     "by": "reply",
+     "owner": "Jeremy King"
+    },
+    {
+     "company_id": "39292716814",
+     "date": "2025-09-16",
+     "by": "reply",
+     "owner": "Audley Clarke"
+    },
+    {
+     "company_id": "34478689710",
+     "date": "2025-09-15",
      "by": "reply",
      "owner": "Audley Clarke"
     }
@@ -2161,6 +2161,18 @@
    ],
    "2026-02": [
     {
+     "company_id": "57765194351",
+     "date": "2026-02-23",
+     "by": "reply",
+     "owner": "Max Weaver"
+    },
+    {
+     "company_id": "21136363804",
+     "date": "2026-02-11",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
+    },
+    {
      "company_id": "19700507187",
      "date": "2026-02-19",
      "by": "reply",
@@ -2173,36 +2185,30 @@
      "owner": "Jeremy King"
     },
     {
-     "company_id": "21136363804",
-     "date": "2026-02-11",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
      "company_id": "51681317298",
      "date": "2026-02-19",
      "by": "reply",
      "owner": "Gavin OHara"
-    },
-    {
-     "company_id": "57765194351",
-     "date": "2026-02-23",
-     "by": "reply",
-     "owner": "Max Weaver"
     }
    ],
    "2026-03": [
-    {
-     "company_id": "60370509418",
-     "date": "2026-03-16",
-     "by": "reply",
-     "owner": "Gavin OHara"
-    },
     {
      "company_id": "53599335984",
      "date": "2026-03-31",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
+    },
+    {
+     "company_id": "20621740081",
+     "date": "2026-03-19",
+     "by": "reply",
+     "owner": "Ryan Stroker"
+    },
+    {
+     "company_id": "60370509418",
+     "date": "2026-03-16",
+     "by": "reply",
+     "owner": "Gavin OHara"
     },
     {
      "company_id": "21136533059",
@@ -2213,6 +2219,12 @@
     {
      "company_id": "21136508974",
      "date": "2026-03-09",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
+    },
+    {
+     "company_id": "35135005867",
+     "date": "2026-03-31",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
     },
@@ -2229,18 +2241,6 @@
      "owner": "Daniele Colbertaldo"
     },
     {
-     "company_id": "35135005867",
-     "date": "2026-03-31",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
-     "company_id": "20621740081",
-     "date": "2026-03-19",
-     "by": "reply",
-     "owner": "Ryan Stroker"
-    },
-    {
      "company_id": "53106982167",
      "date": "2026-03-18",
      "by": "reply",
@@ -2255,19 +2255,13 @@
    ],
    "2026-04": [
     {
-     "company_id": "19109846538",
-     "date": "2026-04-28",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
-     "company_id": "46121959537",
-     "date": "2026-04-25",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
      "company_id": "54453458477",
+     "date": "2026-04-27",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
+    },
+    {
+     "company_id": "21136481600",
      "date": "2026-04-27",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
@@ -2279,18 +2273,48 @@
      "owner": "Gavin OHara"
     },
     {
-     "company_id": "21136481600",
-     "date": "2026-04-27",
+     "company_id": "46121959537",
+     "date": "2026-04-25",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
+    },
+    {
+     "company_id": "19109846538",
+     "date": "2026-04-28",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
     }
    ],
    "2026-05": [
     {
-     "company_id": "54864225323",
-     "date": "2026-05-11",
+     "company_id": "21134840103",
+     "date": "2026-05-13",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
+    },
+    {
+     "company_id": "55291325544",
+     "date": "2026-05-26",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
+    },
+    {
+     "company_id": "42788826243",
+     "date": "2026-05-06",
      "by": "reply",
      "owner": "Gavin OHara"
+    },
+    {
+     "company_id": "54546685060",
+     "date": "2026-05-07",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
+    },
+    {
+     "company_id": "55323165697",
+     "date": "2026-05-27",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
     },
     {
      "company_id": "42406825370",
@@ -2305,7 +2329,7 @@
      "owner": "Daniele Colbertaldo"
     },
     {
-     "company_id": "55323165697",
+     "company_id": "55323256229",
      "date": "2026-05-27",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
@@ -2317,52 +2341,34 @@
      "owner": "Daniele Colbertaldo"
     },
     {
-     "company_id": "20360460340",
-     "date": "2026-05-14",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
-     "company_id": "55291325544",
-     "date": "2026-05-26",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
-     "company_id": "55323256229",
-     "date": "2026-05-27",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
-     "company_id": "42788826243",
-     "date": "2026-05-06",
+     "company_id": "54864225323",
+     "date": "2026-05-11",
      "by": "reply",
      "owner": "Gavin OHara"
     },
     {
-     "company_id": "21134840103",
-     "date": "2026-05-13",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
-     "company_id": "54546685060",
-     "date": "2026-05-07",
+     "company_id": "20360460340",
+     "date": "2026-05-14",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
     }
    ],
    "2026-06": [
     {
-     "company_id": "49050815098",
-     "date": "2026-06-10",
+     "company_id": "56586556180",
+     "date": "2026-06-07",
+     "by": "reply",
+     "owner": "Jeremy King"
+    },
+    {
+     "company_id": "21134788438",
+     "date": "2026-06-02",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
     },
     {
-     "company_id": "35668576055",
-     "date": "2026-06-29",
+     "company_id": "49050815098",
+     "date": "2026-06-10",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
     },
@@ -2373,20 +2379,14 @@
      "owner": "Daniele Colbertaldo"
     },
     {
-     "company_id": "61603755922",
-     "date": "2026-06-08",
+     "company_id": "35668576055",
+     "date": "2026-06-29",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
     },
     {
-     "company_id": "56586556180",
-     "date": "2026-06-07",
-     "by": "reply",
-     "owner": "Jeremy King"
-    },
-    {
-     "company_id": "21134788438",
-     "date": "2026-06-02",
+     "company_id": "61603755922",
+     "date": "2026-06-08",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
     }
@@ -2399,26 +2399,8 @@
      "owner": "Daniele Colbertaldo"
     },
     {
-     "company_id": "21136501879",
-     "date": "2026-07-13",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
-     "company_id": "20621908801",
-     "date": "2026-07-27",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
      "company_id": "42426880408",
      "date": "2026-07-20",
-     "by": "reply",
-     "owner": "Daniele Colbertaldo"
-    },
-    {
-     "company_id": "21134927745",
-     "date": "2026-07-01",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
     },
@@ -2431,6 +2413,24 @@
     {
      "company_id": "20621831296",
      "date": "2026-07-20",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
+    },
+    {
+     "company_id": "20621908801",
+     "date": "2026-07-27",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
+    },
+    {
+     "company_id": "21134927745",
+     "date": "2026-07-01",
+     "by": "reply",
+     "owner": "Daniele Colbertaldo"
+    },
+    {
+     "company_id": "21136501879",
+     "date": "2026-07-13",
      "by": "reply",
      "owner": "Daniele Colbertaldo"
     }
@@ -2461,16 +2461,16 @@
    ],
    "2026-12": [
     {
-     "company_id": "9127760448",
-     "date": "2026-12-10",
-     "by": "reply",
-     "owner": "Justin Martina"
-    },
-    {
      "company_id": "62509832755",
      "date": "2026-12-18",
      "by": "reply",
      "owner": "Ryan Stroker"
+    },
+    {
+     "company_id": "9127760448",
+     "date": "2026-12-10",
+     "by": "reply",
+     "owner": "Justin Martina"
     }
    ]
   }
@@ -2520,9 +2520,9 @@
   },
   {
    "path": "RWh.tsv",
-   "footer": "Showing 42 of 42 total results. [2026-12-23 mid-day data refresh 07:45 ET: re-run live, harvested by script]",
+   "footer": "Showing 42 of 42 total results. [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]",
    "ok": true,
-   "query": "SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-24' GROUP BY COMPANY.hs_object_id, hubspot_owner_id"
+   "query": "SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-24' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]"
   },
   {
    "path": "MWa.tsv",
@@ -2556,9 +2556,9 @@
   },
   {
    "path": "MWf.tsv",
-   "footer": "Showing 8 of 8 total results. [2026-12-23 mid-day data refresh 07:45 ET: re-run live, harvested by script]",
+   "footer": "Showing 8 of 8 total results. [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]",
    "ok": true,
-   "query": "SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-24' GROUP BY COMPANY.hs_object_id, hubspot_owner_id"
+   "query": "SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-24' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]"
   },
   {
    "path": "RP.tsv",
@@ -2600,81 +2600,81 @@
    "month": "2025-07",
    "count": 15,
    "company_ids": [
-    "36604897204",
-    "35655628892",
-    "31699371566",
-    "21136576369",
-    "36291507886",
-    "29214346911",
-    "31384837891",
-    "36663783468",
-    "35972707756",
     "21136339248",
-    "36239636764",
     "31414327639",
-    "35984110394",
+    "36663783468",
+    "31384837891",
+    "36604897204",
     "35668430620",
-    "30646156373"
+    "36239636764",
+    "35984110394",
+    "30646156373",
+    "36291507886",
+    "35972707756",
+    "35655628892",
+    "21136576369",
+    "31699371566",
+    "29214346911"
    ]
   },
   "Michael Lipman": {
    "month": "2026-04",
    "count": 7,
    "company_ids": [
+    "59044914809",
+    "53822259859",
+    "22836300622",
+    "42432143674",
     "49970878301",
     "53509263397",
-    "22836300622",
-    "34487291161",
-    "59044914809",
-    "42432143674",
-    "53822259859"
+    "34487291161"
    ]
   },
   "Christopher Hubler": {
    "month": "2025-07",
    "count": 10,
    "company_ids": [
-    "35678611865",
+    "29263974691",
     "35660072624",
-    "30622812007",
-    "35652759111",
     "36989462160",
-    "20622644258",
     "36956606800",
+    "30622812007",
     "36000624669",
     "44952575881",
-    "29263974691"
+    "20622644258",
+    "35652759111",
+    "35678611865"
    ]
   },
   "Other owners": {
    "month": "2025-07",
    "count": 25,
    "company_ids": [
-    "60370385575",
-    "35979927846",
-    "35878187906",
+    "58470907552",
+    "36258544131",
+    "36614341250",
+    "22270950982",
+    "31360553733",
+    "30631149941",
     "35406466052",
+    "30637509730",
+    "35476341570",
     "35634229652",
+    "60370385575",
+    "21136397204",
+    "29145542545",
+    "35878187906",
+    "35979927846",
+    "33065207414",
+    "31380946806",
+    "45215956094",
+    "60369826655",
+    "60498016276",
     "21136501884",
     "18926199737",
-    "30631149941",
-    "36614341250",
     "20621688636",
-    "31380946806",
-    "21136397204",
-    "22832083798",
-    "35476341570",
-    "22270950982",
-    "60498016276",
-    "33065207414",
-    "45215956094",
-    "29145542545",
-    "58470907552",
-    "60369826655",
-    "30637509730",
-    "36258544131",
     "36259773990",
-    "31360553733"
+    "22832083798"
    ]
   }
  }

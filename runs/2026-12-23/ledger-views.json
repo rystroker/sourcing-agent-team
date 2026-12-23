@@ -1,6 +1,6 @@
 {
  "GTM gate feedback": {
-  "as_of": "2026-12-23T12:43:57Z",
+  "as_of": "2026-12-23T14:44:14Z",
   "by_gate": {
    "timely": {
     "flag": 2,
@@ -12,7 +12,7 @@
   "rules_hash": "0446edce2f8b"
  },
  "Held view": {
-  "as_of": "2026-12-23T12:43:57Z",
+  "as_of": "2026-12-23T14:44:14Z",
   "projects": 872,
   "rules_hash": "0446edce2f8b",
   "steps": {
@@ -33,7 +33,7 @@
  },
  "Lead gates page": {
   "after": 15,
-  "as_of": "2026-12-23T12:43:57Z",
+  "as_of": "2026-12-23T14:44:14Z",
   "by_gate": {
    "address": {
     "held": 50,
@@ -46,8 +46,8 @@
     "pass": 15
    },
    "contact_on_file": {
-    "flag": 481,
-    "pass": 391
+    "flag": 482,
+    "pass": 390
    },
    "enrolled": {},
    "entity_named": {
@@ -95,7 +95,7 @@
   "rules_hash": "0446edce2f8b"
  },
  "Signal Explorer tabs": {
-  "as_of": "2026-12-23T12:43:57Z",
+  "as_of": "2026-12-23T14:44:14Z",
   "held": 819,
   "held_allocated": 135,
   "held_other": 0,
@@ -107,14 +107,14 @@
    "pool": 9,
    "ready": 13,
    "waiting": 14,
-   "with a rep before": 122,
-   "with a rep now": 123
+   "with a rep before": 104,
+   "with a rep now": 141
   },
   "leads": 981,
   "with_rep": 245
  },
  "Signal Radar": {
-  "as_of": "2026-12-23T12:43:57Z",
+  "as_of": "2026-12-23T14:44:14Z",
   "ready": 13,
   "rules_hash": "0446edce2f8b",
   "step_mismatch": 0
