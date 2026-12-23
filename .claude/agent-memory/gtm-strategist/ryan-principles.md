@@ -2709,3 +2709,7 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 ## 2026-12-23 · Master Leads foundation first
 - Ryan: "why not first build the Master Leads table?" Asked A (all of it first) / B (keep the order) / C (foundation first: columns, one writer per column, change log, loan-check table, daily metrics, no page change; fixes then write into it; pages switch last). Ryan: "C but start right now".
 - Became: fix-plan order 1 scores ✅ → 2 unrun checks → 3 Master Leads foundation → 4 gate every project → 5 company lookup → 6 one timing → 7 one record → 8 Master Leads pages and history → 9 one-tap approval → 10–12. The foundation is built now, behind rules fixes.master_leads_foundation (off until its go-live day).
+
+## 2026-12-23 · Signal Explorer format: All Leads first, a pie on Held at a gate
+- Ryan: "Move the All Leads tab to the first, on the far left. The Signal Explorer tab should default to opening up on this tab. then show Held at Gate second. The Held at Gate tab should replace this section with a pie chart, showing the count of leads with those issues. Instead of 'who can find it' swap to 'Specific Data Missing that can allow the Lead to pass the gate'".
+- Became (make_gtm_app.py): tab order All Leads · Held at a gate · All Builders, opening on All Leads; the "Who can find it" chip row is a pie of held leads per kind of missing data, its labels still filter; the label reads "Specific data missing that can allow the lead to pass the gate".

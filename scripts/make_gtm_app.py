@@ -1127,7 +1127,7 @@ HX_CSS = (# Ryan, 2026-12-18: "show me which gate, and then group the specific i
           "#sx-held table.hx-p{width:100%;border-collapse:collapse;font-size:13px}"
           "#sx-held table.hx-p th{text-align:left;color:var(--muted);font-weight:500;padding:4px 8px;border-bottom:1px solid var(--line);position:static}"
           "#sx-held table.hx-p td{padding:4px 8px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
-          "#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held table.hx-p td.hx-rf{white-space:normal;max-width:420px;font-size:12.5px}#sx-held table.hx-p .clr{color:var(--muted)}#sx-held tr.hx-r{cursor:pointer}#sx-held tr.hx-r:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}#sx-held tr.hx-r .cx{all:unset;cursor:pointer;color:var(--muted);display:inline-block;width:14px;transition:transform .15s}#sx-held tr.hx-r.open .cx{transform:rotate(90deg)}#sx-held tr.hx-sub>td{white-space:normal!important;max-width:none!important;overflow:visible!important;padding:6px 0 12px}#sx-held .hx-led{margin:6px 0 8px;font-size:13px;color:var(--muted)}#sx-held .sx-r{font-weight:600;margin-right:4px}#sx-held .sx-pass{color:var(--accent)}#sx-held .sx-held{color:var(--debt)}#sx-held .sx-flag,#sx-held .sx-unknown{color:var(--warn)}#sx-held .hx-led b{color:var(--fg)}")
+          "#sx-held .hx-pw{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}#sx-held .hx-pie{flex:none;width:96px;height:96px;border-radius:50%;border:1px solid var(--line)}#sx-held .hx-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}#sx-held .hx-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 320px;min-width:0}#sx-held .hx-lbl{font-size:13px;color:var(--muted);margin-right:2px}#sx-held table.hx-p td.hx-rf{white-space:normal;max-width:420px;font-size:12.5px}#sx-held table.hx-p .clr{color:var(--muted)}#sx-held tr.hx-r{cursor:pointer}#sx-held tr.hx-r:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}#sx-held tr.hx-r .cx{all:unset;cursor:pointer;color:var(--muted);display:inline-block;width:14px;transition:transform .15s}#sx-held tr.hx-r.open .cx{transform:rotate(90deg)}#sx-held tr.hx-sub>td{white-space:normal!important;max-width:none!important;overflow:visible!important;padding:6px 0 12px}#sx-held .hx-led{margin:6px 0 8px;font-size:13px;color:var(--muted)}#sx-held .sx-r{font-weight:600;margin-right:4px}#sx-held .sx-pass{color:var(--accent)}#sx-held .sx-held{color:var(--debt)}#sx-held .sx-flag,#sx-held .sx-unknown{color:var(--warn)}#sx-held .hx-led b{color:var(--fg)}")
 
 
 def held_table(date, live=None, leads=None):
@@ -1169,8 +1169,12 @@ def held_table(date, live=None, leads=None):
            f'<b>{L.get("held", 0)}</b> held + <b>{nh}</b> not held. Held = <b>{L.get("shown", 0)}</b> here + <b>{L.get("held_with_rep", 0)}</b> with a rep '
            f'(now or before; left out). {"Matches the ledger." if ok else "<b>Does not match the ledger: tell the trunk.</b>"}</p>') if L else ""
     SL = res.get("source_labels") or HG.SOURCES
+    # Ryan, 2026-12-23: "The Held at Gate tab should replace this section with a pie chart, showing the count of leads with
+    # those issues" and "Instead of 'who can find it' swap to 'Specific Data Missing that can allow the Lead to pass the gate'".
+    # The pie's legend keeps the filter: each label is a button (All, then one per kind of missing data).
+    PIE = ["#0073E6", "#7A5AF8", "#F0B429", "#2E8B5E", "#D92D20", "#667085"]
     chips = ('<button type="button" class="chip" data-src="" aria-pressed="true">All<span class="n" data-sn=""></span></button>'
-             + "".join(f'<button type="button" class="chip" data-src="{k}" aria-pressed="false">{e(v)}<span class="n" data-sn="{k}"></span></button>' for k, v in SL.items()))
+             + "".join(f'<button type="button" class="chip" data-src="{k}" aria-pressed="false"><i class="hx-sw" style="background:{PIE[i % len(PIE)]}"></i>{e(v)}<span class="n" data-sn="{k}"></span></button>' for i, (k, v) in enumerate(SL.items())))
     # presentation only, by the section label already in G: [gate name as on the Lead gates page, its plain question, run order]
     import master_leads as ML, gates_page as GP
     GQ = {d["id"]: d["q"] for d in GP.gate_docs()}
@@ -1179,14 +1183,14 @@ def held_table(date, live=None, leads=None):
     RUN = [g for g, _ in ML.GATES]
     GM = {s["label"]: [ML.GATE_NAME.get(s["gate"], s["label"]), GQ.get(DOC.get(s["gate"]), ""), RUN.index(s["gate"]) if s["gate"] in RUN else 99]
           for s in res["sections"]}
-    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, by gate" hidden><div class="gtool"><h2 title="Every project pushed back at a gate: one block per gate, in the order the gates run, with the specific issues it holds leads on, what would clear each and who can find it. Projects that passed every gate, and projects allocated to a rep (now or before, on the ledger), are left out. Fix a whole issue, never one builder.">Held at a gate</h2>'
-            '<span class="cnt" id="hx-n"></span><div class="hx-who" role="group" aria-label="Who can find it"><span class="hx-lbl">Who can find it:</span>' + chips + '</div>'
-            '<span class="hint">Each chip shows how many held leads that kind of search could qualify (an issue can need more than one). Click an issue to see its leads; click a lead for every field.</span></div>'
+    return ('<section class="gsec" id="sx-held" aria-label="Held at a gate, by gate" hidden><div class="gtool"><h2 title="Every project pushed back at a gate: one block per gate, in the order the gates run, with the specific issues it holds leads on, what would clear each and the specific data missing that can allow the lead to pass the gate. Projects that passed every gate, and projects allocated to a rep (now or before, on the ledger), are left out. Fix a whole issue, never one builder.">Held at a gate</h2>'
+            '<span class="cnt" id="hx-n"></span><div class="hx-pw"><div class="hx-pie" id="hx-pie" role="img"></div><div class="hx-who" role="group" aria-label="Specific data missing that can allow the lead to pass the gate"><span class="hx-lbl">Specific data missing that can allow the lead to pass the gate:</span>' + chips + '</div></div>'
+            '<span class="hint">The pie shows how many held leads each kind of missing data could let pass (a lead can need more than one, so slices can overlap). Click a label to show only those issues; click an issue to see its leads.</span></div>'
             + led + '<div class="hx-gates" id="hx-b"></div></section>'
             '<script>(()=>{const G=' + json.dumps(G, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
             + ';const X=(window.SXX||[]).concat(' + json.dumps(X, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd")
             + ')'
-            + ';const SL=' + json.dumps(SL) + ';const GM=' + json.dumps(GM, ensure_ascii=False).replace("</", "<\\/") + ';'
+            + ';const SL=' + json.dumps(SL) + ';const PC=' + json.dumps(PIE) + ';const GM=' + json.dumps(GM, ensure_ascii=False).replace("</", "<\\/") + ';'
             'const b=document.getElementById("hx-b"),n=document.getElementById("hx-n"),q=document.getElementById("f-q");'
             'let mk="",src="";const open=new Set(),PO=new Set(),SHUT=new Set(),FIN=new Set();const E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
             + SX_DETAIL_JS +
@@ -1197,17 +1201,19 @@ def held_table(date, live=None, leads=None):
             '+(po?`<tr class="sub hx-sub"><td colspan="${x.u?9:10}" data-xd="${r[8]}"></td></tr>`:"")}).join("")}</tbody></table></div>`}'
             'function issue(x){const g=x.g,o=open.has(x.i);return `<div class="hx-is"><div class="hx-row"><button type="button" class="hx-it" data-i="${x.i}" aria-expanded="${o}"><span class="hx-c" aria-hidden="true">▸</span><span>${E(g[1])}</span></button>'
             '<span class="hx-n" title="${x.r.length} ${pl(x.r.length)}">${x.r.length}</span><div class="clr"><span class="hx-k">What would clear it</span>${E(g[2]||"Nothing: outside the buy box")}</div>'
-            '<div class="hx-w"><span class="hx-k">Who can find it</span>${g[3].length?g[3].map(k=>`<span class="pill hs-new">${E(SL[k]||k)}</span>`).join(""):\'<span class="clr">No one: it stays held</span>\'}</div></div>${o?leads(x):""}</div>`}'
+            '<div class="hx-w"><span class="hx-k">Specific data missing that can allow the lead to pass the gate</span>${g[3].length?g[3].map(k=>`<span class="pill hs-new">${E(SL[k]||k)}</span>`).join(""):\'<span class="clr">No one: it stays held</span>\'}</div></div>${o?leads(x):""}</div>`}'
             'function gate(k,xs,tot){xs.sort((a,c)=>c.r.length-a.r.length||a.g[1].localeCompare(c.g[1]));const d=xs.filter(x=>x.g[3].length),f=xs.filter(x=>!x.g[3].length);'
             'const gn=sum(xs),fn=sum(f),pc=tot?gn*100/tot:0,ps=pc>0&&pc<1?"under 1%":Math.round(pc)+"%",m=GM[k]||[k,"",99],sh=SHUT.has(k),fo=FIN.has(k);'
             'return `<section class="hx-gb" aria-label="${E(m[0])}"><button type="button" class="hx-gh" data-g="${E(k)}" aria-expanded="${!sh}"><span class="hx-c" aria-hidden="true">▸</span>'
             '<span class="hx-gt"><b>${E(m[0])}</b><span class="hx-q">${E(m[1])}</span></span><span class="hx-gn"><b>${gn}</b> ${pl(gn)} held here · ${ps} of ${src?"these":"held"}</span>'
             '<span class="hx-bar" aria-hidden="true"><i style="width:${pc.toFixed(1)}%"></i></span></button>'
-            '${sh?"":`<div class="hx-body"><div class="hx-row hx-hd" aria-hidden="true"><span>Issue</span><span>Leads</span><span>What would clear it</span><span>Who can find it</span></div>${d.map(issue).join("")}'
+            '${sh?"":`<div class="hx-body"><div class="hx-row hx-hd" aria-hidden="true"><span>Issue</span><span>Leads</span><span>What would clear it</span><span>Specific data missing that can allow the lead to pass the gate</span></div>${d.map(issue).join("")}'
             '${fn?`<div class="hx-fin"><button type="button" class="hx-ft" data-f="${E(k)}" aria-expanded="${fo}"><span class="hx-c" aria-hidden="true">▸</span> No data can qualify these (outside the buy box) · ${fn} ${pl(fn)}</button>${fo?f.map(issue).join(""):""}</div>`:""}</div>`}</section>`}'
             'function draw(){const V=G.map((g,i)=>({g,i,r:rows(g),u:new Set(g[4].map(y=>y[6])).size===1})).filter(x=>x.r.length);'
             'const sn={"":0};V.filter(x=>x.g[3].length).forEach(x=>{sn[""]+=x.r.length;x.g[3].forEach(k=>sn[k]=(sn[k]||0)+x.r.length)});'
             'document.querySelectorAll("#sx-held [data-sn]").forEach(s=>s.textContent=sn[s.dataset.sn]||0);'
+            'const PK=Object.keys(SL),PT=PK.reduce((a,k)=>a+(sn[k]||0),0),pe=document.getElementById("hx-pie");if(pe){let a=0;const st=PK.map((k,i)=>{const v=sn[k]||0,f=PT?v*360/PT:0,c=PC[i%PC.length],r=`${c} ${a.toFixed(1)}deg ${(a+f).toFixed(1)}deg`;a+=f;return r});'
+            'pe.style.background=PT?`conic-gradient(${st.join(",")})`:"var(--line)";pe.setAttribute("aria-label",PK.map(k=>`${SL[k]}: ${sn[k]||0}`).join("; "))}'
             'const S=V.filter(x=>!src||x.g[3].includes(src)),by=new Map();S.forEach(x=>{by.has(x.g[0])||by.set(x.g[0],[]);by.get(x.g[0]).push(x)});'
             'const ks=[...by.keys()].sort((a,c)=>(GM[a]||[0,0,99])[2]-(GM[c]||[0,0,99])[2]),tot=sum(S),fn=sum(S.filter(x=>!x.g[3].length));'
             'n.textContent=tot+" "+pl(tot)+" held"+(src?" that this search could qualify":"")+" · "+ks.length+" gates · "+S.length+" issues"+(fn?" · "+fn+" no data can qualify":"");'
@@ -1354,15 +1360,17 @@ def radar_page(date=None):
             btn = '<button class="tab" role="tab" type="button" data-view="p" aria-selected="false">Projects</button>'
             assert idx.count(btn) == 1 and idx.count(bb) == 1, "Signal Explorer: the view buttons moved; the Held tab cannot be added"
             tt = lambda k: f' title="{html.escape(tip[k])}"'
-            idx = idx.replace(bb + "\n" + btn, f'<button class="tab" role="tab" type="button" data-view="h" aria-selected="true"{tt("h")}>Held at a gate ({tot})</button>\n'
-                              + btn.replace(">Projects<", f"{tt('p')}>All Leads ({MASTER_INFO.get('leads', nl)})<") + "\n"
+            # Ryan, 2026-12-23: "Move the All Leads tab to the first, on the far left. The Signal Explorer tab should default to
+            # opening up on this tab. then show Held at Gate second."
+            idx = idx.replace(bb + "\n" + btn, btn.replace('"false"', '"true"').replace(">Projects<", f"{tt('p')}>All Leads ({MASTER_INFO.get('leads', nl)})<") + "\n"
+                              + f'<button class="tab" role="tab" type="button" data-view="h" aria-selected="false"{tt("h")}>Held at a gate ({tot})</button>\n'
                               + bb.replace('"true"', '"false"').replace(">Builders<", f"{tt('b')}>All Builders ({nb})<"), 1)
             LV.record(date, "Signal Explorer tabs", {"leads": nl, "lead_builders": nb, "lead_status": shown, "held": tot + ha + ho, "held_tab": tot,
                                                      "held_allocated": ha, "held_other": ho, "with_rep": rn, "as_of": li["as_of"]})
             assert 'data-view="h"' in idx, "Signal Explorer: Builders and Projects buttons are no longer adjacent"
             idx, nd = re.subn(r'<details class="legend" id="definitions">.*?</details>', "", idx, count=1, flags=re.S)
             assert nd == 1, "Signal Explorer: the How stages explainer moved"
-            tail += "\n<script>try{const h=document.querySelector('#vsw .tab[data-view=h]');if(h)h.click()}catch(_){}</script>"
+            tail += "\n<script>try{const h=document.querySelector('#vsw .tab[data-view=p]');if(h)h.click()}catch(_){}</script>"
             for a, b in HX_PATCH:
                 assert code.count(a) == 1, "Signal Explorer: setView changed; Held patch missing: " + a
                 code = code.replace(a, b)
