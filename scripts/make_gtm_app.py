@@ -353,6 +353,8 @@ def timeline(r, date, timing=None):
     if not t:
         loan = "Construction" if lab.lower().startswith("plat") else "Development"
         return [None, loan, f"No filing date on record ({lab or 'filing not on record'})"]
+    if not t.get("need_on"):
+        return [None, t["kind"], t["basis"]]
     days = (_dt.date.fromisoformat(t["need_on"]) - _dt.date.fromisoformat(date)).days
     return [days, t["kind"], t["basis"]]
 

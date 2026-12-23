@@ -676,6 +676,9 @@ def pl_lead(r, c, today=None, plat_on=None):
          "theirs": {"result": "pass", "why": "builder named on the county record (Keenan's sheet)"}}
     # F34 (Ryan, 2026-12-23: "go ahead and fix the timeline"): the gate writes the one timing every view reads
     timing = F.financing_need(*F.need_step(c, today, po)) if c else None
+    if not timing and lb:   # passed on a lot purchase with no plat date: name it; no estimate without a filing date
+        timing = {"label": "Lots bought", "date": lb[0].isoformat(), "need_on": "", "kind": "Construction",
+                  "basis": f"{lb[1].capitalize()} {lb[0].isoformat()} on the county record; no plat date, so no financing estimate"}
     return {"id": pl_id(r), "builder": r["builder"], "project": r.get("project", ""), "gates": g, "origin": "projects & land", "timing": timing,
             "site_code": (r.get("site_code") or "").strip(), "metro": r.get("metro", ""), "county": r.get("county", ""),
             "lots": lots, "stage": stage, "type": typ, "company_hint": "", "rank": "",
