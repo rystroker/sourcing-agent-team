@@ -28,7 +28,7 @@
  "held_allocated": 135,
  "held_other": 0,
  "allocated_left_out": {
-  "with a rep now": 74,
+  "with a rep now": 76,
   "with a rep before": 62
  },
  "ledger": {
@@ -39,16 +39,16 @@
   "not_held": {
    "Needs contact": 11,
    "waiting on theirs": 11,
-   "Pool": 9,
    "Needs HubSpot": 5,
    "waiting on project, theirs": 2,
+   "Pool": 7,
    "paid lookup": 6,
    "waiting on homebuilder": 2,
    "waiting on timely, homebuilder": 4,
    "waiting on timely": 1
   },
   "passed": 15,
-  "not_held_with_rep": 1
+  "not_held_with_rep": 3
  },
  "by_who": {
   "Keenan's sheet data": 66,

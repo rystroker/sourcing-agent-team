@@ -32,18 +32,18 @@
    "SSC (mike's Rough) is a held name"
   ],
   "funnel": [
-   "Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log",
    "Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log",
-   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log",
-   "Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log",
    "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log",
    "Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
    "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
    "Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json",
    "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json",
    "Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json",
-   "Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
-   "Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json"
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json"
   ],
   "gtm": [],
   "health": [],
@@ -74,12 +74,11 @@
   "run_status": [],
   "schema": [],
   "scoreboard": [],
+  "sheet_snapshot": [],
   "standards": [],
   "touches": [],
   "triage": [],
-  "views_agree": [
-   "Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-23T14:44:14Z; the ledger is at 2026-12-23T19:58:33Z. Rebuild and republish it in the same run (scripts/lead_pages.py)"
-  ],
+  "views_agree": [],
   "web": [],
   "web_hold": []
  }

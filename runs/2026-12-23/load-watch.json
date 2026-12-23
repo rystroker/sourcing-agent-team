@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "built_at": "2026-12-23T19:58:49Z",
+ "built_at": "2026-12-23T20:43:29Z",
  "alert_hours": 2,
  "loads": [
   {
@@ -78,23 +78,23 @@
      "records": 4
     },
     {
-     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
-     "records": 2
-    },
-    {
      "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
      "records": 2
     },
     {
-     "reason": "timely: already building: 93 of 128 lots already permitted",
+     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
+     "records": 2
+    },
+    {
+     "reason": "timely: call window: infill (infill: no filing in its window)",
+     "records": 1
+    },
+    {
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
      "records": 1
     },
     {
      "reason": "timely: plat 35 months old, nothing started",
-     "records": 1
-    },
-    {
-     "reason": "address: no location on record (no street address or lat/long; returns when Keenan adds one)",
      "records": 1
     }
    ]
@@ -130,5 +130,6 @@
  "pending_loads": 1,
  "overdue": true,
  "sheet_built_at": "2026-12-23T10:34:24Z",
- "due": []
+ "due": [],
+ "sheet_gap": 0
 }

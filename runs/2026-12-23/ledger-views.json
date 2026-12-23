@@ -107,14 +107,14 @@
   "lead_status": {
    "held": 703,
    "needs": 16,
-   "pool": 9,
+   "pool": 7,
    "ready": 15,
    "waiting": 26,
    "with a rep before": 104,
-   "with a rep now": 141
+   "with a rep now": 143
   },
   "leads": 1014,
-  "with_rep": 245
+  "with_rep": 247
  },
  "Signal Radar": {
   "as_of": "2026-12-23T19:58:33Z",

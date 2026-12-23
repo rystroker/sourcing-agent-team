@@ -16,7 +16,7 @@
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
 "wins": "HubSpot query_crm_data, read-only",
-"wins_pulled_at": "2026-12-23T19:47:49+00:00"
+"wins_pulled_at": "2026-12-23T20:41:27+00:00"
 },
 "reps": {
 "ben": {

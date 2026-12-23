@@ -23,7 +23,7 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - mike: South Creek Construction is past day 10 with 2 of 6 live Loop steps (still in its slot)
 - ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)
 - ben: TruForge Homes is past day 10 with 4 of 6 live Loop steps (still in its slot)
-- refill suggests, the Pool decides: mike 4; ben 1 suggested on the Allocation Pool, waiting for Ryan's release
+- refill suggests, the Pool decides: mike 3; ben 1 suggested on the Allocation Pool, waiting for Ryan's release
 - board picks loaded on Ryan's word (2026-12-23): 2 change(s)
 
 ### Ben Conte: refills today

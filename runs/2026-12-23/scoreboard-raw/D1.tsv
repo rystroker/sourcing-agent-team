@@ -1,5 +1,5 @@
-# query: SELECT DATE_TRUNC(hs_v2_date_entered_1322133851, 'MONTH'), COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1322133851 >= '2026-01-01' GROUP BY DATE_TRUNC(hs_v2_date_entered_1322133851, 'MONTH') [2026-12-23 data refresh, 14:51 ET: re-run live, harvested by script]
-# footer: none [2026-12-23 data refresh, 14:51 ET: re-run live, harvested by script]
+# query: SELECT DATE_TRUNC(hs_v2_date_entered_1322133851, 'MONTH'), COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1322133851 >= '2026-01-01' GROUP BY DATE_TRUNC(hs_v2_date_entered_1322133851, 'MONTH') [2026-12-23 data refresh, 15:43 ET: re-run live, harvested by script]
+# footer: none [2026-12-23 data refresh, 15:43 ET: re-run live, harvested by script]
 Date entered "Capital Review (Builder Deal Pipeline)" [hs_v2_date_entered_1322133851]	(Count) Deals [count]
 2026-01-01	0
 2026-02-01	0

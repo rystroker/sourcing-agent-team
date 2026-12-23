@@ -1736,13 +1736,13 @@
 ]
 }
 },
-"built_at": "2026-12-23 15:02 ET",
+"built_at": "2026-12-23 15:50 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
-"held": 60,
+"held": 62,
 "flag": 0,
-"pass": 812,
+"pass": 843,
 "held_ids": [
 "pi_raleigh:11269607",
 "pi:1674739",
@@ -1802,14 +1802,16 @@
 "pi:1651418",
 "pi:1650638",
 "pi:1650634",
-"pl:land:barton-creek-holden-hills-ph-1|",
-"pl:land:reserve-at-sherman-hills-ph-4a|"
+"pl:land:reserve-at-sherman-hills-ph-4a|",
+"pl:land:everrange-parcels-18-20|",
+"pl:land:natures-pass-single-family-subdivision|",
+"pl:land:ward-s-creek-bocage|"
 ]
 },
 "address": {
 "held": 50,
 "flag": 0,
-"pass": 822,
+"pass": 855,
 "held_ids": [
 "x725a84e15b",
 "xc0a643171e",
@@ -1864,9 +1866,9 @@
 ]
 },
 "timely": {
-"held": 546,
-"flag": 2,
-"pass": 324,
+"held": 554,
+"flag": 21,
+"pass": 330,
 "held_ids": [
 "x725a84e15b",
 "xc0a643171e",
@@ -2195,6 +2197,14 @@
 "pl:land:goldfinch-farms-ph-1|Bowen & Bowen Homebuilders",
 "pl:land:naturewalk-at-seven-hills-unit-3-ph-6b|Artisan Built Communities",
 "pl:land:deer-hollow-ranch-sec-1|Elk Ridge Homes",
+"pl:land:eden-butler-estates|Artisan Builder Group LLC",
+"pl:land:kingsley-estates|New Atlantic Builders Inc",
+"pl:land:everrange-fka-ranger-station|Riverside Homes of North Florida",
+"pl:land:sandy-lake-preserve-fka-steven-pass-nassauville-sd|SEDA Construction",
+"pl:land:seven-pines|ICI Homes",
+"pl:land:barnwell-estates|Corner Lot Development Group LLC",
+"pl:land:everrange-parcels-18-20|",
+"pl:land:wildlight|RLS Wildlight LLC",
 "cl:S-37097-00097|Windstone Crossing Inc",
 "cl:S-37119-00635|Accent Homes",
 "cl:S-37037-00054|HOMES BY DICKERSON INC",
@@ -2417,9 +2427,9 @@
 ]
 },
 "homebuilder": {
-"held": 230,
-"flag": 170,
-"pass": 472,
+"held": 228,
+"flag": 192,
+"pass": 485,
 "held_ids": [
 "pi:10017471",
 "pi:10026528",
@@ -2428,7 +2438,6 @@
 "pi:10026350",
 "pi_raleigh:11269822",
 "pi:10025232",
-"pi:10023629",
 "pi:10022176",
 "pi:10026205",
 "pi:10026370",
@@ -2486,7 +2495,6 @@
 "pi_raleigh:19550784",
 "pi_raleigh:24292667",
 "pi:1650757",
-"pi:4934505",
 "pi_raleigh:484175",
 "pi_raleigh:484005",
 "pi:1650745",
@@ -2654,9 +2662,9 @@
 ]
 },
 "project": {
-"held": 233,
+"held": 247,
 "flag": 12,
-"pass": 627,
+"pass": 646,
 "held_ids": [
 "pi:10025708",
 "pi_raleigh:11269822",
@@ -2883,20 +2891,34 @@
 "pl:S-48257-00705|Caruso Homes",
 "pl:S-13067-00024|Traton Homes",
 "pl:S-48439-02419|Riverside Homebuilders",
-"pl:land:rockwell-farms-ph-4|Labb Homes",
 "pl:land:goldfinch-farms-ph-1|Bowen & Bowen Homebuilders",
-"pl:land:senators-ridge-ph-4|Bamford & Co",
 "pl:land:naturewalk-at-seven-hills-unit-3-ph-6b|Artisan Built Communities",
-"pl:land:cash-s-crossing-ph-1|Direct Residential Communities",
 "pl:land:travis-club-ph-3a|Riverbend Homes Group; M & H Custom Homes",
 "pl:land:barton-creek-holden-hills-ph-1|",
-"pl:land:reserve-at-sherman-hills-ph-4a|"
+"pl:land:reserve-at-sherman-hills-ph-4a|",
+"pl:land:aveline-trail|Cortez Pointe Inc",
+"pl:land:southwind-plantation-phase-2|SEDA Construction",
+"pl:land:richardson-townhomes-firestone-townhomes|",
+"pl:land:olive-s-walk-subdivision|Freedom Development Group LLC",
+"pl:land:moss-pointe-subdivision|MOSS INVESTMENTS OF JAX LLC",
+"pl:land:everrange-parcels-18-20|",
+"pl:land:lofton-creek-reserve|",
+"pl:land:james-point-townhomes|",
+"pl:land:natures-pass-single-family-subdivision|",
+"pl:land:saratoga-springs-ph-1b-1c-peter-s-creek|",
+"pl:land:pdp5-honey-branch-farms-riverpointe|214 FARM LLC",
+"pl:land:knotah-road-residential-subdivision|Peter Okonkwo",
+"pl:land:812-a1a-beach-blvd-townhomes|Ponce Landing of St Aug Beach",
+"pl:land:wildlight|RLS Wildlight LLC",
+"pl:land:ward-s-creek-bocage|",
+"pl:land:ortega-river-townhome-development|",
+"pl:land:silverleaf|ICI Homes"
 ]
 },
 "not_financed": {
-"held": 463,
+"held": 483,
 "flag": 25,
-"pass": 384,
+"pass": 397,
 "held_ids": [
 "pi:10025650",
 "pi:10083176",
@@ -3162,15 +3184,35 @@
 "pl:S-48439-02300|Shaddock Homes",
 "pl:S-48439-02300|CND-TAVOLO LLC",
 "pl:land:stallings-farm-ph-1-2|Jeff Lindsey Communities",
-"pl:land:rockwell-farms-ph-4|Labb Homes",
 "pl:land:goldfinch-farms-ph-1|Bowen & Bowen Homebuilders",
-"pl:land:senators-ridge-ph-4|Bamford & Co",
 "pl:land:naturewalk-at-seven-hills-unit-3-ph-6b|Artisan Built Communities",
-"pl:land:cash-s-crossing-ph-1|Direct Residential Communities",
 "pl:land:deer-hollow-ranch-sec-1|Elk Ridge Homes",
 "pl:land:travis-club-ph-3a|Riverbend Homes Group; M & H Custom Homes",
 "pl:land:barton-creek-holden-hills-ph-1|",
 "pl:land:reserve-at-sherman-hills-ph-4a|",
+"pl:land:eden-butler-estates|Artisan Builder Group LLC",
+"pl:land:aveline-trail|Cortez Pointe Inc",
+"pl:land:kingsley-estates|New Atlantic Builders Inc",
+"pl:land:everrange-fka-ranger-station|Riverside Homes of North Florida",
+"pl:land:southwind-plantation-phase-2|SEDA Construction",
+"pl:land:sandy-lake-preserve-fka-steven-pass-nassauville-sd|SEDA Construction",
+"pl:land:seven-pines|ICI Homes",
+"pl:land:richardson-townhomes-firestone-townhomes|",
+"pl:land:barnwell-estates|Corner Lot Development Group LLC",
+"pl:land:olive-s-walk-subdivision|Freedom Development Group LLC",
+"pl:land:moss-pointe-subdivision|MOSS INVESTMENTS OF JAX LLC",
+"pl:land:everrange-parcels-18-20|",
+"pl:land:lofton-creek-reserve|",
+"pl:land:james-point-townhomes|",
+"pl:land:natures-pass-single-family-subdivision|",
+"pl:land:saratoga-springs-ph-1b-1c-peter-s-creek|",
+"pl:land:pdp5-honey-branch-farms-riverpointe|214 FARM LLC",
+"pl:land:knotah-road-residential-subdivision|Peter Okonkwo",
+"pl:land:812-a1a-beach-blvd-townhomes|Ponce Landing of St Aug Beach",
+"pl:land:wildlight|RLS Wildlight LLC",
+"pl:land:ward-s-creek-bocage|",
+"pl:land:ortega-river-townhome-development|",
+"pl:land:silverleaf|ICI Homes",
 "cl:S-48085-04273|Grand Homes",
 "cl:S-48085-04276|First Texas Homes",
 "cl:S-37119-00598|Classica Homes",
@@ -3366,7 +3408,7 @@
 "theirs": {
 "held": 3,
 "flag": 250,
-"pass": 619,
+"pass": 652,
 "held_ids": [
 "pi_raleigh:10639138",
 "pi:1649947",
@@ -3375,8 +3417,8 @@
 },
 "contact_on_file": {
 "held": 0,
-"flag": 482,
-"pass": 390,
+"flag": 514,
+"pass": 391,
 "held_ids": []
 },
 "paid_lookup": {
@@ -3431,6 +3473,6 @@
 ]
 }
 },
-"built_at": "2026-12-23 11:50 ET"
+"built_at": "2026-12-23 15:02 ET"
 }
 }

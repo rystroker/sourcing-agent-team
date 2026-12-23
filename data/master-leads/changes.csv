@@ -9875,3 +9875,9 @@ recorded_at,date,lead_id,field,old,new,by,cause
 2026-12-23T19:58:41Z,2026-12-23,L-000669,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
 2026-12-23T19:58:41Z,2026-12-23,L-000680,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
 2026-12-23T19:58:41Z,2026-12-23,L-000683,web,Web (2026-12-17): site not confirmed; builder not confirmed,Web (2026-12-23): site not confirmed; builder not confirmed,master_leads.py,source changed
+2026-12-23T20:43:36Z,2026-12-23,L-000281,furthest_gate,Pool,Rep (Ben),master_leads.py,source changed
+2026-12-23T20:43:36Z,2026-12-23,L-000281,status,In the Pool,With Ben now,master_leads.py,source changed
+2026-12-23T20:43:36Z,2026-12-23,L-000281,rep,,Ben,master_leads.py,source changed
+2026-12-23T20:43:36Z,2026-12-23,L-000544,furthest_gate,Pool,Rep (Mike),master_leads.py,source changed
+2026-12-23T20:43:36Z,2026-12-23,L-000544,status,In the Pool,With Mike now,master_leads.py,source changed
+2026-12-23T20:43:36Z,2026-12-23,L-000544,rep,,Mike,master_leads.py,source changed

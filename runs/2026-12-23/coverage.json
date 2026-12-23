@@ -35,7 +35,7 @@
     "HubSpot read-back"
    ],
    "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "runs": 16,
+   "runs": 17,
    "since": "2026-12-23T10:39:44Z"
   },
   {
@@ -46,7 +46,7 @@
     "HubSpot read-back"
    ],
    "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "runs": 16,
+   "runs": 17,
    "since": "2026-12-23T10:39:44Z"
   }
  ],
@@ -59,8 +59,8 @@
   "matched_by": "site code + builder + project name (market_id is not carried yet)"
  },
  "rechecks_due": [],
- "gates_built_at": "2026-12-23T19:58:33Z",
- "counted_at": "2026-12-23T19:58:34Z",
+ "gates_built_at": "2026-12-23T20:42:19Z",
+ "counted_at": "2026-12-23T20:43:17Z",
  "ladder": {
   "amber": [
    {
@@ -71,8 +71,8 @@
      "HubSpot read-back"
     ],
     "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-    "runs": 16,
-    "hours": 9.3
+    "runs": 17,
+    "hours": 10.1
    },
    {
     "id": "pi:1674966",
@@ -82,8 +82,8 @@
      "HubSpot read-back"
     ],
     "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-    "runs": 16,
-    "hours": 9.3
+    "runs": 17,
+    "hours": 10.1
    }
   ],
   "push": [],

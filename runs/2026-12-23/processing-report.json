@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T19:57:57Z",
+ "at": "2026-12-23T20:43:17Z",
  "by": "Data refresh",
  "score": 2,
  "score_line": "checks not run = 2 (target 0)",
@@ -11,16 +11,16 @@
    "builder": "Keystone Custom Homes (Evans Coghill Homes)",
    "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
    "check": "HubSpot read-back",
-   "why": "Approved and loan check CLEAR, but no phone or email on Keenan's tab, in HubSpot or from the earlier Elementix lookup, so there is no company-contact-Lead record to read back; no contact lookup or HubSpot create in this pass",
-   "waits_on": "Ryan's release (Strategist runs it); needs a contact first"
+   "why": "Read HubSpot 2026-12-23 (read only): company 36527865891 and a contact with email (48767613953) are on record, no Lead. The loader still reads 'Needs contact' because the board pull does not cover this company, so the gate run cannot mark it read back; creating the Lead is a HubSpot write",
+   "waits_on": "Ryan's release (Strategist runs it): link the existing company and contact, create the Lead; no paid contact lookup needed"
   },
   {
    "id": "pi:1674966",
    "builder": "Plattner Custom Builders",
    "project": "Giordano",
    "check": "HubSpot read-back",
-   "why": "Approved and loan check CLEAR, but phone only (no deliverable email on record), so HubSpot cannot hold the contact and there is nothing to read back; no HubSpot create in this pass",
-   "waits_on": "Ryan's release (Strategist runs it); needs a good email first"
+   "why": "Read HubSpot 2026-12-23 (read only): no company or contact found by the name Plattner. Phone only on Keenan's tab, no deliverable email, so HubSpot cannot hold the contact and no Lead can be read back",
+   "waits_on": "A good email first (Keenan, Ron or the rep's first call), then Ryan's release (Strategist runs it)"
   }
  ],
  "todo_key": "efcaf249e01b6b32"
