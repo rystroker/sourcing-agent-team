@@ -2675,3 +2675,6 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 ## 2026-12-23 · Messages between threads: always allowed, visible on both sides
 - Ryan: "always allow claude to send a message to another session - just make sure that I am able to see that note on both sessions".
 - Became: send_message stays on the allow list (no prompt); every thread's reply quotes any message it sent, with the target thread's name (reference/app-threads.md "Messages between threads").
+
+## 2026-12-23 · One-step approval: decisions 1–11 (design d29d6c62)
+- Decision 1, Approve alone launches the D-035 chain and the Release button goes (changes D-029/D-035): "yes, approve alone launches the chain". Recorded on the BPP branch as D-NEW-onestep.
