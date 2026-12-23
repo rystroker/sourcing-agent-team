@@ -63,3 +63,5 @@ Full SQL, one per metric, is in `reference/scoreboard-queries.md` (the contract)
 - 2026-12-22 refresh: harvest script matched SQL to file by rules and merged tails in one pass (58 queries, 3 batches of about 20, none failed besides CB1).
 
 - 2026-12-23: scoreboard-deals/submitted result is too big for the context (error message), but pull_queue --harvest still reads it. Calendar wins.json `day` must be ISO (the tool's formatted date is m/d/yy). Loop overdue: run loop.assign on loop-arm slots of the previous rough-state plus new K1/K2 rows.
+
+- 2026-12-23 mid-day refresh: full re-run of every raw file including B2/B3/B5 found company re-associations since 12-22 (Weaver, Impression Homes), which the LIMIT 1 footer check cannot see. Harvest with pull_queue.results() on the own subagent transcript; match by exact SQL. C1_mike/C2_mike headers had drifted to >= 2026-11-30: query from the window start.

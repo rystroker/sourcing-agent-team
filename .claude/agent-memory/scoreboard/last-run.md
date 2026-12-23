@@ -62,3 +62,5 @@ Update: last run **2026-12-22** (Tuesday, unattended cloud run ~05:45 ET; previo
 Update: 2026-12-22 ~06:35 ET data refresh (requested, not committed). Globals/X/C3/ARM/CB1 in full, tails from 12-17 (weeks from 12-14), B footers by LIMIT 1; every screen input unchanged.
 
 Update: last run **2026-12-23** (Wednesday, unattended cloud run; previous 2026-12-22). WSTART 2026-10-26, CSTART 2026-12-14. Tails from 2026-12-18. Overdue Loop flags computed for the first time (yesterday's Rough + today's K pulls, scripts/loop.py).
+
+Update: 2026-12-23 mid-day data refresh (07:4x ET build; requested, not committed).
