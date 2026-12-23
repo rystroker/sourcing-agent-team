@@ -67,3 +67,20 @@ Fix 8 waits on Matt, Keenan and Trevor.
 | 9 | The Strategist's morning note leads with the Job 1 scores | and with any fix switch that is turned off |
 
 Sign-off: the GTM Strategist owns the plan (conditions 7 to 9).
+
+## Order change (Ryan, 2026-12-23: "C but start right now")
+
+The Master Leads foundation moves up to step 3, so every later fix writes straight into the one table:
+1. Job 1 scores (live)
+2. Processing step (switch on after the scores check)
+3. **Master Leads foundation**: 11 columns, ownership map, change log with writer and rules version, loan-check table,
+   daily metrics; behind `fixes.master_leads_foundation`; no page change. Built and rehearsed 2026-12-23
+4. Gate every project (count-only first)
+5. Company lookup coverage
+6. One timing per lead
+7. One writer for placement and the Rough
+8. Master Leads pages and history (tabs 3 and 4 read it; "as of" read)
+9. One-step approval
+10. Outside sources checked
+11. Load trigger
+12. Test before merge

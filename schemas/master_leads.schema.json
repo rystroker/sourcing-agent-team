@@ -319,6 +319,102 @@
    "owner": "Market Data",
    "source": "market.csv contact_2_emails: the contact on Keenan's lead lists",
    "type": "text"
+  },
+  {
+   "name": "timing_step",
+   "label": "Timed from",
+   "owner": "Timely gate (gates.py)",
+   "source": "the dated step the Timely gate timed the lead from (gates.json row timing.label; facts.financing_need)",
+   "type": "text",
+   "foundation": true
+  },
+  {
+   "name": "timing_step_on",
+   "label": "Step date",
+   "owner": "Timely gate (gates.py)",
+   "source": "that step's date (timing.date)",
+   "type": "date",
+   "foundation": true
+  },
+  {
+   "name": "timing_basis",
+   "label": "Date basis",
+   "owner": "Timely gate (gates.py)",
+   "source": "recorded (a dated county record) or est. (extrapolated, ground rule 4)",
+   "type": "text",
+   "foundation": true,
+   "allowed": [
+    "recorded",
+    "est."
+   ]
+  },
+  {
+   "name": "need_on",
+   "label": "Financing needed",
+   "owner": "Timely gate (gates.py)",
+   "source": "the estimated date financing is needed (timing.need_on)",
+   "type": "date",
+   "foundation": true
+  },
+  {
+   "name": "kind",
+   "label": "Type",
+   "owner": "Timely gate (gates.py)",
+   "source": "Construction (plat or lot purchase) or Development (plan), from the step the gate used",
+   "type": "text",
+   "foundation": true,
+   "allowed": [
+    "Construction",
+    "Development"
+   ]
+  },
+  {
+   "name": "flags",
+   "label": "Flags",
+   "owner": "Gate run",
+   "source": "every gate passed with a FLAG, gate: reason",
+   "type": "text",
+   "foundation": true
+  },
+  {
+   "name": "hubspot_contact_id",
+   "label": "HubSpot contact",
+   "owner": "Release read-back",
+   "source": "the Lead's primary HubSpot contact id (values stay in HubSpot)",
+   "type": "id",
+   "foundation": true
+  },
+  {
+   "name": "contact_quality",
+   "label": "Contact",
+   "owner": "Gate run (contact check)",
+   "source": "where the usable contact is: HubSpot contact, Keenan's tab, the paid lookup, or none on file",
+   "type": "text",
+   "foundation": true
+  },
+  {
+   "name": "homes_permitted",
+   "label": "Homes permitted",
+   "owner": "Market Data",
+   "source": "home permits on the site, from the county record",
+   "type": "number",
+   "foundation": true
+  },
+  {
+   "name": "homes_sold",
+   "label": "Homes sold",
+   "owner": "Market Data",
+   "source": "homes sold on the site, from the county record",
+   "type": "number",
+   "foundation": true
+  },
+  {
+   "name": "loan_record_id",
+   "label": "Loan check record",
+   "owner": "Loan check",
+   "source": "the lead's latest row in data/master-leads/loan-checks.csv",
+   "type": "id",
+   "foundation": true
   }
  ]
 }
