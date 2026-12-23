@@ -11,7 +11,9 @@ scripts/process_audit.py, one definition). Anything else is PENDING, and the fir
     python3 -I scripts/load_watch.py --date 2026-12-23          report; exit 2 when a load is pending, else 0
     python3 -I scripts/load_watch.py --date 2026-12-23 --json   the same as JSON (for runbooks and the health check)
     python3 -I scripts/load_watch.py --date 2026-12-23 --write  also the load receipt runs/<d>/load-watch.json (Step 0 tab)
-    python3 -I scripts/load_watch.py --test
+    python3 -I scripts/load_watch.py --date D --sheet-gap   exit 2 when the day's snapshot lacks rows of Keenan's workbook copy
+  python3 -I scripts/load_watch.py --date D --rebuild-sheet   rebuild that snapshot (import_consolidated.py --tab the copy)
+  python3 -I scripts/load_watch.py --test
 
 Who calls it (research/bpp-agent/design-load-trigger.md):
   1 Keenan's session, right after market_data.py adds records: it fires the Data refresh in load mode (fire_trigger).
@@ -110,6 +112,36 @@ def status(date, trace_rows=None, changes=CHANGES, now=None):
     return out
 
 
+def _key(project, builder):
+    """The snapshot's own row key (import_consolidated.dedupe: project + builder, case and spacing ignored)."""
+    import re
+    n = lambda v: re.sub(r"\s+", " ", (v or "").strip().lower())
+    return n(project), n(builder)
+
+
+def workbook_copy(date, root=ROOT):
+    """The newest stored copy of Keenan's consolidated tab on or before date ("" when none)."""
+    import glob
+    ds = sorted(d for d in glob.glob(os.path.join(root, "data", "workbook", "????-??-??"))
+                if os.path.basename(d) <= date and os.path.exists(os.path.join(d, "consolidated-projects-list.csv")))
+    return os.path.join(ds[-1], "consolidated-projects-list.csv") if ds else ""
+
+
+def sheet_gap(date, root=ROOT, workbook=None):
+    """Rows of the newest stored workbook copy's consolidated tab (on or before date) that the day's snapshot
+    data/sheet-<date>/consolidated.csv does not hold. The gate engine reads only the snapshot, so a row here never reaches
+    the gates (12-23: the snapshot was built before Keenan's 32 Jacksonville rows were copied in; 0 of 33 gated).
+    None when there is no snapshot or no workbook copy (emit-sheet writes the snapshot then)."""
+    sp = os.path.join(root, "data", "sheet-" + date, "consolidated.csv")
+    workbook = workbook if workbook is not None else workbook_copy(date, root)
+    if not (os.path.exists(sp) and workbook and os.path.exists(workbook)):
+        return None
+    have = {_key(r.get("project"), r.get("builder")) for r in csv.DictReader(open(sp, encoding="utf-8"))}
+    return [{"source_tab": r.get("source_tab", ""), "site_code": r.get("site_code", ""), "builder": r.get("builder", ""),
+             "project": r.get("project", "")}
+            for r in csv.DictReader(open(workbook, encoding="utf-8")) if _key(r.get("project"), r.get("builder")) not in have]
+
+
 def self_test():
     import tempfile
     ok = True
@@ -136,6 +168,17 @@ def self_test():
     t("due: landed after the sheet folder", [x["load"] for x in due(list(S.values()), "2026-12-23T10:00:00Z")] == ["2026-12-23"])
     t("not due once the folder is rewritten", due(list(S.values()), "2026-12-23T16:00:00Z") == [])
     t("a load after the run date is not read", status("2026-12-21", tr, p, now)[0]["load"] == "2026-12-20" and len(status("2026-12-21", tr, p, now)) == 1)
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "data", "sheet-2026-12-23")); os.makedirs(os.path.join(d, "data", "workbook", "2026-12-23"))
+    hdr = ["source_tab", "site_code", "project", "builder"]
+    with open(os.path.join(d, "data", "workbook", "2026-12-23", "consolidated-projects-list.csv"), "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([hdr, ["Houston", "S1", "Oak Park", "Acme Homes"], ["Houston", "", "oak  park", "ACME HOMES"],
+                                 ["Jacksonville (2026-12-23)", "", "Pine Ridge", "Beta Homes"]])
+    with open(os.path.join(d, "data", "sheet-2026-12-23", "consolidated.csv"), "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([hdr, ["Houston", "S1", "Oak Park", "Acme Homes"]])
+    g = sheet_gap("2026-12-23", d)
+    t("sheet gap: a workbook row the snapshot lacks is listed; a merged duplicate is not", [x["project"] for x in g] == ["Pine Ridge"])
+    t("sheet gap: none before the snapshot exists", sheet_gap("2026-12-22", d) is None)
     return ok
 
 
@@ -146,9 +189,23 @@ def main():
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--write", action="store_true", help="write the load receipt runs/<date>/load-watch.json")
     ap.add_argument("--due", action="store_true", help="exit 2 only when the load chain should run now (see due())")
+    ap.add_argument("--rebuild-sheet", action="store_true", help="rebuild data/sheet-<date>/consolidated.csv from the stored workbook copy, then report the gap")
+    ap.add_argument("--sheet-gap", action="store_true", help="exit 2 when the day's snapshot lacks rows of the workbook copy (rebuild it with --rebuild-sheet)")
     a = ap.parse_args()
     if a.test:
         sys.exit(0 if self_test() else 1)
+    if a.rebuild_sheet:   # the snapshot from the stored workbook copy, the same import the morning ran (only consolidated.csv)
+        import subprocess
+        wb = workbook_copy(a.date)
+        if not wb or not os.path.exists(os.path.join(ROOT, "data", "sheet-" + a.date)):
+            sys.exit(f"rebuild-sheet {a.date}: no workbook copy or no snapshot folder (run market_data.py --emit-sheet --date {a.date})")
+        subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "import_consolidated.py"), "--date", a.date, "--tab", wb], check=True)
+    G = sheet_gap(a.date)
+    if a.sheet_gap or a.rebuild_sheet:
+        print(f"SHEET GAP {a.date}: {len(G)} row(s) of the workbook copy are not in data/sheet-{a.date}/consolidated.csv "
+              f"(e.g. {', '.join((x['builder'] or '?') + ' · ' + x['project'] for x in G[:3])}): run load_watch.py --date {a.date} --rebuild-sheet"
+              if G else f"sheet {a.date}: every workbook row is in the snapshot" if G is not None else f"sheet {a.date}: no snapshot or no workbook copy yet")
+        sys.exit(2 if G else 0)
     S = status(a.date)
     pend = [s for s in S if s["pending"]]
     built = sheet_built_at(a.date)
@@ -159,7 +216,7 @@ def main():
         json.dump({"date": a.date, "built_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "alert_hours": ALERT_HOURS, "loads": [dict(s, pending=len(s["pending"])) for s in S],
                    "pending_loads": len(pend), "overdue": any(s["overdue"] for s in S), "sheet_built_at": built,
-                   "due": [s["load"] for s in D]},
+                   "due": [s["load"] for s in D], "sheet_gap": len(G) if G is not None else None},
                   open(os.path.join(d, "load-watch.json"), "w", encoding="utf-8"), indent=1)
     if a.json:
         print(json.dumps({"date": a.date, "loads": [dict(s, pending=len(s["pending"]), pending_ids=s["pending"][:50]) for s in S],
