@@ -2722,3 +2722,5 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 ## 2026-12-23 · Our own searches run first; the pie shows only what's truly missing
 - Ryan, on the Held-at-a-gate pie: "why would you tell me a potential resolve is an Elementix lookup if that's a resource we have should have already been checked?" → "run every Elementix and web search first".
 - Became: the BPP agent runs every Elementix and web search on held leads before anything is shown as missing; the pie shows only data still missing after our searches (by outside source: county / Keenan); an unrun search counts as a check not run (Job 1), never as a resolve for Ryan. The Processing step repeats it every run.
+
+- 2026-12-23 (trunk): "make approve one click today, don't wait" -> Signal Radar: Approve alone starts the release (20 s batch window, click again to undo); the Release button shows only as "Retry release" when an approval did not start; "Ready for your approval" leaves out released rows; release lines older than 12 h are hidden. First build of D-107; the rest of D-107..D-110 stays with the BPP thread.

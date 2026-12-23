@@ -143,7 +143,7 @@ const OFF=r=>r.placed==="Allocation"||WAIT.includes(r.placed);
 /* Ryan, 2026-12-15 ("B"), then 2026-12-18 ("A"): one tab where Ryan makes a call (Ready for your approval); waiting on data, held by rule, waiting on a
    contact and waiting on HubSpot run in the background, one click away. "Only Elementix can provide emails or Contacts
    from raw leads (Ron or Keenan cannot)" */
-const inView=(r,k)=>k==="Contact"?r.placed==="Needs contact"||r.placed==="Needs email":WAIT.includes(k)?r.placed===k:r.suggest===k&&!OFF(r);
+const inView=(r,k)=>k==="Approve"&&RES[r.id]&&D[r.id]==="Approve"?false:k==="Contact"?r.placed==="Needs contact"||r.placed==="Needs email":WAIT.includes(k)?r.placed===k:r.suggest===k&&!OFF(r);
 const FIXL={"Ryan: link or new":"Link or new · Ryan","Strategist":"HubSpot create · Strategist","Strategist (Mac)":"Sync on Ryan's Mac · Strategist","Ron item 17":"Owner rule · Ron (item 17)"};
 function hsWait(r){const m=(r.hs_missing||[]).join(", "),f=r.placed_fix||"Strategist";
 const dup=f.indexOf("Ryan")===0,mm=m.replace(/\blead\b/,"Lead");
@@ -255,7 +255,7 @@ return `<tr class="tg-gh"><td colspan="11"><div class="tg-ghi"><button type="but
    the load to Allocation, then marks it done. Call sheets still change only in the morning. */
 /* Ryan, 2026-12-17 ("why does it say release 5 approvals"): Release counts only approvals on rows the gates still pass;
    an approval on a project now held at a gate (or already with a rep) never counts and never releases */
-const pend=()=>R.filter(r=>D[r.id]==="Approve"&&!OFF(r)&&r.suggest==="Approve").map(r=>r.id);
+const pend=()=>R.filter(r=>D[r.id]==="Approve"&&!OFF(r)&&r.suggest==="Approve"&&!RES[r.id]).map(r=>r.id);
 const hm=t=>{try{return new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})}catch(_){return ""}};
 /* Ryan, 2026-12-14 (D-029): "Release button launches the run, morning run as backstop". The button saves the release, then
    starts the on-demand task "Radar release" through the Claude Code Remote connector (as Ryan). If that cannot start, the
@@ -273,7 +273,11 @@ const st=REL&&REL.status==="running"?`Running since ${e(hm(REL.started_at||REL.a
 REL&&REL.status==="requested"?`Saved ${e(hm(REL.at))} ET · `+(FIRE==="started"?"running now (about 15 min)":FIRE==="unsure"?"the run may have started; this line updates when it does":"runs at 6:02 am on the next weekday (the morning run)"):
 REL&&REL.status==="done"?`Released ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:
 REL&&REL.status==="blocked"?`Stopped ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:"";
-return `<span class="tg-rel"><button type="button" class="k-btn tg-relb" data-rel="1"${n&&!q?"":" disabled"}>${q?(REL.status==="running"?"Release running":"Release saved"):`Release ${n} approval${n===1?"":"s"} to Allocation`}</button>${st?`<small>${st}</small>`:""}</span>`}
+const old=REL&&(REL.status==="done"||REL.status==="blocked")&&Date.now()-new Date(REL.done_at||REL.at).getTime()>12*3600e3;
+/* Ryan, 2026-12-23 ("make approve one click today, don't wait"; D-107): Approve starts the release by itself; this button shows only
+   when an approval did not start (a retry), and a release line older than 12 hours is not shown */
+if(!q&&!n&&(!st||old))return "";if(old&&!q)return `<span class="tg-rel"><button type="button" class="k-btn tg-relb" data-rel="1">Retry release (${n})</button></span>`;
+return `<span class="tg-rel">${q?`<button type="button" class="k-btn tg-relb" data-rel="1" disabled>${REL.status==="running"?"Release running":"Release saved"}</button>`:n?`<button type="button" class="k-btn tg-relb" data-rel="1">Retry release (${n})</button>`:""}${st?`<small>${st}</small>`:""}</span>`}
 /* Ryan, 2026-12-14: "allow the ability to sort by each column": a header click sorts the rows inside every group by what the
    column shows; again reverses; a third click returns to the triage order. Checks sort pass, unclear, fail; blanks (not run, not on record) always last */
 const COLS=[["Opportunity Status"],["Builder"],["Project / address"],["Market"],["Timeline","","Days to the estimated financing need: + ahead, − past (hover a number for its basis)"],["Project type"],["Lots","n"],["Web","tg-cc","Web presence check"],["Loan","tg-cc","Loan check"],["Contact","tg-cc","Contact check"],["Your call"]];
@@ -306,13 +310,7 @@ if(b.dataset.sort!=null){const i=+b.dataset.sort;SRT=SRT.c!==i?{c:i,d:1}:SRT.d>0
 if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
 if(b.dataset.lim){lim[b.dataset.lim]=1e9;draw();return}if(b.dataset.shut){shut[b.dataset.shut]=!shut[b.dataset.shut];draw();return}
 if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
-if(b.dataset.rel){const ids=pend();if(!ids.length)return;if(!DB){msg("Releasing needs the saved store, which is not available here; tell Claude in chat instead.");return}
-/* Ryan, 2026-12-17 ("b", run queue): Release pressed again for the same leads while a release runs does nothing (2 duplicates on Dec 17) */
-const same=LIVE.find(x=>x.ids.slice().sort().join()===ids.slice().sort().join());if(same){msg("These leads are already being released (started "+hm(same.started_at||same.at)+" ET"+"). Nothing new sent; results show here when it finishes.");return}
-const at=new Date().toISOString(),docId=did("release-"+at);REL={kind:"release",status:"requested",at,ids};FIRE="";draw();
-DB.collection("loan_requests").doc(docId).set({kind:"release",group_by:"Release",group:"Release",ids,at,by:UID,status:"requested"})
-.then(()=>{msg(`Release saved for ${ids.length} approved lead${ids.length===1?"":"s"}. Next: web presence check, loan check, contact, HubSpot, Allocation.`);return fireRun(docId)})
-.catch(er=>{REL=null;draw();msg("The release was not saved ("+((er&&er.code)||"error")+").")});return}
+if(b.dataset.rel){startRelease();return}
 if(b.dataset.req!=null){const k=b.dataset.req,gk=GB[gb][1],ids=rows().filter(r=>gk(r)===k&&loanOf(r)==="Not run").map(r=>r.id);if(!ids.length)return;
 if(!DB){msg("A loan check request needs the saved store, which is not available here; tell Claude in chat instead.");return}
 const at=new Date().toISOString();ids.forEach(i=>Q[i]=at);draw();
@@ -321,10 +319,17 @@ DB.collection("loan_requests").doc(did(gb+"-"+k+"-"+at)).set({group_by:GB[gb][0]
 .catch(er=>{ids.forEach(i=>delete Q[i]);draw();msg("The request was not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.ov){const id=b.dataset.ov,r=R.find(x=>x.id===id)||{};if(!DB){msg("Releasing after review needs the saved store; tell Claude in chat instead.");return}
 OV[id]=1;draw();DB.collection("triage").doc(did(id)).set({id,decision:"Approve",override:"web",builder:r.builder||"",project:r.project||"",at:new Date().toISOString(),by:UID})
-.then(()=>msg(`${r.builder||"Lead"}: released after your web review. Press Release to run its loan check.`)).catch(er=>{delete OV[id];draw();msg("Not saved ("+((er&&er.code)||"error")+").")});return}
+.then(()=>{msg(`${r.builder||"Lead"}: released after your web review. Its checks start in 20 seconds.`);clearTimeout(RT);RT=setTimeout(startRelease,20000)}).catch(er=>{delete OV[id];draw();msg("Not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.v){const id=b.dataset.id,v=D[id]===b.dataset.v?"":b.dataset.v;if(v)D[id]=v;else delete D[id];try{localStorage.setItem("triage",JSON.stringify(D))}catch(_){}draw();
 const r=R.find(x=>x.id===id)||{},at=new Date().toISOString();if(DB){DB.collection("triage").doc(did(id)).set({id,decision:v,builder:r.builder||"",project:r.project||"",at,by:UID}).catch(er=>msg("A choice was not saved ("+((er&&er.code)||"error")+"); it stays in this browser."));
-/* Ryan, 2026-12-14: nothing runs on Approve alone; Release starts the checks */if(v==="Approve")msg(`Approved: ${r.builder||"lead"}. Press Release to run its checks.`)}}});
+/* Ryan, 2026-12-23 (D-107, "make approve one click today"): Approve alone starts the release; approvals made within 20 s go in one run */
+if(v==="Approve"){clearTimeout(RT);RT=setTimeout(startRelease,20000);msg(`Approved: ${r.builder||"lead"}. Its release starts in 20 seconds (web, loan, contact, HubSpot, Allocation); click Approve again to undo before then.`)}}}});
+let RT=0;function startRelease(){RT=0;const ids=pend();if(!ids.length)return;if(!DB){msg("Releasing needs the saved store, which is not available here; tell Claude in chat instead.");return}
+const same=LIVE.find(x=>x.ids.slice().sort().join()===ids.slice().sort().join());if(same){msg("These leads are already being released (started "+hm(same.started_at||same.at)+" ET). Results show here when it finishes.");return}
+const at=new Date().toISOString(),docId=did("release-"+at);REL={kind:"release",status:"requested",at,ids};FIRE="";draw();
+DB.collection("loan_requests").doc(docId).set({kind:"release",group_by:"Release",group:"Release",ids,at,by:UID,status:"requested",via:"approve"})
+.then(()=>{msg(`Release started for ${ids.length} approved lead${ids.length===1?"":"s"}: web presence check, loan check, contact, HubSpot, Allocation.`);return fireRun(docId)})
+.catch(er=>{REL=null;draw();msg("The release was not saved ("+((er&&er.code)||"error")+"). Press Retry release.")})}
 /* Ryan, 2026-12-18 ("A"): the Radar always opens on Ready for your approval, even when it is empty (was: Verify first) */
 draw();
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){msg("Choices are saved in this browser only. Loan check requests need the saved store.");return}
