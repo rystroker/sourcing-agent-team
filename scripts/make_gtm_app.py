@@ -340,34 +340,23 @@ if(x.kind==="release"&&typeof x.at==="string"&&(!REL||x.at>REL.at))REL={status:S
 """
 
 
-def timeline(r, date):
+def timeline(r, date, timing=None):
     """Ryan, 2026-12-14: "a column representing 'days to financing' need. use '+X' for days so, and '-X' for days past. then
     we state Construction or Development", named "Timeline", with a hover that says it is an estimate. Days from today to the
-    estimated financing need, from the filing and its date with the rules call_window medians (facts): plat recorded + first
-    permit; plat in review + recording + first permit; plan filed + approval; plan approved = needed at approval.
+    estimated financing need. One timing per lead (Ryan, 2026-12-23: "go ahead and fix the timeline"; audit F34): the gate's
+    own timing (gates.json row "timing", facts.financing_need) when given; the Radar row's date only when the gate has none.
     -> [days or None, "Construction" | "Development", basis text]."""
     import datetime as _dt
     import facts as F
-    cw = F.RULES["call_window"]
-    lab, d = (r.get("date_label") or r.get("stage") or ""), (r.get("date") or "")[:10]
-    loan = "Construction" if lab.lower().startswith("plat") else "Development"
-    try:
-        filed = _dt.date.fromisoformat(d)
-    except ValueError:
+    lab = (r.get("date_label") or r.get("stage") or "")
+    t = timing or F.financing_need(lab, (r.get("date") or "")[:10])
+    if not t:
+        loan = "Construction" if lab.lower().startswith("plat") else "Development"
         return [None, loan, f"No filing date on record ({lab or 'filing not on record'})"]
-    low = lab.lower()
-    if low.startswith("plat recorded"):
-        add, how = cw["plat_to_first_permit_days"], f"plat recorded {d} + {cw['plat_to_first_permit_days']} days (typical first permit)"
-    elif low.startswith("plat"):
-        add = cw["plat_review_to_record_days"] + cw["plat_to_first_permit_days"]
-        how = f"plat in review {d} + {cw['plat_review_to_record_days']} days to record + {cw['plat_to_first_permit_days']} days (typical first permit)"
-    elif low.startswith("plan filed"):
-        add, how = cw["plan_to_approval_days"], f"plan filed {d} + {cw['plan_to_approval_days']} days (typical approval)"
-    else:
-        add, how = 0, f"{lab or 'approval'} {d}: development financing is needed at approval"
-    need = filed + _dt.timedelta(days=add)
-    days = (need - _dt.date.fromisoformat(date)).days
-    return [days, loan, f"Estimate, not a recorded date: {how} = {need.isoformat()}. Medians from Keenan's sheet"]
+    if not t.get("need_on"):
+        return [None, t["kind"], t["basis"]]
+    days = (_dt.date.fromisoformat(t["need_on"]) - _dt.date.fromisoformat(date)).days
+    return [days, t["kind"], t["basis"]]
 
 
 def _ago(d, today):
@@ -502,13 +491,15 @@ def triage_section(date):
     import facts as F   # Ryan, 2026-12-10: no website (freemail only) sorts last inside each group, flagged NO WEBSITE; never a gate
     _wl = F.web_lookups()
     _bf = F.builder_flags(date)
+    _gp = os.path.join(ROOT, "runs", date, "gates.json")   # F34: the gate's timing, one per lead
+    _GT = {g["id"]: g.get("timing") for g in json.load(open(_gp, encoding="utf-8")).get("rows", [])} if os.path.exists(_gp) else {}
     for r in t["rows"]:
         if F.bkey(r.get("builder", "")) in _bf:
             r["bf"] = _bf[F.bkey(r.get("builder", ""))]
         r["web"] = F.web_presence(r.get("builder", ""), r.get("hubspot_id") or None, date)[0]
         # Ryan, 2026-12-14: "we need to show that check in a column on the signal radar" (web presence, before the loan check)
         r["wg"] = list(F.web_gate(r.get("builder", ""), r.get("hubspot_id") or None, date, _wl))
-        r["tl"] = timeline(r, date)
+        r["tl"] = timeline(r, date, _GT.get(r["id"]))
     t["rows"].sort(key=lambda r: F.web_last(r["web"]))   # stable: the triage order is kept inside each group
     # Ryan, 2026-12-15 ("align": "I want to use the Lead Gates as my 'working' optimization report while I improve the Signal
     # Radar as the actual workflow"; "a"): the Radar's tabs come from the gate engine (runs/<d>/gates.json) when rules

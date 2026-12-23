@@ -176,3 +176,30 @@ Session `session_0126ACQm9U4oZGUdREmzWRix`. Read from its events: final result, 
 |---|---|---|---|
 | S14 | A scripted HubSpot pull fails (result too large) | the run continues; its build reports ok | none |
 | S15 | Every scheduled refresh since 7:37 AM (5 of 5) | 3 published but their push was refused (7:37, 1:37, 3:37); 2 were blocked as a result (9:37, 11:37) | "NOT PUSHED" / "push a refused" text only |
+
+## Addendum: blank Timeline on the Signal Radar (Ryan, 2026-12-23: "the timeline column on the signal radar is blank on more than half of these projects")
+
+| Measure (2026-12-22 data, rows rebuilt as `make_gtm_app.triage_section` builds them) | Rows |
+|---|---|
+| Radar rows with a gate row | 328 |
+| … from Keenan's lead tabs (`pi:`) | 306: Timeline shown on all 306 |
+| … from Projects & land / the Call List (`pl:` / `cl:`, added by `explorer_radar_rows`) | 22 |
+| … of those, Timeline blank ("—") while the Timely gate **passed with a timing** | **16** |
+| … of those 16, labeled "Development" while the gate's reason cites a plat or first permit (should read Construction) | **16** |
+
+Examples:
+- `pl:S-48121-02620` First Texas · Sutton Fields East Ph 2: gate "27 days past typical first permit"; Radar "—", Development.
+- Also blank: `pl:S-48085-04339` and `pl:S-48121-02416` William Ryan; `pl:S-48085-04278` and `-04246` First Texas;
+  `pl:S-48491-00134` GFO Lariat Secs; `pl:land:stewart-estates-ph-2` Moody; `pl:land:aero-country-east-addition…` HAT GROUP;
+  Grand Homes x2; Shaddock; Hills of Kingswood 6A; J Veitch; Epcon.
+- 4 of the 16 are in the Pool.
+
+Root cause (F34, RC7: two records of one fact):
+- The Timely gate computes timing from Keenan's sheet row.
+- The Radar's `timeline()` recomputes it from the Radar row's `date` / `date_label`.
+- For `pl:` / `cl:` rows, `explorer_radar_rows` fills `date` from the Signal Explorer `filed` field, which is empty for these rows.
+- `timeline()` therefore returns no date and defaults the label to "Development". The view never reads the gate's verdict.
+
+What would have to be true: one timing result per lead, written by the gate, read by every view.
+
+Counts: RC7 now 2 failures (F27, F34). Leads affected: 3 + 16 (+4 Rough builders).

@@ -319,6 +319,61 @@ def window(r, today, plat_on=None):
     return place(r, today)
 
 
+def financing_need(label, date_iso):
+    """One timing per lead (Ryan, 2026-12-23: "go ahead and fix the timeline"; audit F34): the dated step -> when financing is
+    needed, from the rules call_window medians. Written by the gate (gates.json row "timing"), read by every view.
+    plat recorded + first permit; plat in review + recording + first permit; plan filed + approval; plan approved = at approval.
+    -> {"label", "date", "need_on", "kind": "Construction" | "Development", "basis"} or None when no date is on record."""
+    d = _d(date_iso or "")
+    lab = (label or "").strip()
+    if not (d and lab):
+        return None
+    cw = RULES["call_window"]
+    low = lab.lower()
+    kind = "Construction" if low.startswith("plat") else "Development"
+    if low.startswith("plat recorded"):
+        add, how = cw["plat_to_first_permit_days"], f"plat recorded {d} + {cw['plat_to_first_permit_days']} days (typical first permit)"
+    elif low.startswith("plat"):
+        add = cw["plat_review_to_record_days"] + cw["plat_to_first_permit_days"]
+        how = f"plat in review {d} + {cw['plat_review_to_record_days']} days to record + {cw['plat_to_first_permit_days']} days (typical first permit)"
+    elif low.startswith("plan filed"):
+        add, how = cw["plan_to_approval_days"], f"plan filed {d} + {cw['plan_to_approval_days']} days (typical approval)"
+    else:
+        add, how = 0, f"{lab} {d}: development financing is needed at approval"
+    need = d + dt.timedelta(days=add)
+    return {"label": lab, "date": d.isoformat(), "need_on": need.isoformat(), "kind": kind,
+            "basis": f"Estimate, not a recorded date: {how} = {need.isoformat()}. Medians from Keenan's sheet"}
+
+
+def need_step(r, today, plat_on=None):
+    """(label, date) of the dated step the Timely gate times a project row from: window()'s inputs, place()'s order
+    (plan approved / plan filed / plat in review / plat recorded). ("", "") when none is on record or it is building."""
+    key = (r.get("site_code", "").strip(), r.get("builder", "").strip())
+    if plat_on is not None and not (r.get("plat_review_on") or "").strip():
+        r = dict(r, plat_review_on=review_dates().get(key, ""))
+    if plat_on and "plan filed" not in r.get("type", "") and r.get("stage", "").strip() != "Building homes":
+        v = plat_on.get(key, "")
+        r = dict(r, entered_date_iso=v if len(v) == 10 and v[4] == "-" else "")
+    if r.get("stage", "").strip() == "Building homes":
+        return "", ""
+    d, rv = _d(r.get("entered_date_iso")), _d(r.get("plat_review_on"))
+    if "plan filed" in r.get("type", ""):
+        sub = (r.get("substage") or "").strip()
+        if sub == "Plan approved":
+            return ("Plan approved", d.isoformat()) if d else ("", "")
+        if sub != "Plans in review":
+            if rv:
+                return "Plat in review", rv.isoformat()
+            est = _est_approval(d, today)
+            return ("Plan approved (est.)", est.isoformat()) if est else ("", "")
+        return ("Plan filed", d.isoformat()) if d else ("", "")
+    if d:
+        return "Plat recorded", d.isoformat()
+    if rv:
+        return "Plat in review", rv.isoformat()
+    return "", ""
+
+
 def _mo(d):
     """The month of a dated step, through the app's one date formatter (scripts/ui_kit.py): 'Jul 2026'."""
     if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
@@ -966,6 +1021,15 @@ def self_test():
     eq(_dom("https://www.acme.com/about"), "acme.com", "web: HubSpot domain field")
     eq(web_last("no") - web_last("unknown"), 1, "web: no sorts last, unknown does not")
     eq(web_presence("Nonexistent Builder Zzq", None, "1900-01-01"), ("unknown", "no data"), "web: no data on record")
+    fn = financing_need("Plat recorded", "2026-07-28")
+    eq((fn["kind"], fn["need_on"]), ("Construction", (dt.date(2026, 7, 28) + dt.timedelta(days=RULES["call_window"]["plat_to_first_permit_days"])).isoformat()),
+       "F34: a recorded plat is Construction, needed at the typical first permit")
+    eq(financing_need("Plan filed", ""), None, "F34: no date, no timing")
+    eq(need_step({"type": "Project (subdivided)", "stage": "Lots planned or platted, no homes started", "entered_date_iso": "2026-07-28"}, t),
+       ("Plat recorded", "2026-07-28"), "F34: a subdivided project is timed from its plat (as the Timely gate does)")
+    eq(need_step({"type": "Project (plan filed)", "substage": "Plans in review", "entered_date_iso": "2026-11-01"}, t),
+       ("Plan filed", "2026-11-01"), "F34: a plan in review is timed from its filing")
+    eq(need_step({"stage": "Building homes", "entered_date_iso": "2026-01-01"}, t), ("", ""), "F34: building has no financing timing")
     print("facts self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
