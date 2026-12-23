@@ -1694,7 +1694,7 @@
 ]
 }
 },
-"built_at": "2026-12-23 09:54 ET",
+"built_at": "2026-12-23 11:50 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
@@ -3333,8 +3333,8 @@
 },
 "contact_on_file": {
 "held": 0,
-"flag": 481,
-"pass": 391,
+"flag": 482,
+"pass": 390,
 "held_ids": []
 },
 "paid_lookup": {
@@ -3381,14 +3381,14 @@
 "cl:S-37085-00039|NEW HOME INC LLC",
 "cl:S-37085-05091|Ascot Homes",
 "cl:S-37183-05033|Massengill Design-Build",
-"cl:S-37119-00746|Four Corners of Charlotte",
 "cl:S-37037-00068|TRIPLE A HOMES INC",
 "cl:S-37119-00549|DESIGNER CONSTRUCTION",
 "cl:S-37183-15049|Baker Residential",
-"cl:S-48121-02520|Impression Homes LLC (NC; Stephen Terpak)"
+"cl:S-48121-02520|Impression Homes LLC (NC; Stephen Terpak)",
+"cl:S-37119-00746|Four Corners of Charlotte"
 ]
 }
 },
-"built_at": "2026-12-23 07:48 ET"
+"built_at": "2026-12-23 09:54 ET"
 }
 }

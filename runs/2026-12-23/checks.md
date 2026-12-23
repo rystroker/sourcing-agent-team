@@ -52,8 +52,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
-| Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | FAIL | 34 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
+| Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | FAIL | 35 |
 
 ## One home per fact: Rough, arms, sheets
 
@@ -71,26 +71,22 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Funnel log: the one record; the Rough view and Rough log match it
 
-- Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
+- Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log
 - Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log
 - Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
-- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
-- Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log
 - Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
-- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
+- Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
+- Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
 - Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 - Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json
 - Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json
-- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
-- Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
+- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
 
 ## One build: published apps match a fresh build
 
 - gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
-
-## Ledger views: every view's totals equal the Project Ledger's (D-067)
-
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-23T12:43:57Z; the ledger is at 2026-12-23T14:44:14Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Coverage: every lead that passes the free gates has every check run, or a named reason (D-091)
 
@@ -128,6 +124,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - Market Data record jax_dec23:311713633:no-builder (no builder · Ortega River Townhome Development), load of 2026-12-23: no row in the gate run and no labeled drop
 - Market Data record jax_dec23:299752241:ici-homes (ICI Homes · EverRange (Parcels 26B/18)), load of 2026-12-23: no row in the gate run and no labeled drop
 - Market Data record jax_dec23:248565921:ici-homes (ICI Homes · SilverLeaf), load of 2026-12-23: no row in the gate run and no labeled drop
+- Market Data record newphase_dec23:ponder-1400:garman (GARMAN HOMES LLC · Ponder (Ponder Lake Pkwy 1352-1412 section)), load of 2026-12-23: no row in the gate run and no labeled drop
 
 ## Publish gate
 

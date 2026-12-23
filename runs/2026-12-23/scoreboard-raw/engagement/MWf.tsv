@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-24' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]
-# footer: Showing 8 of 8 total results. [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-24' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
+# footer: Showing 8 of 8 total results. [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2026-12-23T15:00:00Z	Ben Conte (404745642)	18003574052
 2026-12-23T15:00:00Z	Ben Conte (404745642)	21134974356

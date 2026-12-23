@@ -1,17 +1,17 @@
 {
  "date": "2026-12-23",
- "built_at": "2026-12-23T14:45:48Z",
+ "built_at": "2026-12-23T16:46:43Z",
  "built_on_et": "2026-12-23",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-23T14:38:43Z",
+   "at": "2026-12-23T16:41:19Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 9:38 AM ET",
+   "headline": "Last refresh 11:41 AM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 9:38 AM ET",
-    "Scoreboard: pulled 9:41 AM ET",
-    "My Projects: pulled 9:38 AM ET",
+    "Allocation and Call Sheets: pulled 11:41 AM ET",
+    "Scoreboard: pulled 11:44 AM ET",
+    "My Projects: pulled 11:41 AM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -31,10 +31,10 @@
   },
   "sheet": {
    "status": "ok",
-   "headline": "Since yesterday: 0 new projects, 0 projects newly dated, 0 new leads",
+   "headline": "Since yesterday: 0 new projects, 40 projects newly dated, 0 new leads",
    "detail": [
     "Pulled today (2026-12-23).",
-    "Since the last pull (2026-12-22): 0 new projects, 0 projects newly dated, 0 new leads.",
+    "Since the last pull (2026-12-22): 0 new projects, 40 projects newly dated, 0 new leads.",
     "Keenan last edited the sheet Dec 18, 2:14 PM ET."
    ],
    "last_edit": "2026-12-18T19:14:19Z",
@@ -50,16 +50,16 @@
   },
   "filings": {
    "status": "warn",
-   "headline": "Newest plat 13 weeks old",
+   "headline": "Newest plat 5 weeks old",
    "detail": [
-    "Newest plat recorded: Sep 17, 2026 (13 weeks ago)",
+    "Newest plat recorded: Nov 12, 2026 (5 weeks ago)",
     "Newest plat in review: Nov 13, 2026",
     "Newest plan filed: Nov 11, 2026",
     "Newest lead added: not on record",
-    "No new plat on Keenan's sheet in over 60 days: Brazoria (Houston) (none since 1982), Fort Bend (Houston) (last Nov 2024), Rowan (Charlotte) (last Feb 2025), Gaston (Charlotte) (last May 2025), Williamson (Austin) (last Jul 2025), Forsyth (Atlanta) (last Nov 2025), Galveston (Houston) (last Nov 2025), Iredell (Charlotte) (last Dec 2025) and more."
+    "No new plat on Keenan's sheet in over 60 days: Brazoria (Houston) (none since 1982), York (Charlotte) (last Aug 2024), Rowan (Charlotte) (last Feb 2025), Gaston (Charlotte) (last May 2025), Galveston (Houston) (last Nov 2025), Iredell (Charlotte) (last Dec 2025), Montgomery (Houston) (last Feb 2026), Johnston (Raleigh) (last Mar 2026) and more."
    ],
    "newest": {
-    "plat": "2026-09-17",
+    "plat": "2026-11-12",
     "review": "2026-11-13",
     "plan": "2026-11-11",
     "lead": null
@@ -67,11 +67,9 @@
    "future_dated": 0,
    "lagging_counties": [
     "Brazoria (Houston)",
-    "Fort Bend (Houston)",
+    "York (Charlotte)",
     "Rowan (Charlotte)",
     "Gaston (Charlotte)",
-    "Williamson (Austin)",
-    "Forsyth (Atlanta)",
     "Galveston (Houston)",
     "Iredell (Charlotte)",
     "Montgomery (Houston)",
@@ -79,8 +77,11 @@
     "Mecklenburg (Charlotte)",
     "Wake (Raleigh)",
     "Cabarrus (Charlotte)",
+    "Fort Bend (Houston)",
+    "Forsyth (Atlanta)",
     "Chatham (Raleigh)",
-    "Harnett (Raleigh)"
+    "Harnett (Raleigh)",
+    "Williamson (Austin)"
    ],
    "label": "County filings",
    "kind": "source",

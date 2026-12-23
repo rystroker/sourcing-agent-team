@@ -1,5 +1,5 @@
-# query: SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]
-# footer: none [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]
+# query: SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
+# footer: none [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
 Activity date [hs_timestamp]	Call outcome [hs_call_disposition]	(Count) Calls [count]
 2026-10-05	b2cf5968-551e-4856-9783-52b3da59a7d0	0
 2026-10-05	9d9162e7-6cf3-4944-bf63-4dff82258764	0

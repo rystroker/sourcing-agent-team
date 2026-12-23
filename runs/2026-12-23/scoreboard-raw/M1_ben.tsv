@@ -1,5 +1,5 @@
-# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]
-# footer: none [2026-12-23 data refresh step 3, 09:41 ET: re-run live, harvested by script]
+# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
+# footer: none [2026-12-23 data refresh step 3, 11:43 ET: re-run live, harvested by script]
 Activity date [hs_timestamp]	Meeting outcome [hs_meeting_outcome]	(Count) Meetings [count]
 2026-10-05	Unassigned	1
 2026-10-05	Completed (COMPLETED)	0
