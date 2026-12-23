@@ -2682,3 +2682,4 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 - Decision 3, undo after HubSpot records exist: "Decision 3 is a complicated decision - I don't need this functionality right now". Became: no undo after the agent picks an approval up; only the 15-minute window before pickup; "undo after records exist" moved to the design's Later list.
 - Decision 4, alert when an approved lead is not in the Pool (A 2 hours / B 24 hours): "b". Became: alert at 24 hours.
 - Decision 5, cutover (A after a clean 2-day shadow run / B switch right away): "b". Became: no shadow run; switch once built and rehearsed on a worktree (D-091 rule 6), watched by the 24-hour alert and the Job 1 scores.
+- Decision 6, Pool supply alert when ready leads < open Rough slots (today 15 vs 43): "b for now". Became: no alert; on the design's Later list.
