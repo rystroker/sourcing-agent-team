@@ -9218,3 +9218,95 @@ recorded_at,date,market_id,field,old,new,by,cause
 2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16402363,note,,lead stage: Plans in review; dated by McKinney case 26-0107R (2026-08-17);,market_data.py,table rebuilt
 2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16402363,type,Lead (filing),Project (plan filed),market_data.py,table rebuilt
 2026-12-23T14:47:55Z,2026-12-23,pi_dfw:16402363,plan_filed_source,,"McKinney planning and zoning case 26-0107R: filed 2026-08-17, not yet approved",market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00062|Peachtree Residential|Arden On Lanier,plat_recorded_on,,2024-09-04,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00062|Peachtree Residential|Arden On Lanier,plat_source,,Recorded: Forsyth County Clerk of Superior Court stamp on the plat image posted to the county EnerGov case (OCR); name from plat title; case FP230020,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00062|Waterford Homes|Arden On Lanier,plat_recorded_on,,2024-09-04,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00062|Waterford Homes|Arden On Lanier,plat_source,,Recorded: Forsyth County Clerk of Superior Court stamp on the plat image posted to the county EnerGov case (OCR); name from plat title; case FP230020,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00014|EA Homes|Heirloom,plat_recorded_on,,2025-07-18,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00014|EA Homes|Heirloom,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00019|Bowen & Bowen Homebuilders|River Manor,plat_recorded_on,,2025-12-31,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00019|Bowen & Bowen Homebuilders|River Manor,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00181|Patrick Malloy Communities|Broadhollow,stage,Plan filed,Plat recorded,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00181|Patrick Malloy Communities|Broadhollow,plat_recorded_on,,2026-08-31,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00181|Patrick Malloy Communities|Broadhollow,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00112|Rockhaven Homes|Etowah Landing Ph 1a,stage,Plan filed,Plat recorded,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00112|Rockhaven Homes|Etowah Landing Ph 1a,plat_recorded_on,,2025-11-25,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00112|Rockhaven Homes|Etowah Landing Ph 1a,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00008|Southwyck Homes|Vickery,plat_recorded_on,,2023-01-09,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00008|Southwyck Homes|Vickery,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00026|WD Thomas Homes|Wild Rose,plat_recorded_on,,2024-12-09,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-13117-00026|WD Thomas Homes|Wild Rose,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00255|Risewell Homes|Lariat Secs 3 &,plat_recorded_on,,2026-08-11,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00255|Risewell Homes|Lariat Secs 3 &,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00047|Sitterle Homes|Parmer Ranch,plat_recorded_on,,2026-07-28,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00047|Sitterle Homes|Parmer Ranch,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00076|GFO Home|Saddleback At Santa Rita Ranch,plat_recorded_on,,2025-05-06,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00076|GFO Home|Saddleback At Santa Rita Ranch,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00134|GFO Home|Lariat Secs,stage,Plan filed,Plat recorded,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00134|GFO Home|Lariat Secs,plat_recorded_on,,2026-08-11,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00134|GFO Home|Lariat Secs,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00129|Stylecraft|Rancho San Gabriel,stage,Plan filed,Plat recorded,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00129|Stylecraft|Rancho San Gabriel,plat_recorded_on,,2026-10-06,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48491-00129|Stylecraft|Rancho San Gabriel,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00018|Four South Group|Handsmill On Lake Wylie,plat_recorded_on,,2007-03-02,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00018|Four South Group|Handsmill On Lake Wylie,plat_source,,Recorded: York County Register of Deeds plat index (search.yorkdeeds.com),market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00056|Classica Homes|Mclean-South Shore,plat_recorded_on,,2024-08-16,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00056|Classica Homes|Mclean-South Shore,plat_source,,Recorded: York County Register of Deeds plat index (search.yorkdeeds.com),market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00024|Greybrook Homes|Shepherds Trace,plat_recorded_on,,2021-09-02,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00024|Greybrook Homes|Shepherds Trace,plat_source,,Recorded: York County Register of Deeds plat index (search.yorkdeeds.com),market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00056|NW Lake Wylie|Mclean-South Shore,stage,Plan filed,Plat recorded,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00056|NW Lake Wylie|Mclean-South Shore,plat_recorded_on,,2024-08-16,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00056|NW Lake Wylie|Mclean-South Shore,plat_source,,Recorded: York County Register of Deeds plat index (search.yorkdeeds.com),market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00024|Four South Group|Shepherds Trace,stage,Plan filed,Plat recorded,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00024|Four South Group|Shepherds Trace,plat_recorded_on,,2022-08-10,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00024|Four South Group|Shepherds Trace,plat_source,,Recorded: York County Register of Deeds plat index (search.yorkdeeds.com),market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00118|PresPro Homes & Neighborhoods|Castle Heights,plat_recorded_on,,1923-08-05,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-45091-00118|PresPro Homes & Neighborhoods|Castle Heights,plat_source,,Recorded: York County Register of Deeds plat index (search.yorkdeeds.com),market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00125|Sitterle Homes|Fulshear Lakes Lakeside Park,plat_recorded_on,,2026-08-27,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00125|Sitterle Homes|Fulshear Lakes Lakeside Park,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00125|EHT OF TEXAS|Fulshear Lakes Lakeside Park,plat_recorded_on,,2026-08-27,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00125|EHT OF TEXAS|Fulshear Lakes Lakeside Park,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00125|Empire Homes|Fulshear Lakes Lakeside Park,plat_recorded_on,,2026-08-27,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00125|Empire Homes|Fulshear Lakes Lakeside Park,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00005|Partners in Building|Harvest Green,plat_recorded_on,,2026-07-09,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00005|Partners in Building|Harvest Green,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,"S-48157-00040|Tphtl Rogers, LLC|Pecan Ridge",plat_recorded_on,,2026-08-27,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,"S-48157-00040|Tphtl Rogers, LLC|Pecan Ridge",plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00008|Partners in Building|Sienna,plat_recorded_on,,2026-08-27,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00008|Partners in Building|Sienna,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00008|highland homes|Sienna,plat_recorded_on,,2026-08-27,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00008|highland homes|Sienna,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00221|Partners in Building|Deer Run Estates,stage,Plan filed,Plat recorded,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00221|Partners in Building|Deer Run Estates,plat_recorded_on,,2025-08-12,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00221|Partners in Building|Deer Run Estates,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00235|Clarity Homes|Fulshear Lakes Creekside,stage,Plan filed,Plat recorded,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00235|Clarity Homes|Fulshear Lakes Creekside,plat_recorded_on,,2026-08-27,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00235|Clarity Homes|Fulshear Lakes Creekside,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00134|Sullivan Brothers Family of Companies|Fulshear Lakes Hillside,stage,Plan filed,Plat recorded,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00134|Sullivan Brothers Family of Companies|Fulshear Lakes Hillside,plat_recorded_on,,2026-08-27,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48157-00134|Sullivan Brothers Family of Companies|Fulshear Lakes Hillside,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00105|SG HOMES LLC|Commons Waterway,plat_recorded_on,,2024-09-05,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00105|SG HOMES LLC|Commons Waterway,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00229|SKYLINE HOME BUILDERS LLC|Cottage Grove,plat_recorded_on,,2026-09-17,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00229|SKYLINE HOME BUILDERS LLC|Cottage Grove,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00381|CORE BUILDERS LLC|Houston Heights Annex,plat_recorded_on,,2026-10-15,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00381|CORE BUILDERS LLC|Houston Heights Annex,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00138|WESTWOOD HOMES|Liberty Road Manor,plat_recorded_on,,2026-09-17,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00138|WESTWOOD HOMES|Liberty Road Manor,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-01232|ZOOM HOMES LLC|Tuskegee Estates,stage,Plat in review,Plat recorded,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-01232|ZOOM HOMES LLC|Tuskegee Estates,plat_recorded_on,,2026-11-12,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-01232|ZOOM HOMES LLC|Tuskegee Estates,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00138|Houston Habitat for Humanity|Liberty Road Manor,plat_recorded_on,,2026-09-17,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00138|Houston Habitat for Humanity|Liberty Road Manor,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00138|A CARING SAFE PLACE INC|Liberty Road Manor,plat_recorded_on,,2026-09-17,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00138|A CARING SAFE PLACE INC|Liberty Road Manor,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00138|LAWRENCE BUILDERS LLC|Liberty Road Manor,plat_recorded_on,,2026-09-17,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00138|LAWRENCE BUILDERS LLC|Liberty Road Manor,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00408|Black Trout Enterprises|Rosslyn Heights,plat_recorded_on,,2025-03-20,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00408|Black Trout Enterprises|Rosslyn Heights,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00420|Houston Habitat for Humanity|Wilson Wm A,plat_recorded_on,,2026-09-17,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-48201-00420|Houston Habitat for Humanity|Wilson Wm A,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-37183-10063|Upright Builders|Montvale,plat_recorded_on,,2026-07-24,market_data.py,table rebuilt
+2026-12-23T14:58:48Z,2026-12-23,S-37183-10063|Upright Builders|Montvale,plat_source,,Recorded: plat filing on the site,market_data.py,table rebuilt
+2026-12-23T15:00:41Z,2026-12-23,pi_raleigh:483194,lead_grade_reason,"site nearly built out (51 of 51 lots permitted or sold): likely a replat, not new lots","new phase on a built-out site: the 51 lots permitted or sold are the earlier Renaissance Park phase (Projects & land S-37183-40034: plat 2005-08-08, 51 lots, built out, inactive 3+ yrs); this plan (ASR-0093-2026, 14 lots) has no permit on record",market_data.py,table rebuilt
+2026-12-23T15:00:41Z,2026-12-23,pi:2709776,lead_grade_reason,"site nearly built out (19 of 19 lots permitted or sold): likely a replat, not new lots",new phase on a site with earlier phases built: the 19 lots permitted or sold on the site are earlier Maxwell Ave Townhomes phases (19 is more than this phase's 6 lots); Ph 4 (26TMP-119995) has no permit on record,market_data.py,table rebuilt
