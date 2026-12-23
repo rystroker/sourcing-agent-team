@@ -557,6 +557,22 @@
   {
    "id": "D-111",
    "line": "Job 1 success: checks not run 0; passed-every-gate leads in the Pool 100% (baseline 2026-12-23: 38%, 9 of 24); hand fixes 0 per day (baseline 2026-12-22: 8). Each held for 5 consecutive weekdays by 2027-01-15. Scored daily by scripts/process_audit.py --score (rules fixes.job1_scores); every fix ships behind a fixes switch, one fix live per day, scores checked before the next; the Strategist's note leads with the scores; a weekly Friday note to Ryan (D-111; trial, review 2027-01-15)"
+  },
+  {
+   "id": "D-112",
+   "line": "Already building = this builder and this phase only: home permits or home sales by this builder on this phase. Grading, site, stormwater and land-disturbance permits don't count; a lot sale to a builder is the best buying signal. Another builder or an earlier phase never holds a lead: the lead-tab check holds only on the builder's own count at or under the filing's lots; a site-level count, a count over the filing's lots or a new-phase filing is a non-blocking flag (D-112)"
+  },
+  {
+   "id": "D-113",
+   "line": "A plat date recorded on a consolidated-only row (Dallas (new), new counties, ...) counts as the project's plat date when its plat_source starts with \"Recorded\"; never an estimate, never over a Projects & land date (D-113)"
+  },
+  {
+   "id": "D-114",
+   "line": "An estimated lot count is allowed when every other check passes and we're confident the project is a good lead: shown as \"est. N lots\" with its basis; the rep confirms it on the first call. Estimates in data/lot-estimates.csv; a count on record wins (D-114)"
+  },
+  {
+   "id": "D-115",
+   "line": "The naming gate on ranked projects (Projects & land and consolidated rows) reads the builder entity, the lot-deed buyer and the plat owner, as on lead-tab leads (D-058 path) (D-115)"
   }
  ]
 }

@@ -2693,9 +2693,13 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 ## 2026-12-23 · Keenan's gate-fix package: approved, implement all six
 - Ryan, relayed by Keenan: "he approved it and wants us to just impliment them" (package `asks-for-ryan-2026-12-23.md`; Ryan's exact words to follow).
 - Became (branch `keenan/gate-fixes-2026-12-23`):
-  - Already building = this builder and this phase only (home permits or home sales). Grading, site, stormwater and land-disturbance permits don't count; a lot sale to a builder is the best signal. Another builder or an earlier phase never holds a lead: a site count, a count over the filing's lots or a new-phase filing is a flag, not a hold (D-NEW-already-building).
-  - A recorded plat date on a consolidated-only row counts ("Recorded" plat_source only, never an estimate) (D-NEW-recorded-plat-dates).
-  - Estimated lot counts allowed when every other check passes: "est. N lots" with its basis, rep confirms on the first call; first 4 in `data/lot-estimates.csv` (D-NEW-lot-estimates).
-  - The naming gate on ranked projects reads builder entity, lot-deed buyer and plat owner (D-NEW-ranked-entity-names).
+  - Already building = this builder and this phase only (home permits or home sales). Grading, site, stormwater and land-disturbance permits don't count; a lot sale to a builder is the best signal. Another builder or an earlier phase never holds a lead: a site count, a count over the filing's lots or a new-phase filing is a flag, not a hold (D-112).
+  - A recorded plat date on a consolidated-only row counts ("Recorded" plat_source only, never an estimate) (D-113).
+  - Estimated lot counts allowed when every other check passes: "est. N lots" with its basis, rep confirms on the first call; first 4 in `data/lot-estimates.csv` (D-114).
+  - The naming gate on ranked projects reads builder entity, lot-deed buyer and plat owner (D-115).
   - Case-colliding run files are renamed at commit (`scripts/case_safe.py`, pre-commit hook).
 - Not done: a lot purchase as a lead source (optional in the package; not asked).
+
+## 2026-12-23 · Master Leads is the source of truth for the Pool and Call Sheets
+- Ryan: "then all lead data that exists in the Allocation Pool or the Call Sheets should come from the Master Lead table. Is that current the case?" (it is not: the two tabs read ~20 files directly) → "The Master Lead File is the source of truth for a fields shown in tabs 3 & 4. do an audit to determine which data fields or output needs to be changed in those two tabs. Run this in conjunction with the GTM Strategist".
+- Became: a field audit of tab 3 (Allocation Pool) and tab 4 (Call Sheets): every lead field shown, where it comes from today, its Master Leads column (or the gap), and what must change; GTM Strategist review. Audit only; fixes follow Ryan's review.
