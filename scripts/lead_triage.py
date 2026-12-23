@@ -44,27 +44,50 @@ BUILDING_SHARE = F.building_share()   # one home: facts.building_share (the Buil
 PERMITS = re.compile(r"(\d+) of (\d+) lots permitted or sold")
 
 
-def building_check(reason, lots):
-    """The "already building" check from the permit count Keenan's row states, or "". The share is of the lead's OWN lot
-    count (facts.building_share: permitted or sold over the project's lots); Keenan's own denominator ("6 of 6") is the lots
-    his permit match found on the site, not this filing's lots, and is read only when the lead has no lot count on record
-    (bug fixed 2026-12-18: Reverdy Lane, 36 lots, was held on "6 of 6")."""
+NEW_PHASE = re.compile(r"\b(ph(ase)?|sec(tion)?)\.?\s*#?\s*\d", re.I)   # the filing names its own phase or section
+SITE_FLAG = TRI["building_flag"]   # a non-blocking check (rules intake.triage.non_blocking_checks)
+
+
+def building_check(reason, lots, builder="", project=""):
+    """The "already building" check, or "". Ryan, 2026-12-23 (Keenan's package, items 1 and 3): too late = home permits
+    pulled or homes sold by THIS builder on THIS phase; another builder's or an earlier phase's permits never hold a lead.
+    Keenan's "N of M lots permitted or sold" is a site count (every builder, every phase), so it holds a lead only when it
+    is this builder's own count (its Projects & land row for the same project) and does not exceed the filing's lots.
+    A site count, a count above the filing's lots, a filing that names its phase, or no lot count = SITE_FLAG (flag and
+    Clean-up, never a hold). Earlier: Reverdy Lane, 36 lots, was held on "6 of 6" (2026-12-18)."""
     m_ = PERMITS.search(reason or "")
     if not m_ or BUILDING_SHARE is None:
         return ""
-    n, den = int(m_.group(1)), (lots if lots else int(m_.group(2)))
-    if den > 0 and n >= BUILDING_SHARE * den:
-        return f"already building: {n} of {den} lots permitted or sold (Keenan's tab)"
+    own = F._sheet_index().get(("P", (project or "").strip().lower(), F.bkey(builder or ""))) if builder and project else None
+    if own:
+        n = max(int(float(own.get("homes_permitted") or 0)), int(float(own.get("homes_sold") or 0)))
+        src = "this builder's Projects & land row"
+    else:
+        n, src = int(m_.group(1)), None
+    if not lots or NEW_PHASE.search(project or "") or n > lots or not src:
+        return SITE_FLAG if n else ""
+    if n >= BUILDING_SHARE * lots:
+        return f"already building: {n} of {lots} lots permitted or sold ({src})"
     return ""
 
 
 def self_test():
     r = "site nearly built out (6 of 6 lots permitted or sold): likely a replat, not new lots"
-    assert building_check(r, 36) == "", "Reverdy Lane: 6 permits on a 36-lot filing is not already building"
-    assert building_check(r, 8) == "already building: 6 of 8 lots permitted or sold (Keenan's tab)"
-    assert building_check(r, 1) == "already building: 6 of 1 lots permitted or sold (Keenan's tab)", "more permits than lots holds"
-    assert building_check(r, None) == "already building: 6 of 6 lots permitted or sold (Keenan's tab)", "no lot count: Keenan's figure"
+    assert building_check(r, 36) == SITE_FLAG, "a site count never holds: flag (Reverdy Lane, 2026-12-18)"
+    assert building_check(r, 8) == SITE_FLAG, "site count, not this builder's: flag"
+    assert building_check(r, 1) == SITE_FLAG, "more permits than lots = an earlier phase: flag, not hold (Ryan, 2026-12-23)"
+    assert building_check(r, None) == SITE_FLAG, "no lot count: flag, not hold"
     assert building_check("no permits here", 10) == "" and building_check("", None) == ""
+    F._LB["_"] = {("P", "oak ph 2", F.bkey("Acme Homes")): {"homes_permitted": "7", "homes_sold": "2"},
+                  ("P", "oak", F.bkey("Acme Homes")): {"homes_permitted": "7", "homes_sold": "2"},
+                  ("P", "elm", F.bkey("Acme Homes")): {"homes_permitted": "1", "homes_sold": "0"}}
+    assert building_check(r, 8, "Acme Homes", "Oak") == "already building: 7 of 8 lots permitted or sold (this builder's Projects & land row)"
+    assert building_check(r, 8, "Acme Homes", "Oak Ph 2") == SITE_FLAG, "the filing names its phase: flag"
+    assert building_check(r, 5, "Acme Homes", "Oak") == SITE_FLAG, "own count above the filing's lots: earlier phase, flag"
+    assert building_check(r, 8, "Acme Homes", "Elm") == "", "own count under half: not building"
+    assert building_check(r, 8, "Other Builder", "Oak") == SITE_FLAG, "another builder's permits never hold"
+    F._LB.pop("_")
+    assert SITE_FLAG in TRI["non_blocking_checks"], "the flag must not hold a lead"
     print("lead_triage self-test: ok")
 
 
@@ -250,7 +273,7 @@ def triage_row(l, tab, today, held, rough):
         # Ryan, 2026-12-16: "yes, drop those Forsyth permit types at intake" (business location verification, variance,
         # model elevations are home businesses and single-house items, not development filings)
         checks.append(f"not a development filing (Forsyth case type {ct})")
-    bc = building_check(l.get("lead_grade_reason"), lots)
+    bc = building_check(l.get("lead_grade_reason"), lots, b, proj)
     if bc:
         checks.append(bc)
     grade = (l.get("lead_grade") or "").strip()   # shown on the row, never an input
@@ -325,6 +348,11 @@ def main():
             if n:
                 r["lots"], r["lots_source"] = n, "our research (facts lots_found)"
                 r["checks"] = [c for c in r["checks"] if c != "lot count not on record"] + ([f"{n} lots, under {MIN_LOTS}"] if n < MIN_LOTS else [])
+        # Ryan, 2026-12-23 (package item 5): still blank, an approved estimate fills it, labeled with its basis
+        est = F.lots_estimate(r["builder"], r["project"]) if r["lots"] == "" else None
+        if est:
+            r["lots"], r["lots_source"] = est[0], F.lots_est_why(est)
+            r["checks"] = [c for c in r["checks"] if c != "lot count not on record"] + ([f"est. {est[0]} lots, under {MIN_LOTS}"] if est[0] < MIN_LOTS else [])
     LEDC = F.lookups(a.date)
     EXC = {}
     for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv"))):

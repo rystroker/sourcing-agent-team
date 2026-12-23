@@ -516,8 +516,7 @@ def ranked_lead(r):
                     "why": f"call window: {win or 'not on record'}" + (" (infill: no filing in its window)" if win == "infill" else "")}),
          "homebuilder": ({"result": "fail", "why": "held name (not a builder, or not yet mapped)"} if F.is_held(r["builder"])
                          else {"result": "pass", "why": "on the master ranking (a mapped builder)"}),
-         "project": ({"result": "pass", "why": f"{lots} lots"} if lots and lots >= 5 else
-                     {"result": "fail", "why": f"{lots} lots (buy box 5+)"} if lots else {"result": "unknown", "why": "lot count not on record"}),
+         "project": project_gate(lots, r["builder"], r.get("project", "")),
          "not_financed": ({"result": "pass", "why": "loan screen: no site-tied loan"} if ls == "yes" else
                           {"result": "unknown", "why": "loan screen not run" if ls in ("", "no") else f"loan screen: {ls}"}),
          "theirs": {"result": "pass", "why": "registry not-theirs applied upstream"}}
@@ -531,7 +530,8 @@ def ranked_lead(r):
                                              _today_of(r), F.plat_dates()))   # F34: one timing, written by the gate
     return {"id": f"cl:{r.get('site_code', '')}|{r['builder']}", "builder": r["builder"], "project": r.get("project", ""),
             "gates": g, "origin": "ranked", "timing": timing, "site_code": r.get("site_code", ""), "metro": r.get("metro") or r.get("market", ""),
-            "lots": lots, "stage": r.get("stage", ""), "company_hint": (r.get("hubspot_company_id") or "").strip(), "rank": r.get("rank", "")}
+            "lots": lots, "stage": r.get("stage", ""), "company_hint": (r.get("hubspot_company_id") or "").strip(), "rank": r.get("rank", ""),
+            "entity_names": entity_names_of(r)}
 
 
 def ranked_results(date, APR, src=None, xs=None):
@@ -552,7 +552,9 @@ def ranked_results(date, APR, src=None, xs=None):
         lk = f"AO-{REG.resolve(name=x['builder']) or ''}-{x['site_code']}"
         miss = [m for m, ok in (("company", bool(cid)), ("contact", bool(c)), ("Lead", (LED.get(lk) or {}).get("status") in DONE)) if not ok]
         ctx = {"contact": c, "web": (wg[0], wg[1]), "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
-               "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False, "contact_parts": cparts}
+               "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False, "contact_parts": cparts,
+               # Ryan, 2026-12-23 (Keenan's package item 6): the naming gate reads the same names as on a lead-tab lead
+               "entity_names": list(x.get("entity_names") or [])}
         SL = site_locations(date)
         # audit 2026-12-21 (D-091): a row with no site code (land, Keenan's new tabs) has no "sc:" key, so its own address or
         # lat/long on the sheet row was never read and it was held "no location on record" (37 rows on 2026-12-21)
@@ -627,6 +629,25 @@ def recent_activity(r, today):
     return f"{best[1]} {best[0].isoformat()}" if best else ""
 
 
+def project_gate(lots, builder, project):
+    """Gate 3 on a ranked row: 5+ lots on record pass; no count on record passes on an approved estimate, labeled "est."
+    with its basis (Ryan, 2026-12-23, package item 5: rules gate_engine.lot_estimates); else not on record."""
+    import facts as F
+    if lots:
+        return {"result": "pass", "why": f"{lots} lots"} if lots >= 5 else {"result": "fail", "why": f"{lots} lots (buy box 5+)"}
+    est = F.lots_estimate(builder, project)
+    if est:
+        return ({"result": "pass", "why": F.lots_est_why(est), "lots_est": est[0]} if est[0] >= 5 else
+                {"result": "fail", "why": f"est. {est[0]} lots (buy box 5+)"})
+    return {"result": "unknown", "why": "lot count not on record"}
+
+
+def entity_names_of(r):
+    """The names that can name a project besides its builder column, as on the lead-tab path (Ryan, 2026-12-17: the
+    builder entity, the lot-deed buyer, the plat owner). Ranked rows read them too (Ryan, 2026-12-23, package item 6)."""
+    return [(r.get(k) or "").strip() for k in ("builder_entity", "land_deed_buyer", "plat_pdf_owner")]
+
+
 def pl_lead(r, c, today=None, plat_on=None):
     """Adapter: a Projects & land row (+ its prioritizer verdict) -> a leads.json-shaped row with the 5 free gates."""
     import datetime as dt, facts as F
@@ -669,8 +690,7 @@ def pl_lead(r, c, today=None, plat_on=None):
         hb = {"result": "fail", "why": "held name (not a builder, or not yet mapped)"}
     else:
         hb = {"result": "pass", "why": "builder named on the county record (Keenan's sheet)"}
-    proj = ({"result": "pass", "why": f"{lots} lots"} if lots and lots >= 5 else
-            {"result": "fail", "why": f"{lots} lots (buy box 5+)"} if lots else {"result": "unknown", "why": "lot count not on record"})
+    proj = project_gate(lots, r["builder"], r.get("project", ""))
     g = {"timely": timely, "homebuilder": hb, "project": proj,
          "not_financed": {"result": "unknown", "why": "loan screen not run (it runs in the call window)"},
          "theirs": {"result": "pass", "why": "builder named on the county record (Keenan's sheet)"}}
@@ -683,6 +703,7 @@ def pl_lead(r, c, today=None, plat_on=None):
             "site_code": (r.get("site_code") or "").strip(), "metro": r.get("metro", ""), "county": r.get("county", ""),
             "lots": lots, "stage": stage, "type": typ, "company_hint": "", "rank": "",
             "own_location": (r.get("address", ""), r.get("lat", ""), r.get("lon", "")),   # the row's own location (no site code needed)
+            "entity_names": entity_names_of(r),
             "prioritizer": (c or {}).get("status", "") + (f": {drop}" if drop else "")}
 
 
@@ -959,6 +980,20 @@ def self_test():
     o_, s_ = evaluate(P(), C(contact="phone", location=("coords", "35.10000, -80.20000")))
     assert s_ == "your approval" and o_["address"][1].startswith("coordinates only"), "lat/long only passes, labeled"
     assert evaluate(P(builder=""), C(contact="phone", entity_names=["", "Acme Land LLC", ""]))[1] == "your approval", "a lot-deed buyer counts"
+    # Ryan, 2026-12-23 (package item 6): a ranked row carries the same names
+    assert entity_names_of({"builder": "", "land_deed_buyer": " Pond 900 LLC "}) == ["", "Pond 900 LLC", ""]
+    assert pl_lead({"builder": "", "land_deed_buyer": "Pond 900 LLC", "stage": "Stalled"}, None)["entity_names"][1] == "Pond 900 LLC"
+    # Ryan, 2026-12-23 (package item 5): an approved estimate passes gate 3, labeled; a count on record always wins
+    import facts as F_
+    F_._LB["est"] = {("oak ph 4", F_.bkey("Acme Homes")): {"lots_est": "8", "basis": "10 ac plat"},
+                     ("elm", F_.bkey("Acme Homes")): {"lots_est": "3", "basis": "2 ac"}}
+    if (GE.get("lot_estimates") or {}).get("on"):
+        pg = project_gate(None, "Acme Homes", "Oak Ph 4")
+        assert pg["result"] == "pass" and pg["why"].startswith("est. 8 lots (10 ac plat") and pg["lots_est"] == 8, pg
+        assert project_gate(None, "Acme Homes", "Elm")["result"] == "fail", "an estimate under 5 is outside the buy box"
+        assert project_gate(12, "Acme Homes", "Oak Ph 4")["why"] == "12 lots", "a count on record wins over an estimate"
+    assert project_gate(None, "Other Co", "Oak Ph 4")["result"] == "unknown"
+    F_._LB.pop("est", None)
     th = P(); th["gates"]["theirs"] = {"result": "fail", "why": "another builder"}
     assert evaluate(th, C())[0]["theirs"][0] == "flag" and evaluate(th, C(theirs_holds=True))[0]["theirs"][0] == "held"
     lf = P(); lf["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}

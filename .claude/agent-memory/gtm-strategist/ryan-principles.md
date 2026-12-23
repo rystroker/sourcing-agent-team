@@ -2689,3 +2689,13 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 - Became: the BPP agent thread runs the remaining decisions (7–12, and the fix plan) through the GTM Strategist, data engineer and systems engineer, decides what rules in force already cover, and sends one recommendation sheet; the trunk puts it to Ryan as "approve all / change any". Standing rule: the owning agent brings worked recommendations, not a list of questions.
 - Recommendation sheet 7–12 (BPP thread, cefe3120: 7 auto-approve Later; 8 four facts on the Ready list; 11 scorecard report only; 9 Approve = deal to a rep; 10 Reject replaces Hold with optional reason; 12 auto-link only above 0.85 with an identity match, else his pick from the top 3, weekly wrong-link check; plus the go on the Job 1 fix plan): "approve all and show me your plan through the same lens of the agents from before".
 - Plan review through the expert lenses (on/off switch per fix; one fix live per day; fix 1 count-only first; baseline scores; in-window new leads first; weekly Friday note): "add all 6 to the plan. Last review from the GTM Strategist as they are the one who own this". Strategist's sign-off conditions added: targets by 2027-01-15 (checks not run 0, Pool 100% of passed leads, hand fixes 0, each held 5 weekdays); reps not disrupted (Rough 40, split-test arms, engaged owners); Job 1 scores lead the morning note. Build started in the work order.
+
+## 2026-12-23 · Keenan's gate-fix package: approved, implement all six
+- Ryan, relayed by Keenan: "he approved it and wants us to just impliment them" (package `asks-for-ryan-2026-12-23.md`; Ryan's exact words to follow).
+- Became (branch `keenan/gate-fixes-2026-12-23`):
+  - Already building = this builder and this phase only (home permits or home sales). Grading, site, stormwater and land-disturbance permits don't count; a lot sale to a builder is the best signal. Another builder or an earlier phase never holds a lead: a site count, a count over the filing's lots or a new-phase filing is a flag, not a hold (D-NEW-already-building).
+  - A recorded plat date on a consolidated-only row counts ("Recorded" plat_source only, never an estimate) (D-NEW-recorded-plat-dates).
+  - Estimated lot counts allowed when every other check passes: "est. N lots" with its basis, rep confirms on the first call; first 4 in `data/lot-estimates.csv` (D-NEW-lot-estimates).
+  - The naming gate on ranked projects reads builder entity, lot-deed buyer and plat owner (D-NEW-ranked-entity-names).
+  - Case-colliding run files are renamed at commit (`scripts/case_safe.py`, pre-commit hook).
+- Not done: a lot purchase as a lead source (optional in the package; not asked).

@@ -114,6 +114,14 @@ def plat_dates():
             for r in rd(p):
                 if "plat_recorded_on" in r:
                     out[(r.get("site_code", "").strip(), r.get("builder", "").strip())] = (r.get("plat_recorded_on") or "").strip()[:10]
+        # Rows only on the consolidated tab (Dallas (new), new counties, ...) carry their own recorded plat date
+        # (Ryan, 2026-12-23, approved Keenan's package item 2). Only a date whose plat_source says "Recorded"; never an
+        # estimate, never over a Projects-tab date.
+        for r in extra_project_rows(os.path.join(ROOT, "data", snaps[-1]), set()):
+            key = (r.get("site_code", "").strip(), r.get("builder", "").strip())
+            d = (r.get("plat_recorded_on") or "").strip()[:10]
+            if key[1] and key not in out and _d(d) and (r.get("plat_source") or "").strip().startswith("Recorded"):
+                out[key] = d
     return out
 
 
@@ -1108,6 +1116,30 @@ def _sheet_index():
                     idx.setdefault(("P", (r.get("project") or "").strip().lower(), b), r)
     _LB["_"] = idx
     return idx
+
+
+def lots_estimate(builder, project):
+    """(n, basis) for a project with no lot count on record that carries an approved estimate, else None.
+    Ryan, 2026-12-23 (approved Keenan's package item 5): when every other check passes and we're confident it is a good
+    lead, an estimated lot count is allowed, always shown as "est. N lots" with its basis; the rep confirms it on the first
+    call. Estimates live in rules intake.gate_engine.lot_estimates.file (project, builder, lots_est, basis)."""
+    cfg = (RULES.get("intake", {}).get("gate_engine", {}) or {}).get("lot_estimates") or {}
+    if not cfg.get("on"):
+        return None
+    if "est" not in _LB:
+        p = os.path.join(ROOT, cfg["file"])
+        _LB["est"] = {((r.get("project") or "").strip().lower(), bkey(r.get("builder") or "")): r
+                      for r in (csv.DictReader(open(p, encoding="utf-8")) if os.path.exists(p) else [])}
+    r = _LB["est"].get(((project or "").strip().lower(), bkey(builder or "")))
+    try:
+        n = int(r["lots_est"]) if r else 0
+    except ValueError:
+        n = 0
+    return (n, (r.get("basis") or "").strip()) if n > 0 and (r.get("basis") or "").strip() else None
+
+
+def lots_est_why(est):
+    return f"est. {est[0]} lots ({est[1]}; the rep confirms on the first call)"
 
 
 def lots_bought(site_code, builder, project, today, row=None):

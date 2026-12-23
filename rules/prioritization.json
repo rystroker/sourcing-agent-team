@@ -564,8 +564,10 @@
   "triage": {
    "non_blocking_checks": [
     "lot count not on record",
-    "no contact on record"
+    "no contact on record",
+    "permits or sales on record may be another builder's or an earlier phase (flag, not held)"
    ],
+   "building_flag": "permits or sales on record may be another builder's or an earlier phase (flag, not held)",
    "past_windows": [
     "Past",
     "Unmapped"
@@ -1113,6 +1115,7 @@
     "lot_count"
    ],
    "lots_source_only": true,
+   "lot_estimates": {"on": true, "file": "data/lot-estimates.csv"},
    "no_address": "pass_flagged",
    "feedback": {
     "today_timely_setting": 2,

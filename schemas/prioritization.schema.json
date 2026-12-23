@@ -1760,6 +1760,10 @@
      ],
      "additionalProperties": false,
      "properties": {
+      "building_flag": {
+       "type": "string",
+       "minLength": 1
+      },
       "non_blocking_checks": {
        "type": "array",
        "items": {
@@ -2451,6 +2455,23 @@
       },
       "lots_source_only": {
        "type": "boolean"
+      },
+      "lot_estimates": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "on",
+        "file"
+       ],
+       "properties": {
+        "on": {
+         "type": "boolean"
+        },
+        "file": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
       },
       "no_address": {
        "type": "string",
