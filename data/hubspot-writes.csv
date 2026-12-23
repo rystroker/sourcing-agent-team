@@ -251,3 +251,5 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-23T21:07:35Z,c:B8422161e|pool|1,Chapter Investments HTX V,created,63031574541,271323248759,,created with company 63031574541,create_contact,,
 2026-12-23T21:07:36Z,B8422161e,Chapter Investments HTX V,verified,63031574541,271323248759,,"read back: name, sub type and description match, owner blank; contact associated to the company, owner blank",create_company,,
 2026-12-23T21:08:10Z,AO-B8422161e-NL-AE53B53C,Chapter Investments HTX V,intent,63031574541,,,"create_lead: live duplicate search to run, then write; plan 2026-12-23",create_lead,,
+2026-12-23T21:09:03Z,AO-B8422161e-NL-AE53B53C,Chapter Investments HTX V,created,63031574541,271323248759,,,create_lead,,617150688041
+2026-12-23T21:09:03Z,AO-B8422161e-NL-AE53B53C,Chapter Investments HTX V,verified,63031574541,271323248759,,"read back: properties match, owner blank, primary company and primary contact on the Lead",create_lead,,617150688041

@@ -163,8 +163,8 @@
 ],
 "suggest": "Hold",
 "loan": "CLEAR",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = site is a parcel Elementix shows sold by DR Horton to a household 2026-04-28 (DHI Mortgage $294,810 owner-occupant loan); where = address matched exactly; the only mortgage is a household purchase loan, not a builder or construction loan; 0 construction loans. Lot count not on record; the filing may be a new section of a site already building. Related entities not screened.",
+"loan_note": "checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: site address shows nothing recorded since 2026-12-01; no matching builder entity",
 "lots_source": "our research (facts lots_found)",
 "verify": "",
 "verify_fixes": "",
@@ -221,8 +221,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "Entity Gracepoint Homes not found (no unique 0.9+ match); site 26408 N Wayland Chase only a $384k consumer refi to an individual 2026-06 (Grace Home Lending), not builder; no builder loan on site; https://app.elementix.com/address/cebb040d-1e5a-552d-bf08-c394de9989d8",
+"loan_note": "checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: site address shows nothing recorded since 2026-12-01; no matching builder entity",
 "lots_source": "our research (facts lots_found)",
 "verify": "",
 "verify_fixes": "",
@@ -1012,8 +1012,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "re-check: South Creek Construction Inc: no new loans; none on site",
+"loan_note": "checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -1483,8 +1483,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "re-check: Partners in Building LP: no new loans",
+"loan_note": "checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -1601,8 +1601,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "UNCLEAR",
-"loan_note": "checked 2026-12-17",
-"loan_detail": "re-check: CROSS CUSTOM HOMES LLC (entity 9fbcde9b-2523-54c5-8d60-c6d3477aafeb, exact name match; entity link unconfirmed): 0 mortgages recorded since 2026-12-14 (Elementix count); unchanged",
+"loan_note": "checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity shows no new loan recorded since 2026-12-01; no matchable site address, so no site test",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -1726,8 +1726,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "UNCLEAR",
-"loan_note": "Prosperity Bank; checked 2026-12-14",
-"loan_detail": "Entity MARBELLA HOMES LLC (TX) matched; 1 loan since 2024-12 (Prosperity Bank $1.6M refi 2025-02-28 at 6104 Gehring St, other site, open); site 1903 Dolly Wright St has no mortgages; A builder/Bank, B not this project, C open, D unsure; https://app.elementix.com/entity/02a598f9-9a48-5d37-9dff-0787336d81e7",
+"loan_note": "Prosperity Bank; checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -2085,8 +2085,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-17",
-"loan_detail": "re-check: FOUR CORNERS OF CHARLOTTE LLC (Elementix entity 70470250-f296-5b0d-a546-51b49c336a0f, exact match): 0 mortgages recorded since 2026-12-14 (Elementix count); site not testable (no address)",
+"loan_note": "checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: 2 new refinances recorded 2026-12-14 and 2026-12-16 at other addresses (Anchor Loans, Visio Lending); project site not testable (no address)",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -2143,8 +2143,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "UNCLEAR",
-"loan_note": "United Community Bank; checked 2026-12-17",
-"loan_detail": "re-check: SCOTT LEE HOMES INC (entity 8c3f6d14-3126-5bf2-8dc3-f15b1cd11fb3, exact match): 0 mortgages recorded since 2026-12-14 (Elementix count); UCB $2.7M (2025-05-20, matured, no satisfaction) near site unchanged",
+"loan_note": "United Community Bank; checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity and the map box around the site show no new loan recorded since 2026-12-01",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -2324,8 +2324,8 @@
 ],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "land purchase loan only: private lender Zhang Jun $717K on 6812 Brixley Cir (vacant land); no construction loan; checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = SPEIGHT BUILT LLC matched exactly; where = 6812 Brixley Cir matched exactly; ICG Homes LLC deeded it to Speight Built on 2026-05-27 for $700,000 and a $717,454 mortgage from ZHANG JUN (individual private lender) was recorded the same day, 26-month term to 2028-07-01, property use Vacant Land; also 6816 Brixley Cir (Farmers & Merchants $450K land purchase 2025-07-28, satisfied 2026-09-30) and 6744 Brixley Crest Ct (Farmers & Merchants $450K refinance, vacant, open, 2025-07-28), same street, land loans; still open / kind = open (no satisfaction); kind = land purchase on vacant land, not construction, so 0 of 21 lots carry a construction loan. Intel: Speight's recent Wake loans are HomeTrust Bank and Town Bank ($5M and $10M refinances on finished homes), Farmers & Merchants, and private lenders (Isley); a bank relationship that finances finished houses and land. Related entities not screened.",
+"loan_note": "land purchase loan only: private lender Zhang Jun $717K on 6812 Brixley Cir (vacant land); no construction loan; checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -2564,8 +2564,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "open Farmers & Merchants loans on 3 of 17 lots (about 18%); below the 75% line; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = RALEIGH CUSTOM HOMES INC (exact match; borrower on every loan below); where = lots on Reserve Ln bought from PREMIERE HOMES II INC: 2101 Reserve Ln $2.0M Farmers & Merchants Bank recorded 2026-05-06 (maturity 2027-05-10, deed $675k), 2128 Reserve Ln $450k recorded 2026-09-21, 2137 Reserve Ln $399.5k recorded 2026-09-21 (maturity 2027-10-10, deed $650k); 2100 Reserve Ln itself shows only a BOST CONSTRUCTION loan (a different builder, Town Bank $393.8k, 2026-03-13); still open / kind = all three show no satisfaction and are flagged purchase, kind (lot vs construction) not stated; even if all three are construction loans they cover 3 of 17 lots, about 18%, under 75%. Wake does return mortgage records. Intel: lender is Farmers & Merchants Bank, also Park National, North State Bank, Piedmont Federal, Central Trust, Bank OZK and HomeTrust on this builder's Raleigh single-family loans.",
+"loan_note": "open Farmers & Merchants loans on 3 of 17 lots (about 18%); below the 75% line; checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -2991,8 +2991,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "re-check: IMPRESSION HOMES LLC (NC) no loan at 19438 Smith Cir; 4 other loans all Iredell, repaid/superseded; no new loans since 2026-12-07",
+"loan_note": "checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -3054,8 +3054,8 @@
 ],
 "suggest": "Hold",
 "loan": "UNCLEAR",
-"loan_note": "Ascent Developer Solutions (private money, unaddressed); checked 2026-12-17",
-"loan_detail": "re-check: Monterey Bay Construction Charlotte LLC (entity bb9af58b-ac00-5d41-bc05-1d01c0ce6289, from the lead tab): 0 mortgages recorded since 2026-12-14 (Elementix count); Ascent Developer Solutions loans unaddressed, still open, kind undeterminable; unchanged",
+"loan_note": "Ascent Developer Solutions (private money, unaddressed); checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -3229,8 +3229,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-17",
-"loan_detail": "re-check: FAMILY BUILDING CO II LLC (entity 4d17b5ab-da6d-5845-89a5-9ad5d856dae4, exact name match; link to the builder still unconfirmed): 0 mortgages recorded since 2026-12-14 (Elementix count); site not testable",
+"loan_note": "checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity shows no new loan recorded since 2026-12-01; no matchable site address, so no site test",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -3491,6 +3491,69 @@
 "why": "HubSpot Engaged"
 },
 {
+"id": "pi:10025647",
+"tab": "new",
+"builder": "AZ Homes LLC (Mohammad Albitar)",
+"project": "MDA Development",
+"county": "Harris",
+"metro": "Houston",
+"kind": "Finished lots",
+"order": 1,
+"window": "Plat recorded, in the window: construction loan now",
+"keenan_window": "plat recorded: in window",
+"stage": "Plat recorded",
+"date": "2026-08-06",
+"date_label": "Plat recorded",
+"lots": 6,
+"grade": "good: verify",
+"grade_reason": "verify builder: Elementix: 25th MDA Investment Inc (formed 2025-10, 1 deed) has CEO Mohammad Albitar, who is also VP of AZ Homes LLC (6 deeds). Note: 6 lots; very small operato",
+"builder_confidence": "probable",
+"builder_basis": "Elementix: 25th MDA Investment Inc (formed 2025-10, 1 deed) has CEO Mohammad Albitar, who is also VP of AZ Homes LLC (6 deeds). Note: 6 lots; very small operator.",
+"new_to_list": "yes",
+"target_fit": "in target",
+"builder_id": "B66ba7f5a",
+"hubspot_id": "",
+"hubspot_url": "",
+"on_call_sheet": "",
+"in_rough": "ben",
+"phone": false,
+"email": false,
+"address": "1448 W 25TH ST, HOUSTON, TX 77008",
+"plat_owner": "Plat PDF: owner 25th MDA Investment Inc, signed by its President, who is not Albitar (Elementix lists Albitar as CEO). The entity matches; the AZ Homes link is still unproven.",
+"principals": [
+"Mohammad Albitar"
+],
+"source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1152",
+"loaded_on": "2026-11-16",
+"checks": [
+"no contact on record"
+],
+"suggest": "Verify",
+"loan": "CLEAR",
+"loan_note": "checked 2026-12-22",
+"loan_detail": "Entity found, 0 loans, site address checked with no mortgage recorded",
+"lots_source": "Keenan's sheet",
+"verify": "Approve",
+"verify_fixes": "",
+"verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot",
+"Elementix"
+]
+},
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR",
+"hs_missing": [],
+"placed_fix": "",
+"parcel_checked_on": "",
+"site_known": true,
+"where": "rough",
+"why": "in Ben's Rough"
+},
+{
 "id": "pi:1675423",
 "tab": "new",
 "builder": "South Creek Homes",
@@ -3590,8 +3653,8 @@
 ],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "no loan on the site or for the entity since Jan 2025; checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = SHAIL CONSTRUCTION LLC matched exactly; where = 511 Carolina Pines Ave, Raleigh 27603 matched exactly: no recorded document there since Jun 2025; 0 mortgages for the entity since 2025-01-01; still open / kind = nothing to test. Intel: None. Same builder as pi_raleigh:6699335. Related entities not screened.",
+"loan_note": "no loan on the site or for the entity since Jan 2025; checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -4007,7 +4070,7 @@
 "hubspot_id": "",
 "hubspot_url": "",
 "on_call_sheet": "",
-"in_rough": "ben",
+"in_rough": "",
 "phone": true,
 "email": true,
 "address": "5123 E CROSSTIMBERS ST, HOUSTON, TX 77016",
@@ -4018,9 +4081,9 @@
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1850",
 "loaded_on": "2026-11-16",
 "checks": [
-"already building: 13 of 5 lots permitted or sold (Keenan's tab)"
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "checked 2026-12-09",
 "loan_detail": "Elementix, checked 2026-12-09 (four checks): where = 5123 E Crosstimbers St matched in Elementix; no mortgage recorded at the address since 2024-01; 0 construction loans. Builder-entity and related-entity mortgages not screened.",
@@ -4382,9 +4445,9 @@
 "loaded_on": "2026-11-16",
 "checks": [
 "lot count not on record",
-"already building: 19 of 21 lots permitted or sold (Keenan's tab)"
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -4441,7 +4504,9 @@
 "principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00673; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00673",
 "loaded_on": "2026-11-05",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "NO ADDRESS",
 "loan_note": "checked 2026-12-09",
@@ -4502,7 +4567,9 @@
 ],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00589; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00589",
 "loaded_on": "2026-11-05",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
@@ -4566,7 +4633,7 @@
 "lot count not on record",
 "project not named",
 "not a development filing (Forsyth case type BLV)",
-"already building: 64 of 67 lots permitted or sold (Keenan's tab)"
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -4632,7 +4699,7 @@
 "lot count not on record",
 "project not named",
 "not a development filing (Forsyth case type BLV)",
-"already building: 104 of 104 lots permitted or sold (Keenan's tab)"
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -4697,7 +4764,7 @@
 "checks": [
 "lot count not on record",
 "not a development filing (Forsyth case type BLV)",
-"already building: 19 of 19 lots permitted or sold (Keenan's tab)"
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -4816,7 +4883,9 @@
 "principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00526; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00526",
 "loaded_on": "2026-11-05",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "UNCLEAR",
 "loan_note": "Anchor Loans $2,033,000 (Four Corners of Charlotte LLC); checked 2026-12-09",
@@ -4874,7 +4943,9 @@
 "principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00515; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00515",
 "loaded_on": "2026-11-05",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "NO ADDRESS",
 "loan_note": "checked 2026-12-09",
@@ -4993,7 +5064,9 @@
 "principals": [],
 "source": "construction plan (nc_johnston_clayton_dev); case 2026-085-SPCD",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
@@ -5104,7 +5177,7 @@
 "hubspot_id": "",
 "hubspot_url": "",
 "on_call_sheet": "",
-"in_rough": "ben",
+"in_rough": "",
 "phone": true,
 "email": true,
 "address": "8211 LORRIE DR, HOUSTON, TX 77025",
@@ -5178,7 +5251,7 @@
 "checks": [
 "lot count not on record",
 "not a development filing (Forsyth case type BLV)",
-"already building: 68 of 68 lots permitted or sold (Keenan's tab)"
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -5297,7 +5370,9 @@
 "principals": [],
 "source": "land disturbance (nc_wake_ral_plan_areas); case SPR-0181-2026",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
@@ -5358,8 +5433,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "checked 2026-12-14",
-"loan_detail": "Entity ROCKHAVEN HOMES INC matched, 0 loans; site 8705 Old Federal Rd matched, 0 mortgages. https://app.elementix.com/entity/294d5731-8aa1-569d-a7ef-d2566e3e7515",
+"loan_note": "checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
 "lots_source": "our research (facts lots_found)",
 "verify": "",
 "verify_fixes": "",
@@ -5892,7 +5967,9 @@
 "principals": [],
 "source": "stormwater permit (nc_harnett_ncg01); case NCC261491",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
@@ -5951,7 +6028,8 @@
 "source": "bond (nc_mecklenburg_luesa_accela); case 26TMP-091009; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-17",
 "checks": [
-"no contact on record"
+"no contact on record",
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
 ],
 "suggest": "Verify",
 "loan": "NO ADDRESS",
@@ -6011,7 +6089,8 @@
 "source": "plat (nc_harnett_developments); case NCC262982",
 "loaded_on": "2026-11-20",
 "checks": [
-"Plat recorded, past the window"
+"Plat recorded, past the window",
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -6075,8 +6154,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "NO DATA",
-"loan_note": "checked 2026-12-10",
-"loan_detail": "Wake County: no mortgage records; not found in HubSpot by name search ('Marquis')",
+"loan_note": "checked 2026-12-23",
+"loan_detail": "Re-check, result unchanged: entity shows no new loan recorded since 2026-12-01; no matchable site address, so no site test",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -6131,7 +6210,9 @@
 "principals": [],
 "source": "plat (nc_harnett_developments); case DS-00147-006-002; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-00147-006-002",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
@@ -6189,7 +6270,9 @@
 "principals": [],
 "source": "land disturbance (nc_orange_ldp); case LDP26-0041",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
@@ -6248,9 +6331,9 @@
 "source": "stormwater permit (nc_wake_ncg01); case NCC261576",
 "loaded_on": "2026-11-20",
 "checks": [
-"already building: 9 of 17 lots permitted or sold (Keenan's tab)"
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -6368,7 +6451,9 @@
 "principals": [],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-181243-2026",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
@@ -6392,6 +6477,68 @@
 "site_known": true,
 "where": "owner cleanup",
 "why": "HubSpot Engaged"
+},
+{
+"id": "pi_raleigh:11517041",
+"tab": "held",
+"builder": "Bridgeport Homes",
+"project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
+"county": "Harnett",
+"metro": "Raleigh",
+"kind": "Finished lots",
+"order": 1,
+"window": "Plat recorded, in the window: construction loan now",
+"keenan_window": "plat recorded: in window",
+"stage": "Plat recorded",
+"date": "2026-09-28",
+"date_label": "Plat recorded",
+"lots": 5,
+"grade": "hold",
+"grade_reason": "not a home-building project (amenity, utility, single lot or blank name)",
+"builder_confidence": "probable",
+"builder_basis": "Bridgeport Homes LLC is the parcel owner. Elementix: Hope Mills builder with 385 deeds and 145 mortgages ($30.2M) from 5 lenders, active 2026-11. Note: 5-lot minor plat. Our prior guess, Floyd Properties, is not supported.",
+"new_to_list": "yes",
+"target_fit": "in target",
+"builder_id": "Bbb060b67",
+"hubspot_id": "",
+"hubspot_url": "",
+"on_call_sheet": "",
+"in_rough": "mike",
+"phone": true,
+"email": true,
+"address": "176 LINE RD CAMERON, NC 28326",
+"plat_owner": "",
+"principals": [
+"Kevin Hairr",
+"Jackie Hairr"
+],
+"source": "plat (nc_harnett_developments); case DS-04723-001-001; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-04723-001-001",
+"loaded_on": "2026-11-20",
+"checks": [],
+"suggest": "Verify",
+"loan": "CLEAR",
+"loan_note": "checked 2026-12-21",
+"loan_detail": "No loan at site or in map box since 2025; Bridgeport Homes LLC bought it 2026-10-16, no mortgage recorded. Its other loans are elsewhere, mostly United Bank; Atlantis none in Harnett since 2025.",
+"lots_source": "Keenan's sheet",
+"verify": "Approve",
+"verify_fixes": "",
+"verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR",
+"hs_missing": [],
+"placed_fix": "",
+"parcel_checked_on": "",
+"site_known": true,
+"where": "rough",
+"why": "in Mike's Rough"
 },
 {
 "id": "pi_raleigh:2574062",
@@ -6428,7 +6575,9 @@
 ],
 "source": "stormwater permit (nc_johnston_ncg01); case NCC262634",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
@@ -6604,7 +6753,9 @@
 "principals": [],
 "source": "plat review (tx_houston_pc_plats_montgomery); case 2026-1771; https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94113/OriginalFiles/CS_21209___BENDERS_GROVEr2_11-1-26.pdf?sv=2021-08-06&se=2051-11-01T17%3A57%3A33Z&sr=b&sp=r&sig=%2BDqXsZEDaEXZ%2F7vYCDj2VfcQO6rutiRvNWkcQ76ydG0%3D",
 "loaded_on": "2026-11-16",
-"checks": [],
+"checks": [
+"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
+],
 "suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
