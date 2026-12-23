@@ -527,8 +527,10 @@ def ranked_lead(r):
         lg = pl_loan_gate(r, pl_loan_screens(RUN_DATE["d"]).get(f"{(r.get('site_code') or '').strip()}|{r['builder'].strip()}"))
         if lg:
             g["not_financed"] = lg
+    timing = F.financing_need(*F.need_step(dict(r, entered_date_iso=r.get("entered_date_iso") or r.get("entered_stage_on", "")),
+                                             _today_of(r), F.plat_dates()))   # F34: one timing, written by the gate
     return {"id": f"cl:{r.get('site_code', '')}|{r['builder']}", "builder": r["builder"], "project": r.get("project", ""),
-            "gates": g, "origin": "ranked", "site_code": r.get("site_code", ""), "metro": r.get("metro") or r.get("market", ""),
+            "gates": g, "origin": "ranked", "timing": timing, "site_code": r.get("site_code", ""), "metro": r.get("metro") or r.get("market", ""),
             "lots": lots, "stage": r.get("stage", ""), "company_hint": (r.get("hubspot_company_id") or "").strip(), "rank": r.get("rank", "")}
 
 
@@ -562,7 +564,7 @@ def ranked_results(date, APR, src=None, xs=None):
         o, step = evaluate(x, ctx)
         out.append({"id": x["id"], "builder": x["builder"], "project": x["project"], "step": step, "sig": sig(o), "origin": x.get("origin", "ranked"),
                     "site_code": x["site_code"], "metro": x["metro"], "lots": x["lots"], "rank": x["rank"], "company_id": cid,
-                    "approved_at": APR.get(x["id"], ""), **{k: x[k] for k in ("county", "type", "prioritizer") if k in x},
+                    "approved_at": APR.get(x["id"], ""), **{k: x[k] for k in ("county", "type", "prioritizer", "timing") if k in x},
                     "evidence": {k: v[1] for k, v in o.items() if v[0] in ("held", "flag")},
                     "gates": {k: {"result": v[0], "why": v[1]} for k, v in o.items()}})
     return out
@@ -632,6 +634,7 @@ def pl_lead(r, c, today=None, plat_on=None):
     drop, det = ((c or {}).get("drop_reason") or "").strip(), ((c or {}).get("drop_detail") or "").strip()
     stage, typ = (r.get("stage") or "").strip(), (r.get("type") or "").strip()
     lots = _int((c or {}).get("lots_n")) if c else _int(r.get("lots"))
+    po = plat_on
     if drop == "homes_mostly_permitted" or stage == "Building homes":
         timely = {"result": "fail", "why": "already building" + (f": {det}" if drop == "homes_mostly_permitted" and det else " (not prioritized)")}
     elif typ.startswith("Builder land"):
@@ -641,7 +644,6 @@ def pl_lead(r, c, today=None, plat_on=None):
     elif c is None:
         timely = {"result": "unknown", "why": "not in today's prioritizer output"}
     else:
-        po = plat_on
         ta = GE.get("timely_activity") or {}
         sd = (r.get("plat_recorded_on") or "").strip()[:10]
         if ta.get("plat_date_from_sheet") and plat_on is not None and re.match(r"\d{4}-\d{2}-\d{2}$", sd):
@@ -672,7 +674,9 @@ def pl_lead(r, c, today=None, plat_on=None):
     g = {"timely": timely, "homebuilder": hb, "project": proj,
          "not_financed": {"result": "unknown", "why": "loan screen not run (it runs in the call window)"},
          "theirs": {"result": "pass", "why": "builder named on the county record (Keenan's sheet)"}}
-    return {"id": pl_id(r), "builder": r["builder"], "project": r.get("project", ""), "gates": g, "origin": "projects & land",
+    # F34 (Ryan, 2026-12-23: "go ahead and fix the timeline"): the gate writes the one timing every view reads
+    timing = F.financing_need(*F.need_step(c, today, po)) if c else None
+    return {"id": pl_id(r), "builder": r["builder"], "project": r.get("project", ""), "gates": g, "origin": "projects & land", "timing": timing,
             "site_code": (r.get("site_code") or "").strip(), "metro": r.get("metro", ""), "county": r.get("county", ""),
             "lots": lots, "stage": stage, "type": typ, "company_hint": "", "rank": "",
             "own_location": (r.get("address", ""), r.get("lat", ""), r.get("lon", "")),   # the row's own location (no site code needed)
@@ -788,7 +792,8 @@ def run(date, write=True):
         ctx["builder_evidence"] = BS.evidence(F.bkey(x.get("builder", "")), f_.get("builder_role", "")) if x.get("builder") else ""
         ctx["lots_researched"] = same and bool((f_.get("lots_checked_on") or "").strip())
         out, step = evaluate(x, ctx)
-        res.append({"id": x["id"], "builder": x.get("builder", ""), "project": x.get("project", ""), "step": step, "sig": sig(out),
+        timing = F.financing_need(r.get("date_label") or r.get("stage") or "", (r.get("date") or "")[:10]) if r else None   # F34
+        res.append({"id": x["id"], "builder": x.get("builder", ""), "project": x.get("project", ""), "step": step, "sig": sig(out), "timing": timing,
                     "evidence": {k: v[1] for k, v in out.items() if v[0] in ("held", "flag")},
                     "gates": {k: {"result": v[0], "why": v[1]} for k, v in out.items()}})
         diffs += diff(x, out, step, old_view(x, unlock_ids, RL))
