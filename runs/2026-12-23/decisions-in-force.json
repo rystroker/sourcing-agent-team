@@ -129,8 +129,8 @@
    "line": "The Rough is 40 builders per rep, rolling; Ryan changes it on the GTM tab. Open slots fill only from builders Ryan releases on the Allocation Pool; no gate is relaxed to fill them (D-102)"
   },
   {
-   "id": "D-NEW-onestep",
-   "line": "Approve alone launches the D-035 chain (web, loan, paid contact for anything missed, HubSpot company + contact + Lead with duplicate check and read-back, then the Allocation Pool); the Release button and its release doc are removed. Design: research/bpp-agent/design-one-step-approval.md; not built until the remaining design decisions are answered (D-NEW-onestep)"
+   "id": "D-107",
+   "line": "Approve alone launches the D-035 chain (web, loan, paid contact for anything missed, HubSpot company + contact + Lead with duplicate check and read-back, then the Allocation Pool); the Release button and its release doc are removed. Design: research/bpp-agent/design-one-step-approval.md; not built until the remaining design decisions are answered (D-107)"
   }
  ],
  "all": [
@@ -539,24 +539,24 @@
    "line": "The Data refresh commits its run files and the Master Leads and Market Data tables in one commit and pushes to main, each git command as its own call on the settings allow list (git add, commit, pull, push), so the cloud permission check's sensitive-data judgment no longer gates the push. Removed for now; to be added back later (open item OI-24). The pre-commit contact tokenizing stays. Supersedes the two-commit split in D-037 (D-106)"
   },
   {
-   "id": "D-NEW-onestep",
-   "line": "Approve alone launches the D-035 chain (web, loan, paid contact for anything missed, HubSpot company + contact + Lead with duplicate check and read-back, then the Allocation Pool); the Release button and its release doc are removed. Design: research/bpp-agent/design-one-step-approval.md; not built until the remaining design decisions are answered (D-NEW-onestep)"
+   "id": "D-107",
+   "line": "Approve alone launches the D-035 chain (web, loan, paid contact for anything missed, HubSpot company + contact + Lead with duplicate check and read-back, then the Allocation Pool); the Release button and its release doc are removed. Design: research/bpp-agent/design-one-step-approval.md; not built until the remaining design decisions are answered (D-107)"
   },
   {
-   "id": "D-NEW-companymatch",
-   "line": "Each candidate HubSpot company gets a match confidence (0-1) from its signals. The agent links automatically only when the confidence is above 0.85 AND an identity signal holds (a registry tie someone chose, or the same website domain or company officer), from day 1; every other case waits in 'needs your pick' with the top 3 candidates (score and facts) plus 'create new' for Ryan's one-tap choice. A weekly check of auto-links: any wrong one turns auto-linking off until fixed. Ron's Friday list keeps only merge candidates; agents never merge. Threshold rules intake.hubspot_gate.company_match.auto_link_min = 0.85 when built (D-NEW-companymatch)"
+   "id": "D-108",
+   "line": "Each candidate HubSpot company gets a match confidence (0-1) from its signals. The agent links automatically only when the confidence is above 0.85 AND an identity signal holds (a registry tie someone chose, or the same website domain or company officer), from day 1; every other case waits in 'needs your pick' with the top 3 candidates (score and facts) plus 'create new' for Ryan's one-tap choice. A weekly check of auto-links: any wrong one turns auto-linking off until fixed. Ron's Friday list keeps only merge candidates; agents never merge. Threshold rules intake.hubspot_gate.company_match.auto_link_min = 0.85 when built (D-108)"
   },
   {
-   "id": "D-NEW-dealonapprove",
-   "line": "Ryan's Approve also deals the lead to a rep's Rough: the builder's owning rep first, else the rep with more open slots; the rep is shown on the lead before the tap and Ryan can switch it. The processing run places it through the one door (rough.py / load_picks, run-queue lock) once the lead is in the Pool; with no open slot it waits in the Pool. Changes CLAUDE.md 'Allocation' (the tap is the allocation), D-102 (slots fill from approvals) and D-028 (the tap is Ryan's yes for the dealt rep's owner) (D-NEW-dealonapprove)"
+   "id": "D-109",
+   "line": "Ryan's Approve also deals the lead to a rep's Rough: the builder's owning rep first, else the rep with more open slots; the rep is shown on the lead before the tap and Ryan can switch it. The processing run places it through the one door (rough.py / load_picks, run-queue lock) once the lead is in the Pool; with no open slot it waits in the Pool. Changes CLAUDE.md 'Allocation' (the tap is the allocation), D-102 (slots fill from approvals) and D-028 (the tap is Ryan's yes for the dealt rep's owner) (D-109)"
   },
   {
-   "id": "D-NEW-rejectreason",
-   "line": "Reject replaces Hold on the Signal Radar, with an optional one-tap reason (too late, not a builder, wrong size, already financed, already ours, bad data) or skip; a rejected lead leaves the list until its filing changes (D-049 fingerprint); reasons are counted weekly against the gate that should have caught them (Job 2) (D-NEW-rejectreason)"
+   "id": "D-110",
+   "line": "Reject replaces Hold on the Signal Radar, with an optional one-tap reason (too late, not a builder, wrong size, already financed, already ours, bad data) or skip; a rejected lead leaves the list until its filing changes (D-049 fingerprint); reasons are counted weekly against the gate that should have caught them (Job 2) (D-110)"
   },
   {
-   "id": "D-NEW-job1targets",
-   "line": "Job 1 success: checks not run 0; passed-every-gate leads in the Pool 100% (baseline 2026-12-23: 38%, 9 of 24); hand fixes 0 per day (baseline 2026-12-22: 8). Each held for 5 consecutive weekdays by 2027-01-15. Scored daily by scripts/process_audit.py --score (rules fixes.job1_scores); every fix ships behind a fixes switch, one fix live per day, scores checked before the next; the Strategist's note leads with the scores; a weekly Friday note to Ryan (D-NEW-job1targets; trial, review 2027-01-15)"
+   "id": "D-111",
+   "line": "Job 1 success: checks not run 0; passed-every-gate leads in the Pool 100% (baseline 2026-12-23: 38%, 9 of 24); hand fixes 0 per day (baseline 2026-12-22: 8). Each held for 5 consecutive weekdays by 2027-01-15. Scored daily by scripts/process_audit.py --score (rules fixes.job1_scores); every fix ships behind a fixes switch, one fix live per day, scores checked before the next; the Strategist's note leads with the scores; a weekly Friday note to Ryan (D-111; trial, review 2027-01-15)"
   }
  ]
 }

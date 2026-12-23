@@ -49,7 +49,7 @@ ready ──Approve (triage doc)──► approved, idle            ready ──
 
 ## 3. HubSpot company match: a confidence score, the agent picks above 0.85 (Ryan's decision 2)
 
-Ryan, 2026-12-23 (decision 2 of 11; D-NEW-companymatch): "yes, the agent picks when the confidence level its above 85%.
+Ryan, 2026-12-23 (decision 2 of 11; D-108): "yes, the agent picks when the confidence level its above 85%.
 Otherwise it gives the sales manager the functionality to choose between the choices that it presents as the highest
 likely options."
 
@@ -111,7 +111,7 @@ builder, not only the 346 "actionable" ones (`pull_company_match.py`). A failed 
 
 | Decision | Today | Change | Needs Ryan's re-approval |
 |---|---|---|---|
-| D-029 / D-035 `leads.release_chain` | Approve then press Release; a possible duplicate waits for Ryan's link-or-new | Approve alone launches the chain | **approved 2026-12-23** (D-NEW-onestep) |
+| D-029 / D-035 `leads.release_chain` | Approve then press Release; a possible duplicate waits for Ryan's link-or-new | Approve alone launches the chain | **approved 2026-12-23** (D-107) |
 | D-096 `process.publishing` | a release fires the Data refresh | unchanged in substance ("a processing run fires the refresh"); wording only | no (wording) |
 | D-053 `intake.one_file` | "its Release creates its HubSpot Lead" | "its approval creates…" | no (wording) |
 | D-066 `operations.release_to_main` | release pushes to main | the same for the renamed routine, each git command alone (D-106) | no |
@@ -119,7 +119,7 @@ builder, not only the 346 "actionable" ones (`pull_company_match.py`). A failed 
 | D-070, D-097, D-098, D-099 paid lookups before approval | unchanged | — | no |
 | D-028 owner changes only on Ryan's yes | unchanged (Leads and companies are created owner blank) | — | no |
 | D-104 BPP accountable for every check | extends to "approved:queued" until Pool or a named reason | — | no (in scope) |
-| Company-match confidence, auto-link above 0.85 | not written | `intake.hubspot_gate.company_match.auto_link_min` 0.85; below it, Ryan picks from the top 3 | **approved 2026-12-23** (D-NEW-companymatch) |
+| Company-match confidence, auto-link above 0.85 | not written | `intake.hubspot_gate.company_match.auto_link_min` 0.85; below it, Ryan picks from the top 3 | **approved 2026-12-23** (D-108) |
 | Undo after records exist | not defined | not built; on the Later list (decision 3) | answered: "not now" |
 
 ## 4. Guardrails kept
@@ -369,22 +369,22 @@ to a query.
 
 | # | Decision | Changes |
 |---|---|---|
-| 1 | Approve alone launches the chain; the Release button goes (D-029 / D-035 re-worded). **Ryan, 2026-12-23: "yes, approve alone launches the chain"** (D-NEW-onestep) | §1, §2 |
-| 2 | Company match by confidence: the agent links above 0.85, else Ryan picks from the top 3. **Ryan, 2026-12-23: "yes, the agent picks when the confidence level its above 85%..."** (D-NEW-companymatch) | §3 |
+| 1 | Approve alone launches the chain; the Release button goes (D-029 / D-035 re-worded). **Ryan, 2026-12-23: "yes, approve alone launches the chain"** (D-107) | §1, §2 |
+| 2 | Company match by confidence: the agent links above 0.85, else Ryan picks from the top 3. **Ryan, 2026-12-23: "yes, the agent picks when the confidence level its above 85%..."** (D-108) | §3 |
 | 3 | Undo after HubSpot records exist. **Ryan, 2026-12-23: "Decision 3 is a complicated decision - I don't need this functionality right now"**: no undo after pickup; on the Later list | §9 |
 | 4 | SLA approval → Pool. **Ryan, 2026-12-23: "b"**: the target stays the next refresh; the alert fires at 24 hours, not 2 | §10, §5 |
 | 5 | Cutover. **Ryan, 2026-12-23: "b"**: switch right away once built and rehearsed on a worktree; no shadow run | §11 |
 | 6 | Pool supply alert. **Ryan, 2026-12-23: "b for now"**: no alert; count kept in the Job 1 report; on the Later list | §13 |
 | 7 | Auto-approve: **not now, on the Later list** (Ryan: "approve all", sheet 7-12) | §14 |
 | 8 | **The 4 facts on the existing Ready list, best first; no digest or push** ("approve all") | §16, §17 |
-| 9 | **Approve = deal to a rep: owning rep first, else the rep with more open slots; shown before the tap; Ryan can switch** ("approve all"; D-NEW-dealonapprove) | §18 |
-| 10 | **Reject replaces Hold, reason optional** ("approve all"; D-NEW-rejectreason) | §19 |
+| 9 | **Approve = deal to a rep: owning rep first, else the rep with more open slots; shown before the tap; Ryan can switch** ("approve all"; D-109) | §18 |
+| 10 | **Reject replaces Hold, reason optional** ("approve all"; D-110) | §19 |
 | 11 | Approval scorecard: **report only, no alert** ("approve all") | §20 |
 
 Wording only, no re-approval: D-096, D-053's "Release" word, D-066 (routine renamed). In scope already: §7 one writer,
 §8 idempotency key, §12 order, §15 days-to-sheet (audit and reporting).
 
-| 12 | Company-match auto-link **only above 0.85 AND with an identity match**, from day 1; else Ryan's pick from the top 3; weekly wrong-link check ("approve all"; D-NEW-companymatch) | §3 |
+| 12 | Company-match auto-link **only above 0.85 AND with an identity match**, from day 1; else Ryan's pick from the top 3; weekly wrong-link check ("approve all"; D-108) | §3 |
 
 **All 12 decided (2026-12-23).** Ryan approved the fix plan the same day ("approve all", including the GO).
 
