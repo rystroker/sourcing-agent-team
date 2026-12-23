@@ -2683,3 +2683,7 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 - Decision 4, alert when an approved lead is not in the Pool (A 2 hours / B 24 hours): "b". Became: alert at 24 hours.
 - Decision 5, cutover (A after a clean 2-day shadow run / B switch right away): "b". Became: no shadow run; switch once built and rehearsed on a worktree (D-091 rule 6), watched by the 24-hour alert and the Job 1 scores.
 - Decision 6, Pool supply alert when ready leads < open Rough slots (today 15 vs 43): "b for now". Became: no alert; on the design's Later list.
+
+## 2026-12-23 · The owning agent works decisions through, then brings suggestions
+- Ryan, on being asked decision 7 of 12 one at a time: "Shoulnd't the Builder Priortization and Process agent be the one to run w these? coordinating w the GTM Strategist, the Data and Systems engineer and then giving me the suggestions?"
+- Became: the BPP agent thread runs the remaining decisions (7–12, and the fix plan) through the GTM Strategist, data engineer and systems engineer, decides what rules in force already cover, and sends one recommendation sheet; the trunk puts it to Ryan as "approve all / change any". Standing rule: the owning agent brings worked recommendations, not a list of questions.
