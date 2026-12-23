@@ -1,0 +1,118 @@
+#!/usr/bin/env python3 -I
+"""Load watch: every time Keenan uploads new leads, the whole machine starts (Ryan, 2026-12-23: "any time Keenan uploads
+new leads, thats the beginning of the entire process. The Builder Priortization and Processing Agent needs to determine
+a way such that any time that happens, so begins our entire machine"; D-094 "any load starts the full chain at once,
+any day").
+
+A load = the records market_data.py added to the Market Data table on one date (data/market-data/changes.csv rows
+"(record added)"). A load is DONE when every record in it has a gate row or a labeled stop (the lead trace,
+scripts/process_audit.py, one definition). Anything else is PENDING, and the first run that sees it starts the chain.
+
+    python3 -I scripts/load_watch.py --date 2026-12-23          report; exit 2 when a load is pending, else 0
+    python3 -I scripts/load_watch.py --date 2026-12-23 --json   the same as JSON (for runbooks and the health check)
+    python3 -I scripts/load_watch.py --test
+
+Who calls it (research/bpp-agent/design-load-trigger.md):
+  1 Keenan's session, right after market_data.py adds records: it fires the Data refresh in load mode (fire_trigger).
+  2 Every scheduled run (morning run, each Data refresh, each health check) runs it first: a pending load = run the
+    load chain now. This catches a load whose session did not fire the refresh.
+  3 The health check alerts when a load is still pending 2 hours after it landed.
+Read-only: it writes nothing. Stdlib only."""
+import argparse, collections, csv, datetime as dt, json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+CHANGES = os.path.join(ROOT, "data", "market-data", "changes.csv")
+DONE_STATES = None   # every state of the trace except these two counts as reached (a gate row or a labeled stop)
+NOT_REACHED = ("never_gated", "no_row")
+LOOKBACK_DAYS = 14   # older loads are history; process_audit's daily score still counts every never-gated record
+ALERT_HOURS = 2
+
+
+def loads(changes=CHANGES):
+    """{load date: {"records": set(market_id), "landed_at": first recorded_at}} from the added-record rows."""
+    out = collections.OrderedDict()
+    if not os.path.exists(changes):
+        return out
+    for r in csv.DictReader(open(changes, encoding="utf-8")):
+        if r.get("field") != "(record added)":
+            continue
+        L = out.setdefault(r["date"], {"records": set(), "landed_at": r.get("recorded_at", "")})
+        L["records"].add(r["market_id"])
+        if r.get("recorded_at", "") and r["recorded_at"] < (L["landed_at"] or "9"):
+            L["landed_at"] = r["recorded_at"]
+    return out
+
+
+def status(date, trace_rows=None, changes=CHANGES, now=None):
+    """[{load, landed_at, records, reached, pending: [market_id...], overdue}] for loads in the lookback window."""
+    if trace_rows is None:
+        import process_audit as PA
+        trace_rows, _ = PA.trace(PA.load(date))
+    state = {r.get("market_id"): r.get("state") for r in trace_rows if r.get("market_id")}
+    now = now or dt.datetime.now(dt.timezone.utc)
+    d0 = dt.date.fromisoformat(date) - dt.timedelta(days=LOOKBACK_DAYS)
+    out = []
+    for day, L in loads(changes).items():
+        if day < d0.isoformat() or day > date:
+            continue
+        pend = sorted(i for i in L["records"] if state.get(i, "no_row") in NOT_REACHED)
+        try:
+            age_h = (now - dt.datetime.fromisoformat(L["landed_at"].replace("Z", "+00:00"))).total_seconds() / 3600
+        except ValueError:
+            age_h = None
+        out.append({"load": day, "landed_at": L["landed_at"], "records": len(L["records"]), "reached": len(L["records"]) - len(pend),
+                    "pending": pend, "overdue": bool(pend) and age_h is not None and age_h > ALERT_HOURS})
+    return out
+
+
+def self_test():
+    import tempfile
+    ok = True
+    def t(name, cond):
+        nonlocal ok
+        ok &= bool(cond)
+        print(("PASS " if cond else "FAIL ") + name)
+    p = os.path.join(tempfile.mkdtemp(), "changes.csv")
+    with open(p, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["recorded_at", "date", "market_id", "field", "old", "new", "by", "cause"])
+        w.writerow(["2026-12-20T10:00:00Z", "2026-12-20", "a", "(record added)", "", "", "market_data.py", ""])
+        w.writerow(["2026-12-23T15:00:00Z", "2026-12-23", "b", "(record added)", "", "", "market_data.py", ""])
+        w.writerow(["2026-12-23T15:00:00Z", "2026-12-23", "c", "(record added)", "", "", "market_data.py", ""])
+        w.writerow(["2026-12-23T16:00:00Z", "2026-12-23", "a", "lots", "1", "2", "market_data.py", ""])
+    tr = [{"market_id": "a", "state": "gated:held"}, {"market_id": "b", "state": "dropped"}, {"market_id": "c", "state": "no_row"}]
+    now = dt.datetime(2026, 12, 23, 18, 0, tzinfo=dt.timezone.utc)
+    S = {s["load"]: s for s in status("2026-12-23", tr, p, now)}
+    t("a field change is not a load", S["2026-12-23"]["records"] == 2)
+    t("gated and labeled drop count as reached", S["2026-12-20"]["pending"] == [] and S["2026-12-23"]["reached"] == 1)
+    t("a record with no row is pending", S["2026-12-23"]["pending"] == ["c"])
+    t("pending over 2 hours is overdue", S["2026-12-23"]["overdue"] and not S["2026-12-20"]["overdue"])
+    t("a load after the run date is not read", status("2026-12-21", tr, p, now)[0]["load"] == "2026-12-20" and len(status("2026-12-21", tr, p, now)) == 1)
+    return ok
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    if a.test:
+        sys.exit(0 if self_test() else 1)
+    S = status(a.date)
+    pend = [s for s in S if s["pending"]]
+    if a.json:
+        print(json.dumps({"date": a.date, "loads": [dict(s, pending=len(s["pending"]), pending_ids=s["pending"][:50]) for s in S],
+                          "pending_loads": len(pend), "overdue": any(s["overdue"] for s in S)}, indent=1))
+    else:
+        for s in S:
+            mark = "PENDING" + (" (OVERDUE, > 2 h)" if s["overdue"] else "") if s["pending"] else "done"
+            print(f"load {s['load']} (landed {s['landed_at'] or 'n/r'}): {s['reached']} of {s['records']} reached the gates · {mark}")
+        print(("START THE LOAD CHAIN: " + ", ".join(s["load"] for s in pend) +
+               " (research/bpp-agent/design-load-trigger.md)") if pend else "no load pending")
+    sys.exit(2 if pend else 0)
+
+
+if __name__ == "__main__":
+    main()

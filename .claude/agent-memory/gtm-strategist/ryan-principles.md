@@ -2709,3 +2709,7 @@ Became: D-104. The agent keeps its id; it is renamed and made accountable for ch
 ## 2026-12-23 · Master Leads foundation first
 - Ryan: "why not first build the Master Leads table?" Asked A (all of it first) / B (keep the order) / C (foundation first: columns, one writer per column, change log, loan-check table, daily metrics, no page change; fixes then write into it; pages switch last). Ryan: "C but start right now".
 - Became: fix-plan order 1 scores ✅ → 2 unrun checks → 3 Master Leads foundation → 4 gate every project → 5 company lookup → 6 one timing → 7 one record → 8 Master Leads pages and history → 9 one-tap approval → 10–12. The foundation is built now, behind rules fixes.master_leads_foundation (off until its go-live day).
+
+## 2026-12-23 · A Keenan upload starts the whole machine
+- Ryan (asked whether there is a standard process for adding leads with the Master Leads table): "any time Keenan uploads new leads, thats the beginning of the entire process. The Builder Priortization and Processing Agent needs to determine a way such that any time that happens, so begins our entire machine".
+- Became: D-094 (load trigger) assigned to the BPP agent and moved up. Design `research/bpp-agent/design-load-trigger.md`: a load detector (`scripts/load_watch.py`, built, read-only), three starts (Keenan's session fires the Data refresh in load mode; every scheduled run checks first; a weekend watch), a 2-hour alarm, and fix 1 so any tab reaches the gates. Ships behind `fixes.load_trigger`, one step live per weekday.
