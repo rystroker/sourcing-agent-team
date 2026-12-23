@@ -27,7 +27,7 @@ ready ──Approve (triage doc)──► approved, idle            ready ──
 | process-spec state | Change |
 |---|---|
 | `ready` | unchanged (Ryan's pace) |
-| *(new)* `approved:queued` | replaces today's unnamed "approved, not released" wait. Owner: BPP agent (D-104). Limit: picked up within 2 hours on weekdays (the next Data refresh), else by the next morning run. Alert: past 2 refreshes |
+| *(new)* `approved:queued` | replaces today's unnamed "approved, not released" wait. Owner: BPP agent (D-104). Target: picked up by the next Data refresh (2 hours on weekdays), else by the next morning run. Alert: 24 hours after approval (Ryan, 2026-12-23 (decision 4, "b"): alert at 24 hours) |
 | *(removed)* release | the Release button, the `loan_requests` doc of kind `release` and Ryan's second press go away |
 | `needs_hubspot` | split by reason, each with an owner, a deadline and an alert (§5) |
 | `needs_contact` after approval | should not happen: the paid lookup already runs before approval (D-070, D-097, D-098). A case that slips through (e.g. Keystone) is owned by the BPP agent, which reads the contacts on the linked HubSpot company first |
@@ -136,7 +136,7 @@ builder, not only the 346 "actionable" ones (`pull_company_match.py`). A failed 
 
 | State | Owner | Maximum time | Alert when exceeded |
 |---|---|---|---|
-| `approved:queued` | BPP agent | 2 hours on weekdays; next morning run otherwise | health check line; the Strategist's note; push to Ryan after 24 h (as the D-091 ladder does) |
+| `approved:queued` | BPP agent | target: the next refresh (2 hours on weekdays), else the next morning run | at 24 hours: health check line, the Strategist's note and a push to Ryan (decision 4, "b") |
 | `processing` (run died) | BPP agent | 60 minutes (run-queue lock limit) | run-queue `--health` (exists) |
 | `needs_hubspot:write_refused` (Ron item 17, permission) | Ron | his next Friday list | Monday health line if still open |
 | `needs_hubspot:readback_mismatch` | BPP agent, then Ron | next processing run; then the Friday list | as above |
@@ -145,7 +145,7 @@ builder, not only the 346 "actionable" ones (`pull_company_match.py`). A failed 
 | `gated:held` after a re-check | terminal, with its reason | — | — |
 
 Job 1 scores (`scripts/process_audit.py`) then read:
-- **Approved → Pool:** approved leads in the Pool ÷ approved leads past their maximum time. Target: 100% within limits.
+- **Approved → Pool:** approved leads reaching the Pool by the next refresh (target), and approved leads still out of the Pool after 24 hours with no named reason (alert; target 0).
 - **Checks not run:** unchanged.
 - **Hand fixes:** a Release press no longer exists to count. Any hand create or hand ledger record still counts.
 
@@ -210,18 +210,23 @@ Ryan, 2026-12-23 (decision 3): "Decision 3 is a complicated decision - I don't n
 **Test:** two replayed triage exports. Undo before pickup: the run plans 0 writes. Undo pressed after pickup: the
 built page shows the button disabled, and the run's plan is unchanged.
 
-## 10. SLA: approval → Pool within one Data refresh cycle (systems engineer)
+## 10. SLA: approval → Pool, alert at 24 hours (systems engineer; Ryan's decision 4)
 
-- **Limit:** 2 hours on weekdays (refreshes every 2 hours from 7:37 AM to 5:37 PM ET). An approval after 5:37 PM or on a
-  weekend: by the next morning run, or the Sunday prep refresh.
+Ryan, 2026-12-23 (decision 4, A 2 hours / B 24 hours): "b".
+
+- **Target:** an approved lead reaches the Pool by the next Data refresh: 2 hours on weekdays (refreshes every 2 hours
+  from 7:37 AM to 5:37 PM ET). An approval after 5:37 PM or on a weekend: by the next morning run or the Sunday prep refresh.
 - **Measured** by `scripts/process_audit.py`: approval time (`triage.at`) to the first funnel `placed: Allocation` event.
-- **Alert:** an approved lead past its limit and not in the Pool, with no named reason, goes in the health check and the
-  Strategist's note. After 24 hours it is a push to Ryan (D-091 ladder).
-- **Job 1 score:** approved → Pool inside the limit, % (target 100%). Leads waiting with a named reason and owner (§5)
-  are counted apart from misses.
+- **Alert at 24 hours:** an approved lead still not in the Pool 24 hours after approval, with no named reason and owner
+  (§5), goes to the health check, the Strategist's note and a push to Ryan. Missing the 2-hour target alone is only
+  reported in the daily score, not alerted.
+- **Job 1 score:**
+  - share of approvals in the Pool by the next refresh (target 100%);
+  - count of approvals out of the Pool past 24 hours with no named reason (target 0).
+  - Leads waiting with a named reason and owner are counted apart.
 
-**Test:** on the trace script, replay 12-17 to 12-22 approvals. The 9 approved leads short of the Pool all show as overdue
-with their reason; a lead with a reason and owner shows as waiting, not as a miss.
+**Test:** replay 12-17 to 12-22 approvals through the trace script. The 9 approved leads short of the Pool show as past
+24 hours (alert) with their reasons. A lead approved 3 hours ago is a missed target in the score but raises no alert.
 
 ## 11. Shadow run, 2–3 days, then cut over (systems engineer)
 
@@ -370,7 +375,7 @@ to a query.
 | 1 | Approve alone launches the chain; the Release button goes (D-029 / D-035 re-worded). **Ryan, 2026-12-23: "yes, approve alone launches the chain"** (D-NEW-onestep) | §1, §2 |
 | 2 | Company match by confidence: the agent links above 0.85, else Ryan picks from the top 3. **Ryan, 2026-12-23: "yes, the agent picks when the confidence level its above 85%..."** (D-NEW-companymatch) | §3 |
 | 3 | Undo after HubSpot records exist. **Ryan, 2026-12-23: "Decision 3 is a complicated decision - I don't need this functionality right now"**: no undo after pickup; on the Later list | §9 |
-| 4 | SLA: approval → Pool within one refresh cycle (2 h), alert when missed | §10 |
+| 4 | SLA approval → Pool. **Ryan, 2026-12-23: "b"**: the target stays the next refresh; the alert fires at 24 hours, not 2 | §10, §5 |
 | 5 | Cutover only after a clean 2-day shadow run | §11 |
 | 6 | Pool supply alert when the Pool is smaller than the open Rough slots | §13 |
 | 7 | Auto-approve rule written, off by default, with its follow-up plan (turned on later only by Ryan) | §14 |
