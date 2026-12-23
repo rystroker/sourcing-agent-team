@@ -44,7 +44,7 @@ ready ──Approve (triage doc)──► approved, idle            ready ──
 | Idempotency | Already built for the release and kept: an intent row in `data/hubspot-writes.csv` before every write, pushed first; a live duplicate search before every create; `signal_id` unique per Lead; read-back after every write; resume of a dead run's intents by a duplicate search first ("never write twice", release.md step 4.4). A second run on the same queue plans zero new writes. `load_approved --merge` is idempotent |
 | Approval mid-run | The run snapshots `triage` at start (`radar-triage.json` `pulled`). An Approve after that waits for the next run; the debounce fires it 15 minutes later |
 | Undo before pickup | The doc's decision is cleared and the lead returns to `ready`. Nothing was written |
-| Undo after HubSpot records exist | Records are never deleted or merged (ground rule 2). The lead leaves the Pool and returns to `ready`, shown as "HubSpot records kept: approve again to reuse them". A later Approve links them (duplicate check finds them) instead of creating new ones |
+| Undo after pickup | None (Ryan, decision 3: "I don't need this functionality right now"). A mistaken lead is handled by Reject or Bad lead later; records are never deleted |
 | Undo after a rep has it | The button is disabled: the Rough is changed only through `rough_remove.py` (app-threads "no hand edits") |
 
 ## 3. HubSpot company match: a confidence score, the agent picks above 0.85 (Ryan's decision 2)
@@ -120,7 +120,7 @@ builder, not only the 346 "actionable" ones (`pull_company_match.py`). A failed 
 | D-028 owner changes only on Ryan's yes | unchanged (Leads and companies are created owner blank) | — | no |
 | D-104 BPP accountable for every check | extends to "approved:queued" until Pool or a named reason | — | no (in scope) |
 | Company-match confidence, auto-link above 0.85 | not written | `intake.hubspot_gate.company_match.auto_link_min` 0.85; below it, Ryan picks from the top 3 | **approved 2026-12-23** (D-NEW-companymatch) |
-| Undo after records exist (records kept, lead back to ready) | not defined | new | **yes** |
+| Undo after records exist | not defined | not built; on the Later list (decision 3) | answered: "not now" |
 
 ## 4. Guardrails kept
 
@@ -196,17 +196,19 @@ and that state equals `gates.json` step (zero disagreements). Grep shows no othe
 **Test:** run the processing plan twice on the same queue: the second plan has 0 creates. Plant an intent left by a dead
 run: the resume path finds the record and marks it linked.
 
-## 9. Undo semantics (systems engineer)
+## 9. Undo semantics (systems engineer; Ryan's decision 3)
+
+Ryan, 2026-12-23 (decision 3): "Decision 3 is a complicated decision - I don't need this functionality right now".
 
 | When Ryan presses undo | Result |
 |---|---|
-| before pickup (inside the 15-minute debounce, or before the next run) | the decision is cancelled; nothing was written; lead back to `ready` |
-| after HubSpot records exist | the lead leaves the Pool, back to `ready` marked "HubSpot records kept". Records are never deleted or merged (ground rule 2). A later Approve links them |
-| after the lead is on a rep's Rough (see section 18) | undo is disabled; the rep's Bad lead button or `rough_remove.py` is the path |
+| before pickup (inside the 15-minute window) | the decision is cancelled; nothing was written; lead back to `ready` |
+| after pickup (the processing run has started or HubSpot records exist) | **no undo.** The button reads "Approved ✓ (processing)" and cannot be pressed. A mistaken lead is handled later by Reject (§19) or the rep's Bad lead button (D-085). HubSpot records are never deleted (ground rule 2) |
 
-**Test:** three replayed triage exports (undo before pickup, after creates, after Rough). The first plans 0 writes. The
-second shows the lead back to `ready` with its HubSpot ids kept and no delete op in the plan. The third shows the button
-disabled in the built page.
+"Undo after records exist" is on the Later list below.
+
+**Test:** two replayed triage exports. Undo before pickup: the run plans 0 writes. Undo pressed after pickup: the
+built page shows the button disabled, and the run's plan is unchanged.
 
 ## 10. SLA: approval → Pool within one Data refresh cycle (systems engineer)
 
@@ -367,7 +369,7 @@ to a query.
 |---|---|---|
 | 1 | Approve alone launches the chain; the Release button goes (D-029 / D-035 re-worded). **Ryan, 2026-12-23: "yes, approve alone launches the chain"** (D-NEW-onestep) | §1, §2 |
 | 2 | Company match by confidence: the agent links above 0.85, else Ryan picks from the top 3. **Ryan, 2026-12-23: "yes, the agent picks when the confidence level its above 85%..."** (D-NEW-companymatch) | §3 |
-| 3 | Undo after HubSpot records exist: records kept, lead back to ready, re-approval reuses them | §9 |
+| 3 | Undo after HubSpot records exist. **Ryan, 2026-12-23: "Decision 3 is a complicated decision - I don't need this functionality right now"**: no undo after pickup; on the Later list | §9 |
 | 4 | SLA: approval → Pool within one refresh cycle (2 h), alert when missed | §10 |
 | 5 | Cutover only after a clean 2-day shadow run | §11 |
 | 6 | Pool supply alert when the Pool is smaller than the open Rough slots | §13 |
@@ -379,3 +381,10 @@ to a query.
 
 Wording only, no re-approval: D-096, D-053's "Release" word, D-066 (routine renamed). In scope already: §7 one writer,
 §8 idempotency key, §12 order, §15 days-to-sheet (audit and reporting).
+
+## Later (not in this build)
+
+| Item | Why later |
+|---|---|
+| Undo after HubSpot records exist (records kept, lead back to ready, re-approval reuses them) | Ryan, 2026-12-23: "Decision 3 is a complicated decision - I don't need this functionality right now" |
+| Auto-approve turned on (§14) | written off by default; only with Ryan's yes after its follow-up plan |
