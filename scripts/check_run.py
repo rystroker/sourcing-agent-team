@@ -738,6 +738,23 @@ def check_coverage(run, root):
     return ([f"coverage: {why}: run scripts/coverage.py --date {d}"] if why else []) + CV.findings(d, root, run)
 
 
+SHEET_HOME = {"root": None}   # None = the repo; the self-test points it at a plant
+
+
+def check_sheet_snapshot(run, root):
+    """Every row of the stored workbook copy's consolidated tab is in the day's snapshot data/sheet-<d>/consolidated.csv
+    (the only file the gate engine reads; by project + builder, the snapshot's own key). 2026-12-23: the snapshot was built
+    before Keenan's 32 Jacksonville rows were copied in, so 0 of 33 reached the gates. Clears by
+    load_watch.py --rebuild-sheet (data-refresh.md step 2, the snapshot check)."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import load_watch as LW
+    d = os.path.basename(run.rstrip("/"))
+    G = LW.sheet_gap(d, SHEET_HOME["root"] or ROOT)
+    return [f"sheet snapshot: {len(G)} row(s) of the workbook copy are not in data/sheet-{d}/consolidated.csv, so they never reach "
+            f"the gates (e.g. {'; '.join((x['builder'] or '?') + ' · ' + x['project'] + ' (' + x['source_tab'] + ')' for x in G[:3])}): "
+            f"run python3 -I scripts/load_watch.py --date {d} --rebuild-sheet"] if G else []
+
+
 PROCESSING_FORCE = {"on": None}   # self-test only: run the check whatever the switch says
 
 
@@ -1560,6 +1577,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("ledger_table", "Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger", check_ledger_table),
           ("views_agree", "Ledger views: every view's totals equal the Project Ledger's (D-067)", check_views_agree),
           ("coverage", "Coverage: every lead that passes the free gates has every check run, or a named reason (D-091)", check_coverage),
+          ("sheet_snapshot", "Sheet snapshot: every row of Keenan's workbook copy is in the day's snapshot the gates read", check_sheet_snapshot),
           ("processing", "Processing: the agent worked today's check list and named why and who for every check still not run (D-104)", check_processing)]
 
 
@@ -1983,7 +2001,13 @@ def self_test():
                                                               "lead_status": {"held": 0, "waiting": 0, "ready": 0, "needs": 0, "pool": 0,
                                                                               "with a rep now": 2, "with a rep before": 0},
                                                               "as_of": os.path.basename(tmp) + "T10:00:00Z"}, tmp)
+    _sh = os.path.join(os.path.dirname(tmp), "sheet-home"); _shd = os.path.basename(tmp)   # plant: a snapshot built before a workbook row
+    os.makedirs(os.path.join(_sh, "data", "sheet-" + _shd), exist_ok=True); os.makedirs(os.path.join(_sh, "data", "workbook", _shd), exist_ok=True)
+    open(os.path.join(_sh, "data", "sheet-" + _shd, "consolidated.csv"), "w").write("source_tab,project,builder\nHouston,Oak,Acme\n")
+    open(os.path.join(_sh, "data", "workbook", _shd, "consolidated-projects-list.csv"), "w").write("source_tab,project,builder\nHouston,Oak,Acme\nJacksonville,Planted Pine,Planted Builder\n")
+    SHEET_HOME["root"] = _sh
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    SHEET_HOME["root"] = None
     if not any(x.startswith("Lead gates (Lead gates page): stale") for x in after.get("views_agree", [])):
         print("FAIL views_agree: a Lead gates page built from an older ledger state was not caught (D-074)"); return 1
     print("  Lead-status pages: a Lead gates page built from an older ledger state was caught")

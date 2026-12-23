@@ -72,6 +72,7 @@
   "health_time": "bad data: the age shown is not the oldest pull",
   "pii_tracked": "contact leak: a tracked file holds a phone or email",
   "build": "overwrite: the published apps do not match a fresh build",
-  "ack_ryan": "overwrite: a past-due build without Ryan's words"
+  "ack_ryan": "overwrite: a past-due build without Ryan's words",
+  "sheet_snapshot": "bad data: the sheet snapshot the gates read lacks rows of Keenan's workbook copy"
  }
 }

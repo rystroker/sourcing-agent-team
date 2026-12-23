@@ -77,7 +77,7 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
    written: run `python3 -I scripts/market_data.py --date <today>`, `python3 -I scripts/market_data.py --emit-sheet --force --date <today>`,
    `python3 -I scripts/lead_triage.py --snap <today> --date <today>` and `python3 -I scripts/prioritize.py --date <today>`
    (candidates only; the Call List is not rebuilt, rep screens change once a day, D-062), then go on with this step as
-   written (leads, gates, Processing, funnel). Put its `LOAD DUE` line in the final line. Whatever the switch, run
+   written (leads, gates, Processing, funnel). Put its `LOAD DUE` line in the final line. **Snapshot check, whatever the switch** (trunk, 2026-12-23: Keenan's 33 sat outside the gates because the day's snapshot was built before his rows were copied in): run `python3 -I scripts/load_watch.py --date <today> --sheet-gap`; exit 2 = the snapshot the gates read lacks rows of the stored workbook copy: run `python3 -I scripts/load_watch.py --date <today> --rebuild-sheet` (must end "every workbook row is in the snapshot"), then `lead_triage.py --snap <today> --date <today>` and `prioritize.py --date <today>` (candidates only, D-062) before going on. Put its `SHEET GAP` line in the final line; `check_run` "sheet_snapshot" stops the refresh while a gap remains. Whatever the switch, run
    `python3 -I scripts/load_watch.py --date <today> --write` after `funnel.py --sync` (the Step 0 tab reads
    `runs/<today>/load-watch.json`) and commit it with the run.
    Then `python3 -I scripts/leads.py --date <today>` first (2026-12-21: without it the gate run reads the morning's leads.json, so a
