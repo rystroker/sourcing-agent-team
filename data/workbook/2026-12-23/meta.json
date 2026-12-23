@@ -36,7 +36,7 @@
   },
   "consolidated projects list": {
    "file": "consolidated-projects-list.csv",
-   "rows": 720,
+   "rows": 721,
    "columns": 111,
    "dropped_columns": [
     "site_outline_geojson"
@@ -49,5 +49,11 @@
   "rows": 32,
   "source_sheet": "Claude Sheet EGgsmhA5tc5wXYF8KMTTNe (Jacksonville research, rev 18)",
   "left_out": "40 rows the research marked skip (national, large, not a builder, not residential)"
+ },
+ "added_by_keenan_2": {
+  "on": "2026-12-23",
+  "tab": "consolidated projects list",
+  "rows": 1,
+  "what": "Ponder new phase (Garman, 12 lots bought 2026-11-24, Elementix lot deeds); held leads AJ186 reason corrected"
  }
 }
