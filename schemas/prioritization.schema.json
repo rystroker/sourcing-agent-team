@@ -2181,6 +2181,9 @@
       "requires"
      ],
      "properties": {
+      "company_match": {"type": "object", "additionalProperties": false, "required": ["auto_link_min", "require_identity"],
+       "properties": {"auto_link_min": {"type": "number", "minimum": 0, "maximum": 1}, "require_identity": {"type": "boolean"},
+        "top_shown": {"type": "integer", "minimum": 1, "maximum": 5}}},
       "on": {
        "type": "boolean"
       },

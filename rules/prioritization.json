@@ -898,7 +898,12 @@
     "company",
     "contact",
     "lead"
-   ]
+   ],
+   "company_match": {
+    "auto_link_min": 0.85,
+    "require_identity": true,
+    "top_shown": 3
+   }
   },
   "web_presence": {
    "gate_from": "2026-11-01",
