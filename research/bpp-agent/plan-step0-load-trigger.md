@@ -38,7 +38,7 @@ Design Agent, the GTM Strategist and run this to full completion and publishm, w
 |---|---|---|
 | Systems Engineer | chunk 2 not needed for uploads: the 12-23 cause is the morning sheet folder, written before the upload; rewrite it (`market_data.py --emit-sheet --force`) and the existing gates read any new tab. Cap re-fires. Weekend: run the Data refresh 7 days, not a new task. Keenan's session likely can't fire another account's task | load mode = emit --force + lead_triage + prioritize; `load_watch.py --due` (due only when the upload landed after the folder); `market_data.py` prints a LOAD line; fix 1 kept as its own fix, computed from the run's own rows (no flapping); weekend cron = trunk |
 | User Experience Lead | tab "0 · Add Leads", band "New Uploads"; "upload" throughout; Keenan's headers; counts add up to Added; "Fix in your workbook"; alarm chip; Keenan can't open Ryan's private app | all taken; Keenan's access = trunk question |
-| GTM Strategist | publish today; switches on automatically after each scores check, one per weekday: Processing 12-24, fix 1 live 12-25, upload trigger 12-28; condition 3 waived, condition 2 kept; rehearsal must show rep files unchanged | schedule adopted; D-NEW-step0 |
+| GTM Strategist | publish today; switches on automatically after each scores check, one per weekday: Processing 12-24, fix 1 live 12-25, upload trigger 12-28; condition 3 waived, condition 2 kept; rehearsal must show rep files unchanged | schedule adopted; D-116 |
 
 ## Rehearsal (worktree of 12-23)
 
