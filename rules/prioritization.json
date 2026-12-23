@@ -227,6 +227,7 @@
   "state_by_metro": {
    "Dallas": "TX",
    "Tampa": "FL",
+   "Jacksonville": "FL",
    "Houston": "TX",
    "Austin": "TX",
    "Charlotte": "NC",
@@ -1258,6 +1259,10 @@
    "Person": "Raleigh",
    "Hernando": "Tampa",
    "Hillsborough": "Tampa",
+   "Duval": "Jacksonville",
+   "St. Johns": "Jacksonville",
+   "Nassau": "Jacksonville",
+   "Clay": "Jacksonville",
    "Mecklenburg": "Charlotte",
    "Cabarrus": "Charlotte",
    "Union": "Charlotte",
