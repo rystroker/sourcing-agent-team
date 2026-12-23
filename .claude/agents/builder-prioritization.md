@@ -60,6 +60,11 @@ for that exact list, and any row you left with no reason or owner.
    - **HubSpot read-back:** read-only; `scripts/load_approved.py --date <today> --merge`, which reads company, contact and Lead back.
    - **contact lookup (paid Elementix):** only rows in `runs/<today>/unlock-queue.csv` (every other gate passed; D-070,
      D-093, D-097 to D-099); every unlock is ledgered by `scripts/tool_guard.py`.
+   - **held search (Elementix) / held search (web)** (Ryan, 2026-12-23: "run every Elementix and web search first"): a held
+     lead whose issue calls for an Elementix or web search (`scripts/held_groups.py` DATA) that has not run on it.
+     `python3 -I scripts/held_research_queue.py --date <today>` writes the batches; work each read only per
+     `reference/held-research-brief.md` (no contact tool, no paid unlock); `python3 -I scripts/held_research_merge.py --date <today>`
+     records them. A search that finds nothing is run ("searched, not found"); the held view then shows only who can fill it.
    - **Waiting on data (the daily research queue, from the Lead Research thread, 2026-12-22):** every lead whose step in
      `runs/<today>/gates.json` is "waiting on ..." for want of a fact (builder role, lot count, parcel owner), and every row
      of `python3 -I scripts/verify_queue.py --date <today> --area-todo` (the map-area read, below). Record with

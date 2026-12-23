@@ -113,6 +113,46 @@ PATTERNS += [
     ("not_financed", r"loan screen not run", "Loan screen not run yet", "The next morning loan screen", "none"),
 ]
 OTHER = ("Other", "Read the reasons in the group", "research")
+# Ryan, 2026-12-23: "run every Elementix and web search first" and "why would you tell me a potential resolve is an Elementix
+# lookup if that's a resource we have should have already been checked?". The tags above say which searches an issue calls for;
+# the view shows only what is still missing AFTER those searches ran: who can fill it (FILL). A lead whose search has not run
+# is a check not run (Processing to-do, Job 1 score), never shown as a resolve.
+RUN_SOURCES = ("elementix", "web")
+FILL = {"county": "A county record (Keenan's sheet)", "keenan": "Keenan confirms it on his sheet"}
+
+
+def fill_of(src):
+    """Who can fill an issue once our searches found nothing: the county where the issue lists it, else Keenan."""
+    out = [s for s in src if s == "county"]
+    return out or (["keenan"] if any(s in RUN_SOURCES for s in src) else [])
+
+
+def searches_run(date):
+    """(gate ids with an Elementix result in any run up to date, builder ids with a web lookup on record). A lookup whose
+    answer is "unknown" ran: held_research_merge records "no site found" as unknown by rule (a search that found nothing is
+    not proof there is no site), so it is "searched, not found", never a search still owed."""
+    import glob
+    ids = set()
+    for f in glob.glob(os.path.join(ROOT, "runs", "*", "dryruns", "held-research", "elementix-*-results.csv")):
+        if f.split(os.sep)[-4] <= (date or "9999"):
+            for r in csv.DictReader(open(f, encoding="utf-8")):
+                ids.update(i.strip() for i in (r.get("id") or "").split(";") if i.strip())
+    wp = os.path.join(ROOT, "data", "registry", "web-lookups.csv")
+    web = [r for r in csv.DictReader(open(wp, encoding="utf-8")) if (r.get("checked_on") or "") <= (date or "9999")] if os.path.exists(wp) else []
+    return ids, {r["builder_id"] for r in web if r.get("builder_id")}
+
+
+def owed(src, gate_id, builder_id, ran):
+    """The searches an issue calls for that have not run on this lead: [] when every one ran."""
+    ids, web = ran
+    out = []
+    if "elementix" in src and not any(i.strip() in ids for i in (gate_id or "").split(";")):   # "pi:1; pi:2" = one project
+        out.append("elementix")
+    if "web" in src and builder_id and builder_id not in web:
+        out.append("web")
+    if "auto" in src:
+        out.append("auto")
+    return out
 
 
 def classify(gate, why):
@@ -134,7 +174,7 @@ def rep_status(t, allocated):
     return "" if s in ("", "—") else s
 
 
-def build(date, gates, table, pool):
+def build(date, gates, table, pool, ran=None):
     T = {r.get("approve_id"): r for r in table if r.get("approve_id")}
     P = {}
     for r in pool.get("rows", []):
@@ -146,6 +186,7 @@ def build(date, gates, table, pool):
     import research_view as RV   # Ryan, 2026-12-17 ("C"): what the research found, on each held row
     rv = RV.load(date) if date else {"by_id": {}, "by_builder": {}}
     import pool as PL
+    ran = ran if ran is not None else (searches_run(date) if date else (set(), set()))
     for r in gates.get("rows", []):
         step = r.get("step") or ""
         t, p = T.get(r["id"]) or {}, P.get(r["id"]) or {}
@@ -163,9 +204,11 @@ def build(date, gates, table, pool):
             why = (r.get("gates", {}).get(g) or {}).get("why") or (r.get("evidence") or {}).get(g) or ""
             lab, clears, who = classify(g, why)
             miss, src = DATA.get(lab, ("Read the reasons in the group", ["web"]))
-            grp = out.setdefault(g, collections.OrderedDict()).setdefault(lab, {"label": lab, "clears": clears, "who": who, "missing": miss, "sources": src, "rows": []})
-            found = RV.line(rv, [r["id"]], t.get("builder_id") or (PL.bid(row["builder"]) if rv["by_builder"] else ""))
-            grp["rows"].append(dict(row, why=why, research=found))
+            grp = out.setdefault(g, collections.OrderedDict()).setdefault(lab, {"label": lab, "clears": clears, "who": who, "missing": miss, "sources": src,
+                                                                               "fill": fill_of(src), "rows": []})
+            b_id = t.get("builder_id") or (PL.bid(row["builder"]) if row["builder"] else "")
+            found = RV.line(rv, [r["id"]], b_id if rv["by_builder"] else "")
+            grp["rows"].append(dict(row, why=why, research=found, owed=owed(src, r["id"], b_id, ran)))
         elif step == "your approval":   # passed every gate: not pushed back, so not in this view (Ryan, 2026-12-17)
             skipped["passed"] += 1
         else:
@@ -178,6 +221,7 @@ def build(date, gates, table, pool):
             continue
         for x in groups:
             x["count"] = len(x["rows"])
+            x["not_run"] = sum(1 for y in x["rows"] if y.get("owed"))   # a search this issue calls for has not run: a check not run
             x["rows"].sort(key=lambda y: (y["market"], y["builder"].lower()))
         res.append({"gate": g, "label": gl.get(g, g), "held": sum(x["count"] for x in groups), "groups": groups})
     by_who = collections.Counter()
@@ -196,7 +240,9 @@ def build(date, gates, table, pool):
                        "held_with_rep": skipped["held_with_rep"], "shown": sum(s["held"] for s in res),
                        "not_held": {k[9:]: v for k, v in skipped.items() if k.startswith("not_held:")}, "passed": skipped["passed"],
                        "not_held_with_rep": skipped["not_held_with_rep"]},
-            "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "source_labels": SOURCES, "no_data": sum(x["count"] for s in res for x in s["groups"] if not x["sources"]), "sections": res}
+            "by_who": {WHO[k]: by_who[k] for k in WHO if by_who[k]}, "who_labels": WHO, "source_labels": SOURCES, "fill_labels": FILL,
+            "no_data": sum(x["count"] for s in res for x in s["groups"] if not x["sources"]),
+            "searches_not_run": sum(x["not_run"] for s in res for x in s["groups"]), "sections": res}
 
 
 def write(date):
@@ -276,6 +322,15 @@ def test():
     t.append({"approve_id": "h", "allocated": "past"})
     r2 = build("2026-01-01", g, t, {"rows": []})   # an allocated held project is left out and counted, so tab + left out = ledger held
     ok &= r2["held"] == 3 and r2["held_allocated"] == 1 and r2["held"] + r2["held_allocated"] + r2["held_other"] == sum(1 for x in g["rows"] if x["step"].startswith("held"))
+    # searches: an issue's Elementix/web search that ran is not a resolve; one that has not run is a check not run
+    ok &= fill_of(["county", "elementix"]) == ["county"] and fill_of(["web", "elementix"]) == ["keenan"] and fill_of(["auto"]) == [] and fill_of([]) == []
+    ok &= owed(["elementix", "county"], "a", "B", ({"a"}, set())) == [] and owed(["web"], "a", "B", (set(), set())) == ["web"]
+    ok &= owed(["web"], "a", "", (set(), set())) == [] and owed(["auto"], "a", "B", (set(), set())) == ["auto"]
+    ok &= owed(["elementix"], "pi:1; pi:2", "B", ({"pi:2"}, set())) == []
+    r3 = build("2026-01-01", g, t, {"rows": []}, ran=({"a"}, set()))
+    S3 = {s["gate"]: s for s in r3["sections"]}
+    ok &= S3["timely"]["groups"][0]["fill"] == ["county"] and r3["fill_labels"] == FILL
+    ok &= [y["owed"] for y in S3["timely"]["groups"][0]["rows"]] == [[]] and S3["timely"]["groups"][0]["not_run"] == 0
     print("held_groups --test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
