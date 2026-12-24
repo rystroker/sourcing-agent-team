@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-25' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-24 morning refresh: re-run live, harvested by script]
-# footer: Showing 42 of 42 total results. [2026-12-24 morning refresh: re-run live, harvested by script]
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-25' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-24 data refresh: re-run live, harvested by script]
+# footer: Showing 42 of 42 total results. [2026-12-24 data refresh: re-run live, harvested by script]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2026-12-21T14:55:27Z	Michael Lipman (81820750)	9127659191
 2026-12-21T15:18:26Z	Ben Conte (404745642)	9127659191

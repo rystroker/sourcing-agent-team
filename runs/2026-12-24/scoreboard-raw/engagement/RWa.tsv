@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2025-05-01' AND hs_timestamp < '2025-10-01' GROUP BY COMPANY.hs_object_id, hubspot_owner_id
-# footer: Showing 299 of 299 total results.
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2025-05-01' AND hs_timestamp < '2025-10-01' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-24 data refresh: re-run live, harvested by script]
+# footer: Showing 301 of 301 total results. [2026-12-24 data refresh: re-run live, harvested by script]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2025-05-14T23:14:17Z	Ryan Stroker (522778524)	9127659191
 2025-05-05T14:16:01Z	Audley Clarke (551358022)	17187527352
@@ -184,7 +184,6 @@
 2025-05-16T15:53:11Z	Liam Baker (522778525)	31667884036
 2025-09-18T20:27:02Z	Christopher Hubler (488628763)	31667884036
 2025-09-15T21:27:34Z	Ben Conte (404745642)	31699371566
-2025-05-02T13:27:51Z	Audley Clarke (551358022)	31952098156
 2025-05-05T20:44:20Z	Liam Baker (522778525)	32305232534
 2025-08-22T17:09:27Z	Christopher Hubler (488628763)	32305232534
 2025-05-14T16:02:37Z	Christopher Hubler (488628763)	32317517204
@@ -214,6 +213,8 @@
 2025-07-02T17:16:23Z	Audley Clarke (551358022)	34941060123
 2025-05-01T17:06:23Z	Audley Clarke (551358022)	35009371567
 2025-06-16T19:14:29Z	Ben Conte (404745642)	35042302096
+2025-08-20T19:27:34Z	Michael Lipman (81820750)	35134229784
+2025-07-24T14:54:41Z	Audley Clarke (551358022)	35147584072
 2025-06-25T18:59:11Z	Christopher Hubler (488628763)	35223729962
 2025-08-06T15:34:21Z	Audley Clarke (551358022)	35251720628
 2025-07-24T13:05:50Z	Audley Clarke (551358022)	35406466052
@@ -300,3 +301,4 @@
 2025-07-24T22:00:27Z	Audley Clarke (551358022)	60370385575
 2025-07-29T16:38:56Z	Gavin OHara (80449183)	60498016276
 2025-07-15T15:30:19Z	Audley Clarke (551358022)	60502219407
+2025-05-02T13:27:51Z	Audley Clarke (551358022)	62362749024

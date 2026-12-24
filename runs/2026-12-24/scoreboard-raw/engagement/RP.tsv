@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, COUNT(*) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp < '2025-05-01' GROUP BY COMPANY.hs_object_id
-# footer: Showing 321 of 321 total results.
+# query: SELECT COMPANY.hs_object_id, COUNT(*) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp < '2025-05-01' GROUP BY COMPANY.hs_object_id [2026-12-24 data refresh: re-run live, harvested by script]
+# footer: Showing 322 of 322 total results. [2026-12-24 data refresh: re-run live, harvested by script]
 Company [hs_object_id]	(Count) Activities [count]
 9127659191	42
 9127786070	43
@@ -9,6 +9,7 @@ Company [hs_object_id]	(Count) Activities [count]
 17187527352	90
 17236595571	3
 17236611680	6
+17251462812	28
 17253078193	8
 17253870185	2
 17253890422	1
@@ -19,7 +20,6 @@ Company [hs_object_id]	(Count) Activities [count]
 17254202404	2
 17254202491	2
 17254231591	6
-17254236760	1
 17254236775	7
 17254363039	2
 17629333881	1
@@ -277,7 +277,6 @@ Company [hs_object_id]	(Count) Activities [count]
 31661171790	7
 31667884036	1
 31818240845	1
-31952098156	8
 32042852180	2
 32305232534	2
 32317517204	5
@@ -322,3 +321,5 @@ Company [hs_object_id]	(Count) Activities [count]
 60369826890	2
 60502219407	1
 61434993301	25
+62362748263	1
+62362749024	8

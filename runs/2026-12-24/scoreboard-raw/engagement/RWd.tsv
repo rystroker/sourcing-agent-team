@@ -1,11 +1,13 @@
-# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-07-01' AND hs_timestamp < '2026-11-28' GROUP BY COMPANY.hs_object_id, hubspot_owner_id
-# footer: Showing 214 of 214 total results.
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-07-01' AND hs_timestamp < '2026-11-28' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-24 data refresh: re-run live, harvested by script]
+# footer: Showing 216 of 216 total results. [2026-12-24 data refresh: re-run live, harvested by script]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2026-07-14T15:27:51Z	Michael Lipman (81820750)	9127645833
 2026-09-14T19:59:16Z	David Agee (82901291)	9127645833
 2026-07-15T18:00:34Z	Ryan Stroker (522778524)	9127659191
 2026-11-24T00:42:51Z	Michael Lipman (81820750)	9127659191
 2026-07-21T21:16:09Z	Michael Lipman (81820750)	9127786070
+2026-07-20T16:01:01Z	Christopher Hubler (488628763)	17251462812
+2026-11-18T16:22:38Z	Justin Martina (98062500)	17251462812
 2026-07-01T01:39:00Z	Christopher Hubler (488628763)	17253890422
 2026-07-09T14:57:09Z	Ryan Stroker (522778524)	17253890422
 2026-07-14T03:03:04Z	Ben Conte (404745642)	17253890422
@@ -56,8 +58,6 @@
 2026-10-02T19:05:46Z	Michael Lipman (81820750)	21136290917
 2026-10-02T19:06:57Z	Ryan Stroker (522778524)	21136290917
 2026-09-08T21:31:23Z	Michael Lipman (81820750)	21136298077
-2026-08-22T19:42:32Z	Ryan Stroker (522778524)	21136363804
-2026-08-26T12:41:29Z	Ben Conte (404745642)	21136363804
 2026-08-07T21:52:29Z	Daniele Colbertaldo (85613306)	21136410667
 2026-08-10T19:39:21Z	Ryan Stroker (522778524)	21136459146
 2026-07-24T18:02:13Z	Christopher Hubler (488628763)	21136474181
@@ -215,3 +215,5 @@
 2026-11-03T15:25:00Z	Ben Conte (404745642)	60516665646
 2026-07-01T13:05:38Z	Christopher Hubler (488628763)	61434993301
 2026-07-22T14:28:25Z	Ben Conte (404745642)	61434993301
+2026-08-22T19:42:32Z	Ryan Stroker (522778524)	61846631462
+2026-08-26T12:41:29Z	Ben Conte (404745642)	61846631462

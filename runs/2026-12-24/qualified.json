@@ -1112,7 +1112,7 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: no evidence yet",
-     "n": 88
+     "n": 84
     },
     {
      "result": "fail",
@@ -1122,7 +1122,7 @@
     {
      "result": "unknown",
      "why": "builder not confirmed: web: hubspot domain",
-     "n": 36
+     "n": 40
     },
     {
      "result": "unknown",
@@ -1261,12 +1261,12 @@
     {
      "result": "unknown",
      "why": "loan check unclear",
-     "n": 13
+     "n": 12
     },
     {
      "result": "unknown",
      "why": "loan check no address",
-     "n": 10
+     "n": 11
     },
     {
      "result": "unknown",
@@ -8524,7 +8524,7 @@
    "source": "lead tab",
    "stop": "Not financed",
    "stop_result": "unknown",
-   "stop_why": "loan check unclear",
+   "stop_why": "loan check no address",
    "gates": {
     "timely": {
      "result": "pass",
@@ -8540,7 +8540,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check no address"
     },
     "theirs": {
      "result": "unknown",
@@ -18102,8 +18102,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -18118,7 +18118,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: hubspot domain",
    "gates": {
     "timely": {
      "result": "pass",
@@ -18126,7 +18126,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
      "result": "pass",
@@ -18141,8 +18141,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -18609,8 +18609,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -18648,8 +18648,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -18859,7 +18859,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: hubspot domain",
    "gates": {
     "timely": {
      "result": "pass",
@@ -18867,7 +18867,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
      "result": "pass",
@@ -18882,8 +18882,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -19249,7 +19249,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: hubspot domain",
    "gates": {
     "timely": {
      "result": "pass",
@@ -19257,7 +19257,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
      "result": "pass",
@@ -19272,8 +19272,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -19366,7 +19366,7 @@
    "source": "Projects & land",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
+   "stop_why": "builder not confirmed: web: hubspot domain",
    "gates": {
     "timely": {
      "result": "pass",
@@ -19374,7 +19374,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
      "result": "pass",
@@ -19389,8 +19389,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a deliverable email on record"
     }
    }
   },
@@ -20208,8 +20208,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -23742,7 +23742,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
+     "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
      "result": "pass",
@@ -23757,8 +23757,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -23835,8 +23835,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -24342,8 +24342,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -34911,8 +34911,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -34950,8 +34950,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },

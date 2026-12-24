@@ -1,9 +1,10 @@
-# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-03-01' AND hs_timestamp < '2026-07-01' GROUP BY COMPANY.hs_object_id, hubspot_owner_id
-# footer: Showing 299 of 299 total results.
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-03-01' AND hs_timestamp < '2026-07-01' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-24 data refresh: re-run live, harvested by script]
+# footer: Showing 300 of 300 total results. [2026-12-24 data refresh: re-run live, harvested by script]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2026-05-05T19:30:14Z	Ryan Stroker (522778524)	9127659191
 2026-03-19T15:23:10Z	Gavin OHara (80449183)	17187475855
 2026-04-06T13:46:44Z	Christopher Hubler (488628763)	17187527352
+2026-04-29T12:57:07Z	Christopher Hubler (488628763)	17251462812
 2026-03-04T03:40:35Z	Christopher Hubler (488628763)	17253890422
 2026-05-08T19:03:59Z	Ben Conte (404745642)	17253890422
 2026-05-20T20:32:14Z	David Agee (82901291)	17253890422

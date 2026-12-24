@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-11-28' AND hs_timestamp < '2026-11-30' GROUP BY COMPANY.hs_object_id, hubspot_owner_id
-# footer: Showing 3 of 3 total results.
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-11-28' AND hs_timestamp < '2026-11-30' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-24 data refresh: re-run live, harvested by script]
+# footer: Showing 3 of 3 total results. [2026-12-24 data refresh: re-run live, harvested by script]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2026-11-28T01:00:29Z	David Agee (82901291)	19109070614
 2026-11-29T01:15:37Z	Ryan Stroker (522778524)	29281366343

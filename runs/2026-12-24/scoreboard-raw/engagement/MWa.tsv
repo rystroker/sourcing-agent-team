@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2025-05-01' AND hs_timestamp < '2026-02-01' GROUP BY COMPANY.hs_object_id, hubspot_owner_id
-# footer: Showing 193 of 193 total results.
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2025-05-01' AND hs_timestamp < '2026-02-01' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-24 data refresh: re-run live, harvested by script]
+# footer: Showing 195 of 195 total results. [2026-12-24 data refresh: re-run live, harvested by script]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2025-05-20T14:30:00Z	Max Weaver (547098688)	9127659191
 2025-06-10T13:30:00Z	Matthew Wolfer (484518446)	9127659191
@@ -8,6 +8,7 @@
 2025-12-03T17:00:00Z	Michael Lipman (81820750)	9127786070
 2025-06-02T19:00:00Z	Max Weaver (547098688)	17236595571
 2025-10-07T19:30:00Z	Ben Conte (404745642)	17236595571
+2025-11-03T22:30:00Z	Ryan Stroker (522778524)	17251462812
 2025-11-10T18:00:00Z	Ryan Stroker (522778524)	17253890422
 2025-11-25T20:00:00Z	Max Weaver (547098688)	17253890422
 2025-05-05T19:00:00Z	Christopher Hubler (488628763)	17682185317
@@ -136,6 +137,7 @@
 2025-10-08T20:00:00Z	Ben Conte (404745642)	34941060123
 2025-05-01T18:00:00Z	Audley Clarke (551358022)	35009371567
 2025-10-06T18:00:00Z	Ben Conte (404745642)	35132683325
+2025-07-28T20:00:00Z	Audley Clarke (551358022)	35147584072
 2025-07-02T18:00:00Z	Christopher Hubler (488628763)	35223729962
 2025-07-15T19:30:00Z	Audley Clarke (551358022)	35634229652
 2026-01-27T21:00:00Z	Jeremy King (522772083)	35648865560

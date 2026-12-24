@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, COUNT(*) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp < '2025-05-01' GROUP BY COMPANY.hs_object_id
-# footer: Showing 141 of 141 total results.
+# query: SELECT COMPANY.hs_object_id, COUNT(*) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp < '2025-05-01' GROUP BY COMPANY.hs_object_id [2026-12-24 data refresh: re-run live, harvested by script]
+# footer: Showing 142 of 142 total results. [2026-12-24 data refresh: re-run live, harvested by script]
 Company [hs_object_id]	(Count) Meetings [count]
 9127645833	1
 9127659191	10
@@ -10,6 +10,7 @@ Company [hs_object_id]	(Count) Meetings [count]
 17187527352	5
 17236409882	1
 17236611680	5
+17251462812	31
 17253078193	1
 17682185317	7
 17682205445	3
@@ -125,7 +126,6 @@ Company [hs_object_id]	(Count) Meetings [count]
 31535221790	1
 31573496140	1
 31661171790	2
-31952098156	1
 32317517204	2
 32412036748	2
 33255081624	4
@@ -142,3 +142,4 @@ Company [hs_object_id]	(Count) Meetings [count]
 56243294524	1
 59033894783	4
 61434993301	3
+62362749024	1

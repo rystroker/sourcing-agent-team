@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2025-09-01' GROUP BY COMPANY.hs_object_id, COMPANY.name [2026-12-23 step 3 data refresh, 17:42 ET: re-run live, harvested by script]
-# footer: Showing 421 of 421 total results. [2026-12-23 step 3 data refresh, 17:42 ET: re-run live, harvested by script]
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2025-09-01' GROUP BY COMPANY.hs_object_id, COMPANY.name [2026-12-24 data refresh: re-run live, harvested by script]
+# footer: Showing 421 of 421 total results. [2026-12-24 data refresh: re-run live, harvested by script]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2024-06-05T20:39:32.206Z	Unassigned
 svn® international corp	2024-07-15T15:31:48.223Z	9127636591

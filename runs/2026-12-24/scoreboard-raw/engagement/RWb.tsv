@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2025-10-01' AND hs_timestamp < '2026-03-01' GROUP BY COMPANY.hs_object_id, hubspot_owner_id
-# footer: Showing 166 of 166 total results.
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2025-10-01' AND hs_timestamp < '2026-03-01' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [2026-12-24 data refresh: re-run live, harvested by script]
+# footer: Showing 166 of 166 total results. [2026-12-24 data refresh: re-run live, harvested by script]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2025-11-18T23:13:41Z	Michael Lipman (81820750)	9127659191
 2026-02-19T00:48:40Z	Max Weaver (547098688)	9127659191
@@ -41,7 +41,6 @@
 2025-10-09T19:57:13Z	Michael Lipman (81820750)	20622669075
 2025-10-22T19:05:28Z	Jeremy King (522772083)	21135020895
 2025-10-14T20:27:09Z	Ben Conte (404745642)	21136290917
-2026-02-11T20:56:32Z	Daniele Colbertaldo (85613306)	21136363804
 2025-10-01T13:28:44Z	Christopher Hubler (488628763)	21136474181
 2025-10-30T01:39:56Z	Jeremy King (522772083)	21136517033
 2025-10-31T15:24:45Z	Michael Lipman (81820750)	21136524448
@@ -167,3 +166,4 @@
 2025-10-29T14:56:36Z	Ben Conte (404745642)	60369826655
 2026-01-28T18:00:35Z	Christopher Hubler (488628763)	60369826655
 2026-02-27T15:42:26Z	Michael Lipman (81820750)	60502219407
+2026-02-11T20:56:32Z	Daniele Colbertaldo (85613306)	61846631462

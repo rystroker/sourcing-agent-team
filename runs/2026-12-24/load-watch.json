@@ -1,0 +1,135 @@
+{
+ "date": "2026-12-24",
+ "built_at": "2026-12-24T21:52:25Z",
+ "alert_hours": 2,
+ "loads": [
+  {
+   "load": "2026-12-18",
+   "landed_at": "2026-12-18T17:31:31Z",
+   "records": 8325,
+   "reached": 8325,
+   "pending": 0,
+   "overdue": false,
+   "lines": {
+    "In the Allocation Pool": 13,
+    "Allocated to a rep": 14,
+    "Approved, waiting on HubSpot": 25,
+    "Ready for your approval": 2,
+    "Waiting on a check": 2,
+    "Waiting on data": 20,
+    "Waiting on a contact": 6,
+    "Held at a gate": 1024,
+    "Outside the buy box": 7003,
+    "Already worked or not a fit": 216
+   },
+   "reasons": [
+    {
+     "reason": "outside lot band",
+     "records": 4064
+    },
+    {
+     "reason": "stage not a fit",
+     "records": 2597
+    },
+    {
+     "reason": "homes mostly permitted",
+     "records": 339
+    },
+    {
+     "reason": "timely: call window: not in a window",
+     "records": 135
+    },
+    {
+     "reason": "timely: call window: infill (infill: no filing in its window)",
+     "records": 109
+    },
+    {
+     "reason": "timely: no date on record",
+     "records": 83
+    },
+    {
+     "reason": "homebuilder: builder not confirmed (research done; returns when the filing changes)",
+     "records": 79
+    }
+   ]
+  },
+  {
+   "load": "2026-12-20",
+   "landed_at": "2026-12-20T18:15:58Z",
+   "records": 36,
+   "reached": 36,
+   "pending": 0,
+   "overdue": false,
+   "lines": {
+    "In the Allocation Pool": 4,
+    "Allocated to a rep": 2,
+    "Approved, waiting on HubSpot": 5,
+    "Waiting on data": 2,
+    "Waiting on a contact": 4,
+    "Held at a gate": 19
+   },
+   "reasons": [
+    {
+     "reason": "timely: already building (not prioritized)",
+     "records": 4
+    },
+    {
+     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
+     "records": 2
+    },
+    {
+     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
+     "records": 2
+    },
+    {
+     "reason": "timely: call window: not in a window",
+     "records": 2
+    },
+    {
+     "reason": "timely: already building: 39 of 65 lots already permitted",
+     "records": 1
+    },
+    {
+     "reason": "project: 3 lots (buy box 5+)",
+     "records": 1
+    },
+    {
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "records": 1
+    }
+   ]
+  },
+  {
+   "load": "2026-12-23",
+   "landed_at": "2026-12-23T14:35:04Z",
+   "records": 33,
+   "reached": 33,
+   "pending": 0,
+   "overdue": false,
+   "lines": {
+    "Approved, waiting on HubSpot": 5,
+    "Waiting on data": 5,
+    "Held at a gate": 23
+   },
+   "reasons": [
+    {
+     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
+     "records": 13
+    },
+    {
+     "reason": "timely: already building (not prioritized)",
+     "records": 7
+    },
+    {
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "records": 3
+    }
+   ]
+  }
+ ],
+ "pending_loads": 0,
+ "overdue": false,
+ "sheet_built_at": "2026-12-24T20:47:47Z",
+ "due": [],
+ "sheet_gap": 0
+}

@@ -1,6 +1,6 @@
 {
 "date": "2026-12-24",
-"built_at": "2026-12-24T21:11:31Z",
+"built_at": "2026-12-24T21:51:31Z",
 "rules_hash": "b4eb50e7edbf",
 "mode": "live",
 "leads": 1040,
@@ -13252,7 +13252,7 @@
 },
 "not_financed": {
 "result": "pass",
-"why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
+"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
 },
 "theirs": {
 "result": "flag",
@@ -44810,7 +44810,7 @@
 "metro": "Dallas",
 "lots": 10,
 "rank": "",
-"company_id": "",
+"company_id": "30637509730",
 "approved_at": "",
 "county": "Collin",
 "type": "Project (subdivided)",
@@ -44886,7 +44886,7 @@
 "metro": "Dallas",
 "lots": 4,
 "rank": "",
-"company_id": "",
+"company_id": "39253454082",
 "approved_at": "",
 "county": "Collin",
 "type": "Project (subdivided)",
@@ -45044,7 +45044,7 @@
 "metro": "Dallas",
 "lots": 24,
 "rank": "",
-"company_id": "",
+"company_id": "45216075059",
 "approved_at": "",
 "county": "Collin",
 "type": "Project (subdivided)",
@@ -45120,7 +45120,7 @@
 "metro": "Dallas",
 "lots": 212,
 "rank": "",
-"company_id": "",
+"company_id": "45216075059",
 "approved_at": "2026-12-24",
 "county": "Denton",
 "type": "Project (subdivided)",
@@ -45133,7 +45133,7 @@
 "basis": "Lot purchase 2026-10-15 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, Lead"
+"hubspot": "Needs HubSpot: Lead"
 },
 "gates": {
 "entity_named": {
@@ -45178,7 +45178,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, Lead"
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -45201,7 +45201,7 @@
 "metro": "Dallas",
 "lots": 2,
 "rank": "",
-"company_id": "",
+"company_id": "30637509730",
 "approved_at": "",
 "county": "Denton",
 "type": "Project (subdivided)",
@@ -45615,7 +45615,7 @@
 "metro": "Dallas",
 "lots": 9,
 "rank": "",
-"company_id": "",
+"company_id": "30637509730",
 "approved_at": "2026-12-24",
 "county": "Collin",
 "type": "Project (subdivided)",
@@ -45628,7 +45628,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-24 + 120 days (typical first permit) = 2026-11-21. Medians from Keenan's sheet"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, Lead"
+"hubspot": "Needs HubSpot: Lead"
 },
 "gates": {
 "entity_named": {
@@ -45673,7 +45673,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, Lead"
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -45775,7 +45775,7 @@
 "metro": "Dallas",
 "lots": 11,
 "rank": "",
-"company_id": "",
+"company_id": "39253454082",
 "approved_at": "2026-12-22T02:33:35.991Z",
 "county": "Collin",
 "type": "Project (subdivided)",
@@ -45788,7 +45788,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-28 + 120 days (typical first permit) = 2026-11-25. Medians from Keenan's sheet"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, Lead"
+"hubspot": "Needs HubSpot: Lead"
 },
 "gates": {
 "entity_named": {
@@ -45833,7 +45833,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, Lead"
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -46093,7 +46093,7 @@
 "metro": "Dallas",
 "lots": 39,
 "rank": "",
-"company_id": "",
+"company_id": "39253454082",
 "approved_at": "",
 "county": "Denton",
 "type": "Project (subdivided)",
@@ -47254,7 +47254,7 @@
 "metro": "Dallas",
 "lots": 128,
 "rank": "",
-"company_id": "",
+"company_id": "30637509730",
 "approved_at": "",
 "county": "Tarrant",
 "type": "Project (subdivided)",

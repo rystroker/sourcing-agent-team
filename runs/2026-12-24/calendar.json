@@ -16,7 +16,7 @@
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
 "wins": "",
-"wins_pulled_at": "2026-12-24T20:50:39+00:00"
+"wins_pulled_at": "2026-12-24T21:44:14+00:00"
 },
 "reps": {
 "ben": {
@@ -30,25 +30,25 @@
 "kind": "engaged",
 "name": "Partners in Building",
 "hubspot_name": "Partners in Building",
-"tracked": false
+"tracked": true
 },
 {
 "kind": "engaged",
-"name": "Concept Eight",
+"name": "Concept 8 Llc",
 "hubspot_name": "Concept Eight",
-"tracked": false
+"tracked": true
 },
 {
 "kind": "engaged",
-"name": "Sangster Investments, LLC",
+"name": "Sangster Investments",
 "hubspot_name": "Sangster Investments, LLC",
-"tracked": false
+"tracked": true
 },
 {
 "kind": "engaged",
 "name": "Level Up Contracting",
 "hubspot_name": "Level Up Contracting",
-"tracked": false
+"tracked": true
 }
 ]
 },
@@ -74,9 +74,9 @@
 "wins": [
 {
 "kind": "engaged",
-"name": "KINGER DEVELOPMENT & INVESTMENTS LLC",
+"name": "Kinger Homes",
 "hubspot_name": "KINGER DEVELOPMENT & INVESTMENTS LLC",
-"tracked": false
+"tracked": true
 }
 ]
 },
@@ -88,9 +88,9 @@
 "wins": [
 {
 "kind": "engaged",
-"name": "Skyline Homes",
+"name": "Skyline Home Builders",
 "hubspot_name": "Skyline Homes",
-"tracked": false
+"tracked": true
 }
 ]
 },
@@ -182,7 +182,7 @@
 "kind": "engaged",
 "name": "Adeo Homes",
 "hubspot_name": "Adeo Homes",
-"tracked": false
+"tracked": true
 }
 ]
 },
@@ -251,7 +251,7 @@
 "kind": "engaged",
 "name": "Exeter Building Company",
 "hubspot_name": "Exeter Building Company",
-"tracked": false
+"tracked": true
 }
 ]
 },
@@ -285,7 +285,7 @@
 "kind": "engaged",
 "name": "Giddens Homes",
 "hubspot_name": "Giddens Homes",
-"tracked": false
+"tracked": true
 },
 {
 "kind": "submitted",
