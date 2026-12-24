@@ -1,0 +1,136 @@
+{
+ "date": "2026-12-23",
+ "auto_link_min": 0.85,
+ "require_identity": true,
+ "picks": [
+  {
+   "builder": "JS Development / Envision Homes group (Raleigh)",
+   "lead_ids": [
+    "pi_raleigh:477677"
+   ],
+   "state": "NC",
+   "why": "possible duplicate: Envision Homes 30377209750 (owner Ben; shares principals per Verify facts)",
+   "candidates": [
+    {
+     "company_id": "30377209750",
+     "name": "Envision Homes",
+     "domain": "envisionhomesnc.com",
+     "state": "NC",
+     "owner": "Ben",
+     "last_activity": "2026-06-23",
+     "score": 0.55,
+     "signals": [
+      "recent_activity",
+      "rep_owner",
+      "same_state"
+     ],
+     "facts": [
+      "same state as the project",
+      "owned by Ben",
+      "activity in the last 12 months"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/30377209750"
+    }
+   ]
+  },
+  {
+   "builder": "Marquis Homes & Co",
+   "lead_ids": [
+    "pi_raleigh:508144"
+   ],
+   "state": "NC",
+   "why": "possible duplicate: contact 271076225310 (same person, email and phone) already on company 62906387557 Marquis Homes / Snyder Hankins Custom Homes",
+   "candidates": [
+    {
+     "company_id": "62906387557",
+     "name": "Marquis Homes",
+     "domain": "",
+     "state": "",
+     "owner": "Mike",
+     "last_activity": "2026-12-18",
+     "score": 0.45,
+     "signals": [
+      "core_name",
+      "recent_activity",
+      "rep_owner"
+     ],
+     "facts": [
+      "same core name (LLC, Homes, Inc. aside)",
+      "owned by Mike",
+      "activity in the last 12 months"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/62906387557"
+    }
+   ]
+  },
+  {
+   "builder": "TL Hardin Group",
+   "lead_ids": [
+    "pi_raleigh:11517480"
+   ],
+   "state": "",
+   "why": "approved; no HubSpot company linked yet",
+   "candidates": [
+    {
+     "company_id": "62247136864",
+     "name": "TL Hardin",
+     "domain": "tlhardin.com",
+     "state": "NC",
+     "owner": "Mike",
+     "last_activity": "2026-12-08",
+     "score": 0.7,
+     "signals": [
+      "core_name",
+      "domain_names_builder",
+      "recent_activity",
+      "rep_owner"
+     ],
+     "facts": [
+      "same core name (LLC, Homes, Inc. aside)",
+      "owned by Mike",
+      "activity in the last 12 months",
+      "the builder's name is in its web address"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/62247136864"
+    }
+   ]
+  },
+  {
+   "builder": "William Ryan Homes Texas, Inc.",
+   "lead_ids": [
+    "pl:S-48085-04339|William Ryan Homes Texas, Inc.",
+    "pl:S-48121-02416|William Ryan Homes Texas, Inc."
+   ],
+   "state": "TX",
+   "why": "approved; no HubSpot company linked yet",
+   "candidates": [
+    {
+     "company_id": "39253454082",
+     "name": "William Ryan Homes",
+     "domain": "williamryanhomes.com",
+     "state": "IL",
+     "owner": "Ben",
+     "last_activity": "2025-10-08",
+     "score": 0.6,
+     "signals": [
+      "core_name",
+      "domain_names_builder",
+      "identity",
+      "other_state",
+      "rep_owner"
+     ],
+     "facts": [
+      "its website is the builder's own site",
+      "same core name (LLC, Homes, Inc. aside)",
+      "a different state from the project",
+      "owned by Ben",
+      "the builder's name is in its web address"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/39253454082"
+    }
+   ]
+  }
+ ],
+ "auto": [],
+ "built_at": "2026-12-24T00:04:03Z"
+}

@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-23T22:41:16Z",
+ "_pulled_at": "2026-12-24T00:00:47Z",
  "_date": "2026-12-23",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -1932,6 +1932,25 @@
   ],
   "contacts_with_phone": 3,
   "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "Chapter Investments HTX V": {
+  "hubspot_company_id": "63031574541",
+  "hubspot_company_name": "Chapter Investments HTX V",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "271323248759",
+    "name": "Enrique Prieto",
+    "title": "Governor",
+    "phone": "[phone:f3110e9b4097d543]",
+    "email": "[email:keycapital.com.mx:4aee49ae015b8343]"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "Chesapeake Homes": {

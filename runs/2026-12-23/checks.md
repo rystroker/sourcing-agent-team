@@ -36,7 +36,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
-| Leads: the Signal Radar is the only door to the Call List | pass | 0 |
+| Leads: the Signal Radar is the only door to the Call List | FAIL | 1 |
 | Decisions register: valid, and its view is generated | pass | 0 |
 | Rough meters: the Pool board holds exactly each rep's Rough | pass | 0 |
 | Web presence: nobody held without a complete lookup | pass | 0 |
@@ -52,7 +52,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | pass | 0 |
 | Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | FAIL | 2 |
 | Sheet snapshot: every row of Keenan's workbook copy is in the day's snapshot the gates read | pass | 0 |
 | Processing: the agent worked today's check list and named why and who for every check still not run (D-104) | pass | 0 |
@@ -74,25 +74,25 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 ## Funnel log: the one record; the Rough view and Rough log match it
 
 - Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log
-- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
 - Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
 - Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
 - Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
 - Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
-- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
-- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
-- Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json
 - Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
-- Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
 - Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json
+- Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json
+- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
+- Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
 
 ## One build: published apps match a fresh build
 
 - gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
 
-## Ledger views: every view's totals equal the Project Ledger's (D-067)
+## Leads: the Signal Radar is the only door to the Call List
 
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-23T19:58:33Z; the ledger is at 2026-12-23T22:41:59Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
+- projects.csv: lead NL-AE53B53C (Chapter Investments HTX V, Chapter at Bland replat no 1) is on the list without passing the Signal Radar (not loaded to Allocation by scripts/load_approved.py)
 
 ## Coverage: every lead that passes the free gates has every check run, or a named reason (D-091)
 

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T22:43:25Z",
+ "at": "2026-12-24T00:06:10Z",
  "by": "Data refresh (processing 2026-12-23)",
  "score": 2,
  "score_line": "checks not run = 2 (target 0)",
@@ -11,7 +11,7 @@
    "builder": "Keystone Custom Homes (Evans Coghill Homes)",
    "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
    "check": "HubSpot read-back",
-   "why": "Read HubSpot again 2026-12-23 (read only): company 36527865891 and contacts (e.g. 48767613953) are on record; no Lead on the company or for signal_id pi:1674735. load_approved --merge run, still reads Needs contact. Creating the Lead is a HubSpot write",
+   "why": "Read HubSpot again 2026-12-23 ET (read only): company 36527865891 and its contacts (e.g. 48767613953) are on record; no Lead on the company or for signal id NL-5DEC78F9. load_approved --merge run, still reads Needs contact. Creating the Lead is a HubSpot write",
    "waits_on": "Ryan's release (Strategist runs it): link the existing company and contact, create the Lead; no paid contact lookup needed"
   },
   {
@@ -19,7 +19,7 @@
    "builder": "Plattner Custom Builders",
    "project": "Giordano",
    "check": "HubSpot read-back",
-   "why": "Read HubSpot again 2026-12-23 (read only): no company, contact or Lead found for Plattner or signal_id pi:1674966. load_approved --merge run, reads Needs email: phone only on Keenan's tab, no deliverable email",
+   "why": "Read HubSpot again 2026-12-23 ET (read only): no Plattner company or contact, and no Lead for signal id NL-556CD43A. load_approved --merge run, reads Needs email: phone only on Keenan's tab, no deliverable email",
    "waits_on": "A good email first (Keenan, Ron or the rep's first call), then Ryan's release (Strategist runs it)"
   }
  ],

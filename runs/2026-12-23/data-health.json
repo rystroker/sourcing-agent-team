@@ -1,17 +1,17 @@
 {
  "date": "2026-12-23",
- "built_at": "2026-12-23T22:44:16Z",
+ "built_at": "2026-12-24T00:07:08Z",
  "built_on_et": "2026-12-23",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-23T22:41:16Z",
+   "at": "2026-12-24T00:00:47Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 5:41 PM ET",
+   "headline": "Last refresh 7:00 PM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 5:41 PM ET",
-    "Scoreboard: pulled 5:42 PM ET",
-    "My Projects: pulled 5:41 PM ET",
+    "Allocation and Call Sheets: pulled 7:00 PM ET",
+    "Scoreboard: pulled 7:03 PM ET",
+    "My Projects: pulled 7:00 PM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -31,10 +31,10 @@
   },
   "sheet": {
    "status": "ok",
-   "headline": "Since yesterday: 0 new projects, 40 projects newly dated, 0 new leads",
+   "headline": "Since yesterday: 1 new projects, 40 projects newly dated, 0 new leads",
    "detail": [
     "Pulled today (2026-12-23).",
-    "Since the last pull (2026-12-22): 0 new projects, 40 projects newly dated, 0 new leads.",
+    "Since the last pull (2026-12-22): 1 new projects, 40 projects newly dated, 0 new leads.",
     "Keenan last edited the sheet Dec 18, 2:14 PM ET."
    ],
    "last_edit": "2026-12-18T19:14:19Z",
