@@ -342,12 +342,17 @@ def loaded_projects(date):
     # allocated to a rep (it keeps its rep history)
     import signal_explorer as SE
     seen = {p["signal_id"] for p in out}
-    sheet, plat_on = None, None
+    sheet, plat_on, lands = None, None, None
+    import gates as G
     for r in SE.load(date):
         if not (r.get("approve_id", "").startswith(("cl:", "pl:")) and r.get("approved_at") and r.get("allocated") == "none"
-                and r.get("step") in ("Pool", "Needs HubSpot") and r.get("builder_id") and r.get("site_code")):
+                and r.get("step") in ("Pool", "Needs HubSpot") and r.get("builder_id")
+                and (r.get("site_code") or r["approve_id"].startswith("pl:land:"))):
             continue
-        k = f"AO-{r['builder_id']}-{r['site_code']}"
+        # a land row (no site code; Garman Ponder, HAT Aero, Moody Stewart, 2026-12-23: "no Lead planned") gets a Lead too,
+        # keyed by its engine id's land slug: signal_id "AO-<builder id>-L-<slug>" (Ryan, Job 1: every passed lead reaches the Pool)
+        land = "" if r.get("site_code") else r["approve_id"][len("pl:land:"):].split("|", 1)[0]
+        k = f"AO-{r['builder_id']}-{r['site_code'] or 'L-' + land}"
         if k in seen:
             continue
         seen.add(k)
@@ -363,9 +368,11 @@ def loaded_projects(date):
             plat_on = F.plat_dates()
         # the Explorer's "stage" for a Projects & land row is its type ("Project (subdivided)") and its "filed" is blank (or,
         # for a call-list row, entered_stage_on, which can be a lot deed): read stage and filing date from Keenan's row
-        f = project_filing(sheet.get((r["site_code"].strip(), r["builder"].strip())), plat_on)
+        if land and lands is None:
+            lands = {G.pl_id(s): s for s in G.sheet_rows(date) if not (s.get("site_code") or "").strip() and s.get("builder")}
+        f = project_filing(lands.get(r["approve_id"]) if land else sheet.get((r["site_code"].strip(), r["builder"].strip())), plat_on)
         out.append({"signal_id": k, "id": r["approve_id"], "builder": r["builder"], "project": r.get("project", ""),
-                    "site_code": r["site_code"], **f})
+                    "site_code": r["site_code"] or "L-" + land, **f})
     return out
 
 
@@ -499,7 +506,7 @@ def _fix(note):
     """(why, who fixes it) for a failed or held HubSpot write, from its ledger note."""
     n = (note or "").strip()
     if re.search(r"duplicate|same builder|unclear company match", n, re.I):
-        return n, "Ryan: link or new"
+        return n, "Sales manager: pick the company"
     if re.search(r"record creator|requires? an? .*owner|owner is required|hubspot_owner_id is required", n, re.I):
         return n, "Ron item 17"
     return n or "HubSpot write failed", "Strategist"
@@ -523,7 +530,7 @@ def readiness(builder, signal_id, date, ctx=None, lead_id=""):
     if "company" in miss:
         led_c = L.get(k) or {}
         if c["dupes"].get(builder):
-            why, fix = "possible duplicate: " + c["dupes"][builder], "Ryan: link or new"
+            why, fix = "possible duplicate: " + c["dupes"][builder], "Sales manager: pick the company"
         elif led_c.get("status") == "failed":
             why, fix = _fix(led_c.get("note"))
         else:
@@ -659,7 +666,7 @@ def self_test():
     finally:
         RC.key_of = _ko
     ok += [r1["missing"] == [] and r1["lead_id"] == "614", r2["missing"] == ["lead"] and r2["fix"] == "Strategist",
-           r3["missing"][0] == "company" and r3["fix"] == "Ryan: link or new", _fix("hubspot_owner_id is required by this portal")[1] == "Ron item 17"]
+           r3["missing"][0] == "company" and r3["fix"] == "Sales manager: pick the company", _fix("hubspot_owner_id is required by this portal")[1] == "Ron item 17"]
     # Projects & land / call-list Leads (2026-12-18 release): stage and filing date come from Keenan's row, never the
     # Explorer's type or a lot deed; no dated filing (or an estimated plat) -> no Lead, since a Lead is create-only
     po = {("S-9", "Plat Co"): "2026-08-11"}

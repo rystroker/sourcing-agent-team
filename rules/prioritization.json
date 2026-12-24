@@ -1447,17 +1447,20 @@
    }
   },
   "processing_step": {
-   "on": false
+   "on": true
   },
   "master_leads_foundation": {
-   "on": false
+   "on": true
   },
   "gate_every_project": {
-   "on": false,
-   "mode": "count_only"
+   "on": true,
+   "mode": "live"
   },
   "load_trigger": {
-   "on": false
+   "on": true
+  },
+  "auto_pool": {
+   "on": true
   }
  }
 }

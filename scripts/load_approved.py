@@ -170,6 +170,15 @@ def approved_calls(date):
     if not (tp and lp):
         raise SystemExit("no radar-triage.json or lead-triage.json on or before this date: nothing to load")
     calls = {d["id"]: d for d in json.load(open(tp, encoding="utf-8"))["docs"]}
+    # Data Engineer, 2026-12-23: a saved triage doc can carry its document key (make_gtm_app did(): every character outside
+    # [A-Za-z0-9_.~:@+-] becomes "_", cut at 200) instead of the lead id ("cl:S-13015-00006_KM_Homes" for
+    # "cl:S-13015-00006|KM Homes"), so Ryan's clicks missed their leads. Map a key back to the gate id it stands for.
+    gp_ = newest("runs/*/gates.json", date)
+    if gp_:
+        slug = lambda i: re.sub(r"[^A-Za-z0-9_.~:@+-]", "_", i)[:200]
+        back = {slug(g["id"]): g["id"] for g in json.load(open(gp_, encoding="utf-8")).get("rows", []) if slug(g["id"]) != g["id"]}
+        for k in [k for k in calls if k in back and back[k] not in calls]:
+            calls[back[k]] = {**calls.pop(k), "id": back[k]}
     # Ryan, 2026-12-09 ("A. Rule decides, you review exceptions"): a lead the Verify rule passes is approved by the rule
     # (rules intake.verify.auto_decide.approve). Ryan's own call on the Radar always wins: Hold or Not a fit undoes it.
     vps = []
@@ -188,6 +197,20 @@ def approved_calls(date):
             if v.get("rule") == "Approve" and v["id"] not in calls and v["id"] not in held_by_checks:
                 calls[v["id"]] = {"id": v["id"], "decision": "Approve", "builder": v.get("builder", ""), "by": "rule",
                                   "at": first.get(v["id"], vps[-1].split(os.sep)[-3])}
+    # Ryan, 2026-12-23 (Job 1: "all leads that pass through the gates end up in the Allocation pool"; "a process that the
+    # sales manager never has to fix"; "These are fixes that can happen immediately"): with fixes.auto_pool on, a lead the
+    # gate engine puts at "your approval" (every gate passed) is approved by the rule, once, for good: the approval is kept
+    # in data/registry/auto-approvals.csv (append-only; scripts/auto_release.py) so it does not flip off when the next gate
+    # run moves the lead past "your approval" (Systems Engineer review, 2026-12-23). Ryan's own Hold or Not a fit wins.
+    if (LT.P.get("fixes", {}).get("auto_pool") or {}).get("on"):
+        import auto_release as AR
+        gp = newest("runs/*/gates.json", date)
+        seen = [g for g in (json.load(open(gp, encoding="utf-8")).get("rows", []) if gp else []) if g.get("step") == "your approval"]
+        AR.record([(g["id"], g.get("builder", ""), gp.split(os.sep)[-2]) for g in seen])
+        for a_ in AR.ledger().values():
+            if a_["approved_on"] <= date and a_["id"] not in calls and a_["id"] not in held_by_checks:
+                calls[a_["id"]] = {"id": a_["id"], "decision": "Approve", "builder": a_["builder"], "by": "rule:auto_pool",
+                                   "at": a_["approved_on"]}
     rows = {r["id"]: r for r in lt["rows"]}
     # gate 3 (Ryan, 2026-12-10, "a"): a parcel found owned by someone else after Ryan approved the lead withdraws that
     # approval; an approval made after the parcel was read stands (Ryan saw the evidence)

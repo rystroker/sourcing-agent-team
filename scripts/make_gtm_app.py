@@ -154,7 +154,7 @@ const OFF=r=>r.placed==="Allocation"||WAIT.includes(r.placed);
    contact and waiting on HubSpot run in the background, one click away. "Only Elementix can provide emails or Contacts
    from raw leads (Ron or Keenan cannot)" */
 const inView=(r,k)=>k==="Approve"&&RES[r.id]&&D[r.id]==="Approve"?false:k==="Contact"?r.placed==="Needs contact"||r.placed==="Needs email":WAIT.includes(k)?r.placed===k:r.suggest===k&&!OFF(r);
-const FIXL={"Ryan: link or new":"Link or new · Ryan","Strategist":"HubSpot create · Strategist","Strategist (Mac)":"Sync on Ryan's Mac · Strategist","Ron item 17":"Owner rule · Ron (item 17)"};
+const FIXL={"Sales manager: pick the company":"Pick the company · Sales manager","Ryan: link or new":"Pick the company · Sales manager","Strategist":"HubSpot create · Strategist","Strategist (Mac)":"Sync on Ryan's Mac · Strategist","Ron item 17":"Owner rule · Ron (item 17)"};
 function hsWait(r){const m=(r.hs_missing||[]).join(", "),f=r.placed_fix||"Strategist";
 const dup=f.indexOf("Ryan")===0,mm=m.replace(/\blead\b/,"Lead");
 return `${Kit.chip(FIXL[f]||f,dup?"bad":"warn")}<small class="tg-wt tg-hs" ${HV} title="${e((dup?"Missing: "+mm+". ":"")+(r.placed_why||""))}">${dup?"Possible duplicate in HubSpot":"Missing: "+e(mm||"records")}</small>`}
@@ -308,7 +308,7 @@ const sk=view+gb+k,closed=!!shut[sk];
 return (gb==="none"?"":`<tr class="tg-gh"><td colspan="11"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"}</span>
 ${req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`)+
 (closed&&gb!=="none"?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="11"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
-root.querySelector(".tg-body").innerHTML=`<style>.tg-bg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px}.tg-bgl{border:0;background:none;padding:2px 4px;border-radius:4px;font:inherit;color:var(--k-text-2);cursor:pointer}.tg-bgl:hover{color:var(--k-action);text-decoration:underline}.tg-bgl[aria-pressed=true]{color:var(--k-text);background:var(--k-action-soft)}.tg-bgl small{font-size:12px}.tg-1row>td{white-space:nowrap;vertical-align:middle}.tg-1row .tg-b{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}.tg-1row>td.tg-1{max-width:240px;overflow:hidden;text-overflow:ellipsis;cursor:help}.tg-1row small{display:inline;margin-left:6px}.tg-1row .tg-acts{display:inline-flex;flex-wrap:nowrap;gap:4px}.tg-1row td .tg-hs{display:block;margin:2px 0 0;white-space:normal}</style><div class="tg-bar"><div class="k-seg" role="group" aria-label="Your call">${["Approve"].map((k,i)=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?(ENG?"Ready for your approval":"Suggest approve"):(ENG?"Waiting on data":"Verify first")}<span>${R.filter(r=>inView(r,k)).length}</span></button>`).join("")}</div>
+root.querySelector(".tg-body").innerHTML=`<style>.tg-bg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px}.tg-bgl{border:0;background:none;padding:2px 4px;border-radius:4px;font:inherit;color:var(--k-text-2);cursor:pointer}.tg-bgl:hover{color:var(--k-action);text-decoration:underline}.tg-bgl[aria-pressed=true]{color:var(--k-text);background:var(--k-action-soft)}.tg-bgl small{font-size:12px}.tg-1row>td{white-space:nowrap;vertical-align:middle}.tg-1row .tg-b{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}.tg-1row>td.tg-1{max-width:240px;overflow:hidden;text-overflow:ellipsis;cursor:help}.tg-1row small{display:inline;margin-left:6px}.tg-1row .tg-acts{display:inline-flex;flex-wrap:nowrap;gap:4px}.tg-1row td .tg-hs{display:block;margin:2px 0 0;white-space:normal}</style><div class="tg-bar"><div class="k-seg" role="group" aria-label="Your call">${["Approve"].map((k,i)=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?(ENG?(T.auto_pool?"Moving to Pool":"Ready for your approval"):"Suggest approve"):(ENG?"Waiting on data":"Verify first")}<span>${R.filter(r=>inView(r,k)).length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
 <span class="tg-tally tg-bg">In the background: ${[["Verify","waiting on data","a gate still open"],["Contact","waiting on a contact","phone or email missing"],["Needs HubSpot","waiting on HubSpot","Strategist"],["Hold",ENG?"held at a gate":"held by rule","review"]].map(([k,l,w])=>`<button type="button" class="tg-bgl" data-view="${k}" aria-pressed="${view===k}"><b>${R.filter(r=>inView(r,k)).length}</b> ${l} <small>(${w})</small></button>`).join(" · ")}${dec("Out")?` · <b>${dec("Out")}</b> not a fit`:""}</span>${relHtml()}</div>
@@ -620,7 +620,7 @@ def triage_section(date):
             '<div class="tg-picks"></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-029)
     task = (json.load(open(rt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(rt) else ""
-    js = TRIAGE_JS.replace("__TLW__", str(int(F.RULES["call_window"]["lead_days"]))).replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c, "task": task, "picks": company_picks(date)}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
+    js = TRIAGE_JS.replace("__TLW__", str(int(F.RULES["call_window"]["lead_days"]))).replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c, "task": task, "picks": company_picks(date), "auto_pool": AUTO_POOL}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
     return head, js
 
 
@@ -736,6 +736,8 @@ SX_DETAIL_JS = ("const RES={pass:'Pass',held:'Held',flag:'Check this',unknown:'N
 
 
 # ledger_view.lead_status groups, as the All Leads filter and All Builders columns name them (Ryan, 2026-12-18)
+# Ryan, 2026-12-23 (Job 1; fixes.auto_pool): a lead that passes every gate goes to the Allocation Pool by rule, no Approve click
+AUTO_POOL = bool((json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8")).get("fixes", {}).get("auto_pool") or {}).get("on"))
 LEAD_GROUP = {"held": "Held at a gate", "waiting": "Waiting on data", "ready": "Ready for your approval", "needs": "Needs contact or HubSpot",
               "pool": "In the Pool", "with a rep now": "With a rep now", "with a rep before": "With a rep before"}
 
@@ -743,7 +745,7 @@ LEAD_GROUP = {"held": "Held at a gate", "waiting": "Waiting on data", "ready": "
 def status_group(x):
     """The Explorer's status filter: where a project is on the one path (or with which rep)."""
     st, a = x.get("step") or "", x.get("allocated") or "none"
-    return ("With a rep now" if a == "current" else "With a rep before" if a == "past" else "Ready for your approval" if st == "your approval"
+    return ("With a rep now" if a == "current" else "With a rep before" if a == "past" else ("Passed: moving to Pool" if AUTO_POOL else "Ready for your approval") if st == "your approval"
             else "In the Pool" if st == "Pool" else "Approved: HubSpot next" if st == "Needs HubSpot" else "Needs contact" if st == "Needs contact"
             else "Held at a gate" if st.startswith("held") else "Not scored" if not st else "Waiting on data")
 

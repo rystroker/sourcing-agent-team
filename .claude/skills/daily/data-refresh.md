@@ -149,6 +149,14 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
 - `send_message` the MAIN TRUNK THREAD, the Signal Radar optimization thread, "Scoreboard to 8.5" and the STYLE &
   FORMATTING THREAD (session ids in the latest `runs/<today>/run-status.md`, or `list_sessions`): one line, the versions.
 - Release the run queue (section "Last" below), then:
+- **Auto-Pool release** (Ryan, 2026-12-23, Job 1: "all leads that pass through the gates end up in the Allocation pool";
+  `fixes.auto_pool`): `python3 -I scripts/auto_release.py --date <today>`. If `on` and `ids` is not empty, write one GTM
+  `loan_requests` doc `release-<now ISO>` (`kind: "release"`, `status: "requested"`, `ids`, `at`, `by: "rule:auto_pool"`,
+  `via: "auto"`), then `fire_trigger` "Radar release" (trig_01PX8Ri9rQxuCCpvc3YueEqq) with text "Release doc <that id>",
+  after the run queue is released so the release can take the lock, then `python3 -I scripts/auto_release.py --date <today>
+  --mark <the ids>` (each lead is released by the rule once; commit and push data/registry/auto-approvals.csv). Fire only
+  after a successful push of this run (Systems Engineer, 2026-12-23); after a refused push, list the ids as "auto-Pool
+  blocked: push refused". Put "auto-Pool: <n> released" in the final line.
 - End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM / Lead gates vK, oldest pull <time> ET, <h> leads held, <n> of <m> published today`,
   plus `; <page> stopped: <reason>` for each page `lead_pages.py --ready` stopped (its last line).
 
