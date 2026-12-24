@@ -1,0 +1,34 @@
+[
+ {
+  "builder": "Peachtree Residential; Sharp Residential",
+  "builder_id": "B307c9b82",
+  "market": "Atlanta",
+  "group": "Builder not confirmed (research done)",
+  "ids": [
+   "pi:1449356",
+   "pi:1451197",
+   "cl:S-37025-00050|Peachtree Residential",
+   "pl:S-37119-00140|Peachtree Residential",
+   "pl:S-37071-00002|Peachtree Residential"
+  ]
+ },
+ {
+  "builder": "EA Homes; Patrick Malloy Communities",
+  "builder_id": "Bc8a84e33",
+  "market": "Atlanta",
+  "group": "Builder not confirmed (research done)",
+  "ids": [
+   "pi:1449698",
+   "pi:1456659"
+  ]
+ },
+ {
+  "builder": "Almont Homes; SR Homes",
+  "builder_id": "Bf200cb86",
+  "market": "Atlanta",
+  "group": "Builder not confirmed (research done)",
+  "ids": [
+   "pi:1449937"
+  ]
+ }
+]

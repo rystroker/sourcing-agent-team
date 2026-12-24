@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-24",
+ "auto_link_min": 0.85,
+ "require_identity": true,
+ "picks": [
+  {
+   "builder": "JS Development / Envision Homes group (Raleigh)",
+   "lead_ids": [
+    "pi_raleigh:477677"
+   ],
+   "state": "NC",
+   "why": "possible duplicate: Envision Homes 30377209750 (owner Ben; shares principals per Verify facts)",
+   "candidates": [
+    {
+     "company_id": "30377209750",
+     "name": "Envision Homes",
+     "domain": "envisionhomesnc.com",
+     "state": "NC",
+     "owner": "Ben",
+     "last_activity": "2026-06-23",
+     "score": 0.55,
+     "signals": [
+      "recent_activity",
+      "rep_owner",
+      "same_state"
+     ],
+     "facts": [
+      "same state as the project",
+      "owned by Ben",
+      "activity in the last 12 months"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/30377209750"
+    }
+   ]
+  },
+  {
+   "builder": "Marquis Homes & Co",
+   "lead_ids": [
+    "pi_raleigh:508144"
+   ],
+   "state": "NC",
+   "why": "possible duplicate: contact 271076225310 (same person, email and phone) already on company 62906387557 Marquis Homes / Snyder Hankins Custom Homes",
+   "candidates": [
+    {
+     "company_id": "62906387557",
+     "name": "Marquis Homes",
+     "domain": "",
+     "state": "",
+     "owner": "Mike",
+     "last_activity": "2026-12-18",
+     "score": 0.45,
+     "signals": [
+      "core_name",
+      "recent_activity",
+      "rep_owner"
+     ],
+     "facts": [
+      "same core name (LLC, Homes, Inc. aside)",
+      "owned by Mike",
+      "activity in the last 12 months"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/62906387557"
+    }
+   ]
+  }
+ ],
+ "auto": [],
+ "built_at": "2026-12-24T20:48:30Z"
+}

@@ -1,0 +1,32 @@
+rep,builder,arm,day,group,days_late,next,next_due,overdue,due_next_bd,touches,calls,emails,last_touch,steps,status
+Ben Conte,Impression Homes,control,8,later,0,Your own cadence,,,Day 8 follow-up call,2,1,1,2026-12-15,2/6,filled
+Ben Conte,Cross Custom Homes,control,8,later,0,Your own cadence,,,Day 8 follow-up call,2,1,1,2026-12-15,2/6,filled
+Ben Conte,Hopper Communities,loop,8,overdue,3,Day 5 follow-up call,2026-12-21,Day 5 follow-up call 3 bd; Day 6 Email 2 2 bd,Day 8 follow-up call,4,3,1,2026-12-15,2/6,filled
+Ben Conte,Family Building Company,control,7,later,0,Your own cadence,,,,2,1,1,2026-12-16,2/6,filled
+Ben Conte,NEW HOME INC LLC,loop,17,overdue,12,Day 5 follow-up call,2026-12-08,Day 5 follow-up call 12 bd; Day 6 Email 2 11 bd; Day 8 follow-up call 9 bd; Day 10 Email 3 7 bd,,5,2,3,2026-12-02,2/6,filled
+Ben Conte,TruForge Homes,loop,14,overdue,6,Day 8 follow-up call,2026-12-16,Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd,,5,3,2,2026-12-15,4/6,filled
+Ben Conte,AZ Homes,control,0,notstarted,0,Your own cadence,,,Day 1 call; Day 1 Email 1,0,0,0,,0/6,filled
+Ben Conte,TRIPLE A HOMES INC,control,7,later,0,Your own cadence,,,,4,2,2,2026-12-16,4/6,filled
+Ben Conte,Mangum Design-Build,loop,7,overdue,2,Day 5 follow-up call,2026-12-22,Day 5 follow-up call 2 bd; Day 6 Email 2 1 bd,,2,1,1,2026-12-16,2/6,filled
+Ben Conte,Raleigh Custom Homes,control,7,later,0,Your own cadence,,,,2,1,1,2026-12-16,2/6,filled
+Ben Conte,Gracepoint Homes,loop,6,overdue,1,Day 5 follow-up call,2026-12-23,Day 5 follow-up call 1 bd,Day 6 Email 2,3,2,1,2026-12-17,2/6,filled
+Ben Conte,Veer Homes,control,8,later,0,Your own cadence,,,Day 8 follow-up call,2,1,1,2026-12-15,2/6,filled
+Ben Conte,Marbella Homes,loop,3,later,0,Day 5 follow-up call,2026-12-29,,,2,1,1,2026-12-22,2/6,filled
+Ben Conte,Rockhaven Homes,loop,0,notstarted,0,Day 1 call · starts with your first attempt,,,Day 1 call; Day 1 Email 1,0,0,0,,0/6,filled
+Michael Lipman,Ascot Homes,loop,18,overdue,10,Day 8 follow-up call,2026-12-10,Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd,,3,1,2,2026-12-16,3/6,filled
+Michael Lipman,Baker Residential,loop,0,notstarted,0,Day 1 call · starts with your first attempt,,,Day 1 call; Day 1 Email 1,0,0,0,,0/6,filled
+Michael Lipman,DURHAM BUILDING CO LLC,control,5,later,0,Your own cadence,,,Day 5 follow-up call,1,0,1,2026-12-18,1/6,filled
+Michael Lipman,WEAVER HOMES,loop,0,notstarted,0,Day 1 call · starts with your first attempt,,,Day 1 call; Day 1 Email 1,0,0,0,,0/6,filled
+Michael Lipman,"BUILD RALEIGH, LLC",loop,14,overdue,9,Day 5 follow-up call,2026-12-11,Day 5 follow-up call 9 bd; Day 6 Email 2 8 bd; Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd,,1,0,1,2026-12-07,1/6,filled
+Michael Lipman,Marquis Homes / Snyder Hankins Custom Homes,control,5,later,0,Your own cadence,,,Day 5 follow-up call,1,0,1,2026-12-18,1/6,filled
+Michael Lipman,Caruso Homes,loop,18,overdue,10,Day 8 follow-up call,2026-12-10,Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd,,3,1,2,2026-12-14,3/6,filled
+Michael Lipman,Bridgeport Homes,loop,0,notstarted,0,Day 1 call · starts with your first attempt,,,Day 1 call; Day 1 Email 1,0,0,0,,0/6,filled
+Michael Lipman,RiverWILD,loop,18,overdue,13,Day 5 follow-up call,2026-12-07,Day 5 follow-up call 13 bd; Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd,,2,0,2,2026-12-08,2/6,filled
+Michael Lipman,America Intownhomes,loop,14,overdue,9,Day 5 follow-up call,2026-12-11,Day 5 follow-up call 9 bd; Day 6 Email 2 8 bd; Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd,,1,0,1,2026-12-07,1/6,filled
+Michael Lipman,CMC Enterprises,loop,9,overdue,4,Day 5 follow-up call,2026-12-18,Day 5 follow-up call 4 bd; Day 6 Email 2 3 bd; Day 8 follow-up call 1 bd,,1,0,1,2026-12-14,1/6,filled
+Michael Lipman,South Creek Construction,loop,13,overdue,8,Day 5 follow-up call,2026-12-14,Day 5 follow-up call 8 bd; Day 8 follow-up call 5 bd; Day 10 Email 3 3 bd,,2,0,2,2026-12-16,2/6,filled
+Michael Lipman,Giddens Homes,,,,0,,,,,,,,,0/6,locked
+Michael Lipman,Four Corners of Charlotte,loop,0,notstarted,0,Day 1 call · starts with your first attempt,,,Day 1 call; Day 1 Email 1,0,0,0,,0/6,filled
+Michael Lipman,SHAIL CONSTRUCTION,control,9,later,0,Your own cadence,,,,2,1,1,2026-12-14,2/6,filled
+Michael Lipman,Scott Lee Homes,loop,0,notstarted,0,Day 1 call · starts with your first attempt,,,Day 1 call; Day 1 Email 1,0,0,0,,0/6,filled
+Michael Lipman,Speight Built,control,9,later,0,Your own cadence,,,,2,1,1,2026-12-14,2/6,filled

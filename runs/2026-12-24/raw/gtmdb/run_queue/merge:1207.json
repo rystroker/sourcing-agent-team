@@ -1,0 +1,1 @@
+{"id": "merge:1207", "data": {"finished_at": "2026-12-18T17:08:00Z", "fired_by": "main trunk: urgent fix, held row opened another lead's record", "key": "", "kind": "merge", "requested_at": "2026-12-18T17:07:00Z", "result": "main 2296a3ea: held-record-index", "since": "2026-12-18T17:07:00Z", "status": "done"}, "version": 2, "updatedAt": "2026-12-18T17:07:03.53226Z"}

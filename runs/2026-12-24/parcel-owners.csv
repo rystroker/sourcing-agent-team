@@ -1,0 +1,5 @@
+id,parcel_id,parcel_match,owner_name,owner_type,owner_entity_id,owner_people,owner_since,deed_url,parcel_address,checked_on,parcel_lat,parcel_lon,parcel_county
+pi_raleigh:523782,af015bc7-a736-5846-b50a-72558013e940,exact,GARMAN HOMES LLC,COMPANY,449bf01a-6ecc-5b2d-a897-ab69ab42b641,JAMES GARMAN|WILLIAM ANDERSON,2026-11-24,https://app.elementix.com/documents/deed/b0a646a2-69e6-419f-89ba-399ab2d8feb0,"1200 PONDER LAKE PKWY, Wake County, NC",2026-12-24,,,Wake County|NC
+pi_raleigh:1408203,2706d742-b855-5aec-adea-e4147c8aa727,exact,,,,,,,"2100 LOWERY ESTATES DR, Wake County, NC",2026-12-24,36.019848,-78.571304,Wake County|NC
+pi_raleigh:19550019,e82602e5-e132-522c-bc75-c6f15cf45323,exact,,,,,,,"2123 BELFIELD LN HILLSBOROUGH, NC 27278",2026-12-24,36.097446,-79.054535,Orange County|NC
+pi_raleigh:483194,,none,,,,,,,"717 MOONBEAM DR, Wake County, NC",2026-12-24,,,

@@ -1,0 +1,7 @@
+{
+ "date": "2026-12-24",
+ "queries": {
+  "open": "SELECT hs_object_id, dealname, dealstage, hubspot_owner_id, amount, requested_loan_amount, number_of_units, number_of_lots, hs_next_step, closedate, closed_lost_reason_dropdown, closed_lost_reason, former_deal_stage, hs_v2_date_entered_current_stage, createdate, hs_v2_date_entered_1158225588, hs_v2_date_entered_1322133851, hs_v2_date_entered_1158225589, hs_v2_date_entered_1158225664 FROM DEAL WHERE pipeline = '791216433' AND hs_is_closed = 'false' LIMIT 500",
+  "submitted": "SELECT hs_object_id, dealname, dealstage, hubspot_owner_id, amount, requested_loan_amount, number_of_units, number_of_lots, hs_next_step, closedate, closed_lost_reason_dropdown, closed_lost_reason, former_deal_stage, hs_v2_date_entered_current_stage, createdate, hs_v2_date_entered_1158225588, hs_v2_date_entered_1322133851, hs_v2_date_entered_1158225589, hs_v2_date_entered_1158225664 FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225588 >= '2026-01-01' LIMIT 500"
+ }
+}

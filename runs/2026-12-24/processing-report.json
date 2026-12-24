@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-24T21:11:40Z",
+ "by": "Daily run 2026-12-24 processing",
+ "score": 2,
+ "score_line": "checks not run = 2 (target 0)",
+ "before": 2,
+ "worked": [],
+ "still_not_run": [
+  {
+   "id": "pi:1674735",
+   "builder": "Keystone Custom Homes (Evans Coghill Homes)",
+   "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
+   "check": "HubSpot read-back",
+   "why": "read back run today: the HubSpot record is missing; this run writes nothing to HubSpot",
+   "waits_on": "Ryan (release creates the record)"
+  },
+  {
+   "id": "pi:1674966",
+   "builder": "Plattner Custom Builders",
+   "project": "Giordano",
+   "check": "HubSpot read-back",
+   "why": "read back run today: the HubSpot record is missing; this run writes nothing to HubSpot",
+   "waits_on": "Ryan (release creates the record)"
+  }
+ ],
+ "todo_key": "efcaf249e01b6b32"
+}

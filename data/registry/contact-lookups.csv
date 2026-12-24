@@ -44,3 +44,12 @@ pl:land:everrange-parcels-26b-18|Dostie Homes LLC,Dostie Homes LLC,2026-12-23,fo
 pl:land:everrange-parcels-26b-18|Providence Construction Co,Providence Construction Co,2026-12-23,found,"Entity PROVIDENCE CONSTRUCTION CO FL (similarity 1.0); current SOS president, signer on 892 docs; paid unlock; email deliverable on the builder's domain; 3 phon",yes,yes,
 pl:land:everrange-parcels-26b-18|Riverside Homes of North Florida,Riverside Homes of North Florida,2026-12-23,found,"Entity RIVERSIDE HOMES OF NORTH FLORIDA INC FL (similarity 1.0); current SOS president, signer on 513 docs; paid unlock; phones only (no mobile), no email found",yes,no,
 pl:land:everrange-parcels-26b-18|ICI Homes,ICI Homes,2026-12-23,found,Entity ICI HOMES RESIDENTIAL HOLDINGS LLC FL (the ICI entity with a current SOS president; Elementix names him ICI Homes chairman and CEO); paid unlock; email d,yes,yes,
+pl:S-48121-02620|First Texas Homes,First Texas Homes,2026-12-24,no_officer,Entity FIRST TEXAS HOMES TX: no current SOS officer on record; signers only. HubSpot contact on the company is Disqualified,no,no,
+pl:S-48085-04246|First Texas Homes,First Texas Homes,2026-12-24,no_officer,Entity FIRST TEXAS HOMES TX: no current SOS officer on record; signers only. HubSpot contact on the company is Disqualified,no,no,
+cl:S-48491-00134|GFO Home,GFO Home,2026-12-24,bad_email,free re-read of the [removed] lookup; every email risky,yes,no,differs
+cl:S-48491-00129|Stylecraft,Stylecraft,2026-12-24,found,free re-read; agrees with the HubSpot contact,yes,yes,agrees
+cl:S-37183-05033|Massengill Design-Build,Massengill Design-Build,2026-12-24,found,free re-read; agrees with the HubSpot contact,yes,yes,agrees
+cl:S-12057-00897|CARDEL FL HOMES LLC,CARDEL FL HOMES LLC,2026-12-24,bad_email,free re-read; no deliverable email,yes,no,not_found
+cl:S-37119-00549|DESIGNER CONSTRUCTION,DESIGNER CONSTRUCTION,2026-12-24,found,free re-read; phone agrees with the HubSpot contact,yes,yes,agrees
+cl:S-48085-04278|First Texas Homes,First Texas Homes,2026-12-24,no_officer,Entity FIRST TEXAS HOMES TX: no current SOS officer on record; signers only. HubSpot contact on the company is Disqualified,no,no,
+cl:S-13117-00181|Patrick Malloy Communities,Patrick Malloy Communities,2026-12-24,no_officer,PMCO BROAD HOLLOW LLC and PATRICK MALLOY COMMUNITIES LLC: no officer or signer on record,no,no,

@@ -48,9 +48,7 @@ L-000047,S-48491-00121|Caledonia Builders|Northfork,2026-12-18,matched by id or 
 L-000048,S-48491-00283|Clark Wilson Builder|Siena South,2026-12-18,matched by id or site + builder
 L-000049,S-48491-00047|EHT OF TEXAS|Parmer Ranch,2026-12-18,matched by id or site + builder
 L-000050,S-48491-00001|EHT OF TEXAS|Santa Rita Ranch,2026-12-18,matched by id or site + builder
-L-000051,S-48491-00097|GFO Home|Danielle'S Trace,2026-12-18,matched by id or site + builder
 L-000052,S-48491-00032|GFO Home|Lariat,2026-12-18,matched by id or site + builder
-L-000053,S-48491-00134|GFO Home|Lariat Secs,2026-12-18,matched by id or site + builder
 L-000054,S-48491-00076|GFO Home|Saddleback At Santa Rita Ranch,2026-12-18,matched by id or site + builder
 L-000055,S-48491-00229|JHJ DREAM HOMES OF TEXAS LP dba GRAND ENDEAVOR HOMES|Villa Torre,2026-12-18,matched by id or site + builder
 L-000056,S-48491-00113|Jimmy Jacobs Homes|Tesoro,2026-12-18,matched by id or site + builder
@@ -927,12 +925,8 @@ L-000929,cons:2cb56059d3,2026-12-20,matched by id or site + builder
 L-000930,cons:45ea9a8981,2026-12-20,matched by id or site + builder
 L-000931,pi_dfw:12743894,2026-12-20,matched by id or site + builder
 L-000932,cons:7c7c7cb1eb,2026-12-20,matched by id or site + builder
-L-000933,cons:9e81d21424,2026-12-20,matched by id or site + builder
-L-000934,cons:8048413090,2026-12-20,matched by id or site + builder
 L-000935,cons:d0bc4a16a0,2026-12-20,matched by id or site + builder
-L-000936,cons:d3fb78b54a,2026-12-20,matched by id or site + builder
 L-000937,cons:db8bc66f9c,2026-12-20,matched by id or site + builder
-L-000938,cons:3604990290,2026-12-20,matched by id or site + builder
 L-000939,pi_dfw:16403481,2026-12-20,matched by id or site + builder
 L-000940,pi_dfw:16402363,2026-12-20,matched by id or site + builder
 L-000941,pi_dfw:12743944,2026-12-20,matched by id or site + builder
@@ -945,9 +939,7 @@ L-000947,cons:61db58357f,2026-12-20,matched by id or site + builder
 L-000948,cons:0b5c9f1f3c,2026-12-20,matched by id or site + builder
 L-000949,pi_dfw:16403474,2026-12-20,matched by id or site + builder
 L-000950,cons:0b901bab65,2026-12-20,matched by id or site + builder
-L-000951,cons:3f91592743,2026-12-20,matched by id or site + builder
 L-000952,cons:d15c39af79,2026-12-20,matched by id or site + builder
-L-000953,cons:749b88cb4f,2026-12-20,matched by id or site + builder
 L-000954,cons:1eb3202a72,2026-12-20,matched by id or site + builder
 L-000955,cons:68f056b0b2,2026-12-20,matched by id or site + builder
 L-000956,pi_dfw:14869696,2026-12-20,matched by id or site + builder
@@ -957,8 +949,6 @@ L-000959,cons:031d31b3db,2026-12-20,matched by id or site + builder
 L-000960,cons:746ed36529,2026-12-20,matched by id or site + builder
 L-000961,cons:7c01cef012,2026-12-20,matched by id or site + builder
 L-000962,cons:d4cc753657,2026-12-20,matched by id or site + builder
-L-000963,cons:5b92b84dcb,2026-12-20,matched by id or site + builder
-L-000964,cons:faf475da8b,2026-12-20,matched by id or site + builder
 L-000965,cons:b562c68021,2026-12-20,matched by id or site + builder
 L-000966,cons:7d312517aa,2026-12-20,matched by id or site + builder
 L-000967,cons:b444edba55,2026-12-20,matched by id or site + builder
@@ -1010,3 +1000,150 @@ L-001012,jax_dec23:246735217:seda-construction,2026-12-23,matched by id or site 
 L-001013,jax_dec23:279729527:seda-construction,2026-12-23,matched by id or site + builder
 L-001014,jax_dec23:296359585:semanik-investment-corp,2026-12-23,matched by id or site + builder
 L-001015,newphase_dec23:ponder-1400:garman,2026-12-23,matched by id or site + builder
+L-001016,S-13117-00140|KM Homes|Glory Meadows,2026-12-24,matched by id or site + builder
+L-001017,S-48491-00293|Blackburn Group Llc|Junction At 1460 (Amd),2026-12-24,matched by id or site + builder
+L-001018,S-48491-00134|GFO Home|Lariat Secs,2026-12-24,matched by id or site + builder
+L-001019,S-37025-00120|Accent Homes|Hugh Hill,2026-12-24,matched by id or site + builder
+L-001020,S-37025-00095|Accent Homes|Sherwood Hills,2026-12-24,matched by id or site + builder
+L-001021,S-37071-00007|BELMONT RESIDENTIAL LLC|Southpoint Road / Julia Avenue,2026-12-24,matched by id or site + builder
+L-001022,S-37071-00114|Brookline Homes|Aberfoyle Village,2026-12-24,matched by id or site + builder
+L-001023,S-37071-00128|Brookline Homes|Beatty Woods,2026-12-24,matched by id or site + builder
+L-001024,S-37071-00074|Brookline Homes|Cramerton Mills,2026-12-24,matched by id or site + builder
+L-001025,S-37071-00055|Brookline Homes|Eagle Park,2026-12-24,matched by id or site + builder
+L-001026,S-37071-00141|Brookline Homes|Eagle Park Townhomes,2026-12-24,matched by id or site + builder
+L-001027,S-37071-00139|Brookline Homes|Mountain Island Village,2026-12-24,matched by id or site + builder
+L-001028,S-37071-00111|Brookline Homes|Rhyne Court Townhomes,2026-12-24,matched by id or site + builder
+L-001029,S-37071-00113|Brookline Homes|Villages At Cramerton Mills Townhomes,2026-12-24,matched by id or site + builder
+L-001030,S-37071-00090|Brookline Homes|Waters Edge,2026-12-24,matched by id or site + builder
+L-001031,S-37025-00172|Brookline Homes|Wilkinson Court Se,2026-12-24,matched by id or site + builder
+L-001032,S-37025-00064|Classica Homes|Granary Oaks,2026-12-24,matched by id or site + builder
+L-001033,S-45057-00019|Essex Homes|Covington South,2026-12-24,matched by id or site + builder
+L-001034,S-45057-00037|Essex Homes|Springview,2026-12-24,matched by id or site + builder
+L-001035,S-37071-00034|Essex Homes|The Conservancy At Mclean,2026-12-24,matched by id or site + builder
+L-001036,S-37071-00048|Evans Coghill Homes II|Mcadenville Village,2026-12-24,matched by id or site + builder
+L-001037,S-37025-00014|H & H Homes|Bedford Farms,2026-12-24,matched by id or site + builder
+L-001038,S-37179-00171|H & H Homes|Poplin Glen,2026-12-24,matched by id or site + builder
+L-001039,S-37179-00187|H & H Homes|Poplin Trace,2026-12-24,matched by id or site + builder
+L-001040,S-37025-00102|H & H Homes|Village At Kellswater,2026-12-24,matched by id or site + builder
+L-001041,S-37119-00513|KD RAYNA CHARLOTTE LLC|RAYNA TOWNHOUSES,2026-12-24,matched by id or site + builder
+L-001042,S-37025-00026|Mcgee Huntley|Bethel Glen,2026-12-24,matched by id or site + builder
+L-001043,S-37025-00015|Mcgee Huntley|Fieldstone,2026-12-24,matched by id or site + builder
+L-001044,S-37097-00120|Mcgee Huntley|Harris Farms,2026-12-24,matched by id or site + builder
+L-001045,S-37071-00095|metropolitan group|South South Point Road,2026-12-24,matched by id or site + builder
+L-001046,S-37097-00199|Nest Homes|Dogwood,2026-12-24,matched by id or site + builder
+L-001047,S-37097-00143|Nest Homes|Oakridge Farms,2026-12-24,matched by id or site + builder
+L-001048,S-45057-00012|Nest Homes|Prestwick,2026-12-24,matched by id or site + builder
+L-001049,P-37119-00032|Nest Homes|subdivision plat of 406 crestdale road,2026-12-24,matched by id or site + builder
+L-001050,S-37071-00116|NewStyle Communities|1776 Gastonia,2026-12-24,matched by id or site + builder
+L-001051,S-37071-00084|NewStyle Communities|Courtyards At Cramerton,2026-12-24,matched by id or site + builder
+L-001052,S-37071-00080|NW Lake Wylie|Hunts Point,2026-12-24,matched by id or site + builder
+L-001053,S-37071-00024|NW Lake Wylie|Overlake,2026-12-24,matched by id or site + builder
+L-001054,S-37025-00079|Orleans Homes|Peach Orchard,2026-12-24,matched by id or site + builder
+L-001055,S-37071-00002|Peachtree Residential|South Shores,2026-12-24,matched by id or site + builder
+L-001056,S-37071-00146|Profile Homes|Copper Mill,2026-12-24,matched by id or site + builder
+L-001057,S-37071-00143|Thomas Construction & Restoration|Dixon Village,2026-12-24,matched by id or site + builder
+L-001058,S-37071-00108|Wjh LLC|Ashley Place,2026-12-24,matched by id or site + builder
+L-001059,S-37071-00096|Wjh LLC|Clineland,2026-12-24,matched by id or site + builder
+L-001060,S-37071-00023|Wjh LLC|Craven Street,2026-12-24,matched by id or site + builder
+L-001061,S-37071-00037|Wjh LLC|Pinnacles At Unity Grove,2026-12-24,matched by id or site + builder
+L-001062,cons:9e81d21424,2026-12-24,matched by id or site + builder
+L-001063,cons:8048413090,2026-12-24,matched by id or site + builder
+L-001064,cons:d3fb78b54a,2026-12-24,matched by id or site + builder
+L-001065,cons:3604990290,2026-12-24,matched by id or site + builder
+L-001066,cons:3f91592743,2026-12-24,matched by id or site + builder
+L-001067,cons:749b88cb4f,2026-12-24,matched by id or site + builder
+L-001068,cons:5b92b84dcb,2026-12-24,matched by id or site + builder
+L-001069,cons:faf475da8b,2026-12-24,matched by id or site + builder
+L-001070,S-48167-00226|BHD HOMES LLC|Salt & Stone,2026-12-24,matched by id or site + builder
+L-001071,S-48039-00094|DSLD Homes|Aldeana,2026-12-24,matched by id or site + builder
+L-001072,S-48167-00124|EHT OF TEXAS|Townharbour Estates,2026-12-24,matched by id or site + builder
+L-001073,S-48201-01579|EUROPA HOMES|Buckingham Place Views,2026-12-24,matched by id or site + builder
+L-001074,S-48339-00277|First America Homes|Granger Pines,2026-12-24,matched by id or site + builder
+L-001075,S-48039-00160|HOWARD STREET CONDOS LP|The Village Sd,2026-12-24,matched by id or site + builder
+L-001076,S-48039-00164|HOWARD STREET CONDOS LP|West Palm Village,2026-12-24,matched by id or site + builder
+L-001077,S-48339-00193|Signorelli Company|Chapel Run,2026-12-24,matched by id or site + builder
+L-001078,S-48201-00571|STONEMANOR HOMES|Alicante,2026-12-24,matched by id or site + builder
+L-001079,S-48039-00052|Terrenos Houston|Braebend Estates,2026-12-24,matched by id or site + builder
+L-001080,S-48339-00267|Terrenos Houston|Deer Haven Village,2026-12-24,matched by id or site + builder
+L-001081,S-48339-00117|Terrenos Houston|Hidden Forest Est,2026-12-24,matched by id or site + builder
+L-001082,S-48039-00063|Terrenos Houston|Lincoln Park,2026-12-24,matched by id or site + builder
+L-001083,S-48201-01103|ZOOM HOMES LLC|Landa Views,2026-12-24,matched by id or site + builder
+L-001084,S-48201-01513|ZOOM HOMES LLC|Reynolds Landing,2026-12-24,matched by id or site + builder
+L-001085,S-37101-00018|CARROLL CONSTRUCTION HOMES|Banner Ridge Ph 1,2026-12-24,matched by id or site + builder
+L-001086,S-37101-05015|CARROLL CONSTRUCTION HOMES|Barbour'S Place,2026-12-24,matched by id or site + builder
+L-001087,S-37101-10078|CARROLL CONSTRUCTION HOMES|Flower Hill,2026-12-24,matched by id or site + builder
+L-001088,S-37101-00143|CARROLL CONSTRUCTION HOMES|Langdon Pond,2026-12-24,matched by id or site + builder
+L-001089,S-37101-05261|CARROLL CONSTRUCTION HOMES|Savanna Oaks,2026-12-24,matched by id or site + builder
+L-001090,S-37101-10223|Fleming Homes|Whisper Hill,2026-12-24,matched by id or site + builder
+L-001091,S-37101-10213|Gammon Communities|The Reserves At Old Sanders,2026-12-24,matched by id or site + builder
+L-001092,S-37183-15026|GEMSTONE HOMES LLC|Gemstone Homes Llc Prop,2026-12-24,matched by id or site + builder
+L-001093,S-37101-10232|GLENWOOD HOMES LLC|Winchester,2026-12-24,matched by id or site + builder
+L-001094,"S-37101-10064|ICG Homes, LLC|Earp Farm West",2026-12-24,matched by id or site + builder
+L-001095,S-37183-00042|McKee Homes|Holston,2026-12-24,matched by id or site + builder
+L-001096,S-37183-50045|McKinley Homes|Wilmington Courtyard,2026-12-24,matched by id or site + builder
+L-001097,S-48491-00258|Risewell Homes|Bluffview,2026-12-24,matched by id or site + builder
+L-001098,P-37119-00253|Hopper Communities|BUCKLEY TERRACES,2026-12-24,matched by id or site + builder
+L-001099,S-45091-00097|Hopper Communities|Fergus Crossing,2026-12-24,matched by id or site + builder
+L-001100,P-37119-00123|Hopper Communities|Hollis Road Site,2026-12-24,matched by id or site + builder
+L-001101,S-37071-00066|Hopper Communities|Mooreland Oaks,2026-12-24,matched by id or site + builder
+L-001102,P-37119-00281|Hopper Communities|Mountain Park Village,2026-12-24,matched by id or site + builder
+L-001103,S-45091-00107|Hopper Communities|Plat 171-269-271 (Court),2026-12-24,matched by id or site + builder
+L-001104,S-37071-00001|Hopper Communities|Stonewater Bay,2026-12-24,matched by id or site + builder
+L-001105,P-37119-00115|JR Homes|Chestnut Hill Subdivision,2026-12-24,matched by id or site + builder
+L-001106,S-37071-00093|JR Homes|Lakefront Woods,2026-12-24,matched by id or site + builder
+L-001107,S-37071-00046|JR Homes|Southpoint Woods,2026-12-24,matched by id or site + builder
+L-001108,S-37025-00091|Niblock Homes|Addison Park,2026-12-24,matched by id or site + builder
+L-001109,S-37025-00014|Niblock Homes|Bedford Farms,2026-12-24,matched by id or site + builder
+L-001110,S-37025-00071|Niblock Homes|Brighton Park,2026-12-24,matched by id or site + builder
+L-001111,"P-37119-00040|Niblock Homes|Brigman Crossing;\nCentury Communities Southeast, LLC",2026-12-24,matched by id or site + builder
+L-001112,S-37025-00009|Niblock Homes|Hunton Forest,2026-12-24,matched by id or site + builder
+L-001113,S-37025-00063|Niblock Homes|Kensington,2026-12-24,matched by id or site + builder
+L-001114,S-37025-00100|Niblock Homes|Kensley,2026-12-24,matched by id or site + builder
+L-001115,S-37025-00074|Niblock Homes|Olde Homestead,2026-12-24,matched by id or site + builder
+L-001116,S-37025-00070|Niblock Homes|Overbrook Manor,2026-12-24,matched by id or site + builder
+L-001117,S-37025-00044|Niblock Homes|Red Hill,2026-12-24,matched by id or site + builder
+L-001118,S-37025-00103|Niblock Homes|Woodbridge,2026-12-24,matched by id or site + builder
+L-001119,S-37071-00008|Northway Homes|Jenkins Heights,2026-12-24,matched by id or site + builder
+L-001120,S-37071-00133|Northway Homes|Northway @ Huffstettler,2026-12-24,matched by id or site + builder
+L-001121,P-37119-00091|Northway Homes|Northway at Grier Meadows,2026-12-24,matched by id or site + builder
+L-001122,P-37119-00097|Northway Homes|Northway at Kentberry,2026-12-24,matched by id or site + builder
+L-001123,S-37025-00161|Prespro Homes|Hillside St Townhomes,2026-12-24,matched by id or site + builder
+L-001124,S-37025-00147|PresPro Homes & Neighborhoods|Grand Sabana,2026-12-24,matched by id or site + builder
+L-001125,S-37071-00011|PresPro Homes & Neighborhoods|N. Scruggs Street & W. Walnut Avenue,2026-12-24,matched by id or site + builder
+L-001126,S-37025-00130|PresPro Homes & Neighborhoods|Poplar Cove,2026-12-24,matched by id or site + builder
+L-001127,S-37025-00136|PresPro Homes & Neighborhoods|Prosperity Place,2026-12-24,matched by id or site + builder
+L-001128,S-48201-00564|America Intownhomes|Kolbe Farms,2026-12-24,matched by id or site + builder
+L-001129,S-48339-00354|Caruso Homes|Copia Pines,2026-12-24,matched by id or site + builder
+L-001130,S-48339-00248|Caruso Homes|Timber Hollow,2026-12-24,matched by id or site + builder
+L-001131,P-48201-00107|City Choice Homes|Colonial Green,2026-12-24,matched by id or site + builder
+L-001132,S-48201-01071|City Choice Homes|Park At Pinemont Annex East,2026-12-24,matched by id or site + builder
+L-001133,S-48201-01267|City Choice Homes|Park At Pinemont Annex West,2026-12-24,matched by id or site + builder
+L-001134,P-48201-00084|City Choice Homes|Sugarland Point,2026-12-24,matched by id or site + builder
+L-001135,P-48201-00133|City Choice Homes|Timbergrove Pines,2026-12-24,matched by id or site + builder
+L-001136,S-48339-00213|Newmark Homes|Wildtree,2026-12-24,matched by id or site + builder
+L-001137,S-48201-01022|Risewell Homes|Tidwell Landing North,2026-12-24,matched by id or site + builder
+L-001138,S-48201-00979|Risewell Homes|Tidwell Landing South,2026-12-24,matched by id or site + builder
+L-001139,S-48201-01636|Riverway Homes|Hardy Views,2026-12-24,matched by id or site + builder
+L-001140,S-48039-00086|RiverWILD|Riverwood Ranch North,2026-12-24,matched by id or site + builder
+L-001141,S-37183-05005|Baker Residential|Atwater Station,2026-12-24,matched by id or site + builder
+L-001142,S-37063-05051|Caruso Homes|Townes On Leesville,2026-12-24,matched by id or site + builder
+L-001143,S-37101-05652|Family Building Company|S & B Real Estate Ventures Llc,2026-12-24,matched by id or site + builder
+L-001144,P-37063-20004|Hopper Communities|Sherron Creek-CD Only,2026-12-24,matched by id or site + builder
+L-001145,S-37101-10027|JSJ Builders|Buckhead Ph 1,2026-12-24,matched by id or site + builder
+L-001146,S-37101-10175|JSJ Builders|Peedin Ridge,2026-12-24,matched by id or site + builder
+L-001147,S-37101-05230|JSJ Builders|Powhatan Rd Tract,2026-12-24,matched by id or site + builder
+L-001148,S-37183-00038|Massengill Design-Build|Hilltop Bluffs,2026-12-24,matched by id or site + builder
+L-001149,S-37101-10171|NEW HOME INC LLC|Parkers Landing Ph 2,2026-12-24,matched by id or site + builder
+L-001150,S-37101-05092|RiverWILD|East River Ph 1,2026-12-24,matched by id or site + builder
+L-001151,S-37101-05167|RiverWILD|Marin Woods Ph 1,2026-12-24,matched by id or site + builder
+L-001152,"S-37101-10194|RiverWILD|Riverwood Ranch Phases 2A,2B And 2D",2026-12-24,matched by id or site + builder
+L-001153,S-37101-10198|RiverWILD|Sommerset Pond,2026-12-24,matched by id or site + builder
+L-001154,"S-37183-05051|Rock Service Station, LLC|Mornington Estates",2026-12-24,matched by id or site + builder
+L-001155,"S-37183-05052|Rock Service Station, LLC|Mornington Estates Ease",2026-12-24,matched by id or site + builder
+L-001156,"S-37183-05239|Rock Service Station, LLC|Mornington Estates Exmpt",2026-12-24,matched by id or site + builder
+L-001157,"P-37183-05007|Rock Service Station, LLC|Sword Development Subdivision - Old Stage Rd",2026-12-24,matched by id or site + builder
+L-001158,S-37101-10037|Scott Lee Homes|Carolina Landing Ph 3,2026-12-24,matched by id or site + builder
+L-001159,S-37101-10106|Scott Lee Homes|Hickory Hills Sect 4,2026-12-24,matched by id or site + builder
+L-001160,S-37101-05150|Scott Lee Homes|Kamdon Ranch Ph 2B,2026-12-24,matched by id or site + builder
+L-001161,S-37101-10174|Scott Lee Homes|Pate Landing,2026-12-24,matched by id or site + builder
+L-001162,"P-37085-00055|WEAVER HOMES|Land 2020, INC",2026-12-24,matched by id or site + builder

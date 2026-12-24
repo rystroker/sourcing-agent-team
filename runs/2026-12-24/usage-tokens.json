@@ -1,0 +1,45 @@
+{
+ "note": "from subagent notifications; Strategist own tokens in the session meter",
+ "agents": [
+  {
+   "agent": "scoreboard",
+   "model": "sonnet",
+   "tokens": 192340
+  },
+  {
+   "agent": "builder-prioritization",
+   "model": "inherited",
+   "tokens": 429131
+  },
+  {
+   "agent": "held-research-1",
+   "model": "sonnet",
+   "tokens": 286813
+  },
+  {
+   "agent": "held-research-2",
+   "model": "sonnet",
+   "tokens": 192674
+  },
+  {
+   "agent": "held-research-3",
+   "model": "sonnet",
+   "tokens": 301773
+  },
+  {
+   "agent": "held-research-4",
+   "model": "sonnet",
+   "tokens": 166260
+  },
+  {
+   "agent": "pull-queue worker",
+   "model": "haiku",
+   "tokens": 212652
+  },
+  {
+   "agent": "builder-prioritization processing",
+   "model": "sonnet",
+   "tokens": 263407
+  }
+ ]
+}

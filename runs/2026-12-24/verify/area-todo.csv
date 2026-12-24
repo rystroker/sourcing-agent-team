@@ -1,0 +1,6 @@
+id,builder,project,county,state,lat,lon,outline_acres,bounds,why
+pi:10023629,Chapter Investments HTX V LLC (plat owner),Chapter at Bland replat no 1,Harris,TX,29.859924,-95.429923,1,"{""north"": 29.861275, ""south"": 29.858573, ""east"": -95.428365, ""west"": -95.431481}",not read yet
+pl:S-37101-10148|CATES BUILDING INC,CATES BUILDING INC,Maggie Way Ph 3C,Johnston,NC,35.7388726,-78.3660748,31.4,"{""north"": 35.740799, ""south"": 35.736946, ""east"": -78.363701, ""west"": -78.368449}",not read yet
+pl:S-37101-10210|HOMES BY DICKERSON INC,HOMES BY DICKERSON INC,The Peninsula At Cattail Ph 2,Johnston,NC,35.6848337,-78.2793097,34.1,"{""north"": 35.686842, ""south"": 35.682826, ""east"": -78.276838, ""west"": -78.281782}",not read yet
+cl:S-48201-01232|ZOOM HOMES LLC,ZOOM HOMES LLC,Tuskegee Estates,Harris,TX,29.8492817,-95.4265662,0.9,"{""north"": 29.850633, ""south"": 29.84793, ""east"": -95.425008, ""west"": -95.428124}",not read yet
+cl:S-13077-00007|DAVID LINDSEY HOMES INC,DAVID LINDSEY HOMES INC,Wimberly Estates,Coweta,GA,33.4649624,-84.8380825,72,"{""north"": 33.46788, ""south"": 33.462045, ""east"": -84.834585, ""west"": -84.84158}",not read yet

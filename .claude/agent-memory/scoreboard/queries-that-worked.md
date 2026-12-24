@@ -65,3 +65,5 @@ Full SQL, one per metric, is in `reference/scoreboard-queries.md` (the contract)
 - 2026-12-23: scoreboard-deals/submitted result is too big for the context (error message), but pull_queue --harvest still reads it. Calendar wins.json `day` must be ISO (the tool's formatted date is m/d/yy). Loop overdue: run loop.assign on loop-arm slots of the previous rough-state plus new K1/K2 rows.
 
 - 2026-12-23: with about 50 queries in one batch roughly 10 failed with "Unknown RPC service error"; retry in batches of 3 to 5. E2 with a `>=` date can also return the prior day (timezone): filter rows by date when merging. A row-level DEAL pull can come back as JSON records without the company id (ARM-D).
+
+- 2026-12-24: no pull_queue needed for deals/engagement-rate: run the SQL directly and write jsonl/TSV from the own subagent jsonl; the oversized "submitted" deal result is in a tool-results .txt file named in the error. ~60 queries in one batch all succeeded. Calendar wins.json day = tool's formatted date converted to ISO.

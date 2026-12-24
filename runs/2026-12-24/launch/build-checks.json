@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-24",
+ "findings": {
+  "ack_ryan": [],
+  "blockers": [],
+  "briefs": [],
+  "build": [
+   "gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py"
+  ],
+  "call_list": [],
+  "card_link": [],
+  "contact_record": [],
+  "county": [],
+  "coverage": [
+   "Keystone Custom Homes (Evans Coghill Homes) \u00b7 Mayes Meadows Ph 2 (Sub-Infra/BMP) (pi:1674735): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)",
+   "Plattner Custom Builders \u00b7 Giordano (pi:1674966): HubSpot read-back not run; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)"
+  ],
+  "dates": [
+   "Priority project with no date: Giddens Homes \u00b7 Scofield Farms Phase 2 (group 1.5)"
+  ],
+  "decisions": [],
+  "elementix": [],
+  "engage": [],
+  "engaged_effort": [],
+  "facts": [],
+  "funnel": [],
+  "gtm": [],
+  "health": [],
+  "health_time": [],
+  "held_off": [],
+  "hubspot": [],
+  "hubspot_link": [],
+  "lead_door": [
+   "call-list.csv: lead NL-9599FAA8 (Bridgeport Homes, ATLANTIS HOMEBUYERS LLC (MIN/A)) is on the list without passing the Signal Radar (not loaded to Allocation by scripts/load_approved.py)",
+   "call-list.csv: lead NL-14880E32 (AZ Homes, MDA Development) is on the list without passing the Signal Radar (not loaded to Allocation by scripts/load_approved.py)"
+  ],
+  "leads": [],
+  "ledger_table": [],
+  "loop": [],
+  "meter": [],
+  "not_theirs": [],
+  "note": [],
+  "old_run_write": [],
+  "one_door": [],
+  "one_resolver": [],
+  "one_row": [],
+  "pii_tracked": [],
+  "pool_hubspot": [
+   "Malibu Homes is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
+   "Brookson Builders is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
+   "Newland Communities is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
+  ],
+  "pool_link": [],
+  "processing": [],
+  "pulls": [],
+  "release_stale": [],
+  "ron": [],
+  "rough": [],
+  "rules": [],
+  "run_status": [],
+  "schema": [],
+  "scoreboard": [],
+  "sheet_snapshot": [],
+  "standards": [],
+  "touches": [],
+  "triage": [],
+  "views_agree": [
+   "Lead gates: not built from today's ledger (Lead gates page not recorded); run python3 -I scripts/gates_page.py --date 2026-12-24 and publish runs/2026-12-24/lead-gates.html to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc"
+  ],
+  "web": [],
+  "web_hold": []
+ }
+}
