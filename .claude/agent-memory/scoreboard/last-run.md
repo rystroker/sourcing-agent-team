@@ -68,3 +68,5 @@ Update: 2026-12-23 ~14:50 ET data refresh (requested, not committed). Globals/X/
 Update: 2026-12-23 ~15:45 ET data refresh (requested, not committed). Current queries re-run live, harvested by script from the own subagent jsonl; no data change since 14:51. CB1 still rejected.
 
 Update: last run **2026-12-24** (Thursday, unattended cloud run; previous 2026-12-23). WSTART 2026-10-26, CSTART 2026-12-14. Overdue Loop flags left to the Strategist (instructed). No pull_queue (other agent used it).
+
+Update: 2026-12-24 ~17:45 ET second data refresh (requested, not committed). 44 tail/full queries with no ID lists (ARM filtered in the harvest script); no counts changed.
