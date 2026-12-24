@@ -899,10 +899,18 @@ def check_pool_in_hubspot(run, root):
     import registry as _R, release_creates as _RC
     L = _RC.ledger()
     bad = []
+    # with the gate engine live on every project (fixes.gate_every_project, D-117), the Allocation list is the engine's Pool:
+    # an in-window Call List builder the gates hold (Malibu, Brookson, Newland, 2026-12-24) is not on it
+    gp_, pool_b = os.path.join(run, "gates.json"), None
+    if ((_RULES().get("fixes") or {}).get("gate_every_project") or {}).get("mode") == "live" and os.path.exists(gp_):
+        pool_b = {g.get("builder", "") for g in json.load(open(gp_, encoding="utf-8")).get("rows", [])
+                  if g.get("step") in ("Pool", "Needs HubSpot")}
     for r in rd(cl):
         if (r.get("call_window") or "") != "in window":
             continue
         b = r.get("builder", "")
+        if pool_b is not None and b not in pool_b:
+            continue
         if (r.get("hubspot_company_id") or "").strip() or _R.best_company(b):
             continue
         led = L.get(_RC.key_of(b)) or {}
@@ -1084,6 +1092,13 @@ def check_lead_door(run, root):
           if x.get("where") == "Allocation" and x.get("site_code")}
     gf = os.path.join(root, "data", "registry", "lead-door-grandfathered.csv")
     ok |= {r["site_code"] for r in rd(gf)} if os.path.exists(gf) else set()
+    # a lead already in a rep's Rough passed the door when it was loaded (load_picks reads the Pool); a later re-check (a web
+    # lookup re-run, 2026-12-24: AZ Homes, Bridgeport Homes) never sends it back (Ryan, 2026-12-16: "a project allocated to a
+    # rep is never queued for approval again")
+    rs = os.path.join(run, "rough-state.json")
+    if os.path.exists(rs):
+        for b_ in (json.load(open(rs, encoding="utf-8")).get("reps") or {}).values():
+            ok |= {x.get("site_code") for x in b_.get("slots", []) if x.get("site_code")}
     bad, seen = [], set()
     for f in (os.path.join(root, "data", f"sheet-{date}", "projects.csv"), os.path.join(run, "call-list.csv")):
         if not os.path.exists(f):
