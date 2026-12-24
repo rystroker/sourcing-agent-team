@@ -165,7 +165,10 @@ def evaluate(lead, ctx):
     # (rules intake.placement.unlock_loan_results; Ryan, 2026-12-09). From 2026-12-21 (Ryan: "yes") the list holds LOAN INTEL
     # and UNCLEAR too: they pass the loan gate, flagged, and without a contact they could never reach approval
     lk = re.match(r"(?:map area: )?(LOAN INTEL|UNCLEAR):", str(out["not_financed"][1]))
-    lookup_ok = allpass and not held and not tried and \
+    # D-107 (Ryan, 2026-12-23: "yes, approve alone launches the chain", paid contact "for anything missed"): a lead the
+    # sales manager approved by hand is not sent back to wait on a flag; without this an approved lead with a flag and no
+    # contact could never be looked up and never be read back (Keystone, Plattner: "not read back" for 28 runs)
+    lookup_ok = (allpass or (bool(ctx.get("approved")) and ctx.get("approved_by") != "rule")) and not held and not tried and \
         (not lk or lk.group(1) in _P["intake"]["placement"].get("unlock_loan_results", []))
     flags = ", ".join(k for k in PRE if out[k][0] == "flag")
     parts = ctx.get("contact_parts")
@@ -227,6 +230,10 @@ def evaluate(lead, ctx):
         out["hubspot"] = ("n/a", "after the contact lookup")
     elif no_contact and not held:
         out["hubspot"] = ("n/a", "needs contact first")
+    elif hm == ["not read back yet"] and ctx.get("loader_where") in ("Needs email", "Needs contact") and out["paid_lookup"][0] != "wait":
+        # one engine (Ryan, 2026-12-24, "A"): the release ran and stopped the lead for a missing fact; that is the state
+        out["hubspot"] = ("n/a", "phone only: a deliverable email is needed before HubSpot can hold the contact (Keenan or the county record)"
+                          if ctx["loader_where"] == "Needs email" else "no phone or email found: a contact is needed first (Keenan or the county record)")
     elif hm:
         out["hubspot"] = ("flag", "Needs HubSpot: " + ", ".join(hm))
     else:
@@ -239,6 +246,8 @@ def evaluate(lead, ctx):
         next(((k, out[k]) for k in ORDER if out[k][0] == "wait"), None) or \
         next(((k, out[k]) for k in ORDER[ORDER.index("hubspot"):] if out[k][0] == "flag"), None)
     if no_contact and not (nxt and nxt[1][0] == "held"):
+        return out, "Needs contact"
+    if not nxt and ctx.get("approved") and out["hubspot"][0] == "n/a" and ctx.get("loader_where") in ("Needs email", "Needs contact"):
         return out, "Needs contact"
     if not nxt and not ctx.get("approved") and out["approval"][1] == "web check first":
         return out, "waiting on web check"
@@ -779,6 +788,8 @@ def run(date, write=True):
     lp = os.path.join(ROOT, "runs", date, "radar-loaded.json")   # the release run's D-035 read-back, per approved lead
     RL = {r["id"]: r for r in json.load(open(lp, encoding="utf-8"))["rows"]} if os.path.exists(lp) else {}
     HSM = {i: (r.get("hubspot") or {}).get("missing") for i, r in RL.items() if r.get("hubspot") is not None}
+    ap_ = os.path.join(ROOT, "data", "registry", "auto-approvals.csv")   # approved by the rule (D-117), not by the sales manager
+    AUTO = {r_.get("id") or r_.get("lead_id") or "": "rule" for r_ in csv.DictReader(open(ap_, encoding="utf-8"))} if os.path.exists(ap_) else {}
     import verify_queue as VQ
     FS = {f["id"]: f for f in csv.DictReader(open(VQ.STORE, encoding="utf-8"))} if os.path.exists(VQ.STORE) else {}
     cp = sorted(p for p in glob.glob(os.path.join(ROOT, "data", "sheet-*", "consolidated.csv")) if p.split(os.sep)[-2][6:] <= date)
@@ -793,7 +804,8 @@ def run(date, write=True):
                "contact_parts": LD.contact_parts(r, EX.get(x["id"]), date) if r else None,
                "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
                "hubspot_missing": (HSM.get(x["id"], ["not read back yet"]) if x["id"] in APR else None),
-               "owner_set": False, "theirs_holds": VR.AC["fail_holds"]}
+               "owner_set": False, "theirs_holds": VR.AC["fail_holds"],
+               "loader_where": (RL.get(x["id"]) or {}).get("where", ""), "approved_by": AUTO.get(x["id"], "")}
         cx = CONS.get(x["id"].split(";")[0]) or {}
         fx = FS.get(x["id"]) or {}
         # Ryan, 2026-12-17 ("run all 350 Elementix ... searches now"): a company that owns the site on the county record
@@ -818,6 +830,7 @@ def run(date, write=True):
         out, step = evaluate(x, ctx)
         timing = F.financing_need(r.get("date_label") or r.get("stage") or "", (r.get("date") or "")[:10]) if r else None   # F34
         res.append({"id": x["id"], "builder": x.get("builder", ""), "project": x.get("project", ""), "step": step, "sig": sig(out), "timing": timing,
+                    "company_id": (r.get("hubspot_id") or "").strip() or None,
                     "evidence": {k: v[1] for k, v in out.items() if v[0] in ("held", "flag")},
                     "gates": {k: {"result": v[0], "why": v[1]} for k, v in out.items()}})
         diffs += diff(x, out, step, old_view(x, unlock_ids, RL))
@@ -897,6 +910,10 @@ def self_test():
         assert o["paid_lookup"][0] == "n/a" and s == "Pool", "a lead already in the Pool is never pulled back for a lookup"
         o, s = evaluate(P(), C(contact="phone", contact_parts=(True, False), approved=True, hubspot_missing=["Lead"]))
         assert o["paid_lookup"][0] == "wait" and s == "paid lookup", "approved, not yet in HubSpot, phone only: the lookup first"
+        o, s = evaluate(P(), C(contact="phone", contact_parts=(True, False), approved=True, tried="none_found",
+                               hubspot_missing=["not read back yet"], loader_where="Needs email"))
+        assert o["hubspot"][0] == "n/a" and "deliverable email" in o["hubspot"][1] and s == "Needs contact", \
+            "one engine (2026-12-24): the release stopped it for a missing email; a missing fact, never 'not read back yet'"
     o, s = evaluate(P(), C(approved=True, hubspot_missing=["contact"]))
     assert o["paid_lookup"][0] == "wait" and s == "paid lookup" and o["hubspot"][0] == "n/a", "after the click: the lookup is the last step before release"
     fl = P(); fl["gates"]["not_financed"] = {"result": "unknown", "why": "loan check not run"}
@@ -1059,7 +1076,7 @@ def self_test():
     assert pl_loan_gate({"county": "Wake"}, None) is None   # Wake is screened like any county (Ryan, 2026-12-22)
     ov = overlay_findings({"latest_lot_purchase_on": "not yet"}, {"latest_lot_purchase_on": "2026-11-02"})
     assert ov["latest_lot_purchase_on"] == "2026-11-02" and overlay_findings({"first_lot_deed_on": "2026-05-01"}, {"first_lot_deed_on": "2025-01-01"})["first_lot_deed_on"] == "2026-05-01"
-    print("gates self-test: 49 passed")
+    print("gates self-test: 50 passed")
 
 
 def main():
