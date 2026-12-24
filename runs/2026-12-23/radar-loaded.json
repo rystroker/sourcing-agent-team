@@ -88,6 +88,24 @@
 ]
 },
 {
+"id": "pi:10023629",
+"builder": "Chapter Investments HTX V LLC (plat owner)",
+"project": "Chapter at Bland replat no 1",
+"loan": "UNCLEAR",
+"lender": "RBI Private Lending (assigned to Churchill Funding I 2026-11-18)",
+"checked_on": "2026-12-23",
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-AE53B53C",
+"builder_on_board": "Chapter Investments HTX V",
+"hubspot": {
+"company_id": "63031574541",
+"lead_id": "617150688041",
+"missing": []
+}
+},
+{
 "id": "pi:10024355",
 "builder": "Marbella Homes LLC (Nidal Abuata)",
 "project": "Winzer Heights",
