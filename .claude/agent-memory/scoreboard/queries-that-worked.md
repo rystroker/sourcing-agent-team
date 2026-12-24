@@ -67,3 +67,5 @@ Full SQL, one per metric, is in `reference/scoreboard-queries.md` (the contract)
 - 2026-12-23: with about 50 queries in one batch roughly 10 failed with "Unknown RPC service error"; retry in batches of 3 to 5. E2 with a `>=` date can also return the prior day (timezone): filter rows by date when merging. A row-level DEAL pull can come back as JSON records without the company id (ARM-D).
 
 - 2026-12-24: no pull_queue needed for deals/engagement-rate: run the SQL directly and write jsonl/TSV from the own subagent jsonl; the oversized "submitted" deal result is in a tool-results .txt file named in the error. ~60 queries in one batch all succeeded. Calendar wins.json day = tool's formatted date converted to ISO.
+
+- 2026-12-24 refresh: full fresh pull (about 120 queries incl. pre-window sets and engagement history) with batches up to 37, none failed besides CB1; a scratchpad script rewrote each raw file from its own "# query:" header via pull_queue.results([own subagent jsonl]). HubSpot company merges change engagement history ids (21136363804 -> 61846631462, 31952098156 -> 62362749024).
