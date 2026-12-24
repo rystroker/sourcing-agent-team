@@ -66,3 +66,5 @@ Update: last run **2026-12-23** (Wednesday, unattended cloud run; previous 2026-
 Update: 2026-12-23 ~14:50 ET data refresh (requested, not committed). Globals/X/C3/ARM-M/D and RWh/MWf in full, tails from 12-18 (weeks from 12-14), B1/B4/EM by LIMIT 1 footer; harvest script filtered transcript results by timestamp. CB1 still rejected.
 
 Update: 2026-12-23 ~15:45 ET data refresh (requested, not committed). Current queries re-run live, harvested by script from the own subagent jsonl; no data change since 14:51. CB1 still rejected.
+
+Update: 2026-12-23 ~19:10 ET data refresh (requested, not committed). Globals/X/C3 full, per-rep tails (12-18/12-14/12-21), B and EM footers; no data change since 17:42. CB1 still rejected. About 10 of 50 parallel queries failed with "Unknown RPC service error"; all passed on retry. Merge script: ignore zero-count rows when comparing.
