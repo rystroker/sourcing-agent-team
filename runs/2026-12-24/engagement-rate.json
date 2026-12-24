@@ -18,11 +18,11 @@
  "reps": {
   "ben": {
    "name": "Ben Conte",
-   "attempted": 407,
+   "attempted": 408,
    "engaged": 101,
    "pct": 24.8,
    "excluded": {
-    "engaged_before_window": 90,
+    "engaged_before_window": 89,
     "engaged_before_rep_first_touch": 40
    },
    "by_quarter_of_first_touch": [
@@ -46,15 +46,15 @@
     },
     {
      "quarter": "2026 Q1",
-     "attempted": 20,
+     "attempted": 21,
      "engaged": 8,
-     "pct": 40.0
+     "pct": 38.1
     },
     {
      "quarter": "2026 Q2",
-     "attempted": 63,
+     "attempted": 64,
      "engaged": 13,
-     "pct": 20.6
+     "pct": 20.3
     },
     {
      "quarter": "2026 Q3",
@@ -64,19 +64,19 @@
     },
     {
      "quarter": "2026 Q4",
-     "attempted": 23,
+     "attempted": 22,
      "engaged": 4,
-     "pct": 17.4
+     "pct": 18.2
     }
    ]
   },
   "mike": {
    "name": "Michael Lipman",
-   "attempted": 382,
+   "attempted": 384,
    "engaged": 65,
-   "pct": 17.0,
+   "pct": 16.9,
    "excluded": {
-    "engaged_before_window": 62,
+    "engaged_before_window": 60,
     "engaged_before_rep_first_touch": 33
    },
    "by_quarter_of_first_touch": [
@@ -88,9 +88,9 @@
     },
     {
      "quarter": "2025 Q4",
-     "attempted": 41,
+     "attempted": 42,
      "engaged": 10,
-     "pct": 24.4
+     "pct": 23.8
     },
     {
      "quarter": "2026 Q1",
@@ -112,9 +112,9 @@
     },
     {
      "quarter": "2026 Q4",
-     "attempted": 18,
+     "attempted": 19,
      "engaged": 2,
-     "pct": 11.1
+     "pct": 10.5
     }
    ]
   }
@@ -1140,7 +1140,7 @@
   }
  },
  "team": {
-  "attempted": 789,
+  "attempted": 792,
   "engaged": 166,
   "pct": 21.0,
   "note": "Ben and Michael added together; a builder both touched counts once for each"

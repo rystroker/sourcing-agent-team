@@ -1,17 +1,24 @@
 {
- "at": "2026-12-24T21:52:01Z",
+ "at": "2026-12-24T22:46:42Z",
  "by": "Data refresh processing",
  "score": 2,
  "score_line": "checks not run = 2 (target 0)",
- "before": 2,
- "worked": [],
+ "before": 3,
+ "worked": [
+  {
+   "id": "",
+   "builder": "Arthur Rutenberg Homes franchise",
+   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
+   "check": "loan re-check"
+  }
+ ],
  "still_not_run": [
   {
    "id": "pi:1674735",
    "builder": "Keystone Custom Homes (Evans Coghill Homes)",
    "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
    "check": "HubSpot read-back",
-   "why": "live HubSpot read (read only) today: company 36527865891 and its contacts exist, no Lead; the loader reads contacts only from the board pull, so the lead shows Needs contact and no HubSpot result reaches gates.py (filed BP-2026-12-23-hubspot-readback)",
+   "why": "live HubSpot read (read only) today: company 36527865891 exists, no Lead; the loader reads contacts only from the board pull, so the lead shows Needs contact and no HubSpot result reaches gates.py (filed BP-2026-12-23-hubspot-readback)",
    "waits_on": "main trunk (loader fix), then Ryan's release creates the Lead"
   },
   {
@@ -19,7 +26,7 @@
    "builder": "Plattner Custom Builders",
    "project": "Giordano",
    "check": "HubSpot read-back",
-   "why": "live HubSpot name search (read only) today: no company; phone only, no deliverable email; gates.py shows not read back because the loader carries no HubSpot result for Needs email rows",
+   "why": "live HubSpot name search (read only) today: no company; phone only, no deliverable email; the loader carries no HubSpot result for Needs email rows",
    "waits_on": "a deliverable email (Keenan or contact lookup), then Ryan's release creates company, contact and Lead; main trunk for the loader gap"
   }
  ],

@@ -11196,3 +11196,69 @@ recorded_at,date,lead_id,field,old,new,by,cause,writer,rules
 2026-12-24T21:52:20Z,2026-12-24,L-001159,loan_note,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Big Pine 2): Call List loan screen 2026-12-24: unsure; p_financed 0.6; prior 0.1 for plan; +0.08 for 184 days; screen unsure: Radar lead pi_raleigh:2502283: loan check UNCLEAR 2026-12-23; United Community B,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Big Pine 2): Call List loan screen 2026-12-24: unsure; p_financed 0.6; prior 0.1 for plan; +0.08 for 184 days; screen unsure: Radar lead pi_raleigh:2502283: loan check UNCLEAR 2026-12-24; United Community B,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
 2026-12-24T21:52:20Z,2026-12-24,L-001160,loan_note,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Big Pine 2): Call List loan screen 2026-12-24: unsure; p_financed 0.6; prior 0.1 for plan; +0.08 for 184 days; screen unsure: Radar lead pi_raleigh:2502283: loan check UNCLEAR 2026-12-23; United Community B,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Big Pine 2): Call List loan screen 2026-12-24: unsure; p_financed 0.6; prior 0.1 for plan; +0.08 for 184 days; screen unsure: Radar lead pi_raleigh:2502283: loan check UNCLEAR 2026-12-24; United Community B,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
 2026-12-24T21:52:20Z,2026-12-24,L-001161,loan_note,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Big Pine 2): Call List loan screen 2026-12-24: unsure; p_financed 0.6; prior 0.1 for plan; +0.08 for 184 days; screen unsure: Radar lead pi_raleigh:2502283: loan check UNCLEAR 2026-12-23; United Community B,loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Big Pine 2): Call List loan screen 2026-12-24: unsure; p_financed 0.6; prior 0.1 for plan; +0.08 for 184 days; screen unsure: Radar lead pi_raleigh:2502283: loan check UNCLEAR 2026-12-24; United Community B,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001097,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001097,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000693,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000693,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000694,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000694,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000695,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000695,status,With a rep before (Mike),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000695,rep,Mike,Ben,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000695,loan_record_id,LC-937a5df7c7,LC-f3dca0a1b4,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000699,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000699,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000700,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000700,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001108,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001108,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001109,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001109,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001110,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001110,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001111,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001111,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000724,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000724,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000725,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000725,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000726,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000726,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001112,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001112,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001113,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001113,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001114,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001114,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000727,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000727,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001115,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001115,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001116,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001116,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001117,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001117,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000728,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000728,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001118,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001118,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000735,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000735,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000736,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000736,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000737,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000737,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000747,furthest_gate,Rep before,Rep (Mike),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000747,status,With a rep before (Mike),With Mike now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000804,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000804,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000805,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000805,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000806,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000806,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000807,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-000807,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001137,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001137,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001138,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-24T22:46:58Z,2026-12-24,L-001138,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf

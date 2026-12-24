@@ -1,5 +1,5 @@
-# query: SELECT DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id, COUNT(*) FROM COMPANY WHERE hs_v2_date_entered_salesqualifiedlead >= '2026-11-01' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id [2026-12-24 data refresh: re-run live, harvested by script]
-# footer: none [2026-12-24 data refresh: re-run live, harvested by script]
+# query: SELECT DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id, COUNT(*) FROM COMPANY WHERE hs_v2_date_entered_salesqualifiedlead >= '2026-11-01' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
+# footer: none [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
 day	owner	count
 2026-11-01	Ben Conte (404745642)	0
 2026-11-01	Michael Lipman (81820750)	0
@@ -102,10 +102,6 @@ day	owner	count
 2026-12-20	Ben Conte (404745642)	0
 2026-12-20	Michael Lipman (81820750)	0
 2026-12-21	Ben Conte (404745642)	1
-2026-12-21	Michael Lipman (81820750)	0
 2026-12-22	Ben Conte (404745642)	1
-2026-12-22	Michael Lipman (81820750)	0
 2026-12-23	Ben Conte (404745642)	0
-2026-12-23	Michael Lipman (81820750)	0
 2026-12-24	Ben Conte (404745642)	0
-2026-12-24	Michael Lipman (81820750)	0

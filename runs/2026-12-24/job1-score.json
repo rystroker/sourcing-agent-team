@@ -1,13 +1,20 @@
 {
  "date": "2026-12-24",
- "computed_at": "2026-12-24T21:52:14Z",
+ "computed_at": "2026-12-24T22:46:49Z",
  "checks_not_run": 2,
  "passed_every_gate": 59,
  "in_pool": 17,
  "pool_share": 0.288,
  "approved_past_24h_no_reason": 12,
- "hand_fixes": 1,
+ "hand_fixes": 2,
  "hand_fix_commits": [
+  {
+   "commit": "cbdd69c",
+   "subject": "Auto-Pool: 28 rule-approved leads released 2026-12-24 (release doc release-2026-12-24T22:30:00.000Z)",
+   "files": [
+    "data/registry/auto-approvals.csv"
+   ]
+  },
   {
    "commit": "799918c",
    "subject": "Chapter Investments release record (pi:10023629) in radar-loaded.json: my 12-23 merge took its project row but not this record, so check_run lead_door blocked the 12-24 morning run",
@@ -42,5 +49,5 @@
   "hold_weekdays": 5,
   "by": "2027-01-15"
  },
- "line": "JOB 1 2026-12-24: checks not run 2 (target 0) \u00b7 in the Pool 17 of 59 passed (29%; target 100%) \u00b7 hand fixes 1 (target 0) \u00b7 approved past 24 h 12"
+ "line": "JOB 1 2026-12-24: checks not run 2 (target 0) \u00b7 in the Pool 17 of 59 passed (29%; target 100%) \u00b7 hand fixes 2 (target 0) \u00b7 approved past 24 h 12"
 }

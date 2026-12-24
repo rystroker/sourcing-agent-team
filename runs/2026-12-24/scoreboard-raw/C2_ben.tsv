@@ -1,5 +1,5 @@
-# query: SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition [2026-12-24 data refresh: re-run live, harvested by script]
-# footer: none [2026-12-24 data refresh: re-run live, harvested by script]
+# query: SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
+# footer: none [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
 Activity date [hs_timestamp]	Call outcome [hs_call_disposition]	(Count) Calls [count]
 2026-10-05	b2cf5968-551e-4856-9783-52b3da59a7d0	0
 2026-10-05	73a0d17f-1163-4015-bdd5-ec830791da20	0
@@ -56,8 +56,7 @@ Activity date [hs_timestamp]	Call outcome [hs_call_disposition]	(Count) Calls [c
 2026-12-14	f240bbac-87c9-4f6e-bf70-924b57d47db7	3
 2026-12-14	17b47fee-58de-441e-a44c-c6300d46f273	0
 2026-12-14	a6e08046-02cf-4fff-9dbe-a1c93c8a2b68	0
-2026-12-21	b2cf5968-551e-4856-9783-52b3da59a7d0	1
 2026-12-21	73a0d17f-1163-4015-bdd5-ec830791da20	3
-2026-12-21	f240bbac-87c9-4f6e-bf70-924b57d47db7	2
-2026-12-21	17b47fee-58de-441e-a44c-c6300d46f273	0
 2026-12-21	a6e08046-02cf-4fff-9dbe-a1c93c8a2b68	1
+2026-12-21	b2cf5968-551e-4856-9783-52b3da59a7d0	1
+2026-12-21	f240bbac-87c9-4f6e-bf70-924b57d47db7	2
