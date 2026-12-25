@@ -904,7 +904,7 @@ def check_pool_in_hubspot(run, root):
     gp_, pool_b = os.path.join(run, "gates.json"), None
     if ((_RULES().get("fixes") or {}).get("gate_every_project") or {}).get("mode") == "live" and os.path.exists(gp_):
         pool_b = {g.get("builder", "") for g in json.load(open(gp_, encoding="utf-8")).get("rows", [])
-                  if g.get("step") in ("Pool", "Needs HubSpot")}
+                  if g.get("step") == "Pool"}   # "Needs HubSpot" is not on the list yet: it waits for exactly that (Riverside, 2026-12-25)
     for r in rd(cl):
         if (r.get("call_window") or "") != "in window":
             continue
