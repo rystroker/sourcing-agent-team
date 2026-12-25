@@ -1,17 +1,17 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T12:04:04Z",
+ "built_at": "2026-12-25T12:33:01Z",
  "built_on_et": "2026-12-25",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-25T11:36:27Z",
+   "at": "2026-12-25T12:24:47Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 6:36 AM ET",
+   "headline": "Last refresh 7:24 AM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 6:36 AM ET",
-    "Scoreboard: pulled 6:39 AM ET",
-    "My Projects: pulled 6:36 AM ET",
+    "Allocation and Call Sheets: pulled 7:24 AM ET",
+    "Scoreboard: pulled 7:27 AM ET",
+    "My Projects: pulled 7:24 AM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -94,17 +94,14 @@
    "fix": "Ask Keenan to load the latest plat index for the counties listed."
   },
   "elementix": {
-   "status": "warn",
-   "n_due": 3,
+   "status": "ok",
+   "n_due": 0,
    "n_blocking": 0,
-   "headline": "3 checks due",
+   "headline": "57 of 57 Priority projects checked",
    "detail": [
-    "Checks dated Dec 14 to Dec 25.",
-    "Due: PINNACLE HOMES USA \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-14",
-    "Due: Arthur Rutenberg Homes franchise \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-24",
-    "Due: SFA Caywood No 2 \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-24"
+    "Checks dated Dec 21 to Dec 25."
    ],
-   "oldest": "2026-12-14",
+   "oldest": "2026-12-21",
    "label": "Elementix",
    "kind": "refresh",
    "owner": "Claude: the morning run, and any thread that rebuilds before it publishes",
@@ -112,7 +109,7 @@
     "allocation"
    ],
    "affects_text": "loan checks on Allocation",
-   "fix": "Run the 3 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+   "fix": ""
   }
  },
  "history": [
@@ -176,7 +173,7 @@
     "hubspot": "ok",
     "sheet": "ok",
     "filings": "warn",
-    "elementix": "warn"
+    "elementix": "ok"
    }
   }
  ]

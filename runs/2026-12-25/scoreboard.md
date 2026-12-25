@@ -74,7 +74,7 @@ Fell behind yesterday: none whose 15-business-day window closed yesterday (the e
 - **Ben Conte**: Callbacks: not on record (property not created yet, or CB1 not pulled) (Ben).
 
 **Split test: cadence loop vs control** (approved by Ryan 2026-11-28, dashboard row B2; queries ARM-E, ARM-C, ARM-R, ARM-M, ARM-D)
-Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned 2026-11-30); 60 builders matched to HubSpot, 31 row(s) not in HubSpot and left out.
+Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned 2026-11-30); 60 builders matched to HubSpot, 32 row(s) not in HubSpot and left out.
 | Arm | builders | touches | logged calls | replied | met | replied or met | Project submissions |
 |---|---|---|---|---|---|---|---|
 | Loop | 30 | 68 | 31 | 4 | 0 | 4 | 1 |
@@ -177,7 +177,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-Data refresh 2026-12-25 (second pull of the day, about 06:40 ET). Re-run live: D1-D8, G1, G2, X1-X7, C3, engagement RWh/MWf, calendar win queries; E1/E2/C1/M1 and G2d from 12-23, E3/C2 from week 12-21; K1/K2/ARM checked against activity since 12-23; HubSpot totals for the B1-B5 sets and December emailed-builder counts (Ben 33, Michael 41). No value differs from the morning pull. ARM-E other-owner sends were checked for Homebuilder companies only. Not re-pulled: B-set rows, V2/V5, B3c/B3d/B5c/B5d, RP/MP, RWa-RWg, MWa-MWe, earlier EM months. CB1 rejected for both reps (callback_date and call_outcome do not exist). Loop-touch overdue flags not computed. Layout is the renderer's, unchanged.
+Data refresh 2026-12-25 at 07:27 ET. Re-run live and compared by script with the saved files, no value differs: D1-D8, G1, G2, X1-X6, ARM-D, engagement RWh/MWf; E1/E2/C1/M1/G2d, K1/K2 and ARM since 12-23; E3/C2 from week 12-21; C3 latest three calls; HubSpot totals for B1 (Michael 90, Ben 95), B2 (131, 421), B4 (11, 26) and December emailed builders (Michael 41, Ben 33); X7 row count (38). Spot check: December Capital Review 6 (D1) and Michael's sent email 12-23 onward (E1, none) match the files. Not re-pulled: B-set rows, V2/V5, B3, B5, RP/MP, RWa-RWg, MWa-MWe, earlier EM months. CB1 rejected for both reps (callback_date and call_outcome do not exist). Loop-touch overdue flags not computed. Layout is the renderer's, unchanged.
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-26.
@@ -214,4 +214,4 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 8 (D2).
 
-_Generated 2026-12-25T06:39:52-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-25T07:27:19-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._

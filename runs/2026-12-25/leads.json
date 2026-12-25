@@ -5,10 +5,10 @@
 "stages": {
 "Worked": 105,
 "Not a fit": 137,
-"Checking": 163,
+"Checking": 164,
 "Ready": 0,
 "Pool": 13,
-"Needs contact": 1
+"Needs contact": 0
 },
 "web_presence": {
 "yes": 144,
@@ -5512,10 +5512,10 @@
 "order": 3,
 "date": "2026-07-08",
 "lots": 34,
-"stage": "Needs contact",
-"pattern": "phone only: needs an email",
-"owner": "Ryan",
-"next": "get a good email (Keenan, Ron or the rep's first call)",
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -12294,7 +12294,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",

@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-25T11:36:27Z",
+ "_pulled_at": "2026-12-25T12:24:47Z",
  "_date": "2026-12-25",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -6063,6 +6063,25 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
+ "Intact Construction Management Group LLC": {
+  "hubspot_company_id": "63032022313",
+  "hubspot_company_name": "Intact Construction Management Group LLC",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "271323417755",
+    "name": "Benjamin Buchanan",
+    "title": "Member Manager",
+    "phone": "[phone:21ad2b96824376c1]",
+    "email": "[email:intactcmg.com:0a06f30b5f0d2550]"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
  "J Fuller Homes": {
   "hubspot_company_id": "42494312223",
   "hubspot_company_name": "J Fuller Homes",
@@ -6963,6 +6982,46 @@
   "contacts": [],
   "contacts_with_phone": 0,
   "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "Keystone Custom Homes": {
+  "hubspot_company_id": "36527865891",
+  "hubspot_company_name": "Keystone Custom Homes",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-06-24",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "48767613953",
+    "name": "Alan Banks",
+    "title": "Chief Executive Officer - Carolinas",
+    "phone": "[phone:9a72c3c609116432]",
+    "email": "[email:keystonecustomhome.com:000ebea35908e42f]"
+   },
+   {
+    "id": "71197747784",
+    "name": "Brett Barber",
+    "title": "Construction Manager",
+    "phone": "[phone:0bc41cdbf38fba18]",
+    "email": "[email:keystonecustomhome.com:96778209a78038fd]"
+   },
+   {
+    "id": "230898242113",
+    "name": "Keith Newberry",
+    "title": "President",
+    "phone": "",
+    "email": "[email:keystonecustomhome.com:8d883c74894839c6]"
+   },
+   {
+    "id": "99284777531",
+    "name": "Scott Bower",
+    "title": "",
+    "phone": "",
+    "email": "[email:keystonecustomhome.com:2e64632459f4a2ee]"
+   }
+  ],
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 2,
   "note": ""
  },
  "Keystone Custom Homes (Evans Coghill Homes)": {
@@ -10858,6 +10917,25 @@
   ],
   "contacts_with_phone": 1,
   "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "SFA Caywood No 2": {
+  "hubspot_company_id": "63031594595",
+  "hubspot_company_name": "SFA Caywood No 2",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "271323306870",
+    "name": "Carl Bradow",
+    "title": "Signer",
+    "phone": "[phone:6b0524809a63e164]",
+    "email": "[email:gmail.com:8508159676e1ce30]"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "SHAIL CONSTRUCTION": {

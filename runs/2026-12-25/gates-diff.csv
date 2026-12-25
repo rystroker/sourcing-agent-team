@@ -1,4 +1,5 @@
 id,builder,project,what,gate,today,engine,engine_reason,explained
+pi:10009651,W & W Builders (Craig Weinstock),Riverside Terrace Sec 6,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10023629,Chapter Investments HTX V LLC (plat owner),Chapter at Bland replat no 1,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10026167,LEMA Properties LP,Napoleon Gardens,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10018843,Heaven Dream Homes LLC,Telge OST Development,suggest,approval,no,yes,passes every gate before approval,yes
@@ -6,7 +7,9 @@ pi:10022686,SFA Caywood No 2 LLC,Caywood Park replat no 1,suggest,approval,no,ye
 pi_raleigh:11517480,TL Hardin Group,TL Hardin,suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:11517480,TL Hardin Group,TL Hardin,pool,hubspot,yes,no,Needs HubSpot,yes
 pi_raleigh:523782,GARMAN HOMES LLC,1400 PONDER LAKE PKWY WENDELL 27591,suggest,approval,no,yes,passes every gate before approval,yes
+pi_raleigh:477419,CR 1306 & 0 LLC (project LLC),1306 Creech Road Homes,suggest,approval,no,yes,passes every gate before approval,yes
 pi:1674735,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),suggest,approval,no,yes,passes every gate before approval,yes
+pi_raleigh:1408173,Hayden Marshburn Custom Homes LLC,3636 BAILEY MEADOWS DR,suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:10699066,Tiara Homes,Hickory Mountain Reserve First Plat 7-27-2026,suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:24071085,BP Acquisition Co LLC (Devin Solow),2600 Duke Homestead,suggest,approval,no,yes,passes every gate before approval,yes
 pi:2709688,LKI Realty (Troy Knight),7235 THERMAL FDP,suggest,approval,no,yes,passes every gate before approval,yes

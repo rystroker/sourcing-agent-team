@@ -1,7 +1,7 @@
 {
 "date": "2026-12-25",
-"built_at": "2026-12-25T12:03:20Z",
-"rules_hash": "b4eb50e7edbf",
+"built_at": "2026-12-25T12:32:05Z",
+"rules_hash": "b9a228460d92",
 "mode": "live",
 "leads": 1057,
 "steps": {
@@ -10,13 +10,14 @@
 "held: project": 102,
 "held: entity_named": 62,
 "held: address": 61,
-"Pool": 47,
+"Pool": 48,
 "held: allocated": 16,
+"Needs HubSpot": 14,
 "waiting on theirs": 13,
-"Needs contact": 12,
-"Needs HubSpot": 7,
 "waiting on homebuilder": 7,
+"your approval": 2,
 "waiting on project, theirs": 2,
+"Needs contact": 2,
 "waiting on homebuilder, not_financed": 2
 },
 "by_gate": {
@@ -54,23 +55,23 @@
 "held": 3
 },
 "contact_on_file": {
-"flag": 543,
-"pass": 514
+"flag": 533,
+"pass": 524
 },
 "paid_lookup": {
-"n/a": 1041,
-"flag": 11,
-"pass": 5
+"n/a": 1042,
+"pass": 13,
+"flag": 2
 },
 "approval": {
-"n/a": 982,
-"pass": 59,
-"wait": 16
+"n/a": 973,
+"wait": 18,
+"pass": 66
 },
 "hubspot": {
-"n/a": 999,
-"pass": 48,
-"flag": 10
+"n/a": 991,
+"pass": 49,
+"flag": 17
 },
 "owner_set": {
 "n/a": 1057
@@ -80,7 +81,7 @@
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 23,
+"suggest: today no -> engine yes": 26,
 "pool: today yes -> engine no": 1
 },
 "unexplained": 0,
@@ -318,8 +319,8 @@
 "id": "pi:10009651",
 "builder": "W & W Builders (Craig Weinstock)",
 "project": "Riverside Terrace Sec 6",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plat recorded",
 "date": "2026-10-01",
@@ -329,9 +330,7 @@
 },
 "company_id": null,
 "evidence": {
-"theirs": "parcel owner SHARONDA LACY not tied to the builder",
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"theirs": "parcel owner SHARONDA LACY not tied to the builder"
 },
 "gates": {
 "entity_named": {
@@ -363,20 +362,20 @@
 "why": "parcel owner SHARONDA LACY not tied to the builder"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -1222,7 +1221,7 @@
 "builder": "Famori family (Videlle Builders LLC)",
 "project": "Ambrose Court",
 "step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plat recorded",
 "date": "2026-08-20",
@@ -1233,8 +1232,7 @@
 "company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"theirs": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045",
-"contact_on_file": "none on file (HubSpot checked first)"
+"theirs": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045"
 },
 "gates": {
 "entity_named": {
@@ -1266,8 +1264,8 @@
 "why": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -4776,8 +4774,8 @@
 "id": "pi_raleigh:477419",
 "builder": "CR 1306 & 0 LLC (project LLC)",
 "project": "1306 Creech Road Homes",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-10-14",
@@ -4787,8 +4785,7 @@
 },
 "company_id": null,
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: company, contact, lead"
 },
 "gates": {
 "entity_named": {
@@ -4820,20 +4817,20 @@
 "why": "map area: parcel owner CR 1306 & 0 LLC is the builder (registry)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -4845,7 +4842,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-25"
 },
 {
 "id": "pi_raleigh:18503586",
@@ -6359,8 +6356,8 @@
 "id": "pi_raleigh:1408173",
 "builder": "Hayden Marshburn Custom Homes LLC",
 "project": "3636 BAILEY MEADOWS DR",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-08-11",
@@ -6370,9 +6367,7 @@
 },
 "company_id": null,
 "evidence": {
-"theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
 },
 "gates": {
 "entity_named": {
@@ -6404,20 +6399,20 @@
 "why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -7115,8 +7110,8 @@
 "id": "pi:1674966",
 "builder": "Plattner Custom Builders",
 "project": "Giordano",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-07-08",
@@ -7126,7 +7121,8 @@
 },
 "company_id": null,
 "evidence": {
-"theirs": "parcel owner JOSEPH GIORDANO not tied to the builder"
+"theirs": "parcel owner JOSEPH GIORDANO not tied to the builder",
+"hubspot": "Needs HubSpot: company, contact, lead"
 },
 "gates": {
 "entity_named": {
@@ -7170,8 +7166,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "phone only: a deliverable email is needed before HubSpot can hold the contact (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -15793,7 +15789,7 @@
 },
 "not_financed": {
 "result": "pass",
-"why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
 },
 "theirs": {
 "result": "flag",
@@ -36111,15 +36107,15 @@
 "id": "pl:S-37101-10148|CATES BUILDING INC",
 "builder": "CATES BUILDING INC",
 "project": "Maggie Way Ph 3C",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10148",
 "metro": "Raleigh",
 "lots": 6,
 "rank": "",
 "company_id": "30623722333",
-"approved_at": "",
+"approved_at": "2026-12-25",
 "county": "Johnston",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
@@ -36131,8 +36127,7 @@
 "basis": "Lot purchase 2026-10-27 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -36164,20 +36159,20 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -43096,15 +43091,15 @@
 "id": "pl:S-37101-10210|HOMES BY DICKERSON INC",
 "builder": "HOMES BY DICKERSON INC",
 "project": "The Peninsula At Cattail Ph 2",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10210",
 "metro": "Raleigh",
 "lots": 10,
 "rank": "",
 "company_id": "56009678410",
-"approved_at": "",
+"approved_at": "2026-12-25",
 "county": "Johnston",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
@@ -43116,8 +43111,7 @@
 "basis": "Lot purchase 2026-12-01 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -43149,20 +43143,20 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -46351,7 +46345,7 @@
 },
 "evidence": {
 "contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: no_officer"
+"paid_lookup": "lookup done: none_found"
 },
 "gates": {
 "entity_named": {
@@ -46388,15 +46382,15 @@
 },
 "paid_lookup": {
 "result": "flag",
-"why": "lookup done: no_officer"
+"why": "lookup done: none_found"
 },
 "approval": {
 "result": "n/a",
-"why": "needs contact: the paid lookup found none (no_officer)"
+"why": "needs contact: the paid lookup found none (none_found)"
 },
 "hubspot": {
 "result": "n/a",
-"why": "needs a contact: the contact lookup ran and found no officer on record (Keenan or the county record)"
+"why": "needs a contact: the contact lookup ran and found none (none_found) (Keenan or the county record)"
 },
 "owner_set": {
 "result": "n/a",
@@ -48368,15 +48362,15 @@
 "id": "pl:land:smokey-hill-estates-ph-1|J Veitch Construction",
 "builder": "J Veitch Construction",
 "project": "Smokey Hill Estates Ph 1",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
 "lots": 27,
 "rank": "",
 "company_id": "",
-"approved_at": "",
+"approved_at": "2026-12-25",
 "county": "Coweta",
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
@@ -48388,8 +48382,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-13 + 120 days (typical first permit) = 2026-12-11. Medians from Keenan's sheet"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: company, contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -48421,20 +48414,20 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -49008,15 +49001,15 @@
 "id": "pl:land:cash-s-crossing-ph-1|Direct Residential Communities",
 "builder": "Direct Residential Communities",
 "project": "Cash's Crossing Ph 1",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
 "lots": null,
 "rank": "",
 "company_id": "",
-"approved_at": "",
+"approved_at": "2026-12-25",
 "county": "Clayton",
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
@@ -49028,8 +49021,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-14 + 120 days (typical first permit) = 2027-02-11. Medians from Keenan's sheet"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: no_officer"
+"hubspot": "Needs HubSpot: company, contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -49061,20 +49053,20 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: no_officer"
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (no_officer)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a contact: the contact lookup ran and found no officer on record (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -49577,7 +49569,7 @@
 "metro": "Jacksonville",
 "lots": 98,
 "rank": "",
-"company_id": "",
+"company_id": "38285808730",
 "approved_at": "2026-12-25",
 "county": "St. Johns",
 "type": "Project (plan filed)",
@@ -49590,7 +49582,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-01: development financing is needed at approval = 2026-07-01. Medians from Keenan's sheet"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, contact, Lead"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -49635,7 +49627,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, contact, Lead"
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -49815,8 +49807,8 @@
 "id": "pl:land:holland-walk-subdivision|Intact Construction Management Group LLC",
 "builder": "Intact Construction Management Group LLC",
 "project": "Holland Walk Subdivision",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -49834,9 +49826,7 @@
 "kind": "Construction",
 "basis": "First lot deed 2026-10-16 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: contact"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -49868,19 +49858,19 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "pass",
-"why": "lookup done: found"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: contact"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -50060,7 +50050,7 @@
 "metro": "Jacksonville",
 "lots": 175,
 "rank": "",
-"company_id": "",
+"company_id": "38315270073",
 "approved_at": "",
 "county": "Duval",
 "type": "Lead (filing)",
@@ -50137,7 +50127,7 @@
 "metro": "Jacksonville",
 "lots": 41,
 "rank": "",
-"company_id": "",
+"company_id": "38315270073",
 "approved_at": "2026-12-23",
 "county": "Duval",
 "type": "Project (plan filed)",
@@ -50150,7 +50140,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-05-01: development financing is needed at approval = 2026-05-01. Medians from Keenan's sheet"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, contact, Lead"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -50195,7 +50185,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, contact, Lead"
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -55067,20 +55057,19 @@
 "id": "cl:S-13077-00007|DAVID LINDSEY HOMES INC",
 "builder": "DAVID LINDSEY HOMES INC",
 "project": "Wimberly Estates",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13077-00007",
 "metro": "Atlanta",
 "lots": 6,
 "rank": "80",
 "company_id": "",
-"approved_at": "",
+"approved_at": "2026-12-25",
 "timing": null,
 "evidence": {
 "not_financed": "loan screen: unsure",
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: company, contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -55112,20 +55101,20 @@
 "why": "registry not-theirs applied upstream"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -59932,7 +59921,7 @@
 "metro": "Jacksonville",
 "lots": 98,
 "rank": "",
-"company_id": "",
+"company_id": "38285808730",
 "approved_at": "",
 "timing": {
 "label": "Plan approved",
@@ -60012,7 +60001,7 @@
 "metro": "Jacksonville",
 "lots": 41,
 "rank": "",
-"company_id": "",
+"company_id": "38315270073",
 "approved_at": "",
 "timing": {
 "label": "Plan approved",
@@ -81282,15 +81271,15 @@
 "id": "pl:S-37101-10213|Gammon Communities",
 "builder": "Gammon Communities",
 "project": "The Reserves  At Old  Sanders",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-37101-10213",
 "metro": "Raleigh",
 "lots": 6,
 "rank": "",
 "company_id": "",
-"approved_at": "",
+"approved_at": "2026-12-25",
 "county": "Johnston",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
@@ -81302,8 +81291,7 @@
 "basis": "Lot purchase 2026-04-07 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: company, contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -81335,20 +81323,20 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, Lead"
 },
 "owner_set": {
 "result": "n/a",

@@ -65,7 +65,7 @@
 "project": "Caywood Park replat no 1",
 "loan": "UNCLEAR",
 "lender": "Plains State Bank; T Bank (sister SFA Caywood LLC: Southside Bank)",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -317,8 +317,25 @@
 "lender": "",
 "checked_on": "2026-12-22",
 "web": "pass",
-"where": "Needs email",
-"why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact"
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"site_code": "NL-556CD43A",
+"builder_on_board": "Plattner Custom Builders",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
 },
 {
 "id": "pi:1675468",
@@ -336,11 +353,10 @@
 "company_id": "62247134311",
 "lead_id": "",
 "missing": [
-"contact",
 "lead"
 ]
 },
-"hubspot_flag": "builder already worked; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it"
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:1675738",
@@ -369,7 +385,7 @@
 "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
 "loan": "UNCLEAR",
 "lender": "Ascent Developer Solutions (private money, unaddressed)",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Radar",
 "why": "held at homebuilder (gate engine): held name: not loaded"
@@ -707,6 +723,34 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
+"id": "pi_raleigh:477419",
+"builder": "CR 1306 & 0 LLC (project LLC)",
+"project": "1306 Creech Road Homes",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"site_code": "NL-1980DCDA",
+"builder_on_board": "CR 1306 & 0",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
+},
+{
 "id": "pi_raleigh:477677",
 "builder": "JS Development / Envision Homes group (Raleigh)",
 "project": "Randall Farms Subdivision",
@@ -909,7 +953,7 @@
 "project": "Providence Road Subdivision",
 "loan": "NO ADDRESS",
 "lender": "First National Bank",
-"checked_on": "2026-12-14",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Radar",
 "why": "held at address (gate engine): no location on record (no street address or lat/long; returns when Keenan adds one): not loaded"
