@@ -174,6 +174,33 @@ def population(date):
             e["why"] = re.sub(r";\s*(?:Ryan|Sales manager)[^;]*$", "", w_).strip() or e["why"]   # the decision is the picker itself
             if not e["state"]:
                 e["state"] = "NC" if "raleigh" in (r.get("id") or "").lower() or "Raleigh" in b else ""
+    # the write ledger (2026-12-25: Homes by Dickerson, Cates Building, David Lindsey sat at Needs HubSpot with no card): a
+    # company or contact create the release failed as a possible duplicate that names another company is the sales manager's
+    # pick between that company and the linked one, even when the registry already links one (force_pick)
+    last = {}
+    for r in rd(os.path.join(ROOT, "data", "hubspot-writes.csv")):
+        if (r.get("op") or "") in ("create_company", "create_contact") and (r.get("time_utc") or "")[:10] <= date:
+            last[r.get("key")] = r
+    gate_of = collections.defaultdict(list)
+    for r in rows:
+        if (r.get("step") or "") == "Needs HubSpot":
+            gate_of[norm(r.get("builder"))].append(r)
+    for r in last.values():
+        note = r.get("note") or ""
+        cids = set(re.findall(r"(?:company|not) (\d{10,12})\b", note))
+        b = r.get("builder") or ""
+        if r.get("status") != "failed" or "possible duplicate" not in note or not cids or not gate_of.get(norm(b)):
+            continue
+        g0 = gate_of[norm(b)][0]
+        e = out.setdefault(b, {"lead_ids": [], "ids": set(), "state": METRO_STATE.get((g0.get("metro") or "").split(" / ")[0], ""), "why": ""})
+        e["lead_ids"] += [g["id"] for g in gate_of[norm(b)]]
+        e["ids"] |= cids | ({str(g0["company_id"])} if g0.get("company_id") else set())
+        e["force_pick"] = True
+        e.setdefault("holds", set()).update(re.findall(r"on company (\d{10,12})\b", note))
+        if "shares" in note:
+            e.setdefault("shares", set()).update(re.findall(r"\(company (\d{10,12})\)", note))
+        e["why"] = ("this builder's contact is already in HubSpot on a different company record" if r.get("op") == "create_contact"
+                    else "the release found a possible duplicate in HubSpot" + (": a contact on another company shares this builder's address" if "shares" in note else ""))
     return out
 
 
@@ -212,12 +239,18 @@ def build(date, today=None):
             c.setdefault("company_name", "HubSpot company " + cid)
             sg = signals(b, c, e["state"], webs.get(norm(b), set()), ties, today, owners)
             facts = [WHY[k].format(owner=owners.get(str(c.get("owner_id")), "a rep")) for k in sg]
+            if cid in e.get("holds", ()):
+                facts.insert(0, "this builder's contact is already on this record")
+            if cid in e.get("shares", ()):
+                facts.insert(0, "a contact on this record shares this builder's address")
             cands.append({"company_id": cid, "name": (c.get("company_name") or "").replace("\r", ""), "domain": c.get("domain", ""),
                           "state": st2(c.get("state")) or (c.get("state") or ""), "owner": owners.get(str(c.get("owner_id") or ""), "no rep" if not c.get("owner_id") else "other owner"),
                           "last_activity": (c.get("last_activity") or "")[:10], "score": score(sg), "signals": sorted(sg), "facts": facts,
                           "url": URL.format(id=cid)})
         cands.sort(key=lambda x: (-x["score"], x["name"]))
         how, top = decide(cands, R)
+        if e.get("force_pick") and how == "auto":
+            how = "pick"   # the release already failed on this builder's duplicate: a person picks, the agent does not link
         item = {"builder": b, "lead_ids": sorted(set(x for x in e["lead_ids"] if x)), "state": e["state"], "why": e["why"], "candidates": cands[:3]}
         if how == "auto":
             auto.append(dict(item, company_id=top["company_id"], score=top["score"]))

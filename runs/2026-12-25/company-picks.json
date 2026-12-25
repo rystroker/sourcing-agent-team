@@ -4,6 +4,132 @@
  "require_identity": true,
  "picks": [
   {
+   "builder": "CATES BUILDING INC",
+   "lead_ids": [
+    "pl:S-37101-10148|CATES BUILDING INC"
+   ],
+   "state": "NC",
+   "why": "this builder's contact is already in HubSpot on a different company record",
+   "candidates": [
+    {
+     "company_id": "30623722333",
+     "name": "Cates Building",
+     "domain": "catesbuilding.com",
+     "state": "NC",
+     "owner": "no rep",
+     "last_activity": "2025-12-01",
+     "score": 0.75,
+     "signals": [
+      "core_name",
+      "domain_names_builder",
+      "same_state"
+     ],
+     "facts": [
+      "same core name (LLC, Homes, Inc. aside)",
+      "same state as the project",
+      "the builder's name is in its web address"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/30623722333"
+    },
+    {
+     "company_id": "19238093466",
+     "name": "CAVINESS & CATES BUILDING AND DEVELOPMENT COM",
+     "domain": "cavinessandcates.com",
+     "state": "NC",
+     "owner": "Ben",
+     "last_activity": "2026-07-03",
+     "score": 0.55,
+     "signals": [
+      "recent_activity",
+      "rep_owner",
+      "same_state"
+     ],
+     "facts": [
+      "this builder's contact is already on this record",
+      "same state as the project",
+      "owned by Ben",
+      "activity in the last 12 months"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/19238093466"
+    }
+   ]
+  },
+  {
+   "builder": "DAVID LINDSEY HOMES INC",
+   "lead_ids": [
+    "cl:S-13077-00007|DAVID LINDSEY HOMES INC"
+   ],
+   "state": "GA",
+   "why": "the release found a possible duplicate in HubSpot: a contact on another company shares this builder's address",
+   "candidates": [
+    {
+     "company_id": "31649837586",
+     "name": "Freedom Builders Inc.",
+     "domain": "freedombuilderhomes.com",
+     "state": "",
+     "owner": "no rep",
+     "last_activity": "2025-12-01",
+     "score": 0.0,
+     "signals": [],
+     "facts": [
+      "a contact on this record shares this builder's address"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/31649837586"
+    }
+   ]
+  },
+  {
+   "builder": "HOMES BY DICKERSON INC",
+   "lead_ids": [
+    "pl:S-37101-10210|HOMES BY DICKERSON INC"
+   ],
+   "state": "NC",
+   "why": "this builder's contact is already in HubSpot on a different company record",
+   "candidates": [
+    {
+     "company_id": "56009678410",
+     "name": "Homes by Dickerson",
+     "domain": "homesbydickerson.com",
+     "state": "NC",
+     "owner": "no rep",
+     "last_activity": "",
+     "score": 0.75,
+     "signals": [
+      "core_name",
+      "domain_names_builder",
+      "same_state"
+     ],
+     "facts": [
+      "same core name (LLC, Homes, Inc. aside)",
+      "same state as the project",
+      "the builder's name is in its web address"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/56009678410"
+    },
+    {
+     "company_id": "17254208291",
+     "name": "DICKERSON HOMES LLC",
+     "domain": "homesbydickerson.com",
+     "state": "GA",
+     "owner": "no rep",
+     "last_activity": "2026-07-13",
+     "score": 0.0,
+     "signals": [
+      "domain_names_builder",
+      "other_state",
+      "recent_activity"
+     ],
+     "facts": [
+      "this builder's contact is already on this record",
+      "a different state from the project",
+      "activity in the last 12 months",
+      "the builder's name is in its web address"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/17254208291"
+    }
+   ]
+  },
+  {
    "builder": "JS Development / Envision Homes group (Raleigh)",
    "lead_ids": [
     "pi_raleigh:477677"
@@ -39,7 +165,7 @@
     "pi_raleigh:508144"
    ],
    "state": "NC",
-   "why": "possible duplicate: contact 271076225310 (same person, email and phone) already on company 62906387557 Marquis Homes / Snyder Hankins Custom Homes",
+   "why": "the release found a possible duplicate in HubSpot",
    "candidates": [
     {
      "company_id": "62906387557",
@@ -55,6 +181,7 @@
       "rep_owner"
      ],
      "facts": [
+      "this builder's contact is already on this record",
       "same core name (LLC, Homes, Inc. aside)",
       "owned by Mike",
       "activity in the last 12 months"
@@ -119,5 +246,5 @@
   }
  ],
  "auto": [],
- "built_at": "2026-12-25T12:56:57Z"
+ "built_at": "2026-12-25T14:13:33Z"
 }
