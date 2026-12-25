@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T12:03:51Z",
+ "built_at": "2026-12-25T12:57:09Z",
  "alert_hours": 2,
  "loads": [
   {
@@ -11,14 +11,15 @@
    "pending": 0,
    "overdue": false,
    "lines": {
-    "In the Allocation Pool": 37,
+    "In the Allocation Pool": 38,
     "Allocated to a rep": 14,
-    "Approved, waiting on HubSpot": 4,
+    "Approved, waiting on HubSpot": 8,
+    "Ready for your approval": 2,
     "Waiting on data": 20,
-    "Waiting on a contact": 8,
-    "Held at a gate": 1033,
+    "Waiting on a contact": 1,
+    "Held at a gate": 1024,
     "Outside the buy box": 7002,
-    "Already worked or not a fit": 207
+    "Already worked or not a fit": 216
    },
    "reasons": [
     {
@@ -59,10 +60,11 @@
    "pending": 0,
    "overdue": false,
    "lines": {
-    "In the Allocation Pool": 9,
+    "In the Allocation Pool": 10,
     "Allocated to a rep": 2,
+    "Approved, waiting on HubSpot": 2,
     "Waiting on data": 2,
-    "Waiting on a contact": 4,
+    "Waiting on a contact": 1,
     "Held at a gate": 19
    },
    "reasons": [
@@ -75,23 +77,23 @@
      "records": 2
     },
     {
-     "reason": "timely: call window: not in a window",
-     "records": 2
-    },
-    {
      "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
      "records": 2
     },
     {
-     "reason": "timely: already building: 93 of 128 lots already permitted",
-     "records": 1
-    },
-    {
-     "reason": "timely: stalled on the county record",
-     "records": 1
+     "reason": "timely: call window: not in a window",
+     "records": 2
     },
     {
      "reason": "timely: plat 35 months old, nothing started",
+     "records": 1
+    },
+    {
+     "reason": "address: no location on record (no street address or lat/long; returns when Keenan adds one)",
+     "records": 1
+    },
+    {
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
      "records": 1
     }
    ]
@@ -104,8 +106,8 @@
    "pending": 0,
    "overdue": false,
    "lines": {
-    "In the Allocation Pool": 4,
-    "Approved, waiting on HubSpot": 3,
+    "In the Allocation Pool": 5,
+    "Approved, waiting on HubSpot": 2,
     "Waiting on data": 2,
     "Held at a gate": 24
    },
@@ -131,11 +133,11 @@
      "records": 1
     },
     {
-     "reason": "timely: in review over 12 months (filed 2024-09-06)",
+     "reason": "timely: plan approved 2025-06-17, over 12 months ago; plat not on record",
      "records": 1
     },
     {
-     "reason": "timely: plan approved 2025-06-17, over 12 months ago; plat not on record",
+     "reason": "timely: in review over 12 months (filed 2024-09-06)",
      "records": 1
     }
    ]

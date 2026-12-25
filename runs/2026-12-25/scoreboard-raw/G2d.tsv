@@ -1,5 +1,5 @@
 # query: SELECT DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id, COUNT(*) FROM COMPANY WHERE hs_v2_date_entered_salesqualifiedlead >= '2026-11-01' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id
-# footer: none [2026-12-25 data refresh: rows since 12-21/12-23 re-checked live, unchanged]
+# footer: none [2026-12-25 data refresh: rows since 12-21/12-23 re-checked live, unchanged] [re-checked 07:27 ET, no change]
 day	owner	count
 2026-11-01	Ben Conte (404745642)	0
 2026-11-01	Michael Lipman (81820750)	0

@@ -1,87 +1,87 @@
 {
 "date": "2026-12-25",
-"built_at": "2026-12-25T12:03:20Z",
-"rules_hash": "b4eb50e7edbf",
+"built_at": "2026-12-25T12:56:57Z",
+"rules_hash": "b9a228460d92",
 "mode": "live",
-"leads": 1057,
+"leads": 1048,
 "steps": {
-"held: timely": 616,
-"held: homebuilder": 110,
+"held: timely": 615,
+"held: homebuilder": 105,
 "held: project": 102,
 "held: entity_named": 62,
-"held: address": 61,
-"Pool": 47,
+"held: address": 58,
+"Pool": 50,
 "held: allocated": 16,
 "waiting on theirs": 13,
-"Needs contact": 12,
-"Needs HubSpot": 7,
+"Needs HubSpot": 12,
 "waiting on homebuilder": 7,
+"your approval": 2,
 "waiting on project, theirs": 2,
+"Needs contact": 2,
 "waiting on homebuilder, not_financed": 2
 },
 "by_gate": {
 "entity_named": {
-"pass": 995,
+"pass": 986,
 "held": 62
 },
 "address": {
-"pass": 983,
-"held": 74
+"pass": 977,
+"held": 71
 },
 "timely": {
-"pass": 414,
-"held": 633,
-"flag": 10
+"pass": 408,
+"held": 631,
+"flag": 9
 },
 "homebuilder": {
-"held": 257,
+"held": 248,
 "pass": 578,
 "flag": 222
 },
 "project": {
-"pass": 795,
-"held": 250,
+"pass": 788,
+"held": 248,
 "flag": 12
 },
 "not_financed": {
-"pass": 434,
+"pass": 428,
 "flag": 31,
-"held": 592
+"held": 589
 },
 "theirs": {
-"flag": 253,
-"pass": 801,
+"flag": 246,
+"pass": 799,
 "held": 3
 },
 "contact_on_file": {
-"flag": 543,
-"pass": 514
+"flag": 530,
+"pass": 518
 },
 "paid_lookup": {
-"n/a": 1041,
-"flag": 11,
-"pass": 5
+"n/a": 1037,
+"pass": 9,
+"flag": 2
 },
 "approval": {
-"n/a": 982,
-"pass": 59,
-"wait": 16
+"n/a": 967,
+"wait": 18,
+"pass": 63
 },
 "hubspot": {
-"n/a": 999,
-"pass": 48,
-"flag": 10
+"n/a": 985,
+"pass": 51,
+"flag": 12
 },
 "owner_set": {
-"n/a": 1057
+"n/a": 1048
 },
 "enrolled": {
-"n/a": 1057
+"n/a": 1048
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 23,
-"pool: today yes -> engine no": 1
+"suggest: today no -> engine yes": 23
 },
 "unexplained": 0,
 "rows": [
@@ -318,8 +318,8 @@
 "id": "pi:10009651",
 "builder": "W & W Builders (Craig Weinstock)",
 "project": "Riverside Terrace Sec 6",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plat recorded",
 "date": "2026-10-01",
@@ -329,9 +329,7 @@
 },
 "company_id": null,
 "evidence": {
-"theirs": "parcel owner SHARONDA LACY not tied to the builder",
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"theirs": "parcel owner SHARONDA LACY not tied to the builder"
 },
 "gates": {
 "entity_named": {
@@ -363,20 +361,20 @@
 "why": "parcel owner SHARONDA LACY not tied to the builder"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -1222,7 +1220,7 @@
 "builder": "Famori family (Videlle Builders LLC)",
 "project": "Ambrose Court",
 "step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plat recorded",
 "date": "2026-08-20",
@@ -1233,8 +1231,7 @@
 "company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"theirs": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045",
-"contact_on_file": "none on file (HubSpot checked first)"
+"theirs": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045"
 },
 "gates": {
 "entity_named": {
@@ -1266,8 +1263,8 @@
 "why": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -2436,8 +2433,8 @@
 "id": "pi_raleigh:11517480",
 "builder": "TL Hardin Group",
 "project": "TL Hardin",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "timing": {
 "label": "Plat review",
 "date": "2026-11-03",
@@ -2447,8 +2444,7 @@
 },
 "company_id": null,
 "evidence": {
-"theirs": "no exact parcel: BRIGGS RD CAMERON, NC 28326 (no house number)",
-"hubspot": "Needs HubSpot: lead"
+"theirs": "no exact parcel: BRIGGS RD CAMERON, NC 28326 (no house number)"
 },
 "gates": {
 "entity_named": {
@@ -2492,8 +2488,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -4776,8 +4772,8 @@
 "id": "pi_raleigh:477419",
 "builder": "CR 1306 & 0 LLC (project LLC)",
 "project": "1306 Creech Road Homes",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-10-14",
@@ -4787,8 +4783,7 @@
 },
 "company_id": null,
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: contact, lead"
 },
 "gates": {
 "entity_named": {
@@ -4820,20 +4815,20 @@
 "why": "map area: parcel owner CR 1306 & 0 LLC is the builder (registry)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: contact, lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -4845,7 +4840,7 @@
 }
 },
 "origin": "lead",
-"approved_at": ""
+"approved_at": "2026-12-25"
 },
 {
 "id": "pi_raleigh:18503586",
@@ -6359,8 +6354,8 @@
 "id": "pi_raleigh:1408173",
 "builder": "Hayden Marshburn Custom Homes LLC",
 "project": "3636 BAILEY MEADOWS DR",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-08-11",
@@ -6370,9 +6365,7 @@
 },
 "company_id": null,
 "evidence": {
-"theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
 },
 "gates": {
 "entity_named": {
@@ -6404,20 +6397,20 @@
 "why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "wait",
+"why": "ready for your approval"
 },
 "hubspot": {
 "result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -7115,8 +7108,8 @@
 "id": "pi:1674966",
 "builder": "Plattner Custom Builders",
 "project": "Giordano",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-07-08",
@@ -7126,7 +7119,8 @@
 },
 "company_id": null,
 "evidence": {
-"theirs": "parcel owner JOSEPH GIORDANO not tied to the builder"
+"theirs": "parcel owner JOSEPH GIORDANO not tied to the builder",
+"hubspot": "Needs HubSpot: contact, lead"
 },
 "gates": {
 "entity_named": {
@@ -7170,8 +7164,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "phone only: a deliverable email is needed before HubSpot can hold the contact (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: contact, lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -7337,7 +7331,7 @@
 "builder": "JS Development / Envision Homes group (Raleigh)",
 "project": "Randall Farms Subdivision",
 "step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-07-01",
@@ -7380,11 +7374,11 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a phone on file"
 },
 "paid_lookup": {
-"result": "pass",
-"why": "lookup done: found"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
@@ -13837,83 +13831,6 @@
 "approved_at": ""
 },
 {
-"id": "xc411f7d4ad",
-"builder": "Niblock Homes",
-"project": "Cumberland (Niblock), plats 109-94 and 109-95",
-"step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilderx project+ not_financedx theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"timing": {
-"label": "Plat recorded",
-"date": "2026-06-08",
-"need_on": "2026-10-06",
-"kind": "Construction",
-"basis": "Estimate, not a recorded date: plat recorded 2026-06-08 + 120 days (typical first permit) = 2026-10-06. Medians from Keenan's sheet"
-},
-"company_id": null,
-"evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"homebuilder": "held name",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
-"theirs": "address check not run yet"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Niblock Homes"
-},
-"address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-},
-"timely": {
-"result": "pass",
-"why": "80 days past typical first permit, no permit on record"
-},
-"homebuilder": {
-"result": "held",
-"why": "held name"
-},
-"project": {
-"result": "pass",
-"why": "47 lots"
-},
-"not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
-"theirs": {
-"result": "flag",
-"why": "address check not run yet"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at address"
-},
-"approval": {
-"result": "n/a",
-"why": "held at address"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": ""
-},
-{
 "id": "xbfbfbbfb15",
 "builder": "Red Dirt Properties of NC (owner-builder)",
 "project": "1026 Tennessee St lots",
@@ -13987,82 +13904,6 @@
 },
 "origin": "lead",
 "approved_at": ""
-},
-{
-"id": "pi:10314658",
-"builder": "Risewell Homes",
-"project": "The Canopies Sec 6",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
-"timing": {
-"label": "Plat review",
-"date": "2026-11-19",
-"need_on": "2027-04-12",
-"kind": "Construction",
-"basis": "Estimate, not a recorded date: plat in review 2026-11-19 + 24 days to record + 120 days (typical first permit) = 2027-04-12. Medians from Keenan's sheet"
-},
-"company_id": "31357608234",
-"evidence": {
-"homebuilder": "held name",
-"theirs": "parcel owner MARCIO FERREIRA not tied to the builder",
-"hubspot": "Needs HubSpot: not read back yet"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Risewell Homes"
-},
-"address": {
-"result": "pass",
-"why": "21702 PIPER BETEL RD, SPLENDORA, TX 77372"
-},
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 108 days to typical first permit"
-},
-"homebuilder": {
-"result": "held",
-"why": "held name"
-},
-"project": {
-"result": "pass",
-"why": "82 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "flag",
-"why": "parcel owner MARCIO FERREIRA not tied to the builder"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at homebuilder"
-},
-"approval": {
-"result": "pass",
-"why": "approved"
-},
-"hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": "2026-12-17T17:06:33.907Z"
 },
 {
 "id": "pi_raleigh:19551195",
@@ -14511,80 +14352,6 @@
 "approval": {
 "result": "n/a",
 "why": "held at entity_named"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": ""
-},
-{
-"id": "pi:1676325",
-"builder": "Evans Coghill Homes",
-"project": "The Childers Subdivision",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"timing": {
-"label": "Plat review",
-"date": "2026-06-12",
-"need_on": "2026-11-03",
-"kind": "Construction",
-"basis": "Estimate, not a recorded date: plat in review 2026-06-12 + 24 days to record + 120 days (typical first permit) = 2026-11-03. Medians from Keenan's sheet"
-},
-"company_id": null,
-"evidence": {
-"homebuilder": "held name"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Evans Coghill Homes"
-},
-"address": {
-"result": "pass",
-"why": "13419 HUNTERSVILLE-CONCORD RD, Mecklenburg County, NC"
-},
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-06-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-06: 52 days past typical first permit, no permit on record"
-},
-"homebuilder": {
-"result": "held",
-"why": "held name"
-},
-"project": {
-"result": "pass",
-"why": "13 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "pass",
-"why": "parcel owner KEY COG HOLDINGS NC II LLC shares a principal with the builder (Alan Banks)"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at homebuilder"
-},
-"approval": {
-"result": "n/a",
-"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -15599,82 +15366,6 @@
 "approved_at": ""
 },
 {
-"id": "pi:11528834",
-"builder": "Risewell Homes",
-"project": "BRIGGS TRACT",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"timing": {
-"label": "Plan approved",
-"date": "2026-06-22",
-"need_on": "2026-06-22",
-"kind": "Development",
-"basis": "Estimate, not a recorded date: Plan approved 2026-06-22: development financing is needed at approval = 2026-06-22. Medians from Keenan's sheet"
-},
-"company_id": "31357608234",
-"evidence": {
-"homebuilder": "held name",
-"project": "lot count not on record (search done; returns when the filing changes)",
-"theirs": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Risewell Homes"
-},
-"address": {
-"result": "pass",
-"why": "no house number: confirm the site with the builder (CR 110, GEORGETOWN, TX 78626 (no house number))"
-},
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-06-22 (186 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "held",
-"why": "held name"
-},
-"project": {
-"result": "held",
-"why": "lot count not on record (search done; returns when the filing changes)"
-},
-"not_financed": {
-"result": "pass",
-"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
-},
-"theirs": {
-"result": "flag",
-"why": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at homebuilder"
-},
-"approval": {
-"result": "n/a",
-"why": "held at homebuilder"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": ""
-},
-{
 "id": "pi:1651124",
 "builder": "",
 "project": "MT HOLLY-HUNTERSVILLE ROAD SUBDIVISION",
@@ -15750,82 +15441,6 @@
 },
 "origin": "lead",
 "approved_at": ""
-},
-{
-"id": "pi:1676257",
-"builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
-"project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
-"timing": {
-"label": "Plan approved",
-"date": "2026-06-08",
-"need_on": "2026-06-08",
-"kind": "Development",
-"basis": "Estimate, not a recorded date: Plan approved 2026-06-08: development financing is needed at approval = 2026-06-08. Medians from Keenan's sheet"
-},
-"company_id": "56005535671",
-"evidence": {
-"homebuilder": "held name",
-"theirs": "no exact parcel: near 9600 HAMBRIGHT RD HUNTERSVILLE, NC",
-"hubspot": "Needs HubSpot: not read back yet"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Arthur Rutenberg Homes franchise (Monterey Bay Construction)"
-},
-"address": {
-"result": "pass",
-"why": "no house number: confirm the site with the builder (near 9600 HAMBRIGHT RD HUNTERSVILLE, NC)"
-},
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-06-08 (200 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "held",
-"why": "held name"
-},
-"project": {
-"result": "pass",
-"why": "12 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call)"
-},
-"theirs": {
-"result": "flag",
-"why": "no exact parcel: near 9600 HAMBRIGHT RD HUNTERSVILLE, NC"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at homebuilder"
-},
-"approval": {
-"result": "pass",
-"why": "approved"
-},
-"hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": "2026-12-07T11:23:25.176Z"
 },
 {
 "id": "pi_raleigh:24073103",
@@ -16060,154 +15675,6 @@
 "approved_at": ""
 },
 {
-"id": "xcd92766a83",
-"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-"project": "Mills Harris Estates",
-"step": "held: address",
-"sig": "entity_named+ addressx timelyx homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"timing": {
-"label": "Site Plan Approved",
-"date": "2023-11-03",
-"need_on": "2023-11-03",
-"kind": "Development",
-"basis": "Estimate, not a recorded date: Site Plan Approved 2023-11-03: development financing is needed at approval = 2023-11-03. Medians from Keenan's sheet"
-},
-"company_id": null,
-"evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"timely": "filed over 24 months ago (2023-11-03)",
-"homebuilder": "held name",
-"theirs": "address check not run yet"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: PINNACLE HOMES USA LLC (owner is the builder)"
-},
-"address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-},
-"timely": {
-"result": "held",
-"why": "filed over 24 months ago (2023-11-03)"
-},
-"homebuilder": {
-"result": "held",
-"why": "held name"
-},
-"project": {
-"result": "pass",
-"why": "5 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "NO ADDRESS: no loan check possible (flagged; the rep confirms the site)"
-},
-"theirs": {
-"result": "flag",
-"why": "address check not run yet"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at address"
-},
-"approval": {
-"result": "n/a",
-"why": "held at address"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": ""
-},
-{
-"id": "x80e4cc841e",
-"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-"project": "Providence Road Subdivision",
-"step": "held: address",
-"sig": "entity_named+ addressx timely? homebuilderx project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
-"timing": null,
-"company_id": null,
-"evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"timely": "no date on record: plan approved, approval date not on record",
-"homebuilder": "held name",
-"hubspot": "Needs HubSpot: not read back yet"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: PINNACLE HOMES USA LLC (owner is the builder)"
-},
-"address": {
-"result": "held",
-"why": "no location on record (no street address or lat/long; returns when Keenan adds one)"
-},
-"timely": {
-"result": "flag",
-"why": "no date on record: plan approved, approval date not on record"
-},
-"homebuilder": {
-"result": "held",
-"why": "held name"
-},
-"project": {
-"result": "pass",
-"why": "39 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
-},
-"theirs": {
-"result": "pass",
-"why": "n/a: no address, no parcel to read (flagged; the rep confirms the site)"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at address"
-},
-"approval": {
-"result": "pass",
-"why": "approved"
-},
-"hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": "2026-12-16T16:48:31.455Z"
-},
-{
 "id": "pi:10083176",
 "builder": "",
 "project": "Fox Creek Village",
@@ -16337,82 +15804,6 @@
 "contact_on_file": {
 "result": "flag",
 "why": "none on file (HubSpot checked first)"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at homebuilder"
-},
-"approval": {
-"result": "n/a",
-"why": "held at homebuilder"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": ""
-},
-{
-"id": "x59b49bb399",
-"builder": "SSC LLC (owner-builder; Stancil Services)",
-"project": "Roberta Road Townhomes (2615 Roberta Rd)",
-"step": "held: homebuilder",
-"sig": "entity_named+ address+ timely+ homebuilderx project+ not_financedx theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"timing": {
-"label": "PSA in review",
-"date": "2026-12-15",
-"need_on": "2026-12-15",
-"kind": "Development",
-"basis": "Estimate, not a recorded date: PSA in review 2026-12-15: development financing is needed at approval = 2026-12-15. Medians from Keenan's sheet"
-},
-"company_id": null,
-"evidence": {
-"homebuilder": "held name",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
-"theirs": "address check not run yet"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: SSC LLC (owner-builder; Stancil Services)"
-},
-"address": {
-"result": "pass",
-"why": "2615 Roberta Rd, Concord, NC"
-},
-"timely": {
-"result": "pass",
-"why": "opens 2027-02-06"
-},
-"homebuilder": {
-"result": "held",
-"why": "held name"
-},
-"project": {
-"result": "pass",
-"why": "15 lots"
-},
-"not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
-"theirs": {
-"result": "flag",
-"why": "address check not run yet"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -22707,84 +22098,6 @@
 "approval": {
 "result": "n/a",
 "why": "held at entity_named"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-},
-"origin": "lead",
-"approved_at": ""
-},
-{
-"id": "x5f9dc82b83",
-"builder": "Niblock Homes",
-"project": "Niblock site, 3303 NC Hwy 49 N (70 ac)",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilderx projectx not_financedx theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"timing": {
-"label": "Resubmittal Required",
-"date": "2025-02-23",
-"need_on": "2025-02-23",
-"kind": "Development",
-"basis": "Estimate, not a recorded date: Resubmittal Required 2025-02-23: development financing is needed at approval = 2025-02-23. Medians from Keenan's sheet"
-},
-"company_id": null,
-"evidence": {
-"timely": "in review over 12 months (filed 2025-02-23)",
-"homebuilder": "held name",
-"project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
-"theirs": "address check not run yet"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Niblock Homes"
-},
-"address": {
-"result": "pass",
-"why": "3303 NC Hwy 49 N, Concord, NC"
-},
-"timely": {
-"result": "held",
-"why": "in review over 12 months (filed 2025-02-23)"
-},
-"homebuilder": {
-"result": "held",
-"why": "held name"
-},
-"project": {
-"result": "held",
-"why": "lot count not on record (Signal Explorer; returns when the filing changes)"
-},
-"not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
-"theirs": {
-"result": "flag",
-"why": "address check not run yet"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a phone on file"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at timely"
-},
-"approval": {
-"result": "n/a",
-"why": "held at timely"
 },
 "hubspot": {
 "result": "n/a",
@@ -36111,15 +35424,15 @@
 "id": "pl:S-37101-10148|CATES BUILDING INC",
 "builder": "CATES BUILDING INC",
 "project": "Maggie Way Ph 3C",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10148",
 "metro": "Raleigh",
 "lots": 6,
 "rank": "",
 "company_id": "30623722333",
-"approved_at": "",
+"approved_at": "2026-12-25",
 "county": "Johnston",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
@@ -36131,8 +35444,7 @@
 "basis": "Lot purchase 2026-10-27 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -36164,20 +35476,20 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -43096,15 +42408,15 @@
 "id": "pl:S-37101-10210|HOMES BY DICKERSON INC",
 "builder": "HOMES BY DICKERSON INC",
 "project": "The Peninsula At Cattail Ph 2",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-37101-10210",
 "metro": "Raleigh",
 "lots": 10,
 "rank": "",
 "company_id": "56009678410",
-"approved_at": "",
+"approved_at": "2026-12-25",
 "county": "Johnston",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
@@ -43116,8 +42428,7 @@
 "basis": "Lot purchase 2026-12-01 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -43149,20 +42460,20 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -43895,7 +43206,7 @@
 "metro": "Raleigh",
 "lots": 3,
 "rank": "",
-"company_id": "",
+"company_id": "63013656608",
 "approved_at": "",
 "county": "Harnett",
 "type": "Project (subdivided)",
@@ -46351,7 +45662,7 @@
 },
 "evidence": {
 "contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: no_officer"
+"paid_lookup": "lookup done: none_found"
 },
 "gates": {
 "entity_named": {
@@ -46388,15 +45699,15 @@
 },
 "paid_lookup": {
 "result": "flag",
-"why": "lookup done: no_officer"
+"why": "lookup done: none_found"
 },
 "approval": {
 "result": "n/a",
-"why": "needs contact: the paid lookup found none (no_officer)"
+"why": "needs contact: the paid lookup found none (none_found)"
 },
 "hubspot": {
 "result": "n/a",
-"why": "needs a contact: the contact lookup ran and found no officer on record (Keenan or the county record)"
+"why": "needs a contact: the contact lookup ran and found none (none_found) (Keenan or the county record)"
 },
 "owner_set": {
 "result": "n/a",
@@ -48368,15 +47679,15 @@
 "id": "pl:land:smokey-hill-estates-ph-1|J Veitch Construction",
 "builder": "J Veitch Construction",
 "project": "Smokey Hill Estates Ph 1",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
 "lots": 27,
 "rank": "",
-"company_id": "",
-"approved_at": "",
+"company_id": "63031595166",
+"approved_at": "2026-12-25",
 "county": "Coweta",
 "type": "Lead (filing)",
 "prioritizer": "dropped: stage_not_a_fit",
@@ -48388,8 +47699,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-13 + 120 days (typical first permit) = 2026-12-11. Medians from Keenan's sheet"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -48421,20 +47731,20 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -49008,15 +48318,15 @@
 "id": "pl:land:cash-s-crossing-ph-1|Direct Residential Communities",
 "builder": "Direct Residential Communities",
 "project": "Cash's Crossing Ph 1",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
 "lots": null,
 "rank": "",
-"company_id": "",
-"approved_at": "",
+"company_id": "54511323965",
+"approved_at": "2026-12-25",
 "county": "Clayton",
 "type": "Lead (filing)",
 "prioritizer": "dropped: outside_lot_band",
@@ -49027,10 +48337,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-14 + 120 days (typical first permit) = 2027-02-11. Medians from Keenan's sheet"
 },
-"evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: no_officer"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -49061,20 +48368,20 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: no_officer"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (no_officer)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a contact: the contact lookup ran and found no officer on record (Keenan or the county record)"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -49571,13 +48878,13 @@
 "builder": "Ashley Homes",
 "project": "St. Augustine Shores Unit 7",
 "step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
 "lots": 98,
 "rank": "",
-"company_id": "",
+"company_id": "38285808730",
 "approved_at": "2026-12-25",
 "county": "St. Johns",
 "type": "Project (plan filed)",
@@ -49590,7 +48897,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-01: development financing is needed at approval = 2026-07-01. Medians from Keenan's sheet"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, contact, Lead"
+"hubspot": "Needs HubSpot: Lead"
 },
 "gates": {
 "entity_named": {
@@ -49623,11 +48930,11 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "pass",
-"why": "lookup done: found"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
@@ -49635,7 +48942,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, contact, Lead"
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -49815,8 +49122,8 @@
 "id": "pl:land:holland-walk-subdivision|Intact Construction Management Group LLC",
 "builder": "Intact Construction Management Group LLC",
 "project": "Holland Walk Subdivision",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -49834,9 +49141,7 @@
 "kind": "Construction",
 "basis": "First lot deed 2026-10-16 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: contact"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -49868,19 +49173,19 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "pass",
-"why": "lookup done: found"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: contact"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -50054,13 +49359,13 @@
 "builder": "Riverside Homes of North Florida",
 "project": "EverRange (fka Ranger Station)",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
 "lots": 175,
 "rank": "",
-"company_id": "",
+"company_id": "38315270073",
 "approved_at": "",
 "county": "Duval",
 "type": "Lead (filing)",
@@ -50068,8 +49373,7 @@
 "timing": null,
 "evidence": {
 "timely": "already building (not prioritized)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
-"contact_on_file": "none on file (HubSpot checked first)"
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
 "entity_named": {
@@ -50101,8 +49405,8 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -50131,13 +49435,13 @@
 "builder": "Riverside Homes of North Florida",
 "project": "EverRange (Parcels 26B/18)",
 "step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
 "lots": 41,
 "rank": "",
-"company_id": "",
+"company_id": "38315270073",
 "approved_at": "2026-12-23",
 "county": "Duval",
 "type": "Project (plan filed)",
@@ -50150,7 +49454,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-05-01: development financing is needed at approval = 2026-05-01. Medians from Keenan's sheet"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, contact, Lead"
+"hubspot": "Needs HubSpot: Lead"
 },
 "gates": {
 "entity_named": {
@@ -50183,11 +49487,11 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "pass",
-"why": "lookup done: found"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
@@ -50195,7 +49499,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, contact, Lead"
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -55067,20 +54371,19 @@
 "id": "cl:S-13077-00007|DAVID LINDSEY HOMES INC",
 "builder": "DAVID LINDSEY HOMES INC",
 "project": "Wimberly Estates",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13077-00007",
 "metro": "Atlanta",
 "lots": 6,
 "rank": "80",
 "company_id": "",
-"approved_at": "",
+"approved_at": "2026-12-25",
 "timing": null,
 "evidence": {
 "not_financed": "loan screen: unsure",
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: company, contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -55112,20 +54415,20 @@
 "why": "registry not-theirs applied upstream"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: company, contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -59926,13 +59229,13 @@
 "builder": "Ashley Homes",
 "project": "St. Augustine Shores Unit 7",
 "step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "",
 "metro": "Jacksonville",
 "lots": 98,
 "rank": "",
-"company_id": "",
+"company_id": "38285808730",
 "approved_at": "",
 "timing": {
 "label": "Plan approved",
@@ -59943,8 +59246,7 @@
 },
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
-"contact_on_file": "none on file (HubSpot checked first)"
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
 "entity_named": {
@@ -59976,8 +59278,8 @@
 "why": "registry not-theirs applied upstream"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -60006,13 +59308,13 @@
 "builder": "Riverside Homes of North Florida",
 "project": "EverRange (Parcels 26B/18)",
 "step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "",
 "metro": "Jacksonville",
 "lots": 41,
 "rank": "",
-"company_id": "",
+"company_id": "38315270073",
 "approved_at": "",
 "timing": {
 "label": "Plan approved",
@@ -60023,8 +59325,7 @@
 },
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
-"contact_on_file": "none on file (HubSpot checked first)"
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
 "entity_named": {
@@ -60056,8 +59357,8 @@
 "why": "registry not-theirs applied upstream"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -62125,7 +61426,7 @@
 "metro": "Raleigh",
 "lots": 7,
 "rank": "",
-"company_id": "",
+"company_id": "63013656608",
 "approved_at": "",
 "timing": null,
 "evidence": {
@@ -81282,15 +80583,15 @@
 "id": "pl:S-37101-10213|Gammon Communities",
 "builder": "Gammon Communities",
 "project": "The Reserves  At Old  Sanders",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-37101-10213",
 "metro": "Raleigh",
 "lots": 6,
 "rank": "",
-"company_id": "",
-"approved_at": "",
+"company_id": "63013656608",
+"approved_at": "2026-12-25",
 "county": "Johnston",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
@@ -81302,8 +80603,7 @@
 "basis": "Lot purchase 2026-04-07 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -81335,20 +80635,20 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "PHONE ONLY: the paid lookup found a person and a phone, no good email"
 },
 "paid_lookup": {
-"result": "flag",
-"why": "lookup done: bad_email"
+"result": "pass",
+"why": "lookup done: phone only"
 },
 "approval": {
-"result": "n/a",
-"why": "needs contact: the paid lookup found none (bad_email)"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",

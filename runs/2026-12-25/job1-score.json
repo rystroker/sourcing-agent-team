@@ -1,13 +1,24 @@
 {
  "date": "2026-12-25",
- "computed_at": "2026-12-25T12:05:43Z",
+ "computed_at": "2026-12-25T12:56:59Z",
  "checks_not_run": 0,
- "passed_every_gate": 66,
- "in_pool": 47,
- "pool_share": 0.712,
+ "passed_every_gate": 64,
+ "in_pool": 50,
+ "pool_share": 0.781,
  "approved_past_24h_no_reason": 5,
- "hand_fixes": 1,
+ "hand_fixes": 2,
  "hand_fix_commits": [
+  {
+   "commit": "7914c2b",
+   "subject": "Picker fix, phone-only rule (D-119), token guard, 3 signer lookups (ids only)",
+   "files": [
+    ".claude/agent-memory/gtm-strategist/ryan-principles.md",
+    "data/decisions.csv",
+    "data/elementix-unlocks.csv",
+    "data/registry/contact-lookups.csv",
+    "reference/decisions.md"
+   ]
+  },
   {
    "commit": "e9f64fd",
    "subject": "Needs HubSpot: 3 write intents, 2 lookup outcomes (ids only)",
@@ -20,12 +31,13 @@
  ],
  "never_gated": 0,
  "gate_rows_by_state": {
-  "gated:held": 951,
-  "pool": 47,
-  "needs_hubspot": 7,
+  "gated:held": 942,
+  "pool": 50,
+  "needs_hubspot": 12,
   "allocated": 16,
   "gated:waiting": 24,
-  "needs_contact": 12
+  "ready": 2,
+  "needs_contact": 2
  },
  "switches": {
   "job1_scores": true,
@@ -42,5 +54,5 @@
   "hold_weekdays": 5,
   "by": "2027-01-15"
  },
- "line": "JOB 1 2026-12-25: checks not run 0 (target 0) \u00b7 in the Pool 47 of 66 passed (71%; target 100%) \u00b7 hand fixes 1 (target 0) \u00b7 approved past 24 h 5"
+ "line": "JOB 1 2026-12-25: checks not run 0 (target 0) \u00b7 in the Pool 50 of 64 passed (78%; target 100%) \u00b7 hand fixes 2 (target 0) \u00b7 approved past 24 h 5"
 }

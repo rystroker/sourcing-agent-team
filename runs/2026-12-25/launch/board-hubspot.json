@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-25T11:36:27Z",
+ "_pulled_at": "2026-12-25T12:56:26Z",
  "_date": "2026-12-25",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -616,6 +616,25 @@
    }
   ],
   "contacts_with_phone": 1,
+  "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "Ashley Homes": {
+  "hubspot_company_id": "38285808730",
+  "hubspot_company_name": "Ashley Homes",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-07-08",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "148485533999",
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "[email:ashleyhomesjax.com:d308eb07f065e478]"
+   }
+  ],
+  "contacts_with_phone": 0,
   "contacts_with_email_only": 1,
   "note": ""
  },
@@ -1817,6 +1836,17 @@
    }
   ],
   "contacts_with_phone": 6,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "CR 1306 & 0 LLC (project LLC)": {
+  "hubspot_company_id": "63031566376",
+  "hubspot_company_name": "CR 1306 & 0 LLC (project LLC)",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [],
+  "contacts_with_phone": 0,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -4003,6 +4033,53 @@
   "contacts_with_email_only": 1,
   "note": ""
  },
+ "Direct Residential Communities": {
+  "hubspot_company_id": "54511323965",
+  "hubspot_company_name": "Direct Residential Communities",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-07-20",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "103544673949",
+    "name": "Andrew Bishop",
+    "title": "Vice President",
+    "phone": "[phone:f5e4591ea49e9138]",
+    "email": "[email:directresidentialhomes.com:f78b8861df50e753]"
+   },
+   {
+    "id": "108874246834",
+    "name": "Chris Recker",
+    "title": "President",
+    "phone": "[phone:5b3a441662fa8020]",
+    "email": "[email:directresidentialhomes.com:da3dd6171623dec8]"
+   },
+   {
+    "id": "271323307347",
+    "name": "Jonathan Been",
+    "title": "Founder and CEO",
+    "phone": "[phone:230aa3d7fae49815]",
+    "email": "[email:gmail.com:13e8089d340063f2]"
+   },
+   {
+    "id": "218676155452",
+    "name": "Samuel Sasso",
+    "title": "Director of Operations",
+    "phone": "",
+    "email": "[email:directresidentialhomes.com:1caa175db459a5dd]"
+   },
+   {
+    "id": "103548825881",
+    "name": "Seth Brown",
+    "title": "Vice President of Operations",
+    "phone": "[phone:0e32b3b80cb5e6af]",
+    "email": "[email:directresidentialhomes.com:ae7ea93090cc1325]"
+   }
+  ],
+  "contacts_with_phone": 4,
+  "contacts_with_email_only": 1,
+  "note": ""
+ },
  "Dostie Homes LLC": {
   "hubspot_company_id": "38301249960",
   "hubspot_company_name": "Dostie Homes LLC",
@@ -5039,6 +5116,17 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
+ "Gammon Communities": {
+  "hubspot_company_id": "63013656608",
+  "hubspot_company_name": "Gammon Communities",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
  "Gateway Homes": {
   "hubspot_company_id": "56018374565",
   "hubspot_company_name": "Gateway Homes",
@@ -6063,9 +6151,39 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
+ "Intact Construction Management Group LLC": {
+  "hubspot_company_id": "63032022313",
+  "hubspot_company_name": "Intact Construction Management Group LLC",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "271323417755",
+    "name": "Benjamin Buchanan",
+    "title": "Member Manager",
+    "phone": "[phone:21ad2b96824376c1]",
+    "email": "[email:intactcmg.com:0a06f30b5f0d2550]"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
  "J Fuller Homes": {
   "hubspot_company_id": "42494312223",
   "hubspot_company_name": "J Fuller Homes",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "J Veitch Construction": {
+  "hubspot_company_id": "63031595166",
+  "hubspot_company_name": "J Veitch Construction",
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
@@ -6963,6 +7081,46 @@
   "contacts": [],
   "contacts_with_phone": 0,
   "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "Keystone Custom Homes": {
+  "hubspot_company_id": "36527865891",
+  "hubspot_company_name": "Keystone Custom Homes",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-06-24",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "48767613953",
+    "name": "Alan Banks",
+    "title": "Chief Executive Officer - Carolinas",
+    "phone": "[phone:9a72c3c609116432]",
+    "email": "[email:keystonecustomhome.com:000ebea35908e42f]"
+   },
+   {
+    "id": "71197747784",
+    "name": "Brett Barber",
+    "title": "Construction Manager",
+    "phone": "[phone:0bc41cdbf38fba18]",
+    "email": "[email:keystonecustomhome.com:96778209a78038fd]"
+   },
+   {
+    "id": "230898242113",
+    "name": "Keith Newberry",
+    "title": "President",
+    "phone": "",
+    "email": "[email:keystonecustomhome.com:8d883c74894839c6]"
+   },
+   {
+    "id": "99284777531",
+    "name": "Scott Bower",
+    "title": "",
+    "phone": "",
+    "email": "[email:keystonecustomhome.com:2e64632459f4a2ee]"
+   }
+  ],
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 2,
   "note": ""
  },
  "Keystone Custom Homes (Evans Coghill Homes)": {
@@ -9688,6 +9846,17 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
+ "Plattner Custom Builders": {
+  "hubspot_company_id": "63032022559",
+  "hubspot_company_name": "Plattner Custom Builders",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
  "PoP Homes": {
   "hubspot_company_id": "22290534973",
   "hubspot_company_name": "PoP Homes",
@@ -10661,6 +10830,32 @@
   "contacts_with_email_only": 12,
   "note": ""
  },
+ "Riverside Homes of North Florida": {
+  "hubspot_company_id": "38315270073",
+  "hubspot_company_name": "Riverside Homes of North Florida",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-08-19",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "230335263012",
+    "name": "Chris Wood",
+    "title": "Vice-President",
+    "phone": "",
+    "email": "[email:myriversidehome.com:3d98fef13d15fd30]"
+   },
+   {
+    "id": "148558624800",
+    "name": "Matt Roberts",
+    "title": "President",
+    "phone": "",
+    "email": "[email:myriversidehome.com:f59042362a1f3667]"
+   }
+  ],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 2,
+  "note": ""
+ },
  "Riverway Homes": {
   "hubspot_company_id": "36311530405",
   "hubspot_company_name": "Riverway Homes",
@@ -10858,6 +11053,25 @@
   ],
   "contacts_with_phone": 1,
   "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "SFA Caywood No 2": {
+  "hubspot_company_id": "63031594595",
+  "hubspot_company_name": "SFA Caywood No 2",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "271323306870",
+    "name": "Carl Bradow",
+    "title": "Signer",
+    "phone": "[phone:6b0524809a63e164]",
+    "email": "[email:gmail.com:8508159676e1ce30]"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "SHAIL CONSTRUCTION": {
@@ -12056,9 +12270,16 @@
     "title": "Owner",
     "phone": "",
     "email": "[email:tlhardin.com:31071579bf77fbda]"
+   },
+   {
+    "id": "272285936398",
+    "name": "James Pace",
+    "title": "Managing Member",
+    "phone": "[phone:6b3a66ee83cdcb64]",
+    "email": "[email:gmail.com:bea847afe63a96dd]"
    }
   ],
-  "contacts_with_phone": 0,
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 1,
   "note": ""
  },

@@ -4,12 +4,42 @@
  "require_identity": true,
  "picks": [
   {
+   "builder": "JS Development / Envision Homes group (Raleigh)",
+   "lead_ids": [
+    "pi_raleigh:477677"
+   ],
+   "state": "NC",
+   "why": "possible duplicate: Envision Homes 30377209750 (owner Ben; shares principals per Verify facts)",
+   "candidates": [
+    {
+     "company_id": "30377209750",
+     "name": "Envision Homes",
+     "domain": "envisionhomesnc.com",
+     "state": "NC",
+     "owner": "Ben",
+     "last_activity": "2026-06-23",
+     "score": 0.55,
+     "signals": [
+      "recent_activity",
+      "rep_owner",
+      "same_state"
+     ],
+     "facts": [
+      "same state as the project",
+      "owned by Ben",
+      "activity in the last 12 months"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/30377209750"
+    }
+   ]
+  },
+  {
    "builder": "Marquis Homes & Co",
    "lead_ids": [
     "pi_raleigh:508144"
    ],
-   "state": "",
-   "why": "approved; no HubSpot company linked yet",
+   "state": "NC",
+   "why": "possible duplicate: contact 271076225310 (same person, email and phone) already on company 62906387557 Marquis Homes / Snyder Hankins Custom Homes",
    "candidates": [
     {
      "company_id": "62906387557",
@@ -34,38 +64,60 @@
    ]
   },
   {
-   "builder": "TL Hardin Group",
+   "builder": "Stylecraft",
    "lead_ids": [
-    "pi_raleigh:11517480"
+    "cl:S-48491-00129|Stylecraft"
    ],
-   "state": "",
-   "why": "approved; no HubSpot company linked yet",
+   "state": "TX",
+   "why": "the linked HubSpot company is in FL; the project is in TX",
    "candidates": [
     {
-     "company_id": "62247136864",
-     "name": "TL Hardin",
-     "domain": "tlhardin.com",
-     "state": "NC",
+     "company_id": "31378098068",
+     "name": "Stylecraft Builders",
+     "domain": "stylecraft.com",
+     "state": "TX",
      "owner": "Mike",
-     "last_activity": "2026-12-08",
-     "score": 0.7,
+     "last_activity": "2026-07-22",
+     "score": 1.0,
      "signals": [
       "core_name",
       "domain_names_builder",
       "recent_activity",
-      "rep_owner"
+      "rep_owner",
+      "same_state"
      ],
      "facts": [
       "same core name (LLC, Homes, Inc. aside)",
+      "same state as the project",
       "owned by Mike",
       "activity in the last 12 months",
       "the builder's name is in its web address"
      ],
-     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/62247136864"
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/31378098068"
+    },
+    {
+     "company_id": "42417058860",
+     "name": "Stylecraft",
+     "domain": "stylecraftus.com",
+     "state": "FL",
+     "owner": "no rep",
+     "last_activity": "",
+     "score": 0.2,
+     "signals": [
+      "domain_names_builder",
+      "exact_name",
+      "other_state"
+     ],
+     "facts": [
+      "same name",
+      "a different state from the project",
+      "the builder's name is in its web address"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/42417058860"
     }
    ]
   }
  ],
  "auto": [],
- "built_at": "2026-12-25T11:58:01Z"
+ "built_at": "2026-12-25T12:56:57Z"
 }
