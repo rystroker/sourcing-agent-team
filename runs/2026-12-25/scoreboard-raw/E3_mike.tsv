@@ -1,5 +1,5 @@
 # query: SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'INCOMING_EMAIL' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK')
-# footer: none [2026-12-25 data refresh: rows since 12-21/12-23 re-checked live, unchanged] [re-checked 07:27 ET, no change]
+# footer: none [2026-12-25 data refresh: rows since 12-21/12-23 re-checked live, unchanged] [re-checked 09:19 ET, no change]
 Activity date [hs_timestamp]	(Count) Emails [count]
 2026-10-05	42
 2026-10-12	38

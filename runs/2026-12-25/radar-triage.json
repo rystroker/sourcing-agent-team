@@ -1,9 +1,9 @@
 {
- "pulled": "2026-12-25T12:27:00Z",
+ "pulled": "2026-12-25T14:20:00Z",
  "source": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S triage",
  "docs": [
   {
-   "id": "cl:S-13015-00006_KM_Homes",
+   "id": "cl:S-13015-00006|KM Homes",
    "decision": "Approve",
    "builder": "KM Homes",
    "project": "Heritage River",
@@ -12,7 +12,7 @@
    "override": null
   },
   {
-   "id": "cl:S-13121-00117_BROCK_BUILT_HOMES_LLC",
+   "id": "cl:S-13121-00117|BROCK BUILT HOMES LLC",
    "decision": "Approve",
    "builder": "BROCK BUILT HOMES LLC",
    "project": "The Gathering Ph 2",
@@ -21,7 +21,7 @@
    "override": null
   },
   {
-   "id": "cl:S-48201-00509_STONEMANOR_HOMES",
+   "id": "cl:S-48201-00509|STONEMANOR HOMES",
    "decision": "Approve",
    "builder": "STONEMANOR HOMES",
    "project": "Sur",
@@ -30,7 +30,7 @@
    "override": null
   },
   {
-   "id": "cl:S-48251-00704_BILTMORE_HOMES",
+   "id": "cl:S-48251-00704|BILTMORE HOMES",
    "decision": "Approve",
    "builder": "BILTMORE HOMES",
    "project": "Sunset Ridge Addn Ph 1",
@@ -39,7 +39,7 @@
    "override": null
   },
   {
-   "id": "cl:S-48257-00772_ASTORIA_HOMES",
+   "id": "cl:S-48257-00772|ASTORIA HOMES",
    "decision": "Approve",
    "builder": "ASTORIA HOMES",
    "project": "Heartland Ph 25",
@@ -543,7 +543,7 @@
    "override": null
   },
   {
-   "id": "pl:S-37135-00029_GARMAN_HOMES_LLC",
+   "id": "pl:S-37135-00029|GARMAN HOMES LLC",
    "decision": "Approve",
    "builder": "GARMAN HOMES LLC",
    "project": "Tupelo Junction South Ph3",
@@ -552,7 +552,7 @@
    "override": null
   },
   {
-   "id": "pl:S-48085-04246_First_Texas_Homes",
+   "id": "pl:S-48085-04246|First Texas Homes",
    "decision": "Approve",
    "builder": "First Texas Homes",
    "project": "The Villages Of Hurricane Creek Phase 3 (Can)",
@@ -561,7 +561,7 @@
    "override": null
   },
   {
-   "id": "pl:S-48085-04278_First_Texas_Homes",
+   "id": "pl:S-48085-04278|First Texas Homes",
    "decision": "Approve",
    "builder": "First Texas Homes",
    "project": "The Bluffs Phase 1B (Ccl)",
@@ -570,7 +570,7 @@
    "override": null
   },
   {
-   "id": "pl:S-48085-04339_William_Ryan_Homes_Texas__Inc.",
+   "id": "pl:S-48085-04339|William Ryan Homes Texas, Inc.",
    "decision": "Approve",
    "builder": "William Ryan Homes Texas, Inc.",
    "project": "Ten Mile Creek Phase 2 (Ccl)",
@@ -579,7 +579,7 @@
    "override": null
   },
   {
-   "id": "pl:S-48121-02416_William_Ryan_Homes_Texas__Inc.",
+   "id": "pl:S-48121-02416|William Ryan Homes Texas, Inc.",
    "decision": "Approve",
    "builder": "William Ryan Homes Texas, Inc.",
    "project": "Tradition Central Phase 3B",
@@ -588,7 +588,7 @@
    "override": null
   },
   {
-   "id": "pl:S-48121-02620_First_Texas_Homes",
+   "id": "pl:S-48121-02620|First Texas Homes",
    "decision": "Approve",
    "builder": "First Texas Homes",
    "project": "Sutton Fields East Phase 2",
@@ -597,7 +597,7 @@
    "override": null
   },
   {
-   "id": "pl:S-48491-00134_GFO_Home",
+   "id": "pl:S-48491-00134|GFO Home",
    "decision": "Approve",
    "builder": "GFO Home",
    "project": "Lariat Secs",
@@ -606,7 +606,7 @@
    "override": null
   },
   {
-   "id": "pl:land:aero-country-east-addition-phases-4-5-mckinney_HAT_GROUP_LLC",
+   "id": "pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC",
    "decision": "Approve",
    "builder": "HAT GROUP LLC",
    "project": "AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY",
@@ -615,7 +615,7 @@
    "override": null
   },
   {
-   "id": "pl:land:ponder-ponder-lake-pkwy-1352-1412-section_GARMAN_HOMES_LLC",
+   "id": "pl:land:ponder-ponder-lake-pkwy-1352-1412-section|GARMAN HOMES LLC",
    "decision": "Approve",
    "builder": "GARMAN HOMES LLC",
    "project": "Ponder (Ponder Lake Pkwy 1352-1412 section)",
@@ -624,7 +624,7 @@
    "override": null
   },
   {
-   "id": "pl:land:stewart-estates-ph-2_Moody_Built_Homes",
+   "id": "pl:land:stewart-estates-ph-2|Moody Built Homes",
    "decision": "Approve",
    "builder": "Moody Built Homes",
    "project": "Stewart Estates Ph 2",

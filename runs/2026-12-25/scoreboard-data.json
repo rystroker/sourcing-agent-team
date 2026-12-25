@@ -5,7 +5,7 @@
    "Michael Lipman: 4 of 75 sent-email rows since 2026-12-14 are on no company record, so they count for no builder (K1_mike)."
   ],
   "gaps": [],
-  "check": "Data refresh 2026-12-25 at 07:27 ET. Re-run live and compared by script with the saved files, no value differs: D1-D8, G1, G2, X1-X6, ARM-D, engagement RWh/MWf; E1/E2/C1/M1/G2d, K1/K2 and ARM since 12-23; E3/C2 from week 12-21; C3 latest three calls; HubSpot totals for B1 (Michael 90, Ben 95), B2 (131, 421), B4 (11, 26) and December emailed builders (Michael 41, Ben 33); X7 row count (38). Spot check: December Capital Review 6 (D1) and Michael's sent email 12-23 onward (E1, none) match the files. Not re-pulled: B-set rows, V2/V5, B3, B5, RP/MP, RWa-RWg, MWa-MWe, earlier EM months. CB1 rejected for both reps (callback_date and call_outcome do not exist). Loop-touch overdue flags not computed. Layout is the renderer's, unchanged."
+  "check": "Data refresh 2026-12-25 at 09:19 ET. Re-run live and compared by script with the saved files, no count differs: D1-D8, G1, G2, X1-X6, ARM-D, engagement RWh/MWf; E1/E2/C1/M1/G2d, K1/K2 and ARM since 12-23; E3/C2 from week 12-21; HubSpot totals for B1 (Michael 90, Ben 95), B4 (11, 26) and December emailed builders (Michael 41, Ben 33); X7 row count (38). C3 for Ben was replaced with the live latest three calls (all 12-22; one call in the list differs from the earlier pull). Spot check: December Capital Review 6 (D1) and Michael's sent email since 12-23 (E1, none) match the files. Not re-pulled: B-set rows, B2, B3, B5, V2/V5, RP/MP, RWa-RWg, MWa-MWe, earlier EM months. CB1 rejected for Ben, not re-run for Michael (callback_date and call_outcome do not exist). Loop-touch overdue flags not computed. Layout is the renderer's, unchanged."
  },
  "queries": {
   "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name",
@@ -68,7 +68,7 @@
   "X7": "SELECT name, hubspot_owner_id, lifecyclestage, sourcing_pipeline_outreach_attempted_date, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id = '81820750' AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL) ;; SELECT name, hubspot_owner_id, lifecyclestage, sourcing_pipeline_outreach_attempted_date, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id = '404745642' AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL)"
  },
  "run_date": "2026-12-25",
- "generated_at": "2026-12-25T07:27:19-05:00",
+ "generated_at": "2026-12-25T09:19:42-05:00",
  "previous_run": "2026-12-24",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {

@@ -1,5 +1,5 @@
 # query: SELECT name, hubspot_owner_id, lifecyclestage, sourcing_pipeline_outreach_attempted_date, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id = '81820750' AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL) ;; SELECT name, hubspot_owner_id, lifecyclestage, sourcing_pipeline_outreach_attempted_date, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id = '404745642' AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL)
-# footer: none (row-level; 38 total objects; blank = property empty) [2026-12-25 data refresh: re-run live, unchanged] [re-checked 07:27 ET, no change]
+# footer: none (row-level; 38 total objects; blank = property empty) [2026-12-25 data refresh: re-run live, unchanged] [re-checked 09:19 ET, no change]
 name	owner	engaged_date	notes_last_contacted
 Roofstock	Michael Lipman	2025-07-21	2026-07-15
 Google	Michael Lipman		2026-11-17

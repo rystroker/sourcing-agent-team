@@ -12351,3 +12351,4 @@ recorded_at,date,lead_id,field,old,new,by,cause,writer,rules
 2026-12-25T12:57:08Z,2026-12-25,L-000807,kind,Construction,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
 2026-12-25T12:57:08Z,2026-12-25,L-000807,contact_quality,HubSpot contact,,master_leads.py,source changed,Gate run (contact check),b9a228460d92
 2026-12-25T12:57:08Z,2026-12-25,L-000901,flags,"theirs: no exact parcel: BRIGGS RD CAMERON, NC 28326 (no house number) | hubspot: Needs HubSpot: lead","theirs: no exact parcel: BRIGGS RD CAMERON, NC 28326 (no house number)",master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T14:22:08Z,2026-12-25,L-000616,contact_quality,phone on file (Keenan's tab),paid lookup found one,master_leads.py,source changed,Gate run (contact check),b9a228460d92

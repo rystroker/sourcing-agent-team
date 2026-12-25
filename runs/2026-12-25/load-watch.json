@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T12:57:09Z",
+ "built_at": "2026-12-25T14:22:09Z",
  "alert_hours": 2,
  "loads": [
   {
@@ -73,6 +73,10 @@
      "records": 4
     },
     {
+     "reason": "timely: call window: not in a window",
+     "records": 2
+    },
+    {
      "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
      "records": 2
     },
@@ -81,19 +85,15 @@
      "records": 2
     },
     {
-     "reason": "timely: call window: not in a window",
-     "records": 2
-    },
-    {
      "reason": "timely: plat 35 months old, nothing started",
      "records": 1
     },
     {
-     "reason": "address: no location on record (no street address or lat/long; returns when Keenan adds one)",
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
      "records": 1
     },
     {
-     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "reason": "project: 3 lots (buy box 5+)",
      "records": 1
     }
    ]
@@ -121,11 +121,11 @@
      "records": 7
     },
     {
-     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "reason": "timely: no date on record",
      "records": 3
     },
     {
-     "reason": "timely: no date on record",
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
      "records": 3
     },
     {

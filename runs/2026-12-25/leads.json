@@ -3705,7 +3705,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -5713,8 +5713,8 @@
 "why": "parcel owner JS DEVELOPMENT CO LLC is the builder (registry)"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {

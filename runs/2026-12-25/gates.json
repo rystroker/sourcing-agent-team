@@ -1,6 +1,6 @@
 {
 "date": "2026-12-25",
-"built_at": "2026-12-25T12:56:57Z",
+"built_at": "2026-12-25T14:21:48Z",
 "rules_hash": "b9a228460d92",
 "mode": "live",
 "leads": 1048,
@@ -59,8 +59,8 @@
 "pass": 518
 },
 "paid_lookup": {
-"n/a": 1037,
-"pass": 9,
+"n/a": 1036,
+"pass": 10,
 "flag": 2
 },
 "approval": {
@@ -7331,7 +7331,7 @@
 "builder": "JS Development / Envision Homes group (Raleigh)",
 "project": "Randall Farms Subdivision",
 "step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-07-01",
@@ -7374,11 +7374,11 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "a phone on file"
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
+"result": "pass",
+"why": "lookup done: found"
 },
 "approval": {
 "result": "pass",
