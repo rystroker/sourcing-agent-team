@@ -84,10 +84,53 @@ def _values(line, rules):
     return keep
 
 
+# A CSV column named for phones holds phones, whatever their shape (2026-12-25: runs/<d>/new-leads-contacts.csv and
+# hubspot-pending.csv carried bare 10-digit numbers, "7134820198 / 7134820142", in contact_N_phones; PHONE needs a separator
+# and the field rule reads JSON only, so they reached git). Bare digits are a phone only inside such a column: a parcel
+# number or an id elsewhere is never touched.
+PHONE_COL = re.compile(r"(phone|mobile|(^|_)cell($|_)|(^|_)tel($|_))", re.I)
+BARE_PHONE = re.compile(r"(?<![\d\[:a-f])(?:\+?1[\s.-]?)?\(?[2-9]\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?!\d)")
+
+
+def _csv_phone_cells(text):
+    """(rows, header, [col indexes]) when text is a CSV with a phone-named column, else None."""
+    import csv, io
+    head = text.split("\n", 1)[0]
+    if "," not in head or not PHONE_COL.search(head) or "<" in head or "{" in head:
+        return None
+    try:
+        rows = list(csv.reader(io.StringIO(text)))
+    except csv.Error:
+        return None
+    cols = [i for i, h in enumerate(rows[0]) if PHONE_COL.search(h.strip())] if rows else []
+    return (rows, cols) if cols else None
+
+
+def _csv_phone_values(text):
+    """[(row_no, value)] for each bare phone in a phone-named CSV column (fixtures in the fictional 555 range pass)."""
+    got = _csv_phone_cells(text)
+    out = []
+    for n, r in enumerate(got[0][1:], 2) if got else []:
+        for i in got[1]:
+            if i < len(r):
+                out += [(n, m.group(0)) for m in BARE_PHONE.finditer(r[i]) if not FICTIONAL.search(m.group(0))]
+    return out
+
+
+def _redact_csv_phones(text):
+    """Each bare phone found in a phone-named column becomes its token, in place: the file's own quoting and line ends
+    are kept (a csv rewrite changed 500 untouched lines on the first try)."""
+    vals = {v for _, v in _csv_phone_values(text)}
+    for v in sorted(vals, key=len, reverse=True):
+        text = re.sub(r"(?<![\d\[:a-f])" + re.escape(v) + r"(?!\d)", lambda m: token("phone", v), text)
+    return text
+
+
 def find(text, rules=None):
     """[(line_no, kind, masked)] for each contact value in text. Allowed email domains pass."""
     rules = load_rules() if rules is None else rules
-    return [(n, kind, mask(v)) for n, line in enumerate(text.splitlines(), 1) for _, _, kind, v in _values(line, rules)]
+    return [(n, kind, mask(v)) for n, line in enumerate(text.splitlines(), 1) for _, _, kind, v in _values(line, rules)] \
+        + [(n, "phone", mask(v)) for n, v in _csv_phone_values(text)]
 
 
 # ---------------------------------------------------------------- redaction tokens
@@ -132,6 +175,7 @@ def token_domain(v):
 def redact(text, rules=None):
     """text with every contact value replaced by its token. Idempotent (a token is never matched again)."""
     rules = load_rules() if rules is None else rules
+    text = _redact_csv_phones(text)
     out = []
     for line in text.split("\n"):
         vals = _values(line, rules)
@@ -354,6 +398,12 @@ def selftest():
     red = redact(src, rules)
     if find(red, rules) or "(risky)" not in red or redact(red, rules) != red:
         fails.append("redact left a value, dropped a tag or is not idempotent")
+    # a phone-named CSV column: bare digits are phones there, and only there (2026-12-25)
+    csv_ = "builder,contact_1_phones,parcel\nAcme,7134820198 / 7134820142,7134820111\nFix,7135550142,1\n"
+    rc = redact(csv_)
+    if [k for _, k, _ in find(csv_)] != ["phone", "phone"] or "7134820198" in rc or "7134820142" in rc or "7134820111" not in rc \
+            or "7135550142" not in rc or find(rc) or redact(rc) != rc or find("id,parcel\n1,7134820198\n"):
+        fails.append("a bare phone in a phone-named CSV column is not caught, or a number outside it is")
     if vhash("[phone:" + vhash("(713) 482-0198") + "]") != vhash("713.482.0198") or token_domain(red) != "weaver-homes.com":
         fails.append("token hash or domain does not round-trip")
     import importlib.util
