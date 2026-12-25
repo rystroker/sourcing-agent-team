@@ -17,7 +17,11 @@
    "Priority project with no date: Giddens Homes \u00b7 Scofield Farms Phase 2 (group 1.5)"
   ],
   "decisions": [],
-  "elementix": [],
+  "elementix": [
+   "Priority project with no usable Elementix screen: Dostie Homes LLC \u00b7 EverRange (Parcels 26B/18) (new to Priority: no Elementix screen on record)",
+   "Priority project with no usable Elementix screen: ICI Homes \u00b7 EverRange (Parcels 26B/18) (new to Priority: no Elementix screen on record)",
+   "Priority project with no usable Elementix screen: Providence Construction Co \u00b7 EverRange (Parcels 26B/18) (new to Priority: no Elementix screen on record)"
+  ],
   "engage": [],
   "engaged_effort": [],
   "facts": [
@@ -29,21 +33,23 @@
    "SSC (mike's Rough) is a held name"
   ],
   "funnel": [
-   "Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log",
-   "Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log",
-   "Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
-   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log",
    "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log",
    "Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log",
    "Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json",
    "Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
    "Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json",
-   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json",
    "Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json",
-   "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json"
+   "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json"
   ],
   "gtm": [],
-  "health": [],
+  "health": [
+   "Elementix refresh failed: 3 Priority projects not checked"
+  ],
   "health_time": [],
   "held_off": [],
   "hubspot": [],
@@ -79,7 +85,7 @@
   "triage": [],
   "views_agree": [
    "Signal Explorer: projects 1057 vs ledger 1058",
-   "Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-25T14:21:48Z; the ledger is at 2026-12-25T14:31:46Z. Rebuild and republish it in the same run (scripts/lead_pages.py)"
+   "Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-25T14:31:46Z; the ledger is at 2026-12-25T14:45:59Z. Rebuild and republish it in the same run (scripts/lead_pages.py)"
   ],
   "web": [],
   "web_hold": []

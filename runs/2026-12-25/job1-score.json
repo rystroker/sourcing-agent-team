@@ -1,12 +1,12 @@
 {
  "date": "2026-12-25",
- "computed_at": "2026-12-25T14:21:59Z",
+ "computed_at": "2026-12-25T14:46:00Z",
  "checks_not_run": 0,
  "passed_every_gate": 64,
  "in_pool": 50,
  "pool_share": 0.781,
  "approved_past_24h_no_reason": 5,
- "hand_fixes": 3,
+ "hand_fixes": 4,
  "hand_fix_commits": [
   {
    "commit": "f3ebc32",
@@ -16,6 +16,17 @@
     "runs/2026-12-25/company-picks.json",
     "runs/2026-12-25/ron-hubspot.md",
     "scripts/company_match.py"
+   ]
+  },
+  {
+   "commit": "65f774b",
+   "subject": "Phones never in git: lib/pii.py catches a bare phone in a phone-named CSV column (contact_N_phones held 10-digit numbers with no separator; the detector needed a separator); 38 tracked files tokenized in place (new-leads-contacts.csv, hubspot-pending.csv, sheet new-leads.csv); self-test case planted; gate steps unchanged on the 12-25 rehearsal",
+   "files": [
+    "data/sheet-2026-12-02/new-leads.csv",
+    "data/sheet-2026-12-03/new-leads.csv",
+    "data/sheet-2026-12-04/new-leads.csv",
+    "data/sheet-2026-12-07/new-leads.csv",
+    "data/sheet-2026-12-09/new-leads.csv"
    ]
   },
   {
@@ -41,12 +52,11 @@
  ],
  "never_gated": 0,
  "gate_rows_by_state": {
-  "gated:held": 942,
+  "gated:held": 944,
   "pool": 50,
   "needs_hubspot": 12,
   "allocated": 16,
   "gated:waiting": 24,
-  "ready": 2,
   "needs_contact": 2
  },
  "switches": {
@@ -64,5 +74,5 @@
   "hold_weekdays": 5,
   "by": "2027-01-15"
  },
- "line": "JOB 1 2026-12-25: checks not run 0 (target 0) \u00b7 in the Pool 50 of 64 passed (78%; target 100%) \u00b7 hand fixes 3 (target 0) \u00b7 approved past 24 h 5"
+ "line": "JOB 1 2026-12-25: checks not run 0 (target 0) \u00b7 in the Pool 50 of 64 passed (78%; target 100%) \u00b7 hand fixes 4 (target 0) \u00b7 approved past 24 h 5"
 }

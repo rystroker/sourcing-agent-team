@@ -1984,13 +1984,13 @@
 ]
 }
 },
-"built_at": "2026-12-25 09:33 ET",
+"built_at": "2026-12-25 09:48 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
 "held": 62,
 "flag": 0,
-"pass": 995,
+"pass": 996,
 "held_ids": [
 "pi_raleigh:11269607",
 "pi:1674739",
@@ -2059,7 +2059,7 @@
 "address": {
 "held": 74,
 "flag": 0,
-"pass": 983,
+"pass": 984,
 "held_ids": [
 "x725a84e15b",
 "xc0a643171e",
@@ -2138,7 +2138,7 @@
 ]
 },
 "timely": {
-"held": 633,
+"held": 634,
 "flag": 10,
 "pass": 414,
 "held_ids": [
@@ -2650,7 +2650,7 @@
 "cl:S-48039-00051|Peltier Builders",
 "cl:S-48339-00033|Schenck Builders",
 "cl:S-13117-00001|Hoff Homes",
-"cl:S-48491-00258|Risewell Homes",
+"pl:S-48491-00258|Risewell Homes",
 "pl:S-48491-00293|Blackburn Group Llc",
 "pl:S-37025-00091|Niblock Homes",
 "pl:S-37025-00014|H & H Homes",
@@ -2773,12 +2773,13 @@
 "pl:S-37183-50045|McKinley Homes",
 "pl:S-37183-05052|Rock Service Station, LLC",
 "pl:S-37183-05239|Rock Service Station, LLC",
+"cl:S-48491-00258|Risewell Homes",
 "x5f9dc82b83",
 "xcd92766a83"
 ]
 },
 "homebuilder": {
-"held": 257,
+"held": 258,
 "flag": 222,
 "pass": 578,
 "held_ids": [
@@ -3009,7 +3010,7 @@
 "cl:S-48491-00167|VALE BUILDING GROUP INC",
 "cl:S-45091-00019|LNR AIV LLC",
 "cl:S-48339-00047|CC SCOA III LP",
-"cl:S-48491-00258|Risewell Homes",
+"pl:S-48491-00258|Risewell Homes",
 "pl:S-37025-00091|Niblock Homes",
 "pl:S-37025-00014|Niblock Homes",
 "pl:S-37025-00071|Niblock Homes",
@@ -3030,6 +3031,7 @@
 "pl:S-37183-05051|Rock Service Station, LLC",
 "pl:S-37183-05052|Rock Service Station, LLC",
 "pl:S-37183-05239|Rock Service Station, LLC",
+"cl:S-48491-00258|Risewell Homes",
 "pi:10314658",
 "pi:11528834",
 "pi:1676257",
@@ -3044,7 +3046,7 @@
 "project": {
 "held": 250,
 "flag": 12,
-"pass": 795,
+"pass": 796,
 "held_ids": [
 "pi:10025708",
 "pi_raleigh:11269822",
@@ -3301,7 +3303,7 @@
 "not_financed": {
 "held": 592,
 "flag": 31,
-"pass": 434,
+"pass": 435,
 "held_ids": [
 "pi:1481187",
 "pi:10025650",
@@ -3900,7 +3902,7 @@
 "theirs": {
 "held": 3,
 "flag": 253,
-"pass": 801,
+"pass": 802,
 "held_ids": [
 "pi_raleigh:10639138",
 "pi:1649947",
@@ -3910,7 +3912,7 @@
 "contact_on_file": {
 "held": 0,
 "flag": 530,
-"pass": 527,
+"pass": 528,
 "held_ids": []
 },
 "paid_lookup": {
@@ -3967,6 +3969,6 @@
 ]
 }
 },
-"built_at": "2026-12-25 09:24 ET"
+"built_at": "2026-12-25 09:33 ET"
 }
 }

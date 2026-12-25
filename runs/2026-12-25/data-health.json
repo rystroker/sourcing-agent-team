@@ -1,17 +1,17 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T14:22:33Z",
+ "built_at": "2026-12-25T14:46:25Z",
  "built_on_et": "2026-12-25",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-25T14:19:42Z",
+   "at": "2026-12-25T14:41:43Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 9:19 AM ET",
+   "headline": "Last refresh 9:41 AM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 9:21 AM ET",
-    "Scoreboard: pulled 9:19 AM ET",
-    "My Projects: pulled 9:21 AM ET",
+    "Allocation and Call Sheets: pulled 9:41 AM ET",
+    "Scoreboard: pulled 9:44 AM ET",
+    "My Projects: pulled 9:41 AM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -94,12 +94,15 @@
    "fix": "Ask Keenan to load the latest plat index for the counties listed."
   },
   "elementix": {
-   "status": "ok",
+   "status": "fail",
    "n_due": 0,
-   "n_blocking": 0,
-   "headline": "56 of 56 Priority projects checked",
+   "n_blocking": 3,
+   "headline": "3 Priority projects not checked",
    "detail": [
-    "Checks dated Dec 21 to Dec 25."
+    "Checks dated Dec 21 to Dec 25.",
+    "Due: Dostie Homes LLC \u00b7 new to Priority: no Elementix screen on record",
+    "Due: ICI Homes \u00b7 new to Priority: no Elementix screen on record",
+    "Due: Providence Construction Co \u00b7 new to Priority: no Elementix screen on record"
    ],
    "oldest": "2026-12-21",
    "label": "Elementix",
@@ -109,7 +112,7 @@
     "allocation"
    ],
    "affects_text": "loan checks on Allocation",
-   "fix": ""
+   "fix": "Run the Elementix loan check for the 3 unchecked Priority project(s) now. Publishing is blocked until they are screened."
   }
  },
  "history": [
@@ -173,7 +176,7 @@
     "hubspot": "ok",
     "sheet": "ok",
     "filings": "warn",
-    "elementix": "ok"
+    "elementix": "fail"
    }
   }
  ]

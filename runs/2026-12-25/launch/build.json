@@ -2,10 +2,14 @@
  "date": "2026-12-25",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "e87a85afe826fe1a3a4a14d72480e821094b03b161c78f004f3ece750bc4a55d",
-  "gtm-app.html": "ac6c0274b68b1fc3d0de2cd3d23158a3aad28218ce41f44dbdde679ed1879846"
+  "app.html": "d89c81c3884223b9c6ee5ace4998cc2f7076ef56b070c4695c91f0beb6f1c9b1",
+  "gtm-app.html": "391d0cbbb98526009bdeab79650c2f5233962f2688f7b0d36c789a1d51409f8b"
  },
  "held": [
+  {
+   "id": "health:elementix",
+   "what": "Elementix: Run the Elementix loan check for the 3 unchecked Priority project(s) now. Publishing is blocked until they are screened."
+  },
   {
    "id": "web_queue",
    "what": "Web presence: look up 1 builder(s) and record each with scripts/web_lookup.py --record (queue: runs/2026-12-25/web-lookup-queue.csv; daily SKILL step 1a6)"

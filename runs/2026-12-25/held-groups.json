@@ -1,12 +1,12 @@
 {
  "date": "2026-12-25",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-25T14:31:46Z",
+ "as_of": "2026-12-25T14:45:59Z",
  "rules_hash": "b9a228460d92",
  "steps": {
   "held: homebuilder": 110,
   "held: entity_named": 62,
-  "your approval": 2,
+  "held: approval": 2,
   "held: project": 102,
   "waiting on theirs": 13,
   "Pool": 50,
@@ -22,18 +22,18 @@
  "gates_rows": 1058,
  "not_in_pool": 759,
  "held": 757,
- "passed": 2,
+ "passed": 0,
  "held_allocated": 211,
- "held_other": 0,
+ "held_other": 2,
  "allocated_left_out": {
   "with a rep now": 113,
   "with a rep before": 99
  },
  "ledger": {
   "projects": 1058,
-  "held": 968,
+  "held": 970,
   "held_with_rep": 211,
-  "shown": 757,
+  "shown": 759,
   "not_held": {
    "waiting on theirs": 13,
    "Pool": 49,
@@ -43,13 +43,13 @@
    "waiting on homebuilder": 7,
    "waiting on homebuilder, not_financed": 2
   },
-  "passed": 2,
+  "passed": 0,
   "not_held_with_rep": 1
  },
  "by_who": {
   "Keenan's sheet data": 113,
   "A rule change (Ryan)": 141,
-  "Research a thread can do": 45,
+  "Research a thread can do": 47,
   "Stays held": 458
  },
  "who_labels": {
@@ -982,6 +982,90 @@
      ],
      "rows": [
       {
+       "id": "cl:|Ashley Homes",
+       "builder": "Ashley Homes",
+       "project": "St. Augustine Shores Unit 7",
+       "market": "",
+       "lots": "",
+       "filed": "",
+       "stage": "",
+       "rep": "",
+       "origin": "ranked",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "research": "Elementix: SHORES UNIT 7 LLC (developer); latest lot buy 2026-07-31; address found · Web (2026-12-23): site https://www.ashleyhomesjax.com/; builds homes (BPP)",
+       "owed": []
+      },
+      {
+       "id": "cl:|Dostie Homes LLC",
+       "builder": "Dostie Homes LLC",
+       "project": "EverRange (Parcels 26B/18)",
+       "market": "",
+       "lots": "",
+       "filed": "",
+       "stage": "",
+       "rep": "",
+       "origin": "ranked",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "research": "Elementix: DOSTIE HOMES LLC (builder); latest lot buy 2026-10-21; address found · Web (2026-12-23): site https://dostiehomes.com/; builds homes (BPP)",
+       "owed": []
+      },
+      {
+       "id": "cl:|ICI Homes",
+       "builder": "ICI Homes",
+       "project": "EverRange (Parcels 26B/18)",
+       "market": "",
+       "lots": "",
+       "filed": "",
+       "stage": "",
+       "rep": "",
+       "origin": "ranked",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "research": "Elementix: JAX CONSTRUCTION HOLDINGS LLC (builder); latest lot buy 2026-10-20; address found · Web (2026-12-23): site https://icihomes.com/a/1/jacksonville; builds homes (BPP)",
+       "owed": []
+      },
+      {
+       "id": "cl:|Providence Construction Co",
+       "builder": "Providence Construction Co",
+       "project": "EverRange (Parcels 26B/18)",
+       "market": "",
+       "lots": "",
+       "filed": "",
+       "stage": "",
+       "rep": "",
+       "origin": "ranked",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "research": "Elementix: PROVIDENCE CONSTRUCTION CO (builder); latest lot buy 2026-10-20; address found · Web (2026-12-23): site https://www.providencehomesinc.com/; builds homes (BPP)",
+       "owed": []
+      },
+      {
+       "id": "cl:|Riverside Homes of North Florida",
+       "builder": "Riverside Homes of North Florida",
+       "project": "EverRange (Parcels 26B/18)",
+       "market": "",
+       "lots": "",
+       "filed": "",
+       "stage": "",
+       "rep": "",
+       "origin": "ranked",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "research": "Elementix: RIVERSIDE HOMES OF NORTH FLORIDA INC (builder); latest lot buy 2026-10-21; address found · Web (2026-12-23): site https://myriversidehome.com/; builds homes (BPP)",
+       "owed": []
+      },
+      {
+       "id": "cl:|Semanik Investment Corp",
+       "builder": "Semanik Investment Corp",
+       "project": "Woodridge Phase II",
+       "market": "",
+       "lots": "",
+       "filed": "",
+       "stage": "",
+       "rep": "",
+       "origin": "ranked",
+       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "research": "Elementix: not found (No Woodridge deed on the entity since 2023; address search found nothing tied) · Web (2026-12-23): site not confirmed; builder not confirmed (BPP)",
+       "owed": []
+      },
+      {
        "id": "pl:land:silverton|Toll Brothers",
        "builder": "Toll Brothers",
        "project": "SILVERTON",
@@ -1287,90 +1371,6 @@
        "origin": "ranked",
        "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
        "research": "Elementix: 435 CLARK ROAD HOLDINGS LLC (other); address found · Web (2026-12-23): site not confirmed; builder not confirmed (BPP)",
-       "owed": []
-      },
-      {
-       "id": "cl:|Ashley Homes",
-       "builder": "Ashley Homes",
-       "project": "St. Augustine Shores Unit 7",
-       "market": "Jacksonville",
-       "lots": "98",
-       "filed": "2026-07-01",
-       "stage": "plan filed",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-       "research": "Elementix: SHORES UNIT 7 LLC (developer); latest lot buy 2026-07-31; address found · Web (2026-12-23): site https://www.ashleyhomesjax.com/; builds homes (BPP)",
-       "owed": []
-      },
-      {
-       "id": "cl:|Dostie Homes LLC",
-       "builder": "Dostie Homes LLC",
-       "project": "EverRange (Parcels 26B/18)",
-       "market": "Jacksonville",
-       "lots": "22",
-       "filed": "2026-05-01",
-       "stage": "plan filed",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-       "research": "Elementix: DOSTIE HOMES LLC (builder); latest lot buy 2026-10-21; address found · Web (2026-12-23): site https://dostiehomes.com/; builds homes (BPP)",
-       "owed": []
-      },
-      {
-       "id": "cl:|ICI Homes",
-       "builder": "ICI Homes",
-       "project": "EverRange (Parcels 26B/18)",
-       "market": "Jacksonville",
-       "lots": "29",
-       "filed": "2026-05-01",
-       "stage": "plan filed",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-       "research": "Elementix: JAX CONSTRUCTION HOLDINGS LLC (builder); latest lot buy 2026-10-20; address found · Web (2026-12-23): site https://icihomes.com/a/1/jacksonville; builds homes (BPP)",
-       "owed": []
-      },
-      {
-       "id": "cl:|Providence Construction Co",
-       "builder": "Providence Construction Co",
-       "project": "EverRange (Parcels 26B/18)",
-       "market": "Jacksonville",
-       "lots": "38",
-       "filed": "2026-05-01",
-       "stage": "plan filed",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-       "research": "Elementix: PROVIDENCE CONSTRUCTION CO (builder); latest lot buy 2026-10-20; address found · Web (2026-12-23): site https://www.providencehomesinc.com/; builds homes (BPP)",
-       "owed": []
-      },
-      {
-       "id": "cl:|Riverside Homes of North Florida",
-       "builder": "Riverside Homes of North Florida",
-       "project": "EverRange (Parcels 26B/18)",
-       "market": "Jacksonville",
-       "lots": "41",
-       "filed": "2026-05-01",
-       "stage": "plan filed",
-       "rep": "Rep owns it in HubSpot",
-       "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-       "research": "Elementix: RIVERSIDE HOMES OF NORTH FLORIDA INC (builder); latest lot buy 2026-10-21; address found · Web (2026-12-23): site https://myriversidehome.com/; builds homes (BPP)",
-       "owed": []
-      },
-      {
-       "id": "cl:|Semanik Investment Corp",
-       "builder": "Semanik Investment Corp",
-       "project": "Woodridge Phase II",
-       "market": "Jacksonville",
-       "lots": "11",
-       "filed": "2026-02-11",
-       "stage": "plan filed",
-       "rep": "Touched",
-       "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-       "research": "Elementix: not found (No Woodridge deed on the entity since 2023; address search found nothing tied) · Web (2026-12-23): site not confirmed; builder not confirmed (BPP)",
        "owed": []
       },
       {
@@ -11077,6 +11077,57 @@
       }
      ],
      "count": 4,
+     "not_run": 0
+    }
+   ]
+  },
+  {
+   "gate": "approval",
+   "label": "approval",
+   "held": 2,
+   "groups": [
+    {
+     "label": "Other",
+     "clears": "Read the reasons in the group",
+     "who": "research",
+     "missing": "Read the reasons in the group",
+     "sources": [
+      "web"
+     ],
+     "fill": [
+      "keenan"
+     ],
+     "rows": [
+      {
+       "id": "pi:10009651",
+       "builder": "W & W Builders (Craig Weinstock)",
+       "project": "Riverside Terrace Sec 6",
+       "market": "Houston",
+       "lots": "42",
+       "filed": "2026-10-01",
+       "stage": "Plat recorded, in the window: construction loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "held by the sales manager on the Signal Radar (2026-12-16); returns when he approves it",
+       "research": "Elementix: not found (No Elementix entity match for builder name; or individual/unresolved) · Web (2026-12-15): no site found; builder not confirmed",
+       "owed": []
+      },
+      {
+       "id": "pi_raleigh:1408173",
+       "builder": "Hayden Marshburn Custom Homes LLC",
+       "project": "3636 BAILEY MEADOWS DR",
+       "market": "Raleigh",
+       "lots": "18",
+       "filed": "2026-08-11",
+       "stage": "Plan approved: AD&C loan now",
+       "rep": "",
+       "origin": "lead",
+       "why": "held by the sales manager on the Signal Radar (2026-12-16); returns when he approves it",
+       "research": "Elementix: Hayden Marshburn Custom Homes LLC (builder); 3 homes sold since 2023; 3 lots bought since 2023; latest lot buy 2026-01-07 · Web (2026-12-16): no site found; builder not confirmed (Claude)",
+       "owed": []
+      }
+     ],
+     "count": 2,
      "not_run": 0
     }
    ]

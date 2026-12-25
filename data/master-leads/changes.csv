@@ -12381,3 +12381,11 @@ recorded_at,date,lead_id,field,old,new,by,cause,writer,rules
 2026-12-25T14:31:52Z,2026-12-25,L-001171,hubspot_company_id,31357608234,,master_leads.py,source changed,HubSpot,b9a228460d92
 2026-12-25T14:31:52Z,2026-12-25,L-001171,contact_quality,HubSpot contact,,master_leads.py,source changed,Gate run (contact check),b9a228460d92
 2026-12-25T14:31:52Z,2026-12-25,L-001171,loan_record_id,LC-22a14282e5,,master_leads.py,source changed,Loan check,b9a228460d92
+2026-12-25T14:46:08Z,2026-12-25,L-000495,furthest_gate,Your approval · waiting,Your approval · held,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T14:46:08Z,2026-12-25,L-000495,status,Ready for your approval,Held: Your approval,master_leads.py,source changed,Lead Ledger,b9a228460d92
+2026-12-25T14:46:08Z,2026-12-25,L-000495,held_reason,,Approval,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T14:46:08Z,2026-12-25,L-000495,held_detail,,held by the sales manager on the Signal Radar (2026-12-16); returns when he approves it,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T14:46:08Z,2026-12-25,L-000595,furthest_gate,Your approval · waiting,Your approval · held,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T14:46:08Z,2026-12-25,L-000595,status,Ready for your approval,Held: Your approval,master_leads.py,source changed,Lead Ledger,b9a228460d92
+2026-12-25T14:46:08Z,2026-12-25,L-000595,held_reason,,Approval,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T14:46:08Z,2026-12-25,L-000595,held_detail,,held by the sales manager on the Signal Radar (2026-12-16); returns when he approves it,master_leads.py,source changed,Gate run,b9a228460d92

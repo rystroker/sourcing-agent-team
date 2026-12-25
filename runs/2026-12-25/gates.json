@@ -1,6 +1,6 @@
 {
 "date": "2026-12-25",
-"built_at": "2026-12-25T14:31:46Z",
+"built_at": "2026-12-25T14:45:59Z",
 "rules_hash": "b9a228460d92",
 "mode": "live",
 "leads": 1048,
@@ -15,7 +15,7 @@
 "waiting on theirs": 13,
 "Needs HubSpot": 12,
 "waiting on homebuilder": 7,
-"your approval": 2,
+"held: approval": 2,
 "waiting on project, theirs": 2,
 "Needs contact": 2,
 "waiting on homebuilder, not_financed": 2
@@ -65,8 +65,9 @@
 },
 "approval": {
 "n/a": 967,
-"wait": 18,
-"pass": 63
+"held": 2,
+"pass": 63,
+"wait": 16
 },
 "hubspot": {
 "n/a": 985,
@@ -318,7 +319,7 @@
 "id": "pi:10009651",
 "builder": "W & W Builders (Craig Weinstock)",
 "project": "Riverside Terrace Sec 6",
-"step": "your approval",
+"step": "held: approval",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plat recorded",
@@ -329,7 +330,8 @@
 },
 "company_id": null,
 "evidence": {
-"theirs": "parcel owner SHARONDA LACY not tied to the builder"
+"theirs": "parcel owner SHARONDA LACY not tied to the builder",
+"approval": "held by the sales manager on the Signal Radar (2026-12-16); returns when he approves it"
 },
 "gates": {
 "entity_named": {
@@ -369,8 +371,8 @@
 "why": "lookup done: phone only"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "held",
+"why": "held by the sales manager on the Signal Radar (2026-12-16); returns when he approves it"
 },
 "hubspot": {
 "result": "n/a",
@@ -6354,7 +6356,7 @@
 "id": "pi_raleigh:1408173",
 "builder": "Hayden Marshburn Custom Homes LLC",
 "project": "3636 BAILEY MEADOWS DR",
-"step": "your approval",
+"step": "held: approval",
 "sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup+ approval. hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
@@ -6365,7 +6367,8 @@
 },
 "company_id": null,
 "evidence": {
-"theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
+"theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
+"approval": "held by the sales manager on the Signal Radar (2026-12-16); returns when he approves it"
 },
 "gates": {
 "entity_named": {
@@ -6405,8 +6408,8 @@
 "why": "lookup done: phone only"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "held",
+"why": "held by the sales manager on the Signal Radar (2026-12-16); returns when he approves it"
 },
 "hubspot": {
 "result": "n/a",

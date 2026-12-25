@@ -3,9 +3,14 @@
  "baseline": "/home/user/sourcing-agent-team/runs/2026-12-25/launch/build-checks.live.json",
  "would_block": [
   {
-   "check": "ledger_table",
+   "check": "elementix",
+   "count": 3,
+   "first": "Priority project with no usable Elementix screen: Dostie Homes LLC \u00b7 EverRange (Parcels 26B/18) (new to Priority: no Elementix screen on record)"
+  },
+  {
+   "check": "health",
    "count": 1,
-   "first": "Ledger: 10 project(s) current on the Project Ledger are not in today's gate run, e.g. cl:S-48491-00258|Risewell Homes; pi:10314658; pi:11528834"
+   "first": "Elementix refresh failed: 3 Priority projects not checked"
   }
  ]
 }

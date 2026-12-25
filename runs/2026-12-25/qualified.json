@@ -4122,7 +4122,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged"
+     "why": "no contact on record"
     }
    }
   },
