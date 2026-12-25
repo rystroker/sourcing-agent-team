@@ -316,8 +316,21 @@
 "lender": "",
 "checked_on": "2026-12-22",
 "web": "pass",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup"
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it",
+"site_code": "NL-5DEC78F9",
+"builder_on_board": "Keystone Custom Homes",
+"hubspot": {
+"company_id": "36527865891",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"lead"
+]
 },
 {
 "id": "pi:1674966",

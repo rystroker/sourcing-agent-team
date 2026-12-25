@@ -1,6 +1,6 @@
 {
 "date": "2026-12-24",
-"built_at": "2026-12-25T03:29:46Z",
+"built_at": "2026-12-25T03:42:07Z",
 "rules_hash": "b4eb50e7edbf",
 "mode": "live",
 "leads": 1041,
@@ -10,7 +10,7 @@
 "held: homebuilder": 105,
 "held: entity_named": 62,
 "held: address": 51,
-"Pool": 44,
+"Pool": 45,
 "held: allocated": 16,
 "waiting on theirs": 13,
 "Needs contact": 12,
@@ -19,7 +19,6 @@
 "waiting on timely, homebuilder": 4,
 "waiting on project, theirs": 2,
 "waiting on homebuilder, not_financed": 2,
-"paid lookup": 1,
 "waiting on timely": 1
 },
 "by_gate": {
@@ -61,9 +60,8 @@
 "pass": 501
 },
 "paid_lookup": {
-"n/a": 1026,
+"n/a": 1027,
 "flag": 11,
-"wait": 1,
 "pass": 3
 },
 "approval": {
@@ -72,8 +70,8 @@
 "wait": 16
 },
 "hubspot": {
-"n/a": 989,
-"pass": 45,
+"n/a": 988,
+"pass": 46,
 "flag": 7
 },
 "owner_set": {
@@ -85,9 +83,10 @@
 },
 "diffs": {
 "suggest: today no -> engine yes": 20,
-"pool: today yes -> engine no": 1
+"pool: today yes -> engine no": 1,
+"lookup: today yes -> engine no": 1
 },
-"unexplained": 0,
+"unexplained": 1,
 "rows": [
 {
 "id": "pi:10017471",
@@ -5686,8 +5685,8 @@
 "id": "pi:1674735",
 "builder": "Keystone Custom Homes (Evans Coghill Homes)",
 "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"step": "Needs contact",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-09-02",
@@ -5697,7 +5696,8 @@
 },
 "company_id": "36527865891",
 "evidence": {
-"theirs": "map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder"
+"theirs": "map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder",
+"hubspot": "Needs HubSpot: lead"
 },
 "gates": {
 "entity_named": {
@@ -5741,8 +5741,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "no phone or email found: a contact is needed first (Keenan or the county record)"
+"result": "flag",
+"why": "Needs HubSpot: lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -7120,8 +7120,8 @@
 "id": "pi:1674966",
 "builder": "Plattner Custom Builders",
 "project": "Giordano",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup. approval+ hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-07-08",
@@ -7167,8 +7167,8 @@
 "why": "a phone on file"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: completes the contact (no email on file) and checks the phone on file"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
@@ -7176,7 +7176,7 @@
 },
 "hubspot": {
 "result": "n/a",
-"why": "after the contact lookup"
+"why": "phone only: a deliverable email is needed before HubSpot can hold the contact (Keenan or the county record)"
 },
 "owner_set": {
 "result": "n/a",
@@ -80081,8 +80081,8 @@
 "id": "pl:S-37101-10223|Fleming Homes",
 "builder": "Fleming Homes",
 "project": "Whisper Hill",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-37101-10223",
 "metro": "Raleigh",
@@ -80100,9 +80100,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-01-28 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -80145,8 +80143,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",

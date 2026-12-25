@@ -5,10 +5,10 @@
 "stages": {
 "Worked": 114,
 "Not a fit": 128,
-"Checking": 164,
+"Checking": 165,
 "Ready": 0,
 "Pool": 11,
-"Needs contact": 2
+"Needs contact": 1
 },
 "web_presence": {
 "yes": 144,
@@ -4390,10 +4390,10 @@
 "order": 3,
 "date": "2026-09-02",
 "lots": 22,
-"stage": "Needs contact",
-"pattern": "no contact found",
+"stage": "Checking",
+"pattern": "no facts yet",
 "owner": "Claude",
-"next": "contact lookup or analysis",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4431,7 +4431,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Needs contact",
+"placed": "Needs HubSpot",
 "loan": "CLEAR",
 "checks": []
 }

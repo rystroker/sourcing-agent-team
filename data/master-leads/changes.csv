@@ -11374,3 +11374,11 @@ recorded_at,date,lead_id,field,old,new,by,cause,writer,rules
 2026-12-25T03:30:07Z,2026-12-24,L-000974,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
 2026-12-25T03:30:07Z,2026-12-24,L-000974,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
 2026-12-25T03:30:07Z,2026-12-24,L-000556,(lead removed),Chesapeake Homes | Highgate Ph 5,,master_leads.py,source changed,master_leads.py,b4eb50e7edbf
+2026-12-25T03:42:17Z,2026-12-24,L-000190,furthest_gate,Contact on file · needed,HubSpot · needed,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:42:17Z,2026-12-24,L-000190,status,Needs contact,Needs HubSpot,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:42:17Z,2026-12-24,L-000190,flags,theirs: map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder,theirs: map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder | hubspot: Needs HubSpot: lead,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:42:17Z,2026-12-24,L-000232,furthest_gate,,Contact on file · needed,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:42:17Z,2026-12-24,L-000232,status,Waiting on data,Needs contact,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:42:17Z,2026-12-24,L-001090,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:42:17Z,2026-12-24,L-001090,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:42:17Z,2026-12-24,L-001090,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf

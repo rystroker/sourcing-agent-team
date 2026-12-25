@@ -4353,14 +4353,18 @@
 "verify_fixes": "",
 "verify_codes": "OK",
 "contact": {
-"phone": false,
-"email": false,
-"src": []
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
 },
-"placed": "Needs contact",
-"placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup",
-"hs_missing": [],
-"placed_fix": "",
+"placed": "Needs HubSpot",
+"placed_why": "approved, loan check CLEAR; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it",
+"hs_missing": [
+"lead"
+],
+"placed_fix": "Strategist",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -5475,7 +5479,8 @@
 "phone": true,
 "email": false,
 "src": [
-"Keenan"
+"Keenan",
+"Elementix"
 ]
 },
 "placed": "Needs email",
@@ -6535,11 +6540,9 @@
 "verify_fixes": "Confirm the builder builds homes (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED",
 "contact": {
-"phone": true,
+"phone": false,
 "email": false,
-"src": [
-"Elementix"
-]
+"src": []
 },
 "placed": "",
 "placed_why": "",

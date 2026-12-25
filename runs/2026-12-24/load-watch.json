@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "built_at": "2026-12-25T03:30:14Z",
+ "built_at": "2026-12-25T03:42:20Z",
  "alert_hours": 2,
  "loads": [
   {
@@ -11,10 +11,9 @@
    "pending": 0,
    "overdue": false,
    "lines": {
-    "In the Allocation Pool": 34,
+    "In the Allocation Pool": 35,
     "Allocated to a rep": 14,
     "Approved, waiting on HubSpot": 6,
-    "Ready for your approval": 1,
     "Waiting on data": 20,
     "Waiting on a contact": 8,
     "Held at a gate": 1024,
@@ -72,7 +71,7 @@
      "records": 4
     },
     {
-     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
+     "reason": "timely: call window: not in a window",
      "records": 2
     },
     {
@@ -80,15 +79,15 @@
      "records": 2
     },
     {
-     "reason": "timely: call window: not in a window",
+     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
      "records": 2
     },
     {
-     "reason": "timely: plat 29 months old, nothing started",
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
      "records": 1
     },
     {
-     "reason": "timely: plat 35 months old, nothing started",
+     "reason": "timely: call window: infill (infill: no filing in its window)",
      "records": 1
     },
     {

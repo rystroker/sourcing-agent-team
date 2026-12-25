@@ -1319,8 +1319,7 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -1799,8 +1798,7 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -1919,8 +1917,7 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -2156,8 +2153,7 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -2336,10 +2332,9 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": true,
+"email": false,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -2579,8 +2574,7 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -2821,10 +2815,9 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": true,
+"email": false,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -3006,10 +2999,9 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": true,
+"email": false,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -3069,11 +3061,10 @@
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": true,
+"phone": false,
 "email": true,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -3248,8 +3239,7 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -3307,10 +3297,9 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": true,
+"email": false,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -3368,10 +3357,9 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": true,
+"email": false,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -3490,8 +3478,7 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
@@ -3674,10 +3661,9 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": true,
+"email": false,
 "src": [
-"HubSpot",
-"Elementix"
+"HubSpot"
 ]
 },
 "placed": "Allocation",
