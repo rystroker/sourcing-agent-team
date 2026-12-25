@@ -76,3 +76,5 @@ Update: 2026-12-25 second pull (data refresh, requested, not committed). Current
 Update: 2026-12-25 09:19 ET data refresh (requested, not committed). Current queries re-run live, no count change; C3_ben list re-pulled. CB1 still rejected.
 
 Update: 2026-12-25 09:44 ET data refresh (requested, not committed). All top-level raw files re-pulled live in full and harvested by script; no screen count differs. CB1 still rejected.
+
+Update: 2026-12-25 10:12 ET data refresh (requested, not committed). Current queries re-run live, harvested and compared by script: no row differs. CB1 still rejected.
