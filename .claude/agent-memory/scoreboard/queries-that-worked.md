@@ -71,3 +71,5 @@ Full SQL, one per metric, is in `reference/scoreboard-queries.md` (the contract)
 - 2026-12-25: about 60 queries in one batch all succeeded; one scratchpad harvest script (own subagent jsonl) merged tails, wrote deals jsonl, engagement-rate empties and calendar wins.json in one pass. Raw line 1 must hold bare SQL (bracket tags show up on the screen's Queries section): put run tags on the footer line only.
 
 - 2026-12-25 refresh: tool results in the transcript are JSON-wrapped (`{"results":[{"content":...}]}`): decode before splitting TSV. A large batch had about 10 "Unknown RPC service error" failures; retry in batches of 5.
+
+- 2026-12-25 second refresh (~17:55 ET): holiday; tail re-run from 12-21/23 plus full D/G/X compared by script against saved rows (no merge needed when only zero rows differ). Run date 2026-12-25, previous scoreboard 2026-12-24.
