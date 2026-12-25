@@ -286,3 +286,56 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-25T02:49:34Z,AO-B40322e1e-L-everrange-parcels-26b-18,Dostie Homes LLC,intent,38301249960,,,"create_lead: live duplicate search to run, then write; plan 2026-12-24",create_lead,,
 2026-12-25T02:49:34Z,AO-Bad9353c9-L-everrange-parcels-26b-18,ICI Homes,intent,30635479470,,,"create_lead: live duplicate search to run, then write; plan 2026-12-24",create_lead,,
 2026-12-25T02:49:34Z,AO-B0ba9aaaf-L-everrange-parcels-26b-18,Providence Construction Co,intent,31402953217,,,"create_lead: live duplicate search to run, then write; plan 2026-12-24",create_lead,,
+2026-12-25T02:50:27Z,AO-Becd7ccb8-NL-DB9D4346,Chesapeake Homes,created,39090536746,136176390151,,,create_lead,,616197275928
+2026-12-25T02:50:27Z,AO-Becd7ccb8-NL-DB9D4346,Chesapeake Homes,verified,39090536746,136176390151,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197275928
+2026-12-25T02:50:27Z,AO-B2ba4b4ae-NL-56A4BD71,GARMAN HOMES,created,19100250774,54827256832,,,create_lead,,616197274661
+2026-12-25T02:50:27Z,AO-B2ba4b4ae-NL-56A4BD71,GARMAN HOMES,verified,19100250774,54827256832,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197274661
+2026-12-25T02:50:27Z,AO-B62d0637a-S-13097-00031,Kerley Family Homes,created,36283905572,132641024593,,,create_lead,,616197174075
+2026-12-25T02:50:27Z,AO-B62d0637a-S-13097-00031,Kerley Family Homes,verified,36283905572,132641024593,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197174075
+2026-12-25T02:50:27Z,AO-Bc5c34399-S-13117-00140,KM Homes,created,29263974914,260954912374,,,create_lead,,617307637807
+2026-12-25T02:50:27Z,AO-Bc5c34399-S-13117-00140,KM Homes,verified,29263974914,260954912374,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307637807
+2026-12-25T02:50:27Z,AO-Be51ab708-L-stewart-estates-ph-2,Moody Built Homes,created,63013599245,271322745979,,,create_lead,,616197274662
+2026-12-25T02:50:27Z,AO-Be51ab708-L-stewart-estates-ph-2,Moody Built Homes,verified,63013599245,271322745979,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197274662
+2026-12-25T02:50:27Z,AO-Bc8a84e33-S-13117-00181,Patrick Malloy Communities,created,31646004056,111003266357,,,create_lead,,617307638312
+2026-12-25T02:50:27Z,AO-Bc8a84e33-S-13117-00181,Patrick Malloy Communities,verified,31646004056,111003266357,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307638312
+2026-12-25T02:50:28Z,AO-Bcd08fade-S-48121-02624,Grand Homes,created,45216075059,134261647247,,,create_lead,,616197276273
+2026-12-25T02:50:28Z,AO-Bcd08fade-S-48121-02624,Grand Homes,verified,45216075059,134261647247,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197276273
+2026-12-25T02:50:28Z,AO-Bcd08fade-S-48085-04353,Grand Homes,created,45216075059,134261647247,,,create_lead,,617307637808
+2026-12-25T02:50:28Z,AO-Bcd08fade-S-48085-04353,Grand Homes,verified,45216075059,134261647247,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307637808
+2026-12-25T02:50:28Z,AO-Bff6efc43-L-aero-country-east-addition-phases-4-5-mckinney,HAT GROUP LLC,created,63013488520,271298901174,,,create_lead,,617307637031
+2026-12-25T02:50:28Z,AO-Bff6efc43-L-aero-country-east-addition-phases-4-5-mckinney,HAT GROUP LLC,verified,63013488520,271298901174,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307637031
+2026-12-25T02:50:28Z,AO-B94932147-S-48085-04352,Shaddock Homes,created,30637509730,260754402989,,,create_lead,,616197274663
+2026-12-25T02:50:28Z,AO-B94932147-S-48085-04352,Shaddock Homes,verified,30637509730,260754402989,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197274663
+2026-12-25T02:50:28Z,AO-B94932147-S-48085-04353,Shaddock Homes,created,30637509730,260754402989,,,create_lead,,617307638313
+2026-12-25T02:50:28Z,AO-B94932147-S-48085-04353,Shaddock Homes,verified,30637509730,260754402989,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307638313
+2026-12-25T02:50:28Z,AO-Bf0980bf3-S-48085-04308,Sumeer Homes,created,55829078567,146582681411,,,create_lead,,616197276274
+2026-12-25T02:50:28Z,AO-Bf0980bf3-S-48085-04308,Sumeer Homes,verified,55829078567,146582681411,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197276274
+2026-12-25T02:50:28Z,AO-B76bf656e-S-48121-02635,TGC Custom Homes,created,31650919268,116624262801,,,create_lead,,616197275230
+2026-12-25T02:50:28Z,AO-B76bf656e-S-48121-02635,TGC Custom Homes,verified,31650919268,116624262801,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197275230
+2026-12-25T02:50:28Z,AO-Bf27b2502-S-48085-04339,"William Ryan Homes Texas, Inc.",created,39253454082,103492774232,,,create_lead,,617307637809
+2026-12-25T02:50:28Z,AO-Bf27b2502-S-48085-04339,"William Ryan Homes Texas, Inc.",verified,39253454082,103492774232,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307637809
+2026-12-25T02:50:28Z,AO-Bf27b2502-S-48121-02416,"William Ryan Homes Texas, Inc.",created,39253454082,103492774232,,,create_lead,,616197276275
+2026-12-25T02:50:28Z,AO-Bf27b2502-S-48121-02416,"William Ryan Homes Texas, Inc.",verified,39253454082,103492774232,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197276275
+2026-12-25T02:50:29Z,AO-B0ce91043-S-48157-00235,Clarity Homes,created,30644139795,150299157784,,,create_lead,,617307637810
+2026-12-25T02:50:29Z,AO-B0ce91043-S-48157-00235,Clarity Homes,verified,30644139795,150299157784,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307637810
+2026-12-25T02:50:29Z,AO-B455e89ae-S-48157-00134,Sullivan Brothers Family of Companies,created,17252979227,32724,,,create_lead,,617307637811
+2026-12-25T02:50:29Z,AO-B455e89ae-S-48157-00134,Sullivan Brothers Family of Companies,verified,17252979227,32724,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307637811
+2026-12-25T02:50:29Z,AO-B054f7a7f-S-48201-01232,ZOOM HOMES LLC,created,35902387518,121683995918,,,create_lead,,616197274665
+2026-12-25T02:50:29Z,AO-B054f7a7f-S-48201-01232,ZOOM HOMES LLC,verified,35902387518,121683995918,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197274665
+2026-12-25T02:50:29Z,AO-B40322e1e-L-everrange-parcels-26b-18,Dostie Homes LLC,created,38301249960,148507930461,,,create_lead,,616197274666
+2026-12-25T02:50:29Z,AO-B40322e1e-L-everrange-parcels-26b-18,Dostie Homes LLC,verified,38301249960,148507930461,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197274666
+2026-12-25T02:50:29Z,AO-Bad9353c9-L-everrange-parcels-26b-18,ICI Homes,created,30635479470,271323412077,,,create_lead,,616197275929
+2026-12-25T02:50:29Z,AO-Bad9353c9-L-everrange-parcels-26b-18,ICI Homes,verified,30635479470,271323412077,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197275929
+2026-12-25T02:50:29Z,AO-B0ba9aaaf-L-everrange-parcels-26b-18,Providence Construction Co,created,31402953217,109144458148,,,create_lead,,616197276276
+2026-12-25T02:50:29Z,AO-B0ba9aaaf-L-everrange-parcels-26b-18,Providence Construction Co,verified,31402953217,109144458148,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197276276
+2026-12-25T02:50:29Z,AO-B2ba4b4ae-L-ponder-ponder-lake-pkwy-1352-1412-section,GARMAN HOMES LLC,created,19100250774,54827256832,,,create_lead,,616197274667
+2026-12-25T02:50:29Z,AO-B2ba4b4ae-L-ponder-ponder-lake-pkwy-1352-1412-section,GARMAN HOMES LLC,verified,19100250774,54827256832,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197274667
+2026-12-25T02:50:29Z,AO-B5c33c373-S-37183-00042,McKee Homes,created,19100356782,152475035410,,,create_lead,,616197275930
+2026-12-25T02:50:30Z,AO-B5c33c373-S-37183-00042,McKee Homes,verified,19100356782,152475035410,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,616197275930
+2026-12-25T02:50:30Z,AO-Bd7288dc5-S-12057-00897,CARDEL FL HOMES LLC,created,29725107572,134247679035,,,create_lead,,617307637812
+2026-12-25T02:50:30Z,AO-Bd7288dc5-S-12057-00897,CARDEL FL HOMES LLC,verified,29725107572,134247679035,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307637812
+2026-12-25T02:50:30Z,AO-Bc98f9434-S-12057-01017,DOMAIN HOMES INC,created,30624970337,141884968601,,,create_lead,,617307637813
+2026-12-25T02:50:30Z,AO-Bc98f9434-S-12057-01017,DOMAIN HOMES INC,verified,30624970337,141884968601,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307637813
+2026-12-25T02:50:30Z,AO-Bb31f1547-S-12057-00890,MARONDA HOMES,created,55836257702,114004453533,,,create_lead,,617307637032
+2026-12-25T02:50:30Z,AO-Bb31f1547-S-12057-00890,MARONDA HOMES,verified,55836257702,114004453533,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307637032
+2026-12-25T02:50:55Z,c:ce92d6cb-088b-51ab-8fd0-74717416ed40,Fleming Homes,intent,17254275469,,,"create_contact: live duplicate search to run, then write; plan 2026-12-24",create_contact,ce92d6cb-088b-51ab-8fd0-74717416ed40,
