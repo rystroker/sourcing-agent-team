@@ -399,3 +399,11 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-25T12:51:15Z,AO-Bc58e89f3-L-cash-s-crossing-ph-1,Direct Residential Communities,intent,54511323965,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
 2026-12-25T12:51:48Z,AO-Bc58e89f3-L-cash-s-crossing-ph-1,Direct Residential Communities,created,54511323965,271323307347,,,create_lead,,617341059739
 2026-12-25T12:51:48Z,AO-Bc58e89f3-L-cash-s-crossing-ph-1,Direct Residential Communities,verified,54511323965,271323307347,,"read back: properties and primary company and contact match, no owner",create_lead,,617341059739
+2026-12-25T14:28:16Z,c:B1d0a8e25|pool|1,Plattner Custom Builders,intent,63032022559,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,,
+2026-12-25T14:28:16Z,c:8310cc73-d730-58f8-8101-055502becbf1,Gammon Communities,intent,63013656608,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,8310cc73-d730-58f8-8101-055502becbf1,
+2026-12-25T14:28:17Z,c:B610c473a|release|1,Marquis Homes / Snyder Hankins Custom Homes,intent,62906387557,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,,
+2026-12-25T14:28:17Z,c:ca014ae0-5e04-53cf-9318-b9a376adf184,J Veitch Construction,intent,63031595166,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,ca014ae0-5e04-53cf-9318-b9a376adf184,
+2026-12-25T14:28:17Z,c:af9bafff-a2d7-5eb0-8e00-f4adfda8f39b,Ashley Homes,intent,38285808730,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,af9bafff-a2d7-5eb0-8e00-f4adfda8f39b,
+2026-12-25T14:28:17Z,c:96c3018f-68e8-51a7-92a0-622457adb1c0,CR 1306 & 0 LLC (project LLC),intent,63031566376,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,96c3018f-68e8-51a7-92a0-622457adb1c0,
+2026-12-25T14:28:17Z,c:Be8a6c6b4|release|1,Marbella Homes,intent,35140590456,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,,
+2026-12-25T14:28:17Z,c:Bfdce903e|release|1,Adeo Homes,intent,62907190587,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,,
