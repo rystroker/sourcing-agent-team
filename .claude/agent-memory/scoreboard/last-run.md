@@ -78,3 +78,5 @@ Update: 2026-12-25 09:19 ET data refresh (requested, not committed). Current que
 Update: 2026-12-25 09:44 ET data refresh (requested, not committed). All top-level raw files re-pulled live in full and harvested by script; no screen count differs. CB1 still rejected.
 
 Update: 2026-12-25 10:12 ET data refresh (requested, not committed). Current queries re-run live, harvested and compared by script: no row differs. CB1 still rejected.
+
+- 2026-12-25 evening refresh: all current queries re-run (62 results, one batch set, only CB1 rejected); rows identical to 10:12 ET; B2/B3/B5 confirmed by LIMIT 1 totals.
