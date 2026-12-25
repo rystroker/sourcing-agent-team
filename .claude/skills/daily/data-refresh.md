@@ -49,12 +49,6 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
 ## 1. Set up
 - `git fetch origin main && git checkout -f -B main origin/main`. Today = `TZ=America/New_York date +%F`.
 - Weekend (Saturday or Sunday, ET) on a scheduled fire: end at once. A fire with a thread's text runs any day.
-- **Handoffs first** (D-118): `ArtifactData` `list` GTM `handoffs`. For each doc with `status == "waiting"` and a `patch`:
-  save the patch text to a scratch file, `python3 -I scripts/handoff.py --apply <file>`; APPLIED (or "already in") → set the
-  doc `status: "applied"`, `applied_at`; it rides in this run's commit. NOT APPLIED → leave it waiting and name it in the
-  final line and in the message to the main trunk. This is how a release whose push was refused still reaches main.
-- **If this run's own push is refused** (step 6.3): `python3 -I scripts/handoff.py --pack --out <scratch file> --date <today>`,
-  store it in `handoffs` the same way, and `send_message` the main trunk "handoff waiting: <doc id>" (it applies and pushes).
 - **No run waits for another run** (Ryan, 2026-12-24, "A": one pipeline; the 12-24 morning run was blocked, pushed nothing,
   and every refresh stopped here for a day). `runs/<today>/rough-state.json` missing: run
   `python3 -I scripts/day_start.py --date <today>` (code only: the day's base from the newest data) and go on. Put its
