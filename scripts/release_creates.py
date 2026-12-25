@@ -137,6 +137,22 @@ def contact_props(name, title, phones, emails, source):
     return props, note, held
 
 
+_TMAP = {}
+
+
+def token_values():
+    """{token: value} from the D-083 tables in this checkout (Keenan's contacts: data/market-data, data/master-leads,
+    data/workbook), built once, in memory. A cloud container has no private copy of a run's contact files, so the repo
+    copy holds tokens; this turns Keenan's back into values at plan time (trunk, 2026-12-25). A paid Elementix contact is
+    not in those tables: its token stays, and the plan says to re-read the unlocked person."""
+    if not _TMAP:
+        import glob
+        ps = [os.path.join(ROOT, "data", "market-data", "market.csv"), os.path.join(ROOT, "data", "master-leads", "leads.csv")] \
+            + sorted(glob.glob(os.path.join(ROOT, "data", "workbook", "*", "*.csv")))
+        _TMAP.update(PII.token_map([p for p in ps if os.path.exists(p)]) or {"": ""})
+    return _TMAP
+
+
 def contacts_for(builder, site_code):
     """Keenan's contacts for a loaded lead (new-leads-contacts.csv) or one waiting at the Pool's HubSpot gate
     (hubspot-pending.csv, D-035)."""
@@ -146,9 +162,15 @@ def contacts_for(builder, site_code):
             src = "Elementix" if "Elementix" in (r.get("builder_basis") or "") else "Keenan's lead tab"
             for n in "12":
                 if (r.get(f"contact_{n}_name") or "").strip():
-                    props, note, held = contact_props(r[f"contact_{n}_name"], r.get(f"contact_{n}_title"), r.get(f"contact_{n}_phones"),
-                                                      r.get(f"contact_{n}_emails"), f"{src}, {DATE}")
-                    if props.get("phone") or props.get("email"):
+                    tm = token_values()
+                    ph_, em_ = PII.restore(r.get(f"contact_{n}_phones"), tm), PII.restore(r.get(f"contact_{n}_emails"), tm)
+                    props, note, held = contact_props(r[f"contact_{n}_name"], r.get(f"contact_{n}_title"), ph_, em_, f"{src}, {DATE}")
+                    if PII.TOKEN.search(ph_ + " " + em_) and not (props.get("phone") or props.get("email")):
+                        # a value this checkout cannot restore (a paid Elementix contact): never a partial or empty write
+                        pid = (re.search(r"/(?:person|people)/([0-9a-f-]{8,})", r.get("elementix_url") or "") or [None, ""])[1]
+                        out.append({"properties": props, "note": note, "held": "contact value not in this checkout: re-read the unlocked person"
+                                    + (f" {pid}" if pid else "") + " from Elementix (get_contact_info, no new credit), write runs/<date>/lead-contacts-elementix.csv, then plan again"})
+                    elif props.get("phone") or props.get("email"):
                         out.append({"properties": props, "note": note, "held": held})
             break
     return out
@@ -288,6 +310,24 @@ def self_test():
           company_name("W & W Builders (Craig Weinstock)") == "W & W Builders",
           company_name("MX4 Real Estate & Investments Group / MX4 Construction") == "MX4 Real Estate & Investments Group",
           split("9193678615 / 9199203573") == ["9193678615", "9199203573"]]
+    # plan-time restore (2026-12-25): a token the D-083 tables know becomes its value; one they do not know holds the
+    # contact with the re-read instruction, never a partial write
+    global DATE, rd
+    d0, rd0, tm0 = DATE, rd, dict(_TMAP)
+    try:
+        DATE = "2099-01-01"
+        _TMAP.clear(); _TMAP.update({"[phone:" + PII.vhash("713-555-0142") + "]": "713-555-0142"})
+        known = {"builder": "T Homes", "site_code": "S1", "contact_1_name": "Ann Lee", "contact_1_phones": "[phone:" + PII.vhash("713-555-0142") + "]",
+                 "contact_1_emails": "", "builder_basis": "", "elementix_url": ""}
+        paid = {"builder": "U Homes", "site_code": "S2", "contact_1_name": "Bo Ray", "contact_1_phones": "[phone:0123456789abcdef]",
+                "contact_1_emails": "[email:x.test:0123456789abcdef]", "builder_basis": "Elementix officer", "elementix_url": "https://app.elementix.com/person/0a1b2c3d-0000"}
+        rd = lambda p: [known, paid] if p.endswith("new-leads-contacts.csv") else []
+        k_, p_ = contacts_for("T Homes", "S1"), contacts_for("U Homes", "S2")
+        ok += [len(k_) == 1 and k_[0]["properties"].get("phone") == "713-555-0142" and not k_[0]["held"],
+               len(p_) == 1 and "re-read the unlocked person 0a1b2c3d-0000" in p_[0]["held"] and "phone" not in p_[0]["properties"]]
+    finally:
+        DATE, rd = d0, rd0
+        _TMAP.clear(); _TMAP.update(tm0)
     print("release-creates self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 

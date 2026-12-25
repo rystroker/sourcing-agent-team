@@ -185,6 +185,37 @@ def redact(text, rules=None):
     return "\n".join(out)
 
 
+def token_map(paths):
+    """{token: value} for every email and every phone-column phone in the given CSV files: the D-083 tables that keep
+    Keenan's contacts in the repo (data/market-data, data/master-leads, data/workbook). In memory only: lets a plan built in
+    a container with no private copy turn a token back into its value (2026-12-25). Never written anywhere tracked."""
+    import csv
+    out = {}
+    for p in paths:
+        try:
+            with open(p, newline="", encoding="utf-8") as f:
+                rows = list(csv.reader(f))
+        except (OSError, UnicodeDecodeError, csv.Error):
+            continue
+        if not rows:
+            continue
+        pc = [i for i, h in enumerate(rows[0]) if PHONE_COL.search(h.strip())]
+        ec = [i for i, h in enumerate(rows[0]) if "email" in h.lower()]
+        for r in rows[1:]:
+            for i in ec:
+                for m in EMAIL.finditer(r[i]) if i < len(r) else ():
+                    out.setdefault(token("email", m.group(0)), m.group(0))
+            for i in pc:
+                for m in BARE_PHONE.finditer(r[i]) if i < len(r) else ():
+                    out.setdefault(token("phone", m.group(0)), m.group(0))
+    return out
+
+
+def restore(text, tmap):
+    """text with each token the map knows turned back into its value; an unknown token stays a token."""
+    return TOKEN.sub(lambda m: tmap.get(m.group(0), m.group(0)), text or "")
+
+
 def write_split(path, text, rules=None):
     """The one way a producer writes a tracked file that may carry contacts (plan chunk 2): the full text goes to the
     private dir (outside the repo, same relative path), the repo file gets tokens. -> number of values redacted."""
@@ -373,6 +404,7 @@ def clean_staged(root=ROOT, today=None):
 
 
 def selftest():
+    import tempfile
     rules = {"allowed_email_domains": ["avenueone.com", "aveone.com", "example.com"],
              "allowed_email_locals": ["noreply"], "phone_fields": ["phone", "mobilephone"], "never_scan": ["lib/pii.py"]}
     bad = [
@@ -404,6 +436,13 @@ def selftest():
     if [k for _, k, _ in find(csv_)] != ["phone", "phone"] or "7134820198" in rc or "7134820142" in rc or "7134820111" not in rc \
             or "7135550142" not in rc or find(rc) or redact(rc) != rc or find("id,parcel\n1,7134820198\n"):
         fails.append("a bare phone in a phone-named CSV column is not caught, or a number outside it is")
+    with tempfile.TemporaryDirectory() as td_:
+        tp_ = os.path.join(td_, "market.csv")
+        open(tp_, "w", encoding="utf-8").write("builder,contact_1_phones,contact_1_emails\nAcme,7134820198 / 713-482-0142,ann@weaver-homes.com (deliverable)\n")
+        tm_ = token_map([tp_])
+        red_ = redact(open(tp_, encoding="utf-8").read())
+        if restore(red_, tm_) != open(tp_, encoding="utf-8").read() or restore("[phone:0000000000000000]", tm_) != "[phone:0000000000000000]":
+            fails.append("token_map / restore does not bring a tokenized contact table back, or invents a value for an unknown token")
     if vhash("[phone:" + vhash("(713) 482-0198") + "]") != vhash("713.482.0198") or token_domain(red) != "weaver-homes.com":
         fails.append("token hash or domain does not round-trip")
     import importlib.util
