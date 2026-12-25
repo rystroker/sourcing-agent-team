@@ -147,13 +147,15 @@ def last(app, path=LEDGER):
     return r[-1] if r else None
 
 
-def record(app, file, version, thread, artifact_version="", path=LEDGER, commit=None):
+def record(app, file, version, thread, artifact_version="", path=LEDGER, commit=None, sha256="", data_sha256="", time_utc=""):
+    """file=None with sha256: a publish made by an earlier run of ours whose push was refused, recorded from the hashes it
+    saved in its lock doc (2026-12-25: the 11:37 AM refresh published, its push was refused, the ledger was fixed by hand)."""
     if commit is None:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    text = open(file, encoding="utf-8").read()
-    row = {"time_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "app": app, "version": version,
-           "artifact_version": artifact_version, "sha256": digest(text), "commit": commit,
-           "thread": thread, "data_sha256": data_digest(text)}
+    text = open(file, encoding="utf-8").read() if file else None
+    row = {"time_utc": time_utc or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "app": app, "version": version,
+           "artifact_version": artifact_version, "sha256": digest(text) if text is not None else sha256, "commit": commit,
+           "thread": thread, "data_sha256": data_digest(text) if text is not None else data_sha256}
     new = not os.path.exists(path)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if not new:   # a ledger from before data_sha256 (2026-12-18): rewrite it once with the new header, old rows blank there
@@ -257,6 +259,8 @@ def main():
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--app", choices=sorted(APPS))
     ap.add_argument("--file")
+    ap.add_argument("--sha256", default="", help="with --record and no --file: the page hash an earlier run of ours saved in its lock doc")
+    ap.add_argument("--data-sha256", default=""); ap.add_argument("--time-utc", default="")
     ap.add_argument("--live")
     ap.add_argument("--live-version", default="", help="the live artifact's version id (metadata only): pass without reading the page when it is the ledger's")
     ap.add_argument("--version", default="")
@@ -267,9 +271,9 @@ def main():
     if a.test:
         return selftest()
     if a.record:
-        if not (a.app and a.file and a.version and a.thread):
-            ap.error("--record needs --app, --file, --version, --thread")
-        r = record(a.app, a.file, a.version, a.thread, a.artifact_version)
+        if not (a.app and (a.file or a.sha256) and a.version and a.thread):
+            ap.error("--record needs --app, --file (or --sha256 from an earlier run's lock doc), --version, --thread")
+        r = record(a.app, a.file, a.version, a.thread, a.artifact_version, sha256=a.sha256, data_sha256=a.data_sha256, time_utc=a.time_utc)
         print(f"recorded {r['app']} {r['version']} {r['sha256'][:12]} on {r['commit']}")
         return 0
     if a.check:
@@ -282,6 +286,10 @@ def main():
             if ref and ref.get("artifact_version") and ref["artifact_version"] == a.live_version.strip():
                 st, msg, h = "pass", f"{a.app}: live version id {a.live_version} is {ref['version']} as published by {ref['thread']} ({ref['time_utc']}); page not read", ref["sha256"]
             else:
+                print(f"OURS? {a.app}: before reading the page, list GTM `data_refreshes` (and `pick_releases`): a doc whose "
+                      f"published.{a.app}.artifact_version is {a.live_version} is our own publish whose push was refused: record it "
+                      f"(--record --app {a.app} --version <its vN> --artifact-version {a.live_version} --sha256 <its sha256> "
+                      f"--data-sha256 <its data_sha256> --time-utc <its time> --thread \"Data refresh\") and run this check again.")
                 print(f"READ NEEDED: {a.app}: live version id {a.live_version} is not the ledger's "
                       f"({(ref or {}).get('artifact_version') or 'none recorded'}): read the page and run --check --live <file>")
                 return 3
