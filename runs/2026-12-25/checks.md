@@ -12,18 +12,18 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | The Rough | pass | 0 |
 | Strategist: Ron's list | pass | 0 |
 | Strategist: note and dashboard | pass | 0 |
-| One home per fact: Rough, arms, sheets | pass | 0 |
+| One home per fact: Rough, arms, sheets | FAIL | 6 |
 | HubSpot fresh: history and board pulled today | pass | 0 |
 | Elementix: every Priority project loan-screened | pass | 0 |
-| Priority dates: every Priority project dated | FAIL | 1 |
+| Priority dates: every Priority project dated | FAIL | 3 |
 | County notes: every fact sourced, under 90 days old | pass | 0 |
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
-| Triage: no lead from a builder already worked | pass | 0 |
+| Triage: no lead from a builder already worked | FAIL | 3 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
-| Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
+| Funnel log: the one record; the Rough view and Rough log match it | FAIL | 12 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | FAIL | 1 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
@@ -34,7 +34,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
-| Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | FAIL | 1 |
+| Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
 | Decisions register: valid, and its view is generated | pass | 0 |
@@ -57,17 +57,45 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Sheet snapshot: every row of Keenan's workbook copy is in the day's snapshot the gates read | pass | 0 |
 | Processing: the agent worked today's check list and named why and who for every check still not run (D-104) | pass | 0 |
 
+## One home per fact: Rough, arms, sheets
+
+- Arthur Rutenberg Homes franchise (ben's Rough) is a held name
+- Evans Coghill Homes (ben's Rough) is a held name
+- PINNACLE HOMES USA (ben's Rough) is a held name
+- Niblock Homes (ben's Rough) is a held name
+- Risewell Homes (ben's Rough) is a held name
+- SSC (mike's Rough) is a held name
+
 ## Priority dates: every Priority project dated
 
+- Priority project with no date: PINNACLE HOMES USA · Providence Road Subdivision (group 1)
+- Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 - Priority project with no date: Giddens Homes · Scofield Farms Phase 2 (group 1.5)
+
+## Triage: no lead from a builder already worked
+
+- Risewell Homes (pi:10314658): already worked (company in a Rough) but on the triage list
+- Risewell Homes (pi:11528834): already worked (company in a Rough) but on the triage list
+- Arthur Rutenberg Homes franchise (Monterey Bay Construction) (pi:1676257): already worked (company in a Rough) but on the triage list
+
+## Funnel log: the one record; the Rough view and Rough log match it
+
+- Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log
+- Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
+- Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
+- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
+- Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
+- Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
+- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
+- Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json
 
 ## One build: published apps match a fresh build
 
 - gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
-
-## Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035)
-
-- Riverside Homes of North Florida is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
 
 ## Ledger views: every view's totals equal the Project Ledger's (D-067)
 
@@ -75,8 +103,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Publish gate
 
-Baseline: 2026-12-24 (a build published that day, per the ledger).
+Baseline: /home/user/sourcing-agent-team/runs/2026-12-25/launch/build-checks.live.json.
 
-Rule: no_regression; flags never block (county, coverage, dates, hubspot_link, processing, touches, views_agree).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, coverage, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, ledger_table, loop, meter, not_theirs, note, old_run_write, one_door, one_resolver, one_row, pool_hubspot, pool_link, processing, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, views_agree, web, web_hold).
 
-- BLOCKS: pool_hubspot: 1 new finding(s), e.g. Riverside Homes of North Florida is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
+- Nothing blocks the publish.

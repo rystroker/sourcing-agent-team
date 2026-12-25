@@ -13,14 +13,36 @@
   "county": [],
   "coverage": [],
   "dates": [
+   "Priority project with no date: PINNACLE HOMES USA \u00b7 Providence Road Subdivision (group 1)",
+   "Priority project with no date: Evans Coghill Homes \u00b7 The Childers Subdivision (group 1)",
    "Priority project with no date: Giddens Homes \u00b7 Scofield Farms Phase 2 (group 1.5)"
   ],
   "decisions": [],
   "elementix": [],
   "engage": [],
   "engaged_effort": [],
-  "facts": [],
-  "funnel": [],
+  "facts": [
+   "Arthur Rutenberg Homes franchise (ben's Rough) is a held name",
+   "Evans Coghill Homes (ben's Rough) is a held name",
+   "PINNACLE HOMES USA (ben's Rough) is a held name",
+   "Niblock Homes (ben's Rough) is a held name",
+   "Risewell Homes (ben's Rough) is a held name",
+   "SSC (mike's Rough) is a held name"
+  ],
+  "funnel": [
+   "Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log",
+   "Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json",
+   "Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json"
+  ],
   "gtm": [],
   "health": [],
   "health_time": [],
@@ -39,9 +61,7 @@
   "one_resolver": [],
   "one_row": [],
   "pii_tracked": [],
-  "pool_hubspot": [
-   "Riverside Homes of North Florida is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
-  ],
+  "pool_hubspot": [],
   "pool_link": [],
   "processing": [],
   "pulls": [],
@@ -55,7 +75,11 @@
   "sheet_snapshot": [],
   "standards": [],
   "touches": [],
-  "triage": [],
+  "triage": [
+   "Risewell Homes (pi:10314658): already worked (company in a Rough) but on the triage list",
+   "Risewell Homes (pi:11528834): already worked (company in a Rough) but on the triage list",
+   "Arthur Rutenberg Homes franchise (Monterey Bay Construction) (pi:1676257): already worked (company in a Rough) but on the triage list"
+  ],
   "views_agree": [
    "Lead gates: not built from today's ledger (Lead gates page not recorded); run python3 -I scripts/gates_page.py --date 2026-12-25 and publish runs/2026-12-25/lead-gates.html to https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc"
   ],

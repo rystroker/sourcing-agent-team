@@ -1,0 +1,14 @@
+id,result,lender,checked_on,note
+pi_raleigh:1454113,NO DATA,,2026-12-25,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in a small box at the lead point (no house number); result unchanged
+pi:1650362,NO ADDRESS,,2026-12-25,"Re-check: entity loans since 2026-12-01: only the 2 refinances already noted (2026-12-14, 2026-12-16) at other addresses; site box has no business-purpose loan; result unchanged"
+pi_raleigh:19399255,ENTITY MATCH,,2026-12-25,"Re-check: 0 loans since 2026-12-01 by Family Building Co II LLC (closest match, not confirmed); site not testable (no address); result unchanged"
+pi:1650324,NO ADDRESS,,2026-12-25,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box or at the address; result unchanged
+pi:10025281,NO ADDRESS,,2026-12-25,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box or at the address; result unchanged
+pi:10024355,LOAN INTEL,Prosperity Bank,2026-12-25,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box or at the address; result unchanged
+pi:10023629,LOAN INTEL,RBI Private Lending (assigned to Churchill Funding I 2026-11-18),2026-12-25,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box or at the address; result unchanged
+pi:10009978,NO ADDRESS,,2026-12-25,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box (lead address not matched in Elementix); result unchanged
+pi:6724566,ENTITY MATCH,,2026-12-25,Re-check: 0 loans since 2026-12-01 by Cross Custom Homes LLC (tie to this site not confirmed); no business-purpose loan in the site box; result unchanged
+pi_raleigh:2502283,UNCLEAR,United Community Bank,2026-12-25,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box or at the address; result unchanged
+pi_raleigh:24071085,UNCLEAR,,2026-12-25,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box or at the address; result unchanged
+pi:2709688,UNCLEAR,,2026-12-25,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box or at the address; result unchanged
+pi:4934479,UNCLEAR,,2026-12-25,"Re-check: entity loans since 2026-12-01: only the 4 i Fund Cities refinances already noted (2026-12-11, McCorkle St, York, vacant land), not at the project site; site box has no business-purpose loan; result unchanged"

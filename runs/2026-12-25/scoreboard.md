@@ -7,21 +7,6 @@ Friday 2026-12-25 (Christmas Day). Capital Review this month 6 (last month 2). T
 - Michael Lipman: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
 - Ben Conte: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
 
-
-**Loop touches overdue 2+ business days (rough-state.json 2026-12-25 via scripts/loop.py, from the HubSpot rough-activity pull 10:39 UTC; a missing log counts as not done):**
-- Michael Lipman: RiverWILD: Day 5 follow-up call 13 bd; Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd (Loop day 18, 2/6 steps logged)
-- Ben Conte: NEW HOME INC LLC: Day 5 follow-up call 12 bd; Day 6 Email 2 11 bd; Day 8 follow-up call 9 bd; Day 10 Email 3 7 bd (Loop day 17, 2/6 steps logged)
-- Michael Lipman: Ascot Homes: Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd (Loop day 18, 3/6 steps logged)
-- Michael Lipman: Caruso Homes: Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd (Loop day 18, 3/6 steps logged)
-- Michael Lipman: BUILD RALEIGH, LLC: Day 5 follow-up call 9 bd; Day 6 Email 2 8 bd; Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd (Loop day 14, 1/6 steps logged)
-- Michael Lipman: America Intownhomes: Day 5 follow-up call 9 bd; Day 6 Email 2 8 bd; Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd (Loop day 14, 1/6 steps logged)
-- Michael Lipman: South Creek Construction: Day 5 follow-up call 8 bd; Day 8 follow-up call 5 bd; Day 10 Email 3 3 bd (Loop day 13, 2/6 steps logged)
-- Ben Conte: TruForge Homes: Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd (Loop day 14, 4/6 steps logged)
-- Michael Lipman: CMC Enterprises: Day 5 follow-up call 4 bd; Day 6 Email 2 3 bd; Day 8 follow-up call 1 bd (Loop day 9, 1/6 steps logged)
-- Ben Conte: Hopper Communities: Day 5 follow-up call 3 bd; Day 6 Email 2 2 bd; Day 8 follow-up call 0 bd (Loop day 8, 2/6 steps logged)
-- Ben Conte: Mangum Design-Build: Day 5 follow-up call 2 bd; Day 6 Email 2 1 bd (Loop day 7, 2/6 steps logged)
-- Total: 11 builders (Michael Lipman 7, Ben Conte 4).
-
 ## Headline
 Projects delivered to the Capital Team this month:  **6** (+0)  | target: not approved (Ryan has not set a monthly figure) | last month: 2
   (entered "Capital Review", Builder Deal Pipeline `791216433`; queries D1, D3)
@@ -192,7 +177,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-Cloud run 2026-12-25. Re-run live and harvested from the transcript by script (no hand copy): D1-D8, G1, G2, X1-X7, C3, engagement RWh/MWf and the deal list in full; E1/E2/C1/M1/K1/K2/G2d and ARM tails from 12-23, E3/C2 from week 12-21. Against the 12-24 late pull no non-zero count changed (C3 Ben differs only in which same-day rows are listed). B1/B4 footers match (95, 90, 26, 11); December EM matches (Ben 33, Michael 41). Not re-pulled, copied from 12-24: B1-B5, V2, V5, RP, MP, RWa-RWg, MWa-MWe, EM earlier months. CB1 rejected for both reps (callback_date and call_outcome do not exist). Spot COUNT(*): Capital Review since 2026-12-01 = 6 (matches D1); Ben sent emails since 2026-12-21 = 9 (matches E1). Loop-touch overdue flags not computed by this run (12-24's were added by the Strategist). Layout is the renderer's, unchanged.
+Data refresh 2026-12-25 (second pull of the day, about 06:40 ET). Re-run live: D1-D8, G1, G2, X1-X7, C3, engagement RWh/MWf, calendar win queries; E1/E2/C1/M1 and G2d from 12-23, E3/C2 from week 12-21; K1/K2/ARM checked against activity since 12-23; HubSpot totals for the B1-B5 sets and December emailed-builder counts (Ben 33, Michael 41). No value differs from the morning pull. ARM-E other-owner sends were checked for Homebuilder companies only. Not re-pulled: B-set rows, V2/V5, B3c/B3d/B5c/B5d, RP/MP, RWa-RWg, MWa-MWe, earlier EM months. CB1 rejected for both reps (callback_date and call_outcome do not exist). Loop-touch overdue flags not computed. Layout is the renderer's, unchanged.
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-26.
@@ -229,4 +214,4 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 8 (D2).
 
-_Generated 2026-12-25T05:40:19-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-25T06:39:52-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._

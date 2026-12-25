@@ -1,7 +1,7 @@
 {
  "date": "2026-12-25",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-25T10:41:15Z",
+ "as_of": "2026-12-25T11:42:18Z",
  "rules_hash": "b4eb50e7edbf",
  "steps": {
   "held: homebuilder": 110,

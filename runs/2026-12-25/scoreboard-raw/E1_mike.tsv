@@ -1,5 +1,5 @@
 # query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_email_status, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_email_status
-# footer: none [2026-12-25 cloud run: tail from 2026-12-23 re-run live, harvested by script]
+# footer: none [2026-12-25 data refresh: rows since 12-21/12-23 re-checked live, unchanged]
 Activity date [hs_timestamp]	Email send status [hs_email_status]	(Count) Emails [count]
 2026-10-05	Unassigned	0
 2026-10-05	Sent (SENT)	7

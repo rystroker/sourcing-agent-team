@@ -11,9 +11,9 @@
 "Needs contact": 1
 },
 "web_presence": {
-"yes": 143,
-"no": 22,
-"unknown": 254
+"yes": 144,
+"no": 24,
+"unknown": 251
 },
 "leads": [
 {
@@ -5309,8 +5309,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "contact email: domain not the builder's"
+"value": "no",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -5602,8 +5602,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "contact email: domain not the builder's"
+"value": "no",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -21210,8 +21210,8 @@
 "next": "joins the builder's record (rough)",
 "gates": {},
 "web_presence": {
-"value": "unknown",
-"source": "contact email: domain not the builder's"
+"value": "yes",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,

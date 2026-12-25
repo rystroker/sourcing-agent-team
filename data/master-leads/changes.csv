@@ -12050,3 +12050,26 @@ recorded_at,date,lead_id,field,old,new,by,cause,writer,rules
 2026-12-25T10:42:23Z,2026-12-25,L-000905,loan_note,"loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development, LLC): Call List loan screen 2026-12-24: yes; p_financed 0.23; prior 0.15 for plan_bonding; +0.08 for 154 days","loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development, LLC): Call List loan screen 2026-12-25: yes; p_financed 0.23; prior 0.15 for plan_bonding; +0.08 for 155 days",master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
 2026-12-25T10:42:23Z,2026-12-25,L-001162,loan_note,"loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development, LLC): Call List loan screen 2026-12-24: yes; p_financed 0.23; prior 0.15 for plan_bonding; +0.08 for 154 days","loan screen not run (held until screened; returns when the morning screen runs) · this project not screened; the builder was screened on another project (Sandhills Real Estate Development, LLC): Call List loan screen 2026-12-25: yes; p_financed 0.23; prior 0.15 for plan_bonding; +0.08 for 155 days",master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
 2026-12-25T10:42:23Z,2026-12-25,L-000906,loan_checked_on,2026-12-24,2026-12-25,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000184,loan_checked_on,2026-12-24,2026-12-25,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000184,loan_record_id,LC-76b5b7d903,LC-8b4b9fee3c,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000199,loan_checked_on,2026-12-24,2026-12-25,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000199,loan_record_id,LC-063a954403,LC-cf893dc03f,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000237,loan_checked_on,2026-12-24,2026-12-25,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000237,loan_record_id,LC-dedbef0ea7,LC-997908d42a,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000957,loan_record_id,LC-932cc07f71,LC-f43cce0396,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000308,loan_checked_on,2026-12-24,2026-12-25,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000308,loan_record_id,LC-211bb0e429,LC-2c92cc7fe2,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000427,loan_checked_on,2026-12-24,2026-12-25,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000427,loan_record_id,LC-c220f28053,LC-d7f942d2ff,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000447,loan_checked_on,2026-12-24,2026-12-25,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000447,loan_record_id,LC-4d5d277101,LC-63873edf09,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-001164,flags,homebuilder: web not checked yet: checked: no website of its own confirmed | contact_on_file: none on file (HubSpot checked first),contact_on_file: none on file (HubSpot checked first),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000992,flags,homebuilder: web not checked yet: checked: no website of its own confirmed | contact_on_file: none on file (HubSpot checked first),contact_on_file: none on file (HubSpot checked first),master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000539,loan_checked_on,2026-12-24,2026-12-25,master_leads.py,source changed,Gate run / Call List,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000539,loan_record_id,LC-85ebcd825a,LC-229c461c9b,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000704,loan_record_id,LC-fa0fec58d4,LC-e77bd2b7a6,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000767,loan_record_id,LC-6da9942ec6,LC-7d6c0b314e,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000779,loan_record_id,LC-e082eb3b82,LC-e2fcf59669,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000846,loan_record_id,LC-e0893e7a3c,LC-aa3d459b95,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000860,loan_record_id,LC-a55c1e6bec,LC-57fef5320a,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T11:42:47Z,2026-12-25,L-000894,loan_record_id,LC-5a9cc166e8,LC-b8644cd63a,master_leads.py,source changed,Loan check,b4eb50e7edbf
