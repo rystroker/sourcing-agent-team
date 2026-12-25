@@ -923,3 +923,5 @@ LC-fa801f787b,key,2026-12-25,runs/2026-12-25/decisions-loan.csv,status_code,loan
 LC-d510238826,|Dostie Homes LLC,2026-12-25,runs/2026-12-25/decisions-loan.csv,LOAN INTEL,bank_line,yes,,,0.8,Bank lines not tied to these lots
 LC-8cdfd5e0f6,|Providence Construction Co,2026-12-25,runs/2026-12-25/decisions-loan.csv,LOAN INTEL,bank_line,yes,,,0.8,Bank line and an affiliate land loan on another parcel; no construction loan on these lots
 LC-a5170bd4c3,|ICI Homes,2026-12-25,runs/2026-12-25/decisions-loan.csv,CLEAR,,,,,0.8,Entity and site box clean; parent bank facility is outside this metro
+LC-64e7246bf5,|Ashley Homes,2026-12-25,runs/2026-12-25/decisions-loan.csv,LOAN INTEL,lot_or_land,yes,,,0.8,"Land loan, seller loan and bank loan; no construction loan on the lots found"
+LC-4968320e94,|Riverside Homes of North Florida,2026-12-25,runs/2026-12-25/decisions-loan.csv,LOAN INTEL,bank_line,yes,,,0.8,Bank lines not tied to these lots

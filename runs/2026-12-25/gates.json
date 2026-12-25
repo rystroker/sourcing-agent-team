@@ -1,6 +1,6 @@
 {
 "date": "2026-12-25",
-"built_at": "2026-12-25T15:15:04Z",
+"built_at": "2026-12-25T15:23:54Z",
 "rules_hash": "b9a228460d92",
 "mode": "live",
 "leads": 1048,
@@ -10,10 +10,10 @@
 "held: project": 102,
 "held: entity_named": 62,
 "held: address": 58,
-"Pool": 50,
+"Pool": 52,
 "held: allocated": 16,
 "waiting on theirs": 13,
-"Needs HubSpot": 12,
+"Needs HubSpot": 10,
 "waiting on homebuilder": 7,
 "held: approval": 2,
 "waiting on project, theirs": 2,
@@ -45,9 +45,9 @@
 "flag": 12
 },
 "not_financed": {
-"pass": 431,
+"pass": 433,
 "flag": 31,
-"held": 586
+"held": 584
 },
 "theirs": {
 "flag": 246,
@@ -71,8 +71,8 @@
 },
 "hubspot": {
 "n/a": 985,
-"pass": 51,
-"flag": 12
+"pass": 53,
+"flag": 10
 },
 "owner_set": {
 "n/a": 1048
@@ -48880,8 +48880,8 @@
 "id": "pl:land:st-augustine-shores-unit-7|Ashley Homes",
 "builder": "Ashley Homes",
 "project": "St. Augustine Shores Unit 7",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -48899,9 +48899,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-01: development financing is needed at approval = 2026-07-01. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -48944,8 +48942,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -49437,8 +49435,8 @@
 "id": "pl:land:everrange-parcels-26b-18|Riverside Homes of North Florida",
 "builder": "Riverside Homes of North Florida",
 "project": "EverRange (Parcels 26B/18)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -49456,9 +49454,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-05-01: development financing is needed at approval = 2026-05-01. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -49501,8 +49497,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -59232,7 +59228,7 @@
 "builder": "Ashley Homes",
 "project": "St. Augustine Shores Unit 7",
 "step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "",
 "metro": "Jacksonville",
@@ -59248,8 +59244,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-01: development financing is needed at approval = 2026-07-01. Medians from Keenan's sheet"
 },
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+"address": "no location on record (no street address or lat/long; returns when Keenan adds one)"
 },
 "gates": {
 "entity_named": {
@@ -59273,8 +59268,8 @@
 "why": "98 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
 },
 "theirs": {
 "result": "pass",
@@ -59311,7 +59306,7 @@
 "builder": "Riverside Homes of North Florida",
 "project": "EverRange (Parcels 26B/18)",
 "step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "",
 "metro": "Jacksonville",
@@ -59327,8 +59322,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-05-01: development financing is needed at approval = 2026-05-01. Medians from Keenan's sheet"
 },
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+"address": "no location on record (no street address or lat/long; returns when Keenan adds one)"
 },
 "gates": {
 "entity_named": {
@@ -59352,8 +59346,8 @@
 "why": "41 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
 },
 "theirs": {
 "result": "pass",

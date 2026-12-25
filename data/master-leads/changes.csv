@@ -12404,3 +12404,19 @@ recorded_at,date,lead_id,field,old,new,by,cause,writer,rules
 2026-12-25T15:15:31Z,2026-12-25,L-001168,loan_source,,Gate run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
 2026-12-25T15:15:31Z,2026-12-25,L-001168,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
 2026-12-25T15:15:31Z,2026-12-25,L-001168,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:21:10Z,2026-12-25,L-000995,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T15:21:10Z,2026-12-25,L-000995,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b9a228460d92
+2026-12-25T15:21:10Z,2026-12-25,L-000995,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T15:21:10Z,2026-12-25,L-001010,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T15:21:10Z,2026-12-25,L-001010,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b9a228460d92
+2026-12-25T15:21:10Z,2026-12-25,L-001010,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T15:24:09Z,2026-12-25,L-000995,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:24:09Z,2026-12-25,L-001165,loan_check,Not run,Loan intel,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:24:09Z,2026-12-25,L-001165,loan_source,,Gate run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:24:09Z,2026-12-25,L-001165,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:24:09Z,2026-12-25,L-001165,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:24:09Z,2026-12-25,L-001010,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:24:09Z,2026-12-25,L-001169,loan_check,Not run,Loan intel,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:24:09Z,2026-12-25,L-001169,loan_source,,Gate run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:24:09Z,2026-12-25,L-001169,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:24:09Z,2026-12-25,L-001169,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",master_leads.py,source changed,Gate run / Call List,b9a228460d92

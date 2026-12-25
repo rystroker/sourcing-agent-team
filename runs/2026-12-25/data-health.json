@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T15:15:52Z",
+ "built_at": "2026-12-25T15:23:55Z",
  "built_on_et": "2026-12-25",
  "sources": {
   "hubspot": {
@@ -97,7 +97,7 @@
    "status": "ok",
    "n_due": 0,
    "n_blocking": 0,
-   "headline": "59 of 59 Priority projects checked",
+   "headline": "61 of 61 Priority projects checked",
    "detail": [
     "Checks dated Dec 21 to Dec 25."
    ],

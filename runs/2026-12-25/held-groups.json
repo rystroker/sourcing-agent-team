@@ -1,7 +1,7 @@
 {
  "date": "2026-12-25",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-25T15:15:04Z",
+ "as_of": "2026-12-25T15:23:54Z",
  "rules_hash": "b9a228460d92",
  "steps": {
   "held: homebuilder": 110,
@@ -9,12 +9,12 @@
   "held: approval": 2,
   "held: project": 102,
   "waiting on theirs": 13,
-  "Pool": 50,
+  "Pool": 52,
   "held: allocated": 16,
   "held: address": 61,
   "held: timely": 617,
   "waiting on project, theirs": 2,
-  "Needs HubSpot": 12,
+  "Needs HubSpot": 10,
   "Needs contact": 2,
   "waiting on homebuilder": 7,
   "waiting on homebuilder, not_financed": 2
@@ -36,9 +36,9 @@
   "shown": 759,
   "not_held": {
    "waiting on theirs": 13,
-   "Pool": 49,
+   "Pool": 51,
    "waiting on project, theirs": 2,
-   "Needs HubSpot": 12,
+   "Needs HubSpot": 10,
    "Needs contact": 2,
    "waiting on homebuilder": 7,
    "waiting on homebuilder, not_financed": 2

@@ -418,3 +418,7 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-25T14:30:06Z,c:96c3018f-68e8-51a7-92a0-622457adb1c0,CR 1306 & 0 LLC (project LLC),failed,63031566376,,,waiting on Ron 54,create_contact,96c3018f-68e8-51a7-92a0-622457adb1c0,
 2026-12-25T15:19:04Z,AO-B6eaa5f19-L-st-augustine-shores-unit-7,Ashley Homes,intent,38285808730,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
 2026-12-25T15:19:04Z,AO-Bbde28a4d-L-everrange-parcels-26b-18,Riverside Homes of North Florida,intent,38315270073,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
+2026-12-25T15:19:46Z,AO-B6eaa5f19-L-st-augustine-shores-unit-7,Ashley Homes,created,38285808730,272340852807,,,create_lead,,617384916102
+2026-12-25T15:19:46Z,AO-B6eaa5f19-L-st-augustine-shores-unit-7,Ashley Homes,verified,38285808730,272340852807,,"read back: properties and primary company and contact match, no owner",create_lead,,617384916102
+2026-12-25T15:19:46Z,AO-Bbde28a4d-L-everrange-parcels-26b-18,Riverside Homes of North Florida,created,38315270073,230335263012,,,create_lead,,616197299469
+2026-12-25T15:19:46Z,AO-Bbde28a4d-L-everrange-parcels-26b-18,Riverside Homes of North Florida,verified,38315270073,230335263012,,"read back: properties and primary company and contact match, no owner",create_lead,,616197299469

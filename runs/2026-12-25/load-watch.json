@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T15:15:32Z",
+ "built_at": "2026-12-25T15:21:11Z",
  "alert_hours": 2,
  "loads": [
   {
@@ -72,7 +72,7 @@
      "records": 4
     },
     {
-     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
+     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
      "records": 2
     },
     {
@@ -80,19 +80,19 @@
      "records": 2
     },
     {
-     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
+     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
      "records": 2
     },
     {
-     "reason": "address: no location on record (no street address or lat/long; returns when Keenan adds one)",
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
      "records": 1
     },
     {
-     "reason": "timely: already building: 93 of 128 lots already permitted",
+     "reason": "timely: plat 35 months old, nothing started",
      "records": 1
     },
     {
-     "reason": "timely: call window: infill (infill: no filing in its window)",
+     "reason": "project: 3 lots (buy box 5+)",
      "records": 1
     }
    ]
@@ -105,8 +105,7 @@
    "pending": 0,
    "overdue": false,
    "lines": {
-    "In the Allocation Pool": 5,
-    "Approved, waiting on HubSpot": 2,
+    "In the Allocation Pool": 7,
     "Waiting on data": 2,
     "Held at a gate": 24
    },
@@ -120,12 +119,16 @@
      "records": 7
     },
     {
+     "reason": "timely: no date on record",
+     "records": 3
+    },
+    {
      "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
      "records": 3
     },
     {
-     "reason": "timely: no date on record",
-     "records": 3
+     "reason": "timely: plan approved 2025-06-17, over 12 months ago; plat not on record",
+     "records": 1
     },
     {
      "reason": "timely: in review over 12 months (filed 2024-09-06)",
@@ -133,10 +136,6 @@
     },
     {
      "reason": "timely: plan approved 2024-06-10, over 12 months ago; plat not on record",
-     "records": 1
-    },
-    {
-     "reason": "timely: plan approved 2025-06-17, over 12 months ago; plat not on record",
      "records": 1
     }
    ]

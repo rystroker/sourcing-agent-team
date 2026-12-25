@@ -1316,9 +1316,9 @@
 ]
 },
 "not_financed": {
-"held": 589,
+"held": 587,
 "flag": 31,
-"pass": 438,
+"pass": 440,
 "held_ids": [
 "pi:1481187",
 "pi:10025650",
@@ -1663,8 +1663,6 @@
 "cl:S-13117-00096|Rivermont Homes",
 "cl:S-48039-00032|Heritage Homes (Lake Jackson)",
 "cl:S-45091-00104|PROJECT HOMES LLC",
-"cl:|Ashley Homes",
-"cl:|Riverside Homes of North Florida",
 "cl:|Semanik Investment Corp",
 "cl:S-48167-00047|Cp Ml 2024-Trm-SFR LLC",
 "cl:S-37071-00127|Profile Homes",
@@ -1941,8 +1939,8 @@
 },
 "hubspot": {
 "held": 0,
-"flag": 15,
-"pass": 51,
+"flag": 13,
+"pass": 53,
 "held_ids": []
 },
 "owner_set": {
@@ -1981,7 +1979,7 @@
 ]
 }
 },
-"built_at": "2026-12-25 10:17 ET",
+"built_at": "2026-12-25 10:25 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
@@ -3298,9 +3296,9 @@
 ]
 },
 "not_financed": {
-"held": 592,
+"held": 589,
 "flag": 31,
-"pass": 435,
+"pass": 438,
 "held_ids": [
 "pi:1481187",
 "pi:10025650",
@@ -3647,9 +3645,6 @@
 "cl:S-45091-00104|PROJECT HOMES LLC",
 "cl:|Ashley Homes",
 "cl:|Riverside Homes of North Florida",
-"cl:|Providence Construction Co",
-"cl:|ICI Homes",
-"cl:|Dostie Homes LLC",
 "cl:|Semanik Investment Corp",
 "cl:S-48167-00047|Cp Ml 2024-Trm-SFR LLC",
 "cl:S-37071-00127|Profile Homes",
@@ -3966,6 +3961,6 @@
 ]
 }
 },
-"built_at": "2026-12-25 09:48 ET"
+"built_at": "2026-12-25 10:17 ET"
 }
 }
