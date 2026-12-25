@@ -1,0 +1,8 @@
+{
+ "note": "from subagent notifications; Strategist own tokens in the session meter",
+ "agents": [
+  {"agent": "scoreboard", "model": "sonnet", "tokens": 205439},
+  {"agent": "builder-prioritization (held research)", "model": "sonnet", "tokens": 202983},
+  {"agent": "pull-queue worker", "model": "haiku", "tokens": 249700}
+ ]
+}

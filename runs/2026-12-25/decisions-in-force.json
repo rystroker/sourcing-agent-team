@@ -1,0 +1,590 @@
+{
+ "date": "2026-12-25",
+ "source": "data/decisions.csv",
+ "ron": [
+  {
+   "id": "D-001",
+   "line": "The app creates the HubSpot company (after the duplicate check) and the Lead together (D-001)"
+  },
+  {
+   "id": "D-002",
+   "line": "The Lead is created when the project is released from the Signal Radar to the Allocation Pool: one Lead per project, owner blank, on its company and contact, after a duplicate check (D-002)"
+  },
+  {
+   "id": "D-003",
+   "line": "Ryan's assignment to a rep sets the owner on the company, contacts and Lead; the rep starts the sequence; creating a Lead sends nothing (D-003)"
+  },
+  {
+   "id": "D-004",
+   "line": "One Lead per project; one company per builder (D-004)"
+  },
+  {
+   "id": "D-025",
+   "line": "Leads are created through the HubSpot MCP connector (manage_crm_objects, through Ryan's access, after the guardrail and the confirmation table), never the HubSpot REST API or a private-app token. Ron's Loop handoff supplies the field names, pipeline and association ids only; one Lead per project with Ron's 5 fields and a unique signal_id; create only. (D-025)"
+  },
+  {
+   "id": "D-028",
+   "line": "Agents may change the owner field (only) of an existing company, contact or Lead, through Ryan's access and on his yes, logged in data/hubspot-writes.csv; every other field of a Lead stays create-only (.claude/guardrails.json owner_update_types) (D-028)"
+  },
+  {
+   "id": "D-075",
+   "line": "Every project released to the Allocation Pool gets its HubSpot Lead at release (D-002), even when its filing date is missing or only estimated: filing_date is then left blank (the field carries no label) and filing_to_mention says 'plat recorded around <Month YYYY> (est.)' or 'filing date not on record' (ground rule 4). Only a project with no stage (no track) or already building gets no Lead (D-075)"
+  }
+ ],
+ "reps": [
+  {
+   "id": "D-001",
+   "line": "The app creates the HubSpot company (after the duplicate check) and the Lead together (D-001)"
+  },
+  {
+   "id": "D-002",
+   "line": "The Lead is created when the project is released from the Signal Radar to the Allocation Pool: one Lead per project, owner blank, on its company and contact, after a duplicate check (D-002)"
+  },
+  {
+   "id": "D-003",
+   "line": "Ryan's assignment to a rep sets the owner on the company, contacts and Lead; the rep starts the sequence; creating a Lead sends nothing (D-003)"
+  },
+  {
+   "id": "D-004",
+   "line": "One Lead per project; one company per builder (D-004)"
+  },
+  {
+   "id": "D-005",
+   "line": "One funnel: Projects & land live rows plus the lead tabs; site_code + builder deduped; 24-month cap; estimated dates wait (D-005)"
+  },
+  {
+   "id": "D-006",
+   "line": "Six gates in order: Timely, Real homebuilder, Real project, Not financed, Truly theirs, Reachable; first miss reported (D-006)"
+  },
+  {
+   "id": "D-007",
+   "line": "Keenan's builder_confidence 'confirmed' counts as proof at Real homebuilder (D-007)"
+  },
+  {
+   "id": "D-009",
+   "line": "Email templating is not MVP; reps paste the emails for now (D-009; trial, review 2026-12-18) · review overdue"
+  },
+  {
+   "id": "D-010",
+   "line": "Recency window 24 months (D-010; trial, review 2026-12-12) · review overdue"
+  },
+  {
+   "id": "D-012",
+   "line": "A lead reaches the Call List and the Pool only through the Signal Radar: approved, loan check done, a contact on record (D-012)"
+  },
+  {
+   "id": "D-013",
+   "line": "Reps log each phone call from the card: pick the result, who they spoke to (or Admin), notes, then PUSH Call Log; it lands in HubSpot as the rep, on the company and contact (D-013)"
+  },
+  {
+   "id": "D-015",
+   "line": "A stage on record with no date gets an extrapolated date (first filing + county median), labeled est.; the rep confirms only that the project exists and its stage (D-015)"
+  },
+  {
+   "id": "D-017",
+   "line": "The refill suggests builders in the Pool's Pick column; only Ryan's release puts a builder in a Rough (D-017)"
+  },
+  {
+   "id": "D-018",
+   "line": "The Quick check's stage list includes 'Already built'; a rep's 'Already built' fails the Timely gate for that project everywhere (card, Pool, funnel) (D-018)"
+  },
+  {
+   "id": "D-019",
+   "line": "Ryan's filter (the Radar) runs before builders reach Ben and Mike: website, SPV/bare-LLC and contact checks happen there, not on the reps' list (D-019)"
+  },
+  {
+   "id": "D-020",
+   "line": "Web presence, a check inside gate 2 (Real homebuilder): known to us, a company email, or a lookup that finds the builder's own site, a homebuilder and legitimate -> pass; a complete lookup with any 'no' and no company email (only personal or ISP addresses) -> Ryan's 'Needs review: web presence' (one tap to release); no lookup yet -> queued, never held. Holds logged; review 2026-12-18: over 20% released -> back to lowering rank only (D-020; trial, review 2026-12-18) · review overdue"
+  },
+  {
+   "id": "D-022",
+   "line": "A logged effort (Connected, inbound call or email, meeting) moves the builder out of the Rough on the call sheet at once, marked provisional; the slot opens and the move confirms at the next update. A mis-tap can be undone on the card. One Pool row per builder (registry id). (D-022)"
+  },
+  {
+   "id": "D-025",
+   "line": "Leads are created through the HubSpot MCP connector (manage_crm_objects, through Ryan's access, after the guardrail and the confirmation table), never the HubSpot REST API or a private-app token. Ron's Loop handoff supplies the field names, pipeline and association ids only; one Lead per project with Ron's 5 fields and a unique signal_id; create only. (D-025)"
+  },
+  {
+   "id": "D-028",
+   "line": "Agents may change the owner field (only) of an existing company, contact or Lead, through Ryan's access and on his yes, logged in data/hubspot-writes.csv; every other field of a Lead stays create-only (.claude/guardrails.json owner_update_types) (D-028)"
+  },
+  {
+   "id": "D-030",
+   "line": "For approvals from 2026-12-14 (rules intake.web_presence.gate_from), the web presence check runs before the loan check and any paid contact: pass -> loan check; a complete lookup with a 'no' and no company email -> held 'Needs review: web presence' on the Signal Radar (Release anyway after review); not checked -> looked up on the release run, never held on a guess. The Radar shows it in a 'Web presence' column (D-030)"
+  },
+  {
+   "id": "D-035",
+   "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank), then the Allocation Pool. A lead enters the Pool only when HubSpot holds all three (read back). Agents create the missing ones for every lead headed to the Pool, whether its contact was paid for in Elementix or came from Keenan's tab (widens ground rule 2). Until then the lead waits on the Signal Radar in 'Needs HubSpot' with what is missing and who fixes it; a possible duplicate waits there for Ryan's link-or-new call (D-035)"
+  },
+  {
+   "id": "D-075",
+   "line": "Every project released to the Allocation Pool gets its HubSpot Lead at release (D-002), even when its filing date is missing or only estimated: filing_date is then left blank (the field carries no label) and filing_to_mention says 'plat recorded around <Month YYYY> (est.)' or 'filing date not on record' (ground rule 4). Only a project with no stage (no track) or already building gets no Lead (D-075)"
+  },
+  {
+   "id": "D-085",
+   "line": "A builder a rep marks with the Call Sheets 'Bad lead' button (one reason: Too late, No address, No date, No contact, Wrong company, Not a builder, Too large, Other) leaves that rep's Rough at the next morning run (scripts/bad_leads.py --remove through rough_remove.py, recorded in the funnel log, why bad_lead; Ryan's own picks included) and the slot refills as usual. Pending and agreed reports are held names (facts.held_names), so no refill or list takes the builder. Ryan reviews on the GTM tab's Bad leads card: Agree keeps it held with the rep's reason (No date / No address / No contact are data reasons: released on their own once the gate run shows that field changed since the report and passing); Disagree releases it to the Allocation Pool. A builder in My Engaged Builders is listed for review but has no Rough slot to leave. Nothing is written to HubSpot. (D-085)"
+  },
+  {
+   "id": "D-102",
+   "line": "The Rough is 40 builders per rep, rolling; Ryan changes it on the GTM tab. Open slots fill only from builders Ryan releases on the Allocation Pool; no gate is relaxed to fill them (D-102)"
+  },
+  {
+   "id": "D-107",
+   "line": "Approve alone launches the D-035 chain (web, loan, paid contact for anything missed, HubSpot company + contact + Lead with duplicate check and read-back, then the Allocation Pool); the Release button and its release doc are removed. Design: research/bpp-agent/design-one-step-approval.md; not built until the remaining design decisions are answered (D-107)"
+  },
+  {
+   "id": "D-117",
+   "line": "A lead that passes every gate is approved by rule (data/registry/auto-approvals.csv, once, for good) and released to the Allocation Pool by the Data refresh (scripts/auto_release.py); Ryan allocates from the Pool. All staged Job 1 switches are on at once. Stays manual: allocation, Reject, and the under-0.85 HubSpot company pick (sales manager, D-108). Also supersedes the Approve click in D-048 and D-107, and changes parts of D-035, D-038, D-055, D-109, D-111, D-116. (D-117)"
+  }
+ ],
+ "all": [
+  {
+   "id": "D-001",
+   "line": "The app creates the HubSpot company (after the duplicate check) and the Lead together (D-001)"
+  },
+  {
+   "id": "D-002",
+   "line": "The Lead is created when the project is released from the Signal Radar to the Allocation Pool: one Lead per project, owner blank, on its company and contact, after a duplicate check (D-002)"
+  },
+  {
+   "id": "D-003",
+   "line": "Ryan's assignment to a rep sets the owner on the company, contacts and Lead; the rep starts the sequence; creating a Lead sends nothing (D-003)"
+  },
+  {
+   "id": "D-004",
+   "line": "One Lead per project; one company per builder (D-004)"
+  },
+  {
+   "id": "D-005",
+   "line": "One funnel: Projects & land live rows plus the lead tabs; site_code + builder deduped; 24-month cap; estimated dates wait (D-005)"
+  },
+  {
+   "id": "D-006",
+   "line": "Six gates in order: Timely, Real homebuilder, Real project, Not financed, Truly theirs, Reachable; first miss reported (D-006)"
+  },
+  {
+   "id": "D-007",
+   "line": "Keenan's builder_confidence 'confirmed' counts as proof at Real homebuilder (D-007)"
+  },
+  {
+   "id": "D-008",
+   "line": "Keenan supplies data only; prioritization logic lives in rules/prioritization.json (D-008)"
+  },
+  {
+   "id": "D-009",
+   "line": "Email templating is not MVP; reps paste the emails for now (D-009; trial, review 2026-12-18) · review overdue"
+  },
+  {
+   "id": "D-010",
+   "line": "Recency window 24 months (D-010; trial, review 2026-12-12) · review overdue"
+  },
+  {
+   "id": "D-011",
+   "line": "Decisions that change what the app, the reps or Ron do live in data/decisions.csv; views are generated; proposals cite the id they checked (D-011)"
+  },
+  {
+   "id": "D-012",
+   "line": "A lead reaches the Call List and the Pool only through the Signal Radar: approved, loan check done, a contact on record (D-012)"
+  },
+  {
+   "id": "D-013",
+   "line": "Reps log each phone call from the card: pick the result, who they spoke to (or Admin), notes, then PUSH Call Log; it lands in HubSpot as the rep, on the company and contact (D-013)"
+  },
+  {
+   "id": "D-014",
+   "line": "No hourly Publisher: the thread that changes main publishes; the morning run refreshes HubSpot and publishes (D-014)"
+  },
+  {
+   "id": "D-015",
+   "line": "A stage on record with no date gets an extrapolated date (first filing + county median), labeled est.; the rep confirms only that the project exists and its stage (D-015)"
+  },
+  {
+   "id": "D-017",
+   "line": "The refill suggests builders in the Pool's Pick column; only Ryan's release puts a builder in a Rough (D-017)"
+  },
+  {
+   "id": "D-018",
+   "line": "The Quick check's stage list includes 'Already built'; a rep's 'Already built' fails the Timely gate for that project everywhere (card, Pool, funnel) (D-018)"
+  },
+  {
+   "id": "D-019",
+   "line": "Ryan's filter (the Radar) runs before builders reach Ben and Mike: website, SPV/bare-LLC and contact checks happen there, not on the reps' list (D-019)"
+  },
+  {
+   "id": "D-020",
+   "line": "Web presence, a check inside gate 2 (Real homebuilder): known to us, a company email, or a lookup that finds the builder's own site, a homebuilder and legitimate -> pass; a complete lookup with any 'no' and no company email (only personal or ISP addresses) -> Ryan's 'Needs review: web presence' (one tap to release); no lookup yet -> queued, never held. Holds logged; review 2026-12-18: over 20% released -> back to lowering rank only (D-020; trial, review 2026-12-18) · review overdue"
+  },
+  {
+   "id": "D-021",
+   "line": "A data-health Fix that Claude can do is work for whichever thread rebuilds: it runs the fix (e.g. due Elementix re-checks) and rebuilds before it publishes; the build prints these under BEFORE YOU PUBLISH (D-021)"
+  },
+  {
+   "id": "D-022",
+   "line": "A logged effort (Connected, inbound call or email, meeting) moves the builder out of the Rough on the call sheet at once, marked provisional; the slot opens and the move confirms at the next update. A mis-tap can be undone on the card. One Pool row per builder (registry id). (D-022)"
+  },
+  {
+   "id": "D-023",
+   "line": "A Quick check belongs to one project, not a company: one saved answer per company + project (db key chk_<company>_<project>); an Edit keeps every earlier answer (history); the card shows this project's answers, earlier answers and the builder's other projects. The Rough opens a slot on an answer for the slot's own project; a 'Not theirs' answer covers the slot's project. Answers are never deleted. (D-023)"
+  },
+  {
+   "id": "D-024",
+   "line": "My Engaged Builders, every rep, in this order: (1) Answer to unlock a slot; (2) Answered · the slot opens at the next update; (3) Active Projects: a qualifying project (call window, 5+ lots, not building) the rep's Quick check does not rule out (Not theirs, Already built, Self-funded, Yes lined up), or another qualifying project on record; ordered by 'Not yet, still looking' first, then master rank; (4) No active project. Deals no longer form a group. (D-024)"
+  },
+  {
+   "id": "D-025",
+   "line": "Leads are created through the HubSpot MCP connector (manage_crm_objects, through Ryan's access, after the guardrail and the confirmation table), never the HubSpot REST API or a private-app token. Ron's Loop handoff supplies the field names, pipeline and association ids only; one Lead per project with Ron's 5 fields and a unique signal_id; create only. (D-025)"
+  },
+  {
+   "id": "D-026",
+   "line": "The app tab bar runs in funnel order, numbered, each tab with its RevOps stage: 1 Signal Explorer (Signals), 2 Signal Radar (Validation), 3 Allocation Pool (Qualified Leads), 4 Call Sheets (Outreach), 5 Scoreboard (Pipeline), Flow (Pipeline detail), GTM Strategist (RevOps); full-height buttons (D-026)"
+  },
+  {
+   "id": "D-027",
+   "line": "Names Ryan holds by hand (rules filters.held_names) leave the Call List, the Pool and the HubSpot create plan; Pool cards with no id from the morning pull link HubSpot from the registry, then the create ledger (D-027)"
+  },
+  {
+   "id": "D-028",
+   "line": "Agents may change the owner field (only) of an existing company, contact or Lead, through Ryan's access and on his yes, logged in data/hubspot-writes.csv; every other field of a Lead stays create-only (.claude/guardrails.json owner_update_types) (D-028)"
+  },
+  {
+   "id": "D-030",
+   "line": "For approvals from 2026-12-14 (rules intake.web_presence.gate_from), the web presence check runs before the loan check and any paid contact: pass -> loan check; a complete lookup with a 'no' and no company email -> held 'Needs review: web presence' on the Signal Radar (Release anyway after review); not checked -> looked up on the release run, never held on a guess. The Radar shows it in a 'Web presence' column (D-030)"
+  },
+  {
+   "id": "D-032",
+   "line": "Ground rule 3 gains a third use of mortgage data: (c) learning. Loan recording dates and kinds found by any check are kept in the findings ledger (data/events/findings.csv) to learn timing (filing to loan, blind spots, check yield) and to calibrate the call window and p_financed. Never a ranking input by amount, never a comparable in an opener; lender names only when Elementix types the lender as a company, otherwise its id (D-032)"
+  },
+  {
+   "id": "D-033",
+   "line": "Pressing Release on the GTM app's Allocation tab starts the on-demand 'Pick release' run: fresh HubSpot pull, Rough rebuilt, released picks loaded (re-applying earlier same-day loads), refresh_today READY, publish ledger check, then both apps republished and recorded; about 20 minutes. Any failed step publishes nothing and marks the release blocked; the 6:02 am run is the backstop. Amends D-014 for pick releases only. (D-033)"
+  },
+  {
+   "id": "D-034",
+   "line": "A released pick whose HubSpot company is Disqualified still loads into the rep's Rough; the call sheet shows the rep a notice in the project details (read the HubSpot notes for the reason before calling). The automatic refill still skips Disqualified builders. (D-034)"
+  },
+  {
+   "id": "D-035",
+   "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank), then the Allocation Pool. A lead enters the Pool only when HubSpot holds all three (read back). Agents create the missing ones for every lead headed to the Pool, whether its contact was paid for in Elementix or came from Keenan's tab (widens ground rule 2). Until then the lead waits on the Signal Radar in 'Needs HubSpot' with what is missing and who fixes it; a possible duplicate waits there for Ryan's link-or-new call (D-035)"
+  },
+  {
+   "id": "D-036",
+   "line": "The HubSpot badge shows the last full refresh ('Last refresh <time> ET', its oldest pull) and judges its age against the clock: green up to 2 h, yellow over 2 h, red when a pull is missing today or the build is from an earlier ET day. The apps publish only while the oldest pull is at most 2 h old (refresh_today NOT READY; tool_guard refuses the Artifact publish); otherwise any thread fires the 'Data refresh' run, which also runs on a schedule. --ack needs --ryan-yes with Ryan's exact words. A mid-day Rough rebuild is safe (same-day removals and loads carry). rules/data_health.json max_age_hours (D-036)"
+  },
+  {
+   "id": "D-037",
+   "line": "HubSpot is the only store of builder phones and emails. Tracked files hold tokens ([phone:<hash>] / [email:<domain>:<hash>], lib/pii.py); pages read the values live from HubSpot (Kit.who). The build redacts before the apps embed data (refresh_today --redact-run); the commit step redacts staged files (pii.py --clean-staged) instead of blocking; check_run pii_tracked covers every tracked file; tool_guard blocks force-adds. Supersedes contacts_git. Git history is not rewritten (Ryan, 2026-12-15: \"A\"). Review 2026-12-22 (Ryan: \"A\"): kept; 0 commits blocked by the contact scrub, pii_tracked 0 of 8 builds. The Data refresh pushes in two commits (run files and publish ledger first, the Master Leads and Market Data tables second) so a push the cloud permission check refuses never stops the next refresh (D-037)"
+  },
+  {
+   "id": "D-038",
+   "line": "Gates filter only (pass, flag or hold); the GTM Strategist prioritizes once a lead is qualified. Order: gates 1-5 (free) -> contact on file (HubSpot first, then Keenan's tab) -> the Elementix paid lookup only when gates 1-5 all pass and HubSpot has no contact -> sales manager approves -> HubSpot records (company, contact, Lead; D-035 door) -> Allocation Pool. Page: Lead gates artifact A8cL7eyaEXS3fhAoLSEfgc. Engine (rules/gates.json, scripts/gates.py) not built yet (D-038)"
+  },
+  {
+   "id": "D-039",
+   "line": "A problem with one lead holds that lead, never the publish. Every check refresh_today.py raises is typed in reference/publish-blockers.json: 'lead' items are listed under HELD and the publish goes ahead; 'app' items block and must name the Data refresh runbook step that clears them (check_run 'blockers' fails one that doesn't); 'stop' items need a named person. A Data refresh that finds one running queues the request instead of dropping it and the running refresh serves it; every stop alerts Ryan with the step, reason and owner. The web check moves to approval (Signal Radar thread). (D-039; trial, review 2026-12-22) · review overdue"
+  },
+  {
+   "id": "D-040",
+   "line": "Pilot of the gate engine (no rule change): the Signal Radar already shows the engine's 'Ready for your approval' list (radar: engine, since 2026-12-15). Ryan approves 5 clean leads there and presses Release; each is followed through web, loan, contact, HubSpot company + contact + Lead (D-035), Pool, a rep's Rough: pi:1454240 SR Homes, pi:1451165 Silver Hill Homes, pi_raleigh:484100 Habitech Builders, pi_raleigh:484340 Envision Homes, x80e4cc841e Pinnacle Homes USA. The other ready leads wait; the gate cutover still needs 3 clean days per gate (D-040; trial, review 2026-12-19) · review overdue"
+  },
+  {
+   "id": "D-041",
+   "line": "The Data refresh runs its own short list (refresh_today.py --mode refresh): only bad data (pulls, health_time, health:hubspot), a contact leak (pii_tracked) or overwriting someone's work (build, ack_ryan, outside publish, live check) stops it; every other check is a warning for the morning run (reference/publish-blockers.json refresh_blocks, refresh: true). run-status.md's APPS line is written by scripts/run_status.py from data/publish-ledger.csv, and the pre-commit hook adds it when missing. Each app's data badge reads its own data_refreshes copy live: 'Refresh stopped <time>' with the reason, and today's refreshes published vs started. (D-041; trial, review 2026-12-22) · review overdue"
+  },
+  {
+   "id": "D-042",
+   "line": "An outside publish holds only the app it changed: the other app still publishes (refresh_today HOLD in launch/build.json; tool_guard refuses the held app). Every app publish from a repo session is recorded in data/publish-ledger.csv by the PostToolUse hook scripts/ledger_hook.py the moment it succeeds. An edit made by the chat on an app page still holds that app until it is ported into code or Ryan says overwrite. (D-042; trial, review 2026-12-22) · review overdue"
+  },
+  {
+   "id": "D-043",
+   "line": "A lead needs a lot count on record to reach 'Ready for your approval' (rules intake.gate_engine.ready_requires: lot_count); without one it waits in 'Waiting on data' until Claude reads the count from the plat or agenda. The engine and the release's buy box (5+ lots) agree. Found in the D-040 pilot: 4 of 5 released leads (SR Homes, Silver Hill, Habitech, Envision) stopped at the buy box with no lot count (D-043)"
+  },
+  {
+   "id": "D-044",
+   "line": "Forsyth (ga_forsyth_plans) cases of type BLV (business location verification), VA (variance) and ARC (residential model elevations) are held at intake as 'not a development filing' and fail the project gate (rules intake.triage.excluded_case_types). They are home businesses and single-house items the scraper's 'other plan' bucket let in. 2026-12-16: 22 leads dropped (19 BLV, 2 VA, 1 ARC), 6 live: SR Homes, Silver Hill, Peachtree / Arden On Lanier, Edward Andrews / Heirloom, David Patterson / Shady Shores, Almont / Sierra Lake. Evidence: runs/2026-12-16/verify/forsyth-case-reads.csv (county portal reads, Lead Verify Triage thread). (D-044)"
+  },
+  {
+   "id": "D-045",
+   "line": "A lead reaches 'Ready for your approval' only with its builder confirmed (rules intake.gate_engine.ready_requires adds builder_confirmed): a 'builder not confirmed' flag waits as 'waiting on builder' for Claude's research; a hard 'not' stays held. Same release fixes: a lot count our research read (facts lots_found) fills a blank on Keenan's row, so the Radar, the release's buy box and the gates read one number (Risewell 82, Gracepoint 54, 9 leads); an approved lead leaves the Ready tab for Needs HubSpot; an approved lead with no lot count is held at project (Habitech, Envision: \"then they should be filtered out and not passed through to the allocation pool\"). (D-045)"
+  },
+  {
+   "id": "D-047",
+   "line": "No agent asks Ryan to decide one builder. Questions to Ryan are about something repeatable that affects more than one builder. A builder that fails a gate does not progress: load_picks refuses a pick whose HubSpot company is already in a Rough, that has no HubSpot company, or whose project is not loan-screened, and lists it under problems. (D-047)"
+  },
+  {
+   "id": "D-048",
+   "line": "The gate engine is the one path for every lead (intake.gate_engine.mode live; the remaining 3 clean days per gate waived on Ryan's word). Ready = passes the gates plus D-043/D-045; approval = Ryan's click only (D-046). The paid contact lookup (Elementix, cap 25 a day) runs after the click, only when every gate passes and no contact is on file, as the last step before release to the Allocation Pool. The release never loads a lead the engine holds; scripts/unlock_queue.py buys only leads at engine step 'paid lookup'. 'Waiting on data' is the Lead Verify Triage thread's daily research queue. (D-048)"
+  },
+  {
+   "id": "D-049",
+   "line": "Research that ran on a filing and found nothing holds the lead until the filing changes (rules intake.gate_engine.hold_when_researched: builder, lot_count). Builder research done (facts builder_role set) with no confirmation -> held 'builder not confirmed (research done)'; a lot-count search done (facts lots_checked_on) with no count -> held 'lot count not on record (search done)'. The lead re-enters when its fingerprint (builder, stage, date, Keenan's lots, address) changes. 'Waiting on data' shows only work that can still produce an answer: 92 -> 12 on 2026-12-16. (D-049)"
+  },
+  {
+   "id": "D-050",
+   "line": "The Signal Explorer (data/sheet-<d>/consolidated.csv) is the only source for a lot count. A lead with no lot count there or in our recorded facts is held at project, 'lot count not on record (Signal Explorer)', with no county-portal search (portals block automated reads); it returns when its filing changes (D-049 fingerprint). Waiting on data 12 -> 1 on 2026-12-16. (D-050)"
+  },
+  {
+   "id": "D-051",
+   "line": "A lead with no address (no loan check or parcel read possible) passes the loan gate with a NO ADDRESS flag, and the parcel-owner gate reads n/a, as the Allocation board treats NO ADDRESS (Ryan, 2026-12-07); the rep confirms the site on the call (rules intake.gate_engine.no_address: pass_flagged). Keystone moved from Waiting to Ready on 2026-12-16. (D-051)"
+  },
+  {
+   "id": "D-052",
+   "line": "One door: every project that can reach a rep (Radar leads and every call-list project) goes through the gate engine (gates.py); scripts/pool.py writes runs/<d>/pool.json, one row per project with offer yes/no and the gate that holds it. The Pool board offers, rough.py's refill suggests and load_picks.py loads only offer=yes projects, with pool.json's project and company (registry.best_company after a one-time chosen sweep). Call-list projects are approved on the Radar like any lead. A pick older than the builder's newest Radar approval is void. pick_gates.py retired. check_run one_door and one_resolver fail anything that reaches a Rough another way. Cutover in the 2026-12-17 morning run; Rough builders whose Loop has started stay to its end; removals wait if offered builders are fewer than open slots. (D-052; trial, review 2026-12-22) · review overdue"
+  },
+  {
+   "id": "D-053",
+   "line": "One project file: data/signal-explorer/projects.csv (dated copy runs/<d>/signal-explorer.csv, scripts/signal_explorer.py) combines the Radar leads and the Call List, one row per project (same site code, or same registry builder id and project name), with sources, builder_id, company_id (registry.best_company), the gate engine's verdict and allocated = current / past / none. pool.json is derived from it: only allocated = none can be offered. A never-allocated call-list project joins the Signal Radar's Ready for your approval with an Approve button (id cl:<site_code>|<builder>), and its Release creates its HubSpot Lead like a Radar lead (D-035). A project allocated to a rep now or before is never re-queued; it shows its status only. The Signal Explorer tab shows this file as its one table, filtered by market and status; Keenan's source views sit folded below it. Infill stays held at timely. (D-053; trial, review 2026-12-22) · review overdue"
+  },
+  {
+   "id": "D-054",
+   "line": "A new first gate, Entity named: a company or person is named on the filing (builder, builder entity, lot-deed buyer or plat owner, from the Signal Explorer); otherwise held 'no company named' until a lot deed records the buyer (expert panel 7 of 7; 31 of 103 Mecklenburg plats are developer-recorded, the builder takes title a median 31.7 weeks later). 63 of 542 held on 2026-12-16. (D-054)"
+  },
+  {
+   "id": "D-055",
+   "line": "Land developers pass gate 2, labeled Developer; the Lead gates table shows Entity type (Builder / Developer / Unknown) and Ryan chooses at approval. Hard not-a-builder holds (banks, HOAs, nonprofits; web says not a homebuilder) stay. Changes CLAUDE.md 'land developers who are not builders are not the focus' (capital record A&D 0 of 14, AD&C 1 of 16): the main trunk updates that line. (D-055)"
+  },
+  {
+   "id": "D-056",
+   "line": "An approval undone on the Signal Radar (the app's undo, or a retraction on Ryan's instruction) is recorded on the Project Ledger as triage_decision 'Retracted'; a blank decision is never written. The 4 blank rows of 2026-12-17 (Silver Hill, SR Homes, Habitech, Envision) stay as written (the ledger is never rewritten). (D-056)"
+  },
+  {
+   "id": "D-057",
+   "line": "The project ledger (data/events/funnel.csv) is the source of truth for every project's step. A project the ledger shows as allocated to a rep (in a Rough now, or before) is held 'allocated' in the gate engine and never re-queued for approval, so the engine, the Lead gates page and the Signal Radar read one Ready count (9 on 2026-12-17). Radar placements count only while the lead is still approved by Ryan's click. (D-057)"
+  },
+  {
+   "id": "D-058",
+   "line": "A new gate 2, Address, runs after Entity named and before Timely. A street address passes. A street with no house number ('Mason Rd (no house number)', 'near 221 Bishop Blvd') passes, flagged 'no house number: confirm the site with the builder' for the rep. Lat/long only passes, labeled 'coordinates only'. No street and no lat/long is held 'no location on record' and returns when Keenan adds one. D-051's NO ADDRESS pass at Loan and Parcel stays for coordinates-only rows until the lat/long map-area checks land. (D-058)"
+  },
+  {
+   "id": "D-059",
+   "line": "Address validation runs with the Address gate and only flags, never holds: 'address not at site' when the matched parcel is over about 300 m from the Signal Explorer lat/long or outside the site outline (the loan and parcel checks then use the map area); 'wrong county' when the parcel's county differs from the lead's; placeholder addresses are flagged as in D-058. To build: the parcel pull must save the parcel's own lat/long and county (schemas/pulls/parcel-owners.csv.json), and the map-area checks come from the lat/long research. (D-059)"
+  },
+  {
+   "id": "D-060",
+   "line": "Only the main trunk thread merges and pushes to main; the Daily run, Data refresh and Pick release push their own run files. Other threads push a branch and message the trunk. The trunk merges in the 15 minutes before the 11:37 AM and 3:37 PM Data refresh or after the 5:37 PM one (scripts/merge_desk.py); releases and urgent data fixes any time. tool_guard.py refuses other pushes to main (D-060)"
+  },
+  {
+   "id": "D-061",
+   "line": "Threads do not ask Ryan questions; they send them to the main trunk, which puts them on one slate (Decisions waiting) in Ryan's format, one at a time (D-061)"
+  },
+  {
+   "id": "D-062",
+   "line": "A change to a rep-facing file merges only after the 5:37 PM Data refresh and goes live with the next morning run; HubSpot data still refreshes all day (D-062)"
+  },
+  {
+   "id": "D-063",
+   "line": "No deed sweep for Entity named (2 of 44 held leads named a company, both Lennar). Rows whose Address gate reads 'coordinates only' or 'address not at site' get the Loan check (gate 4) and Parcel owner (gate 5) run on a map area around the Signal Explorer lat/long, instead of passing flagged 'NO ADDRESS' (D-051). D-051's flagged pass ends for them once the area facts land (recorder: Lead Verify Triage thread; gates.py reads area_* facts). (D-063)"
+  },
+  {
+   "id": "D-064",
+   "line": "A Project submission (= a 'deal sourced' in the 2027 budget model) is a project whose rep has filled six AveOS (AOS) Project Summary fields, the minimum Gavin needs to share it with capital: market (MSA / submarket), product (home type), number of units, loan purpose, requested loan amount, requested close date. The MVP goal is output sized from the 2027 plan: 540 in FY2027 (20 a month Q1-27, 45 Q2, 55 Q3, 60 Q4; about 10 per effective sourcer a month). Until the count reads AOS, HubSpot's New Submission stage stays the count (D-064)"
+  },
+  {
+   "id": "D-066",
+   "line": "The Radar release run pushes its results (ledger, hubspot-writes, runs/<date>) straight to main while it holds the run-queue lock; a branch only when a push still fails after one rebase, then the main trunk merges it any time (D-066)"
+  },
+  {
+   "id": "D-068",
+   "line": "A new decision on a branch gets D-NEW-<tag>, never a number. The main trunk numbers it at merge with scripts/decisions.py --number (same token replaced in the files the merge changed); tool_guard refuses a push to main while data/decisions.csv has a D-NEW row (D-068)"
+  },
+  {
+   "id": "D-067",
+   "line": "The Project Ledger (data/events/funnel.csv) is the one record of every project's gate results and step: one 'qualified' event per gate-run row (all origins) per change, outcome from the engine step, reason = the full gate signature in rules order, detail.engine + as_of, rule_version = gates.rules_hash(). The Signal Explorer, Signal Radar, Lead gates page, Held view, Gate Tuning and the Scoreboard funnel counts are views of it (scripts/ledger_view.py); none computes its own gate verdict. All views rebuild in the same refresh (gates.py, then funnel.py --sync, then pool.py and the pages), stamped with the ledger's one as-of time and rules hash. check_run views_agree fails when any view's totals (projects, per-gate held/flag/pass, passed, ready, approved) differ from the ledger. Gate Tuning settings stay a sandbox: a gate change goes live only on Ryan's yes via rules/prioritization-log.csv (scripts/rules_log.py), like any rule (D-067)"
+  },
+  {
+   "id": "D-069",
+   "line": "A project held at the Address gate passes, flagged 'site known to the rep (<rep>, Quick check <date>)', when that rep's Quick check marks the project Right and the stage Right or fixed (not yet building) and financing is not 'Yes, lined up'. A gate does not overrule a rep's first-hand answer unless the money is already there. (D-069)"
+  },
+  {
+   "id": "D-070",
+   "line": "The paid Elementix contact lookup runs once every other gate passes and no contact is on file, before the sales manager's approval (rules intake.placement.unlock_requires gates_passed; gate_engine step paid_lookup moved before approval). Loan rule unchanged: only a CLEAR loan check, NO ADDRESS or Wake NO DATA (Ryan, 2026-12-09). Daily cap 25 unchanged. A project with no contact shows 'paid lookup' until the lookup ends, then 'Ready for your approval'. Applies to every origin (Radar leads, Projects & land, ranked). (D-070)"
+  },
+  {
+   "id": "D-071",
+   "line": "A rep's Quick check answer 'Self-funded' keeps the project a live lead everywhere: it stays in Active Projects on My Engaged Builders and still passes the rep-confirmed Address rule (D-069). Only 'Yes, lined up' rules financing out (D-071)"
+  },
+  {
+   "id": "D-072",
+   "line": "A project whose loan check is UNCLEAR (a loan found on or near the site, type unreadable) passes the loan gate flagged and reaches Ready for your approval with an 'UNCLEAR' flag; the rep asks about financing on the call. LOAN INTEL also passes flagged. Neither buys a paid contact lookup (unlock_loan_results unchanged). (D-072)"
+  },
+  {
+   "id": "D-073",
+   "line": "Timely reads only filing dates: the plat, plan or deed filing (and the sheet's own plat date when the plat-date file has none). Recent county activity (lot purchase, home permit, loan) no longer passes Timely (timely_activity.fields empty). Undoes D-065 (D-073)"
+  },
+  {
+   "id": "D-074",
+   "line": "Every lead-status page is rebuilt from the funnel ledger and published in the same run as the apps; none is published by hand (D-074)"
+  },
+  {
+   "id": "D-075",
+   "line": "Every project released to the Allocation Pool gets its HubSpot Lead at release (D-002), even when its filing date is missing or only estimated: filing_date is then left blank (the field carries no label) and filing_to_mention says 'plat recorded around <Month YYYY> (est.)' or 'filing date not on record' (ground rule 4). Only a project with no stage (no track) or already building gets no Lead (D-075)"
+  },
+  {
+   "id": "D-076",
+   "line": "Every morning, each held project not yet researched gets the Elementix search for its group (up to 100 projects) and its builder the web check (up to 50 builders), newest filing first; read only, no contact tools; results merge through scripts/held_research_merge.py, the gates re-run, and the Held view shows what was found (D-076)"
+  },
+  {
+   "id": "D-077",
+   "line": "A layout or wording change goes live through the on-demand Format publish (~1-2 min), not a full Data refresh: same run_queue lock (kind format), no HubSpot, Elementix or Sheets call; it rebuilds GTM, Reps and every lead-status page with main's new code from the files the last full refresh committed for today (scripts/format_publish.py) and publishes only when each page's data print (embedded data's numbers and shape, numbers shown) equals the live page's and no data file moved; any difference stops it: 'needs a full refresh: <page> data differs'. Refused when the last full refresh is older than 2.5 hours or from another day (the apps also keep D-036's 2 h). Same checks as a refresh (publish_ledger --check, views_agree, check_run --refresh, check_picks, rough_stale); each publish recorded as 'Format publish'. Ryan says 'format' and/or 'data': format = Format publish; data or both = full Data refresh; neither = the main trunk asks him; a 'format' request whose data differs is refused and the trunk asks (D-077)"
+  },
+  {
+   "id": "D-078",
+   "line": "When Ryan says \"format\", the main trunk thread runs the Format publish runbook itself (same run-queue lock, data-match proof, freshness limit and publish log as D-077); the one exception to 'only scheduled runs publish'. Data or rule changes always take a full Data refresh. Rep-facing changes still follow D-062 unless Ryan says otherwise (D-078)"
+  },
+  {
+   "id": "D-079",
+   "line": "A format publish has no data-age limit within the day: the data proof (the rebuilt page's data equals the live page's) is the guard. tool_guard lets an app through D-036's 2 h limit only when format_publish --check recorded data_match_live for that exact file. Data publishes keep D-036's 2 h limit (D-079)"
+  },
+  {
+   "id": "D-080",
+   "line": "The Master Leads table (data/master-leads/leads.csv) holds one lead per site code + builder: rows that share both are folded into one (the row that got furthest is kept; both source ids are kept), so its count is the Project Ledger's lead count less the rows folded. Each lead has one id (L-000001…) from data/master-leads/ids.csv, given once and never reused; the source's own id sits in source_id. loan_check is one of a fixed list (Clear, Loan intel, Unclear, Loan in place, No address, No data, No mortgage records, Not run) with the date checked; a held lead carries a reason code and the gate's words. (D-080)"
+  },
+  {
+   "id": "D-081",
+   "line": "Outreach Prep is back on for one job: a builder-specific suggested email under 'Log a call' on every call-sheet card (scripts/email_drafts.py). It picks the email the rep owes next (Loop Email 1, 2 or 3 by emails sent since the builder entered the Rough; a check-in for My Engaged Builders), uses the approved Loop wording filled from the card (contact first name, project, filing, last time in touch, one real Avenue One deal like theirs or none), and is hidden when its check fails (phone/email, rate or term, mortgage or lender, a number not on the card, an internal word, an unfilled placeholder, over 150 words). Three choices per card, toggled top right: A Detailed, B Concise, C Warm; subject and body editable; switching choice drops unsaved edits, Copy email keeps them for that choice (that browser). The rep copies, edits and sends; nothing is sent and no Gmail draft is made. Briefs and Gmail drafts stay off (rules/workers.json scope call_sheet_drafts). An Outreach Prep rewrite in the rep's voice is used only when it passes the same check. (D-081)"
+  },
+  {
+   "id": "D-082",
+   "line": "Keenan's Google workbook is no longer read: no morning re-pull and no other read, from 2026-12-18. The Market Data table (data/market-data/market.csv, built from the copy stored 2026-12-18) is the current market data. New filings reach the table only when Keenan's scraper writes into it; until that feed exists the table does not change and no new filing reaches the Radar. (D-082)"
+  },
+  {
+   "id": "D-083",
+   "line": "Keenan's contact details for a lead (names, titles, phone numbers, emails) are recorded in the repo and the system: the stored workbook copy (data/workbook/), the Market Data table and the Master Leads table (columns contact_1_* and contact_2_*), and the All Leads view. These files are exempt from the contact guard (rules/pii.json never_scan). This replaces 'phones and emails live in HubSpot, never in git' for these files; to be cleaned up later. (D-083)"
+  },
+  {
+   "id": "D-084",
+   "line": "The gate run and the Radar's lead list read the Market Data build: each run, scripts/market_data.py --emit-sheet writes data/sheet-<date>/ (projects.csv, builders.csv, consolidated.csv, the two lead lists) from the stored, door-checked copy the Market Data table is built from, and lead_triage.py, the Call List and gates.py read that folder. No gate rule changes. Shadow run 2026-12-18: 0 of 799 leads changed. (D-084)"
+  },
+  {
+   "id": "D-085",
+   "line": "A builder a rep marks with the Call Sheets 'Bad lead' button (one reason: Too late, No address, No date, No contact, Wrong company, Not a builder, Too large, Other) leaves that rep's Rough at the next morning run (scripts/bad_leads.py --remove through rough_remove.py, recorded in the funnel log, why bad_lead; Ryan's own picks included) and the slot refills as usual. Pending and agreed reports are held names (facts.held_names), so no refill or list takes the builder. Ryan reviews on the GTM tab's Bad leads card: Agree keeps it held with the rep's reason (No date / No address / No contact are data reasons: released on their own once the gate run shows that field changed since the report and passing); Disagree releases it to the Allocation Pool. A builder in My Engaged Builders is listed for review but has no Rough slot to leave. Nothing is written to HubSpot. (D-085)"
+  },
+  {
+   "id": "D-086",
+   "line": "No market list limits the reps: every metro Keenan uploads is in scope; market_order only sorts (listed metros first, others after); every county on the Market Data table maps to its metro and state (D-086)"
+  },
+  {
+   "id": "D-087",
+   "line": "A project row on any of Keenan's tabs that no lead step reads by name joins the ranking and the gate engine as a project row (facts.extra_project_rows), so no new lead is dropped by its tab name; interim until the readers read the Market Data table by record type (D-087)"
+  },
+  {
+   "id": "D-088",
+   "line": "'Lots bought, no plat date': a platted project with no plat date, a lot purchase or first lot deed in the last 365 days and no home permit passes Timely in its own group and goes on to the loan screen and the other gates; Radar and rep card say what the county shows and to confirm the lots are finished. The plat date field is never filled from a deed (D-088; trial, review 2027-01-08)"
+  },
+  {
+   "id": "D-089",
+   "line": "A Data refresh runs Sunday mornings to prep the week (scheduled task 'Sunday prep refresh', 7:37 AM ET); it needs that day's morning run first (open: how) (D-089; trial, review 2026-12-27)"
+  },
+  {
+   "id": "D-090",
+   "line": "The Strategist's dashboard carries a 'New since new leads added' line: each batch Keenan adds -> how many ready for approval, held (with reason), already with a rep; counted per batch, not per day (D-090)"
+  },
+  {
+   "id": "D-091",
+   "line": "Every check (loan screen, web presence, contact/HubSpot) works from one list: every project that passes the free gates. Each project x check status (waiting/done/failed/stale, with date) is an event in the Lead Ledger; one permanent id per project (Market Data id); intake flags missing location/builder/stage date on Keenan's load report; failed or skipped checks retry on every refresh within the daily cap, paid checks in priority order; every run counts records in = checked + held (reason) + excluded. Alerts: after 2 runs the health chip turns amber and the Strategist's note leads with it; after 24h or a whole check down, a push to Ryan naming the owner; the health check alerts if the coverage count itself did not run. A lead with an unrun check stays held 'not checked' and never passes. Every intake change is rehearsed end to end on sample data with a planted new kind of row before a push (D-091; trial, review 2027-01-08)"
+  },
+  {
+   "id": "D-092",
+   "line": "On a load day the paid-check caps (Elementix loan and research checks, web presence) are lifted for that load's projects: every one is checked that night. Spend per load is logged and shown on the GTM tab. Parameter and queue logic to build with the one check list (rules/prioritization.json, logged) (D-092)"
+  },
+  {
+   "id": "D-093",
+   "line": "No daily cap on Elementix contact unlocks, any day (.claude/guardrails.json capped.Elementix.per_day null). Every unlock is still written to data/elementix-unlocks.csv and the day's count is shown on the GTM tab; unlocks only for leads on scripts/unlock_queue.py, never bought twice (D-093)"
+  },
+  {
+   "id": "D-094",
+   "line": "Any load into the Market Data table starts the full chain at once, any day: ranking, every gate, every check, publish. Trigger design to be proposed to the main trunk (Matt, Keenan and Trevor own the load side) (D-094)"
+  },
+  {
+   "id": "D-095",
+   "line": "For new-lead processing (D-091, the 36, load caps, load trigger, Load report) the New lead processing thread reports to and asks Ryan directly; the main trunk stays quiet on that topic and remains the only merger (D-060). Exception to D-061 for this topic only (D-095)"
+  },
+  {
+   "id": "D-096",
+   "line": "A Radar release that puts a lead in the Allocation Pool (or moves any lead's Radar group) ends by firing the Data refresh, so the Pool and Radar Ryan sees show it within minutes; the release run itself still never publishes (D-014) (D-096)"
+  },
+  {
+   "id": "D-097",
+   "line": "The Elementix contact lookup runs on every Radar row that passes the free gates (loan CLEAR or NO ADDRESS), before Ryan's approval, with no daily cap (D-093); the Contact column shows the result when he decides. Free read (Keenan's tab, HubSpot) first. HubSpot creates still wait for his release (D-035) (D-097)"
+  },
+  {
+   "id": "D-098",
+   "line": "The Elementix contact lookup also runs for a lead whose loan check is LOAN INTEL or UNCLEAR (it passes the loan gate, flagged), once every other gate passes and no contact is on file; before approval (D-070, D-097), no daily cap (D-093), never bought twice (D-098)"
+  },
+  {
+   "id": "D-099",
+   "line": "A lead with a phone but no email (or an email but no phone) gets the paid Elementix contact lookup for the missing one, and the same lookup validates the phone or email already on file (agrees / differs / not found, shown on the Radar and the rep card). Same conditions as any lookup: every other gate passes, loan result on the unlock list (D-098), before approval (D-070, D-097), no daily cap (D-093), never bought twice (D-099)"
+  },
+  {
+   "id": "D-101",
+   "line": "The D-100 two-signal homebuilder test stays off (backtest 2026-12-21: 11 of 111 known builders pass, 2 of 21 known non-builders; the numbers go to Keenan for the parent-builder mapping). Short term: a lead stopped at the homebuilder gate for lack of proof passes, flagged for the rep with what is missing, when county records show 1+ builder signal or research reads the company as a homebuilder or developer; evidence against still holds. Review after 2 weeks: reps' 'Not a builder' marks on flagged leads (D-101; trial, review 2027-01-04)"
+  },
+  {
+   "id": "D-102",
+   "line": "The Rough is 40 builders per rep, rolling; Ryan changes it on the GTM tab. Open slots fill only from builders Ryan releases on the Allocation Pool; no gate is relaxed to fill them (D-102)"
+  },
+  {
+   "id": "D-103",
+   "line": "Wake County gets the loan check like every county (Elementix lists Wake NC live: 1,937,103 documents, latest recording 2026-12-17, 91% entity coverage). rules loan_screen.counties_without_mortgage_data is empty; every Wake builder in a Rough or on the Radar is screened with the same four checks; the weekly re-check is part of the one check list. A check that finds no records to read still passes, flagged NO DATA (D-103)"
+  },
+  {
+   "id": "D-104",
+   "line": "One agent is accountable for every lead running through every gate and check (loan, web, site owner, contact lookup, HubSpot read-back): Builder Prioritization and Processing (agent id builder-prioritization). It works the one check list (coverage.py --todo, processing-todo.csv) after any load, in the morning run, every Data refresh and every release, until checks not run = 0; a row it cannot run keeps its row with a named reason and owner. Its score is the count on the Signal Radar chip (D-104)"
+  },
+  {
+   "id": "D-105",
+   "line": "Every Elementix loan check reads loans recorded from 3 months before the project's filing date onward; one window for board rows, Radar leads and re-checks. The four checks and the 75% drop rule are unchanged (D-105)"
+  },
+  {
+   "id": "D-106",
+   "line": "The Data refresh commits its run files and the Master Leads and Market Data tables in one commit and pushes to main, each git command as its own call on the settings allow list (git add, commit, pull, push), so the cloud permission check's sensitive-data judgment no longer gates the push. Removed for now; to be added back later (open item OI-24). The pre-commit contact tokenizing stays. Supersedes the two-commit split in D-037 (D-106)"
+  },
+  {
+   "id": "D-107",
+   "line": "Approve alone launches the D-035 chain (web, loan, paid contact for anything missed, HubSpot company + contact + Lead with duplicate check and read-back, then the Allocation Pool); the Release button and its release doc are removed. Design: research/bpp-agent/design-one-step-approval.md; not built until the remaining design decisions are answered (D-107)"
+  },
+  {
+   "id": "D-108",
+   "line": "Each candidate HubSpot company gets a match confidence (0-1) from its signals. The agent links automatically only when the confidence is above 0.85 AND an identity signal holds (a registry tie someone chose, or the same website domain or company officer), from day 1; every other case waits in 'needs your pick' with the top 3 candidates (score and facts) plus 'create new' for Ryan's one-tap choice. A weekly check of auto-links: any wrong one turns auto-linking off until fixed. Ron's Friday list keeps only merge candidates; agents never merge. Threshold rules intake.hubspot_gate.company_match.auto_link_min = 0.85 when built (D-108)"
+  },
+  {
+   "id": "D-109",
+   "line": "Ryan's Approve also deals the lead to a rep's Rough: the builder's owning rep first, else the rep with more open slots; the rep is shown on the lead before the tap and Ryan can switch it. The processing run places it through the one door (rough.py / load_picks, run-queue lock) once the lead is in the Pool; with no open slot it waits in the Pool. Changes CLAUDE.md 'Allocation' (the tap is the allocation), D-102 (slots fill from approvals) and D-028 (the tap is Ryan's yes for the dealt rep's owner) (D-109)"
+  },
+  {
+   "id": "D-110",
+   "line": "Reject replaces Hold on the Signal Radar, with an optional one-tap reason (too late, not a builder, wrong size, already financed, already ours, bad data) or skip; a rejected lead leaves the list until its filing changes (D-049 fingerprint); reasons are counted weekly against the gate that should have caught them (Job 2) (D-110)"
+  },
+  {
+   "id": "D-111",
+   "line": "Job 1 success: checks not run 0; passed-every-gate leads in the Pool 100% (baseline 2026-12-23: 38%, 9 of 24); hand fixes 0 per day (baseline 2026-12-22: 8). Each held for 5 consecutive weekdays by 2027-01-15. Scored daily by scripts/process_audit.py --score (rules fixes.job1_scores); every fix ships behind a fixes switch, one fix live per day, scores checked before the next; the Strategist's note leads with the scores; a weekly Friday note to Ryan (D-111; trial, review 2027-01-15)"
+  },
+  {
+   "id": "D-112",
+   "line": "Already building = this builder and this phase only: home permits or home sales by this builder on this phase. Grading, site, stormwater and land-disturbance permits don't count; a lot sale to a builder is the best buying signal. Another builder or an earlier phase never holds a lead: the lead-tab check holds only on the builder's own count at or under the filing's lots; a site-level count, a count over the filing's lots or a new-phase filing is a non-blocking flag (D-112)"
+  },
+  {
+   "id": "D-113",
+   "line": "A plat date recorded on a consolidated-only row (Dallas (new), new counties, ...) counts as the project's plat date when its plat_source starts with \"Recorded\"; never an estimate, never over a Projects & land date (D-113)"
+  },
+  {
+   "id": "D-114",
+   "line": "An estimated lot count is allowed when every other check passes and we're confident the project is a good lead: shown as \"est. N lots\" with its basis; the rep confirms it on the first call. Estimates in data/lot-estimates.csv; a count on record wins (D-114)"
+  },
+  {
+   "id": "D-115",
+   "line": "The naming gate on ranked projects (Projects & land and consolidated rows) reads the builder entity, the lot-deed buyer and the plat owner, as on lead-tab leads (D-058 path) (D-115)"
+  },
+  {
+   "id": "D-116",
+   "line": "Every Keenan upload starts the whole machine: the Data refresh runs the load chain when an upload landed after the day's sheet folder (scripts/load_watch.py --due; switch fixes.load_trigger, on 2026-12-28); the Step 0 tab (Add Leads) shows each upload's receipt; the health check alerts at 2 h. Fix 1 (every project row gated) goes live 2026-12-25 without waiting for Ryan to see the count (condition 3 waived for this work); one switch per weekday after the scores check (condition 2 kept, GTM Strategist) (D-116)"
+  },
+  {
+   "id": "D-117",
+   "line": "A lead that passes every gate is approved by rule (data/registry/auto-approvals.csv, once, for good) and released to the Allocation Pool by the Data refresh (scripts/auto_release.py); Ryan allocates from the Pool. All staged Job 1 switches are on at once. Stays manual: allocation, Reject, and the under-0.85 HubSpot company pick (sales manager, D-108). Also supersedes the Approve click in D-048 and D-107, and changes parts of D-035, D-038, D-055, D-109, D-111, D-116. (D-117)"
+  },
+  {
+   "id": "D-118",
+   "line": "One pipeline, one run: a single run takes every lead from upload to the Allocation Pool in one session. No run waits for another run (a Data refresh builds the day's base itself with scripts/day_start.py when the morning run has not pushed); the Auto-Pool release runs inside the Data refresh (release.md, same session), not as a fired hand-off; a failed step stops the publish, never the leads (data and runs/<today> still push); the morning run pushes its data before its publish gate; one engine decides each lead's state (gates.py: a hand-approved lead is never sent back to wait on a flag for its contact lookup, and a lead the release stopped for a missing email or contact shows that fact, not 'not read back yet'). Routines to fold from 6 to 2 in later chunks (D-118)"
+  }
+ ]
+}

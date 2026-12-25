@@ -1,0 +1,31 @@
+rep,builder,arm,day,group,days_late,overdue,due_today,steps,finished,window_closed,last_touch,calls,emails
+Michael Lipman,RiverWILD,loop,18,overdue,13,Day 5 follow-up call 13 bd; Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd,,2/6,False,False,2026-12-08,0,2
+Ben Conte,NEW HOME INC LLC,loop,17,overdue,12,Day 5 follow-up call 12 bd; Day 6 Email 2 11 bd; Day 8 follow-up call 9 bd; Day 10 Email 3 7 bd,,2/6,False,False,2026-12-02,2,3
+Michael Lipman,Ascot Homes,loop,18,overdue,10,Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd,,3/6,False,False,2026-12-16,1,2
+Michael Lipman,Caruso Homes,loop,18,overdue,10,Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd,,3/6,False,False,2026-12-14,1,2
+Michael Lipman,"BUILD RALEIGH, LLC",loop,14,overdue,9,Day 5 follow-up call 9 bd; Day 6 Email 2 8 bd; Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd,,1/6,False,False,2026-12-07,0,1
+Michael Lipman,America Intownhomes,loop,14,overdue,9,Day 5 follow-up call 9 bd; Day 6 Email 2 8 bd; Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd,,1/6,False,False,2026-12-07,0,1
+Michael Lipman,South Creek Construction,loop,13,overdue,8,Day 5 follow-up call 8 bd; Day 8 follow-up call 5 bd; Day 10 Email 3 3 bd,,2/6,False,False,2026-12-16,0,2
+Ben Conte,TruForge Homes,loop,14,overdue,6,Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd,,4/6,False,False,2026-12-15,3,2
+Michael Lipman,CMC Enterprises,loop,9,overdue,4,Day 5 follow-up call 4 bd; Day 6 Email 2 3 bd; Day 8 follow-up call 1 bd,,1/6,False,False,2026-12-14,0,1
+Ben Conte,Hopper Communities,loop,8,overdue,3,Day 5 follow-up call 3 bd; Day 6 Email 2 2 bd; Day 8 follow-up call 0 bd,,2/6,False,False,2026-12-15,3,1
+Ben Conte,Mangum Design-Build,loop,7,overdue,2,Day 5 follow-up call 2 bd; Day 6 Email 2 1 bd,,2/6,False,False,2026-12-16,1,1
+Ben Conte,Gracepoint Homes,loop,6,overdue,1,Day 5 follow-up call 1 bd; Day 6 Email 2 0 bd,,2/6,False,False,2026-12-17,2,1
+Ben Conte,Impression Homes,control,8,later,0,,,2/7,False,False,2026-12-15,1,1
+Ben Conte,Cross Custom Homes,control,8,later,0,,,2/7,False,False,2026-12-15,1,1
+Ben Conte,Family Building Company,control,7,later,0,,,2/7,False,False,2026-12-16,1,1
+Ben Conte,AZ Homes,control,0,notstarted,0,,,0/7,False,False,,0,0
+Ben Conte,TRIPLE A HOMES INC,control,7,later,0,,,4/7,False,False,2026-12-16,2,2
+Ben Conte,Raleigh Custom Homes,control,7,later,0,,,2/7,False,False,2026-12-16,1,1
+Ben Conte,Veer Homes,control,8,later,0,,,2/7,False,False,2026-12-15,1,1
+Ben Conte,Marbella Homes,loop,3,later,0,,,2/6,False,False,2026-12-22,1,1
+Ben Conte,Rockhaven Homes,loop,0,notstarted,0,,,0/6,False,False,,0,0
+Michael Lipman,Baker Residential,loop,0,notstarted,0,,,0/6,False,False,,0,0
+Michael Lipman,DURHAM BUILDING CO LLC,control,5,later,0,,,1/7,False,False,2026-12-18,0,1
+Michael Lipman,WEAVER HOMES,loop,0,notstarted,0,,,0/6,False,False,,0,0
+Michael Lipman,Marquis Homes / Snyder Hankins Custom Homes,control,5,later,0,,,1/7,False,False,2026-12-18,0,1
+Michael Lipman,Bridgeport Homes,loop,0,notstarted,0,,,0/6,False,False,,0,0
+Michael Lipman,Four Corners of Charlotte,loop,0,notstarted,0,,,0/6,False,False,,0,0
+Michael Lipman,SHAIL CONSTRUCTION,control,9,later,0,,,2/7,False,False,2026-12-14,1,1
+Michael Lipman,Scott Lee Homes,loop,0,notstarted,0,,,0/6,False,False,,0,0
+Michael Lipman,Speight Built,control,9,later,0,,,2/7,False,False,2026-12-14,1,1

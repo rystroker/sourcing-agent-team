@@ -1,4 +1,16 @@
 {
+ "GTM gate feedback": {
+  "as_of": "2026-12-25T10:41:15Z",
+  "by_gate": {
+   "timely": {
+    "flag": 10,
+    "held": 633,
+    "pass": 414
+   }
+  },
+  "projects": 1057,
+  "rules_hash": "b4eb50e7edbf"
+ },
  "Held view": {
   "as_of": "2026-12-25T10:41:15Z",
   "projects": 1057,
@@ -19,5 +31,30 @@
    "waiting on project, theirs": 2,
    "waiting on theirs": 13
   }
+ },
+ "Signal Explorer tabs": {
+  "as_of": "2026-12-25T10:41:15Z",
+  "held": 967,
+  "held_allocated": 210,
+  "held_other": 0,
+  "held_tab": 757,
+  "lead_builders": 579,
+  "lead_status": {
+   "held": 757,
+   "needs": 18,
+   "pool": 45,
+   "ready": 0,
+   "waiting": 26,
+   "with a rep before": 177,
+   "with a rep now": 136
+  },
+  "leads": 1159,
+  "with_rep": 313
+ },
+ "Signal Radar": {
+  "as_of": "2026-12-25T10:41:15Z",
+  "ready": 0,
+  "rules_hash": "b4eb50e7edbf",
+  "step_mismatch": 0
  }
 }

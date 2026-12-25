@@ -7,6 +7,21 @@ Friday 2026-12-25 (Christmas Day). Capital Review this month 6 (last month 2). T
 - Michael Lipman: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
 - Ben Conte: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
 
+
+**Loop touches overdue 2+ business days (rough-state.json 2026-12-25 via scripts/loop.py, from the HubSpot rough-activity pull 10:39 UTC; a missing log counts as not done):**
+- Michael Lipman: RiverWILD: Day 5 follow-up call 13 bd; Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd (Loop day 18, 2/6 steps logged)
+- Ben Conte: NEW HOME INC LLC: Day 5 follow-up call 12 bd; Day 6 Email 2 11 bd; Day 8 follow-up call 9 bd; Day 10 Email 3 7 bd (Loop day 17, 2/6 steps logged)
+- Michael Lipman: Ascot Homes: Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd (Loop day 18, 3/6 steps logged)
+- Michael Lipman: Caruso Homes: Day 8 follow-up call 10 bd; Day 10 Email 3 8 bd (Loop day 18, 3/6 steps logged)
+- Michael Lipman: BUILD RALEIGH, LLC: Day 5 follow-up call 9 bd; Day 6 Email 2 8 bd; Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd (Loop day 14, 1/6 steps logged)
+- Michael Lipman: America Intownhomes: Day 5 follow-up call 9 bd; Day 6 Email 2 8 bd; Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd (Loop day 14, 1/6 steps logged)
+- Michael Lipman: South Creek Construction: Day 5 follow-up call 8 bd; Day 8 follow-up call 5 bd; Day 10 Email 3 3 bd (Loop day 13, 2/6 steps logged)
+- Ben Conte: TruForge Homes: Day 8 follow-up call 6 bd; Day 10 Email 3 4 bd (Loop day 14, 4/6 steps logged)
+- Michael Lipman: CMC Enterprises: Day 5 follow-up call 4 bd; Day 6 Email 2 3 bd; Day 8 follow-up call 1 bd (Loop day 9, 1/6 steps logged)
+- Ben Conte: Hopper Communities: Day 5 follow-up call 3 bd; Day 6 Email 2 2 bd; Day 8 follow-up call 0 bd (Loop day 8, 2/6 steps logged)
+- Ben Conte: Mangum Design-Build: Day 5 follow-up call 2 bd; Day 6 Email 2 1 bd (Loop day 7, 2/6 steps logged)
+- Total: 11 builders (Michael Lipman 7, Ben Conte 4).
+
 ## Headline
 Projects delivered to the Capital Team this month:  **6** (+0)  | target: not approved (Ryan has not set a monthly figure) | last month: 2
   (entered "Capital Review", Builder Deal Pipeline `791216433`; queries D1, D3)
