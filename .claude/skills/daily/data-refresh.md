@@ -12,10 +12,12 @@ such as "Data refresh — fired by <thread>: <why>". A thread whose pull is over
 waits for the publish message instead of publishing itself.
 GTM app: https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S · Sourcing app: https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz
 
-Hard rules: never contact anyone; HubSpot read-only here (no writes); never change `scripts/` or `rules/`; one writer per
-app (`reference/app-threads.md`); never `git add -f`. **Any failed step stops the run before publishing** (a lead-status page that fails its own check, step 6.2b, stops that page only): set the lock
+Hard rules: never contact anyone; HubSpot read-only in steps 0 to 6; the only writes are the release in step 7, exactly as `release.md` step 4 and ground rule 2 allow; never change `scripts/` or `rules/`; one writer per
+app (`reference/app-threads.md`); never `git add -f`. **A failed step stops the publish, never the leads** (Ryan, 2026-12-24, "A"): when a step from 5 on fails, the apps are not
+published, but the run still commits and pushes `data` and `runs/<today>` (step 6.3) and still runs the Auto-Pool release
+(step 7), so no lead waits on a page. **Any failed step stops the run before publishing** (a lead-status page that fails its own check, step 6.2b, stops that page only): set the lock
 doc `blocked` with the step and its first error line, end with `DATA REFRESH NOT PUBLISHED: <step>: <reason>`. After a
-stop, push nothing to main and never push with `-f`; if the Stop hook asks for a commit, commit to this session's own
+stop in steps 2 to 4 (a bad pull or a failed gate run: the data itself is suspect), push nothing to main; never push with `-f`; if the Stop hook asks for a commit, commit to this session's own
 branch and push it plainly.
 
 **A stop is loud** (Ryan, 2026-12-15, "a": part 3): on any stop, before the final line, `PushNotification` to Ryan, one line:
@@ -47,7 +49,10 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
 ## 1. Set up
 - `git fetch origin main && git checkout -f -B main origin/main`. Today = `TZ=America/New_York date +%F`.
 - Weekend (Saturday or Sunday, ET) on a scheduled fire: end at once. A fire with a thread's text runs any day.
-- `runs/<today>/rough-state.json` missing = the morning run has not run: `blocked` ("waiting for the 6:02 am run"); stop.
+- **No run waits for another run** (Ryan, 2026-12-24, "A": one pipeline; the 12-24 morning run was blocked, pushed nothing,
+  and every refresh stopped here for a day). `runs/<today>/rough-state.json` missing: run
+  `python3 -I scripts/day_start.py --date <today>` (code only: the day's base from the newest data) and go on. Put its
+  `DAY START` line in the final line. Stop only if it exits 1.
 
 ## 2. Full HubSpot refresh (D-021: all or nothing)
 1. `python3 -I scripts/pull_queue.py --plan --refresh --date <today>`.
@@ -149,14 +154,20 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
 - `send_message` the MAIN TRUNK THREAD, the Signal Radar optimization thread, "Scoreboard to 8.5" and the STYLE &
   FORMATTING THREAD (session ids in the latest `runs/<today>/run-status.md`, or `list_sessions`): one line, the versions.
 - Release the run queue (section "Last" below), then:
-- **Auto-Pool release** (Ryan, 2026-12-23, Job 1: "all leads that pass through the gates end up in the Allocation pool";
-  `fixes.auto_pool`): `python3 -I scripts/auto_release.py --date <today>`. If `on` and `ids` is not empty, write one GTM
-  `loan_requests` doc `release-<now ISO>` (`kind: "release"`, `status: "requested"`, `ids`, `at`, `by: "rule:auto_pool"`,
-  `via: "auto"`), then `fire_trigger` "Radar release" (trig_01PX8Ri9rQxuCCpvc3YueEqq) with text "Release doc <that id>",
-  after the run queue is released so the release can take the lock, then `python3 -I scripts/auto_release.py --date <today>
-  --mark <the ids>` (each lead is released by the rule once; commit and push data/registry/auto-approvals.csv). Fire only
-  after a successful push of this run (Systems Engineer, 2026-12-23); after a refused push, list the ids as "auto-Pool
-  blocked: push refused". Put "auto-Pool: <n> released" in the final line.
+- **Auto-Pool release, in this same run** (Ryan, 2026-12-23, Job 1: "all leads that pass through the gates end up in the
+  Allocation pool"; `fixes.auto_pool`; Ryan, 2026-12-24, "A": one pipeline, no hand-off to another session: a release fired
+  as its own run sat for hours on 12-24). `python3 -I scripts/auto_release.py --date <today>`. If `on` and `ids` is not
+  empty: write one GTM `loan_requests` doc `release-<now ISO>` (`kind: "release"`, `status: "requested"`, `ids`, `at`,
+  `by: "rule:auto_pool"`, `via: "auto"`), then **run `.claude/skills/daily/release.md` yourself, here, for that doc** (its
+  lock, order, HubSpot creates under ground rule 2 with intent, duplicate check and read-back, and its push), then
+  `python3 -I scripts/auto_release.py --date <today> --mark <the ids>` and commit and push
+  `data/registry/auto-approvals.csv`. Then run steps 4 to 6 of this runbook once more (no new HubSpot pull needed when the
+  oldest pull is still under 2 hours old) so the Pool Ryan sees shows the release; release.md's own "Then: refresh the
+  apps" is skipped (this run is the refresh). Also work any other release doc still `requested` the same way. Only if this
+  session lacks the HubSpot write tool or the Elementix tools: `fire_trigger` "Radar release"
+  (trig_01PX8Ri9rQxuCCpvc3YueEqq) with "Release doc <that id>" as before, and say "release handed off" in the final line.
+  After a refused push of this run, still release (the release pushes its own files); list a refused push in the final line.
+  Put "auto-Pool: <n> released, <k> in the Pool" in the final line.
 - End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM / Lead gates vK, oldest pull <time> ET, <h> leads held, <n> of <m> published today`,
   plus `; <page> stopped: <reason>` for each page `lead_pages.py --ready` stopped (its last line).
 
