@@ -1,6 +1,6 @@
 {
 "date": "2026-12-25",
-"built_at": "2026-12-25T14:45:59Z",
+"built_at": "2026-12-25T15:15:04Z",
 "rules_hash": "b9a228460d92",
 "mode": "live",
 "leads": 1048,
@@ -45,9 +45,9 @@
 "flag": 12
 },
 "not_financed": {
-"pass": 428,
+"pass": 431,
 "flag": 31,
-"held": 589
+"held": 586
 },
 "theirs": {
 "flag": 246,
@@ -59390,7 +59390,7 @@
 "builder": "Providence Construction Co",
 "project": "EverRange (Parcels 26B/18)",
 "step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "",
 "metro": "Jacksonville",
@@ -59406,8 +59406,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-05-01: development financing is needed at approval = 2026-05-01. Medians from Keenan's sheet"
 },
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+"address": "no location on record (no street address or lat/long; returns when Keenan adds one)"
 },
 "gates": {
 "entity_named": {
@@ -59431,8 +59430,8 @@
 "why": "38 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
 },
 "theirs": {
 "result": "pass",
@@ -59469,7 +59468,7 @@
 "builder": "ICI Homes",
 "project": "EverRange (Parcels 26B/18)",
 "step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "",
 "metro": "Jacksonville",
@@ -59485,8 +59484,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-05-01: development financing is needed at approval = 2026-05-01. Medians from Keenan's sheet"
 },
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+"address": "no location on record (no street address or lat/long; returns when Keenan adds one)"
 },
 "gates": {
 "entity_named": {
@@ -59510,8 +59508,8 @@
 "why": "29 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "pass",
@@ -59548,7 +59546,7 @@
 "builder": "Dostie Homes LLC",
 "project": "EverRange (Parcels 26B/18)",
 "step": "held: address",
-"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ addressx timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "",
 "metro": "Jacksonville",
@@ -59564,8 +59562,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-05-01: development financing is needed at approval = 2026-05-01. Medians from Keenan's sheet"
 },
 "evidence": {
-"address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+"address": "no location on record (no street address or lat/long; returns when Keenan adds one)"
 },
 "gates": {
 "entity_named": {
@@ -59589,8 +59586,8 @@
 "why": "22 lots"
 },
 "not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+"result": "pass",
+"why": "LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)"
 },
 "theirs": {
 "result": "pass",

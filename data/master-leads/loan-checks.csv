@@ -919,3 +919,7 @@ LC-935cbe0f7c,x80e4cc841e,2026-12-25,runs/2026-12-25/lead-loan-checks-2026-12-25
 LC-f478e95226,pi_raleigh:477419,2026-12-25,runs/2026-12-25/lead-loan-checks-2026-12-25.csv,CLEAR,,,,,,"Re-check: 0 mortgages by CR 1306 & 0 LLC (entity exact, no sister LLCs); no mortgage at 1100 Creech Rd since 2024-01 (only the 2025-08 cash purchase); no business-purpose loan in the site box since 20"
 LC-2d5d7bdb25,NL-BAAB8970|Arthur Rutenberg Homes franchise,2026-12-25,runs/2026-12-25/decisions-loan.csv,UNCLEAR,none on site,,,,0.5,"Radar lead pi:1676257: loan check UNCLEAR 2026-12-25; Ascent Developer Solutions (private money, unaddressed)"
 LC-21925a49ef,NL-B32E8157|PINNACLE HOMES USA,2026-12-25,runs/2026-12-25/decisions-loan.csv,NO ADDRESS,none on site,,,,0.5,Radar lead x80e4cc841e: loan check NO ADDRESS 2026-12-25; First National Bank
+LC-fa801f787b,key,2026-12-25,runs/2026-12-25/decisions-loan.csv,status_code,loan_kind,still_open,lots_financed,,confidence,reason
+LC-d510238826,|Dostie Homes LLC,2026-12-25,runs/2026-12-25/decisions-loan.csv,LOAN INTEL,bank_line,yes,,,0.8,Bank lines not tied to these lots
+LC-8cdfd5e0f6,|Providence Construction Co,2026-12-25,runs/2026-12-25/decisions-loan.csv,LOAN INTEL,bank_line,yes,,,0.8,Bank line and an affiliate land loan on another parcel; no construction loan on these lots
+LC-a5170bd4c3,|ICI Homes,2026-12-25,runs/2026-12-25/decisions-loan.csv,CLEAR,,,,,0.8,Entity and site box clean; parent bank facility is outside this metro

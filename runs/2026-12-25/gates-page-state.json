@@ -1316,9 +1316,9 @@
 ]
 },
 "not_financed": {
-"held": 592,
+"held": 589,
 "flag": 31,
-"pass": 435,
+"pass": 438,
 "held_ids": [
 "pi:1481187",
 "pi:10025650",
@@ -1665,9 +1665,6 @@
 "cl:S-45091-00104|PROJECT HOMES LLC",
 "cl:|Ashley Homes",
 "cl:|Riverside Homes of North Florida",
-"cl:|Providence Construction Co",
-"cl:|ICI Homes",
-"cl:|Dostie Homes LLC",
 "cl:|Semanik Investment Corp",
 "cl:S-48167-00047|Cp Ml 2024-Trm-SFR LLC",
 "cl:S-37071-00127|Profile Homes",
@@ -1984,7 +1981,7 @@
 ]
 }
 },
-"built_at": "2026-12-25 09:48 ET",
+"built_at": "2026-12-25 10:17 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
@@ -3969,6 +3966,6 @@
 ]
 }
 },
-"built_at": "2026-12-25 09:33 ET"
+"built_at": "2026-12-25 09:48 ET"
 }
 }

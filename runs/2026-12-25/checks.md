@@ -14,10 +14,10 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Strategist: note and dashboard | pass | 0 |
 | One home per fact: Rough, arms, sheets | FAIL | 6 |
 | HubSpot fresh: history and board pulled today | pass | 0 |
-| Elementix: every Priority project loan-screened | FAIL | 3 |
+| Elementix: every Priority project loan-screened | pass | 0 |
 | Priority dates: every Priority project dated | FAIL | 2 |
 | County notes: every fact sourced, under 90 days old | pass | 0 |
-| Data health: our refreshes ran | FAIL | 1 |
+| Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
 | Triage: no lead from a builder already worked | pass | 0 |
@@ -66,35 +66,25 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - Risewell Homes (ben's Rough) is a held name
 - SSC (mike's Rough) is a held name
 
-## Elementix: every Priority project loan-screened
-
-- Priority project with no usable Elementix screen: Dostie Homes LLC · EverRange (Parcels 26B/18) (new to Priority: no Elementix screen on record)
-- Priority project with no usable Elementix screen: ICI Homes · EverRange (Parcels 26B/18) (new to Priority: no Elementix screen on record)
-- Priority project with no usable Elementix screen: Providence Construction Co · EverRange (Parcels 26B/18) (new to Priority: no Elementix screen on record)
-
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 - Priority project with no date: Giddens Homes · Scofield Farms Phase 2 (group 1.5)
 
-## Data health: our refreshes ran
-
-- Elementix refresh failed: 3 Priority projects not checked
-
 ## Funnel log: the one record; the Rough view and Rough log match it
 
 - Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
-- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
-- Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log
-- Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
 - Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
+- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
+- Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
 - Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log
-- Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json
-- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
-- Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
+- Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log
 - Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 - Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
+- Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json
 - Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
+- Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
 
 ## One build: published apps match a fresh build
 
@@ -107,7 +97,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 ## Ledger views: every view's totals equal the Project Ledger's (D-067)
 
 - Signal Explorer: projects 1057 vs ledger 1058
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-25T14:31:46Z; the ledger is at 2026-12-25T14:45:59Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
+- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-25T14:45:59Z; the ledger is at 2026-12-25T15:15:04Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Publish gate
 

@@ -1,16 +1,16 @@
 {
  "date": "2026-12-25",
- "ledger_as_of": "2026-12-25T14:45:59Z",
+ "ledger_as_of": "2026-12-25T15:15:04Z",
  "rules_hash": "b9a228460d92",
  "leads": 1156,
  "ledger_leads": 1160,
  "merged_same_site": 4,
- "market_built_at": "2026-12-25T14:46:06Z",
+ "market_built_at": "2026-12-25T15:15:29Z",
  "market_workbook_edit": "2026-12-18T19:14:19Z",
  "market_columns_from": "market-data",
  "market_exceptions": 3,
- "source_stamp": "2026-12-25T14:45:59Z|b9a228460d92|2026-12-25T14:46:06Z",
- "loan_checks_added": 0,
- "built_at": "2026-12-25T14:46:08Z",
- "changes": 8
+ "source_stamp": "2026-12-25T15:15:04Z|b9a228460d92|2026-12-25T15:15:29Z",
+ "loan_checks_added": 4,
+ "built_at": "2026-12-25T15:15:31Z",
+ "changes": 15
 }

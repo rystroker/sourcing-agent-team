@@ -12389,3 +12389,18 @@ recorded_at,date,lead_id,field,old,new,by,cause,writer,rules
 2026-12-25T14:46:08Z,2026-12-25,L-000595,status,Ready for your approval,Held: Your approval,master_leads.py,source changed,Lead Ledger,b9a228460d92
 2026-12-25T14:46:08Z,2026-12-25,L-000595,held_reason,,Approval,master_leads.py,source changed,Gate run,b9a228460d92
 2026-12-25T14:46:08Z,2026-12-25,L-000595,held_detail,,held by the sales manager on the Signal Radar (2026-12-16); returns when he approves it,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-000998,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001166,loan_check,Not run,Loan intel,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001166,loan_source,,Gate run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001166,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001166,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001000,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001167,loan_check,Not run,Clear,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001167,loan_source,,Gate run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001167,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001167,loan_note,loan screen not run (held until screened; returns when the morning screen runs),loan check CLEAR,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001008,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001168,loan_check,Not run,Loan intel,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001168,loan_source,,Gate run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001168,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T15:15:31Z,2026-12-25,L-001168,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",master_leads.py,source changed,Gate run / Call List,b9a228460d92
