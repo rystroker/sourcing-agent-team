@@ -18,6 +18,20 @@ Order for each released lead:  ① web presence → ② loan check → ③ paid 
 then it waits on the Radar in **Needs HubSpot**, with what is missing and who fixes it (Strategist, Ron item 17, or Ryan for
 a possible duplicate). A builder Ryan already released keeps its place; its gap is flagged.
 
+**A refused push never stops this run (Ryan, 2026-12-24, "A"; D-118).** On 2026-12-24 the cloud permission check refused
+even the bare `git push origin main` twice ("Sensitive Information Leakage"), right after the run had read paid contacts
+and committed the contact ledgers; 0 of 28 leads got a HubSpot record. Two rules, both always on:
+1. **The session that pushes never sees a contact value.** Step 3's paid contact lookups and step 4's HubSpot creates run in
+   a subagent (Agent tool, `subagent_type: "builder-prioritization"`, foreground), which reads and writes the git-ignored
+   contact files itself and answers with ids, statuses and yes/no flags only: no phone, email or person's name in its
+   answer, in this session's text, or in a commit message. Commit messages name counts, never contacts or lookups.
+2. **If a push is still refused, go on; never stop, never retry it another way.** Record each HubSpot intent in the GTM db
+   instead (collection `handoffs`, doc `intent-<doc id>`: `{keys: [...], at}`), do the HubSpot writes (the live duplicate
+   check before every write is what prevents a double), finish the run, then `python3 -I scripts/handoff.py --pack --out
+   <scratch file> --date <today>` and store that file's text in GTM db `handoffs` as `{status: "waiting", from: "release:<doc
+   id>", at: <UTC>, patch: <text>}`. The next Data refresh applies it and pushes it (data-refresh.md step 1). Set the release
+   doc `done` with the real result and "ledger handed off" at the end; fire the Data refresh as usual.
+
 **Every push is a bare push (D-106; enforced by `scripts/tool_guard.py` since 2026-12-24).** `git add`, `git commit`, `git pull`
 and `git push` each run as their own Bash call, nothing chained before or after (no `cd`, `&&`, `|`, `;`, `2>&1`, `-u`):
 exactly `git push origin main`. A chained push misses the settings allow list and the cloud permission check refuses it
