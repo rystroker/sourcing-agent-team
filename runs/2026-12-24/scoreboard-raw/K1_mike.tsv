@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16' [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
-# footer: Showing 254 of 254 total results. [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
+# footer: Showing 254 of 254 total results. [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script] [2026-12-24 data refresh ~22:30 ET re-run live]
 Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
 Unassigned	121993711109	2026-11-24	Unassigned
 Unassigned	122002812544	2026-11-24	Unassigned

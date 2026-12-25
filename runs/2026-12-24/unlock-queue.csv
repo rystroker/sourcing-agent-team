@@ -1,6 +1,2 @@
 order,id,builder,project,metro,window,loan,suggest,why
-1,pi:1674735,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),Charlotte,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
-2,pi:1674966,Plattner Custom Builders,Giordano,,,CLEAR,,completes the contact (no email on file) and checks the phone on file
-3,cl:S-48157-00134|Sullivan Brothers Family of Companies,Sullivan Brothers Family of Companies,Fulshear Lakes Hillside,Houston,,CLEAR,,completes the contact (no phone on file) and checks the email on file
-4,pl:S-37101-10213|Gammon Communities,Gammon Communities,The Reserves  At Old  Sanders,Raleigh,,LOAN INTEL,,"no contact on record; every gate passes (LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged))"
-5,pl:S-37101-10223|Fleming Homes,Fleming Homes,Whisper Hill,Raleigh,,CLEAR,,completes the contact (no email on file) and checks the phone on file
+1,pi:1674966,Plattner Custom Builders,Giordano,,,CLEAR,,completes the contact (no email on file) and checks the phone on file

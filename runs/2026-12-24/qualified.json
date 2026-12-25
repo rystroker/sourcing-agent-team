@@ -114,11 +114,6 @@
     },
     {
      "result": "fail",
-     "why": "filed over 24 months ago (2024-05-03)",
-     "n": 2
-    },
-    {
-     "result": "fail",
      "why": "filed over 24 months ago (2023-10-21)",
      "n": 2
     },
@@ -200,6 +195,11 @@
     {
      "result": "fail",
      "why": "filed over 24 months ago (2024-02-02)",
+     "n": 2
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-05-03)",
      "n": 2
     },
     {
@@ -4569,8 +4569,8 @@
      "why": "no exact parcel: no address on record (see source link)"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -24426,45 +24426,6 @@
    }
   },
   {
-   "id": "S-37101-05138|Chesapeake Homes",
-   "builder": "Chesapeake Homes",
-   "builder_id": "Becd7ccb8",
-   "project": "Highgate Ph 5",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "12",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2024-05-03)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2024-05-03)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 88 homes on record"
-    },
-    "project": {
-     "result": "pass",
-     "why": "12 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
-    }
-   }
-  },
-  {
    "id": "S-48157-00235|Clarity Homes",
    "builder": "Clarity Homes",
    "builder_id": "B0ce91043",
@@ -33825,45 +33786,6 @@
    }
   },
   {
-   "id": "S-37101-05554|Chesapeake Homes",
-   "builder": "Chesapeake Homes",
-   "builder_id": "Becd7ccb8",
-   "project": "North Ridge Phase 2",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": "2",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2024-05-03)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2024-05-03)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 88 homes on record"
-    },
-    "project": {
-     "result": "fail",
-     "why": "2 lots, under 5"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
-    }
-   }
-  },
-  {
    "id": "S-37101-10170|NEW HOME INC LLC",
    "builder": "NEW HOME INC LLC",
    "builder_id": "B74410a88",
@@ -36516,6 +36438,45 @@
    }
   },
   {
+   "id": "S-37101-05138|Chesapeake Homes",
+   "builder": "Chesapeake Homes",
+   "builder_id": "Becd7ccb8",
+   "project": "Highgate Ph 5",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "12",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2024-05-03)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-05-03)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 88 homes on record"
+    },
+    "project": {
+     "result": "pass",
+     "why": "12 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "unknown",
+     "why": "no contact on record"
+    }
+   }
+  },
+  {
    "id": "S-37101-05167|RiverWILD",
    "builder": "RiverWILD",
    "builder_id": "Bceeccc27",
@@ -37877,6 +37838,45 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-37101-05554|Chesapeake Homes",
+   "builder": "Chesapeake Homes",
+   "builder_id": "Becd7ccb8",
+   "project": "North Ridge Phase 2",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": "2",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2024-05-03)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-05-03)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 88 homes on record"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },

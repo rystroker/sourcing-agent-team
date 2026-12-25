@@ -1,5 +1,20 @@
 [
 {
+"builder": "Clarity Homes",
+"pool_key": "S-48157-00235|Clarity Homes",
+"kept": ""
+},
+{
+"builder": "Sullivan Brothers Family of Companies",
+"pool_key": "S-48157-00134|Sullivan Brothers Family of Companies",
+"kept": ""
+},
+{
+"builder": "Patrick Malloy Communities",
+"pool_key": "S-13117-00181|Patrick Malloy Communities",
+"kept": ""
+},
+{
 "builder": "Chapter Investments HTX V",
 "pool_key": "NL-AE53B53C|Chapter Investments HTX V LLC (plat owner)",
 "kept": ""
@@ -10,13 +25,38 @@
 "kept": ""
 },
 {
+"builder": "Kerley Family Homes",
+"pool_key": "S-13097-00031|Kerley Family Homes",
+"kept": ""
+},
+{
 "builder": "Rea Farms Construction",
 "pool_key": "NL-29744DDF|Rea Farms Construction",
 "kept": ""
 },
 {
+"builder": "TGC Custom Homes",
+"pool_key": "S-48121-02635|TGC Custom Homes",
+"kept": ""
+},
+{
 "builder": "MTY Builders",
 "pool_key": "NL-32216ABF|MTY Builders",
+"kept": ""
+},
+{
+"builder": "ZOOM HOMES LLC",
+"pool_key": "S-48201-01232|ZOOM HOMES LLC",
+"kept": ""
+},
+{
+"builder": "William Ryan Homes Texas, Inc.",
+"pool_key": "S-48085-04339|William Ryan Homes Texas, Inc.",
+"kept": ""
+},
+{
+"builder": "Shaddock Homes",
+"pool_key": "S-48085-04352|Shaddock Homes",
 "kept": ""
 },
 {
@@ -30,6 +70,36 @@
 "kept": ""
 },
 {
+"builder": "Grand Homes",
+"pool_key": "S-48085-04353|Grand Homes",
+"kept": ""
+},
+{
+"builder": "MARONDA HOMES",
+"pool_key": "S-12057-00890|MARONDA HOMES",
+"kept": ""
+},
+{
+"builder": "Sumeer Homes",
+"pool_key": "S-48085-04308|Sumeer Homes",
+"kept": ""
+},
+{
+"builder": "DOMAIN HOMES INC",
+"pool_key": "S-12057-01017|DOMAIN HOMES INC",
+"kept": ""
+},
+{
+"builder": "CARDEL FL HOMES LLC",
+"pool_key": "S-12057-00897|CARDEL FL HOMES LLC",
+"kept": ""
+},
+{
+"builder": "GARMAN HOMES",
+"pool_key": "NL-56A4BD71|GARMAN HOMES LLC",
+"kept": ""
+},
+{
 "builder": "BP Acquisition Co",
 "pool_key": "NL-B07FCDA0|BP Acquisition Co LLC (Devin Solow)",
 "kept": ""
@@ -37,6 +107,11 @@
 {
 "builder": "LKI Realty",
 "pool_key": "NL-E914BCFD|LKI Realty (Troy Knight)",
+"kept": ""
+},
+{
+"builder": "Chesapeake Homes",
+"pool_key": "NL-DB9D4346|Chesapeake Homes (Raleigh)",
 "kept": ""
 },
 {

@@ -231,7 +231,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -939,7 +939,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -1233,8 +1233,8 @@
 "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -4393,7 +4393,7 @@
 "stage": "Needs contact",
 "pattern": "no contact found",
 "owner": "Claude",
-"next": "contact lookup on the next Release run (or the morning run)",
+"next": "contact lookup or analysis",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4416,26 +4416,16 @@
 "why": "no exact parcel: no address on record (see source link)"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
 "value": "yes",
 "source": "hubspot domain"
 },
-"unlock": 1,
-"unlock_row": {
-"order": 1,
-"id": "pi:1674735",
-"builder": "Keystone Custom Homes (Evans Coghill Homes)",
-"project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Approve",
@@ -4960,7 +4950,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -6608,7 +6598,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {

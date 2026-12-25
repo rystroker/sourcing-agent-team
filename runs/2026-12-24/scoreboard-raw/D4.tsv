@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1158225588, COMPANY.name, COMPANY.lifecyclestage, COMPANY.hs_v2_date_entered_salesqualifiedlead FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225588 >= '2026-12-01' [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
-# footer: Showing 11 of 11 total results. [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
+# footer: Showing 11 of 11 total results. [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script] [2026-12-24 data refresh ~22:30 ET re-run live]
 Deal Name	Deal Stage	Company name	Deal	Deal owner	Lifecycle Stage	New Submission entered	Company entered Engaged
 NovaCasa_BellaBrooke_RDU	HOLD (1387982883)	Center Street Lending	68837055927	Ben Conte (404745642)	6 - Customer (customer)	2026-12-01	Unassigned
 NovaCasa_BellaBrooke_RDU	HOLD (1387982883)	i Fund Cities	68837055927	Ben Conte (404745642)	6 - Customer (customer)	2026-12-01	Unassigned

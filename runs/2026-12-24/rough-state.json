@@ -38,7 +38,7 @@
   "mike: South Creek Construction is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: TruForge Homes is past day 10 with 4 of 6 live Loop steps (still in its slot)",
-  "refill suggests, the Pool decides: mike 4; ben 2 suggested on the Allocation Pool, waiting for Ryan's release"
+  "refill suggests, the Pool decides: mike 8; ben 6 suggested on the Allocation Pool, waiting for Ryan's release"
  ],
  "inputs_sha256": {
   "builder-history.csv": "a8bb1f82df006ad235b1b29cc298e334fa64dd00fc11b1df07523c5c599ed3b7",
@@ -5661,14 +5661,54 @@
    ],
    "suggested": [
     {
+     "builder": "Kerley Family Homes",
+     "company_id": "36283905572",
+     "key": "S-13097-00031|Kerley Family Homes",
+     "lots": "40",
+     "pick": "Ben",
+     "project": "Walters Creek",
+     "rank": 1,
+     "why": "plat recorded 2026-10-27 (58 days ago), 40 lots"
+    },
+    {
+     "builder": "Grand Homes",
+     "company_id": "45216075059",
+     "key": "S-48085-04353|Grand Homes",
+     "lots": "17",
+     "pick": "Ben",
+     "project": "Ridgeline Addition (Gcn)",
+     "rank": 2,
+     "why": "plat recorded 2026-07-24 (153 days ago), 17 lots, no construction loan on record"
+    },
+    {
      "builder": "MTY Builders",
      "company_id": "19797255012",
      "key": "NL-32216ABF|MTY Builders",
      "lots": "44",
      "pick": "Ben",
      "project": "Aurora Fields",
-     "rank": 1,
+     "rank": 3,
      "why": "plat recorded 2026-11-12 (42 days ago), 44 lots"
+    },
+    {
+     "builder": "ZOOM HOMES LLC",
+     "company_id": "35902387518",
+     "key": "S-48201-01232|ZOOM HOMES LLC",
+     "lots": "17",
+     "pick": "Ben",
+     "project": "Tuskegee Estates",
+     "rank": 4,
+     "why": "plat recorded 2025-01-27 (696 days ago), 17 lots, no construction loan on record"
+    },
+    {
+     "builder": "CARDEL FL HOMES LLC",
+     "company_id": "29725107572",
+     "key": "S-12057-00897|CARDEL FL HOMES LLC",
+     "lots": "20",
+     "pick": "Ben",
+     "project": "Southwind",
+     "rank": 5,
+     "why": "plat recorded 2026-02-12 (315 days ago), 20 lots, no construction loan on record"
     },
     {
      "builder": "LKI Realty",
@@ -5677,7 +5717,7 @@
      "lots": "56",
      "pick": "Ben",
      "project": "7235 THERMAL FDP",
-     "rank": 2,
+     "rank": 6,
      "why": "plan filed 2026-07-15 (162 days ago), 56 lots"
     }
    ]
@@ -10496,14 +10536,54 @@
      "why": "plat recorded 2026-09-17 (98 days ago), 16 lots"
     },
     {
+     "builder": "TGC Custom Homes",
+     "company_id": "31650919268",
+     "key": "S-48121-02635|TGC Custom Homes",
+     "lots": "11",
+     "pick": "Mike",
+     "project": "Clear Creek Meadows",
+     "rank": 3,
+     "why": "plat recorded 2026-10-15 (70 days ago), 11 lots"
+    },
+    {
+     "builder": "Shaddock Homes",
+     "company_id": "30637509730",
+     "key": "S-48085-04352|Shaddock Homes",
+     "lots": "41",
+     "pick": "Mike",
+     "project": "Aster Park Phase 2 (Cmc)",
+     "rank": 4,
+     "why": "plat recorded 2025-05-12 (591 days ago), 41 lots, no construction loan on record"
+    },
+    {
+     "builder": "MARONDA HOMES",
+     "company_id": "55836257702",
+     "key": "S-12057-00890|MARONDA HOMES",
+     "lots": "6",
+     "pick": "Mike",
+     "project": "Towns At Walden Square",
+     "rank": 5,
+     "why": "plat recorded 2026-07-07 (170 days ago), 6 lots, no construction loan on record"
+    },
+    {
      "builder": "JSII Builders",
      "company_id": "",
      "key": "NL-EF7499BF|JSII Builders",
      "lots": "6",
      "pick": "Mike",
      "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
-     "rank": 3,
+     "rank": 6,
      "why": "plan filed 2026-09-24 (91 days ago), 6 lots"
+    },
+    {
+     "builder": "DOMAIN HOMES INC",
+     "company_id": "30624970337",
+     "key": "S-12057-01017|DOMAIN HOMES INC",
+     "lots": "16",
+     "pick": "Mike",
+     "project": "Robles Ybor Village",
+     "rank": 7,
+     "why": "plat recorded 2026-04-07 (261 days ago), 16 lots"
     },
     {
      "builder": "BP Acquisition Co",
@@ -10512,7 +10592,7 @@
      "lots": "6",
      "pick": "Mike",
      "project": "2600 Duke Homestead",
-     "rank": 4,
+     "rank": 8,
      "why": "plan filed 2026-07-20 (157 days ago), 6 lots"
     }
    ]

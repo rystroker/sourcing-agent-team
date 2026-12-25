@@ -1,5 +1,5 @@
 # query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'INCOMING_EMAIL' AND hs_timestamp >= '2026-10-05' AND COMPANY.sourcing_pipeline_outreach_attempted_date IS NOT NULL GROUP BY DATE_TRUNC(hs_timestamp, 'DAY') [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
-# footer: Showing 80 of 80 total results. [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
+# footer: Showing 80 of 80 total results. [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script] [2026-12-24 data refresh ~22:30 ET re-run live]
 Activity date [hs_timestamp]	(Count) Activities [count]
 2026-10-05	1
 2026-10-06	0

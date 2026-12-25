@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "built_at": "2026-12-24T22:47:11Z",
+ "built_at": "2026-12-25T03:30:14Z",
  "alert_hours": 2,
  "loads": [
   {
@@ -11,15 +11,14 @@
    "pending": 0,
    "overdue": false,
    "lines": {
-    "In the Allocation Pool": 13,
+    "In the Allocation Pool": 34,
     "Allocated to a rep": 14,
-    "Approved, waiting on HubSpot": 25,
-    "Ready for your approval": 2,
-    "Waiting on a check": 2,
+    "Approved, waiting on HubSpot": 6,
+    "Ready for your approval": 1,
     "Waiting on data": 20,
-    "Waiting on a contact": 6,
+    "Waiting on a contact": 8,
     "Held at a gate": 1024,
-    "Outside the buy box": 7003,
+    "Outside the buy box": 7002,
     "Already worked or not a fit": 216
    },
    "reasons": [
@@ -29,7 +28,7 @@
     },
     {
      "reason": "stage not a fit",
-     "records": 2597
+     "records": 2596
     },
     {
      "reason": "homes mostly permitted",
@@ -37,7 +36,7 @@
     },
     {
      "reason": "timely: call window: not in a window",
-     "records": 135
+     "records": 134
     },
     {
      "reason": "timely: call window: infill (infill: no filing in its window)",
@@ -61,9 +60,8 @@
    "pending": 0,
    "overdue": false,
    "lines": {
-    "In the Allocation Pool": 4,
+    "In the Allocation Pool": 9,
     "Allocated to a rep": 2,
-    "Approved, waiting on HubSpot": 5,
     "Waiting on data": 2,
     "Waiting on a contact": 4,
     "Held at a gate": 19
@@ -74,11 +72,11 @@
      "records": 4
     },
     {
-     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
+     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
      "records": 2
     },
     {
-     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
+     "reason": "project: lot count not on record (Signal Explorer; returns when the filing changes)",
      "records": 2
     },
     {
@@ -86,15 +84,15 @@
      "records": 2
     },
     {
-     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "reason": "timely: plat 29 months old, nothing started",
      "records": 1
     },
     {
-     "reason": "timely: stalled on the county record",
+     "reason": "timely: plat 35 months old, nothing started",
      "records": 1
     },
     {
-     "reason": "timely: already building: 93 of 128 lots already permitted",
+     "reason": "address: no location on record (no street address or lat/long; returns when Keenan adds one)",
      "records": 1
     }
    ]
@@ -107,7 +105,8 @@
    "pending": 0,
    "overdue": false,
    "lines": {
-    "Approved, waiting on HubSpot": 5,
+    "In the Allocation Pool": 4,
+    "Approved, waiting on HubSpot": 1,
     "Waiting on data": 5,
     "Held at a gate": 23
    },

@@ -5,7 +5,7 @@
 "entity_named": {
 "held": 62,
 "flag": 0,
-"pass": 978,
+"pass": 979,
 "held_ids": [
 "pi_raleigh:11269607",
 "pi:1674739",
@@ -74,7 +74,7 @@
 "address": {
 "held": 64,
 "flag": 0,
-"pass": 976,
+"pass": 977,
 "held_ids": [
 "x725a84e15b",
 "xc0a643171e",
@@ -145,7 +145,7 @@
 "timely": {
 "held": 624,
 "flag": 21,
-"pass": 395,
+"pass": 396,
 "held_ids": [
 "x725a84e15b",
 "xc0a643171e",
@@ -549,7 +549,6 @@
 "cl:S-37101-10064|Ken Harvey Homes, L.L.C.",
 "cl:S-48201-00174|highland homes",
 "cl:S-37037-00067|J Fuller Homes",
-"cl:S-37101-05138|Chesapeake Homes",
 "cl:S-37119-00957|Dorton Street Towns LLC",
 "cl:S-37183-35052|BLUE HERON SIGNATURE HOMES LLC",
 "cl:S-37119-00810|savalex homes",
@@ -752,6 +751,7 @@
 "pl:S-37101-10064|ICG Homes, LLC",
 "pl:S-37101-05092|RiverWILD",
 "pl:S-37101-10106|Scott Lee Homes",
+"pl:S-37101-05138|Chesapeake Homes",
 "pl:S-37101-05150|Scott Lee Homes",
 "pl:S-37101-00143|CARROLL CONSTRUCTION HOMES",
 "pl:S-37101-05167|RiverWILD",
@@ -776,7 +776,7 @@
 "homebuilder": {
 "held": 246,
 "flag": 221,
-"pass": 573,
+"pass": 574,
 "held_ids": [
 "pi:10017471",
 "pi:10026528",
@@ -1029,7 +1029,7 @@
 "project": {
 "held": 248,
 "flag": 12,
-"pass": 780,
+"pass": 781,
 "held_ids": [
 "pi:10025708",
 "pi_raleigh:11269822",
@@ -1284,7 +1284,7 @@
 "not_financed": {
 "held": 582,
 "flag": 31,
-"pass": 427,
+"pass": 428,
 "held_ids": [
 "pi:1481187",
 "pi:10025650",
@@ -1662,7 +1662,6 @@
 "cl:S-37101-10064|Ken Harvey Homes, L.L.C.",
 "cl:S-48201-00174|highland homes",
 "cl:S-37037-00067|J Fuller Homes",
-"cl:S-37101-05138|Chesapeake Homes",
 "cl:S-37119-00957|Dorton Street Towns LLC",
 "cl:S-37183-35052|BLUE HERON SIGNATURE HOMES LLC",
 "cl:S-37119-00810|savalex homes",
@@ -1849,6 +1848,7 @@
 "pl:S-37101-10064|ICG Homes, LLC",
 "pl:S-37101-05092|RiverWILD",
 "pl:S-37101-10106|Scott Lee Homes",
+"pl:S-37101-05138|Chesapeake Homes",
 "pl:S-37101-05150|Scott Lee Homes",
 "pl:S-37101-00143|CARROLL CONSTRUCTION HOMES",
 "pl:S-37101-05167|RiverWILD",
@@ -1873,7 +1873,7 @@
 "theirs": {
 "held": 3,
 "flag": 246,
-"pass": 791,
+"pass": 792,
 "held_ids": [
 "pi_raleigh:10639138",
 "pi:1649947",
@@ -1882,26 +1882,26 @@
 },
 "contact_on_file": {
 "held": 0,
-"flag": 543,
-"pass": 497,
+"flag": 540,
+"pass": 501,
 "held_ids": []
 },
 "paid_lookup": {
 "held": 0,
-"flag": 10,
-"pass": 6,
+"flag": 11,
+"pass": 3,
 "held_ids": []
 },
 "approval": {
 "held": 0,
 "flag": 0,
-"pass": 52,
+"pass": 54,
 "held_ids": []
 },
 "hubspot": {
 "held": 0,
-"flag": 34,
-"pass": 18,
+"flag": 7,
+"pass": 45,
 "held_ids": []
 },
 "owner_set": {
@@ -1940,7 +1940,7 @@
 ]
 }
 },
-"built_at": "2026-12-24 17:53 ET",
+"built_at": "2026-12-24 22:34 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
@@ -3881,6 +3881,6 @@
 ]
 }
 },
-"built_at": "2026-12-24 16:57 ET"
+"built_at": "2026-12-24 17:53 ET"
 }
 }

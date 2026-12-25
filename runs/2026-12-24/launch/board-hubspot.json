@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-24T22:40:41Z",
+ "_pulled_at": "2026-12-25T03:25:13Z",
  "_date": "2026-12-24",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -2187,6 +2187,130 @@
   "contacts_with_email_only": 11,
   "note": ""
  },
+ "Chesapeake Homes (Raleigh)": {
+  "hubspot_company_id": "39090536746",
+  "hubspot_company_name": "Chesapeake Homes (Raleigh)",
+  "owner": "no owner",
+  "last_outreach": "2025-09-18",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "260968163592",
+    "name": "Carolyn Zonts",
+    "title": "Marketing Coordinator",
+    "phone": "",
+    "email": "[email:cheshomes.com:eea676219004388b]"
+   },
+   {
+    "id": "260968470935",
+    "name": "Cassie Smith",
+    "title": "Director of Sales",
+    "phone": "",
+    "email": "[email:cheshomes.com:1a99167d7bb28651]"
+   },
+   {
+    "id": "115849444108",
+    "name": "Sandy Finch",
+    "title": "New Homes Specialist",
+    "phone": "",
+    "email": "[email:cheshomes.com:6561d349ebc93451]"
+   },
+   {
+    "id": "136181272684",
+    "name": "Chesapeake Homes",
+    "title": "",
+    "phone": "[phone:5e3067b882b6068b]",
+    "email": "[email:ches-homes.com:3a4f3ca19f801470]"
+   },
+   {
+    "id": "115849444115",
+    "name": "Jamie Purcell",
+    "title": "Human Resources Manager",
+    "phone": "",
+    "email": "[email:cheshomes.com:bbaf5e88121fac6d]"
+   },
+   {
+    "id": "91875185015",
+    "name": "Kerri Woodward",
+    "title": "Vice President of Operations",
+    "phone": "[phone:8ee1512cbea84e84]",
+    "email": "[email:cheshomes.com:1f64fc457aed1610]"
+   },
+   {
+    "id": "115839606549",
+    "name": "Kenzie Smith",
+    "title": "Marketing Coordinator",
+    "phone": "",
+    "email": "[email:cheshomes.com:958c0e946ae296a2]"
+   },
+   {
+    "id": "115849444109",
+    "name": "Nicholas Herbert",
+    "title": "Warranty",
+    "phone": "",
+    "email": "[email:cheshomes.com:d4daec2374add15b]"
+   },
+   {
+    "id": "115849444110",
+    "name": "Nicholas Ellis",
+    "title": "Construction Superintendent",
+    "phone": "",
+    "email": "[email:cheshomes.com:aee1bf61b02f0075]"
+   },
+   {
+    "id": "115849444111",
+    "name": "Raleah Cisneros",
+    "title": "New Home Specialist",
+    "phone": "",
+    "email": "[email:cheshomes.com:8dad18cfa9e9334d]"
+   },
+   {
+    "id": "260954790308",
+    "name": "Ronnie Kuzman",
+    "title": "Real Estate Agent",
+    "phone": "",
+    "email": "[email:cheshomes.com:3d842c21442ce9bf]"
+   },
+   {
+    "id": "115849444113",
+    "name": "Scott Floyd",
+    "title": "Division Manager at Chesapeake Homes",
+    "phone": "",
+    "email": "[email:cheshomes.com:f1223262e3062ff6]"
+   },
+   {
+    "id": "115849444112",
+    "name": "Sherri Crawford",
+    "title": "Marketing Coordinator",
+    "phone": "",
+    "email": "[email:cheshomes.com:20c1b3729c870903]"
+   },
+   {
+    "id": "136176390151",
+    "name": "Stuart Krawitz",
+    "title": "Owner/President",
+    "phone": "[phone:4c0d3fca79dd8d15]",
+    "email": "[email:cheshomes.com:7707e64ea001d0de]"
+   },
+   {
+    "id": "91826382421",
+    "name": "Tom Duerig",
+    "title": "VP Purchasing / Estimating",
+    "phone": "[phone:2c65340769cbfb85]",
+    "email": "[email:cheshomes.com:186e972b21a79945]"
+   },
+   {
+    "id": "136194204939",
+    "name": "Wanda Higgs",
+    "title": "Owner",
+    "phone": "[phone:cc5c7dcaa6dbe7b9]",
+    "email": "[email:cheshomes.com:52b84e71ec30fda2]"
+   }
+  ],
+  "contacts_with_phone": 5,
+  "contacts_with_email_only": 11,
+  "note": ""
+ },
  "Cimarron Homes": {
   "hubspot_company_id": "22801236613",
   "hubspot_company_name": "Cimarron Homes",
@@ -3879,6 +4003,39 @@
   "contacts_with_email_only": 1,
   "note": ""
  },
+ "Dostie Homes LLC": {
+  "hubspot_company_id": "38301249960",
+  "hubspot_company_name": "Dostie Homes LLC",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-06-08",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "148507930461",
+    "name": "Christopher Dostie",
+    "title": "Homebuilder/ Developer",
+    "phone": "",
+    "email": "[email:dostiehomes.com:1d85f1d7b98cdccd]"
+   },
+   {
+    "id": "227117821569",
+    "name": "Rene Dostie",
+    "title": "Director of Land Acquistion",
+    "phone": "",
+    "email": "[email:dostiehomes.com:81cd86d91df44f88]"
+   },
+   {
+    "id": "227133772593",
+    "name": "Richard Dostie",
+    "title": "Ex Vice President",
+    "phone": "",
+    "email": "[email:dostiehomes.com:1f405e0154cec66f]"
+   }
+  ],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 3,
+  "note": ""
+ },
  "Dunhill Builders (DH Homes)": {
   "hubspot_company_id": "35140277872",
   "hubspot_company_name": "Dunhill Builders (DH Homes)",
@@ -4528,9 +4685,16 @@
     "title": "",
     "phone": "",
     "email": ""
+   },
+   {
+    "id": "271323412082",
+    "name": "Wayne Baker",
+    "title": "President and COO",
+    "phone": "[phone:b43711450025556a]",
+    "email": "[email:gmail.com:0d171496e10a060f]"
    }
   ],
-  "contacts_with_phone": 1,
+  "contacts_with_phone": 2,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -4614,6 +4778,60 @@
   ],
   "contacts_with_phone": 0,
   "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "GARMAN HOMES": {
+  "hubspot_company_id": "19100250774",
+  "hubspot_company_name": "GARMAN HOMES",
+  "owner": "no owner",
+  "last_outreach": "2026-04-16",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "54827256832",
+    "name": "Alaina Money-Garman",
+    "title": "Founder & CEO",
+    "phone": "[phone:3b2cb60495f38cb4]",
+    "email": "[email:garmanhomes.com:a3c778905bd55549]"
+   },
+   {
+    "id": "98672227647",
+    "name": "Cameron Medlin",
+    "title": "Vice President of Sales",
+    "phone": "[phone:e3fac9cb1fff7101]",
+    "email": "[email:garmanhomes.com:4b835cf6c012df08]"
+   },
+   {
+    "id": "130962797185",
+    "name": "Diane Masinick",
+    "title": "New Home Sales Ambassador",
+    "phone": "",
+    "email": "[email:garmanhomes.com:0dfb11d7d90f5f52]"
+   },
+   {
+    "id": "183102014464",
+    "name": "Jake Kaplan",
+    "title": "Chief Financial Officer",
+    "phone": "",
+    "email": "[email:garmanhomes.com:9c517c62cef0bcbd]"
+   },
+   {
+    "id": "98729935788",
+    "name": "Rebecca McAdoo",
+    "title": "Chief Executive Officer",
+    "phone": "[phone:daaf89f6cbd4d818]",
+    "email": "[email:garmanhomes.com:eb838cfb29d78d75]"
+   },
+   {
+    "id": "124212150147",
+    "name": "Stacy Brown",
+    "title": "tDivision President - Garman Homes",
+    "phone": "",
+    "email": "[email:garmanhomes.com:83c9b1ab020708e0]"
+   }
+  ],
+  "contacts_with_phone": 3,
+  "contacts_with_email_only": 3,
   "note": ""
  },
  "GARMAN HOMES LLC": {
@@ -5687,6 +5905,74 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
+ "ICI Homes": {
+  "hubspot_company_id": "30635479470",
+  "hubspot_company_name": "ICI Homes",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-12-22",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "103491938865",
+    "name": "Michael Osborn",
+    "title": "Director of Construction",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "id": "130956682272",
+    "name": "Dick Smith",
+    "title": "Vice President of Development",
+    "phone": "",
+    "email": "[email:icihomes.com:4d58d8e92e2a0047]"
+   },
+   {
+    "id": "130977022625",
+    "name": "Kim Newkirk",
+    "title": "Vice President",
+    "phone": "",
+    "email": "[email:icihomes.com:dccc73108852dea5]"
+   },
+   {
+    "id": "271323412077",
+    "name": "Morteza Hosseini",
+    "title": "Chairman and CEO",
+    "phone": "[phone:6be2e4ea558cf20f]",
+    "email": "[email:icihomes.com:a92ba400965bfda5]"
+   },
+   {
+    "id": "103477850755",
+    "name": "Mark Lucas",
+    "title": "Director of Architecture & Product Development",
+    "phone": "",
+    "email": "[email:icihomes.com:4b986f47431c981b]"
+   },
+   {
+    "id": "260954850837",
+    "name": "Michael Sullivan",
+    "title": "Director of Construction",
+    "phone": "",
+    "email": "[email:icihomes.com:5f472673b1ff7a1c]"
+   },
+   {
+    "id": "103464102223",
+    "name": "Nina Lockett",
+    "title": "Corporate Director of Customer Care & Amenity Development",
+    "phone": "",
+    "email": "[email:icihomes.com:916d18fbafd5dabc]"
+   },
+   {
+    "id": "220284235133",
+    "name": "Tom McCall",
+    "title": "COO",
+    "phone": "[phone:edc8d933a406c61a]",
+    "email": "[email:icihomes.com:633f635f8394b945]"
+   }
+  ],
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 5,
+  "note": ""
+ },
  "INDUS OAK HOMES LLC": {
   "hubspot_company_id": "37656362813",
   "hubspot_company_name": "INDUS OAK HOMES LLC",
@@ -6677,6 +6963,46 @@
   "contacts": [],
   "contacts_with_phone": 0,
   "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "Keystone Custom Homes (Evans Coghill Homes)": {
+  "hubspot_company_id": "36527865891",
+  "hubspot_company_name": "Keystone Custom Homes (Evans Coghill Homes)",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-06-24",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "48767613953",
+    "name": "Alan Banks",
+    "title": "Chief Executive Officer - Carolinas",
+    "phone": "[phone:9a72c3c609116432]",
+    "email": "[email:keystonecustomhome.com:000ebea35908e42f]"
+   },
+   {
+    "id": "71197747784",
+    "name": "Brett Barber",
+    "title": "Construction Manager",
+    "phone": "[phone:0bc41cdbf38fba18]",
+    "email": "[email:keystonecustomhome.com:96778209a78038fd]"
+   },
+   {
+    "id": "230898242113",
+    "name": "Keith Newberry",
+    "title": "President",
+    "phone": "",
+    "email": "[email:keystonecustomhome.com:8d883c74894839c6]"
+   },
+   {
+    "id": "99284777531",
+    "name": "Scott Bower",
+    "title": "",
+    "phone": "",
+    "email": "[email:keystonecustomhome.com:2e64632459f4a2ee]"
+   }
+  ],
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 2,
   "note": ""
  },
  "Kickerillo Companies": {
@@ -9609,6 +9935,81 @@
   "contacts": [],
   "contacts_with_phone": 0,
   "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "Providence Construction Co": {
+  "hubspot_company_id": "31402953217",
+  "hubspot_company_name": "Providence Construction Co",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-08-19",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "id": "109130746280",
+    "name": "William Cellar",
+    "title": "Sales Manager",
+    "phone": "",
+    "email": "[email:providencehomesinc.com:df4569d8baf701e1]"
+   },
+   {
+    "id": "180899657019",
+    "name": "Charlie Cellar",
+    "title": "Land Acquisition Manager",
+    "phone": "",
+    "email": "[email:providencehomesinc.com:a68c245c657109f4]"
+   },
+   {
+    "id": "109144908398",
+    "name": "Charles Roberts",
+    "title": "Vice President of Operations",
+    "phone": "",
+    "email": "[email:providencehomesinc.com:47b9ea14431c5c05]"
+   },
+   {
+    "id": "109145181076",
+    "name": "David Kirk",
+    "title": "Vice President - Land Acquisition & Land Development",
+    "phone": "",
+    "email": "[email:providencehomesinc.com:402328bd46ae7782]"
+   },
+   {
+    "id": "109144131703",
+    "name": "Jill Magri",
+    "title": "Design Manager",
+    "phone": "[phone:3f2ebccb6789fd22]",
+    "email": "[email:providencehomesinc.com:39087d79754582be]"
+   },
+   {
+    "id": "112375171115",
+    "name": "Mark Schirmer",
+    "title": "Realtor- Sales Associate Providence Realty",
+    "phone": "[phone:5e36ac10738ddac6]",
+    "email": "[email:providencehomesinc.com:36bd4c24144771ea]"
+   },
+   {
+    "id": "109131909268",
+    "name": "Peyton Davidson",
+    "title": "Marketing Manager",
+    "phone": "",
+    "email": "[email:providencehomesinc.com:cde1f6b5b4c3c0c1]"
+   },
+   {
+    "id": "112381928782",
+    "name": "Robert Goettlicher",
+    "title": "Director of Sales",
+    "phone": "[phone:17c2439aafc09954]",
+    "email": "[email:providencehomesinc.com:9d51a61a9b99b8f0]"
+   },
+   {
+    "id": "109144458148",
+    "name": "Sean Junker",
+    "title": "President",
+    "phone": "",
+    "email": "[email:providencehomesinc.com:4469520f097c085e]"
+   }
+  ],
+  "contacts_with_phone": 3,
+  "contacts_with_email_only": 6,
   "note": ""
  },
  "R & A Custom Builders": {

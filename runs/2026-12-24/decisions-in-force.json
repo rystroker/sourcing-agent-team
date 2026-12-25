@@ -581,6 +581,10 @@
   {
    "id": "D-117",
    "line": "A lead that passes every gate is approved by rule (data/registry/auto-approvals.csv, once, for good) and released to the Allocation Pool by the Data refresh (scripts/auto_release.py); Ryan allocates from the Pool. All staged Job 1 switches are on at once. Stays manual: allocation, Reject, and the under-0.85 HubSpot company pick (sales manager, D-108). Also supersedes the Approve click in D-048 and D-107, and changes parts of D-035, D-038, D-055, D-109, D-111, D-116. (D-117)"
+  },
+  {
+   "id": "D-118",
+   "line": "One pipeline, one run: a single run takes every lead from upload to the Allocation Pool in one session. No run waits for another run (a Data refresh builds the day's base itself with scripts/day_start.py when the morning run has not pushed); the Auto-Pool release runs inside the Data refresh (release.md, same session), not as a fired hand-off; a failed step stops the publish, never the leads (data and runs/<today> still push); the morning run pushes its data before its publish gate; one engine decides each lead's state (gates.py: a hand-approved lead is never sent back to wait on a flag for its contact lookup, and a lead the release stopped for a missing email or contact shows that fact, not 'not read back yet'). Routines to fold from 6 to 2 in later chunks (D-118)"
   }
  ]
 }

@@ -1,34 +1,10 @@
 {
- "at": "2026-12-24T22:46:42Z",
- "by": "Data refresh processing",
- "score": 2,
- "score_line": "checks not run = 2 (target 0)",
- "before": 3,
- "worked": [
-  {
-   "id": "",
-   "builder": "Arthur Rutenberg Homes franchise",
-   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-   "check": "loan re-check"
-  }
- ],
- "still_not_run": [
-  {
-   "id": "pi:1674735",
-   "builder": "Keystone Custom Homes (Evans Coghill Homes)",
-   "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-   "check": "HubSpot read-back",
-   "why": "live HubSpot read (read only) today: company 36527865891 exists, no Lead; the loader reads contacts only from the board pull, so the lead shows Needs contact and no HubSpot result reaches gates.py (filed BP-2026-12-23-hubspot-readback)",
-   "waits_on": "main trunk (loader fix), then Ryan's release creates the Lead"
-  },
-  {
-   "id": "pi:1674966",
-   "builder": "Plattner Custom Builders",
-   "project": "Giordano",
-   "check": "HubSpot read-back",
-   "why": "live HubSpot name search (read only) today: no company; phone only, no deliverable email; the loader carries no HubSpot result for Needs email rows",
-   "waits_on": "a deliverable email (Keenan or contact lookup), then Ryan's release creates company, contact and Lead; main trunk for the loader gap"
-  }
- ],
- "todo_key": "efcaf249e01b6b32"
+ "at": "2026-12-25T03:29:50Z",
+ "by": "Data refresh",
+ "score": 0,
+ "score_line": "checks not run = 0 (target 0)",
+ "before": 0,
+ "worked": [],
+ "still_not_run": [],
+ "todo_key": "e3b0c44298fc1c14"
 }

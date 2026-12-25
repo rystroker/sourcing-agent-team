@@ -1,6 +1,6 @@
 {
 "date": "2026-12-24",
-"built_at": "2026-12-25T02:53:41Z",
+"built_at": "2026-12-25T03:29:46Z",
 "rules_hash": "b4eb50e7edbf",
 "mode": "live",
 "leads": 1041,
@@ -10,17 +10,16 @@
 "held: homebuilder": 105,
 "held: entity_named": 62,
 "held: address": 51,
-"Pool": 37,
+"Pool": 44,
 "held: allocated": 16,
 "waiting on theirs": 13,
-"Needs HubSpot": 12,
-"Needs contact": 11,
+"Needs contact": 12,
+"Needs HubSpot": 7,
 "waiting on homebuilder": 5,
 "waiting on timely, homebuilder": 4,
 "waiting on project, theirs": 2,
-"paid lookup": 2,
 "waiting on homebuilder, not_financed": 2,
-"your approval": 2,
+"paid lookup": 1,
 "waiting on timely": 1
 },
 "by_gate": {
@@ -58,24 +57,24 @@
 "held": 3
 },
 "contact_on_file": {
-"flag": 543,
-"pass": 498
+"flag": 540,
+"pass": 501
 },
 "paid_lookup": {
-"n/a": 1022,
+"n/a": 1026,
 "flag": 11,
-"wait": 2,
-"pass": 6
+"wait": 1,
+"pass": 3
 },
 "approval": {
 "n/a": 971,
-"pass": 52,
-"wait": 18
+"pass": 54,
+"wait": 16
 },
 "hubspot": {
-"n/a": 991,
-"pass": 38,
-"flag": 12
+"n/a": 989,
+"pass": 45,
+"flag": 7
 },
 "owner_set": {
 "n/a": 1041
@@ -335,7 +334,7 @@
 "company_id": null,
 "evidence": {
 "theirs": "parcel owner SHARONDA LACY not tied to the builder",
-"contact_on_file": "every email flagged",
+"contact_on_file": "none on file (HubSpot checked first)",
 "paid_lookup": "lookup done: bad_email"
 },
 "gates": {
@@ -369,7 +368,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "every email flagged"
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "flag",
@@ -1239,7 +1238,7 @@
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045",
-"contact_on_file": "every email flagged"
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
@@ -1272,7 +1271,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "every email flagged"
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -1650,7 +1649,7 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "a phone on file"
+"why": "found by the paid lookup (Elementix)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -5687,8 +5686,8 @@
 "id": "pi:1674735",
 "builder": "Keystone Custom Homes (Evans Coghill Homes)",
 "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup. approval+ hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-09-02",
@@ -5698,8 +5697,7 @@
 },
 "company_id": "36527865891",
 "evidence": {
-"theirs": "map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder",
-"contact_on_file": "none on file (HubSpot checked first)"
+"theirs": "map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder"
 },
 "gates": {
 "entity_named": {
@@ -5731,12 +5729,12 @@
 "why": "map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
@@ -5744,7 +5742,7 @@
 },
 "hubspot": {
 "result": "n/a",
-"why": "after the contact lookup"
+"why": "no phone or email found: a contact is needed first (Keenan or the county record)"
 },
 "owner_set": {
 "result": "n/a",
@@ -6378,7 +6376,7 @@
 "company_id": null,
 "evidence": {
 "theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
-"contact_on_file": "every email flagged",
+"contact_on_file": "none on file (HubSpot checked first)",
 "paid_lookup": "lookup done: bad_email"
 },
 "gates": {
@@ -6412,7 +6410,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "every email flagged"
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "flag",
@@ -8490,7 +8488,7 @@
 "company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"contact_on_file": "every email flagged"
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
@@ -8523,7 +8521,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "every email flagged"
+"why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -44941,8 +44939,8 @@
 "id": "pl:land:aero-country-east-addition-phases-4-5-mckinney|HAT GROUP LLC",
 "builder": "HAT GROUP LLC",
 "project": "AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Dallas",
@@ -44960,9 +44958,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-30 + 120 days (typical first permit) = 2027-01-28. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -45005,8 +45001,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -47854,8 +47850,8 @@
 "id": "pl:land:stewart-estates-ph-2|Moody Built Homes",
 "builder": "Moody Built Homes",
 "project": "Stewart Estates Ph 2",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Atlanta",
@@ -47873,9 +47869,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-04-03 + 120 days (typical first permit) = 2026-08-01. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -47918,8 +47912,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -49050,8 +49044,8 @@
 "id": "pl:land:everrange-parcels-26b-18|Dostie Homes LLC",
 "builder": "Dostie Homes LLC",
 "project": "EverRange (Parcels 26B/18)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -49069,9 +49063,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: contact, Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -49103,19 +49095,19 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "pass",
-"why": "lookup done: found"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: contact, Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -49286,8 +49278,8 @@
 "id": "pl:land:everrange-parcels-26b-18|Providence Construction Co",
 "builder": "Providence Construction Co",
 "project": "EverRange (Parcels 26B/18)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -49305,9 +49297,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: contact, Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -49339,19 +49329,19 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "pass",
-"why": "lookup done: found"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: contact, Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -49683,7 +49673,7 @@
 "builder": "ICI Homes",
 "project": "Seven Pines",
 "step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -49697,8 +49687,7 @@
 "timing": null,
 "evidence": {
 "timely": "already building (not prioritized)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
-"contact_on_file": "none on file (HubSpot checked first)"
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
 "entity_named": {
@@ -49730,8 +49719,8 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -51105,8 +51094,8 @@
 "id": "pl:land:everrange-parcels-26b-18|ICI Homes",
 "builder": "ICI Homes",
 "project": "EverRange (Parcels 26B/18)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup+ approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -51124,9 +51113,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: contact, Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -51158,19 +51145,19 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "pass",
-"why": "lookup done: found"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: contact, Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -51187,7 +51174,7 @@
 "builder": "ICI Homes",
 "project": "SilverLeaf",
 "step": "held: project",
-"sig": "entity_named+ address+ timely? homebuilder+ projectx not_financedx theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "entity_named+ address+ timely? homebuilder+ projectx not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Jacksonville",
@@ -51202,8 +51189,7 @@
 "evidence": {
 "timely": "not in today's prioritizer output",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
-"contact_on_file": "none on file (HubSpot checked first)"
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
 },
 "gates": {
 "entity_named": {
@@ -51235,8 +51221,8 @@
 "why": "builder named on the county record (Keenan's sheet)"
 },
 "contact_on_file": {
-"result": "flag",
-"why": "none on file (HubSpot checked first)"
+"result": "pass",
+"why": "a HubSpot contact"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -51264,8 +51250,8 @@
 "id": "pl:land:ponder-ponder-lake-pkwy-1352-1412-section|GARMAN HOMES LLC",
 "builder": "GARMAN HOMES LLC",
 "project": "Ponder (Ponder Lake Pkwy 1352-1412 section)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "",
 "metro": "Raleigh",
@@ -51283,9 +51269,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-11-24 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -51328,8 +51312,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -80097,15 +80081,15 @@
 "id": "pl:S-37101-10223|Fleming Homes",
 "builder": "Fleming Homes",
 "project": "Whisper Hill",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-37101-10223",
 "metro": "Raleigh",
 "lots": 9,
 "rank": "",
 "company_id": "17254275469",
-"approved_at": "",
+"approved_at": "2026-12-24",
 "county": "Johnston",
 "type": "Project (subdivided)",
 "prioritizer": "candidate",
@@ -80116,7 +80100,9 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-01-28 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {},
+"evidence": {
+"hubspot": "Needs HubSpot: Lead"
+},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -80155,12 +80141,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -80426,15 +80412,15 @@
 "id": "pl:NL-DB9D4346|Chesapeake Homes",
 "builder": "Chesapeake Homes",
 "project": "Renaissance Park",
-"step": "your approval",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "NL-DB9D4346",
 "metro": "Raleigh",
 "lots": 14,
 "rank": "",
 "company_id": "42404684624",
-"approved_at": "",
+"approved_at": "2026-12-24",
 "county": "Wake",
 "type": "Project (plan filed)",
 "prioritizer": "candidate",
@@ -80484,12 +80470,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",

@@ -1,17 +1,17 @@
 {
  "date": "2026-12-24",
- "built_at": "2026-12-24T22:47:29Z",
+ "built_at": "2026-12-25T03:30:32Z",
  "built_on_et": "2026-12-24",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-24T22:40:41Z",
+   "at": "2026-12-25T03:25:13Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 5:40 PM ET",
+   "headline": "Last refresh 10:25 PM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 5:40 PM ET",
-    "Scoreboard: pulled 5:43 PM ET",
-    "My Projects: pulled 5:40 PM ET",
+    "Allocation and Call Sheets: pulled 10:25 PM ET",
+    "Scoreboard: pulled 10:27 PM ET",
+    "My Projects: pulled 10:25 PM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -31,10 +31,10 @@
   },
   "sheet": {
    "status": "ok",
-   "headline": "Since yesterday: 0 new projects, 0 projects newly dated, 0 new leads",
+   "headline": "Since yesterday: 2 new projects, 0 projects newly dated, 0 new leads",
    "detail": [
     "Pulled today (2026-12-24).",
-    "Since the last pull (2026-12-23): 0 new projects, 0 projects newly dated, 0 new leads.",
+    "Since the last pull (2026-12-23): 2 new projects, 0 projects newly dated, 0 new leads.",
     "Keenan last edited the sheet Dec 18, 2:14 PM ET."
    ],
    "last_edit": "2026-12-18T19:14:19Z",
@@ -97,7 +97,7 @@
    "status": "ok",
    "n_due": 0,
    "n_blocking": 0,
-   "headline": "39 of 39 Priority projects checked",
+   "headline": "54 of 54 Priority projects checked",
    "detail": [
     "Checks dated Dec 21 to Dec 24."
    ],

@@ -1,11 +1,11 @@
 {
  "date": "2026-12-24",
- "computed_at": "2026-12-24T22:46:49Z",
- "checks_not_run": 2,
- "passed_every_gate": 59,
- "in_pool": 17,
- "pool_share": 0.288,
- "approved_past_24h_no_reason": 12,
+ "computed_at": "2026-12-25T03:29:57Z",
+ "checks_not_run": 0,
+ "passed_every_gate": 63,
+ "in_pool": 44,
+ "pool_share": 0.698,
+ "approved_past_24h_no_reason": 5,
  "hand_fixes": 2,
  "hand_fix_commits": [
   {
@@ -26,13 +26,12 @@
  "never_gated": 0,
  "gate_rows_by_state": {
   "gated:held": 934,
-  "needs_hubspot": 32,
-  "pool": 17,
+  "pool": 44,
+  "needs_hubspot": 7,
   "allocated": 16,
   "gated:waiting": 27,
-  "needs_contact": 10,
-  "ready": 2,
-  "gated:not_run": 2
+  "needs_contact": 12,
+  "ready": 1
  },
  "switches": {
   "job1_scores": true,
@@ -49,5 +48,5 @@
   "hold_weekdays": 5,
   "by": "2027-01-15"
  },
- "line": "JOB 1 2026-12-24: checks not run 2 (target 0) \u00b7 in the Pool 17 of 59 passed (29%; target 100%) \u00b7 hand fixes 2 (target 0) \u00b7 approved past 24 h 12"
+ "line": "JOB 1 2026-12-24: checks not run 0 (target 0) \u00b7 in the Pool 44 of 63 passed (70%; target 100%) \u00b7 hand fixes 2 (target 0) \u00b7 approved past 24 h 5"
 }

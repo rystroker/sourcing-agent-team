@@ -11262,3 +11262,115 @@ recorded_at,date,lead_id,field,old,new,by,cause,writer,rules
 2026-12-24T22:46:58Z,2026-12-24,L-001137,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
 2026-12-24T22:46:58Z,2026-12-24,L-001138,furthest_gate,Rep before,Rep (Ben),master_leads.py,source changed,Gate run,b4eb50e7edbf
 2026-12-24T22:46:58Z,2026-12-24,L-001138,status,With a rep before (Ben),With Ben now,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000916,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000916,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000916,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001016,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001016,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001016,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000919,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000919,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000919,flags,homebuilder: FLAG no website found: confirm they build homes · research reads it as a homebui | hubspot: Needs HubSpot: Lead,homebuilder: FLAG no website found: confirm they build homes · research reads it as a homebui,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000023,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000023,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000023,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000190,furthest_gate,HubSpot · needed,Contact on file · needed,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000190,status,Needs HubSpot,Needs contact,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000190,flags,theirs: map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder | contact_on_file: none on file (HubSpot checked first) | hubspot: Needs HubSpot: not read back yet,theirs: map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000190,contact_quality,none on file,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000232,furthest_gate,HubSpot · needed,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000232,status,Needs HubSpot,Waiting on data,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000232,flags,theirs: parcel owner JOSEPH GIORDANO not tied to the builder | hubspot: Needs HubSpot: not read back yet,theirs: parcel owner JOSEPH GIORDANO not tied to the builder,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000937,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000937,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000937,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001065,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001065,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001065,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000941,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000941,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000941,flags,homebuilder: FLAG no website found: confirm they build homes · research reads it as a develop | hubspot: Needs HubSpot: Lead,homebuilder: FLAG no website found: confirm they build homes · research reads it as a develop,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001066,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001066,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001066,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001067,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001067,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001067,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000955,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000955,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000955,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000957,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000957,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000957,flags,not_financed: loan screen: unsure | hubspot: Needs HubSpot: Lead,not_financed: loan screen: unsure,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000962,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000962,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000962,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001068,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001068,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001068,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000310,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000310,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000310,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000484,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000484,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000484,flags,homebuilder: web not checked yet: checked: no website of its own confirmed | hubspot: Needs HubSpot: Lead,homebuilder: web not checked yet: checked: no website of its own confirmed,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000502,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000502,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000502,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000998,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000998,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000998,hubspot_company_id,,38301249960,master_leads.py,source changed,HubSpot,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000998,flags,"hubspot: Needs HubSpot: company, contact, Lead",,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000998,contact_quality,paid lookup found one,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001000,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001000,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001000,hubspot_company_id,,30635479470,master_leads.py,source changed,HubSpot,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001000,flags,"hubspot: Needs HubSpot: company, contact, Lead",,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001000,contact_quality,paid lookup found one,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001001,hubspot_company_id,,30635479470,master_leads.py,source changed,HubSpot,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001001,flags,contact_on_file: none on file (HubSpot checked first),,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001001,contact_quality,none on file,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001002,hubspot_company_id,,30635479470,master_leads.py,source changed,HubSpot,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001002,flags,timely: not in today's prioritizer output | contact_on_file: none on file (HubSpot checked first),timely: not in today's prioritizer output,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001002,contact_quality,none on file,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001008,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001008,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001008,hubspot_company_id,,31402953217,master_leads.py,source changed,HubSpot,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001008,flags,"hubspot: Needs HubSpot: company, contact, Lead",,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001008,contact_quality,paid lookup found one,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001163,(lead added),,Chesapeake Homes | Highgate Ph 5,master_leads.py,source changed,master_leads.py,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000557,source,Radar,Projects & land + Radar + Call List,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000557,source_id,pi_raleigh:483194,pl:NL-DB9D4346|Chesapeake Homes; pi_raleigh:483194,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000557,builder,Chesapeake Homes (Raleigh),Chesapeake Homes,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000557,stage_on_source,Plan filed: land development loan coming,Project (plan filed),master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000557,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000557,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000557,flags,"theirs: no exact parcel: 717 MOONBEAM DR, Wake County, NC | hubspot: Needs HubSpot: lead",,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001090,furthest_gate,,HubSpot · needed,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001090,status,Waiting on data,Needs HubSpot,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001090,flags,,hubspot: Needs HubSpot: Lead,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001091,furthest_gate,,Contact on file · needed,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001091,status,Waiting on data,Needs contact,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001091,flags,homebuilder: FLAG no website found: confirm they build homes · research reads it as a homebui | contact_on_file: none on file (HubSpot checked first),homebuilder: FLAG no website found: confirm they build homes · research reads it as a homebui | contact_on_file: none on file (HubSpot checked first) | paid_lookup: lookup done: bad_email,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000583,source,Radar,Radar + Call List,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000583,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000583,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000583,flags,hubspot: Needs HubSpot: lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000583,loan_record_id,LC-8f0b78d233,LC-7f929f303d,master_leads.py,source changed,Loan check,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001015,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001015,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001015,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000621,hubspot_company_id,56006155853,60776787811,master_leads.py,source changed,HubSpot,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001095,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001095,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-001095,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000972,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000972,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000972,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000973,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000973,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000973,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000974,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000974,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000974,flags,hubspot: Needs HubSpot: Lead,,master_leads.py,source changed,Gate run,b4eb50e7edbf
+2026-12-25T03:30:07Z,2026-12-24,L-000556,(lead removed),Chesapeake Homes | Highgate Ph 5,,master_leads.py,source changed,master_leads.py,b4eb50e7edbf

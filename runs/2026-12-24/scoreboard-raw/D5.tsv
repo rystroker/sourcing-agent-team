@@ -1,5 +1,5 @@
 # query: SELECT DATE_TRUNC(hs_v2_date_entered_1158225588, 'WEEK'), hubspot_owner_id, COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225588 >= '2026-10-26' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_1158225588, 'WEEK'), hubspot_owner_id [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
-# footer: none [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
+# footer: none [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script] [2026-12-24 data refresh ~22:30 ET re-run live]
 week	owner	count
 2026-10-26	Ben Conte (404745642)	4
 2026-10-26	Michael Lipman (81820750)	3
@@ -18,3 +18,4 @@ week	owner	count
 2026-12-14	Ben Conte (404745642)	2
 2026-12-14	Michael Lipman (81820750)	2
 2026-12-21	Ben Conte (404745642)	1
+2026-12-21	Michael Lipman (81820750)	0

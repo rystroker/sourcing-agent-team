@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-16' [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
-# footer: Showing 43 of 43 total results. [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script]
+# footer: Showing 43 of 43 total results. [2026-12-24 second data refresh: tails from 12-21 re-run live, harvested by script] [2026-12-24 data refresh ~22:30 ET re-run live]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call outcome [hs_call_disposition]	Company [hs_object_id]
 RALEIGH CUSTOM HOMES INC	123801895462	2026-12-16	b2cf5968-551e-4856-9783-52b3da59a7d0	17254262139
 NEW HOME INC LLC	122446465864	2026-12-02	73a0d17f-1163-4015-bdd5-ec830791da20	19238114686
