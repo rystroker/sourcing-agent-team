@@ -585,6 +585,10 @@
   {
    "id": "D-118",
    "line": "One pipeline, one run: a single run takes every lead from upload to the Allocation Pool in one session. No run waits for another run (a Data refresh builds the day's base itself with scripts/day_start.py when the morning run has not pushed); the Auto-Pool release runs inside the Data refresh (release.md, same session), not as a fired hand-off; a failed step stops the publish, never the leads (data and runs/<today> still push); the morning run pushes its data before its publish gate; one engine decides each lead's state (gates.py: a hand-approved lead is never sent back to wait on a flag for its contact lookup, and a lead the release stopped for a missing email or contact shows that fact, not 'not read back yet'). Routines to fold from 6 to 2 in later chunks (D-118)"
+  },
+  {
+   "id": "D-119",
+   "line": "A lead whose contact is a named person with a phone and no deliverable email is reachable: it passes the contact step, the release writes the HubSpot contact with the phone and the note PHONE ONLY, and the lead goes to the Allocation Pool flagged phone only (rules intake.placement.phone_only_ok). A lead with no person and no phone still waits at Needs contact. (D-119)"
   }
  ]
 }

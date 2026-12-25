@@ -2087,6 +2087,9 @@
        "minItems": 1,
        "uniqueItems": true
       },
+      "phone_only_ok": {
+       "type": "boolean"
+      },
       "unlock_requires": {
        "type": "string",
        "enum": [

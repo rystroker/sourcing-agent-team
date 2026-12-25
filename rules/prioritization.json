@@ -865,6 +865,7 @@
     "builder"
    ],
    "unlock_requires": "gates_passed",
+   "phone_only_ok": true,
    "unlock_terminal": [
     "none_found",
     "no_entity",

@@ -597,9 +597,14 @@ def hold_open_picks(ops, date, picks=None):
         except ValueError:
             picks = []
     norm = lambda v: re.sub(r"[^a-z0-9]+", " ", re.sub(r"\(.*?\)", " ", (v or "").lower())).strip()
-    open_ = {norm(x.get("builder")) for x in picks if not (x.get("state") or "").strip() and x.get("candidates")}
+    # every card on the picker is open (a pick made leaves the list: company_match.build skips builders in company-picks.csv).
+    # Was: "not x['state']", but a card's "state" is the US state of the project, so a card with a known state never held
+    # its create (Riverside Homes of North Florida, JS Development: "ready" beside an open pick, 2026-12-25). Contact and Lead
+    # creates wait too: they would land on the record the pick may replace (Stylecraft: a Florida record for a Texas project).
+    open_ = {norm(x.get("builder")) for x in picks if x.get("candidates")}
     for o in ops:
-        if o.get("op") == "create_company" and o.get("status") == "ready" and norm(o.get("builder")) in open_ and not picked_new(o.get("builder")):
+        if o.get("op") in ("create_company", "create_contact", "create_lead") and o.get("status") == "ready" \
+                and norm(o.get("builder")) in open_ and not picked_new(o.get("builder")):
             o["status"], o["why"] = "held", "waiting on the sales manager's HubSpot company pick (Radar: Pick the HubSpot company; D-108)"
     return ops
 
@@ -627,8 +632,11 @@ def self_test():
              "emails": "bo@kb.test", "person_id": "p2", "source": "Elementix"},
             {"lead": "L3", "builder": "Known Builder", "key": "c:p3", "name": "Cy Day", "title": "", "phones": "919-555-0103",
              "emails": "cy@kb.test", "person_id": "p3", "source": "Elementix"},
-            {"lead": "L4", "builder": "Risky Builder", "key": "c:p4", "name": "Di Fox", "title": "", "phones": "919-555-0104",
-             "emails": "di@x.test (risky)", "person_id": "p4", "source": "Elementix"}]
+            {"lead": "L4", "builder": "Risky Builder", "key": "c:p4", "name": "Di Fox", "title": "", "phones": "",
+             "emails": "di@x.test (risky)", "person_id": "p4", "source": "Elementix"},
+            # Ryan, 2026-12-25: a phone with no good email is written, flagged PHONE ONLY (rules intake.placement.phone_only_ok)
+            {"lead": "L5", "builder": "Phone Builder", "key": "c:p5", "name": "Ed Gil", "title": "", "phones": "919-555-0105",
+             "emails": "ed@x.test (risky)", "person_id": "p5", "source": "Elementix"}]
     kk = RC.key_of("Known Builder")
     look = {"Known Builder": [{"verdict": "match", "company_id": "900"}]}
     board = {"900": {"9195550103"}}   # Cy Day is already on the company in HubSpot
@@ -637,7 +645,9 @@ def self_test():
     ok = [("create_company", "New Builder", "ready") in by,
           [o for o in ops if o["op"] == "create_company"][0]["company"]["hubspot_owner_id"] == "",
           ("create_contact", "Known Builder", "ready") in by and sum(o["builder"] == "Known Builder" for o in ops) == 1,
-          ("create_contact", "Risky Builder", "held") in by and not any(o["op"] == "create_company" and o["builder"] == "Risky Builder" for o in ops)]
+          ("create_contact", "Risky Builder", "held") in by and not any(o["op"] == "create_company" and o["builder"] == "Risky Builder" for o in ops),
+          ("create_company", "Phone Builder", "ready") in by and any(o["builder"] == "Phone Builder" and o.get("contacts")
+              and o["contacts"][0]["note"].startswith("PHONE ONLY") and "email" not in o["contacts"][0]["properties"] for o in ops)]
     nk = RC.key_of("New Builder")
     L = {nk: {"key": nk, "status": "verified", "company_id": "901", "owner_id": ""}, "c:p1": {"status": "verified"}, "c:p2": {"status": "verified"}}
     look2 = {**look, "New Builder": [{"verdict": "chosen", "company_id": "901"}]}

@@ -385,7 +385,10 @@ def main():
         if t["lots"] == "" or (isinstance(t["lots"], int) and t["lots"] < LT.MIN_LOTS):
             line.update(where="Radar", why=f"loan check CLEAR, but {t['lots'] or 'no'} lots on record (buy box is {LT.MIN_LOTS}+): not loaded")
         elif not (cs_ := LT.F.contact_state({**t, **{k: lead.get(k) for k in ("phone", "email") if lead.get(k)}}, a.date, ex.get(i), LED))["email"] \
-                and not in_hubspot(t, c):
+                and not in_hubspot(t, c) and not (cs_["phone"] and LT.P["intake"]["placement"].get("phone_only_ok")):
+            # Ryan, 2026-12-25 ("get the 21 short leads into the pool"): with rules intake.placement.phone_only_ok a lead with
+            # a phone and no deliverable email is not parked here; it goes on to the HubSpot gate and the Pool, flagged
+            # PHONE ONLY (release_creates.contact_props writes the note on the contact)
             if cs_["phone"]:
                 # Ryan, 2026-12-14: "add a 'Needs Email' to these groups and put them there" ("a - just make sure the rep knows
                 # its only a phone #"): a phone, no deliverable email; HubSpot holds no contact without an email

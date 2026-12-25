@@ -139,23 +139,39 @@ def population(date):
     for r in rows:
         if r.get("company_id"):
             by_builder[norm(r.get("builder"))].add(str(r["company_id"]))
+    import registry as REGY
+    look_state = {str(x.get("company_id")): st2(x.get("state")) or (x.get("state") or "") for x in rd(os.path.join(REG, "hubspot-lookup.csv")) if x.get("company_id")}
+    # rule approvals count as approved (fixes.auto_pool, D-117): data/registry/auto-approvals.csv
+    approved |= {did(r["id"]) for r in rd(os.path.join(REG, "auto-approvals.csv")) if r.get("id")}
     for r in rows:
-        if did(r["id"]) in approved and not r.get("company_id") and (r.get("step") or "") in ("your approval", "Needs HubSpot"):
+        if did(r["id"]) in approved and (r.get("step") or "") in ("your approval", "Needs HubSpot"):
             b = r.get("builder") or ""
+            bc = r.get("company_id") or REGY.best_company(name=b)
+            st_ = METRO_STATE.get((r.get("metro") or "").split(" / ")[0], "")
+            if bc and not (st_ and look_state.get(str(bc)) and look_state[str(bc)] != st_):
+                continue   # the registry already holds one HubSpot company for this builder: no pick to make (TL Hardin,
+                           # 2026-12-25: only its Lead was missing, yet it showed a pick card)
+            if bc:   # linked, but to a record in another state (Stylecraft, 2026-12-25: a Texas project linked to a Florida
+                     # record with no contacts, while the Texas record was marked wrong by the lookup): the sales manager picks
+                e = out.setdefault(b, {"lead_ids": [], "ids": set(), "state": st_, "show_wrong": True,
+                                       "why": f"the linked HubSpot company is in {look_state[str(bc)]}; the project is in {st_}"})
+                e["lead_ids"].append(r["id"])
+                e["ids"] |= {str(bc)}
+                continue
             e = out.setdefault(b, {"lead_ids": [], "ids": set(), "state": METRO_STATE.get((r.get("metro") or "").split(" / ")[0], ""),
                                    "why": "approved; no HubSpot company linked yet"})
             e["lead_ids"].append(r["id"])
             e["ids"] |= by_builder.get(norm(b), set())
     lp = newest(date, "radar-loaded.json")
     for r in (json.load(open(lp, encoding="utf-8")).get("rows", []) if lp else []):
-        if r.get("where") == "Needs HubSpot" and str(r.get("fix") or "").startswith("Ryan"):
+        if r.get("where") == "Needs HubSpot" and str(r.get("fix") or "").startswith(("Ryan", "Sales manager")):
             b = r.get("builder") or ""
             e = out.setdefault(b, {"lead_ids": [], "ids": set(), "state": METRO_STATE.get((r.get("metro") or "").split(" / ")[0], ""),
                                    "why": "the release run found a possible duplicate in HubSpot"})
             e["lead_ids"].append(r.get("id") or "")
             e["ids"] |= set(re.findall(r"(?<!contact )\b(\d{10,12})\b", r.get("why") or ""))   # a contact id is not a company
             w_ = re.sub(r"^.*?possible duplicate:\s*", "possible duplicate: ", r.get("why") or "")
-            e["why"] = re.sub(r";\s*Ryan[^;]*$", "", w_).strip() or e["why"]   # the decision is the picker itself
+            e["why"] = re.sub(r";\s*(?:Ryan|Sales manager)[^;]*$", "", w_).strip() or e["why"]   # the decision is the picker itself
             if not e["state"]:
                 e["state"] = "NC" if "raleigh" in (r.get("id") or "").lower() or "Raleigh" in b else ""
     return out
@@ -168,12 +184,14 @@ def build(date, today=None):
     done = {norm(r["builder"]) for r in rd(PICKS)}
     info = collections.defaultdict(dict)   # company id -> best known facts
     rows = []
-    for p in (newest(date, "company-match.csv"), os.path.join(REG, "hubspot-lookup.csv"), os.path.join(ROOT, "runs", date, "company-candidates.csv")):
+    cand_files = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "company-candidates.csv")) if x.split(os.sep)[-2] <= date)
+    for p in [newest(date, "company-match.csv"), os.path.join(REG, "hubspot-lookup.csv")] + cand_files:
         for r in rd(p) if p else []:
             if r.get("company_id"):
                 info[r["company_id"]].update({k: v for k, v in r.items() if v and k != "builder"})
                 rows.append(r)
     diff = {(r["builder"], r["company_id"]) for r in rd(os.path.join(REG, "dupe-verdicts.csv")) if r.get("verdict") == "different"}
+    person_diff = set(diff)
     diff |= {(r["builder"], r["company_id"]) for r in rd(os.path.join(REG, "hubspot-lookup.csv")) if r.get("verdict") == "wrong"}
     ties = {(r["builder"], r["company_id"]) for r in rd(os.path.join(REG, "dupe-verdicts.csv")) if r.get("verdict") == "same"}
     ties |= {(r["builder"], r["company_id"]) for r in rd(os.path.join(REG, "hubspot-lookup.csv")) if r.get("verdict") == "chosen"}
@@ -188,8 +206,8 @@ def build(date, today=None):
         ids = set(e["ids"]) | {r["company_id"] for r in rows if norm(r.get("builder")) == norm(b) or core(r.get("builder")) == core(b) and core(b)}
         cands = []
         for cid in ids:
-            if (b, cid) in diff:
-                continue
+            if (b, cid) in diff and not (e.get("show_wrong") and (b, cid) not in person_diff):
+                continue   # a record a person called different is never shown; one only the lookup marked wrong is, on a state mismatch
             c = dict(info.get(cid) or {}, company_id=cid)
             c.setdefault("company_name", "HubSpot company " + cid)
             sg = signals(b, c, e["state"], webs.get(norm(b), set()), ties, today, owners)

@@ -33,6 +33,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import registry as REG  # noqa: E402
 import team as TM  # noqa: E402
 import facts as F  # noqa: E402  one home: facts.email_ok (deliverable email)
+PHONE_ONLY_OK = bool(F.RULES["intake"]["placement"].get("phone_only_ok"))   # Ryan, 2026-12-25: phone-only contacts are written, flagged
 
 LEDGER = os.path.join(ROOT, "data", "hubspot-writes.csv")
 LEDGER_COLS = ["time_utc", "key", "builder", "status", "company_id", "contact_ids", "owner_id", "note", "op", "person_id", "lead_id"]
@@ -112,6 +113,10 @@ def split(v):
 def contact_props(name, title, phones, emails, source):
     """HubSpot contact properties under the field policy: phone with its type; only an untagged or deliverable email in
     the email field; every other email and the source go in a note. -> (props, held_reason)."""
+    # a redaction token is never a value: the repo copy of a contact file holds tokens, the private full copy the values.
+    # A plan built without the full copy drops the token here, so a token can never be written to HubSpot (2026-12-25)
+    phones = " / ".join(x for x in split(phones) if not PII.TOKEN.search(x))
+    emails = " / ".join(x for x in split(emails) if not PII.TOKEN.search(x))
     first, _, last = (name or "").strip().partition(" ")
     good = [re.sub(r"\s*\(.*?\)", "", e) for e in split(emails) if F.email_ok(e)]
     other = [e for e in split(emails) if not F.email_ok(e)]
@@ -126,7 +131,9 @@ def contact_props(name, title, phones, emails, source):
     note = f"Source: {source}." + (f" Unverified emails: {'; '.join(other)}." if other else "")
     if ph and not good:   # Ryan, 2026-12-14: "just make sure the rep knows its only a phone #"
         note = "PHONE ONLY: no good email on record; ask for one on the call. " + note
-    held = "" if good else "no deliverable email (HubSpot requires one): contact held for Ryan"
+    # Ryan, 2026-12-25: a phone-only contact is written, flagged PHONE ONLY (rules intake.placement.phone_only_ok); HubSpot
+    # takes a contact without an email, and the live duplicate search then matches on name and phone
+    held = "" if good or (ph and PHONE_ONLY_OK) else "no deliverable email and no phone: contact held (Keenan or the county record)"
     return props, note, held
 
 
@@ -270,8 +277,13 @@ def self_test():
           "already in HubSpot" in gate(row, rel, True, None, None)[1],
           "ledger" in gate(row, rel, False, None, {"status": "intent"})[1],
           gate(row, rel, False, None, {"status": "failed"})[0] == "ready",
-          "email" not in props and held and props["phone"] == "713-555-0103" and "risky" in note,
+          # Ryan, 2026-12-25: phone only is written, flagged; nothing to reach the person by is still held
+          "email" not in props and not held and props["phone"] == "713-555-0103" and "risky" in note and note.startswith("PHONE ONLY"),
+          bool(contact_props("No Reach", "MM", "", "nr@att.test (risky)", "Elementix")[2]),
           props2.get("email") == "s@hotmail.test" and not held2,
+          # a redaction token is never written: a tokens-only plan holds the contact
+          bool(contact_props("Tok En", "MM", "[phone:0123456789abcdef]", "[email:x.test:0123456789abcdef]", "Elementix")[2]),
+          "email" not in contact_props("Tok En", "MM", "713-555-0106", "[email:x.test:0123456789abcdef]", "Elementix")[0],
           company_name("Famori family", "Famori family (Videlle Builders LLC)") == "Videlle Builders LLC",
           company_name("W & W Builders (Craig Weinstock)") == "W & W Builders",
           company_name("MX4 Real Estate & Investments Group / MX4 Construction") == "MX4 Real Estate & Investments Group",

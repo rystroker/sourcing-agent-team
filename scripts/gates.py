@@ -151,13 +151,18 @@ def evaluate(lead, ctx):
     allpass = all(out[k][0] == "pass" for k in PRE if not (k == "theirs" and not ctx.get("theirs_holds")))
     c, tried = ctx.get("contact") or "", ctx.get("tried") or ""
     # a contact the paid lookup found is a contact on file (CLAUDE.md: the lookup fills the missing contact)
-    by_lookup = c not in ("phone", "email", "hubspot") and tried == "found"
+    # Ryan, 2026-12-25 ("get the 21 short leads into the pool"; 2026-12-14: "just make sure the rep knows its only a phone #"):
+    # a paid lookup that found a named person and a phone but no good email is a contact, flagged PHONE ONLY
+    # (rules intake.placement.phone_only_ok); the rep asks for the email on the call
+    phone_only = bool(_P["intake"]["placement"].get("phone_only_ok")) and tried == "bad_email" and bool(ctx.get("lookup_has_phone"))
+    by_lookup = c not in ("phone", "email", "hubspot") and (tried == "found" or phone_only)
     out["contact_on_file"] = ("pass", {"phone": "a phone on file", "email": "a deliverable email on file", "hubspot": "a HubSpot contact"}[c]) \
-        if c in ("phone", "email", "hubspot") else ("pass", "found by the paid lookup (Elementix)") if by_lookup else \
+        if c in ("phone", "email", "hubspot") else \
+        ("pass", "PHONE ONLY: the paid lookup found a person and a phone, no good email" if phone_only else "found by the paid lookup (Elementix)") if by_lookup else \
         ("flag", "every email flagged" if c == "bad" else "none on file (HubSpot checked first)")
     # CLAUDE.md: "Still no contact -> the Signal Radar 'Needs contact' group, not Allocation": a lookup that ran and found
     # nothing never makes the lead reachable
-    no_contact = out["contact_on_file"][0] != "pass" and bool(tried) and tried != "found"
+    no_contact = out["contact_on_file"][0] != "pass" and bool(tried) and tried != "found" and not phone_only
     # Ryan, 2026-12-16: "run the paid lookup only all other tests have passed, but we are missing contact Info. This happens
     # In the Signal Radar, and Is the last step before It can be released to the Allocation Pool": the lookup comes after
     # your click, only when every gate passes and no contact is on file (rules gate_engine.steps: paid_lookup after approval)
@@ -179,7 +184,7 @@ def evaluate(lead, ctx):
     if held:
         out["paid_lookup"] = ("n/a", "held at " + held[0])
     elif by_lookup:
-        out["paid_lookup"] = ("pass", "lookup done: found")
+        out["paid_lookup"] = ("pass", "lookup done: phone only" if phone_only else "lookup done: found")
     elif partial and lookup_ok:
         # D-099 (Ryan, 2026-12-21: "A - and use that same lookup to validate the email or phone we have on file")
         out["paid_lookup"] = ("wait", f"eligible: completes the contact (no {'email' if parts[0] else 'phone'} on file) and checks the "
@@ -570,6 +575,7 @@ def ranked_results(date, APR, src=None, xs=None):
         lk = f"AO-{REG.resolve(name=x['builder']) or ''}-{sc_}"
         miss = [m for m, ok in (("company", bool(cid)), ("contact", bool(c)), ("Lead", (LED.get(lk) or {}).get("status") in DONE)) if not ok]
         ctx = {"contact": c, "web": (wg[0], wg[1]), "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
+               "lookup_has_phone": (TRIED.get(x["id"]) or {}).get("has_phone") == "yes",
                "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False, "contact_parts": cparts,
                # Ryan, 2026-12-23 (Keenan's package item 6): the naming gate reads the same names as on a lead-tab lead
                "entity_names": list(x.get("entity_names") or [])}
@@ -812,6 +818,7 @@ def run(date, write=True):
         ctx = {"contact": LD.contact_of(r, EX.get(x["id"]), date) if r else "", "web": (wg[0], wg[1]),
                "contact_parts": LD.contact_parts(r, EX.get(x["id"]), date) if r else None,
                "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
+               "lookup_has_phone": (TRIED.get(x["id"]) or {}).get("has_phone") == "yes",
                "hubspot_missing": (HSM.get(x["id"], ["not read back yet"]) if x["id"] in APR else None),
                "owner_set": False, "theirs_holds": VR.AC["fail_holds"],
                "loader_where": (RL.get(x["id"]) or {}).get("where", ""), "approved_by": AUTO.get(x["id"], "")}
