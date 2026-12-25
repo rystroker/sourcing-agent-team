@@ -177,8 +177,15 @@ def pending_rows(date):
     They get their company, contacts and Lead the same way a Pool builder does, so they can enter the Pool."""
     c = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "radar-loaded.json")) if x.split(os.sep)[-2] <= date)
     rows = json.load(open(c[-1], encoding="utf-8")).get("rows", []) if c else []
-    return {(r.get("builder_on_board") or r["builder"]): {"site_code": r.get("site_code", ""), "call_window": "in window"}
-            for r in rows if r.get("where") == "Needs HubSpot"}
+    out = {(r.get("builder_on_board") or r["builder"]): {"site_code": r.get("site_code", ""), "call_window": "in window"}
+           for r in rows if r.get("where") == "Needs HubSpot"}
+    # every origin (2026-12-24): a Projects & land, land or call-list row the gate engine puts at Needs HubSpot never passes
+    # through radar-loaded.json, so its company and contact were never planned (Riverside Homes of North Florida, Stylecraft)
+    g = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "gates.json")) if x.split(os.sep)[-2] <= date)
+    for r in (json.load(open(g[-1], encoding="utf-8")).get("rows", []) if g else []):
+        if r.get("step") == "Needs HubSpot" and r.get("builder") and r.get("origin") != "lead":
+            out.setdefault(r["builder"], {"site_code": r.get("site_code", "") or "", "call_window": "in window"})
+    return out
 
 
 def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None, pool=None, loaded=None,
