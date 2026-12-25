@@ -1,0 +1,1 @@
+{"data": {"done_at": "2026-12-24T21:18:00Z", "fired_by": "Daily run 2026-12-24 (hand rerun)", "key": "", "kind": "daily", "requested_at": "2026-12-24T20:46:51Z", "result": "APPS NOT PUBLISHED: check_run publish gate (pool_hubspot 3, lead_door 2); cloud daily run, hand re-run", "since": "2026-12-24T20:46:51Z", "status": "blocked"}, "version": 4}

@@ -1,0 +1,14 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name
+# footer: Showing 11 of 11 total results. [2026-12-24 data refresh: re-run live, harvested by script]
+Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
+kinger development & investments llc	2026-12-09T17:33:12.411Z	20360324871
+caruso homes	2026-12-14T18:17:45.917Z	21136298077
+jordan homes	2026-12-16T18:22:41.604Z	22740024412
+ici homes	2026-12-22T19:08:33.305Z	30635479470
+flintrock builders	2026-12-14T18:03:20.411Z	31379989834
+baker residential of the carolinas	2026-12-01T21:29:53.034Z	60502219407
+durham building co llc	2026-12-10T17:05:00.934Z	61846616928
+weaver homes	2026-12-09T15:56:28.159Z	61859839855
+shail construction llc	2026-12-14T17:43:59.554Z	62356544840
+speight built, llc	2026-12-14T18:04:46.145Z	62356545637
+giddens homes	2026-12-15T21:20:51.355Z	62640898333

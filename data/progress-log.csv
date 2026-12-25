@@ -230,3 +230,7 @@ date,lead_id,builder,project,stage,detail,source
 2026-12-18,pl:S-48491-00134_GFO_Home,GFO Home,Lariat Secs,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
 2026-12-22,pl:land:aero-country-east-addition-phases-4-5-mckinney_HAT_GROUP_LLC,HAT GROUP LLC,AERO COUNTRY EAST ADDITION PHASES 4&5 MCKINNEY,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
 2026-12-22,pl:land:stewart-estates-ph-2_Moody_Built_Homes,Moody Built Homes,Stewart Estates Ph 2,approved,approved on the Signal Radar,runs/2026-12-23/radar-triage.json
+2026-12-23,pi:10023629,Chapter Investments HTX V LLC (plat owner),Chapter at Bland replat no 1,approved,approved on the Signal Radar,runs/2026-12-25/radar-triage.json
+2026-12-24,pi:10023629,Chapter Investments HTX V LLC (plat owner),Chapter at Bland replat no 1,loan checked,UNCLEAR,runs/2026-12-25/radar-loaded.json
+2026-12-25,pi:10023629,Chapter Investments HTX V LLC (plat owner),Chapter at Bland replat no 1,on Allocation,approved and loan check UNCLEAR,runs/2026-12-25/radar-loaded.json
+2026-12-23,pl:land:ponder-ponder-lake-pkwy-1352-1412-section_GARMAN_HOMES_LLC,GARMAN HOMES LLC,Ponder (Ponder Lake Pkwy 1352-1412 section),approved,approved on the Signal Radar,runs/2026-12-25/radar-triage.json

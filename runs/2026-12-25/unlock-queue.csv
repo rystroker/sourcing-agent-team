@@ -1,0 +1,30 @@
+order,id,builder,project,metro,window,loan,suggest,why
+1,pl:S-48085-04353|Shaddock Homes,Shaddock Homes,Ridgeline Addition (Gcn),Dallas,,CLEAR,,no contact on record; every gate passes (loan check CLEAR)
+2,pl:S-48257-00693|Caruso Homes,Caruso Homes,Brookville Estates Ph 2,Dallas,,CLEAR,,no contact on record; every gate passes (loan check CLEAR)
+3,pl:S-48453-00907|Newmark Homes,Newmark Homes,Easton Park South Sec 6A Subd,Austin,,CLEAR,,no contact on record; every gate passes (loan check CLEAR)
+4,pl:land:st-augustine-shores-unit-7|Ashley Homes,Ashley Homes,St. Augustine Shores Unit 7,Jacksonville,,LOAN INTEL,,"no contact on record; every gate passes (LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged))"
+5,pl:land:ponder-ponder-lake-pkwy-1352-1412-section|GARMAN HOMES LLC,GARMAN HOMES LLC,Ponder (Ponder Lake Pkwy 1352-1412 section),Raleigh,,LOAN INTEL,,"no contact on record; every gate passes (LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged))"
+6,cl:S-48339-00082|Newmark Homes,Newmark Homes,Kresston,Houston,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+7,cl:S-13097-00031|Kerley Family Homes,Kerley Family Homes,Walters Creek,Atlanta,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+8,cl:S-48085-04353|Grand Homes,Grand Homes,Ridgeline Addition (Gcn),Dallas,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+9,cl:S-37085-05091|Ascot Homes,Ascot Homes,The Haven,Raleigh,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+10,cl:S-48201-01232|ZOOM HOMES LLC,ZOOM HOMES LLC,Tuskegee Estates,Houston,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+11,cl:S-48121-02635|TGC Custom Homes,TGC Custom Homes,Clear Creek Meadows,Dallas,,CLEAR,,no contact on record; every gate passes (loan screen: unsure)
+12,cl:S-48085-04352|Shaddock Homes,Shaddock Homes,Aster Park Phase 2 (Cmc),Dallas,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+13,cl:S-12057-00890|MARONDA HOMES,MARONDA HOMES,Towns At Walden Square,Tampa,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+14,cl:S-37119-00746|Four Corners of Charlotte,Four Corners of Charlotte,LONG CREEK,Charlotte,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+15,cl:S-37037-00068|TRIPLE A HOMES INC,TRIPLE A HOMES INC,Summit Terrace,Raleigh,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+16,cl:S-12057-01017|DOMAIN HOMES INC,DOMAIN HOMES INC,Robles Ybor Village,Tampa,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+17,cl:S-37183-15049|Baker Residential,Baker Residential,Parc At Bradley Farm,Raleigh,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+18,cl:S-13015-00006|KM Homes,KM Homes,Heritage River,Atlanta,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+19,cl:S-13121-00117|BROCK BUILT HOMES LLC,BROCK BUILT HOMES LLC,The Gathering Ph 2,Atlanta,,CLEAR,,no contact on record; every gate passes (loan screen: unsure)
+20,cl:S-48201-00509|STONEMANOR HOMES,STONEMANOR HOMES,Sur,Houston,,CLEAR,,no contact on record; every gate passes (loan screen: unsure)
+21,cl:S-48257-00772|ASTORIA HOMES,ASTORIA HOMES,Heartland Ph 25,Dallas,,CLEAR,,no contact on record; every gate passes (loan screen: no site-tied loan)
+22,cl:S-48157-00134|Sullivan Brothers Family of Companies,Sullivan Brothers Family of Companies,Fulshear Lakes Hillside,Houston,,CLEAR,,no contact on record; every gate passes (loan check CLEAR)
+23,cl:S-48085-04308|Sumeer Homes,Sumeer Homes,South Meadow Phase I (Cml),Dallas,,CLEAR,,no contact on record; every gate passes (loan check CLEAR)
+24,"cl:S-48121-02416|William Ryan Homes Texas, Inc.","William Ryan Homes Texas, Inc.",Tradition Central Phase 3B,Dallas,,UNCLEAR,,"no contact on record; every gate passes (UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call))"
+25,cl:S-48157-00235|Clarity Homes,Clarity Homes,Fulshear Lakes Creekside,Houston,,CLEAR,,no contact on record; every gate passes (loan check CLEAR)
+26,pl:S-13117-00140|KM Homes,KM Homes,Glory Meadows,Atlanta,,UNCLEAR,,"no contact on record; every gate passes (UNCLEAR: a loan on or near the site, type unreadable (flagged; the rep asks about financing on the call))"
+27,pl:S-48339-00354|Caruso Homes,Caruso Homes,Copia Pines,Houston,,CLEAR,,no contact on record; every gate passes (loan check CLEAR)
+28,pl:NL-DB9D4346|Chesapeake Homes,Chesapeake Homes,Renaissance Park,Raleigh,,CLEAR,,no contact on record; every gate passes (loan check CLEAR)
+29,pl:S-37183-00042|McKee Homes,McKee Homes,Holston,Raleigh,,LOAN INTEL,,"no contact on record; every gate passes (LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged))"

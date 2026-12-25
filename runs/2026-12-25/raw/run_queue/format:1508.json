@@ -1,0 +1,1 @@
+{"data": {"done_at": "2026-12-18T20:14:11Z", "fired_by": "main trunk: Ryan 'format' (phone-width fix; D-078)", "key": "", "kind": "format", "requested_at": "2026-12-18T20:08:30Z", "result": "FORMAT NOT PUBLISHED: needs a full refresh (GTM decision ids D-077/D-078 changed)", "since": "2026-12-18T20:08:30Z", "status": "blocked"}, "version": 2}
