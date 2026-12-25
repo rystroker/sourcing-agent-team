@@ -5,9 +5,9 @@
 "stages": {
 "Worked": 114,
 "Not a fit": 128,
-"Checking": 166,
+"Checking": 164,
 "Ready": 0,
-"Pool": 9,
+"Pool": 11,
 "Needs contact": 2
 },
 "web_presence": {
@@ -231,7 +231,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -939,7 +939,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -1233,8 +1233,8 @@
 "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
@@ -3208,10 +3208,10 @@
 "order": 3,
 "date": "2026-11-16",
 "lots": 12,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -3249,11 +3249,9 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
+"placed": "Allocation",
 "loan": "CLEAR",
-"checks": [
-"permits or sales on record may be another builder's or an earlier phase (flag, not held)"
-]
+"checks": []
 }
 },
 {
@@ -4962,7 +4960,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -6610,7 +6608,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -7826,10 +7824,10 @@
 "order": 4,
 "date": "2026-11-10",
 "lots": 14,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7867,8 +7865,8 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
-"loan": "Not run",
+"placed": "Allocation",
+"loan": "CLEAR",
 "checks": []
 }
 },

@@ -558,7 +558,10 @@ def ranked_results(date, APR, src=None, xs=None):
         c = contact_any(x["builder"], cid, src)
         cparts = contact_parts(x["builder"], cid, src, date) if c else None
         # D-035: the company, a contact and the project's Lead (made by the release, hubspot_sync.loaded_projects)
-        lk = f"AO-{REG.resolve(name=x['builder']) or ''}-{x['site_code']}"
+        # a land row (no site code) has its Lead keyed by its engine id's land slug, as hubspot_sync.loaded_projects makes it
+        # (2026-12-24: Garman Ponder, HAT Aero, Moody Stewart and the Everrange leads had Leads read back but showed "Needs HubSpot: Lead")
+        sc_ = x["site_code"] or ("L-" + x["id"][len("pl:land:"):].split("|", 1)[0] if x["id"].startswith("pl:land:") else "")
+        lk = f"AO-{REG.resolve(name=x['builder']) or ''}-{sc_}"
         miss = [m for m, ok in (("company", bool(cid)), ("contact", bool(c)), ("Lead", (LED.get(lk) or {}).get("status") in DONE)) if not ok]
         ctx = {"contact": c, "web": (wg[0], wg[1]), "tried": (TRIED.get(x["id"]) or {}).get("status", ""), "approved": x["id"] in APR,
                "hubspot_missing": miss if x["id"] in APR else None, "owner_set": False, "theirs_holds": False, "contact_parts": cparts,

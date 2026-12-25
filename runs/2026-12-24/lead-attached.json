@@ -1319,7 +1319,8 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -1472,7 +1473,7 @@
 "hubspot_id": "35134229784",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/35134229784",
 "on_call_sheet": "",
-"in_rough": "ben",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "3103 Bowser RD, Weston Lakes, TX 77441",
@@ -1601,7 +1602,7 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "UNCLEAR",
-"loan_note": "checked 2026-12-23",
+"loan_note": "checked 2026-12-24",
 "loan_detail": "Re-check, result unchanged: entity shows no new loan recorded since 2026-12-01; no matchable site address, so no site test",
 "lots_source": "Keenan's sheet",
 "verify": "",
@@ -1726,7 +1727,7 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "UNCLEAR",
-"loan_note": "Prosperity Bank; checked 2026-12-23",
+"loan_note": "Prosperity Bank; checked 2026-12-24",
 "loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
 "lots_source": "Keenan's sheet",
 "verify": "",
@@ -1798,7 +1799,8 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -1917,7 +1919,8 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -2085,8 +2088,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-23",
-"loan_detail": "Re-check, result unchanged: 2 new refinances recorded 2026-12-14 and 2026-12-16 at other addresses (Anchor Loans, Visio Lending); project site not testable (no address)",
+"loan_note": "checked 2026-12-24",
+"loan_detail": "Re-check, result unchanged: only the 2 refinances already noted (2026-12-14, 2026-12-16) at other addresses; project site not testable (no address)",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -2143,8 +2146,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "UNCLEAR",
-"loan_note": "United Community Bank; checked 2026-12-23",
-"loan_detail": "Re-check, result unchanged: entity and the map box around the site show no new loan recorded since 2026-12-01",
+"loan_note": "United Community Bank; checked 2026-12-24",
+"loan_detail": "Re-check, result unchanged: entity and the map box around the site show no new loan recorded since 2026-12-01 (box since 2026-12-10)",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
@@ -2153,7 +2156,8 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -2332,9 +2336,10 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": false,
+"email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -2574,7 +2579,8 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -2815,9 +2821,10 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": false,
+"email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -2999,9 +3006,10 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": false,
+"email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -3054,17 +3062,18 @@
 ],
 "suggest": "Hold",
 "loan": "UNCLEAR",
-"loan_note": "Ascent Developer Solutions (private money, unaddressed); checked 2026-12-23",
-"loan_detail": "Re-check, result unchanged: entity and site address show no new loan recorded since 2026-12-01",
+"loan_note": "Ascent Developer Solutions (private money, unaddressed); checked 2026-12-24",
+"loan_detail": "re-check (four checks, read from 2026-03-08): Monterey Bay Construction Charlotte LLC: no new loan since 2026-09-28; none recorded at 9600 Hambright Rd; only business-purpose mortgage in the site box is another borrower; unaddressed Ascent loans and 7828 Midnight Farm Rd (no coordinates) cannot be placed; unchanged",
 "lots_source": "Keenan's sheet",
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
 "contact": {
-"phone": false,
+"phone": true,
 "email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -3229,7 +3238,7 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-23",
+"loan_note": "checked 2026-12-24",
 "loan_detail": "Re-check, result unchanged: entity shows no new loan recorded since 2026-12-01; no matchable site address, so no site test",
 "lots_source": "Keenan's sheet",
 "verify": "",
@@ -3239,7 +3248,8 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -3297,9 +3307,10 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": false,
+"email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -3357,9 +3368,10 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": false,
+"email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -3478,7 +3490,8 @@
 "phone": true,
 "email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -3544,8 +3557,8 @@
 "Elementix"
 ]
 },
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
+"placed": "Radar",
+"placed_why": "web presence not checked yet: looked up on the next release run, then the loan check",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -3661,9 +3674,10 @@
 "verify_codes": "",
 "contact": {
 "phone": true,
-"email": false,
+"email": true,
 "src": [
-"HubSpot"
+"HubSpot",
+"Elementix"
 ]
 },
 "placed": "Allocation",
@@ -6154,7 +6168,7 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "NO DATA",
-"loan_note": "checked 2026-12-23",
+"loan_note": "checked 2026-12-24",
 "loan_detail": "Re-check, result unchanged: entity shows no new loan recorded since 2026-12-01; no matchable site address, so no site test",
 "lots_source": "Keenan's sheet",
 "verify": "",
@@ -6531,8 +6545,8 @@
 "HubSpot"
 ]
 },
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
+"placed": "Radar",
+"placed_why": "Needs review: web presence (web lookup: no website found): no loan check until you release it",
 "hs_missing": [],
 "placed_fix": "",
 "parcel_checked_on": "",
@@ -6745,7 +6759,7 @@
 "hubspot_id": "35134229784",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/35134229784",
 "on_call_sheet": "",
-"in_rough": "ben",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "28019 SUMMERTON DR, SPRING, TX 77386",

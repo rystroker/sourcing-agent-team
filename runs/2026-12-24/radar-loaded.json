@@ -346,10 +346,11 @@
 "company_id": "62247134311",
 "lead_id": "",
 "missing": [
+"contact",
 "lead"
 ]
 },
-"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+"hubspot_flag": "builder already worked; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it"
 },
 {
 "id": "pi:1675738",
@@ -761,21 +762,15 @@
 "lender": "",
 "checked_on": "2026-12-24",
 "web": "pass",
-"where": "Needs HubSpot",
-"why": "approved, loan check CLEAR; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
 "site_code": "NL-DB9D4346",
 "builder_on_board": "Chesapeake Homes",
 "hubspot": {
 "company_id": "39090536746",
-"lead_id": "",
-"missing": [
-"lead"
-]
-},
-"fix": "Strategist",
-"hubspot_missing": [
-"lead"
-]
+"lead_id": "616197275928",
+"missing": []
+}
 },
 {
 "id": "pi_raleigh:484236",
@@ -895,23 +890,17 @@
 "project": "1400 PONDER LAKE PKWY WENDELL 27591",
 "loan": "CLEAR",
 "lender": "",
-"checked_on": "2026-12-09",
+"checked_on": "2026-12-24",
 "web": "pass",
-"where": "Needs HubSpot",
-"why": "approved, loan check CLEAR; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
 "site_code": "NL-56A4BD71",
 "builder_on_board": "GARMAN HOMES",
 "hubspot": {
 "company_id": "19100250774",
-"lead_id": "",
-"missing": [
-"lead"
-]
-},
-"fix": "Strategist",
-"hubspot_missing": [
-"lead"
-]
+"lead_id": "616197274661",
+"missing": []
+}
 },
 {
 "id": "pi_raleigh:6699335",

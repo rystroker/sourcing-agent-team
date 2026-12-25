@@ -1,86 +1,87 @@
 {
 "date": "2026-12-24",
-"built_at": "2026-12-24T22:46:41Z",
+"built_at": "2026-12-25T02:53:41Z",
 "rules_hash": "b4eb50e7edbf",
 "mode": "live",
-"leads": 1040,
+"leads": 1041,
 "steps": {
 "held: timely": 609,
 "held: project": 107,
 "held: homebuilder": 105,
 "held: entity_named": 62,
 "held: address": 51,
-"Needs HubSpot": 34,
-"Pool": 17,
+"Pool": 37,
 "held: allocated": 16,
 "waiting on theirs": 13,
-"Needs contact": 10,
+"Needs HubSpot": 12,
+"Needs contact": 11,
 "waiting on homebuilder": 5,
 "waiting on timely, homebuilder": 4,
 "waiting on project, theirs": 2,
-"waiting on homebuilder, not_financed": 2,
 "paid lookup": 2,
+"waiting on homebuilder, not_financed": 2,
+"your approval": 2,
 "waiting on timely": 1
 },
 "by_gate": {
 "entity_named": {
-"pass": 978,
+"pass": 979,
 "held": 62
 },
 "address": {
-"pass": 976,
+"pass": 977,
 "held": 64
 },
 "timely": {
-"pass": 395,
+"pass": 396,
 "held": 624,
 "flag": 21
 },
 "homebuilder": {
 "held": 246,
-"pass": 573,
+"pass": 574,
 "flag": 221
 },
 "project": {
-"pass": 780,
+"pass": 781,
 "held": 248,
 "flag": 12
 },
 "not_financed": {
-"pass": 427,
+"pass": 428,
 "flag": 31,
 "held": 582
 },
 "theirs": {
 "flag": 246,
-"pass": 791,
+"pass": 792,
 "held": 3
 },
 "contact_on_file": {
 "flag": 543,
-"pass": 497
+"pass": 498
 },
 "paid_lookup": {
 "n/a": 1022,
-"flag": 10,
-"pass": 6,
-"wait": 2
+"flag": 11,
+"wait": 2,
+"pass": 6
 },
 "approval": {
-"n/a": 970,
+"n/a": 971,
 "pass": 52,
 "wait": 18
 },
 "hubspot": {
-"n/a": 988,
-"pass": 18,
-"flag": 34
+"n/a": 991,
+"pass": 38,
+"flag": 12
 },
 "owner_set": {
-"n/a": 1040
+"n/a": 1041
 },
 "enrolled": {
-"n/a": 1040
+"n/a": 1041
 }
 },
 "diffs": {
@@ -102,6 +103,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-29 + 120 days (typical first permit) = 2027-02-26. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner CUDA INVESTMENTS LLC not tied to the builder",
@@ -177,6 +179,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-15 + 120 days (typical first permit) = 2027-02-12. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -252,6 +255,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-05 + 120 days (typical first permit) = 2027-02-02. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -328,9 +332,10 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-01 + 120 days (typical first permit) = 2027-01-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "parcel owner SHARONDA LACY not tied to the builder",
-"contact_on_file": "none on file (HubSpot checked first)",
+"contact_on_file": "every email flagged",
 "paid_lookup": "lookup done: bad_email"
 },
 "gates": {
@@ -364,7 +369,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "none on file (HubSpot checked first)"
+"why": "every email flagged"
 },
 "paid_lookup": {
 "result": "flag",
@@ -403,6 +408,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-01 + 120 days (typical first permit) = 2027-01-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -477,6 +483,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-01 + 120 days (typical first permit) = 2027-01-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: CHRISTIAN LIGHT RD FUQUAY-VARINA, NC 27526 (no house number)",
@@ -552,6 +559,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-01 + 120 days (typical first permit) = 2027-01-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner JUAN SANCHEZ not tied to the builder",
@@ -627,6 +635,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-30 + 120 days (typical first permit) = 2027-01-28. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: 17 TATER LN LILLINGTON, NC 27546",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -701,6 +710,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-29 + 120 days (typical first permit) = 2027-01-27. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -776,6 +786,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-17 + 120 days (typical first permit) = 2027-01-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -850,6 +861,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-17 + 120 days (typical first permit) = 2027-01-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -921,6 +933,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-17 + 120 days (typical first permit) = 2027-01-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -996,6 +1009,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-17 + 120 days (typical first permit) = 2027-01-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "product or stage to confirm",
@@ -1071,6 +1085,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-17 + 120 days (typical first permit) = 2027-01-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -1145,6 +1160,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-03 + 120 days (typical first permit) = 2027-01-01. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -1219,10 +1235,11 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-20 + 120 days (typical first permit) = 2026-12-18. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045",
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "every email flagged"
 },
 "gates": {
 "entity_named": {
@@ -1255,7 +1272,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "none on file (HubSpot checked first)"
+"why": "every email flagged"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -1294,6 +1311,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-20 + 120 days (typical first permit) = 2026-12-18. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -1368,6 +1386,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-20 + 120 days (typical first permit) = 2026-12-18. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -1443,6 +1462,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-20 + 120 days (typical first permit) = 2026-12-18. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "theirs": "parcel owner MATEEN SHAH not tied to the builder",
@@ -1518,6 +1538,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-20 + 120 days (typical first permit) = 2026-12-18. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "1 lots, under 5",
 "not_financed": "loan check not checked",
@@ -1593,6 +1614,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-13 + 120 days (typical first permit) = 2026-12-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "theirs": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
@@ -1628,7 +1650,7 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a phone on file"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -1667,6 +1689,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-11 + 120 days (typical first permit) = 2026-12-09. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: near 503 OUTRIDER CT, LIBERTY HILL, TX 78642",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -1741,6 +1764,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-06 + 120 days (typical first permit) = 2026-12-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "allocated": "Was with Ben: already allocated (rep history kept, not re-queued)"
 },
@@ -1818,6 +1842,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-06 + 120 days (typical first permit) = 2026-12-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
@@ -1894,6 +1919,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-06 + 120 days (typical first permit) = 2026-12-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "address check not run yet",
 "allocated": "Was with Mike: already allocated (rep history kept, not re-queued)"
@@ -1972,6 +1998,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-06 + 120 days (typical first permit) = 2026-12-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: near 1421 CAYWOOD LN, HOUSTON, TX 77055",
 "hubspot": "Needs HubSpot: company, contact, lead"
@@ -2046,6 +2073,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2025-07-31 + 120 days (typical first permit) = 2025-11-28. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "plat 17 months old, nothing started"
@@ -2120,6 +2148,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2025-07-18 + 120 days (typical first permit) = 2025-11-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "plat 17 months old, nothing started"
@@ -2194,6 +2223,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2025-07-17 + 120 days (typical first permit) = 2025-11-14. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "plat 17 months old, nothing started",
 "project": "product or stage to confirm",
@@ -2269,6 +2299,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-11-12 + 24 days to record + 120 days (typical first permit) = 2027-04-05. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: near 17333 W LITTLE YORK RD, HOUSTON, TX 77084",
@@ -2344,6 +2375,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-11-05 + 24 days to record + 120 days (typical first permit) = 2027-03-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner TISA JONES not tied to the builder",
@@ -2419,6 +2451,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-11-03 + 24 days to record + 120 days (typical first permit) = 2027-03-27. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: BRIGGS RD CAMERON, NC 28326 (no house number)",
 "hubspot": "Needs HubSpot: lead"
@@ -2493,6 +2526,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-10-22 + 24 days to record + 120 days (typical first permit) = 2027-03-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "project": "1 lots, under 5",
@@ -2568,6 +2602,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-10-15 + 24 days to record + 120 days (typical first permit) = 2027-03-08. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner THOMAS LALICATA not tied to the builder",
@@ -2643,6 +2678,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-10-08 + 24 days to record + 120 days (typical first permit) = 2027-03-01. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "2 lots, under 5",
 "theirs": "no exact parcel: 9703 GREENRIDGE VIEW DR, WILLIS, TX 77318",
@@ -2718,6 +2754,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-09-30 + 24 days to record + 120 days (typical first permit) = 2027-02-21. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: near 7532 CAIRNESFORD WAY, Wake County, NC",
@@ -2793,6 +2830,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-09-17 + 24 days to record + 120 days (typical first permit) = 2027-02-08. Medians from Keenan's sheet"
 },
+"company_id": "35134540911",
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "parcel owner HOLLISTER HOUSTON INVESTMENTS LP not tied to the builder"
@@ -2867,6 +2905,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-09-15 + 24 days to record + 120 days (typical first permit) = 2027-02-06. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: COUNTY ROAD 330, GRANGER, TX 76530 (no house number)",
@@ -2942,6 +2981,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-09-15 + 24 days to record + 120 days (typical first permit) = 2027-02-06. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner DANIEL MILHOLLAND not tied to the builder",
@@ -3017,6 +3057,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-09-03 + 24 days to record + 120 days (typical first permit) = 2027-01-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -3091,6 +3132,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-08-12 + 24 days to record + 120 days (typical first permit) = 2027-01-03. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -3167,6 +3209,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-08-06 + 24 days to record + 120 days (typical first permit) = 2026-12-28. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "parcel owner JARED BAIR & SARAH BAIR not tied to the builder"
@@ -3241,6 +3284,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-08-06 + 24 days to record + 120 days (typical first permit) = 2026-12-28. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner PATRICK DREWS & AMY DREWS not tied to the builder"
@@ -3315,6 +3359,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-08-06 + 24 days to record + 120 days (typical first permit) = 2026-12-28. Medians from Keenan's sheet"
 },
+"company_id": "56463451251",
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)"
 },
@@ -3388,6 +3433,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-07-24 + 24 days to record + 120 days (typical first permit) = 2026-12-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner INTOWNHOMES LTD not tied to the builder",
@@ -3463,6 +3509,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-07-23 + 24 days to record + 120 days (typical first permit) = 2026-12-14. Medians from Keenan's sheet"
 },
+"company_id": "56009678410",
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -3537,6 +3584,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-06-25 + 24 days to record + 120 days (typical first permit) = 2026-11-16. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "1 lots, under 5",
 "theirs": "address check not run yet",
@@ -3612,6 +3660,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-06-25 + 24 days to record + 120 days (typical first permit) = 2026-11-16. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
@@ -3688,6 +3737,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-06-11 + 24 days to record + 120 days (typical first permit) = 2026-11-02. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner MAYA ENTERPRISES GROUP LLC not tied to the builder",
@@ -3763,6 +3813,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-30: development financing is needed at approval = 2026-11-30. Medians from Keenan's sheet"
 },
+"company_id": "56009678410",
 "evidence": {
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -3837,6 +3888,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-29: development financing is needed at approval = 2026-11-29. Medians from Keenan's sheet"
 },
+"company_id": "60776787811",
 "evidence": {
 "project": "product or stage to confirm",
 "theirs": "parcel owner STEVEN DANIELS & KRISTEN DANIELS not tied to the builder",
@@ -3912,6 +3964,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-18: development financing is needed at approval = 2026-11-18. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -3986,6 +4039,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-18: development financing is needed at approval = 2026-11-18. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -4060,6 +4114,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-17: development financing is needed at approval = 2026-11-17. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -4125,8 +4180,8 @@
 "id": "pi_raleigh:523782",
 "builder": "GARMAN HOMES LLC",
 "project": "1400 PONDER LAKE PKWY WENDELL 27591",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-11-16",
@@ -4134,9 +4189,8 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-16: development financing is needed at approval = 2026-11-16. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: lead"
-},
+"company_id": "19100250774",
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -4179,8 +4233,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -4207,6 +4261,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-13: development financing is needed at approval = 2026-11-13. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
@@ -4283,6 +4338,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-11: development financing is needed at approval = 2026-11-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
@@ -4359,6 +4415,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-04: development financing is needed at approval = 2026-11-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "product or stage to confirm",
 "theirs": "no exact parcel: near 2467 WEST RIVER RD, FRANKLINTON, Franklin County, NC",
@@ -4434,6 +4491,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-03: development financing is needed at approval = 2026-11-03. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
@@ -4507,6 +4565,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-03: development financing is needed at approval = 2026-11-03. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "not_financed": "loan check not checked",
@@ -4583,6 +4642,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-10-27: development financing is needed at approval = 2026-10-27. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: 3328 A S ALSTON AVE, Durham County, NC"
@@ -4657,6 +4717,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-10-19: development financing is needed at approval = 2026-10-19. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found"
 },
@@ -4730,6 +4791,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-10-14: development financing is needed at approval = 2026-10-14. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "contact_on_file": "none on file (HubSpot checked first)",
 "paid_lookup": "lookup done: bad_email"
@@ -4804,6 +4866,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-10-09: development financing is needed at approval = 2026-10-09. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: BRUCE GARNER RD, Granville County, NC (no house number)",
@@ -4879,6 +4942,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-10-05: development financing is needed at approval = 2026-10-05. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner RCF I LLC not tied to the builder",
@@ -4954,6 +5018,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-10-04: development financing is needed at approval = 2026-10-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner DEAN BYRNE & SUSAN BYRNE not tied to the builder",
@@ -5029,6 +5094,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-10-02: development financing is needed at approval = 2026-10-02. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -5103,6 +5169,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-25: development financing is needed at approval = 2026-09-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "theirs": "no exact parcel: MITCHELL MILL RD, Wake County, NC (no house number)",
@@ -5178,6 +5245,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-23: development financing is needed at approval = 2026-09-23. Medians from Keenan's sheet"
 },
+"company_id": "58428897426",
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: 9426 Brief Rd, Mecklenburg County, NC"
@@ -5252,6 +5320,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-21: development financing is needed at approval = 2026-09-21. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: 443 INFINITY RD, Durham County, NC",
@@ -5327,6 +5396,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-17: development financing is needed at approval = 2026-09-17. Medians from Keenan's sheet"
 },
+"company_id": "56006619462",
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "address check not run yet",
@@ -5402,6 +5472,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-16: development financing is needed at approval = 2026-09-16. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)"
 },
@@ -5475,6 +5546,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-16: development financing is needed at approval = 2026-09-16. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: near 1427 MOONSTONE DR MATTHEWS, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -5549,6 +5621,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-04: development financing is needed at approval = 2026-09-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -5614,8 +5687,8 @@
 "id": "pi:1674735",
 "builder": "Keystone Custom Homes (Evans Coghill Homes)",
 "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup. approval+ hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-09-02",
@@ -5623,10 +5696,10 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-02: development financing is needed at approval = 2026-09-02. Medians from Keenan's sheet"
 },
+"company_id": "36527865891",
 "evidence": {
 "theirs": "map area: parcel owner KEY COG HOLDINGS NC II LLC not tied to the builder",
-"contact_on_file": "none on file (HubSpot checked first)",
-"hubspot": "Needs HubSpot: not read back yet"
+"contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
 "entity_named": {
@@ -5662,16 +5735,16 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "waits until every gate passes: theirs"
+"result": "wait",
+"why": "eligible: every gate passes, none on file"
 },
 "approval": {
 "result": "pass",
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "after the contact lookup"
 },
 "owner_set": {
 "result": "n/a",
@@ -5698,6 +5771,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-26: development financing is needed at approval = 2026-08-26. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -5773,6 +5847,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-25: development financing is needed at approval = 2026-08-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "parcel owner JOESPH KOEHLER not tied to the builder"
@@ -5847,6 +5922,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-24: development financing is needed at approval = 2026-08-24. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
@@ -5923,6 +5999,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-19: development financing is needed at approval = 2026-08-19. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner PINE ROCK SOUTH LTD not tied to the builder",
@@ -5998,6 +6075,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-19: development financing is needed at approval = 2026-08-19. Medians from Keenan's sheet"
 },
+"company_id": "31360553079",
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "address check not run yet"
@@ -6072,6 +6150,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-19: development financing is needed at approval = 2026-08-19. Medians from Keenan's sheet"
 },
+"company_id": "43372527259",
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)"
@@ -6146,6 +6225,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-18: development financing is needed at approval = 2026-08-18. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: 710 NORTH ST, Durham County, NC"
@@ -6220,6 +6300,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-17: development financing is needed at approval = 2026-08-17. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "parcel owner RED FOX VENTURES LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -6294,9 +6375,10 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-11: development financing is needed at approval = 2026-08-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
-"contact_on_file": "none on file (HubSpot checked first)",
+"contact_on_file": "every email flagged",
 "paid_lookup": "lookup done: bad_email"
 },
 "gates": {
@@ -6330,7 +6412,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "none on file (HubSpot checked first)"
+"why": "every email flagged"
 },
 "paid_lookup": {
 "result": "flag",
@@ -6369,6 +6451,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-07: development financing is needed at approval = 2026-08-07. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: 1012 W MURRAY AVE, Durham County, NC",
@@ -6444,6 +6527,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-07: development financing is needed at approval = 2026-08-07. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -6519,6 +6603,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-07: development financing is needed at approval = 2026-08-07. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: Mason RD, Richmond, TX 77407 (no house number)",
@@ -6594,6 +6679,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-31: development financing is needed at approval = 2026-07-31. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: 3720 RANDOLPH RD, Durham County, NC"
@@ -6668,6 +6754,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-27: development financing is needed at approval = 2026-07-27. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)",
 "allocated": "Was with Mike: already allocated (rep history kept, not re-queued)"
@@ -6746,6 +6833,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-20: development financing is needed at approval = 2026-07-20. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -6817,6 +6905,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-15: development financing is needed at approval = 2026-07-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: 7235 THERMAL FDP, Mecklenburg County, NC"
 },
@@ -6890,6 +6979,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-14: development financing is needed at approval = 2026-07-14. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: Madden RD, Richmond, TX 77407 (no house number)",
@@ -6965,6 +7055,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-13: development financing is needed at approval = 2026-07-13. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "address check not run yet",
@@ -7031,8 +7122,8 @@
 "id": "pi:1674966",
 "builder": "Plattner Custom Builders",
 "project": "Giordano",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "paid lookup",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup. approval+ hubspot- owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-07-08",
@@ -7040,9 +7131,9 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-08: development financing is needed at approval = 2026-07-08. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
-"theirs": "parcel owner JOSEPH GIORDANO not tied to the builder",
-"hubspot": "Needs HubSpot: not read back yet"
+"theirs": "parcel owner JOSEPH GIORDANO not tied to the builder"
 },
 "gates": {
 "entity_named": {
@@ -7078,16 +7169,16 @@
 "why": "a phone on file"
 },
 "paid_lookup": {
-"result": "n/a",
-"why": "contact already on file"
+"result": "wait",
+"why": "eligible: completes the contact (no email on file) and checks the phone on file"
 },
 "approval": {
 "result": "pass",
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "after the contact lookup"
 },
 "owner_set": {
 "result": "n/a",
@@ -7114,6 +7205,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-02: development financing is needed at approval = 2026-07-02. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -7185,6 +7277,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-01: development financing is needed at approval = 2026-07-01. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder"
@@ -7259,6 +7352,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-01: development financing is needed at approval = 2026-07-01. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "hubspot": "Needs HubSpot: company, contact, lead"
 },
@@ -7332,6 +7426,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-01: development financing is needed at approval = 2026-07-01. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -7408,6 +7503,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-01: development financing is needed at approval = 2026-07-01. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: near 221 BISHOP BLVD, HUTTO, TX 78634",
@@ -7483,6 +7579,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-01: development financing is needed at approval = 2026-07-01. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: CREEDMOOR RD, Wake County, NC (no house number)",
 "hubspot": "Needs HubSpot: company, contact, lead"
@@ -7557,6 +7654,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-29: development financing is needed at approval = 2026-06-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -7632,6 +7730,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-27: development financing is needed at approval = 2026-06-27. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: 2634 KIRK RD, Durham County, NC",
@@ -7707,6 +7806,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-23: development financing is needed at approval = 2026-06-23. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: MAGER LN, HUTTO, TX 78634 (no house number)"
@@ -7781,6 +7881,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-19: development financing is needed at approval = 2026-06-19. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -7856,6 +7957,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-16: development financing is needed at approval = 2026-06-16. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -7932,6 +8034,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-11: development financing is needed at approval = 2026-06-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "parcel owner LISA QUINTANAR & RINGO QUINTANAR not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -8006,6 +8109,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-11: development financing is needed at approval = 2026-06-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: 2000 CRADOCK WAY, Durham County, NC",
@@ -8081,6 +8185,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-10: development financing is needed at approval = 2026-06-10. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -8155,6 +8260,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-08: development financing is needed at approval = 2026-06-08. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -8231,6 +8337,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Site Plan Approved 2025-08-04: development financing is needed at approval = 2025-08-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "plan approved 2025-08-04, over 12 months ago; plat not on record"
@@ -8305,6 +8412,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Site Plan Approved 2025-03-20: development financing is needed at approval = 2025-03-20. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "timely": "plan approved 2025-03-20, over 12 months ago; plat not on record"
@@ -8379,9 +8487,10 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "every email flagged"
 },
 "gates": {
 "entity_named": {
@@ -8414,7 +8523,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "none on file (HubSpot checked first)"
+"why": "every email flagged"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -8453,6 +8562,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "theirs": "no exact parcel: near 2422 LUCKY ST, HOUSTON, TX 77088"
@@ -8527,6 +8637,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -8598,6 +8709,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: 4141 ALMEDA GENOA RD, HOUSTON, TX 77048",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -8672,6 +8784,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -8746,6 +8859,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -8820,6 +8934,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner PETER BAHAM not tied to the builder",
@@ -8895,6 +9010,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -8970,6 +9086,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -9045,6 +9162,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -9119,6 +9237,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -9193,6 +9312,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner AERIC OAK LLC not tied to the builder",
@@ -9268,6 +9388,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -9342,6 +9463,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
@@ -9418,6 +9540,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -9492,6 +9615,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-01 + 143 days (typical approval) = 2027-04-23. Medians from Keenan's sheet"
 },
+"company_id": "30377209750",
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
@@ -9566,6 +9690,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-25 + 143 days (typical approval) = 2027-04-17. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "address check not run yet",
@@ -9641,6 +9766,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-20 + 143 days (typical approval) = 2027-04-12. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner CAROLINA FOREST PRODUCTS INC not tied to the builder",
@@ -9716,6 +9842,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-20 + 143 days (typical approval) = 2027-04-12. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: ANDOVER WAY SPRING LAKE, NC 28390 (no house number)",
@@ -9791,6 +9918,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-16 + 143 days (typical approval) = 2027-04-08. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "address check not run yet",
@@ -9866,6 +9994,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-12 + 143 days (typical approval) = 2027-04-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -9931,8 +10060,8 @@
 "id": "pi_raleigh:483194",
 "builder": "Chesapeake Homes (Raleigh)",
 "project": "Renaissance Park",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "timing": {
 "label": "Plan filed",
 "date": "2026-11-10",
@@ -9940,9 +10069,9 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-10 + 143 days (typical approval) = 2027-04-02. Medians from Keenan's sheet"
 },
+"company_id": "39090536746",
 "evidence": {
-"theirs": "no exact parcel: 717 MOONBEAM DR, Wake County, NC",
-"hubspot": "Needs HubSpot: lead"
+"theirs": "no exact parcel: 717 MOONBEAM DR, Wake County, NC"
 },
 "gates": {
 "entity_named": {
@@ -9986,8 +10115,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -10014,6 +10143,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-26 + 143 days (typical approval) = 2027-03-18. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: 10227 MOORES CHAPEL RD CHARLOTTE, NC"
@@ -10088,6 +10218,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-15 + 143 days (typical approval) = 2027-03-07. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -10162,6 +10293,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-05 + 143 days (typical approval) = 2027-02-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
@@ -10238,6 +10370,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-05 + 143 days (typical approval) = 2027-02-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {},
 "gates": {
 "entity_named": {
@@ -10309,6 +10442,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-05 + 143 days (typical approval) = 2027-02-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: SIERRA RD, York County, SC (no house number)",
@@ -10384,6 +10518,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-04 + 143 days (typical approval) = 2027-02-24. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -10458,6 +10593,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-01 + 143 days (typical approval) = 2027-02-21. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: near 5826 HAWKS BEND LN, Wake County, NC",
@@ -10533,6 +10669,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-28 + 143 days (typical approval) = 2027-02-18. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -10607,6 +10744,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-25 + 143 days (typical approval) = 2027-02-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -10682,6 +10820,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-24 + 143 days (typical approval) = 2027-02-14. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "no exact parcel: near 916 JASON LYLE DR, York County, SC"
 },
@@ -10755,6 +10894,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-23 + 143 days (typical approval) = 2027-02-13. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
@@ -10831,6 +10971,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-22 + 143 days (typical approval) = 2027-02-12. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "product or stage to confirm",
@@ -10906,6 +11047,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-18 + 143 days (typical approval) = 2027-02-08. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -10981,6 +11123,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-17 + 143 days (typical approval) = 2027-02-07. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner SEMHAR WOLDESLASSIE not tied to the builder"
@@ -11055,6 +11198,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-14 + 143 days (typical approval) = 2027-02-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
@@ -11130,6 +11274,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-14 + 143 days (typical approval) = 2027-02-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
@@ -11206,6 +11351,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-02 + 143 days (typical approval) = 2027-01-23. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -11280,6 +11426,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-27 + 143 days (typical approval) = 2027-01-17. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "product or stage to confirm"
@@ -11354,6 +11501,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-26 + 143 days (typical approval) = 2027-01-16. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
@@ -11430,6 +11578,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-20 + 143 days (typical approval) = 2027-01-10. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -11505,6 +11654,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-14 + 143 days (typical approval) = 2027-01-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: 7015 LITCHFORD RD, Wake County, NC",
@@ -11580,6 +11730,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-13 + 143 days (typical approval) = 2027-01-03. Medians from Keenan's sheet"
 },
+"company_id": "56468437158",
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: MATHIS AIRPORT PKWY, Forsyth County, GA (no house number)"
@@ -11654,6 +11805,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-12 + 143 days (typical approval) = 2027-01-02. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -11730,6 +11882,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-06 + 143 days (typical approval) = 2026-12-27. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: REID RD, York County, SC (no house number)"
@@ -11804,6 +11957,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-06 + 143 days (typical approval) = 2026-12-27. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: near 2014 MCDANIEL ST, HOUSTON, TX 77093",
@@ -11879,6 +12033,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-31 + 143 days (typical approval) = 2026-12-21. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: SAM WILSON RD, Mecklenburg County, NC (no house number)",
@@ -11954,6 +12109,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-23 + 143 days (typical approval) = 2026-12-13. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (search done; returns when the filing changes)",
@@ -12029,6 +12185,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-23 + 143 days (typical approval) = 2026-12-13. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -12104,6 +12261,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-21 + 143 days (typical approval) = 2026-12-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: near 1700 DUNKIRK DR CHARLOTTE, NC",
@@ -12179,6 +12337,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-20 + 143 days (typical approval) = 2026-12-10. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -12254,6 +12413,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-10 + 143 days (typical approval) = 2026-11-30. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
@@ -12329,6 +12489,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-09 + 143 days (typical approval) = 2026-11-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -12403,6 +12564,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-07 + 143 days (typical approval) = 2026-11-27. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner not on record not tied to the builder",
@@ -12478,6 +12640,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-01 + 143 days (typical approval) = 2026-11-21. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -12552,6 +12715,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-30 + 143 days (typical approval) = 2026-11-20. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "theirs": "parcel owner ML CONSULTING OF SANFORD LLC not tied to the builder"
@@ -12626,6 +12790,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-26 + 143 days (typical approval) = 2026-11-16. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: 1889 KEENER PL, York County, SC",
@@ -12701,6 +12866,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-25 + 143 days (typical approval) = 2026-11-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -12776,6 +12942,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-21 + 143 days (typical approval) = 2026-11-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -12852,6 +13019,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-16 + 143 days (typical approval) = 2026-11-06. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "no exact parcel: 6205 FREEDOM DR CHARLOTTE, NC"
@@ -12926,6 +13094,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-11 + 143 days (typical approval) = 2026-11-01. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (search done; returns when the filing changes)",
 "theirs": "no exact parcel: S MAIN ST, Wake County, NC (no house number)"
@@ -13000,6 +13169,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-10 + 143 days (typical approval) = 2026-10-31. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "no exact parcel: STANCIL FARM RD, Wake County, NC (no house number)",
@@ -13075,6 +13245,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-11-30 + 120 days (typical first permit) = 2027-03-30. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "theirs": "parcel owner KYLIE PIPER & SAM HUGHES not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -13149,6 +13320,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-11-12 + 120 days (typical first permit) = 2027-03-12. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "allocated": "Was with Ben: already allocated (rep history kept, not re-queued)"
 },
@@ -13226,6 +13398,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-11-12 + 120 days (typical first permit) = 2027-03-12. Medians from Keenan's sheet"
 },
+"company_id": "19797255012",
 "evidence": {
 "theirs": "parcel owner ANSELON HARRINGTON not tied to the builder"
 },
@@ -13299,6 +13472,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-11-03 + 120 days (typical first permit) = 2027-03-03. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -13375,6 +13549,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-17 + 120 days (typical first permit) = 2027-01-15. Medians from Keenan's sheet"
 },
+"company_id": "31414020634",
 "evidence": {
 "homebuilder": "may not be a home builder",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -13450,6 +13625,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-17 + 120 days (typical first permit) = 2027-01-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "theirs": "parcel owner POYTHRESS CONSTRUCTION CO INC is another builder",
@@ -13525,6 +13701,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-09-10 + 120 days (typical first permit) = 2027-01-08. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -13601,6 +13778,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-13 + 120 days (typical first permit) = 2026-12-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -13678,6 +13856,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-01-29 + 120 days (typical first permit) = 2026-05-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "4 lots, under 5",
 "theirs": "no exact parcel: 1026 Tennessee St, Kannapolis, NC"
@@ -13752,6 +13931,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-11-13 + 24 days to record + 120 days (typical first permit) = 2027-04-06. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -13829,6 +14009,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-11-05 + 24 days to record + 120 days (typical first permit) = 2027-03-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "web: web lookup: no website found",
@@ -13906,6 +14087,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-09-24 + 24 days to record + 120 days (typical first permit) = 2027-02-15. Medians from Keenan's sheet"
 },
+"company_id": "56009678410",
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet",
@@ -13981,6 +14163,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-09-14 + 24 days to record + 120 days (typical first permit) = 2027-02-05. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -14058,6 +14241,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-07-28 + 24 days to record + 120 days (typical first permit) = 2026-12-19. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -14134,6 +14318,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat in review 2026-06-15 + 24 days to record + 120 days (typical first permit) = 2026-11-06. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -14210,6 +14395,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-10-26: development financing is needed at approval = 2026-10-26. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -14286,6 +14472,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-10-14: development financing is needed at approval = 2026-10-14. Medians from Keenan's sheet"
 },
+"company_id": "30623722333",
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet",
@@ -14361,6 +14548,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-22: development financing is needed at approval = 2026-09-22. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -14437,6 +14625,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-21: development financing is needed at approval = 2026-09-21. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -14513,6 +14702,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-09-09: development financing is needed at approval = 2026-09-09. Medians from Keenan's sheet"
 },
+"company_id": "61434790416",
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet"
@@ -14587,6 +14777,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-25: development financing is needed at approval = 2026-08-25. Medians from Keenan's sheet"
 },
+"company_id": "58428897426",
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet"
@@ -14661,6 +14852,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-05: development financing is needed at approval = 2026-08-05. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
@@ -14738,6 +14930,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-05: development financing is needed at approval = 2026-08-05. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet",
@@ -14813,6 +15006,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-08-03: development financing is needed at approval = 2026-08-03. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "not a home-building project (project name)",
@@ -14889,6 +15083,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-29: development financing is needed at approval = 2026-07-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "held name",
@@ -14966,6 +15161,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-07-20: development financing is needed at approval = 2026-07-20. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -15042,6 +15238,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-29: development financing is needed at approval = 2026-06-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet",
@@ -15117,6 +15314,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-24: development financing is needed at approval = 2026-06-24. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -15193,6 +15391,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-11: development financing is needed at approval = 2026-06-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -15269,6 +15468,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-08: development financing is needed at approval = 2026-06-08. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -15345,6 +15545,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: Plan approved 2026-06-05: development financing is needed at approval = 2026-06-05. Medians from Keenan's sheet"
 },
+"company_id": "43844032875",
 "evidence": {
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
 "homebuilder": "may not be a home builder",
@@ -15422,6 +15623,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: PSA approved 2025-12-16: development financing is needed at approval = 2025-12-16. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "plan approved 2025-12-16, over 12 months ago; plat not on record",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -15498,6 +15700,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-17 + 143 days (typical approval) = 2027-05-09. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -15575,6 +15778,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-17 + 143 days (typical approval) = 2027-05-09. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "not a home-building project (project name)",
@@ -15651,6 +15855,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: PSA in review 2026-12-15: development financing is needed at approval = 2026-12-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "3 lots, under 5",
 "theirs": "address check not run yet"
@@ -15725,6 +15930,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-03 + 143 days (typical approval) = 2027-04-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -15801,6 +16007,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-01 + 143 days (typical approval) = 2027-04-23. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "parcel owner FORSYTH COUNTY not tied to the builder",
@@ -15876,6 +16083,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-12-01 + 143 days (typical approval) = 2027-04-23. Medians from Keenan's sheet"
 },
+"company_id": "36239636764",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -15951,6 +16159,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-29 + 143 days (typical approval) = 2027-04-21. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "not_financed": "loan check not checked",
@@ -16026,6 +16235,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-24 + 143 days (typical approval) = 2027-04-16. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -16102,6 +16312,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-22 + 143 days (typical approval) = 2027-04-14. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet",
@@ -16177,6 +16388,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-20 + 143 days (typical approval) = 2027-04-12. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -16253,6 +16465,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-18 + 143 days (typical approval) = 2027-04-10. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "not a development filing (Forsyth case type BLV)",
@@ -16329,6 +16542,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-17 + 143 days (typical approval) = 2027-04-09. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -16405,6 +16619,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-11 + 143 days (typical approval) = 2027-04-03. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -16481,6 +16696,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-10 + 143 days (typical approval) = 2027-04-02. Medians from Keenan's sheet"
 },
+"company_id": "35376042924",
 "evidence": {
 "project": "project not named",
 "theirs": "address check not run yet"
@@ -16555,6 +16771,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-06 + 143 days (typical approval) = 2027-03-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -16632,6 +16849,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-03 + 143 days (typical approval) = 2027-03-26. Medians from Keenan's sheet"
 },
+"company_id": "30377209750",
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet"
@@ -16706,6 +16924,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-03 + 143 days (typical approval) = 2027-03-26. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -16782,6 +17001,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-03 + 143 days (typical approval) = 2027-03-26. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -16858,6 +17078,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-02 + 143 days (typical approval) = 2027-03-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -16935,6 +17156,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-11-02 + 143 days (typical approval) = 2027-03-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -17012,6 +17234,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-30 + 143 days (typical approval) = 2027-03-22. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a development filing (Forsyth case type VA)",
 "theirs": "parcel owner KELLY DODSON not tied to the builder"
@@ -17086,6 +17309,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-28 + 143 days (typical approval) = 2027-03-20. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -17162,6 +17386,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-27 + 143 days (typical approval) = 2027-03-19. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -17238,6 +17463,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-22 + 143 days (typical approval) = 2027-03-14. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -17314,6 +17540,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-22 + 143 days (typical approval) = 2027-03-14. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "project not named",
 "theirs": "no exact parcel: 604 AVERETTE RD, Wake County, NC",
@@ -17389,6 +17616,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-21 + 143 days (typical approval) = 2027-03-13. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -17465,6 +17693,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-21 + 143 days (typical approval) = 2027-03-13. Medians from Keenan's sheet"
 },
+"company_id": "31646004056",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "address check not run yet"
@@ -17539,6 +17768,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-16 + 143 days (typical approval) = 2027-03-08. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -17615,6 +17845,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-12 + 143 days (typical approval) = 2027-03-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "address check not run yet",
@@ -17690,6 +17921,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-12 + 143 days (typical approval) = 2027-03-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -17767,6 +17999,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-12 + 143 days (typical approval) = 2027-03-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a development filing (Forsyth case type VA)",
 "theirs": "address check not run yet",
@@ -17842,6 +18075,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-09 + 143 days (typical approval) = 2027-03-01. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -17919,6 +18153,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-08 + 143 days (typical approval) = 2027-02-28. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -17995,6 +18230,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-05 + 143 days (typical approval) = 2027-02-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "not a development filing (Forsyth case type BLV)",
@@ -18071,6 +18307,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-10-02 + 143 days (typical approval) = 2027-02-22. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not on record",
 "theirs": "parcel owner Newell Presbyterian Church not tied to the builder",
@@ -18146,6 +18383,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-30 + 143 days (typical approval) = 2027-02-20. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -18222,6 +18460,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-25 + 143 days (typical approval) = 2027-02-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -18299,6 +18538,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-24 + 143 days (typical approval) = 2027-02-14. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -18375,6 +18615,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-23 + 143 days (typical approval) = 2027-02-13. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not on record",
 "theirs": "parcel owner family revocable trust (adjacent parcels) not tied to the builder",
@@ -18450,6 +18691,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-22 + 143 days (typical approval) = 2027-02-12. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -18526,6 +18768,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-20 + 143 days (typical approval) = 2027-02-10. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "not a home-building project (project name)",
@@ -18602,6 +18845,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-18 + 143 days (typical approval) = 2027-02-08. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -18678,6 +18922,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-16 + 143 days (typical approval) = 2027-02-06. Medians from Keenan's sheet"
 },
+"company_id": "35412085923",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "parcel owner TARA HELLER not tied to the builder"
@@ -18752,6 +18997,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-15 + 143 days (typical approval) = 2027-02-05. Medians from Keenan's sheet"
 },
+"company_id": "31646004056",
 "evidence": {
 "project": "project not named",
 "theirs": "address check not run yet"
@@ -18826,6 +19072,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-14 + 143 days (typical approval) = 2027-02-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not on record",
 "not_financed": "loan check not checked",
@@ -18902,6 +19149,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-14 + 143 days (typical approval) = 2027-02-04. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -18977,6 +19225,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-10 + 143 days (typical approval) = 2027-01-31. Medians from Keenan's sheet"
 },
+"company_id": "36239636764",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
@@ -19051,6 +19300,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-09 + 143 days (typical approval) = 2027-01-30. Medians from Keenan's sheet"
 },
+"company_id": "35412085923",
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "address check not run yet"
@@ -19125,6 +19375,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-08 + 143 days (typical approval) = 2027-01-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "not a home-building project (project name)",
@@ -19202,6 +19453,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-03 + 143 days (typical approval) = 2027-01-24. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not on record",
 "not_financed": "loan check not checked",
@@ -19278,6 +19530,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-03 + 143 days (typical approval) = 2027-01-24. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -19354,6 +19607,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-09-01 + 143 days (typical approval) = 2027-01-22. Medians from Keenan's sheet"
 },
+"company_id": "31416043383",
 "evidence": {
 "project": "not a development filing (Forsyth case type ARC)",
 "theirs": "parcel owner SCOTT ADAMS not tied to the builder"
@@ -19428,6 +19682,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-21 + 143 days (typical approval) = 2027-01-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -19504,6 +19759,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-20 + 143 days (typical approval) = 2027-01-10. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -19582,6 +19838,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-19 + 143 days (typical approval) = 2027-01-09. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -19658,6 +19915,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-12 + 143 days (typical approval) = 2027-01-02. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "not a development filing (Forsyth case type BLV)",
@@ -19735,6 +19993,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-10 + 143 days (typical approval) = 2026-12-31. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "address check not run yet"
@@ -19809,6 +20068,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-07 + 143 days (typical approval) = 2026-12-28. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
 "project": "not a development filing (Forsyth case type BLV)",
@@ -19885,6 +20145,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-05 + 143 days (typical approval) = 2026-12-26. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet"
@@ -19959,6 +20220,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-05 + 143 days (typical approval) = 2026-12-26. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -20036,6 +20298,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-04 + 143 days (typical approval) = 2026-12-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
@@ -20110,6 +20373,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-03 + 143 days (typical approval) = 2026-12-24. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "address check not run yet"
@@ -20184,6 +20448,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-03 + 143 days (typical approval) = 2026-12-24. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -20260,6 +20525,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-08-03 + 143 days (typical approval) = 2026-12-24. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -20338,6 +20604,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-31 + 143 days (typical approval) = 2026-12-21. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -20414,6 +20681,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-25 + 143 days (typical approval) = 2026-12-15. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -20490,6 +20758,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-22 + 143 days (typical approval) = 2026-12-12. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet"
@@ -20564,6 +20833,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-16 + 143 days (typical approval) = 2026-12-06. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -20640,6 +20910,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-15 + 143 days (typical approval) = 2026-12-05. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet"
@@ -20714,6 +20985,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-10 + 143 days (typical approval) = 2026-11-30. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -20791,6 +21063,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-10 + 143 days (typical approval) = 2026-11-30. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a development filing (Forsyth case type BLV)",
 "theirs": "address check not run yet",
@@ -20866,6 +21139,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-07-07 + 143 days (typical approval) = 2026-11-27. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "project not named",
 "not_financed": "loan screen not run (held until screened; returns when the morning screen runs)",
@@ -20941,6 +21215,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-30 + 143 days (typical approval) = 2026-11-20. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -21018,6 +21293,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-29 + 143 days (typical approval) = 2026-11-19. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
 "theirs": "parcel owner BRYAN SUMMERS bought on 2026-07-01, after the filing (2026-06-29), not tied to the builder",
@@ -21093,6 +21369,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-26 + 143 days (typical approval) = 2026-11-16. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "may not be a home builder",
 "theirs": "address check not run yet",
@@ -21168,6 +21445,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-24 + 143 days (typical approval) = 2026-11-14. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -21244,6 +21522,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-24 + 143 days (typical approval) = 2026-11-14. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -21321,6 +21600,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-22 + 143 days (typical approval) = 2026-11-12. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "homebuilder": "builder not on record",
 "theirs": "parcel owner SHRI GROUP LLC not tied to the builder",
@@ -21396,6 +21676,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-15 + 143 days (typical approval) = 2026-11-05. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -21473,6 +21754,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-12 + 143 days (typical approval) = 2026-11-02. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "address": "no location on record (no street address or lat/long; returns when Keenan adds one)",
@@ -21550,6 +21832,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-11 + 143 days (typical approval) = 2026-11-01. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -21627,6 +21910,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-08 + 143 days (typical approval) = 2026-10-29. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -21703,6 +21987,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-04 + 143 days (typical approval) = 2026-10-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "project": "not a home-building project (project name)",
 "not_financed": "loan check not checked",
@@ -21778,6 +22063,7 @@
 "kind": "Development",
 "basis": "Estimate, not a recorded date: plan filed 2026-06-04 + 143 days (typical approval) = 2026-10-25. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "entity_named": "no company named (returns when a lot deed records the buyer)",
 "homebuilder": "builder not on record",
@@ -21855,6 +22141,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-04 + 120 days (typical first permit) = 2026-12-02. Medians from Keenan's sheet"
 },
+"company_id": "29955689475",
 "evidence": {
 "timely": "Plat recorded, past the window",
 "theirs": "address check not run yet"
@@ -21929,6 +22216,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-24 + 120 days (typical first permit) = 2026-11-21. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "theirs": "address check not run yet",
@@ -22004,6 +22292,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-23 + 120 days (typical first permit) = 2026-11-20. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "web: web lookup: not a homebuilder",
@@ -22079,6 +22368,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-23 + 120 days (typical first permit) = 2026-11-20. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -22156,6 +22446,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-15 + 120 days (typical first permit) = 2026-11-12. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "theirs": "address check not run yet",
@@ -22231,6 +22522,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-14 + 120 days (typical first permit) = 2026-11-11. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -22307,6 +22599,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-09 + 120 days (typical first permit) = 2026-11-06. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "theirs": "address check not run yet"
@@ -22381,6 +22674,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-09 + 120 days (typical first permit) = 2026-11-06. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -22457,6 +22751,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-06-25 + 120 days (typical first permit) = 2026-10-23. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -22533,6 +22828,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-06-25 + 120 days (typical first permit) = 2026-10-23. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -22609,6 +22905,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-06-11 + 120 days (typical first permit) = 2026-10-09. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "project": "lot count not on record (Signal Explorer; returns when the filing changes)",
@@ -22685,6 +22982,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-06-11 + 120 days (typical first permit) = 2026-10-09. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -22761,6 +23059,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-06-11 + 120 days (typical first permit) = 2026-10-09. Medians from Keenan's sheet"
 },
+"company_id": "35461790834",
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
@@ -22836,6 +23135,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-06-11 + 120 days (typical first permit) = 2026-10-09. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "theirs": "address check not run yet"
@@ -22910,6 +23210,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-06-10 + 120 days (typical first permit) = 2026-10-08. Medians from Keenan's sheet"
 },
+"company_id": null,
 "evidence": {
 "timely": "Plat recorded, past the window",
 "homebuilder": "web: web lookup: no website found",
@@ -45113,8 +45414,8 @@
 "id": "pl:S-48121-02624|Grand Homes",
 "builder": "Grand Homes",
 "project": "Grand Oaks At Green Meadows Phase 1A",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02624",
 "metro": "Dallas",
@@ -45132,9 +45433,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-10-15 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -45177,8 +45476,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -45608,8 +45907,8 @@
 "id": "pl:S-48085-04353|Shaddock Homes",
 "builder": "Shaddock Homes",
 "project": "Ridgeline Addition (Gcn)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04353",
 "metro": "Dallas",
@@ -45627,9 +45926,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-24 + 120 days (typical first permit) = 2026-11-21. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -45672,8 +45969,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -45768,8 +46065,8 @@
 "id": "pl:S-48085-04339|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Ten Mile Creek Phase 2 (Ccl)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04339",
 "metro": "Dallas",
@@ -45787,9 +46084,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-28 + 120 days (typical first permit) = 2026-11-25. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -45832,8 +46127,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -48762,7 +49057,7 @@
 "metro": "Jacksonville",
 "lots": 22,
 "rank": "",
-"company_id": "",
+"company_id": "38301249960",
 "approved_at": "2026-12-23",
 "county": "Duval",
 "type": "Project (plan filed)",
@@ -48775,7 +49070,7 @@
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, contact, Lead"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -48820,7 +49115,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, contact, Lead"
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -48998,7 +49293,7 @@
 "metro": "Jacksonville",
 "lots": 38,
 "rank": "",
-"company_id": "",
+"company_id": "31402953217",
 "approved_at": "2026-12-23",
 "county": "Duval",
 "type": "Project (plan filed)",
@@ -49011,7 +49306,7 @@
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, contact, Lead"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -49056,7 +49351,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, contact, Lead"
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -49394,7 +49689,7 @@
 "metro": "Jacksonville",
 "lots": 177,
 "rank": "",
-"company_id": "",
+"company_id": "30635479470",
 "approved_at": "",
 "county": "Duval",
 "type": "Lead (filing)",
@@ -50817,7 +51112,7 @@
 "metro": "Jacksonville",
 "lots": 29,
 "rank": "",
-"company_id": "",
+"company_id": "30635479470",
 "approved_at": "2026-12-23",
 "county": "Duval",
 "type": "Project (plan filed)",
@@ -50830,7 +51125,7 @@
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, contact, Lead"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -50875,7 +51170,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, contact, Lead"
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -50898,7 +51193,7 @@
 "metro": "Jacksonville",
 "lots": null,
 "rank": "",
-"company_id": "",
+"company_id": "30635479470",
 "approved_at": "",
 "county": "St. Johns",
 "type": "Project (plan filed)",
@@ -51132,8 +51427,8 @@
 "id": "cl:S-13097-00031|Kerley Family Homes",
 "builder": "Kerley Family Homes",
 "project": "Walters Creek",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13097-00031",
 "metro": "Atlanta",
@@ -51148,9 +51443,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-27 + 120 days (typical first permit) = 2027-02-24. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -51193,8 +51486,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -51210,8 +51503,8 @@
 "id": "cl:S-48085-04353|Grand Homes",
 "builder": "Grand Homes",
 "project": "Ridgeline Addition (Gcn)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48085-04353",
 "metro": "Dallas",
@@ -51226,9 +51519,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-24 + 120 days (typical first permit) = 2026-11-21. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -51271,8 +51562,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -52077,8 +52368,8 @@
 "id": "cl:S-48201-01232|ZOOM HOMES LLC",
 "builder": "ZOOM HOMES LLC",
 "project": "Tuskegee Estates",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48201-01232",
 "metro": "Houston",
@@ -52093,9 +52384,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-11-12 + 120 days (typical first permit) = 2027-03-12. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -52138,8 +52427,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -52155,8 +52444,8 @@
 "id": "cl:S-48121-02635|TGC Custom Homes",
 "builder": "TGC Custom Homes",
 "project": "Clear Creek Meadows",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48121-02635",
 "metro": "Dallas",
@@ -52172,8 +52461,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-30 + 120 days (typical first permit) = 2027-02-27. Medians from Keenan's sheet"
 },
 "evidence": {
-"not_financed": "loan screen: unsure",
-"hubspot": "Needs HubSpot: Lead"
+"not_financed": "loan screen: unsure"
 },
 "gates": {
 "entity_named": {
@@ -52217,8 +52505,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -52234,8 +52522,8 @@
 "id": "cl:S-48085-04352|Shaddock Homes",
 "builder": "Shaddock Homes",
 "project": "Aster Park Phase 2 (Cmc)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48085-04352",
 "metro": "Dallas",
@@ -52250,9 +52538,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-21 + 120 days (typical first permit) = 2026-12-19. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -52295,8 +52581,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -52551,8 +52837,8 @@
 "id": "cl:S-12057-00890|MARONDA HOMES",
 "builder": "MARONDA HOMES",
 "project": "Towns At Walden Square",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-12057-00890",
 "metro": "Tampa",
@@ -52567,9 +52853,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-07 + 120 days (typical first permit) = 2026-11-04. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -52612,8 +52896,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -53092,8 +53376,8 @@
 "id": "cl:S-12057-01017|DOMAIN HOMES INC",
 "builder": "DOMAIN HOMES INC",
 "project": "Robles Ybor Village",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-12057-01017",
 "metro": "Tampa",
@@ -53108,9 +53392,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-04-07 + 120 days (typical first permit) = 2026-08-05. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -53153,8 +53435,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -53542,8 +53824,8 @@
 "id": "cl:S-12057-00897|CARDEL FL HOMES LLC",
 "builder": "CARDEL FL HOMES LLC",
 "project": "Southwind",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-12057-00897",
 "metro": "Tampa",
@@ -53558,9 +53840,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-02-12 + 120 days (typical first permit) = 2026-06-12. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -53603,8 +53883,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -59012,8 +59292,8 @@
 "id": "cl:S-48157-00134|Sullivan Brothers Family of Companies",
 "builder": "Sullivan Brothers Family of Companies",
 "project": "Fulshear Lakes Hillside",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48157-00134",
 "metro": "Houston",
@@ -59029,8 +59309,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-27 + 120 days (typical first permit) = 2026-12-25. Medians from Keenan's sheet"
 },
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
-"hubspot": "Needs HubSpot: Lead"
+"homebuilder": "web not checked yet: checked: no website of its own confirmed"
 },
 "gates": {
 "entity_named": {
@@ -59074,8 +59353,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -60875,8 +61154,8 @@
 "id": "cl:S-13117-00181|Patrick Malloy Communities",
 "builder": "Patrick Malloy Communities",
 "project": "Broadhollow",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13117-00181",
 "metro": "Atlanta",
@@ -60891,9 +61170,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-31 + 120 days (typical first permit) = 2026-12-29. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -60936,8 +61213,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -60953,8 +61230,8 @@
 "id": "cl:S-48085-04308|Sumeer Homes",
 "builder": "Sumeer Homes",
 "project": "South Meadow Phase I (Cml)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48085-04308",
 "metro": "Dallas",
@@ -60969,9 +61246,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-06-26 + 120 days (typical first permit) = 2026-10-24. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -61014,8 +61289,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -61107,8 +61382,8 @@
 "id": "cl:S-48121-02416|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Tradition Central Phase 3B",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48121-02416",
 "metro": "Dallas",
@@ -61123,9 +61398,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-11-20 + 120 days (typical first permit) = 2027-03-20. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -61168,8 +61441,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -61822,90 +62095,11 @@
 }
 },
 {
-"id": "cl:S-37101-05138|Chesapeake Homes",
-"builder": "Chesapeake Homes",
-"project": "Highgate Ph 5",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-37101-05138",
-"metro": "Raleigh",
-"lots": 12,
-"rank": "",
-"company_id": "42404684624",
-"approved_at": "",
-"timing": {
-"label": "Plat recorded",
-"date": "2024-05-03",
-"need_on": "2024-08-31",
-"kind": "Construction",
-"basis": "Estimate, not a recorded date: plat recorded 2024-05-03 + 120 days (typical first permit) = 2024-08-31. Medians from Keenan's sheet"
-},
-"evidence": {
-"timely": "call window: not in a window",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Chesapeake Homes"
-},
-"address": {
-"result": "pass",
-"why": "coordinates only: 35.67283, -78.47670"
-},
-"timely": {
-"result": "held",
-"why": "call window: not in a window"
-},
-"homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
-},
-"project": {
-"result": "pass",
-"why": "12 lots"
-},
-"not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at timely"
-},
-"approval": {
-"result": "n/a",
-"why": "held at timely"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-}
-},
-{
 "id": "cl:S-48157-00235|Clarity Homes",
 "builder": "Clarity Homes",
 "project": "Fulshear Lakes Creekside",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48157-00235",
 "metro": "Houston",
@@ -61920,9 +62114,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-27 + 120 days (typical first permit) = 2026-12-25. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -61965,8 +62157,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -69632,7 +69824,7 @@
 "site_code": "S-37119-00746",
 "metro": "Charlotte",
 "lots": 53,
-"rank": "50",
+"rank": "52",
 "company_id": "17254256248",
 "approved_at": "",
 "timing": null,
@@ -69702,8 +69894,8 @@
 "id": "pl:S-13117-00140|KM Homes",
 "builder": "KM Homes",
 "project": "Glory Meadows",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-13117-00140",
 "metro": "Atlanta",
@@ -69721,9 +69913,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2025-11-05 + 120 days (typical first permit) = 2026-03-05. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -69766,8 +69956,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -78877,6 +79067,88 @@
 }
 },
 {
+"id": "pl:S-37101-05138|Chesapeake Homes",
+"builder": "Chesapeake Homes",
+"project": "Highgate Ph 5",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "every project (fix 1)",
+"site_code": "S-37101-05138",
+"metro": "Raleigh",
+"lots": 12,
+"rank": "",
+"company_id": "42404684624",
+"approved_at": "",
+"county": "Johnston",
+"type": "Project (subdivided)",
+"prioritizer": "candidate",
+"timing": {
+"label": "Plat recorded",
+"date": "2024-05-03",
+"need_on": "2024-08-31",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2024-05-03 + 120 days (typical first permit) = 2024-08-31. Medians from Keenan's sheet"
+},
+"evidence": {
+"timely": "plat 32 months old, nothing started",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Chesapeake Homes"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 35.67283, -78.47670"
+},
+"timely": {
+"result": "held",
+"why": "plat 32 months old, nothing started"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "12 lots"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
 "id": "pl:S-37101-05150|Scott Lee Homes",
 "builder": "Scott Lee Homes",
 "project": "Kamdon Ranch Ph 2B",
@@ -79743,8 +80015,8 @@
 "id": "pl:S-37101-10213|Gammon Communities",
 "builder": "Gammon Communities",
 "project": "The Reserves  At Old  Sanders",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-37101-10213",
 "metro": "Raleigh",
@@ -79763,7 +80035,8 @@
 "basis": "Lot purchase 2026-04-07 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"paid_lookup": "lookup done: bad_email"
 },
 "gates": {
 "entity_named": {
@@ -79799,12 +80072,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "flag",
+"why": "lookup done: bad_email"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "needs contact: the paid lookup found none (bad_email)"
 },
 "hubspot": {
 "result": "n/a",
@@ -79824,8 +80097,8 @@
 "id": "pl:S-37101-10223|Fleming Homes",
 "builder": "Fleming Homes",
 "project": "Whisper Hill",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-37101-10223",
 "metro": "Raleigh",
@@ -79878,8 +80151,8 @@
 "why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: completes the contact (no email on file) and checks the phone on file"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "wait",
@@ -80150,6 +80423,85 @@
 }
 },
 {
+"id": "pl:NL-DB9D4346|Chesapeake Homes",
+"builder": "Chesapeake Homes",
+"project": "Renaissance Park",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"origin": "every project (fix 1)",
+"site_code": "NL-DB9D4346",
+"metro": "Raleigh",
+"lots": 14,
+"rank": "",
+"company_id": "42404684624",
+"approved_at": "",
+"county": "Wake",
+"type": "Project (plan filed)",
+"prioritizer": "candidate",
+"timing": {
+"label": "Plan filed",
+"date": "2026-11-10",
+"need_on": "2027-04-02",
+"kind": "Development",
+"basis": "Estimate, not a recorded date: plan filed 2026-11-10 + 143 days (typical approval) = 2027-04-02. Medians from Keenan's sheet"
+},
+"evidence": {},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Chesapeake Homes"
+},
+"address": {
+"result": "pass",
+"why": "717 MOONBEAM DR, Wake County, NC"
+},
+"timely": {
+"result": "pass",
+"why": "in window: opens 2027-01-02"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "14 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "contact already on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
 "id": "pl:S-37183-05005|Baker Residential",
 "builder": "Baker Residential",
 "project": "Atwater Station",
@@ -80389,8 +80741,8 @@
 "id": "pl:S-37183-00042|McKee Homes",
 "builder": "McKee Homes",
 "project": "Holston",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-37183-00042",
 "metro": "Raleigh",
@@ -80408,9 +80760,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-09-16 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -80453,8 +80803,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",

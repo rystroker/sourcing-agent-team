@@ -12,13 +12,13 @@
   "rules_hash": "b4eb50e7edbf"
  },
  "Held view": {
-  "as_of": "2026-12-24T21:11:31Z",
-  "projects": 1040,
+  "as_of": "2026-12-25T02:53:41Z",
+  "projects": 1041,
   "rules_hash": "b4eb50e7edbf",
   "steps": {
-   "Needs HubSpot": 34,
-   "Needs contact": 10,
-   "Pool": 17,
+   "Needs HubSpot": 12,
+   "Needs contact": 11,
+   "Pool": 37,
    "held: address": 51,
    "held: allocated": 16,
    "held: entity_named": 62,
@@ -31,7 +31,8 @@
    "waiting on project, theirs": 2,
    "waiting on theirs": 13,
    "waiting on timely": 1,
-   "waiting on timely, homebuilder": 4
+   "waiting on timely, homebuilder": 4,
+   "your approval": 2
   }
  },
  "Lead gates page": {

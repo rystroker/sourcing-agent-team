@@ -1,30 +1,31 @@
 {
  "date": "2026-12-24",
  "source": "the Project Ledger (data/events/funnel.csv, qualified events; scripts/ledger_view.py); data/signal-explorer/projects.csv",
- "as_of": "2026-12-24T21:11:31Z",
+ "as_of": "2026-12-25T02:53:41Z",
  "rules_hash": "b4eb50e7edbf",
  "steps": {
   "held: homebuilder": 105,
   "held: entity_named": 62,
-  "Needs contact": 10,
+  "Needs contact": 11,
   "held: project": 107,
   "waiting on theirs": 13,
-  "Pool": 17,
+  "Pool": 37,
   "held: allocated": 16,
-  "Needs HubSpot": 34,
+  "Needs HubSpot": 12,
   "held: address": 51,
   "held: timely": 609,
   "waiting on project, theirs": 2,
+  "paid lookup": 2,
   "waiting on homebuilder": 5,
   "waiting on timely, homebuilder": 4,
   "waiting on timely": 1,
   "waiting on homebuilder, not_financed": 2,
-  "paid lookup": 2
+  "your approval": 2
  },
- "gates_rows": 1040,
- "not_in_pool": 749,
+ "gates_rows": 1041,
+ "not_in_pool": 751,
  "held": 749,
- "passed": 0,
+ "passed": 2,
  "held_allocated": 201,
  "held_other": 0,
  "allocated_left_out": {
@@ -32,30 +33,30 @@
   "with a rep before": 99
  },
  "ledger": {
-  "projects": 1040,
+  "projects": 1041,
   "held": 950,
   "held_with_rep": 201,
   "shown": 749,
   "not_held": {
-   "Needs contact": 10,
+   "Needs contact": 11,
    "waiting on theirs": 13,
-   "Pool": 17,
-   "Needs HubSpot": 33,
+   "Pool": 37,
+   "Needs HubSpot": 11,
    "waiting on project, theirs": 2,
+   "paid lookup": 2,
    "waiting on homebuilder": 5,
    "waiting on timely, homebuilder": 4,
    "waiting on timely": 1,
-   "waiting on homebuilder, not_financed": 2,
-   "paid lookup": 2
+   "waiting on homebuilder, not_financed": 2
   },
-  "passed": 0,
+  "passed": 2,
   "not_held_with_rep": 1
  },
  "by_who": {
   "Keenan's sheet data": 113,
-  "A rule change (Ryan)": 140,
+  "A rule change (Ryan)": 141,
   "Research a thread can do": 37,
-  "Stays held": 459
+  "Stays held": 458
  },
  "who_labels": {
   "keenan": "Keenan's sheet data",
@@ -74,7 +75,7 @@
   "keenan": "Keenan confirms it on his sheet"
  },
  "no_data": 48,
- "searches_not_run": 0,
+ "searches_not_run": 1,
  "sections": [
   {
    "gate": "entity_named",
@@ -2676,20 +2677,6 @@
        "owed": []
       },
       {
-       "id": "cl:S-37101-05138|Chesapeake Homes",
-       "builder": "Chesapeake Homes",
-       "project": "Highgate Ph 5",
-       "market": "Raleigh",
-       "lots": "12",
-       "filed": "2024-05-03",
-       "stage": "plat recorded",
-       "rep": "Touched",
-       "origin": "ranked",
-       "why": "call window: not in a window",
-       "research": "",
-       "owed": []
-      },
-      {
        "id": "cl:S-37069-00077|Davson Custom Homes Company",
        "builder": "Davson Custom Homes Company",
        "project": "Pilot Ridge",
@@ -2914,7 +2901,7 @@
        "owed": []
       }
      ],
-     "count": 113,
+     "count": 112,
      "not_run": 0
     },
     {
@@ -5526,6 +5513,22 @@
        "owed": []
       },
       {
+       "id": "pl:S-37101-05138|Chesapeake Homes",
+       "builder": "Chesapeake Homes",
+       "project": "Highgate Ph 5",
+       "market": "Raleigh",
+       "lots": "12",
+       "filed": "",
+       "stage": "Project (subdivided)",
+       "rep": "Touched",
+       "origin": "every project (fix 1)",
+       "why": "plat 32 months old, nothing started",
+       "research": "",
+       "owed": [
+        "elementix"
+       ]
+      },
+      {
        "id": "pl:S-37037-00032|GA 240 LLC",
        "builder": "GA 240 LLC",
        "project": "Governors Club",
@@ -5638,8 +5641,8 @@
        "owed": []
       }
      ],
-     "count": 50,
-     "not_run": 0
+     "count": 51,
+     "not_run": 1
     },
     {
      "label": "No date on record",
