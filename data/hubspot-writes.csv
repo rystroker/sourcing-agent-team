@@ -361,3 +361,16 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-25T12:01:58Z,AO-Bc54f7df1-L-holland-walk-subdivision,Intact Construction Management Group LLC,intent,63032022313,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
 2026-12-25T12:02:13Z,AO-Bc54f7df1-L-holland-walk-subdivision,Intact Construction Management Group LLC,created,63032022313,271323417755,,,create_lead,,616197180058
 2026-12-25T12:02:13Z,AO-Bc54f7df1-L-holland-walk-subdivision,Intact Construction Management Group LLC,verified,63032022313,271323417755,,,create_lead,,616197180058
+2026-12-25T12:45:40Z,B03d01520,DAVID LINDSEY HOMES INC,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-25",create_company,,
+2026-12-25T12:45:40Z,B1d0a8e25,Plattner Custom Builders,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-25",create_company,,
+2026-12-25T12:45:40Z,B2cbb9b9a,Gammon Communities,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-25",create_company,,
+2026-12-25T12:45:40Z,B65540e75,J Veitch Construction,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-25",create_company,,
+2026-12-25T12:45:40Z,Bc58e89f3,Direct Residential Communities,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-25",create_company,,
+2026-12-25T12:45:40Z,Be6adfb5b,CR 1306 & 0 LLC (project LLC),intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-25",create_company,,
+2026-12-25T12:45:40Z,c:B26e46cbe|release|1,TL Hardin Group,intent,62247136864,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,,
+2026-12-25T12:45:41Z,c:B7a469810|release|1,South Creek Construction,intent,62247134311,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,,
+2026-12-25T12:45:41Z,c:af9bafff-a2d7-5eb0-8e00-f4adfda8f39b,Ashley Homes,intent,38285808730,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,af9bafff-a2d7-5eb0-8e00-f4adfda8f39b,
+2026-12-25T12:45:41Z,c:2e1b0b61-3086-5481-b0c4-291aefaf7f71,Riverside Homes of North Florida,intent,38315270073,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,2e1b0b61-3086-5481-b0c4-291aefaf7f71,
+2026-12-25T12:45:41Z,c:bbf4d0c6-849c-5699-b8ff-4cab4f7eba62,HOMES BY DICKERSON INC,intent,56009678410,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,bbf4d0c6-849c-5699-b8ff-4cab4f7eba62,
+2026-12-25T12:45:41Z,c:f5641797-7cc2-5bee-a126-2426a209ec21,CATES BUILDING INC,intent,30623722333,,,"create_contact: live duplicate search to run, then write; plan 2026-12-25",create_contact,f5641797-7cc2-5bee-a126-2426a209ec21,
+2026-12-25T12:45:41Z,AO-B26e46cbe-NL-249226CA,TL Hardin Group,intent,62247136864,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
