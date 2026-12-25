@@ -416,3 +416,5 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-25T14:30:06Z,c:8310cc73-d730-58f8-8101-055502becbf1,Gammon Communities,failed,63013656608,,,waiting on Ron 54,create_contact,8310cc73-d730-58f8-8101-055502becbf1,
 2026-12-25T14:30:06Z,c:ca014ae0-5e04-53cf-9318-b9a376adf184,J Veitch Construction,failed,63031595166,,,waiting on Ron 54,create_contact,ca014ae0-5e04-53cf-9318-b9a376adf184,
 2026-12-25T14:30:06Z,c:96c3018f-68e8-51a7-92a0-622457adb1c0,CR 1306 & 0 LLC (project LLC),failed,63031566376,,,waiting on Ron 54,create_contact,96c3018f-68e8-51a7-92a0-622457adb1c0,
+2026-12-25T15:19:04Z,AO-B6eaa5f19-L-st-augustine-shores-unit-7,Ashley Homes,intent,38285808730,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
+2026-12-25T15:19:04Z,AO-Bbde28a4d-L-everrange-parcels-26b-18,Riverside Homes of North Florida,intent,38315270073,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
