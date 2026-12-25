@@ -69,3 +69,5 @@ Full SQL, one per metric, is in `reference/scoreboard-queries.md` (the contract)
 - 2026-12-24: no pull_queue needed for deals/engagement-rate: run the SQL directly and write jsonl/TSV from the own subagent jsonl; the oversized "submitted" deal result is in a tool-results .txt file named in the error. ~60 queries in one batch all succeeded. Calendar wins.json day = tool's formatted date converted to ISO.
 
 - 2026-12-25: about 60 queries in one batch all succeeded; one scratchpad harvest script (own subagent jsonl) merged tails, wrote deals jsonl, engagement-rate empties and calendar wins.json in one pass. Raw line 1 must hold bare SQL (bracket tags show up on the screen's Queries section): put run tags on the footer line only.
+
+- 2026-12-25 refresh: over 40 queries in one batch failed about 20 with "Unknown RPC service error"; batches of 4 to 6 all succeeded. A no-change refresh is cheapest as tail queries (no company IN lists) plus LIMIT 1 footer totals, compared by script against the raw files (compare values only: saved headers are renamed).

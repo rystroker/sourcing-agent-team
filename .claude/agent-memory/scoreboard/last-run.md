@@ -70,3 +70,5 @@ Update: 2026-12-23 ~15:45 ET data refresh (requested, not committed). Current qu
 Update: last run **2026-12-24** (Thursday, unattended cloud run; previous 2026-12-23). WSTART 2026-10-26, CSTART 2026-12-14. Overdue Loop flags left to the Strategist (instructed). No pull_queue (other agent used it).
 
 Update: last run **2026-12-25** (Friday, Christmas, unattended cloud run; previous 2026-12-24). WSTART 2026-10-26, CSTART 2026-12-14. cp -r 12-24 raw, tails from 12-23; no data change. Loop overdue flags not computed. B1/B4 footers 95/90/26/11.
+
+Update: 2026-12-25 data refresh (~06:40 ET; requested, not committed). Current queries re-run live, pre-window sets checked by footer total; nothing changed.
