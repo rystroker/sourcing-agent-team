@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 26 of 26 total results. [2026-12-25 refresh: re-run live, 10:12 ET]
+# footer: Showing 26 of 26 total results. [2026-12-25 data refresh: re-run live, 15:43 ET; rows identical]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 raleigh custom homes inc	2026-12-16T17:54:48.430Z	17254262139
 new home inc llc	2026-12-02T14:36:05.601Z	19238114686

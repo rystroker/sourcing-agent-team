@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 95 of 95 total results. [2026-12-25 refresh: re-run live, 10:12 ET]
+# footer: Showing 95 of 95 total results. [2026-12-25 data refresh: re-run live, 15:43 ET; rows identical]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2026-10-26T17:40:16Z	Unassigned
 center creek capital group	2026-10-08T19:14:48Z	9127786061

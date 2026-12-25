@@ -1,20 +1,20 @@
 {
  "gtm": {
   "status": "pass",
-  "message": "gtm: live version id 1798211851-df23 is v237 as published by Data refresh (2026-12-25T15:17:36Z); page not read",
-  "live_sha256": "4ae4d633b375019608f49a7e29e81bd1c976bede017a9ae514d0685781ad0e12",
-  "checked_utc": "2026-12-25T15:25:28Z"
+  "message": "gtm: live version id 1798217206-2038 is v239 as published by Data refresh 11:37 AM ET (its push was refused; recorded by the main trunk from the live version id and the run queue doc) (2026-12-25T16:46:46Z); page not read",
+  "live_sha256": "",
+  "checked_utc": "2026-12-25T20:46:14Z"
  },
  "reps": {
   "status": "pass",
-  "message": "reps: live version id 1798211848-a2c8 is v287 as published by Data refresh (2026-12-25T15:17:35Z); page not read",
-  "live_sha256": "ac51142b15387c0668d8202f5915396c7c47bc6b8ed3966f30cf121edbeec60f",
-  "checked_utc": "2026-12-25T15:25:28Z"
+  "message": "reps: live version id 1798217203-6638 is v289 as published by Data refresh 11:37 AM ET (its push was refused; recorded by the main trunk from the live version id and the run queue doc) (2026-12-25T16:46:43Z); page not read",
+  "live_sha256": "",
+  "checked_utc": "2026-12-25T20:46:14Z"
  },
  "gates": {
   "status": "pass",
-  "message": "gates: live version id 1798211864-70f4 is v88 as published by Data refresh (2026-12-25T15:17:48Z); page not read",
-  "live_sha256": "f4e8321087553c6a9a0ed0bc0721ca1a25e7535bf5d4bbd3ad0f3003388e2f53",
-  "checked_utc": "2026-12-25T15:25:46Z"
+  "message": "gates: live version id 1798217220-3e1f is v90 as published by Data refresh 11:37 AM ET (its push was refused; recorded by the main trunk from the live version id and the run queue doc) (2026-12-25T16:47:00Z); page not read",
+  "live_sha256": "",
+  "checked_utc": "2026-12-25T20:46:36Z"
  }
 }

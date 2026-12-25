@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 11 of 11 total results. [2026-12-25 refresh: re-run live, 10:12 ET]
+# footer: Showing 11 of 11 total results. [2026-12-25 data refresh: re-run live, 15:43 ET; rows identical]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 kinger development & investments llc	2026-12-09T17:33:12.411Z	20360324871
 caruso homes	2026-12-14T18:17:45.917Z	21136298077

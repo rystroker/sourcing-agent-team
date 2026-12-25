@@ -177,7 +177,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-Data refresh 2026-12-25, pulled about 10:12 ET. All current queries (D1-D8, G1, G2, G2d, X1-X7, E, C, M, K, B1, B4, ARM, CB1, engagement RWh, MWf, December EM) were re-run live and compared with the saved rows by script: no row differs (December emailed Homebuilders by total: Michael 41, Ben 33). Pre-window sets (B2, B3, B5, V2, V5) and closed engagement history were not re-run; the B1 and B4 company sets are unchanged. Spot check: December Capital Review 6 (D1); Ben sent email week of 2026-12-21 is 9 (E1). CB1 rejected for both reps (callback_date and call_outcome do not exist). Loop-touch overdue flags not computed. Layout is the renderer's.
+Data refresh 2026-12-25, pulled about 15:43 ET. Current queries (D1-D8, G1, G2, G2d, X1-X7, E, C, M, K, B1, B4, ARM, CB1, engagement RWh, MWf, December EM) were re-run live and compared with the saved rows by script: the data rows are identical (C3 for Ben differs only in which same-day calls make the top 3). Pre-window sets B2, B3 and B5 were confirmed by their live totals (all unchanged), not re-copied; V2, V5 and closed engagement history were not re-run. Spot check: December Capital Review 6 (D1); Ben sent email week of 2026-12-21 is 9 (E1). CB1 rejected for both reps (callback_date and call_outcome do not exist). Loop-touch overdue flags not computed. Layout is the renderer's.
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-26.
@@ -214,4 +214,4 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 6 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 8 (D2).
 
-_Generated 2026-12-25T10:12:54-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-25T15:43:54-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
