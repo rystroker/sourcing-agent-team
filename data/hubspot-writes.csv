@@ -342,3 +342,5 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-25T02:52:09Z,c:ce92d6cb-088b-51ab-8fd0-74717416ed40,Fleming Homes,created,17254275469,271323412082,,read back on create,create_contact,ce92d6cb-088b-51ab-8fd0-74717416ed40,
 2026-12-25T02:52:09Z,c:ce92d6cb-088b-51ab-8fd0-74717416ed40,Fleming Homes,verified,17254275469,271323412082,,read back on create,create_contact,ce92d6cb-088b-51ab-8fd0-74717416ed40,
 2026-12-25T03:38:46Z,AO-B2c8fe2da-S-37101-10223,Fleming Homes,intent,17254275469,,,"create_lead: live duplicate search to run, then write; plan 2026-12-24",create_lead,,
+2026-12-25T03:39:12Z,AO-B2c8fe2da-S-37101-10223,Fleming Homes,created,17254275469,271323412082,,,create_lead,,617307639929
+2026-12-25T03:39:19Z,AO-B2c8fe2da-S-37101-10223,Fleming Homes,verified,17254275469,271323412082,,"read back: properties, no owner, primary company 17254275469 and contact 271323412082 match",create_lead,,617307639929
