@@ -18,6 +18,11 @@ Order for each released lead:  ① web presence → ② loan check → ③ paid 
 then it waits on the Radar in **Needs HubSpot**, with what is missing and who fixes it (Strategist, Ron item 17, or Ryan for
 a possible duplicate). A builder Ryan already released keeps its place; its gap is flagged.
 
+**Every push is a bare push (D-106; enforced by `scripts/tool_guard.py` since 2026-12-24).** `git add`, `git commit`, `git pull`
+and `git push` each run as their own Bash call, nothing chained before or after (no `cd`, `&&`, `|`, `;`, `2>&1`, `-u`):
+exactly `git push origin main`. A chained push misses the settings allow list and the cloud permission check refuses it
+(the 12-24 auto-Pool release of 28 leads stopped this way). Never push to any other branch name the session suggests.
+
 ## 0. Anything to do? Take the lock
 - `ArtifactData` `list` on the GTM app, collection `loan_requests`. Work docs with `kind == "release"` and `status ==
   "requested"` (or `running` with `started_at` over 60 minutes ago). The doc id in the task's text goes first. None: end at

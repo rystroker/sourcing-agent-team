@@ -162,6 +162,16 @@ def decide(event, env, g):
         for r in g.get("bash_rules") or []:
             if re.search(r.get("pattern", "$^"), cmd):
                 return True, f"Blocked by the team's guardrails ({r.get('name')}): {r.get('rule', '')}"
+        # D-106 made a rule the hook enforces (Ryan, 2026-12-24, "A"; pushes refused 12-22, 12-23 x2, 12-24): in an unattended
+        # run, a push chained with anything (`&&`, `|`, `;`, a redirect) does not match the settings allow rule
+        # `Bash(git push:*)`, falls to the cloud permission check and is refused there, which stopped a release of 28 leads.
+        # The run is told to push with the bare command, which the allow list passes.
+        if (str(env.get("CLAUDE_CODE_SESSION_ATTENDED", "")).lower() in ("0", "false", "no")
+                or (str(env.get("CLAUDE_CODE_REMOTE", "")).lower() == "true" and main_push(cmd, event.get("cwd")))) and PUSH_MAIN.search(cmd) \
+                and not re.fullmatch(r"\s*git push(?: [\w./:@+-]+)*\s*", cmd):
+            return True, ("Blocked by the team's guardrails (bare push, D-106): run the push as its own Bash call with nothing "
+                          "before or after it, exactly: git push origin main (no cd, &&, |, ;, 2>&1, -u or other flags). "
+                          "The settings allow list passes that form; a chained push is refused by the cloud permission check.")
         mw = g.get("main_writers") or {}
         if mw and main_push(cmd, event.get("cwd")) and not main_writer(env, mw, event.get("transcript_path") or ""):
             return True, (f"Blocked by the team's guardrails (one merger): {mw.get('rule', '')} Push your branch "
@@ -339,6 +349,10 @@ def test():
         ("Bash", child, False, {"command": "cat > x.md <<'E'\nPush your branch (git push -u origin <branch>) and tell the main trunk\nE"}),
         ("Bash", trunk, False, {"command": "git push origin HEAD:main"}),
         ("Bash", run, False, {"command": "git push origin HEAD:main"}),
+        ("Bash", run, False, {"command": "git push origin main"}),
+        ("Bash", run, True, {"command": "git push -u origin main 2>&1 | tail -5"}),   # the 12-24 release's refused push
+        ("Bash", run, True, {"command": "git commit -m x && git push origin main"}),
+        ("Bash", attended, False, {"command": "git commit -m x && git push origin HEAD:main"}),
         ("Bash", attended, False, {"command": "git push origin HEAD:main"}),   # Ryan's Mac
     ]
     fails = []

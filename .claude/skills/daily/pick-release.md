@@ -11,6 +11,11 @@ GTM app: https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S · Sourcing app: http
 Hard rules: never contact anyone; HubSpot read-only here (no writes); never change scripts/ or rules/; one writer per app
 (`reference/app-threads.md`). A step that fails sets the doc `blocked` with the reason, and nothing is published.
 
+**Every push is a bare push (D-106; enforced by `scripts/tool_guard.py` since 2026-12-24).** `git add`, `git commit`, `git pull`
+and `git push` each run as their own Bash call, nothing chained before or after (no `cd`, `&&`, `|`, `;`, `2>&1`, `-u`):
+exactly `git push origin main`. A chained push misses the settings allow list and the cloud permission check refuses it
+(the 12-24 auto-Pool release of 28 leads stopped this way). Never push to any other branch name the session suggests.
+
 ## 0. Anything to do? Take the lock
 - `ArtifactData` `list` on the GTM app, collection `pick_releases`. Work the doc named in the task text, plus any doc with
   `status == "requested"` (or `running` with `started_at` over 60 minutes ago). None: end at once (no commit, no message).

@@ -26,6 +26,11 @@ the run queue; never change `scripts/` or `rules/`; never `git add -f`; never `-
 before publishing: end with `FORMAT NOT PUBLISHED: <reason>` (after releasing the queue, section "Last"), and
 `send_message` the main trunk that line. Nothing is pushed to main after a stop.
 
+**Every push is a bare push (D-106; enforced by `scripts/tool_guard.py` since 2026-12-24).** `git add`, `git commit`, `git pull`
+and `git push` each run as their own Bash call, nothing chained before or after (no `cd`, `&&`, `|`, `;`, `2>&1`, `-u`):
+exactly `git push origin main`. A chained push misses the settings allow list and the cloud permission check refuses it
+(the 12-24 auto-Pool release of 28 leads stopped this way). Never push to any other branch name the session suggests.
+
 ## What it reuses (inputs)
 The page builders read only files the full refresh wrote **and committed** under `runs/<today>/` and `data/` (pull
 outputs, `rough-state.json`, the `launch/picks.json` and `engage-checks.json` copies, gates and ledger files,
