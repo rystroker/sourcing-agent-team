@@ -123,6 +123,12 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
    (omit `capabilities`); skip an app under HOLD (step 5.2). The publish hook (`scripts/ledger_hook.py`) records each
    publish in the ledger at once; step 2 adds the version number.
 2. `python3 -I scripts/publish_ledger.py --record --app reps|gtm --file … --version vN --artifact-version … --thread "Data refresh"`.
+   **At once, write what was published into this run's lock doc** (both apps' `data_refreshes` copies): `published: {gtm:
+   {version, artifact_version, sha256, data_sha256, time_utc}, reps: {...}, gates: {...}}`, the values of the ledger rows just
+   recorded. The db write does not depend on the push. A later run whose live-version check (step 5.2) does not match the
+   ledger looks here first: a matching `artifact_version` is our own publish whose push was refused, and it records the row
+   itself with `--record --sha256 …` (the line the check prints) instead of stopping as an outside publish (2026-12-25: the
+   11:37 AM refresh published, its push was refused, and the ledger was fixed by hand 3.5 hours later).
 2b. **Every lead-status page, from the same ledger state** (D-074; Ryan, 2026-12-17: "The ledger should update
    all related lead status artifacts"). The list is `reference/lead-status-pages.json` (GTM, Reps, Lead gates; Gate Tuning
    is a dated research snapshot, republished only when its file changes). None is published by hand.
