@@ -415,3 +415,6 @@ time_utc,app,version,artifact_version,sha256,commit,thread,data_sha256
 2026-12-25T15:25:43Z,reps,v288,1798212336-923d,7d0234e35c108be7fb7a411c62f833d94d9c3005d29bdfcd2d38eec2515fe451,8134232,Data refresh,1be8354eb13a4da4c9b75edfce7c7c04e99fa14115bea97f5b6304b2ffa06c98
 2026-12-25T15:25:44Z,gtm,v238,1798212339-956b,bd24de88f8a45b1aaba56096d2c2112ad7740afd53fcfcd0b2106725e33ebf6b,8134232,Data refresh,1dabe901f0a49ded242a2789718c9db686db86fc8a33365338e455e55e99a49b
 2026-12-25T15:25:59Z,gates,v89,1798212354-52e1,65a42b6853f3d701b5bd1ca2347b4a2f8fc0e877284558f8dffe04baeebecb8d,8134232,Data refresh,aa4d6c75649a0b5fef373a264a2f7523a34623a4ae864e387692292dc8ee7d8c
+2026-12-25T16:46:43Z,reps,v289,1798217203-6638,,,Data refresh 11:37 AM ET (its push was refused; recorded by the main trunk from the live version id and the run queue doc),
+2026-12-25T16:46:46Z,gtm,v239,1798217206-2038,,,Data refresh 11:37 AM ET (its push was refused; recorded by the main trunk from the live version id and the run queue doc),
+2026-12-25T16:47:00Z,gates,v90,1798217220-3e1f,,,Data refresh 11:37 AM ET (its push was refused; recorded by the main trunk from the live version id and the run queue doc),
