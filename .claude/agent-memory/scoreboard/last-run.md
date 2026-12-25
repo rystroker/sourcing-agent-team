@@ -72,3 +72,5 @@ Update: last run **2026-12-24** (Thursday, unattended cloud run; previous 2026-1
 Update: last run **2026-12-25** (Friday, Christmas, unattended cloud run; previous 2026-12-24). WSTART 2026-10-26, CSTART 2026-12-14. cp -r 12-24 raw, tails from 12-23; no data change. Loop overdue flags not computed. B1/B4 footers 95/90/26/11.
 
 Update: 2026-12-25 second pull (data refresh, requested, not committed). Current queries re-run live, compared by script, no data change. CB1 still rejected.
+
+Update: 2026-12-25 09:19 ET data refresh (requested, not committed). Current queries re-run live, no count change; C3_ben list re-pulled. CB1 still rejected.
