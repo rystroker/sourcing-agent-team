@@ -104,7 +104,8 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
 2. **Cheap check first, no page read** (2026-12-24: the GTM app is too large for a run to read): get each app's live
    version id from its metadata only (`mcp__claude-artifacts__get_artifact` with the app URL; field `version`) and run
    `python3 -I scripts/publish_ledger.py --check --app gtm --live-version <id> --date <today>` (and `--app reps`). PASS =
-   nobody published since our last publish; go on. Exit 3 ("READ NEEDED") only: `Artifact` `read` that app, save it, and run
+   nobody published since our last publish; go on. On exit 3 ("READ NEEDED"), or when this session has no tool that returns
+   the version id without the page: `Artifact` `read` that app, save it, and run
    `python3 -I scripts/publish_ledger.py --check --app <app> --live <saved file> --date <today>`, then `refresh_today.py --mode refresh` once more so it sees the check. BLOCK on **one**
    app (an outside publish is live) holds that app only (Ryan, 2026-12-16): refresh_today prints **HOLD** and writes it to
    `launch/build.json`; publish the other app, never the held one (tool_guard refuses it), and put
