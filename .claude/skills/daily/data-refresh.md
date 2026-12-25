@@ -101,8 +101,12 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
    line it prints under BEFORE YOU PUBLISH that this runbook covers, rebuild once; still NOT READY = stop. Lines under
    **HELD, NOT BLOCKING** are leads waiting at their gate (`reference/publish-blockers.json` level "lead"): never a reason
    to stop; list their count in the final line.
-2. `Artifact` `read` both apps; `python3 -I scripts/publish_ledger.py --check --app gtm --live <saved file> --date <today>`
-   and the same for `--app reps`, then `refresh_today.py --mode refresh` once more so it sees the check. BLOCK on **one**
+2. **Cheap check first, no page read** (2026-12-24: the GTM app is too large for a run to read): get each app's live
+   version id from its metadata only (`mcp__claude-artifacts__get_artifact` with the app URL; field `version`) and run
+   `python3 -I scripts/publish_ledger.py --check --app gtm --live-version <id> --date <today>` (and `--app reps`). PASS =
+   nobody published since our last publish; go on. On exit 3 ("READ NEEDED"), or when this session has no tool that returns
+   the version id without the page: `Artifact` `read` that app, save it, and run
+   `python3 -I scripts/publish_ledger.py --check --app <app> --live <saved file> --date <today>`, then `refresh_today.py --mode refresh` once more so it sees the check. BLOCK on **one**
    app (an outside publish is live) holds that app only (Ryan, 2026-12-16): refresh_today prints **HOLD** and writes it to
    `launch/build.json`; publish the other app, never the held one (tool_guard refuses it), and put
    "<app> held: outside edit, <version>" in the lock doc's `result` and the final line, with an alert as for a stop.
@@ -121,8 +125,8 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
    1. `python3 -I scripts/lead_pages.py --build --date <today>`: runs each page's builder (Lead gates:
       `gates_page.py --date <today>`, never `--rebuild`, which moves the ledger past the apps) and checks each page's
       totals and as_of equal the ledger's.
-   2. For each page it marks READY: `Artifact` `read` its url, save it, then
-      `python3 -I scripts/publish_ledger.py --check --app <key> --live <saved file> --date <today>` (keys: `gates`, `tuning`).
+   2. For each page it marks READY: the cheap check as in step 5.2 (`--check --app <key> --live-version <id>`; keys:
+      `gates`, `tuning`); only on exit 3, `Artifact` `read` its url, save it, then `--check --app <key> --live <saved file>`.
    3. `python3 -I scripts/lead_pages.py --ready --date <today>`. For each `PUBLISH <key>` line, in one response:
       `Artifact` publish, `file_path` and `url` exactly as printed, omit `capabilities` and `icon`; today that is
       `file_path: runs/<today>/lead-gates.html`, `url: https://claude.ai/artifact/A8cL7eyaEXS3fhAoLSEfgc` (and, only when

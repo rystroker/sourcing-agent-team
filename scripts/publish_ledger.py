@@ -13,6 +13,9 @@ publish, the live page is read and checked against the newest row.
         before a publish: hash the live body; same as the newest row = PASS; different = BLOCK (exit 2): an outside
         publish is live. Port it (read live, diff, move the change into code) or get Ryan's yes to overwrite.
         Writes runs/<d>/launch/live-check.json, which refresh_today.py reads.
+  --check --app gtm|reps --live-version <the live artifact's version id> --date <d>
+        the cheap check first: the id equals the newest row's artifact_version = PASS with no page read; else exit 3
+        ("READ NEEDED": read the page and run --check --live).
   --test
 
 The live read wraps the page in a skeleton (<!doctype html>...<body>); body() strips it so both sides hash the same text.
@@ -255,6 +258,7 @@ def main():
     ap.add_argument("--app", choices=sorted(APPS))
     ap.add_argument("--file")
     ap.add_argument("--live")
+    ap.add_argument("--live-version", default="", help="the live artifact's version id (metadata only): pass without reading the page when it is the ledger's")
     ap.add_argument("--version", default="")
     ap.add_argument("--artifact-version", default="")
     ap.add_argument("--thread", default="")
@@ -269,9 +273,20 @@ def main():
         print(f"recorded {r['app']} {r['version']} {r['sha256'][:12]} on {r['commit']}")
         return 0
     if a.check:
-        if not (a.app and a.live):
-            ap.error("--check needs --app and --live")
-        st, msg, h = check(a.app, a.live)
+        if not (a.app and (a.live or a.live_version)):
+            ap.error("--check needs --app and --live or --live-version")
+        if a.live_version and not a.live:
+            # the cheap check (2026-12-24: the GTM app grew too large for a run to read): the live artifact's version id,
+            # from the artifact's metadata, equals the id recorded at our last publish = nobody published since. No page read.
+            ref = last(a.app)
+            if ref and ref.get("artifact_version") and ref["artifact_version"] == a.live_version.strip():
+                st, msg, h = "pass", f"{a.app}: live version id {a.live_version} is {ref['version']} as published by {ref['thread']} ({ref['time_utc']}); page not read", ref["sha256"]
+            else:
+                print(f"READ NEEDED: {a.app}: live version id {a.live_version} is not the ledger's "
+                      f"({(ref or {}).get('artifact_version') or 'none recorded'}): read the page and run --check --live <file>")
+                return 3
+        else:
+            st, msg, h = check(a.app, a.live)
         write_status(a.date, {a.app: {"status": st, "message": msg, "live_sha256": h,
                                       "checked_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}})
         print(st.upper() + ": " + msg)
