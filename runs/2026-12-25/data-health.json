@@ -1,17 +1,17 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T22:45:02Z",
+ "built_at": "2026-12-25T23:00:17Z",
  "built_on_et": "2026-12-25",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-25T22:41:19Z",
+   "at": "2026-12-25T22:58:22Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 5:41 PM ET",
+   "headline": "Last refresh 5:58 PM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 5:41 PM ET",
-    "Scoreboard: pulled 5:43 PM ET",
-    "My Projects: pulled 5:41 PM ET",
+    "Allocation and Call Sheets: pulled 5:58 PM ET",
+    "Scoreboard: pulled 5:59 PM ET",
+    "My Projects: pulled 5:58 PM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",

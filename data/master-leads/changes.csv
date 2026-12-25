@@ -12420,3 +12420,6 @@ recorded_at,date,lead_id,field,old,new,by,cause,writer,rules
 2026-12-25T15:24:09Z,2026-12-25,L-001169,loan_source,,Gate run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
 2026-12-25T15:24:09Z,2026-12-25,L-001169,loan_checked_on,,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
 2026-12-25T15:24:09Z,2026-12-25,L-001169,loan_note,loan screen not run (held until screened; returns when the morning screen runs),"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T22:59:59Z,2026-12-25,L-000277,flags,contact_on_file: none on file (HubSpot checked first),contact_on_file: every email flagged,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T22:59:59Z,2026-12-25,L-000277,contact_quality,none on file,every email flagged,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T22:59:59Z,2026-12-25,L-000872,contact_quality,paid lookup found one,phone on file (Keenan's tab),master_leads.py,source changed,Gate run (contact check),b9a228460d92

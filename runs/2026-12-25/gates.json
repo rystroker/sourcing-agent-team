@@ -1,6 +1,6 @@
 {
 "date": "2026-12-25",
-"built_at": "2026-12-25T22:44:20Z",
+"built_at": "2026-12-25T22:59:43Z",
 "rules_hash": "b9a228460d92",
 "mode": "live",
 "leads": 1048,
@@ -1644,7 +1644,7 @@
 },
 "contact_on_file": {
 "result": "pass",
-"why": "found by the paid lookup (Elementix)"
+"why": "a phone on file"
 },
 "paid_lookup": {
 "result": "n/a",
@@ -8480,7 +8480,7 @@
 "company_id": null,
 "evidence": {
 "homebuilder": "builder not confirmed (research done; returns when the filing changes)",
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "every email flagged"
 },
 "gates": {
 "entity_named": {
@@ -8513,7 +8513,7 @@
 },
 "contact_on_file": {
 "result": "flag",
-"why": "none on file (HubSpot checked first)"
+"why": "every email flagged"
 },
 "paid_lookup": {
 "result": "n/a",

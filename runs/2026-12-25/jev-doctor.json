@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T10:34:33",
+ "checked_at": "2026-12-25T22:54:04",
  "rules": "rules/decisions.json",
  "modes": {
   "hubspot_match": "live",
@@ -11,7 +11,7 @@
  },
  "ok": true,
  "model": "jev-1.14.0",
- "noul": 0.34,
+ "noul": 0.33,
  "usage": {
   "input_tokens": 274,
   "output_tokens": 20

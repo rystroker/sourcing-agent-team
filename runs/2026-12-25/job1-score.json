@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "computed_at": "2026-12-25T22:44:30Z",
+ "computed_at": "2026-12-25T22:59:53Z",
  "checks_not_run": 0,
  "passed_every_gate": 64,
  "in_pool": 52,
@@ -9,14 +9,14 @@
  "hand_fixes": 5,
  "hand_fix_commits": [
   {
-   "commit": "8a7c60a",
+   "commit": "8a7c60a2",
    "subject": "Publish ledger: record live GTM v239 / Reps v289 / Lead gates v90 (the 11:37 AM refresh published them; its push was refused)",
    "files": [
     "data/publish-ledger.csv"
    ]
   },
   {
-   "commit": "f3ebc32",
+   "commit": "f3ebc321",
    "subject": "Picker: duplicate-contact failures become pick cards; Ron item 54 (Email optional on contact create)",
    "files": [
     "runs/2026-12-25/company-candidates.csv",
@@ -26,7 +26,7 @@
    ]
   },
   {
-   "commit": "65f774b",
+   "commit": "65f774b9",
    "subject": "Phones never in git: lib/pii.py catches a bare phone in a phone-named CSV column (contact_N_phones held 10-digit numbers with no separator; the detector needed a separator); 38 tracked files tokenized in place (new-leads-contacts.csv, hubspot-pending.csv, sheet new-leads.csv); self-test case planted; gate steps unchanged on the 12-25 rehearsal",
    "files": [
     "data/sheet-2026-12-02/new-leads.csv",
@@ -37,7 +37,7 @@
    ]
   },
   {
-   "commit": "7914c2b",
+   "commit": "7914c2bb",
    "subject": "Picker fix, phone-only rule (D-119), token guard, 3 signer lookups (ids only)",
    "files": [
     ".claude/agent-memory/gtm-strategist/ryan-principles.md",
@@ -48,7 +48,7 @@
    ]
   },
   {
-   "commit": "e9f64fd",
+   "commit": "e9f64fd1",
    "subject": "Needs HubSpot: 3 write intents, 2 lookup outcomes (ids only)",
    "files": [
     "data/elementix-unlocks.csv",

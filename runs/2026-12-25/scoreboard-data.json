@@ -5,7 +5,7 @@
    "Michael Lipman: 4 of 75 sent-email rows since 2026-12-14 are on no company record, so they count for no builder (K1_mike)."
   ],
   "gaps": [],
-  "check": "Second data refresh 2026-12-25, pulled about 17:43 ET. Re-run live: D1-D8, G1, G2, X1-X7, C3, ARM-M, ARM-D, engagement RWh and MWf; E, C, M, K, G2d, ARM-E, ARM-C and ARM-R were re-run from 2026-12-21 to 12-23 forward and compared by script with the saved rows: all non-zero rows match (C3 for Ben differs only in which same-day calls make the top 3; live rows kept). B1, B4 and December EM totals match by live footer. Pre-window totals were re-read: within 1 of the saved ids, V2 and V5 (run 09:44 ET, empty) not re-run; older engagement chunks not re-run. Spot check: December Capital Review 6 (D1); Ben sent email week of 2026-12-21 is 9 (E1: 3 on 12-21, 5 on 12-22, 1 on 12-23). CB1 rejected again (callback_date and call_outcome do not exist). Loop-touch overdue flags not computed. Layout is the renderer's."
+  "check": "Second data refresh 2026-12-25, pulled about 17:43 ET. Re-run live: D1-D8, G1, G2, X1-X7, C3, ARM-M, ARM-D, engagement RWh and MWf; E, C, M, K, G2d, ARM-E, ARM-C and ARM-R were re-run from 2026-12-21 to 12-23 forward and compared by script with the saved rows: all non-zero rows match (C3 for Ben differs only in which same-day calls make the top 3; live rows kept). B1, B4 and December EM totals match by live footer. Pre-window totals were re-read: within 1 of the saved ids, V2 and V5 (run 09:44 ET, empty) not re-run; older engagement chunks not re-run. Spot check: December Capital Review 6 (D1); Ben sent email week of 2026-12-21 is 9 (E1: 3 on 12-21, 5 on 12-22, 1 on 12-23). CB1 rejected again (callback_date and call_outcome do not exist). Loop-touch overdue flags not computed. Layout is the renderer's. Evening refresh (about 18:00 ET): the Scoreboard activity queries were not re-run; raw files are the 17:43 ET pull. Spot re-run live: D1 (Capital Review by month) and D2 (Project submissions by month) match; the three calendar win queries match."
  },
  "queries": {
   "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name",
@@ -68,7 +68,7 @@
   "X7": "SELECT name, hubspot_owner_id, lifecyclestage, sourcing_pipeline_outreach_attempted_date, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id = '81820750' AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL) ;; SELECT name, hubspot_owner_id, lifecyclestage, sourcing_pipeline_outreach_attempted_date, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id = '404745642' AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL)"
  },
  "run_date": "2026-12-25",
- "generated_at": "2026-12-25T17:43:44-05:00",
+ "generated_at": "2026-12-25T17:59:11-05:00",
  "previous_run": "2026-12-24",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
