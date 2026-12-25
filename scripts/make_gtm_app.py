@@ -104,10 +104,12 @@ const did=k=>String(k).replace(/[^A-Za-z0-9_.~:@+-]/g,"_").slice(0,200);
    (scripts/company_match.py --apply) and the release links or creates. A pick can be changed until that run records it. */
 const PK=T.picks||[];let CP={};
 function pickHtml(){if(!PK.length)return "";const left=PK.filter(p=>!CP[p.b]).length;
-return `<div class="tg-pk"><h3>Pick the HubSpot company <span>${left} of ${PK.length} waiting on the sales manager</span></h3><p class="tg-pkh">The match is under 85% sure, so the sales manager chooses here. Tap the record that is this builder, or Create new.</p>${PK.map(p=>{const ch=CP[p.b]||"";
+return `<details class="tg-pk"><summary>Pick the HubSpot company <span>${left} of ${PK.length} waiting on the sales manager · tap to open</span></summary><p class="tg-pkh">The match is under 85% sure, so the sales manager chooses here. Tap the record that is this builder, or Create new.</p>${PK.map(p=>{const ch=CP[p.b]||"";
 return `<div class="tg-pki"><div class="tg-pkb"><b>${e(p.b)}</b><small>${p.n} lead${p.n===1?"":"s"} · ${e(p.why)}</small></div><div class="tg-pkc">${p.c.map(c=>`<button type="button" class="tg-pkx" data-pick="${e(p.b)}" data-cid="${e(c[0])}" aria-pressed="${ch===c[0]}"><b>${e(c[1])}</b> <span class="tg-pks">${Math.round(c[2]*100)}% sure</span><small>${e([c[3],c[4]].filter(Boolean).join(" · "))}${c[5]?" · "+e(c[5]):""}</small></button><a class="k-link tg-pkl" href="${e(c[6])}" target="_blank" rel="noopener">Open in HubSpot</a>`).join("")}
-<button type="button" class="tg-pkx tg-pkn" data-pick="${e(p.b)}" data-cid="new" aria-pressed="${ch==="new"}"><b>Create new</b><small>none of these is this builder</small></button></div></div>`}).join("")}</div>`}
-function drawPicks(){const el=root.querySelector(".tg-picks");if(el)el.innerHTML=`<style>.tg-pk{border:1px solid var(--k-line,#ddd);border-radius:8px;padding:10px 12px;margin:0 0 12px}.tg-pk h3{margin:0 0 2px;font-size:15px}.tg-pk h3 span{font-weight:400;color:var(--k-text-2);font-size:13px;margin-left:6px}.tg-pkh{margin:0 0 8px;color:var(--k-text-2);font-size:13px}.tg-pki{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 0;border-top:1px solid var(--k-line,#eee)}.tg-pkb{flex:1 1 220px;min-width:0}.tg-pkb small{display:block;color:var(--k-text-2)}.tg-pkc{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;flex:2 1 420px}.tg-pkx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--k-line,#ccc);background:none;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer;max-width:340px}.tg-pkx small{color:var(--k-text-2);font-size:12px}.tg-pkx[aria-pressed=true]{border-color:var(--k-action);background:var(--k-action-soft)}.tg-pks{font-size:12px;color:var(--k-text-2)}.tg-pkl{font-size:12px;align-self:center;margin-right:8px}</style>${pickHtml()}`}
+<button type="button" class="tg-pkx tg-pkn" data-pick="${e(p.b)}" data-cid="new" aria-pressed="${ch==="new"}"><b>Create new</b><small>none of these is this builder</small></button></div></div>`}).join("")}</details>`}
+/* Ryan, 2026-12-25 ("You've completely changed the format of the signal radar"): six pick cards filled four phone screens
+   above the lead table. The block is one line, closed by default, and stays open while he picks */
+function drawPicks(){const el=root.querySelector(".tg-picks");if(!el)return;const was=(el.querySelector("details.tg-pk")||{}).open;el.innerHTML=`<style>.tg-pk{border:1px solid var(--k-line,#ddd);border-radius:8px;padding:8px 12px;margin:0 0 12px}.tg-pk summary{cursor:pointer;font-weight:600;font-size:15px}.tg-pk summary span{font-weight:400;color:var(--k-text-2);font-size:13px;margin-left:6px}.tg-pk[open] summary{margin-bottom:4px}.tg-pkh{margin:0 0 8px;color:var(--k-text-2);font-size:13px}.tg-pki{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 0;border-top:1px solid var(--k-line,#eee)}.tg-pkb{flex:1 1 220px;min-width:0}.tg-pkb small{display:block;color:var(--k-text-2)}.tg-pkc{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;flex:2 1 420px}.tg-pkx{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--k-line,#ccc);background:none;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer;max-width:340px}.tg-pkx small{color:var(--k-text-2);font-size:12px}.tg-pkx[aria-pressed=true]{border-color:var(--k-action);background:var(--k-action-soft)}.tg-pks{font-size:12px;color:var(--k-text-2)}.tg-pkl{font-size:12px;align-self:center;margin-right:8px}</style>${pickHtml()}`;const d=el.querySelector("details.tg-pk");if(d&&was)d.open=true}
 /* Ryan, 2026-12-18: "I only need an approve button right now. remove the others." Hold / Not a fit stay in V so a call
    saved earlier still reads as Held / Not a fit in Opportunity Status; only Approve is drawn */
 /* Ryan, 2026-12-18 ("there should be no open items showing in the signal radar. If the gates are followed, all checks
@@ -299,7 +301,11 @@ if(lab==="Your call"){const p=c.querySelector("[aria-pressed=true]");return (p?p
 return (c.textContent||"").trim().toLowerCase()||null}
 function sortRows(a){if(SRT.c<0)return a;const K=new Map(a.map(r=>[r.id,sortKey(r,SRT.c)]));
 return a.slice().sort((x,y)=>{const p=K.get(x.id),q=K.get(y.id);if(p==null||q==null)return (p==null)-(q==null);return (p<q?-1:p>q?1:0)*SRT.d})}
-function draw(){drawPicks();const all=R.filter(r=>!OFF(r)).length,dec=k=>R.filter(r=>D[r.id]===k&&!OFF(r)).length;
+/* Ryan, 2026-12-25 ("You've completely changed the format of the signal radar"): with auto-Pool nothing waits for an
+   approval, so the page opened on an empty list. Until he taps a view it opens on the first list that has leads */
+let autoView=true;
+function draw(){if(autoView){const v=["Approve","Needs HubSpot","Contact","Verify","Hold"].find(k=>R.some(r=>inView(r,k)));if(v)view=v}
+drawPicks();const all=R.filter(r=>!OFF(r)).length,dec=k=>R.filter(r=>D[r.id]===k&&!OFF(r)).length;
 const mets=[...new Set(R.filter(r=>inView(r,view)).map(r=>r.metro))].sort();
 const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});G.forEach(g=>{g.rows=sortRows(g.rows)});
 const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].rows.length||String(a[0]).localeCompare(b[0]));
@@ -321,7 +327,7 @@ const was=CP[bd];CP[bd]=cid;draw();DB.collection("company_picks").doc(did("pick-
 .then(()=>msg(cid==="new"?`${bd}: a new HubSpot company will be created at the next run.`:`${bd}: linked to ${c?c[1]:cid} at the next run.`))
 .catch(er=>{if(was)CP[bd]=was;else delete CP[bd];draw();msg("The pick was not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.sort!=null){const i=+b.dataset.sort;SRT=SRT.c!==i?{c:i,d:1}:SRT.d>0?{c:i,d:-1}:{c:4,d:1};draw();return}
-if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
+if(b.dataset.view){autoView=false;view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
 if(b.dataset.lim){lim[b.dataset.lim]=1e9;draw();return}if(b.dataset.shut){shut[b.dataset.shut]=!shut[b.dataset.shut];draw();return}
 if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
 if(b.dataset.rel){startRelease();return}
