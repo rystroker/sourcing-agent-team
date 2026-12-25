@@ -139,8 +139,18 @@ def population(date):
     for r in rows:
         if r.get("company_id"):
             by_builder[norm(r.get("builder"))].add(str(r["company_id"]))
+    # a company our own release created or linked is the builder's company (data/hubspot-writes.csv): never a pick card.
+    # 2026-12-25: 6 Pool builders (BP Acquisition, Chapter Investments, JSII, LKI Realty, R & A, Rea Farms) showed as picks
+    # with their own company as the candidate, because the lead name carries a bracket the HubSpot name does not
+    core_ = lambda v: norm(re.sub(r"\(.*?\)", " ", v or ""))
+    ours = {core_(w.get("builder")) for w in rd(os.path.join(ROOT, "data", "hubspot-writes.csv"))
+            if w.get("company_id") and w.get("status") in ("created", "verified", "linked") and (w.get("op") or "create_company") == "create_company"}
     for r in rows:
-        if did(r["id"]) in approved and not r.get("company_id") and (r.get("step") or "") in ("your approval", "Needs HubSpot"):
+        hw = ((r.get("gates") or {}).get("hubspot") or {}).get("why", "")
+        needs_co = (r.get("step") or "") == "your approval" or ((r.get("step") or "") == "Needs HubSpot" and "company" in hw.lower())
+        # approved by the sales manager (triage doc) or by the rule (approved_at on the gate row; D-117)
+        if (did(r["id"]) in approved or r.get("approved_at")) and not r.get("company_id") and needs_co \
+                and core_(r.get("builder")) not in ours:
             b = r.get("builder") or ""
             e = out.setdefault(b, {"lead_ids": [], "ids": set(), "state": METRO_STATE.get((r.get("metro") or "").split(" / ")[0], ""),
                                    "why": "approved; no HubSpot company linked yet"})
@@ -168,7 +178,10 @@ def build(date, today=None):
     done = {norm(r["builder"]) for r in rd(PICKS)}
     info = collections.defaultdict(dict)   # company id -> best known facts
     rows = []
-    for p in (newest(date, "company-match.csv"), os.path.join(REG, "hubspot-lookup.csv"), os.path.join(ROOT, "runs", date, "company-candidates.csv")):
+    # candidates found on earlier days still count (2026-12-25: the picker lost JS Development / Envision and Marquis overnight
+    # because only the run date's own company-candidates.csv was read); the newest 7 files, oldest first so newer facts win
+    cand_files = [x for x in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "company-candidates.csv"))) if x.split(os.sep)[-2] <= date][-7:]
+    for p in [newest(date, "company-match.csv"), os.path.join(REG, "hubspot-lookup.csv")] + cand_files:
         for r in rd(p) if p else []:
             if r.get("company_id"):
                 info[r["company_id"]].update({k: v for k, v in r.items() if v and k != "builder"})
