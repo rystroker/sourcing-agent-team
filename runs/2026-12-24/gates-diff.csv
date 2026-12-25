@@ -7,10 +7,12 @@ pi_raleigh:11517480,TL Hardin Group,TL Hardin,suggest,approval,no,yes,passes eve
 pi_raleigh:11517480,TL Hardin Group,TL Hardin,pool,hubspot,yes,no,Needs HubSpot,yes
 pi_raleigh:523782,GARMAN HOMES LLC,1400 PONDER LAKE PKWY WENDELL 27591,suggest,approval,no,yes,passes every gate before approval,yes
 pi:1674735,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),suggest,approval,no,yes,passes every gate before approval,yes
+pi:1674735,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),lookup,paid_lookup,no,yes,"eligible: every gate passes, none on file",no
 pi_raleigh:10699066,Tiara Homes,Hickory Mountain Reserve First Plat 7-27-2026,suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:24071085,BP Acquisition Co LLC (Devin Solow),2600 Duke Homestead,suggest,approval,no,yes,passes every gate before approval,yes
 pi:2709688,LKI Realty (Troy Knight),7235 THERMAL FDP,suggest,approval,no,yes,passes every gate before approval,yes
 pi:1674966,Plattner Custom Builders,Giordano,suggest,approval,no,yes,passes every gate before approval,yes
+pi:1674966,Plattner Custom Builders,Giordano,lookup,paid_lookup,no,yes,eligible: completes the contact (no email on file) and checks the phone on file,no
 pi_raleigh:24070961,BP Acquisition Co LLC (Devin Solow),2938 Ch Rd PL Revisions,suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),Randall Farms Subdivision,suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:508144,Marquis Homes & Co,Clemons Falls Subdivision,suggest,approval,no,yes,passes every gate before approval,yes

@@ -4,9 +4,8 @@
  "rows": 1040,
  "states": {
   "held": 950,
-  "ready": 61,
-  "waiting": 27,
-  "unrun": 2
+  "ready": 63,
+  "waiting": 27
  },
  "held": {
   "homebuilder": 105,
@@ -24,33 +23,8 @@
   "timely": 1,
   "homebuilder, not_financed": 2
  },
- "unrun_by_check": {
-  "HubSpot read-back": 2
- },
- "unrun": [
-  {
-   "id": "pi:1674735",
-   "builder": "Keystone Custom Homes (Evans Coghill Homes)",
-   "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-   "checks": [
-    "HubSpot read-back"
-   ],
-   "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "runs": 30,
-   "since": "2026-12-23T10:39:44Z"
-  },
-  {
-   "id": "pi:1674966",
-   "builder": "Plattner Custom Builders",
-   "project": "Giordano",
-   "checks": [
-    "HubSpot read-back"
-   ],
-   "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-   "runs": 30,
-   "since": "2026-12-23T10:39:44Z"
-  }
- ],
+ "unrun_by_check": {},
+ "unrun": [],
  "load": {
   "batch": "2026-12-23",
   "records": 33,
@@ -60,39 +34,14 @@
   "matched_by": "site code + builder + project name (market_id is not carried yet)"
  },
  "rechecks_due": [],
- "gates_built_at": "2026-12-24T22:46:41Z",
- "counted_at": "2026-12-24T22:46:42Z",
+ "gates_built_at": "2026-12-25T02:47:29Z",
+ "counted_at": "2026-12-25T02:47:30Z",
  "ladder": {
   "amber": [],
-  "push": [
-   {
-    "id": "pi:1674735",
-    "builder": "Keystone Custom Homes (Evans Coghill Homes)",
-    "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-    "checks": [
-     "HubSpot read-back"
-    ],
-    "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-    "runs": 30,
-    "hours": 36.1
-   },
-   {
-    "id": "pi:1674966",
-    "builder": "Plattner Custom Builders",
-    "project": "Giordano",
-    "checks": [
-     "HubSpot read-back"
-    ],
-    "owner": "Builder Prioritization and Processing (HubSpot read-back, at the release)",
-    "runs": 30,
-    "hours": 36.1
-   }
-  ],
+  "push": [],
   "checks_down": []
  },
- "alert": [
-  "2 leads with a check not run for 24+ hours: Keystone Custom Homes (Evans Coghill Homes) (HubSpot read-back; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)); Plattner Custom Builders (HubSpot read-back; owner: Builder Prioritization and Processing (HubSpot read-back, at the release))"
- ],
- "line": "COVERAGE 2026-12-24: 1040 in = 61 ready + 950 held (reason) + 27 waiting (owner) + 2 with a check not run \u00b7 load of 2026-12-23: 33 records = 33 gated + 0 dropped with a label + 0 with no row \u00b7 ALERT: 2 leads with a check not run for 24+ hours: Keystone Custom Homes (Evans Coghill Homes) (HubSpot read-back; owner: Builder Prioritization and Processing (HubSpot read-back, at the release)); Plattner Custom Builders (HubSpot read-back; owner: Builder Prioritization and Processing (HubSpot read-back, at the release))",
- "checks_not_run": 2
+ "alert": [],
+ "line": "COVERAGE 2026-12-24: 1040 in = 63 ready + 950 held (reason) + 27 waiting (owner) + 0 with a check not run \u00b7 load of 2026-12-23: 33 records = 33 gated + 0 dropped with a label + 0 with no row",
+ "checks_not_run": 0
 }
