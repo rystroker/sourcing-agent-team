@@ -578,9 +578,28 @@ def lead_plan_dry(date, ids):
     return 0
 
 
+def hold_open_picks(ops, date, picks=None):
+    """D-108 (Ryan, 2026-12-23: "the cutoff for bringing in the manager is 85%"): a builder whose HubSpot company is still
+    the sales manager's pick on the Radar (runs/<d>/company-picks.json "picks", no state yet) gets no company create: on
+    2026-12-24 the plan marked create_company "ready" for builders with a candidate waiting on that pick (a duplicate in the
+    making). Its other ops wait behind it as planned."""
+    if picks is None:
+        cp = os.path.join(ROOT, "runs", date, "company-picks.json")
+        try:
+            picks = json.load(open(cp, encoding="utf-8")).get("picks", []) if os.path.exists(cp) else []
+        except ValueError:
+            picks = []
+    norm = lambda v: re.sub(r"[^a-z0-9]+", " ", re.sub(r"\(.*?\)", " ", (v or "").lower())).strip()
+    open_ = {norm(x.get("builder")) for x in picks if not (x.get("state") or "").strip() and x.get("candidates")}
+    for o in ops:
+        if o.get("op") == "create_company" and o.get("status") == "ready" and norm(o.get("builder")) in open_ and not picked_new(o.get("builder")):
+            o["status"], o["why"] = "held", "waiting on the sales manager's HubSpot company pick (Radar: Pick the HubSpot company; D-108)"
+    return ops
+
+
 def plan(date):
     RC.DATE = date
-    ops = plan_ops(date)
+    ops = hold_open_picks(plan_ops(date), date)
     p = os.path.join(ROOT, "runs", date, "hubspot-creates.json")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump({"date": date, "rows": ops}, open(p, "w", encoding="utf-8"), indent=1)
