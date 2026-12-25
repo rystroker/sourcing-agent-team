@@ -339,3 +339,5 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-25T02:50:30Z,AO-Bb31f1547-S-12057-00890,MARONDA HOMES,created,55836257702,114004453533,,,create_lead,,617307637032
 2026-12-25T02:50:30Z,AO-Bb31f1547-S-12057-00890,MARONDA HOMES,verified,55836257702,114004453533,,"read back: signal_id, owner blank, primary company and primary contact on the Lead",create_lead,,617307637032
 2026-12-25T02:50:55Z,c:ce92d6cb-088b-51ab-8fd0-74717416ed40,Fleming Homes,intent,17254275469,,,"create_contact: live duplicate search to run, then write; plan 2026-12-24",create_contact,ce92d6cb-088b-51ab-8fd0-74717416ed40,
+2026-12-25T02:52:09Z,c:ce92d6cb-088b-51ab-8fd0-74717416ed40,Fleming Homes,created,17254275469,271323412082,,read back on create,create_contact,ce92d6cb-088b-51ab-8fd0-74717416ed40,
+2026-12-25T02:52:09Z,c:ce92d6cb-088b-51ab-8fd0-74717416ed40,Fleming Homes,verified,17254275469,271323412082,,read back on create,create_contact,ce92d6cb-088b-51ab-8fd0-74717416ed40,

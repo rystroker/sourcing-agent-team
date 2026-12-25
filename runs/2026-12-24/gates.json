@@ -1,94 +1,94 @@
 {
 "date": "2026-12-24",
-"built_at": "2026-12-25T02:47:29Z",
+"built_at": "2026-12-25T02:53:41Z",
 "rules_hash": "b4eb50e7edbf",
 "mode": "live",
-"leads": 1040,
+"leads": 1041,
 "steps": {
 "held: timely": 609,
 "held: project": 107,
 "held: homebuilder": 105,
 "held: entity_named": 62,
 "held: address": 51,
-"Needs HubSpot": 31,
-"Pool": 17,
+"Pool": 37,
 "held: allocated": 16,
 "waiting on theirs": 13,
-"Needs contact": 10,
-"paid lookup": 5,
+"Needs HubSpot": 12,
+"Needs contact": 11,
 "waiting on homebuilder": 5,
 "waiting on timely, homebuilder": 4,
 "waiting on project, theirs": 2,
+"paid lookup": 2,
 "waiting on homebuilder, not_financed": 2,
+"your approval": 2,
 "waiting on timely": 1
 },
 "by_gate": {
 "entity_named": {
-"pass": 978,
+"pass": 979,
 "held": 62
 },
 "address": {
-"pass": 976,
+"pass": 977,
 "held": 64
 },
 "timely": {
-"pass": 395,
+"pass": 396,
 "held": 624,
 "flag": 21
 },
 "homebuilder": {
 "held": 246,
-"pass": 573,
+"pass": 574,
 "flag": 221
 },
 "project": {
-"pass": 780,
+"pass": 781,
 "held": 248,
 "flag": 12
 },
 "not_financed": {
-"pass": 427,
+"pass": 428,
 "flag": 31,
 "held": 582
 },
 "theirs": {
 "flag": 246,
-"pass": 791,
+"pass": 792,
 "held": 3
 },
 "contact_on_file": {
 "flag": 543,
-"pass": 497
+"pass": 498
 },
 "paid_lookup": {
-"n/a": 1019,
-"flag": 10,
-"wait": 5,
+"n/a": 1022,
+"flag": 11,
+"wait": 2,
 "pass": 6
 },
 "approval": {
-"n/a": 970,
+"n/a": 971,
 "pass": 52,
 "wait": 18
 },
 "hubspot": {
 "n/a": 991,
-"pass": 18,
-"flag": 31
+"pass": 38,
+"flag": 12
 },
 "owner_set": {
-"n/a": 1040
+"n/a": 1041
 },
 "enrolled": {
-"n/a": 1040
+"n/a": 1041
 }
 },
 "diffs": {
 "suggest: today no -> engine yes": 20,
-"pool: today yes -> engine no": 1,
-"lookup: today no -> engine yes": 2
+"pool: today yes -> engine no": 1
 },
-"unexplained": 2,
+"unexplained": 0,
 "rows": [
 {
 "id": "pi:10017471",
@@ -4180,8 +4180,8 @@
 "id": "pi_raleigh:523782",
 "builder": "GARMAN HOMES LLC",
 "project": "1400 PONDER LAKE PKWY WENDELL 27591",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "timing": {
 "label": "Plan approved",
 "date": "2026-11-16",
@@ -4190,9 +4190,7 @@
 "basis": "Estimate, not a recorded date: Plan approved 2026-11-16: development financing is needed at approval = 2026-11-16. Medians from Keenan's sheet"
 },
 "company_id": "19100250774",
-"evidence": {
-"hubspot": "Needs HubSpot: lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -4235,8 +4233,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -10062,8 +10060,8 @@
 "id": "pi_raleigh:483194",
 "builder": "Chesapeake Homes (Raleigh)",
 "project": "Renaissance Park",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "timing": {
 "label": "Plan filed",
 "date": "2026-11-10",
@@ -10073,8 +10071,7 @@
 },
 "company_id": "39090536746",
 "evidence": {
-"theirs": "no exact parcel: 717 MOONBEAM DR, Wake County, NC",
-"hubspot": "Needs HubSpot: lead"
+"theirs": "no exact parcel: 717 MOONBEAM DR, Wake County, NC"
 },
 "gates": {
 "entity_named": {
@@ -10118,8 +10115,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -45417,8 +45414,8 @@
 "id": "pl:S-48121-02624|Grand Homes",
 "builder": "Grand Homes",
 "project": "Grand Oaks At Green Meadows Phase 1A",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48121-02624",
 "metro": "Dallas",
@@ -45436,9 +45433,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-10-15 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -45481,8 +45476,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -45912,8 +45907,8 @@
 "id": "pl:S-48085-04353|Shaddock Homes",
 "builder": "Shaddock Homes",
 "project": "Ridgeline Addition (Gcn)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04353",
 "metro": "Dallas",
@@ -45931,9 +45926,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-24 + 120 days (typical first permit) = 2026-11-21. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -45976,8 +45969,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -46072,8 +46065,8 @@
 "id": "pl:S-48085-04339|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Ten Mile Creek Phase 2 (Ccl)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "projects & land",
 "site_code": "S-48085-04339",
 "metro": "Dallas",
@@ -46091,9 +46084,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-28 + 120 days (typical first permit) = 2026-11-25. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -46136,8 +46127,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -49066,7 +49057,7 @@
 "metro": "Jacksonville",
 "lots": 22,
 "rank": "",
-"company_id": "",
+"company_id": "38301249960",
 "approved_at": "2026-12-23",
 "county": "Duval",
 "type": "Project (plan filed)",
@@ -49079,7 +49070,7 @@
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, contact, Lead"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -49124,7 +49115,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, contact, Lead"
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -49302,7 +49293,7 @@
 "metro": "Jacksonville",
 "lots": 38,
 "rank": "",
-"company_id": "",
+"company_id": "31402953217",
 "approved_at": "2026-12-23",
 "county": "Duval",
 "type": "Project (plan filed)",
@@ -49315,7 +49306,7 @@
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, contact, Lead"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -49360,7 +49351,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, contact, Lead"
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -49698,7 +49689,7 @@
 "metro": "Jacksonville",
 "lots": 177,
 "rank": "",
-"company_id": "",
+"company_id": "30635479470",
 "approved_at": "",
 "county": "Duval",
 "type": "Lead (filing)",
@@ -51121,7 +51112,7 @@
 "metro": "Jacksonville",
 "lots": 29,
 "rank": "",
-"company_id": "",
+"company_id": "30635479470",
 "approved_at": "2026-12-23",
 "county": "Duval",
 "type": "Project (plan filed)",
@@ -51134,7 +51125,7 @@
 "basis": "Lot purchase 2026-10-20 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"hubspot": "Needs HubSpot: company, contact, Lead"
+"hubspot": "Needs HubSpot: contact, Lead"
 },
 "gates": {
 "entity_named": {
@@ -51179,7 +51170,7 @@
 },
 "hubspot": {
 "result": "flag",
-"why": "Needs HubSpot: company, contact, Lead"
+"why": "Needs HubSpot: contact, Lead"
 },
 "owner_set": {
 "result": "n/a",
@@ -51202,7 +51193,7 @@
 "metro": "Jacksonville",
 "lots": null,
 "rank": "",
-"company_id": "",
+"company_id": "30635479470",
 "approved_at": "",
 "county": "St. Johns",
 "type": "Project (plan filed)",
@@ -51436,8 +51427,8 @@
 "id": "cl:S-13097-00031|Kerley Family Homes",
 "builder": "Kerley Family Homes",
 "project": "Walters Creek",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13097-00031",
 "metro": "Atlanta",
@@ -51452,9 +51443,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-27 + 120 days (typical first permit) = 2027-02-24. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -51497,8 +51486,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -51514,8 +51503,8 @@
 "id": "cl:S-48085-04353|Grand Homes",
 "builder": "Grand Homes",
 "project": "Ridgeline Addition (Gcn)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48085-04353",
 "metro": "Dallas",
@@ -51530,9 +51519,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-24 + 120 days (typical first permit) = 2026-11-21. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -51575,8 +51562,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -52381,8 +52368,8 @@
 "id": "cl:S-48201-01232|ZOOM HOMES LLC",
 "builder": "ZOOM HOMES LLC",
 "project": "Tuskegee Estates",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48201-01232",
 "metro": "Houston",
@@ -52397,9 +52384,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-11-12 + 120 days (typical first permit) = 2027-03-12. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -52442,8 +52427,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -52459,8 +52444,8 @@
 "id": "cl:S-48121-02635|TGC Custom Homes",
 "builder": "TGC Custom Homes",
 "project": "Clear Creek Meadows",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48121-02635",
 "metro": "Dallas",
@@ -52476,8 +52461,7 @@
 "basis": "Estimate, not a recorded date: plat recorded 2026-10-30 + 120 days (typical first permit) = 2027-02-27. Medians from Keenan's sheet"
 },
 "evidence": {
-"not_financed": "loan screen: unsure",
-"hubspot": "Needs HubSpot: Lead"
+"not_financed": "loan screen: unsure"
 },
 "gates": {
 "entity_named": {
@@ -52521,8 +52505,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -52538,8 +52522,8 @@
 "id": "cl:S-48085-04352|Shaddock Homes",
 "builder": "Shaddock Homes",
 "project": "Aster Park Phase 2 (Cmc)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48085-04352",
 "metro": "Dallas",
@@ -52554,9 +52538,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-21 + 120 days (typical first permit) = 2026-12-19. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -52599,8 +52581,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -52855,8 +52837,8 @@
 "id": "cl:S-12057-00890|MARONDA HOMES",
 "builder": "MARONDA HOMES",
 "project": "Towns At Walden Square",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-12057-00890",
 "metro": "Tampa",
@@ -52871,9 +52853,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-07-07 + 120 days (typical first permit) = 2026-11-04. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -52916,8 +52896,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -53396,8 +53376,8 @@
 "id": "cl:S-12057-01017|DOMAIN HOMES INC",
 "builder": "DOMAIN HOMES INC",
 "project": "Robles Ybor Village",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-12057-01017",
 "metro": "Tampa",
@@ -53412,9 +53392,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-04-07 + 120 days (typical first permit) = 2026-08-05. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -53457,8 +53435,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -53846,8 +53824,8 @@
 "id": "cl:S-12057-00897|CARDEL FL HOMES LLC",
 "builder": "CARDEL FL HOMES LLC",
 "project": "Southwind",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-12057-00897",
 "metro": "Tampa",
@@ -53862,9 +53840,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-02-12 + 120 days (typical first permit) = 2026-06-12. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -53907,8 +53883,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -59316,8 +59292,8 @@
 "id": "cl:S-48157-00134|Sullivan Brothers Family of Companies",
 "builder": "Sullivan Brothers Family of Companies",
 "project": "Fulshear Lakes Hillside",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file+ paid_lookup. approval+ hubspot- owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48157-00134",
 "metro": "Houston",
@@ -59369,16 +59345,16 @@
 "why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: completes the contact (no phone on file) and checks the email on file"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "pass",
 "why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "after the contact lookup"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -61178,8 +61154,8 @@
 "id": "cl:S-13117-00181|Patrick Malloy Communities",
 "builder": "Patrick Malloy Communities",
 "project": "Broadhollow",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-13117-00181",
 "metro": "Atlanta",
@@ -61194,9 +61170,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-31 + 120 days (typical first permit) = 2026-12-29. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -61239,8 +61213,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -61256,8 +61230,8 @@
 "id": "cl:S-48085-04308|Sumeer Homes",
 "builder": "Sumeer Homes",
 "project": "South Meadow Phase I (Cml)",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48085-04308",
 "metro": "Dallas",
@@ -61272,9 +61246,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-06-26 + 120 days (typical first permit) = 2026-10-24. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -61317,8 +61289,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -61410,8 +61382,8 @@
 "id": "cl:S-48121-02416|William Ryan Homes Texas, Inc.",
 "builder": "William Ryan Homes Texas, Inc.",
 "project": "Tradition Central Phase 3B",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48121-02416",
 "metro": "Dallas",
@@ -61426,9 +61398,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-11-20 + 120 days (typical first permit) = 2027-03-20. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -61471,8 +61441,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -62125,90 +62095,11 @@
 }
 },
 {
-"id": "cl:S-37101-05138|Chesapeake Homes",
-"builder": "Chesapeake Homes",
-"project": "Highgate Ph 5",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-37101-05138",
-"metro": "Raleigh",
-"lots": 12,
-"rank": "",
-"company_id": "42404684624",
-"approved_at": "",
-"timing": {
-"label": "Plat recorded",
-"date": "2024-05-03",
-"need_on": "2024-08-31",
-"kind": "Construction",
-"basis": "Estimate, not a recorded date: plat recorded 2024-05-03 + 120 days (typical first permit) = 2024-08-31. Medians from Keenan's sheet"
-},
-"evidence": {
-"timely": "call window: not in a window",
-"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Chesapeake Homes"
-},
-"address": {
-"result": "pass",
-"why": "coordinates only: 35.67283, -78.47670"
-},
-"timely": {
-"result": "held",
-"why": "call window: not in a window"
-},
-"homebuilder": {
-"result": "pass",
-"why": "on the master ranking (a mapped builder)"
-},
-"project": {
-"result": "pass",
-"why": "12 lots"
-},
-"not_financed": {
-"result": "held",
-"why": "loan screen not run (held until screened; returns when the morning screen runs)"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at timely"
-},
-"approval": {
-"result": "n/a",
-"why": "held at timely"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-}
-},
-{
 "id": "cl:S-48157-00235|Clarity Homes",
 "builder": "Clarity Homes",
 "project": "Fulshear Lakes Creekside",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "ranked",
 "site_code": "S-48157-00235",
 "metro": "Houston",
@@ -62223,9 +62114,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2026-08-27 + 120 days (typical first permit) = 2026-12-25. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -62268,8 +62157,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -69935,7 +69824,7 @@
 "site_code": "S-37119-00746",
 "metro": "Charlotte",
 "lots": 53,
-"rank": "50",
+"rank": "52",
 "company_id": "17254256248",
 "approved_at": "",
 "timing": null,
@@ -70005,8 +69894,8 @@
 "id": "pl:S-13117-00140|KM Homes",
 "builder": "KM Homes",
 "project": "Glory Meadows",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-13117-00140",
 "metro": "Atlanta",
@@ -70024,9 +69913,7 @@
 "kind": "Construction",
 "basis": "Estimate, not a recorded date: plat recorded 2025-11-05 + 120 days (typical first permit) = 2026-03-05. Medians from Keenan's sheet"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -70069,8 +69956,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
@@ -79180,6 +79067,88 @@
 }
 },
 {
+"id": "pl:S-37101-05138|Chesapeake Homes",
+"builder": "Chesapeake Homes",
+"project": "Highgate Ph 5",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilder+ project+ not_financedx theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "every project (fix 1)",
+"site_code": "S-37101-05138",
+"metro": "Raleigh",
+"lots": 12,
+"rank": "",
+"company_id": "42404684624",
+"approved_at": "",
+"county": "Johnston",
+"type": "Project (subdivided)",
+"prioritizer": "candidate",
+"timing": {
+"label": "Plat recorded",
+"date": "2024-05-03",
+"need_on": "2024-08-31",
+"kind": "Construction",
+"basis": "Estimate, not a recorded date: plat recorded 2024-05-03 + 120 days (typical first permit) = 2024-08-31. Medians from Keenan's sheet"
+},
+"evidence": {
+"timely": "plat 32 months old, nothing started",
+"not_financed": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Chesapeake Homes"
+},
+"address": {
+"result": "pass",
+"why": "coordinates only: 35.67283, -78.47670"
+},
+"timely": {
+"result": "held",
+"why": "plat 32 months old, nothing started"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "12 lots"
+},
+"not_financed": {
+"result": "held",
+"why": "loan screen not run (held until screened; returns when the morning screen runs)"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
 "id": "pl:S-37101-05150|Scott Lee Homes",
 "builder": "Scott Lee Homes",
 "project": "Kamdon Ranch Ph 2B",
@@ -80046,8 +80015,8 @@
 "id": "pl:S-37101-10213|Gammon Communities",
 "builder": "Gammon Communities",
 "project": "The Reserves  At Old  Sanders",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "Needs contact",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-37101-10213",
 "metro": "Raleigh",
@@ -80066,7 +80035,8 @@
 "basis": "Lot purchase 2026-04-07 on the county record; no plat date, so no financing estimate"
 },
 "evidence": {
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"paid_lookup": "lookup done: bad_email"
 },
 "gates": {
 "entity_named": {
@@ -80102,12 +80072,12 @@
 "why": "none on file (HubSpot checked first)"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: every gate passes, none on file"
+"result": "flag",
+"why": "lookup done: bad_email"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "needs contact: the paid lookup found none (bad_email)"
 },
 "hubspot": {
 "result": "n/a",
@@ -80127,8 +80097,8 @@
 "id": "pl:S-37101-10223|Fleming Homes",
 "builder": "Fleming Homes",
 "project": "Whisper Hill",
-"step": "paid lookup",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup. approval. hubspot- owner_set- enrolled-",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-37101-10223",
 "metro": "Raleigh",
@@ -80181,8 +80151,8 @@
 "why": "a HubSpot contact"
 },
 "paid_lookup": {
-"result": "wait",
-"why": "eligible: completes the contact (no email on file) and checks the phone on file"
+"result": "n/a",
+"why": "contact already on file"
 },
 "approval": {
 "result": "wait",
@@ -80453,6 +80423,85 @@
 }
 },
 {
+"id": "pl:NL-DB9D4346|Chesapeake Homes",
+"builder": "Chesapeake Homes",
+"project": "Renaissance Park",
+"step": "your approval",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"origin": "every project (fix 1)",
+"site_code": "NL-DB9D4346",
+"metro": "Raleigh",
+"lots": 14,
+"rank": "",
+"company_id": "42404684624",
+"approved_at": "",
+"county": "Wake",
+"type": "Project (plan filed)",
+"prioritizer": "candidate",
+"timing": {
+"label": "Plan filed",
+"date": "2026-11-10",
+"need_on": "2027-04-02",
+"kind": "Development",
+"basis": "Estimate, not a recorded date: plan filed 2026-11-10 + 143 days (typical approval) = 2027-04-02. Medians from Keenan's sheet"
+},
+"evidence": {},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Chesapeake Homes"
+},
+"address": {
+"result": "pass",
+"why": "717 MOONBEAM DR, Wake County, NC"
+},
+"timely": {
+"result": "pass",
+"why": "in window: opens 2027-01-02"
+},
+"homebuilder": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"project": {
+"result": "pass",
+"why": "14 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "contact already on file"
+},
+"approval": {
+"result": "wait",
+"why": "ready for your approval"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
 "id": "pl:S-37183-05005|Baker Residential",
 "builder": "Baker Residential",
 "project": "Atwater Station",
@@ -80692,8 +80741,8 @@
 "id": "pl:S-37183-00042|McKee Homes",
 "builder": "McKee Homes",
 "project": "Holston",
-"step": "Needs HubSpot",
-"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"step": "Pool",
+"sig": "entity_named+ address+ timely+ homebuilder+ project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval+ hubspot+ owner_set- enrolled-",
 "origin": "every project (fix 1)",
 "site_code": "S-37183-00042",
 "metro": "Raleigh",
@@ -80711,9 +80760,7 @@
 "kind": "Construction",
 "basis": "Lot purchase 2026-09-16 on the county record; no plat date, so no financing estimate"
 },
-"evidence": {
-"hubspot": "Needs HubSpot: Lead"
-},
+"evidence": {},
 "gates": {
 "entity_named": {
 "result": "pass",
@@ -80756,8 +80803,8 @@
 "why": "approved"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: Lead"
+"result": "pass",
+"why": "company, contact and Lead read back"
 },
 "owner_set": {
 "result": "n/a",
