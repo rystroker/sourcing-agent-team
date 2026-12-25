@@ -609,9 +609,19 @@ def hold_open_picks(ops, date, picks=None):
     return ops
 
 
+def hold_tokens(ops):
+    """A redaction token is never a value (trunk, 2026-12-25: a create plan carried an email token and the value was restored
+    by hand). A ready op whose payload still holds a [phone:...] or [email:...] token is held: the creating subagent reads
+    the real value itself (Elementix get_contact_info on the unlocked person; Keenan's from data/market-data), then plans again."""
+    for o in ops:
+        if o.get("status") == "ready" and RC.PII.TOKEN.search(json.dumps({k: v for k, v in o.items() if k not in ("why", "search")}, ensure_ascii=False)):
+            o["status"], o["why"] = "held", "a contact token, not a value, is in the payload: read the real value (private copy, Elementix or Market Data), then plan again"
+    return ops
+
+
 def plan(date):
     RC.DATE = date
-    ops = hold_open_picks(plan_ops(date), date)
+    ops = hold_tokens(hold_open_picks(plan_ops(date), date))
     p = os.path.join(ROOT, "runs", date, "hubspot-creates.json")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump({"date": date, "rows": ops}, open(p, "w", encoding="utf-8"), indent=1)
@@ -768,6 +778,10 @@ def self_test():
                and gp.get("signal_id") == "AO-Bccf5a504-S-48491-00134" and gp.get("filing_to_mention") == "plat recorded in August",
                m.get("kind") == "Finished lots" and m.get("filed") == "" and m.get("est") == "2025-12-18" and not m.get("refuse")
                and lead_props(m, "2026-12-18").get("filing_to_mention") == "plat recorded around December 2025 (est.)"]
+    tk = hold_tokens([{"op": "create_contact", "status": "ready", "properties": {"email": "[email:nb.test:0123456789abcdef]"}},
+                      {"op": "create_contact", "status": "ready", "properties": {"phone": "[phone:0123456789abcdef]"}},
+                      {"op": "create_contact", "status": "ready", "properties": {"phone": "919-555-0101"}}])
+    ok.append([o["status"] for o in tk] == ["held", "held", "ready"])   # a token is never written to HubSpot
     print("hubspot_sync self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 
