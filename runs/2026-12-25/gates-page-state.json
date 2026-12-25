@@ -90,15 +90,12 @@
 "pi:2709521",
 "pi_raleigh:19550786",
 "pi:2709675",
-"xc411f7d4ad",
 "pi_raleigh:19551195",
 "pi:10315876",
 "pi:6738403",
 "pi:10314757",
 "pi:10315729",
 "pi:1651123",
-"xcd92766a83",
-"x80e4cc841e",
 "pi:1650786",
 "pi:1650763",
 "pi:1650762",
@@ -149,7 +146,10 @@
 "pl:P-48201-00133|City Choice Homes",
 "pl:P-37063-20004|Hopper Communities",
 "pl:P-37085-00055|WEAVER HOMES",
-"pl:P-37183-05007|Rock Service Station, LLC"
+"pl:P-37183-05007|Rock Service Station, LLC",
+"x80e4cc841e",
+"xc411f7d4ad",
+"xcd92766a83"
 ]
 },
 "timely": {
@@ -163,8 +163,6 @@
 "x030027452b",
 "x5398d74a5a",
 "x4caf0bb330",
-"xcd92766a83",
-"x5f9dc82b83",
 "pi_raleigh:10639127",
 "pi_raleigh:505808",
 "pi:10025376",
@@ -789,7 +787,9 @@
 "pl:S-37183-00038|Massengill Design-Build",
 "pl:S-37183-50045|McKinley Homes",
 "pl:S-37183-05052|Rock Service Station, LLC",
-"pl:S-37183-05239|Rock Service Station, LLC"
+"pl:S-37183-05239|Rock Service Station, LLC",
+"x5f9dc82b83",
+"xcd92766a83"
 ]
 },
 "homebuilder": {
@@ -893,14 +893,11 @@
 "pi_raleigh:10639138",
 "pi:6733051",
 "pi:6724873",
-"xc411f7d4ad",
-"pi:10314658",
 "pi_raleigh:19551195",
 "pi:10315876",
 "pi:6738403",
 "pi_raleigh:19399458",
 "pi_raleigh:1408273",
-"pi:1676325",
 "pi:1649971",
 "pi:1649970",
 "pi_raleigh:10699073",
@@ -909,17 +906,12 @@
 "pi:10315729",
 "pi:1649947",
 "pi_raleigh:508140",
-"pi:11528834",
 "pi:1651124",
-"pi:1676257",
 "pi_raleigh:24073103",
 "pi:1651123",
 "x4caf0bb330",
-"xcd92766a83",
-"x80e4cc841e",
 "pi:10083176",
 "pi:12744454",
-"x59b49bb399",
 "pi:10016774",
 "pi_raleigh:24074959",
 "pi_raleigh:24294427",
@@ -974,7 +966,6 @@
 "pi:1651418",
 "pi:1650638",
 "pi:1650634",
-"x5f9dc82b83",
 "pi:10025376",
 "pi:6592135",
 "pi:6733013",
@@ -1053,7 +1044,16 @@
 "pl:P-37183-05007|Rock Service Station, LLC",
 "pl:S-37183-05051|Rock Service Station, LLC",
 "pl:S-37183-05052|Rock Service Station, LLC",
-"pl:S-37183-05239|Rock Service Station, LLC"
+"pl:S-37183-05239|Rock Service Station, LLC",
+"pi:10314658",
+"pi:11528834",
+"pi:1676257",
+"pi:1676325",
+"x59b49bb399",
+"x5f9dc82b83",
+"x80e4cc841e",
+"xc411f7d4ad",
+"xcd92766a83"
 ]
 },
 "project": {
@@ -1134,7 +1134,6 @@
 "pi:10315729",
 "pi:1649947",
 "pi:1651984",
-"pi:11528834",
 "x4caf0bb330",
 "pi:12744454",
 "xf7410dbd3c",
@@ -1172,7 +1171,6 @@
 "pi:1449466",
 "pi:12720075",
 "pi:4928541",
-"x5f9dc82b83",
 "pi:10025376",
 "pi:6592135",
 "pi:12717170; pi:10113830",
@@ -1310,7 +1308,9 @@
 "pl:land:ward-s-creek-bocage|",
 "pl:land:ortega-river-townhome-development|",
 "pl:land:silverleaf|ICI Homes",
-"pl:S-37183-05239|Rock Service Station, LLC"
+"pl:S-37183-05239|Rock Service Station, LLC",
+"pi:11528834",
+"x5f9dc82b83"
 ]
 },
 "not_financed": {
@@ -1320,16 +1320,13 @@
 "held_ids": [
 "pi:1481187",
 "pi:10025650",
-"xc411f7d4ad",
 "pi:10083176",
-"x59b49bb399",
 "pi:1449356",
 "pi:1450790",
 "pi:1651948",
 "pi:1449911",
 "pi:1449964",
 "pi:1449466",
-"x5f9dc82b83",
 "pl:land:0482160000022|City Choice Homes",
 "pl:land:1410-sherron-rd|Hopper Communities",
 "pl:land:1524-pasture-ln|Hopper Communities",
@@ -1909,7 +1906,10 @@
 "pl:S-37183-00038|Massengill Design-Build",
 "pl:S-37183-50045|McKinley Homes",
 "pl:S-37183-05052|Rock Service Station, LLC",
-"pl:S-37183-05239|Rock Service Station, LLC"
+"pl:S-37183-05239|Rock Service Station, LLC",
+"x59b49bb399",
+"x5f9dc82b83",
+"xc411f7d4ad"
 ]
 },
 "theirs": {
@@ -1924,14 +1924,14 @@
 },
 "contact_on_file": {
 "held": 0,
-"flag": 533,
-"pass": 524,
+"flag": 530,
+"pass": 527,
 "held_ids": []
 },
 "paid_lookup": {
 "held": 0,
 "flag": 2,
-"pass": 13,
+"pass": 9,
 "held_ids": []
 },
 "approval": {
@@ -1942,8 +1942,8 @@
 },
 "hubspot": {
 "held": 0,
-"flag": 17,
-"pass": 49,
+"flag": 15,
+"pass": 51,
 "held_ids": []
 },
 "owner_set": {
@@ -1982,7 +1982,7 @@
 ]
 }
 },
-"built_at": "2026-12-25 07:35 ET",
+"built_at": "2026-12-25 07:59 ET",
 "compared_to": {
 "gates": {
 "entity_named": {
@@ -3907,26 +3907,26 @@
 },
 "contact_on_file": {
 "held": 0,
-"flag": 543,
-"pass": 514,
+"flag": 533,
+"pass": 524,
 "held_ids": []
 },
 "paid_lookup": {
 "held": 0,
-"flag": 11,
-"pass": 5,
+"flag": 2,
+"pass": 13,
 "held_ids": []
 },
 "approval": {
 "held": 0,
 "flag": 0,
-"pass": 59,
+"pass": 66,
 "held_ids": []
 },
 "hubspot": {
 "held": 0,
-"flag": 10,
-"pass": 48,
+"flag": 17,
+"pass": 49,
 "held_ids": []
 },
 "owner_set": {
@@ -3965,6 +3965,6 @@
 ]
 }
 },
-"built_at": "2026-12-25 07:05 ET"
+"built_at": "2026-12-25 07:35 ET"
 }
 }

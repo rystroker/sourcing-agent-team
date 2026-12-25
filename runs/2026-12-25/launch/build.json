@@ -2,8 +2,8 @@
  "date": "2026-12-25",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "ba35972ed766a640ff20e5bfc006ef0f47fe9de9163bd4874c53336f9e32b517",
-  "gtm-app.html": "d5ac1f5de116ca390d903a24706d84803488201f6ce9b0cf7bce031e47b77958"
+  "app.html": "28a8019b88aa985bb299706f288d6a90171eb3fac1856384e3f61f54ece43ab8",
+  "gtm-app.html": "0850c5c6035e03c2644932457a1a53d047e21d2305fecbef3e3d53205bd15b73"
  },
  "held": [
   {
@@ -12,7 +12,7 @@
   },
   {
    "id": "radar_web",
-   "what": "Web presence (Radar, before approval): look up 2 builder(s): python3 -I scripts/web_lookup.py --lead-queue --date 2026-12-25, then --record each (daily SKILL step 1a6)"
+   "what": "Web presence (Radar, before approval): look up 1 builder(s): python3 -I scripts/web_lookup.py --lead-queue --date 2026-12-25, then --record each (daily SKILL step 1a6)"
   }
  ]
 }

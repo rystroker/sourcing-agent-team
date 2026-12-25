@@ -397,3 +397,5 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-25T12:51:07Z,c:d41b45da-6893-5412-9238-b3050c04dd21,Direct Residential Communities,created,54511323965,271323307347,,,create_contact,d41b45da-6893-5412-9238-b3050c04dd21,
 2026-12-25T12:51:07Z,c:d41b45da-6893-5412-9238-b3050c04dd21,Direct Residential Communities,verified,54511323965,271323307347,,"read back: properties and association match, owner blank",create_contact,d41b45da-6893-5412-9238-b3050c04dd21,
 2026-12-25T12:51:15Z,AO-Bc58e89f3-L-cash-s-crossing-ph-1,Direct Residential Communities,intent,54511323965,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
+2026-12-25T12:51:48Z,AO-Bc58e89f3-L-cash-s-crossing-ph-1,Direct Residential Communities,created,54511323965,271323307347,,,create_lead,,617341059739
+2026-12-25T12:51:48Z,AO-Bc58e89f3-L-cash-s-crossing-ph-1,Direct Residential Communities,verified,54511323965,271323307347,,"read back: properties and primary company and contact match, no owner",create_lead,,617341059739

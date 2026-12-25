@@ -1,19 +1,19 @@
 {
  "date": "2026-12-25",
  "ran": true,
- "rows": 1057,
+ "rows": 1048,
  "states": {
-  "held": 967,
+  "held": 958,
   "ready": 66,
   "waiting": 24
  },
  "held": {
-  "homebuilder": 110,
+  "homebuilder": 105,
   "entity_named": 62,
   "project": 102,
   "allocated": 16,
-  "address": 61,
-  "timely": 616
+  "address": 58,
+  "timely": 615
  },
  "waiting": {
   "theirs": 13,
@@ -32,14 +32,14 @@
   "matched_by": "site code + builder + project name (market_id is not carried yet)"
  },
  "rechecks_due": [],
- "gates_built_at": "2026-12-25T12:32:05Z",
- "counted_at": "2026-12-25T12:32:12Z",
+ "gates_built_at": "2026-12-25T12:56:57Z",
+ "counted_at": "2026-12-25T12:56:58Z",
  "ladder": {
   "amber": [],
   "push": [],
   "checks_down": []
  },
  "alert": [],
- "line": "COVERAGE 2026-12-25: 1057 in = 66 ready + 967 held (reason) + 24 waiting (owner) + 0 with a check not run \u00b7 load of 2026-12-23: 33 records = 33 gated + 0 dropped with a label + 0 with no row",
+ "line": "COVERAGE 2026-12-25: 1048 in = 66 ready + 958 held (reason) + 24 waiting (owner) + 0 with a check not run \u00b7 load of 2026-12-23: 33 records = 33 gated + 0 dropped with a label + 0 with no row",
  "checks_not_run": 0
 }

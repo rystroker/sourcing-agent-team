@@ -1,17 +1,17 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T12:33:01Z",
+ "built_at": "2026-12-25T12:57:38Z",
  "built_on_et": "2026-12-25",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-25T12:24:47Z",
+   "at": "2026-12-25T12:27:19Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 7:24 AM ET",
+   "headline": "Last refresh 7:27 AM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 7:24 AM ET",
+    "Allocation and Call Sheets: pulled 7:56 AM ET",
     "Scoreboard: pulled 7:27 AM ET",
-    "My Projects: pulled 7:24 AM ET",
+    "My Projects: pulled 7:56 AM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -97,7 +97,7 @@
    "status": "ok",
    "n_due": 0,
    "n_blocking": 0,
-   "headline": "57 of 57 Priority projects checked",
+   "headline": "56 of 56 Priority projects checked",
    "detail": [
     "Checks dated Dec 21 to Dec 25."
    ],

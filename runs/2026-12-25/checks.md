@@ -15,12 +15,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One home per fact: Rough, arms, sheets | FAIL | 6 |
 | HubSpot fresh: history and board pulled today | pass | 0 |
 | Elementix: every Priority project loan-screened | pass | 0 |
-| Priority dates: every Priority project dated | FAIL | 4 |
+| Priority dates: every Priority project dated | FAIL | 3 |
 | County notes: every fact sourced, under 90 days old | pass | 0 |
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
-| Triage: no lead from a builder already worked | FAIL | 3 |
+| Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
 | Funnel log: the one record; the Rough view and Rough log match it | FAIL | 12 |
@@ -51,7 +51,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
-| Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | pass | 0 |
+| Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | FAIL | 1 |
 | Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
 | Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | pass | 0 |
 | Sheet snapshot: every row of Keenan's workbook copy is in the day's snapshot the gates read | pass | 0 |
@@ -68,39 +68,36 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Priority dates: every Priority project dated
 
-- Priority project with no date: PINNACLE HOMES USA · Providence Road Subdivision (group 1)
 - Priority project with no date: Risewell Homes · The Canopies Sec 6 (group 1)
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 - Priority project with no date: Giddens Homes · Scofield Farms Phase 2 (group 1.5)
 
-## Triage: no lead from a builder already worked
-
-- Risewell Homes (pi:10314658): already worked (company in a Rough) but on the triage list
-- Risewell Homes (pi:11528834): already worked (company in a Rough) but on the triage list
-- Arthur Rutenberg Homes franchise (Monterey Bay Construction) (pi:1676257): already worked (company in a Rough) but on the triage list
-
 ## Funnel log: the one record; the Rough view and Rough log match it
 
 - Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
-- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
 - Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
-- Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log
 - Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
+- Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log
 - Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
-- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 - Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
-- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 - Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
-- Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json
 - Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json
+- Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 
 ## One build: published apps match a fresh build
 
 - gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py
 
+## Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger
+
+- Ledger: 9 project(s) current on the Project Ledger are not in today's gate run, e.g. pi:10314658; pi:11528834; pi:1676257
+
 ## Ledger views: every view's totals equal the Project Ledger's (D-067)
 
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-25T12:01:47Z; the ledger is at 2026-12-25T12:32:05Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
+- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-25T12:32:05Z; the ledger is at 2026-12-25T12:56:57Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Publish gate
 

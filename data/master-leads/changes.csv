@@ -12249,3 +12249,105 @@ recorded_at,date,lead_id,field,old,new,by,cause,writer,rules
 2026-12-25T12:32:35Z,2026-12-25,L-000695,loan_record_id,LC-f3dca0a1b4,LC-984da4a27d,master_leads.py,source changed,Loan check,b9a228460d92
 2026-12-25T12:32:35Z,2026-12-25,L-000737,loan_checked_on,2026-12-14,2026-12-25,master_leads.py,source changed,Gate run / Call List,b9a228460d92
 2026-12-25T12:32:35Z,2026-12-25,L-000737,loan_record_id,LC-c1ec858bc8,LC-935cbe0f7c,master_leads.py,source changed,Loan check,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000912,furthest_gate,HubSpot · needed,Pool,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000912,status,Needs HubSpot,In the Pool,master_leads.py,source changed,Lead Ledger,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000912,hubspot_company_id,,54511323965,master_leads.py,source changed,HubSpot,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000912,flags,"hubspot: Needs HubSpot: company, contact, Lead",,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000912,contact_quality,paid lookup found one,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000914,hubspot_company_id,,63031595166,master_leads.py,source changed,HubSpot,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000914,flags,"homebuilder: FLAG no website found: confirm they build homes · county records: 8 home sales ( | hubspot: Needs HubSpot: company, contact, Lead","homebuilder: FLAG no website found: confirm they build homes · county records: 8 home sales ( | hubspot: Needs HubSpot: contact, Lead",master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000232,hubspot_company_id,,63032022559,master_leads.py,source changed,HubSpot,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000232,flags,"theirs: parcel owner JOSEPH GIORDANO not tied to the builder | hubspot: Needs HubSpot: company, contact, lead","theirs: parcel owner JOSEPH GIORDANO not tied to the builder | hubspot: Needs HubSpot: contact, lead",master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-001165,flags,contact_on_file: none on file (HubSpot checked first),,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-001165,contact_quality,none on file,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000995,flags,"hubspot: Needs HubSpot: contact, Lead",hubspot: Needs HubSpot: Lead,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000995,contact_quality,paid lookup found one,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-001009,flags,contact_on_file: none on file (HubSpot checked first),,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-001009,contact_quality,none on file,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-001169,flags,contact_on_file: none on file (HubSpot checked first),,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-001169,contact_quality,none on file,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-001010,flags,"hubspot: Needs HubSpot: contact, Lead",hubspot: Needs HubSpot: Lead,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-001010,contact_quality,paid lookup found one,HubSpot contact,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000560,hubspot_company_id,,63031566376,master_leads.py,source changed,HubSpot,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000560,flags,"homebuilder: FLAG builder not confirmed: confirm they build homes · county records: 1 lot tak | hubspot: Needs HubSpot: company, contact, lead","homebuilder: FLAG builder not confirmed: confirm they build homes · county records: 1 lot tak | hubspot: Needs HubSpot: contact, lead",master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000560,loan_record_id,LC-f4b7611939,LC-f478e95226,master_leads.py,source changed,Loan check,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000580,hubspot_company_id,,63013656608,master_leads.py,source changed,HubSpot,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-001091,hubspot_company_id,,63013656608,master_leads.py,source changed,HubSpot,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-001091,flags,"homebuilder: FLAG no website found: confirm they build homes · research reads it as a homebui | hubspot: Needs HubSpot: company, contact, Lead","homebuilder: FLAG no website found: confirm they build homes · research reads it as a homebui | hubspot: Needs HubSpot: contact, Lead",master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000581,hubspot_company_id,,63013656608,master_leads.py,source changed,HubSpot,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000616,contact_quality,paid lookup found one,phone on file (Keenan's tab),master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,address_note,no house number,,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,loan_check,No address,Not run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,loan_source,Gate run,,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,loan_checked_on,2026-12-16,,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,loan_note,NO ADDRESS: no loan check possible (flagged; the rep confirms the site),this project not screened; the builder was screened on another project (Bluffview): Call List loan screen 2026-12-25: yes; p_financed 0.59; prior 0.15 for plat; +0.44 for 324 days,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,timing_step,Plan approved,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,timing_step_on,2026-06-22,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,timing_basis,recorded,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,need_on,2026-06-22,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,kind,Development,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000693,contact_quality,HubSpot contact,,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,address_note,no house number,,master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,loan_check,Loan intel,Not run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,loan_source,Gate run,,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,loan_checked_on,2026-12-25,,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,loan_note,"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,timing_step,Plan approved,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,timing_step_on,2026-06-08,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,timing_basis,recorded,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,need_on,2026-06-08,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,kind,Development,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,flags,"theirs: no exact parcel: near 9600 HAMBRIGHT RD HUNTERSVILLE, NC | hubspot: Needs HubSpot: not read back yet","theirs: no exact parcel: near 9600 HAMBRIGHT RD HUNTERSVILLE, NC | hubspot: Needs HubSpot: lead",master_leads.py,source changed,Gate run,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000695,contact_quality,HubSpot contact,,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000699,loan_source,Gate run,Call List,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000699,loan_checked_on,2026-12-09,2026-12-11,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000699,loan_note,loan check CLEAR,Call List loan screen 2026-12-11: yes; p_financed 0.17; prior 0.1 for plan; +0.07 for 182 days,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000699,timing_step,Plat review,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000699,timing_step_on,2026-06-12,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000699,timing_basis,recorded,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000699,need_on,2026-11-03,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000699,kind,Construction,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000699,contact_quality,phone on file (Keenan's tab),,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000726,timing_step,Plat recorded,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000726,timing_step_on,2026-06-08,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000726,timing_basis,recorded,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000726,need_on,2026-10-06,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000726,kind,Construction,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000726,contact_quality,phone on file (Keenan's tab),,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000727,timing_step,Resubmittal Required,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000727,timing_step_on,2025-02-23,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000727,timing_basis,recorded,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000727,need_on,2025-02-23,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000727,kind,Development,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000727,contact_quality,phone on file (Keenan's tab),,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000736,loan_check,No address,Not run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000736,loan_source,Gate run,,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000736,loan_checked_on,2026-12-09,,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000736,loan_note,NO ADDRESS: no loan check possible (flagged; the rep confirms the site),,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000736,timing_step,Site Plan Approved,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000736,timing_step_on,2023-11-03,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000736,timing_basis,recorded,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000736,need_on,2023-11-03,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000736,kind,Development,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000736,contact_quality,phone on file (Keenan's tab),,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000737,loan_check,Loan intel,Not run,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000737,loan_source,Gate run,,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000737,loan_checked_on,2026-12-25,,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000737,loan_note,"LOAN INTEL: lot/land/bank-line loan found, no construction loan on the site (flagged)",,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000737,contact_quality,phone on file (Keenan's tab),,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000747,timing_step,PSA in review,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000747,timing_step_on,2026-12-15,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000747,timing_basis,recorded,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000747,need_on,2026-12-15,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000747,kind,Development,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000747,contact_quality,phone on file (Keenan's tab),,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000807,loan_source,Gate run,Call List,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000807,loan_checked_on,2026-12-15,2026-12-24,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000807,loan_note,loan check CLEAR,Call List loan screen 2026-12-24: yes; p_financed 0.11; prior 0.1 for plan; +0.01 for 35 days,master_leads.py,source changed,Gate run / Call List,b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000807,timing_step,Plat review,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000807,timing_step_on,2026-11-19,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000807,timing_basis,recorded,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000807,need_on,2027-04-12,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000807,kind,Construction,,master_leads.py,source changed,Timely gate (gates.py),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000807,contact_quality,HubSpot contact,,master_leads.py,source changed,Gate run (contact check),b9a228460d92
+2026-12-25T12:57:08Z,2026-12-25,L-000901,flags,"theirs: no exact parcel: BRIGGS RD CAMERON, NC 28326 (no house number) | hubspot: Needs HubSpot: lead","theirs: no exact parcel: BRIGGS RD CAMERON, NC 28326 (no house number)",master_leads.py,source changed,Gate run,b9a228460d92

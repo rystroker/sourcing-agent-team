@@ -318,21 +318,19 @@
 "checked_on": "2026-12-22",
 "web": "pass",
 "where": "Needs HubSpot",
-"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
 "site_code": "NL-556CD43A",
 "builder_on_board": "Plattner Custom Builders",
 "hubspot": {
-"company_id": "",
+"company_id": "63032022559",
 "lead_id": "",
 "missing": [
-"company",
 "contact",
 "lead"
 ]
 },
 "fix": "Strategist",
 "hubspot_missing": [
-"company",
 "contact",
 "lead"
 ]
@@ -514,12 +512,9 @@
 "builder_on_board": "TL Hardin Group",
 "hubspot": {
 "company_id": "62247136864",
-"lead_id": "",
-"missing": [
-"lead"
-]
-},
-"hubspot_flag": "released; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+"lead_id": "616197294949",
+"missing": []
+}
 },
 {
 "id": "pi_raleigh:1408175",
@@ -728,24 +723,22 @@
 "project": "1306 Creech Road Homes",
 "loan": "CLEAR",
 "lender": "",
-"checked_on": "2026-12-09",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Needs HubSpot",
-"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
 "site_code": "NL-1980DCDA",
 "builder_on_board": "CR 1306 & 0",
 "hubspot": {
-"company_id": "",
+"company_id": "63031566376",
 "lead_id": "",
 "missing": [
-"company",
 "contact",
 "lead"
 ]
 },
 "fix": "Strategist",
 "hubspot_missing": [
-"company",
 "contact",
 "lead"
 ]

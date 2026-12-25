@@ -224,7 +224,7 @@
     },
     {
      "result": "fail",
-     "why": "filed over 24 months ago (2023-11-03)",
+     "why": "in review over 12 months (filed 2025-02-23)",
      "n": 1
     },
     {
@@ -234,12 +234,12 @@
     },
     {
      "result": "fail",
-     "why": "in review over 12 months (filed 2025-02-23)",
+     "why": "in review over 12 months (filed 2025-09-23)",
      "n": 1
     },
     {
      "result": "fail",
-     "why": "in review over 12 months (filed 2025-09-23)",
+     "why": "filed over 24 months ago (2023-11-03)",
      "n": 1
     },
     {
@@ -4122,7 +4122,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "no contact on record"
+     "why": "bad contact info: every email is flagged"
     }
    }
   },
@@ -5447,8 +5447,8 @@
      "why": "parcel owner JS DEVELOPMENT CO LLC is the builder (registry)"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -8768,45 +8768,6 @@
    }
   },
   {
-   "id": "xc411f7d4ad",
-   "builder": "Niblock Homes",
-   "builder_id": "Bda73bb0e",
-   "project": "Cumberland (Niblock), plats 109-94 and 109-95",
-   "county": "Cabarrus",
-   "metro": "Charlotte",
-   "lots": 47,
-   "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "held name",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "80 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "fail",
-     "why": "held name"
-    },
-    "project": {
-     "result": "pass",
-     "why": "47 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "xbfbfbbfb15",
    "builder": "Red Dirt Properties of NC (owner-builder)",
    "builder_id": "B0bbe8b50",
@@ -8842,45 +8803,6 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "pi:10314658",
-   "builder": "Risewell Homes",
-   "builder_id": "Bd87d8f9f",
-   "project": "The Canopies Sec 6",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": 82,
-   "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "held name",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 108 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "fail",
-     "why": "held name"
-    },
-    "project": {
-     "result": "pass",
-     "why": "82 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner MARCIO FERREIRA not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
     }
    }
   },
@@ -9115,45 +9037,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:1676325",
-   "builder": "Evans Coghill Homes",
-   "builder_id": "B547425d0",
-   "project": "The Childers Subdivision",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 13,
-   "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "held name",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-06-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-06: 52 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "fail",
-     "why": "held name"
-    },
-    "project": {
-     "result": "pass",
-     "why": "13 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "pass",
-     "why": "parcel owner KEY COG HOLDINGS NC II LLC shares a principal with the builder (Alan Banks)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -9665,45 +9548,6 @@
    }
   },
   {
-   "id": "pi:11528834",
-   "builder": "Risewell Homes",
-   "builder_id": "Bd87d8f9f",
-   "project": "BRIGGS TRACT",
-   "county": "Williamson",
-   "metro": "Austin",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "held name",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-06-22 (186 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "fail",
-     "why": "held name"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
    "id": "pi:1651124",
    "builder": "",
    "builder_id": "",
@@ -9739,45 +9583,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:1676257",
-   "builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
-   "builder_id": "B0ffc1111",
-   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 12,
-   "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "held name",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-06-08 (200 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "fail",
-     "why": "held name"
-    },
-    "project": {
-     "result": "pass",
-     "why": "12 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check loan intel"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: near 9600 HAMBRIGHT RD HUNTERSVILLE, NC"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
     }
    }
   },
@@ -9899,84 +9704,6 @@
    }
   },
   {
-   "id": "xcd92766a83",
-   "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-   "builder_id": "B18ca9524",
-   "project": "Mills Harris Estates",
-   "county": "Union",
-   "metro": "Charlotte",
-   "lots": 5,
-   "source": "lead tab",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2023-11-03)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2023-11-03)"
-    },
-    "homebuilder": {
-     "result": "fail",
-     "why": "held name"
-    },
-    "project": {
-     "result": "pass",
-     "why": "5 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "x80e4cc841e",
-   "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-   "builder_id": "B18ca9524",
-   "project": "Providence Road Subdivision",
-   "county": "Union",
-   "metro": "Charlotte",
-   "lots": 39,
-   "source": "lead tab",
-   "stop": "Timely",
-   "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
-   "gates": {
-    "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
-    },
-    "homebuilder": {
-     "result": "fail",
-     "why": "held name"
-    },
-    "project": {
-     "result": "pass",
-     "why": "39 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check loan intel"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: no address"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "pi:10083176",
    "builder": "",
    "builder_id": "",
@@ -10051,45 +9778,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "x59b49bb399",
-   "builder": "SSC LLC (owner-builder; Stancil Services)",
-   "builder_id": "Bf7dacff3",
-   "project": "Roberta Road Townhomes (2615 Roberta Rd)",
-   "county": "Cabarrus",
-   "metro": "Charlotte",
-   "lots": 15,
-   "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "fail",
-   "stop_why": "held name",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "opens 2027-02-06"
-    },
-    "homebuilder": {
-     "result": "fail",
-     "why": "held name"
-    },
-    "project": {
-     "result": "pass",
-     "why": "15 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -13292,45 +12980,6 @@
    }
   },
   {
-   "id": "x5f9dc82b83",
-   "builder": "Niblock Homes",
-   "builder_id": "Bda73bb0e",
-   "project": "Niblock site, 3303 NC Hwy 49 N (70 ac)",
-   "county": "Cabarrus",
-   "metro": "Charlotte",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "in review over 12 months (filed 2025-02-23)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "in review over 12 months (filed 2025-02-23)"
-    },
-    "homebuilder": {
-     "result": "fail",
-     "why": "held name"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "pi_raleigh:10639127",
    "builder": "FITCH CREATIONS INC",
    "builder_id": "Bff0d9da4",
@@ -13994,6 +13643,45 @@
    }
   },
   {
+   "id": "pi:10314658",
+   "builder": "Risewell Homes",
+   "builder_id": "Bd87d8f9f",
+   "project": "The Canopies Sec 6",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": 82,
+   "source": "lead tab (worked)",
+   "stop": "Real homebuilder",
+   "stop_result": "fail",
+   "stop_why": "held name",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 108 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "fail",
+     "why": "held name"
+    },
+    "project": {
+     "result": "pass",
+     "why": "82 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner MARCIO FERREIRA not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
    "id": "pi:10314669",
    "builder": "Gracepoint Homes",
    "builder_id": "Bb44bb7ca",
@@ -14306,6 +13994,45 @@
    }
   },
   {
+   "id": "x5f9dc82b83",
+   "builder": "Niblock Homes",
+   "builder_id": "Bda73bb0e",
+   "project": "Niblock site, 3303 NC Hwy 49 N (70 ac)",
+   "county": "Cabarrus",
+   "metro": "Charlotte",
+   "lots": "",
+   "source": "lead tab (worked)",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "in review over 12 months (filed 2025-02-23)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "in review over 12 months (filed 2025-02-23)"
+    },
+    "homebuilder": {
+     "result": "fail",
+     "why": "held name"
+    },
+    "project": {
+     "result": "unknown",
+     "why": "lot count not on record"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
    "id": "pi:7075450",
    "builder": "Giddens Homes",
    "builder_id": "Be2dd994e",
@@ -14415,6 +14142,45 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi:11528834",
+   "builder": "Risewell Homes",
+   "builder_id": "Bd87d8f9f",
+   "project": "BRIGGS TRACT",
+   "county": "Williamson",
+   "metro": "Austin",
+   "lots": "",
+   "source": "lead tab (worked)",
+   "stop": "Real homebuilder",
+   "stop_result": "fail",
+   "stop_why": "held name",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-06-22 (186 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "fail",
+     "why": "held name"
+    },
+    "project": {
+     "result": "unknown",
+     "why": "lot count not on record"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check no address"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: CR 110, GEORGETOWN, TX 78626 (no house number)"
     },
     "reachable": {
      "result": "pass",
@@ -14575,6 +14341,45 @@
     "reachable": {
      "result": "pass",
      "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "xc411f7d4ad",
+   "builder": "Niblock Homes",
+   "builder_id": "Bda73bb0e",
+   "project": "Cumberland (Niblock), plats 109-94 and 109-95",
+   "county": "Cabarrus",
+   "metro": "Charlotte",
+   "lots": 47,
+   "source": "lead tab (worked)",
+   "stop": "Real homebuilder",
+   "stop_result": "fail",
+   "stop_why": "held name",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "80 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "fail",
+     "why": "held name"
+    },
+    "project": {
+     "result": "pass",
+     "why": "47 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -14809,6 +14614,45 @@
     "reachable": {
      "result": "pass",
      "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "x80e4cc841e",
+   "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+   "builder_id": "B18ca9524",
+   "project": "Providence Road Subdivision",
+   "county": "Union",
+   "metro": "Charlotte",
+   "lots": 39,
+   "source": "lead tab (worked)",
+   "stop": "Timely",
+   "stop_result": "unknown",
+   "stop_why": "no date on record: plan approved, approval date not on record",
+   "gates": {
+    "timely": {
+     "result": "unknown",
+     "why": "no date on record: plan approved, approval date not on record"
+    },
+    "homebuilder": {
+     "result": "fail",
+     "why": "held name"
+    },
+    "project": {
+     "result": "pass",
+     "why": "39 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check loan intel"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: no address"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -15398,6 +15242,45 @@
    }
   },
   {
+   "id": "x59b49bb399",
+   "builder": "SSC LLC (owner-builder; Stancil Services)",
+   "builder_id": "Bf7dacff3",
+   "project": "Roberta Road Townhomes (2615 Roberta Rd)",
+   "county": "Cabarrus",
+   "metro": "Charlotte",
+   "lots": 15,
+   "source": "lead tab (worked)",
+   "stop": "Real homebuilder",
+   "stop_result": "fail",
+   "stop_why": "held name",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "opens 2027-02-06"
+    },
+    "homebuilder": {
+     "result": "fail",
+     "why": "held name"
+    },
+    "project": {
+     "result": "pass",
+     "why": "15 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
    "id": "pi_raleigh:2574292",
    "builder": "JSJ Builders",
    "builder_id": "B45a411c2",
@@ -15554,6 +15437,45 @@
    }
   },
   {
+   "id": "pi:1676325",
+   "builder": "Evans Coghill Homes",
+   "builder_id": "B547425d0",
+   "project": "The Childers Subdivision",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 13,
+   "source": "lead tab (worked)",
+   "stop": "Real homebuilder",
+   "stop_result": "fail",
+   "stop_why": "held name",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plat in review 2026-06-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-06: 52 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "fail",
+     "why": "held name"
+    },
+    "project": {
+     "result": "pass",
+     "why": "13 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "pass",
+     "why": "parcel owner KEY COG HOLDINGS NC II LLC shares a principal with the builder (Alan Banks)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
    "id": "pi:1674727",
    "builder": "Impression Homes",
    "builder_id": "B63311cd3",
@@ -15585,6 +15507,45 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi:1676257",
+   "builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
+   "builder_id": "B0ffc1111",
+   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 12,
+   "source": "lead tab (worked)",
+   "stop": "Real homebuilder",
+   "stop_result": "fail",
+   "stop_why": "held name",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-06-08 (200 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "fail",
+     "why": "held name"
+    },
+    "project": {
+     "result": "pass",
+     "why": "12 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check loan intel"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: near 9600 HAMBRIGHT RD HUNTERSVILLE, NC"
     },
     "reachable": {
      "result": "pass",
@@ -16127,6 +16088,45 @@
     "not_financed": {
      "result": "unknown",
      "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "xcd92766a83",
+   "builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+   "builder_id": "B18ca9524",
+   "project": "Mills Harris Estates",
+   "county": "Union",
+   "metro": "Charlotte",
+   "lots": 5,
+   "source": "lead tab (worked)",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2023-11-03)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2023-11-03)"
+    },
+    "homebuilder": {
+     "result": "fail",
+     "why": "held name"
+    },
+    "project": {
+     "result": "pass",
+     "why": "5 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check no address"
     },
     "theirs": {
      "result": "unknown",
