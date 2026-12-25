@@ -107,6 +107,12 @@ def rep_status(kind, rep, sig):
     return "—", sig.get("none") or "no rep owner or logged touch in today's HubSpot pulls"
 
 
+def _along(step):
+    """0 = furthest along the gates (Pool), larger = earlier; a held row is last."""
+    order = ("Pool", "Needs HubSpot", "your approval", "paid lookup", "Needs contact")
+    return order.index(step) if step in order else (len(order) if step.startswith("waiting") else len(order) + 1 + (not step))
+
+
 def build(leads, call_rows, gates_rows, rough, funnel_rows, bid, company, code_of=nl_code, signals=None):
     """Pure: the combined rows (each with its engine "gates" dict in memory; the CSV keeps gate_sig).
     signals: {builder_id or "co:<company id>": {"owner": rep name, "touched": basis}} for the Rep status."""
@@ -150,7 +156,12 @@ def build(leads, call_rows, gates_rows, rough, funnel_rows, bid, company, code_o
         first = radar[0] if radar else grp[0]
         cl = next((x for x in grp if x["src"] == "Call List"), None)
         # the engine verdict: the Radar lead's when it has one (the approval path), else the call-list project's
-        g = next((G[x["id"]] for x in radar if x["id"] in G), None) or next((G[x["id"]] for x in grp if x["id"] in G), None) or {}
+        # When the same project is in the engine twice with no Radar lead (a call-list row and a Projects & land row), the row
+        # furthest along is the verdict (2026-12-25: Ashley Homes and Riverside Homes of North Florida were approved and at
+        # Needs HubSpot on their Projects & land row, but the call-list copy, held for an address it does not carry, was read
+        # first, so no Lead was ever planned and neither could reach the Pool)
+        g = next((G[x["id"]] for x in radar if x["id"] in G), None) or \
+            min((G[x["id"]] for x in grp if x["id"] in G), key=lambda v: _along(v.get("step", "")), default=None) or {}
         cid = g.get("company_id") or company(first["builder"], (cl or first)["hint"])
         bidv = first["builder_id"]
         site = (cl or first)["site_code"]
@@ -339,6 +350,11 @@ def self_test():
     tp = os.path.join(tempfile.mkdtemp(), "funnel.csv")
     m1 = memorialize(rows, "2026-12-16", tp); m2 = memorialize(rows, "2026-12-16", tp)
     ok &= len(m1) == len(rows) and m2 == [] and all(e["stage"] == "ingested" for e in m1)
+    # the same project twice with no Radar lead: the row furthest along is the verdict (Ashley Homes, 2026-12-25)
+    G2 = [{"id": "cl:|Gum", "step": "held: address"},
+          {"id": "pl:land:oak|Gum", "builder": "Gum", "project": "Oak", "site_code": "", "step": "Needs HubSpot", "approved_at": "2026-12-25", "origin": "projects & land"}]
+    r2 = build([], [{"builder": "Gum", "project": "Oak", "site_code": "", "metro": "Jacksonville"}], G2, {"reps": {}}, [], bid, lambda b, h="": "")
+    ok &= len(r2) == 1 and r2[0]["step"] == "Needs HubSpot" and r2[0]["approve_id"] == "pl:land:oak|Gum" and r2[0]["approved_at"] == "2026-12-25"
     print("signal_explorer self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

@@ -115,6 +115,7 @@ def contact_props(name, title, phones, emails, source):
     the email field; every other email and the source go in a note. -> (props, held_reason)."""
     # a redaction token is never a value: the repo copy of a contact file holds tokens, the private full copy the values.
     # A plan built without the full copy drops the token here, so a token can never be written to HubSpot (2026-12-25)
+    tokens = any(PII.TOKEN.search(x) for x in split(phones) + split(emails))
     phones = " / ".join(x for x in split(phones) if not PII.TOKEN.search(x))
     emails = " / ".join(x for x in split(emails) if not PII.TOKEN.search(x))
     first, _, last = (name or "").strip().partition(" ")
@@ -134,6 +135,8 @@ def contact_props(name, title, phones, emails, source):
     # Ryan, 2026-12-25: a phone-only contact is written, flagged PHONE ONLY (rules intake.placement.phone_only_ok); HubSpot
     # takes a contact without an email, and the live duplicate search then matches on name and phone
     held = "" if good or (ph and PHONE_ONLY_OK) else "no deliverable email and no phone: contact held (Keenan or the county record)"
+    if tokens:   # never a partial write: a contact with a tokenized email must not be written as phone only
+        held = "contact values are tokens in this checkout: read the real values (private copy, Market Data or Elementix), then plan again"
     return props, note, held
 
 
@@ -284,6 +287,7 @@ def self_test():
           # a redaction token is never written: a tokens-only plan holds the contact
           bool(contact_props("Tok En", "MM", "[phone:0123456789abcdef]", "[email:x.test:0123456789abcdef]", "Elementix")[2]),
           "email" not in contact_props("Tok En", "MM", "713-555-0106", "[email:x.test:0123456789abcdef]", "Elementix")[0],
+          "tokens" in contact_props("Tok En", "MM", "713-555-0106", "[email:x.test:0123456789abcdef]", "Elementix")[2],
           company_name("Famori family", "Famori family (Videlle Builders LLC)") == "Videlle Builders LLC",
           company_name("W & W Builders (Craig Weinstock)") == "W & W Builders",
           company_name("MX4 Real Estate & Investments Group / MX4 Construction") == "MX4 Real Estate & Investments Group",
