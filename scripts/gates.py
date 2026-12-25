@@ -222,7 +222,13 @@ def evaluate(lead, ctx):
             ("n/a", "lot count first") if lots_unrun else \
             (("wait", "ready for your approval") if reach else ("n/a", "not reachable yet"))
     hm = ctx.get("hubspot_missing")
-    if not ctx.get("approved"):
+    if not ctx.get("approved") and no_contact and not held:
+        # the exact missing fact (Ryan, 2026-12-23: "be specific about the particular information that might be needed"):
+        # the lookup ran; "runs after approval" read as a check still owed (trunk, 2026-12-24)
+        out["hubspot"] = ("n/a", {"bad_email": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)",
+                                  "no_officer": "needs a contact: the contact lookup ran and found no officer on record (Keenan or the county record)"}
+                          .get(tried, f"needs a contact: the contact lookup ran and found none ({tried}) (Keenan or the county record)"))
+    elif not ctx.get("approved"):
         out["hubspot"] = ("n/a", "runs after approval")
     elif out["project"][0] == "held":
         out["hubspot"] = ("n/a", "held at project")

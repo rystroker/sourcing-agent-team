@@ -172,6 +172,16 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
   (trig_01PX8Ri9rQxuCCpvc3YueEqq) with "Release doc <that id>" as before, and say "release handed off" in the final line.
   After a refused push of this run, still release (the release pushes its own files); list a refused push in the final line.
   Put "auto-Pool: <n> released, <k> in the Pool" in the final line.
+- **Needs HubSpot is worked every refresh, release doc or not** (trunk, 2026-12-24: with `auto_release` ids empty, 7 approved
+  leads sat in Needs HubSpot with create ops already `ready` and no run to do them). After the auto-Pool step, run
+  `python3 -I scripts/release_creates.py --plan --date <today>`. (a) A lead the gates show "found by the paid lookup" whose
+  company or contact op is missing from the plan (the paid contact file lived in an earlier run's container): have the
+  subagent of release.md rule 1 read it again with `get_contact_status` / `get_contact_info` (free once unlocked) into
+  `runs/<today>/lead-contacts-elementix.csv`, then `--plan` again. (b) If any `create_company`, `create_contact` or
+  `create_lead` row is `ready`: work them exactly as release.md step 4 (intent, live duplicate check, one write, read-back),
+  then `load_approved.py --merge`, `leads.py`, `gates.py`, `funnel.py --sync`, `pool.py`, commit and push the ledgers, and
+  rebuild and publish as after a release. `set_owner` and `set_lead_owner` rows are not worked here (allocation: the Pick
+  release). `held` rows are named in the final line with their reason (the sales manager's company pick, a possible duplicate).
 - End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM / Lead gates vK, oldest pull <time> ET, <h> leads held, <n> of <m> published today`,
   plus `; <page> stopped: <reason>` for each page `lead_pages.py --ready` stopped (its last line).
 
