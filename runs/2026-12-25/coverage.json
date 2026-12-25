@@ -33,8 +33,8 @@
   "matched_by": "site code + builder + project name (market_id is not carried yet)"
  },
  "rechecks_due": [],
- "gates_built_at": "2026-12-25T20:44:12Z",
- "counted_at": "2026-12-25T20:44:17Z",
+ "gates_built_at": "2026-12-25T22:44:20Z",
+ "counted_at": "2026-12-25T22:44:26Z",
  "ladder": {
   "amber": [],
   "push": [],
