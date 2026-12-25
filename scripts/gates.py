@@ -347,6 +347,17 @@ def contact_sources(date):
         cid = str(v.get("hubspot_company_id") or v.get("company_id") or "")
         if cid:
             by_id[cid] = by_id.get(cid, False) or ok
+    # contacts this team wrote count at once (trunk, 2026-12-25: Intact Construction read "Needs HubSpot: contact" right after
+    # its contact was created, because only the board pull was read): facts.hubspot_contacts, the one home, reads the write
+    # ledger too, so a lead reaches the Pool in the same run that creates its records
+    try:
+        ids_, keys_ = F.hubspot_contacts(date)
+        for i in ids_:
+            by_id[i] = True
+        for k in keys_:
+            by_name[k] = True
+    except (OSError, ValueError, KeyError):
+        pass
     return by_name, by_id, F.contacts_on_record(os.path.join(d, "phones.csv")), F.lead_contacts()
 
 
@@ -860,6 +871,7 @@ def run(date, write=True):
     if GEP.is_live():
         res += GEP.live_rows(date, res, APR, src_)
     apply_allocation(res, date)
+    apply_manager_holds(res, date)
     import datetime as _dt   # the one "as of" stamp: funnel.qualified carries it onto the ledger (detail.as_of, D-067)
     built = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     summary = {"date": date, "built_at": built, "rules_hash": rh, "mode": GE["mode"], "leads": len(res), "steps": dict(collections.Counter(r["step"] for r in res).most_common()),
@@ -874,6 +886,35 @@ def run(date, write=True):
                 w = csv.DictWriter(f, fieldnames=cols)
                 w.writeheader(); w.writerows(rows)
     return summary, diffs
+
+
+def manager_holds(date):
+    """{lead id as the Radar stores it: date} for leads the sales manager put on Hold or rejected on the Signal Radar
+    (newest radar-triage.json on or before date; decision Hold or Reject, D-110)."""
+    ps = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "radar-triage.json")) if x.split(os.sep)[-2] <= date)
+    try:
+        docs = json.load(open(ps[-1], encoding="utf-8")).get("docs", []) if ps else []
+    except ValueError:
+        docs = []
+    return {str(d.get("id")): (d.get("at") or "")[:10] for d in docs if (d.get("decision") or "") in ("Hold", "Reject")}
+
+
+def apply_manager_holds(res, date, holds=None):
+    """The sales manager's own Hold stands (trunk, 2026-12-25: W & W Builders and Hayden Marshburn, held by Ryan on 2026-12-16,
+    read "your approval" and "Moving to Pool" once the rule approved by itself, D-117). A lead he held or rejected and has not
+    approved since is held at approval, named as his, and the rule never approves it; it returns when he approves it."""
+    holds = manager_holds(date) if holds is None else holds
+    did = lambda k: re.sub(r"[^A-Za-z0-9_.~:@+-]", "_", str(k))[:200]
+    n = 0
+    for r in res:
+        at = holds.get(r["id"]) or holds.get(did(r["id"]))
+        if at is None or r.get("approved_at") or str(r.get("step", "")).startswith("held") or r.get("step") in ("Pool",):
+            continue
+        r["gates"]["approval"] = {"result": "held", "why": f"held by the sales manager on the Signal Radar ({at or 'date not on record'}); returns when he approves it"}
+        r["step"] = "held: approval"
+        r.setdefault("evidence", {})["approval"] = r["gates"]["approval"]["why"]
+        n += 1
+    return n
 
 
 def apply_allocation(res, date):
@@ -1092,7 +1133,13 @@ def self_test():
     assert pl_loan_gate({"county": "Wake"}, None) is None   # Wake is screened like any county (Ryan, 2026-12-22)
     ov = overlay_findings({"latest_lot_purchase_on": "not yet"}, {"latest_lot_purchase_on": "2026-11-02"})
     assert ov["latest_lot_purchase_on"] == "2026-11-02" and overlay_findings({"first_lot_deed_on": "2026-05-01"}, {"first_lot_deed_on": "2025-01-01"})["first_lot_deed_on"] == "2026-05-01"
-    print("gates self-test: 50 passed")
+    mh = [{"id": "pi:1", "step": "your approval", "gates": {"approval": {"result": "wait", "why": "ready for your approval"}}},
+          {"id": "pi:2", "step": "your approval", "approved_at": "2026-12-20", "gates": {"approval": {"result": "pass", "why": "approved"}}},
+          {"id": "pi:3", "step": "your approval", "gates": {"approval": {"result": "wait", "why": ""}}}]
+    assert apply_manager_holds(mh, "2026-12-25", {"pi:1": "2026-12-16", "pi:2": "2026-12-16"}) == 1 and mh[0]["step"] == "held: approval" \
+        and "sales manager" in mh[0]["gates"]["approval"]["why"] and mh[1]["step"] == "your approval" and mh[2]["step"] == "your approval", \
+        "the sales manager's Hold stands until he approves; an approval after it wins; others are untouched"
+    print("gates self-test: 51 passed")
 
 
 def main():

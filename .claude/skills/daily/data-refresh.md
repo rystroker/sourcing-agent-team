@@ -91,6 +91,10 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
    `python3 -I scripts/gates.py --date <today>`, then the company match as in release.md step 1 (`company_picks` pulled, read-only HubSpot name search for builders with no candidate, `company_match.py --date <today> --apply runs/<today>/company-picks-made.json`; D-108), `python3 -I scripts/unlock_queue.py --date <today>`, then `python3 -I scripts/coverage.py --date <today> --todo` (D-091: one line, rows in = ready + held + waiting + with a check not run; it writes `processing-todo.csv`). **Processing (D-104), a step, not a note** (fix 3, switch rules `fixes.processing_step.on`; while it is false, send the agent "processing <today>" as before and name any row still not run in the final line): when the switch is on and it prints `PROCESSING <today>: N check(s)` with N > 0, call the Agent tool with `subagent_type: "builder-prioritization"` and the prompt "processing <today>: work runs/<today>/processing-todo.csv per your Processing section and end with coverage.py --report" (foreground: the gate run below reads what it records). The to-do includes held leads whose Elementix or web search has not run ("held search", Ryan 2026-12-23: "run every Elementix and web search first"; counted only while the switch is on). It ends by writing `processing-report.json`; `check_run` "processing" lists a todo with no report for it. Put its `SCORE` line (checks not run = K) and each row still not run, why and who it waits on, in the final line of the refresh. Then `python3 -I scripts/process_audit.py --date <today> --score` (the Job 1 scores, fix 10: put its `JOB 1` line in the final line of the refresh; it does nothing when rules `fixes.job1_scores.on` is false), `python3 -I scripts/funnel.py --sync --date <today>` (D-067: every view reads the gate results back from the ledger) and `python3 -I scripts/pool.py --date <today>` (one door: the Signal Explorer's one project file, then pool.json, after the HubSpot pull, before the Rough; D-053), then `python3 -I scripts/rough.py --date <today>`. Then `python3 -I scripts/market_data.py --date <today>` and `python3 -I scripts/master_leads.py --date <today>` (D-080: Market Data feeds the Master Leads table the All Leads tab shows; commit `data/market-data` and `data/master-leads` with the run). No Keenan sheet or workbook read (D-082). If `data/sheet-<today>/` does not exist yet, run `python3 -I scripts/market_data.py --emit-sheet --date <today>` before `lead_triage.py` (D-084).
 3. `python3 -I scripts/load_picks.py --date <today> --picks runs/<today>/launch/picks.json --released-only --apply --quote "Released on the Allocation board by Ryan (<released_at>)"`
    (re-applies picks loaded earlier today). Set `loaded_at` in GTM `picks` for any newly loaded pick, pinned to the version read.
+   **A waiting Pick release is served here** (Ryan, 2026-12-24, "A": one pipeline; on 12-24 a queued pick release sat 7
+   hours for its own run): `ArtifactData` `list` GTM `pick_releases`; every doc still `requested`, or `running` with
+   `started_at` over 60 minutes ago, whose builders this step just loaded, is set `done` (pinned), `result: "loaded by the
+   Data refresh <this lock doc id>"`. The on-demand "Pick release" task stays the fast path; nothing waits for it.
 4. `python3 -I scripts/funnel.py --sync --date <today>`.
 
 ## 5. Build and check
@@ -182,6 +186,13 @@ Mark every `queued` lock doc (step 0) `blocked` with the same reason. Then relea
   then `load_approved.py --merge`, `leads.py`, `gates.py`, `funnel.py --sync`, `pool.py`, commit and push the ledgers, and
   rebuild and publish as after a release. `set_owner` and `set_lead_owner` rows are not worked here (allocation: the Pick
   release). `held` rows are named in the final line with their reason (the sales manager's company pick, a possible duplicate).
+- **Health, in this run** (Ryan, 2026-12-23: "you've got multiple scheduled tasks run that end up confusing this entire
+  effort"; 2026-12-24, "A": one pipeline). Before the final line, read-only: `python3 -I scripts/run_queue.py --dir
+  <out_dir>/run_queue --health` (after the `run_queue` list of section "Last"), `python3 -I scripts/coverage.py --date <today>
+  --health`, `python3 -I scripts/load_watch.py --date <today>`. Put every ALERT or OVERDUE line in the message to the main
+  trunk and in the lock doc's `result`; none = add "health ok" to the final line. This run already knows what it published
+  and what it released, so the separate mid-day health checks (11:06, 3:06, 6:06) only repeat it; the 7:06 check of the
+  morning run and the app comments stay with `health.md`.
 - End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM / Lead gates vK, oldest pull <time> ET, <h> leads held, <n> of <m> published today`,
   plus `; <page> stopped: <reason>` for each page `lead_pages.py --ready` stopped (its last line).
 

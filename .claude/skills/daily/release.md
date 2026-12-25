@@ -97,6 +97,11 @@ exactly `git push origin main`. A chained push misses the settings allow list an
    Work rows with status `ready`, in this order: `create_company`, `create_contact`, `set_owner`, `create_lead`,
    `set_lead_owner`. A `create_lead` blocked "after its contact is created": once the contact creates are read back, run
    `--plan` again and work the Leads it now marks `ready`, so each Lead is associated to its contact. List `held` and `blocked` rows in the result line (e.g. "waiting on Ron 17").
+   **Contact values at plan time (2026-12-25).** The plan restores Keenan's contacts from the D-083 tables in memory, so a
+   cloud container needs no private copy. A row held "contact value not in this checkout: re-read the unlocked person <id>
+   from Elementix" is a paid contact: the creating subagent (rule 1 above) calls `get_contact_status` then `get_contact_info`
+   for that person (already unlocked: no new credit), writes `runs/<today>/lead-contacts-elementix.csv` (git-ignored), and
+   runs `--plan` again. A row held for "a contact token, not a value" is never written; a token is never a value.
 2. **Intents first, pushed:** `--intent --key <key> --date <today>` for every op you will write, then commit
    `data/hubspot-writes.csv` and push (to main once Ryan's yes is recorded; see step 5). Push rejected → `git fetch origin main && git rebase origin/main`, re-run `--intent`
    (a key now open elsewhere is refused: skip it), push again once; still rejected → stop and leave the doc `running`.

@@ -7,6 +7,11 @@ check stays independent. 11:06 and 3:06 come just before the merge windows; 6:06
 Read-only except the comment replies in step 5. Never publish, never fire a refresh to "fix" a check here without
 saying so: an alert goes to Ryan on the one decision slate (D-061).
 
+**From 2026-12-25 (D-118, one pipeline):** every Data refresh runs sections 2 and 3's queue, coverage and upload checks
+itself and reports them (data-refresh.md "Health, in this run"). This task is needed at 7:06 AM (the morning run's
+publish and the live pages) and for app comments; the 11:06, 3:06 and 6:06 runs can be switched off once two refreshes in a
+row have carried a health line.
+
 ## 1. Set up
 `git fetch origin main`; today = `TZ=America/New_York date +%F`. GTM app https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S,
 Sourcing app https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz.
