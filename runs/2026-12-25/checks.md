@@ -15,7 +15,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One home per fact: Rough, arms, sheets | FAIL | 6 |
 | HubSpot fresh: history and board pulled today | pass | 0 |
 | Elementix: every Priority project loan-screened | pass | 0 |
-| Priority dates: every Priority project dated | FAIL | 3 |
+| Priority dates: every Priority project dated | FAIL | 2 |
 | County notes: every fact sourced, under 90 days old | pass | 0 |
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
@@ -52,7 +52,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One door: every Rough slot and callable Pool row comes through the gate engine (pool.json) | pass | 0 |
 | One resolver: each slot holds the HubSpot company the Project Ledger gives its builder at entry | pass | 0 |
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | FAIL | 1 |
-| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
+| Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 2 |
 | Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | pass | 0 |
 | Sheet snapshot: every row of Keenan's workbook copy is in the day's snapshot the gates read | pass | 0 |
 | Processing: the agent worked today's check list and named why and who for every check still not run (D-104) | pass | 0 |
@@ -68,24 +68,23 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Priority dates: every Priority project dated
 
-- Priority project with no date: Risewell Homes · The Canopies Sec 6 (group 1)
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 - Priority project with no date: Giddens Homes · Scofield Farms Phase 2 (group 1.5)
 
 ## Funnel log: the one record; the Rough view and Rough log match it
 
-- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
 - Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
 - Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log
 - Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
 - Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
 - Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log
-- Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json
-- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
-- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
-- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 - Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 - Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
+- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
+- Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json
+- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 
 ## One build: published apps match a fresh build
 
@@ -93,11 +92,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger
 
-- Ledger: 9 project(s) current on the Project Ledger are not in today's gate run, e.g. pi:10314658; pi:11528834; pi:1676257
+- Ledger: 10 project(s) current on the Project Ledger are not in today's gate run, e.g. cl:S-48491-00258|Risewell Homes; pi:10314658; pi:11528834
 
 ## Ledger views: every view's totals equal the Project Ledger's (D-067)
 
-- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-25T12:56:57Z; the ledger is at 2026-12-25T14:21:48Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
+- Signal Explorer: projects 1057 vs ledger 1058
+- Lead gates (Lead gates page): stale, built from the ledger as of 2026-12-25T14:21:48Z; the ledger is at 2026-12-25T14:31:46Z. Rebuild and republish it in the same run (scripts/lead_pages.py)
 
 ## Publish gate
 

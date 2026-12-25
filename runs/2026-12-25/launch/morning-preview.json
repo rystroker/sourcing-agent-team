@@ -1,5 +1,11 @@
 {
  "date": "2026-12-25",
  "baseline": "/home/user/sourcing-agent-team/runs/2026-12-25/launch/build-checks.live.json",
- "would_block": []
+ "would_block": [
+  {
+   "check": "ledger_table",
+   "count": 1,
+   "first": "Ledger: 10 project(s) current on the Project Ledger are not in today's gate run, e.g. cl:S-48491-00258|Risewell Homes; pi:10314658; pi:11528834"
+  }
+ ]
 }

@@ -1,6 +1,6 @@
 {
 "date": "2026-12-25",
-"built_at": "2026-12-25T14:21:48Z",
+"built_at": "2026-12-25T14:31:46Z",
 "rules_hash": "b9a228460d92",
 "mode": "live",
 "leads": 1048,
@@ -70386,79 +70386,6 @@
 }
 },
 {
-"id": "cl:S-48491-00258|Risewell Homes",
-"builder": "Risewell Homes",
-"project": "Bluffview",
-"step": "held: timely",
-"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
-"origin": "ranked",
-"site_code": "S-48491-00258",
-"metro": "Austin",
-"lots": 20,
-"rank": "88",
-"company_id": "31357608234",
-"approved_at": "",
-"timing": null,
-"evidence": {
-"timely": "call window: infill (infill: no filing in its window)",
-"homebuilder": "held name (not a builder, or not yet mapped)"
-},
-"gates": {
-"entity_named": {
-"result": "pass",
-"why": "named: Risewell Homes"
-},
-"address": {
-"result": "pass",
-"why": "112 CRESTHAVEN LN, GEORGETOWN, TX  78628"
-},
-"timely": {
-"result": "held",
-"why": "call window: infill (infill: no filing in its window)"
-},
-"homebuilder": {
-"result": "held",
-"why": "held name (not a builder, or not yet mapped)"
-},
-"project": {
-"result": "pass",
-"why": "20 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan screen: no site-tied loan"
-},
-"theirs": {
-"result": "pass",
-"why": "registry not-theirs applied upstream"
-},
-"contact_on_file": {
-"result": "pass",
-"why": "a HubSpot contact"
-},
-"paid_lookup": {
-"result": "n/a",
-"why": "held at timely"
-},
-"approval": {
-"result": "n/a",
-"why": "held at timely"
-},
-"hubspot": {
-"result": "n/a",
-"why": "runs after approval"
-},
-"owner_set": {
-"result": "n/a",
-"why": "on allocation"
-},
-"enrolled": {
-"result": "n/a",
-"why": "after the owner is set"
-}
-}
-},
-{
 "id": "cl:S-37119-00746|Four Corners of Charlotte",
 "builder": "Four Corners of Charlotte",
 "project": "LONG CREEK",
@@ -70468,7 +70395,7 @@
 "site_code": "S-37119-00746",
 "metro": "Charlotte",
 "lots": 53,
-"rank": "52",
+"rank": "53",
 "company_id": "17254256248",
 "approved_at": "",
 "timing": null,
@@ -70602,6 +70529,82 @@
 "hubspot": {
 "result": "pass",
 "why": "company, contact and Lead read back"
+},
+"owner_set": {
+"result": "n/a",
+"why": "on allocation"
+},
+"enrolled": {
+"result": "n/a",
+"why": "after the owner is set"
+}
+}
+},
+{
+"id": "pl:S-48491-00258|Risewell Homes",
+"builder": "Risewell Homes",
+"project": "Bluffview",
+"step": "held: timely",
+"sig": "entity_named+ address+ timelyx homebuilderx project+ not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"origin": "every project (fix 1)",
+"site_code": "S-48491-00258",
+"metro": "Austin",
+"lots": 20,
+"rank": "",
+"company_id": "31357608234",
+"approved_at": "",
+"county": "Williamson",
+"type": "Project (subdivided)",
+"prioritizer": "candidate",
+"timing": null,
+"evidence": {
+"timely": "no date on record",
+"homebuilder": "held name (not a builder, or not yet mapped)"
+},
+"gates": {
+"entity_named": {
+"result": "pass",
+"why": "named: Risewell Homes"
+},
+"address": {
+"result": "pass",
+"why": "112 CRESTHAVEN LN, GEORGETOWN, TX  78628"
+},
+"timely": {
+"result": "held",
+"why": "no date on record"
+},
+"homebuilder": {
+"result": "held",
+"why": "held name (not a builder, or not yet mapped)"
+},
+"project": {
+"result": "pass",
+"why": "20 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "pass",
+"why": "builder named on the county record (Keenan's sheet)"
+},
+"contact_on_file": {
+"result": "pass",
+"why": "a HubSpot contact"
+},
+"paid_lookup": {
+"result": "n/a",
+"why": "held at timely"
+},
+"approval": {
+"result": "n/a",
+"why": "held at timely"
+},
+"hubspot": {
+"result": "n/a",
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",

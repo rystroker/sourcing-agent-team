@@ -1029,17 +1029,17 @@
     },
     {
      "result": "fail",
-     "why": "filed over 24 months ago (2024-12-22)",
-     "n": 1
-    },
-    {
-     "result": "fail",
      "why": "in review over 12 months (filed 2025-07-15)",
      "n": 1
     },
     {
      "result": "fail",
      "why": "plan approved 2025-10-22, over 12 months ago (est. from the 2025-06-01",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-12-22)",
      "n": 1
     },
     {
@@ -4122,7 +4122,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "no contact on record"
+     "why": "bad contact info: every email is flagged"
     }
    }
   },
@@ -35834,123 +35834,6 @@
    }
   },
   {
-   "id": "S-48491-00258|Risewell Homes",
-   "builder": "Risewell Homes",
-   "builder_id": "Bd87d8f9f",
-   "project": "Bluffview",
-   "county": "Williamson",
-   "metro": "Austin",
-   "lots": "20",
-   "source": "Projects & land",
-   "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: web: hubspot domain",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "204 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "pass",
-     "why": "20 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-48201-00979|Risewell Homes",
-   "builder": "Risewell Homes",
-   "builder_id": "Bd87d8f9f",
-   "project": "Tidwell Landing South",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "19",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "plat 23 months old, nothing started",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "plat 23 months old, nothing started"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "pass",
-     "why": "19 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "S-48201-01022|Risewell Homes",
-   "builder": "Risewell Homes",
-   "builder_id": "Bd87d8f9f",
-   "project": "Tidwell Landing North",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": "28",
-   "source": "Projects & land",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "filed over 24 months ago (2024-12-22)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "filed over 24 months ago (2024-12-22)"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: web: hubspot domain"
-    },
-    "project": {
-     "result": "pass",
-     "why": "28 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
-    }
-   }
-  },
-  {
    "id": "S-48257-00693|Caruso Homes",
    "builder": "Caruso Homes",
    "builder_id": "B880edc0d",
@@ -35974,6 +35857,45 @@
     "project": {
      "result": "pass",
      "why": "15 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "unknown",
+     "why": "no contact on record"
+    }
+   }
+  },
+  {
+   "id": "S-48491-00258|Risewell Homes",
+   "builder": "Risewell Homes",
+   "builder_id": "Bd87d8f9f",
+   "project": "Bluffview",
+   "county": "Williamson",
+   "metro": "Austin",
+   "lots": "20",
+   "source": "Projects & land",
+   "stop": "Real homebuilder",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: web: hubspot domain",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "204 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "pass",
+     "why": "20 lots"
     },
     "not_financed": {
      "result": "pass",
@@ -36220,6 +36142,45 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "S-48201-00979|Risewell Homes",
+   "builder": "Risewell Homes",
+   "builder_id": "Bd87d8f9f",
+   "project": "Tidwell Landing South",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "19",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "plat 23 months old, nothing started",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "plat 23 months old, nothing started"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "pass",
+     "why": "19 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -36832,6 +36793,45 @@
     "project": {
      "result": "pass",
      "why": "91 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not run"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "unknown",
+     "why": "no contact on record"
+    }
+   }
+  },
+  {
+   "id": "S-48201-01022|Risewell Homes",
+   "builder": "Risewell Homes",
+   "builder_id": "Bd87d8f9f",
+   "project": "Tidwell Landing North",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": "28",
+   "source": "Projects & land",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "filed over 24 months ago (2024-12-22)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "filed over 24 months ago (2024-12-22)"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: web: hubspot domain"
+    },
+    "project": {
+     "result": "pass",
+     "why": "28 lots"
     },
     "not_financed": {
      "result": "unknown",

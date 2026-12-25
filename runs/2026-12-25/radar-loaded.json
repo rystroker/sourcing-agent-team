@@ -171,8 +171,15 @@
 "lender": "",
 "checked_on": "2026-12-23",
 "web": "pass",
-"where": "Radar",
-"why": "held at homebuilder (gate engine): held name: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-424A26FF",
+"builder_on_board": "Risewell Homes",
+"hubspot": {
+"company_id": "31357608234",
+"lead_id": "615622886457",
+"missing": []
+}
 },
 {
 "id": "pi:10314669",
@@ -318,7 +325,7 @@
 "checked_on": "2026-12-22",
 "web": "pass",
 "where": "Needs HubSpot",
-"why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
+"why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: waiting on Ron 54",
 "site_code": "NL-556CD43A",
 "builder_on_board": "Plattner Custom Builders",
 "hubspot": {
@@ -385,8 +392,18 @@
 "lender": "Ascent Developer Solutions (private money, unaddressed)",
 "checked_on": "2026-12-25",
 "web": "pass",
-"where": "Radar",
-"why": "held at homebuilder (gate engine): held name: not loaded"
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-BAAB8970",
+"builder_on_board": "Arthur Rutenberg Homes franchise",
+"hubspot": {
+"company_id": "56005535671",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:2709688",
@@ -726,7 +743,7 @@
 "checked_on": "2026-12-25",
 "web": "pass",
 "where": "Needs HubSpot",
-"why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
+"why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: waiting on Ron 54",
 "site_code": "NL-1980DCDA",
 "builder_on_board": "CR 1306 & 0",
 "hubspot": {
@@ -948,8 +965,15 @@
 "lender": "First National Bank",
 "checked_on": "2026-12-25",
 "web": "pass",
-"where": "Radar",
-"why": "held at address (gate engine): no location on record (no street address or lat/long; returns when Keenan adds one): not loaded"
+"where": "Allocation",
+"why": "approved and loan check NO ADDRESS",
+"site_code": "NL-B32E8157",
+"builder_on_board": "PINNACLE HOMES USA",
+"hubspot": {
+"company_id": "39090660132",
+"lead_id": "615236986120",
+"missing": []
+}
 }
 ]
 }

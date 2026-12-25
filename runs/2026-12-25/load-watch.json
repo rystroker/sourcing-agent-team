@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T14:22:09Z",
+ "built_at": "2026-12-25T14:31:53Z",
  "alert_hours": 2,
  "loads": [
   {
@@ -40,11 +40,11 @@
     },
     {
      "reason": "timely: call window: infill (infill: no filing in its window)",
-     "records": 110
+     "records": 109
     },
     {
      "reason": "timely: no date on record",
-     "records": 82
+     "records": 83
     },
     {
      "reason": "homebuilder: builder not confirmed (research done; returns when the filing changes)",
@@ -73,11 +73,11 @@
      "records": 4
     },
     {
-     "reason": "timely: call window: not in a window",
+     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
      "records": 2
     },
     {
-     "reason": "timely: stalled on the county record (Project (subdivided) / Stalled)",
+     "reason": "timely: call window: not in a window",
      "records": 2
     },
     {
@@ -85,15 +85,15 @@
      "records": 2
     },
     {
-     "reason": "timely: plat 35 months old, nothing started",
-     "records": 1
-    },
-    {
-     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "reason": "timely: plat 29 months old, nothing started",
      "records": 1
     },
     {
      "reason": "project: 3 lots (buy box 5+)",
+     "records": 1
+    },
+    {
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
      "records": 1
     }
    ]
@@ -121,12 +121,16 @@
      "records": 7
     },
     {
+     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "records": 3
+    },
+    {
      "reason": "timely: no date on record",
      "records": 3
     },
     {
-     "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
-     "records": 3
+     "reason": "timely: in review over 12 months (filed 2024-09-06)",
+     "records": 1
     },
     {
      "reason": "timely: plan approved 2024-06-10, over 12 months ago; plat not on record",
@@ -134,10 +138,6 @@
     },
     {
      "reason": "timely: plan approved 2025-06-17, over 12 months ago; plat not on record",
-     "records": 1
-    },
-    {
-     "reason": "timely: in review over 12 months (filed 2024-09-06)",
      "records": 1
     }
    ]
