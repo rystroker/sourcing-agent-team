@@ -20,6 +20,7 @@ weekdays 6:02 am ET (routine `trig_013sR4uCnLvy3KttHrSdJ53f`); it pushes `runs/<
 repo is `~/Desktop/ClaudeGTM`: `git pull --ff-only origin main` before reading shared files. A Stop hook
 (`scripts/git_sync.sh`) commits and pushes at the end of each turn. Push to `main` only on Ryan's yes for that change, and only from the main trunk thread
 (one merger, D-060; enforced by `scripts/tool_guard.py`): every other thread pushes a branch and messages the trunk.
+The main trunk never fires a scheduled task by hand: a refresh needed outside the schedule runs inside the trunk thread, a subagent following `.claude/skills/daily/data-refresh.md` (D-120; each fire shows Ryan an approval card).
 Several threads publish the same apps: every one follows `reference/app-threads.md` (sync with `main`, merge before
 publishing, `refresh_today.py` refuses a build behind `origin/main`, push the launch files right after publishing).
 

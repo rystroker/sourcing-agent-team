@@ -589,6 +589,10 @@
   {
    "id": "D-119",
    "line": "A lead whose contact is a named person with a phone and no deliverable email is reachable: it passes the contact step, the release writes the HubSpot contact with the phone and the note PHONE ONLY, and the lead goes to the Allocation Pool flagged phone only (rules intake.placement.phone_only_ok). A lead with no person and no phone still waits at Needs contact. (D-119)"
+  },
+  {
+   "id": "D-120",
+   "line": "The main trunk never fires a scheduled task by hand (each fire shows Ryan an approval card). A refresh needed outside the schedule runs inside the trunk thread: a subagent follows .claude/skills/daily/data-refresh.md from the trunk's container, takes the run-queue lock, publishes and pushes. The scheduled runs stay as they are. If a step inside that run meets its own approval prompt, the run stops and the trunk tells Ryan which step. (D-120)"
   }
  ]
 }
