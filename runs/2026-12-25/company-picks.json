@@ -4,6 +4,36 @@
  "require_identity": true,
  "picks": [
   {
+   "builder": "Marquis Homes & Co",
+   "lead_ids": [
+    "pi_raleigh:508144"
+   ],
+   "state": "",
+   "why": "approved; no HubSpot company linked yet",
+   "candidates": [
+    {
+     "company_id": "62906387557",
+     "name": "Marquis Homes",
+     "domain": "",
+     "state": "",
+     "owner": "Mike",
+     "last_activity": "2026-12-18",
+     "score": 0.45,
+     "signals": [
+      "core_name",
+      "recent_activity",
+      "rep_owner"
+     ],
+     "facts": [
+      "same core name (LLC, Homes, Inc. aside)",
+      "owned by Mike",
+      "activity in the last 12 months"
+     ],
+     "url": "https://app.hubspot.com/contacts/20687613/record/0-2/62906387557"
+    }
+   ]
+  },
+  {
    "builder": "TL Hardin Group",
    "lead_ids": [
     "pi_raleigh:11517480"
@@ -37,5 +67,5 @@
   }
  ],
  "auto": [],
- "built_at": "2026-12-25T11:39:46Z"
+ "built_at": "2026-12-25T11:58:01Z"
 }

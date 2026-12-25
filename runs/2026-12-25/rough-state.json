@@ -38,7 +38,7 @@
   "mike: South Creek Construction is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: TruForge Homes is past day 10 with 4 of 6 live Loop steps (still in its slot)",
-  "refill suggests, the Pool decides: mike 10; ben 8 suggested on the Allocation Pool, waiting for Ryan's release"
+  "refill suggests, the Pool decides: mike 11; ben 9 suggested on the Allocation Pool, waiting for Ryan's release"
  ],
  "inputs_sha256": {
   "builder-history.csv": "f85221391ddd05a23d93251083a554db172aebe021e4d0b2fb8c935795d9112c",
@@ -5766,14 +5766,24 @@
      "why": "plan filed 2026-10-05 (81 days ago), 33 lots"
     },
     {
-     "builder": "JSII Builders",
+     "builder": "SFA Caywood No 2",
      "company_id": "",
-     "key": "NL-EF7499BF|JSII Builders",
-     "lots": "6",
+     "key": "NL-8566F5E4|SFA Caywood No 2",
+     "lots": "12",
      "pick": "Ben",
-     "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
+     "project": "Caywood Park replat no 1",
      "rank": 6,
-     "why": "plan filed 2026-09-24 (92 days ago), 6 lots"
+     "why": "plat recorded 2026-08-06 (141 days ago), 12 lots"
+    },
+    {
+     "builder": "R & A Custom Builders",
+     "company_id": "",
+     "key": "NL-23D5FDA8|R & A Custom Builders",
+     "lots": "5",
+     "pick": "Ben",
+     "project": "Liberty Green",
+     "rank": 7,
+     "why": "plan filed 2026-12-03 (22 days ago), 5 lots"
     },
     {
      "builder": "DOMAIN HOMES INC",
@@ -5782,7 +5792,7 @@
      "lots": "16",
      "pick": "Ben",
      "project": "Robles Ybor Village",
-     "rank": 7,
+     "rank": 8,
      "why": "plat recorded 2026-04-07 (262 days ago), 16 lots"
     },
     {
@@ -5792,7 +5802,7 @@
      "lots": "56",
      "pick": "Ben",
      "project": "7235 THERMAL FDP",
-     "rank": 8,
+     "rank": 9,
      "why": "plan filed 2026-07-15 (163 days ago), 56 lots"
     }
    ]
@@ -10672,14 +10682,24 @@
      "why": "plan filed 2026-11-16 (39 days ago), 12 lots, no construction loan on record"
     },
     {
-     "builder": "R & A Custom Builders",
+     "builder": "JSII Builders",
      "company_id": "",
-     "key": "NL-23D5FDA8|R & A Custom Builders",
-     "lots": "5",
+     "key": "NL-EF7499BF|JSII Builders",
+     "lots": "6",
      "pick": "Mike",
-     "project": "Liberty Green",
+     "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
      "rank": 8,
-     "why": "plan filed 2026-12-03 (22 days ago), 5 lots"
+     "why": "plan filed 2026-09-24 (92 days ago), 6 lots"
+    },
+    {
+     "builder": "Keystone Custom Homes",
+     "company_id": "",
+     "key": "NL-5DEC78F9|Keystone Custom Homes",
+     "lots": "22",
+     "pick": "Mike",
+     "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
+     "rank": 9,
+     "why": "plan filed 2026-09-02 (114 days ago), 22 lots, no construction loan on record"
     },
     {
      "builder": "CARDEL FL HOMES LLC",
@@ -10688,7 +10708,7 @@
      "lots": "20",
      "pick": "Mike",
      "project": "Southwind",
-     "rank": 9,
+     "rank": 10,
      "why": "plat recorded 2026-02-12 (316 days ago), 20 lots, no construction loan on record"
     },
     {
@@ -10698,7 +10718,7 @@
      "lots": "6",
      "pick": "Mike",
      "project": "2600 Duke Homestead",
-     "rank": 10,
+     "rank": 11,
      "why": "plan filed 2026-07-20 (158 days ago), 6 lots"
     }
    ]

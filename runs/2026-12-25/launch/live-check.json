@@ -13,8 +13,8 @@
  },
  "gates": {
   "status": "pass",
-  "message": "gates: live version id 1798170267-8d70 is v80 as published by Data refresh (2026-12-25T03:44:33Z); page not read",
-  "live_sha256": "4741e17be0d8abfa9bc5c99161f46440e31b14a10a3905b1285adceb12f95a7d",
-  "checked_utc": "2026-12-25T11:46:03Z"
+  "message": "gates: live version id 1798199170-ded7 is v81 as published by Data refresh (2026-12-25T11:46:12Z); page not read",
+  "live_sha256": "8c8b640d69c939a4604e1e9a48899f941b117284b62e2e79c9e0f03d917d5dc5",
+  "checked_utc": "2026-12-25T12:05:14Z"
  }
 }

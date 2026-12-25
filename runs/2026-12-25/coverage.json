@@ -31,15 +31,36 @@
   "no_row": [],
   "matched_by": "site code + builder + project name (market_id is not carried yet)"
  },
- "rechecks_due": [],
- "gates_built_at": "2026-12-25T11:42:18Z",
- "counted_at": "2026-12-25T11:42:24Z",
+ "rechecks_due": [
+  {
+   "builder": "PINNACLE HOMES USA",
+   "project": "Providence Road Subdivision",
+   "why": "new to Priority: no Elementix screen on record",
+   "blocking": "yes"
+  },
+  {
+   "builder": "Risewell Homes",
+   "project": "The Canopies Sec 6",
+   "why": "new to Priority: no Elementix screen on record",
+   "blocking": "yes"
+  },
+  {
+   "builder": "Arthur Rutenberg Homes franchise",
+   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
+   "why": "new to Priority: no Elementix screen on record",
+   "blocking": "yes"
+  }
+ ],
+ "gates_built_at": "2026-12-25T12:03:20Z",
+ "counted_at": "2026-12-25T12:03:49Z",
  "ladder": {
   "amber": [],
   "push": [],
   "checks_down": []
  },
- "alert": [],
- "line": "COVERAGE 2026-12-25: 1057 in = 66 ready + 967 held (reason) + 24 waiting (owner) + 0 with a check not run \u00b7 load of 2026-12-23: 33 records = 33 gated + 0 dropped with a label + 0 with no row",
- "checks_not_run": 0
+ "alert": [
+  "3 loan re-checks overdue (Elementix)"
+ ],
+ "line": "COVERAGE 2026-12-25: 1057 in = 66 ready + 967 held (reason) + 24 waiting (owner) + 0 with a check not run \u00b7 load of 2026-12-23: 33 records = 33 gated + 0 dropped with a label + 0 with no row \u00b7 3 loan re-checks overdue \u00b7 ALERT: 3 loan re-checks overdue (Elementix)",
+ "checks_not_run": 3
 }

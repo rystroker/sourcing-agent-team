@@ -1,6 +1,6 @@
 {
  "GTM gate feedback": {
-  "as_of": "2026-12-25T11:42:18Z",
+  "as_of": "2026-12-25T12:01:47Z",
   "by_gate": {
    "timely": {
     "flag": 10,
@@ -12,20 +12,19 @@
   "rules_hash": "b4eb50e7edbf"
  },
  "Held view": {
-  "as_of": "2026-12-25T11:42:18Z",
+  "as_of": "2026-12-25T12:01:47Z",
   "projects": 1057,
   "rules_hash": "b4eb50e7edbf",
   "steps": {
    "Needs HubSpot": 7,
    "Needs contact": 12,
-   "Pool": 45,
+   "Pool": 47,
    "held: address": 61,
    "held: allocated": 16,
    "held: entity_named": 62,
    "held: homebuilder": 110,
    "held: project": 102,
    "held: timely": 616,
-   "paid lookup": 2,
    "waiting on homebuilder": 7,
    "waiting on homebuilder, not_financed": 2,
    "waiting on project, theirs": 2,
@@ -33,8 +32,8 @@
   }
  },
  "Lead gates page": {
-  "after": 52,
-  "as_of": "2026-12-25T11:42:18Z",
+  "after": 54,
+  "as_of": "2026-12-25T12:01:47Z",
   "by_gate": {
    "address": {
     "held": 74,
@@ -44,11 +43,11 @@
     "held": 16
    },
    "approval": {
-    "pass": 57
+    "pass": 59
    },
    "contact_on_file": {
-    "flag": 545,
-    "pass": 512
+    "flag": 543,
+    "pass": 514
    },
    "enrolled": {},
    "entity_named": {
@@ -61,7 +60,7 @@
     "pass": 578
    },
    "hubspot": {
-    "flag": 8,
+    "flag": 10,
     "pass": 48
    },
    "not_financed": {
@@ -72,7 +71,7 @@
    "owner_set": {},
    "paid_lookup": {
     "flag": 11,
-    "pass": 3
+    "pass": 5
    },
    "project": {
     "flag": 12,
@@ -96,7 +95,7 @@
   "rules_hash": "b4eb50e7edbf"
  },
  "Signal Explorer tabs": {
-  "as_of": "2026-12-25T11:42:18Z",
+  "as_of": "2026-12-25T12:01:47Z",
   "held": 967,
   "held_allocated": 210,
   "held_other": 0,
@@ -105,17 +104,17 @@
   "lead_status": {
    "held": 757,
    "needs": 18,
-   "pool": 45,
+   "pool": 47,
    "ready": 0,
-   "waiting": 26,
-   "with a rep before": 177,
-   "with a rep now": 136
+   "waiting": 24,
+   "with a rep before": 145,
+   "with a rep now": 168
   },
   "leads": 1159,
   "with_rep": 313
  },
  "Signal Radar": {
-  "as_of": "2026-12-25T11:42:18Z",
+  "as_of": "2026-12-25T12:01:47Z",
   "ready": 0,
   "rules_hash": "b4eb50e7edbf",
   "step_mismatch": 0

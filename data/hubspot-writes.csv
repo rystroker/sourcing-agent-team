@@ -347,3 +347,17 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-25T11:58:23Z,B158c6cd9,SFA Caywood No 2,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-25",create_company,,
 2026-12-25T11:58:23Z,Bc54f7df1,Intact Construction Management Group LLC,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-25",create_company,,
 2026-12-25T11:58:23Z,AO-Be1381962-NL-5DEC78F9,Keystone Custom Homes,intent,36527865891,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
+2026-12-25T12:00:21Z,B158c6cd9,SFA Caywood No 2,created,63031594595,271323306870,,,create_company,,
+2026-12-25T12:00:21Z,c:B158c6cd9|pool|1,SFA Caywood No 2,created,63031594595,271323306870,,created with company 63031594595,create_contact,,
+2026-12-25T12:00:22Z,Bc54f7df1,Intact Construction Management Group LLC,created,63032022313,271323417755,,,create_company,,
+2026-12-25T12:00:22Z,c:e1638039-64d8-5c1f-96f3-8cda708f7060,Intact Construction Management Group LLC,created,63032022313,271323417755,,created with company 63032022313,create_contact,e1638039-64d8-5c1f-96f3-8cda708f7060,
+2026-12-25T12:00:22Z,AO-Be1381962-NL-5DEC78F9,Keystone Custom Homes,created,36527865891,48767613953,,,create_lead,,616197292429
+2026-12-25T12:00:26Z,B158c6cd9,SFA Caywood No 2,verified,63031594595,271323306870,,,create_company,,
+2026-12-25T12:00:26Z,Bc54f7df1,Intact Construction Management Group LLC,verified,63032022313,271323417755,,,create_company,,
+2026-12-25T12:00:26Z,AO-Be1381962-NL-5DEC78F9,Keystone Custom Homes,verified,36527865891,48767613953,,,create_lead,,616197292429
+2026-12-25T12:00:29Z,AO-B158c6cd9-NL-8566F5E4,SFA Caywood No 2,intent,63031594595,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
+2026-12-25T12:00:42Z,AO-B158c6cd9-NL-8566F5E4,SFA Caywood No 2,created,63031594595,271323306870,,,create_lead,,616197293185
+2026-12-25T12:00:42Z,AO-B158c6cd9-NL-8566F5E4,SFA Caywood No 2,verified,63031594595,271323306870,,,create_lead,,616197293185
+2026-12-25T12:01:58Z,AO-Bc54f7df1-L-holland-walk-subdivision,Intact Construction Management Group LLC,intent,63032022313,,,"create_lead: live duplicate search to run, then write; plan 2026-12-25",create_lead,,
+2026-12-25T12:02:13Z,AO-Bc54f7df1-L-holland-walk-subdivision,Intact Construction Management Group LLC,created,63032022313,271323417755,,,create_lead,,616197180058
+2026-12-25T12:02:13Z,AO-Bc54f7df1-L-holland-walk-subdivision,Intact Construction Management Group LLC,verified,63032022313,271323417755,,,create_lead,,616197180058

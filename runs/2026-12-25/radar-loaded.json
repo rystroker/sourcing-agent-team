@@ -8,7 +8,7 @@
 "project": "Aurora Fields",
 "loan": "UNCLEAR",
 "lender": "",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -67,25 +67,15 @@
 "lender": "Plains State Bank; T Bank (sister SFA Caywood LLC: Southside Bank)",
 "checked_on": "2026-12-24",
 "web": "pass",
-"where": "Needs HubSpot",
-"why": "approved, loan check UNCLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
 "site_code": "NL-8566F5E4",
 "builder_on_board": "SFA Caywood No 2",
 "hubspot": {
-"company_id": "",
-"lead_id": "",
-"missing": [
-"company",
-"contact",
-"lead"
-]
-},
-"fix": "Strategist",
-"hubspot_missing": [
-"company",
-"contact",
-"lead"
-]
+"company_id": "63031594595",
+"lead_id": "616197293185",
+"missing": []
+}
 },
 {
 "id": "pi:10023629",
@@ -93,7 +83,7 @@
 "project": "Chapter at Bland replat no 1",
 "loan": "UNCLEAR",
 "lender": "RBI Private Lending (assigned to Churchill Funding I 2026-11-18)",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -111,7 +101,7 @@
 "project": "Winzer Heights",
 "loan": "UNCLEAR",
 "lender": "Prosperity Bank",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -129,7 +119,7 @@
 "project": "Liberty Green",
 "loan": "NO ADDRESS",
 "lender": "",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
@@ -181,15 +171,8 @@
 "lender": "",
 "checked_on": "2026-12-23",
 "web": "pass",
-"where": "Allocation",
-"why": "approved and loan check CLEAR",
-"site_code": "NL-424A26FF",
-"builder_on_board": "Risewell Homes",
-"hubspot": {
-"company_id": "31357608234",
-"lead_id": "615622886457",
-"missing": []
-}
+"where": "Radar",
+"why": "held at homebuilder (gate engine): held name: not loaded"
 },
 {
 "id": "pi:10314669",
@@ -254,7 +237,7 @@
 "project": "Rea Farms Major Infrastructure",
 "loan": "NO ADDRESS",
 "lender": "",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
@@ -272,7 +255,7 @@
 "project": "Hirva Rose",
 "loan": "NO ADDRESS",
 "lender": "",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
@@ -316,21 +299,15 @@
 "lender": "",
 "checked_on": "2026-12-22",
 "web": "pass",
-"where": "Needs HubSpot",
-"why": "approved, loan check CLEAR; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
 "site_code": "NL-5DEC78F9",
 "builder_on_board": "Keystone Custom Homes",
 "hubspot": {
 "company_id": "36527865891",
-"lead_id": "",
-"missing": [
-"lead"
-]
-},
-"fix": "Strategist",
-"hubspot_missing": [
-"lead"
-]
+"lead_id": "616197292429",
+"missing": []
+}
 },
 {
 "id": "pi:1674966",
@@ -359,10 +336,11 @@
 "company_id": "62247134311",
 "lead_id": "",
 "missing": [
+"contact",
 "lead"
 ]
 },
-"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+"hubspot_flag": "builder already worked; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it"
 },
 {
 "id": "pi:1675738",
@@ -393,18 +371,8 @@
 "lender": "Ascent Developer Solutions (private money, unaddressed)",
 "checked_on": "2026-12-24",
 "web": "pass",
-"where": "Allocation",
-"why": "approved and loan check UNCLEAR",
-"site_code": "NL-BAAB8970",
-"builder_on_board": "Arthur Rutenberg Homes franchise",
-"hubspot": {
-"company_id": "56005535671",
-"lead_id": "",
-"missing": [
-"lead"
-]
-},
-"hubspot_flag": "released; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+"where": "Radar",
+"why": "held at homebuilder (gate engine): held name: not loaded"
 },
 {
 "id": "pi:2709688",
@@ -412,7 +380,7 @@
 "project": "7235 THERMAL FDP",
 "loan": "UNCLEAR",
 "lender": "",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -451,7 +419,7 @@
 "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
 "loan": "UNCLEAR",
 "lender": "",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -490,7 +458,7 @@
 "project": "FULSHEAR ROSE ESTATES",
 "loan": "UNCLEAR",
 "lender": "",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -564,7 +532,7 @@
 "project": "Averette Reserve Subdivision",
 "loan": "NO DATA",
 "lender": "",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check NO DATA",
@@ -603,7 +571,7 @@
 "project": "Subdivision - Regulated SUB26-0062",
 "loan": "NO ADDRESS",
 "lender": "",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
@@ -642,7 +610,7 @@
 "project": "2600 Duke Homestead",
 "loan": "UNCLEAR",
 "lender": "",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -660,7 +628,7 @@
 "project": "Big Pine 2",
 "loan": "UNCLEAR",
 "lender": "United Community Bank",
-"checked_on": "2026-12-24",
+"checked_on": "2026-12-25",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -943,15 +911,8 @@
 "lender": "First National Bank",
 "checked_on": "2026-12-14",
 "web": "pass",
-"where": "Allocation",
-"why": "approved and loan check NO ADDRESS",
-"site_code": "NL-B32E8157",
-"builder_on_board": "PINNACLE HOMES USA",
-"hubspot": {
-"company_id": "39090660132",
-"lead_id": "615236986120",
-"missing": []
-}
+"where": "Radar",
+"why": "held at address (gate engine): no location on record (no street address or lat/long; returns when Keenan adds one): not loaded"
 }
 ]
 }

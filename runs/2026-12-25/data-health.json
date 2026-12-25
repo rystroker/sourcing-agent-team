@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T11:43:12Z",
+ "built_at": "2026-12-25T12:04:04Z",
  "built_on_et": "2026-12-25",
  "sources": {
   "hubspot": {
@@ -31,10 +31,10 @@
   },
   "sheet": {
    "status": "ok",
-   "headline": "Since yesterday: 0 new projects, 0 projects newly dated, 0 new leads",
+   "headline": "Since yesterday: 2 new projects, 0 projects newly dated, 0 new leads",
    "detail": [
     "Pulled today (2026-12-25).",
-    "Since the last pull (2026-12-24): 0 new projects, 0 projects newly dated, 0 new leads.",
+    "Since the last pull (2026-12-24): 2 new projects, 0 projects newly dated, 0 new leads.",
     "Keenan last edited the sheet Dec 18, 2:14 PM ET."
    ],
    "last_edit": "2026-12-18T19:14:19Z",
@@ -95,13 +95,14 @@
   },
   "elementix": {
    "status": "warn",
-   "n_due": 2,
+   "n_due": 3,
    "n_blocking": 0,
-   "headline": "2 checks due",
+   "headline": "3 checks due",
    "detail": [
     "Checks dated Dec 14 to Dec 25.",
     "Due: PINNACLE HOMES USA \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-14",
-    "Due: Arthur Rutenberg Homes franchise \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-24"
+    "Due: Arthur Rutenberg Homes franchise \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-24",
+    "Due: SFA Caywood No 2 \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-24"
    ],
    "oldest": "2026-12-14",
    "label": "Elementix",
@@ -111,7 +112,7 @@
     "allocation"
    ],
    "affects_text": "loan checks on Allocation",
-   "fix": "Run the 2 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+   "fix": "Run the 3 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
   }
  },
  "history": [
