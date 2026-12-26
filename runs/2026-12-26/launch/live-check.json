@@ -1,0 +1,20 @@
+{
+ "gtm": {
+  "status": "pass",
+  "message": "gtm: live version id 1798248816-1e2b is v244 as published by Data refresh (2026-12-26T01:33:40Z); page not read",
+  "live_sha256": "c2a278892a3614e6bcd8ef760a9a29acc358b1db000b1f8ba14132bcb871eb43",
+  "checked_utc": "2026-12-26T10:51:43Z"
+ },
+ "reps": {
+  "status": "pass",
+  "message": "reps: live version id 1798248812-ded9 is v294 as published by Data refresh (2026-12-26T01:33:39Z); page not read",
+  "live_sha256": "8399646a46772876fa9cd02b1d84b7f8aa043ce3b83bcd944a696b2ce4efa0c8",
+  "checked_utc": "2026-12-26T10:51:43Z"
+ },
+ "gates": {
+  "status": "pass",
+  "message": "gates: live version id 1798248833-464d is v95 as published by Data refresh (2026-12-26T01:33:55Z); page not read",
+  "live_sha256": "28e9c6d515abcbd2c52f451f223c2a7592a47a90ea68797345fb61c44bfbe34b",
+  "checked_utc": "2026-12-26T10:56:55Z"
+ }
+}

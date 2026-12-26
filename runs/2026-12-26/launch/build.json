@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-26",
+ "built_by": "scripts/make_app.py",
+ "outputs": {
+  "app.html": "b684c03c2eb922f9f7bce2951b456cdbdbf97ee348d9a274e213b5ad2d7eca22",
+  "gtm-app.html": "09f68c28cb844ce2ccaa2426e897e87e36ab91950ffc02d15faec640abd333b6"
+ },
+ "held": [
+  {
+   "id": "web_queue",
+   "what": "Web presence: look up 1 builder(s) and record each with scripts/web_lookup.py --record (queue: runs/2026-12-26/web-lookup-queue.csv; daily SKILL step 1a6)"
+  },
+  {
+   "id": "radar_web",
+   "what": "Web presence (Radar, before approval): look up 1 builder(s): python3 -I scripts/web_lookup.py --lead-queue --date 2026-12-26, then --record each (daily SKILL step 1a6)"
+  }
+ ]
+}

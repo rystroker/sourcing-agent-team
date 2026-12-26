@@ -17158,3 +17158,17 @@ ts,builder_id,project_id,stage,outcome,reason,rep,actor,rule_version,source_ref,
 2026-12-26,B2ba4b4ae,B2ba4b4ae|pi_raleigh:523782,placed,Allocation,approved and loan check CLEAR,,script,,runs/2026-12-26/radar-loaded.json,,GARMAN HOMES LLC,,,2026-12-26,2026-12-26T10:45:53Z,2
 2026-12-26,Ba81e7077,Ba81e7077|pi_raleigh:6699335,placed,Allocation,approved and loan check CLEAR,,script,,runs/2026-12-26/radar-loaded.json,,SHAIL CONSTRUCTION LLC,,,2026-12-26,2026-12-26T10:45:53Z,2
 2026-12-26,B18ca9524,B18ca9524|x80e4cc841e,placed,Allocation,approved and loan check NO ADDRESS,,script,,runs/2026-12-26/radar-loaded.json,,PINNACLE HOMES USA LLC (owner is the builder),,,2026-12-26,2026-12-26T10:45:53Z,2
+2026-12-26,B610c473a,B610c473a|pi_raleigh:1454113,loan_check,NO DATA,,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,Marquis Homes / Snyder Hankins Custom Homes,,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,B9064c11c,B9064c11c|pi:1650362,loan_check,NO ADDRESS,,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,Four Corners of Charlotte,,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,B3275de00,B3275de00|pi_raleigh:19399255,loan_check,ENTITY MATCH,,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,Family Building Company,,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,B6d1581c2,B6d1581c2|pi:1650324,loan_check,NO ADDRESS,,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,Rea Farms Construction,,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,B1d7800a5,B1d7800a5|pi:10025281,loan_check,NO ADDRESS,,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,R & A Custom Builders LLC,,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,Be8a6c6b4,Be8a6c6b4|pi:10024355,loan_check,LOAN INTEL,Prosperity Bank,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,Marbella Homes LLC (Nidal Abuata),,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,B8422161e,B8422161e|pi:10023629,loan_check,LOAN INTEL,RBI Private Lending (assigned to Churchill Funding I 2026-11-18),,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,Chapter Investments HTX V LLC (plat owner),,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,Bb3db7a5f,Bb3db7a5f|pi:10009978,loan_check,NO ADDRESS,,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,MTY Builders,,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,B8eea6d28,B8eea6d28|pi:6724566,loan_check,ENTITY MATCH,,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,Cross Custom Homes,,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,B8cba763b,B8cba763b|pi_raleigh:2502283,loan_check,UNCLEAR,United Community Bank,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,Scott Lee Homes,,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,B158c6cd9,B158c6cd9|pi:10022686,loan_check,UNCLEAR,Plains State Bank; T Bank (sister SFA Caywood LLC: Southside Bank),,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,SFA Caywood No 2 LLC,,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,B90f7eb9e,B90f7eb9e|pi_raleigh:24071085,loan_check,UNCLEAR,,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,BP Acquisition Co LLC (Devin Solow),,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,B8bb5d37d,B8bb5d37d|pi:2709688,loan_check,UNCLEAR,Builders Capital,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,LKI Realty (Troy Knight),,,2026-12-26,2026-12-26T10:53:56Z,2
+2026-12-26,Bad32990f,Bad32990f|pi:4934479,loan_check,UNCLEAR,,,script,,runs/2026-12-26/lead-loan-checks-2026-12-26.csv,,JSII Builders LLC,,,2026-12-26,2026-12-26T10:53:56Z,2

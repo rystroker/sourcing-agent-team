@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-26",
+ "findings": {
+  "ack_ryan": [],
+  "blockers": [],
+  "briefs": [],
+  "build": [
+   "gtm-app.html: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py"
+  ],
+  "call_list": [],
+  "card_link": [],
+  "contact_record": [],
+  "county": [],
+  "coverage": [],
+  "dates": [
+   "Priority project with no date: Giddens Homes \u00b7 Scofield Farms Phase 2 (group 1.5)"
+  ],
+  "decisions": [],
+  "elementix": [],
+  "engage": [],
+  "engaged_effort": [],
+  "facts": [],
+  "funnel": [],
+  "gtm": [],
+  "health": [],
+  "health_time": [],
+  "held_off": [],
+  "hubspot": [],
+  "hubspot_link": [],
+  "lead_door": [],
+  "leads": [],
+  "ledger_table": [
+   "Ledger: 10 project(s) current on the Project Ledger are not in today's gate run, e.g. cl:S-48491-00258|Risewell Homes; pi:10314658; pi:11528834"
+  ],
+  "loop": [],
+  "meter": [],
+  "not_theirs": [],
+  "note": [],
+  "old_run_write": [],
+  "one_door": [],
+  "one_resolver": [],
+  "one_row": [],
+  "pii_tracked": [],
+  "pool_hubspot": [],
+  "pool_link": [],
+  "processing": [],
+  "pulls": [],
+  "release_stale": [],
+  "ron": [],
+  "rough": [],
+  "rules": [],
+  "run_status": [],
+  "schema": [],
+  "scoreboard": [],
+  "sheet_snapshot": [],
+  "standards": [],
+  "touches": [],
+  "triage": [],
+  "views_agree": [
+   "Signal Explorer: projects 1057 vs ledger 1058"
+  ],
+  "web": [],
+  "web_hold": []
+ }
+}

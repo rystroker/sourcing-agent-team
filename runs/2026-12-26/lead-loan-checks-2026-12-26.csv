@@ -1,0 +1,15 @@
+id,result,lender,checked_on,note
+pi_raleigh:1454113,NO DATA,,2026-12-26,Re-check: 0 entity loans since 2026-12-01; site box not re-read (no house number and no lead point on file); result unchanged
+pi:1650362,NO ADDRESS,,2026-12-26,"Re-check: entity loans since 2026-12-01: only the 2 refinances already noted (Visio Lending 2026-12-16, Anchor Loans 2026-12-14) at other addresses; site not testable (no address); result unchanged"
+pi_raleigh:19399255,ENTITY MATCH,,2026-12-26,"Re-check: 0 loans since 2026-12-01 by Family Building Co II LLC (closest match, not confirmed); site not testable (no address); result unchanged"
+pi:1650324,NO ADDRESS,,2026-12-26,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box since 2026-12-01; result unchanged
+pi:10025281,NO ADDRESS,,2026-12-26,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box since 2026-12-01; result unchanged
+pi:10024355,LOAN INTEL,Prosperity Bank,2026-12-26,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box since 2026-12-01; result unchanged
+pi:10023629,LOAN INTEL,RBI Private Lending (assigned to Churchill Funding I 2026-11-18),2026-12-26,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box since 2026-12-01; result unchanged
+pi:10009978,NO ADDRESS,,2026-12-26,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box since 2026-12-01; result unchanged
+pi:6724566,ENTITY MATCH,,2026-12-26,Re-check: 0 loans since 2026-12-01 by Cross Custom Homes LLC (tie to this site not confirmed); 32526 Hunt Rd not in Elementix; result unchanged
+pi_raleigh:2502283,UNCLEAR,United Community Bank,2026-12-26,Re-check: 0 loans since 2026-12-01 by Scott Lee Homes Inc or LLC; no business-purpose loan in the site box; result unchanged
+pi:10022686,UNCLEAR,Plains State Bank; T Bank (sister SFA Caywood LLC: Southside Bank),2026-12-26,Re-check: since 2026-05-06 only the T Bank refinance with no address (2026-08-03); SFA Caywood LLC none since 2026-12-01; nothing recorded at 1421 Caywood Ln since 2026-12-01; result unchanged
+pi_raleigh:24071085,UNCLEAR,,2026-12-26,Re-check: 0 entity loans since 2026-12-01; no business-purpose loan in the site box since 2026-12-01; result unchanged
+pi:2709688,UNCLEAR,Builders Capital,2026-12-26,"Re-check: NEW FINDING: 7235 Thermal Rd (not matched before, lead address reads 'Thermal FDP') shows an open Builders Capital purchase loan of $663,375 to LKI Realty LLC recorded 2026-05-27, same day as its deed from Olympia & Wright LLC; kind not readable from the record; not shown to cover 75% of 56 lots"
+pi:4934479,UNCLEAR,,2026-12-26,"Re-check: entity loans since 2026-12-01: only the 4 i Fund Cities refinances already noted (2026-12-11, McCorkle St, York, vacant land), not at the project site; result unchanged"

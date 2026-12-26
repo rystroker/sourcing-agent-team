@@ -7,6 +7,10 @@ Saturday 2026-12-26. Capital Review this month 6 (last month 2). Three biggest l
 - Michael Lipman: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
 - Ben Conte: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
 
+**Loop touches overdue 2+ business days (rough-loop-touches.csv 2026-12-26; HubSpot rough-activity pull 10:42 UTC; a missing log counts as not done):**
+- Michael Lipman: RiverWILD 13 bd, Ascot Homes 10, Caruso Homes 10, BUILD RALEIGH, LLC 9, America Intownhomes 9, South Creek Construction 8, CMC Enterprises 4
+- Ben Conte: NEW HOME INC LLC 12 bd, TruForge Homes 6, Hopper Communities 3, Mangum Design-Build 2
+
 ## Headline
 Projects delivered to the Capital Team this month:  **6** (+0)  | target: not approved (Ryan has not set a monthly figure) | last month: 2
   (entered "Capital Review", Builder Deal Pipeline `791216433`; queries D1, D3)
