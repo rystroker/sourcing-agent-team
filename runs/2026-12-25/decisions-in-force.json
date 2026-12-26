@@ -597,6 +597,10 @@
   {
    "id": "D-121",
    "line": "No text the Signal Radar shows names Keenan: not as a file, tab or sheet, and not as the person who fixes a gap. A contact or builder name that came with a lead is 'on the lead upload'; a filing fact, lot count or builder name is from the 'county record'; a missing fact 'returns when a lead upload carries one'. The same reason text on the Signal Explorer, Lead gates and Allocation pages changes with it. Identifiers, file names, runbooks and old run files keep their wording. (D-121)"
+  },
+  {
+   "id": "D-122",
+   "line": "D-121 holds on every tab of both apps and on the Lead gates page, the reps' call sheets included: no text a person reads there names Keenan, as a file, a tab, a sheet or a fixer. Same words as D-121 ('the lead upload', 'county record', 'lead data', 'Projects & land'). Field names, file names, runbooks, stored run files and text already written into HubSpot keep their wording. (D-122)"
   }
  ]
 }
