@@ -183,9 +183,9 @@ def sec_ranking_logic(date, run):
 def sec_closed_loop(date, run):
     fb = rows(os.path.join(ROOT, "evals", "rep-feedback.csv"))
     out = ["### Closed loop (standing section; locked by Ryan 2026-11-27)", "",
-           "The capture is Keenan's to build, in Avenue OS or HubSpot (`research/stage-timing/build-plan.md`): before the call the money picture, after the call one outcome tick (needed capital / had a lender / timing off / wrong person / dead) plus stage at first touch, filing date and a required lost reason. Agents build no interim columns.", "",
+           "The closed-loop capture is still to be built, in Avenue OS or HubSpot (`research/stage-timing/build-plan.md`): before the call the money picture, after the call one outcome tick (needed capital / had a lender / timing off / wrong person / dead) plus stage at first touch, filing date and a required lost reason. Agents build no interim columns.", "",
            "| Measure | Value | Source |", "|---|---|---|",
-           "| Rows called this week, per rep | not available | Keenan's after-call fields, not shipped |",
+           "| Rows called this week, per rep | not available | closed-loop after-call fields, not shipped |",
            "| Rows with an outcome, per rep (closed-loop rate) | not available | same |",
            "| Days from call to outcome, per rep | not available | same |",
            "| Outcomes by stage (needed capital / had a lender / timing off / wrong person / dead) | not available | same |",

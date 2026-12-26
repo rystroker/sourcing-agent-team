@@ -510,7 +510,7 @@ def main():
     for r in rng.sample(ranked, min(3, len(ranked))):
         s = on_sheet.get((r["site_code"], r["builder"], r["project"]))
         ok = s is not None and (s["entered_stage_on"].strip() == r["entered_stage_on"] or (not s["entered_stage_on"].strip() and r["entered_stage_on"] == "not on record"))
-        verdict = "is on Keenan's sheet (snapshot " + snaps[-1][6:] + ")" if ok else "NOT FOUND on the snapshot"
+        verdict = "is in the lead data (snapshot " + snaps[-1][6:] + ")" if ok else "NOT FOUND on the snapshot"
         checks.append(f"{r['builder']} is row {r['rank']} because {r['why it ranks here'][8:]} "
                       f"Sheet check: site {r['site_code']}, project \"{r['project']}\", entered_stage_on {r['entered_stage_on']} {verdict}.")
 
@@ -520,7 +520,7 @@ def main():
     agent_drops = Counter(r["drop_reason"] for r in dropped)
     open_items = [
         ("No daily cap (retired by Ryan, 2026-12-01): the open Rough slots are the only limit on new builders." if (cap_retired and not a.cap) else f"Daily cap {cap} ranked rows used ({dc_.get('new_builders_per_day_team') or dc_['new_builders_per_rep']} a day for the team{' + cap override' if a.cap else ''}; set by the GTM Strategist under Ryan's 2026-11-28 delegation)."),
-        *(["Loan checks are a stopgap (Ryan, 2026-12-01): every loan result and loan intel line is provisional until Keenan's mortgage-check system replaces it."] if ls.get("stopgap", {}).get("value") else []),
+        *(["Loan checks are a stopgap (Ryan, 2026-12-01): every loan result and loan intel line is provisional until the mortgage-check system replaces it."] if ls.get("stopgap", {}).get("value") else []),
         "Cadence approved 2026-11-28 (Option A: 6 touches in 15 business days, at least 3 calls) but no hands are dealt yet: next-touch dates are shown as last touch only.",
         "Tier 2 (re-queued / touch due) is empty: the Strategist has passed no list yet.",
         "No previous snapshot: nothing can be flagged new; the first diff is possible after the next pull." if len(snaps) < 2 else f"New filings are rows absent from snapshot {snaps[-2][6:]}.",
@@ -529,7 +529,7 @@ def main():
     if any("loan screen not run" in r["flag"] for r in ranked + nextup): open_items.append("Some tier 1-3 rows were not loan-screened (decisions-loan.csv missing them).")
     if not hub: open_items.append("HubSpot decisions file missing: no HubSpot stage or deal check applied.")
     missing_b = sum(1 for r in ranked + nextup + unverified if "builder not on Builders tab" in r["flag"])
-    if missing_b: open_items.append(f"{missing_b} builders are on the Projects tab but not on the Builders tab (exclusion cannot be checked; line for Keenan).")
+    if missing_b: open_items.append(f"{missing_b} builders are on the Projects tab but not on the Builders tab (exclusion cannot be checked; line for Master Leads).")
 
     # ---- Callbacks due: a next touch due, listed independently of the ranking; never changes a score or rank
     today_d = dt.date.fromisoformat(a.date)
@@ -561,7 +561,7 @@ def main():
             "flag","why it ranks here","site_code","type","lots","homes_permitted","builder_entity"]
     if new_col: cols.append(new_col)
     L = [f"# Call List, {a.date} ({a.markets})", "",
-         f"Source: Keenan's sheet snapshot {snaps[-1][6:] if snaps else '?'}; HubSpot and Elementix checked {a.date}; rules {rules['version']}.", "",
+         f"Source: lead data snapshot {snaps[-1][6:] if snaps else '?'}; HubSpot and Elementix checked {a.date}; rules {rules['version']}.", "",
          "## Blocked / flagged", ""] + [f"- {o}" for o in open_items] + ["",
          "## Callbacks due", ""] + cb_md + ["",
          "## Counts", "",
@@ -585,7 +585,7 @@ def main():
          "## Stale filing (bottom; filed before the recency window)", "", md_table(cols, stale) if stale else "none", "",
          "## Dropped by the judgment calls", "", md_table(["builder","metro","project","site_code","drop_reason","HubSpot stage","flag"], dropped) if dropped else "none", "",
          "## Check: three random rows", ""] + [f"{i+1}. {c}" for i, c in enumerate(checks)] + [""]
-    with open(os.path.join(outd, "call-list.md"), "w", encoding="utf-8") as f: f.write("\n".join(L))
+    with open(os.path.join(outd, "call-list.md"), "w", encoding="utf-8") as f: f.write(wr.F.plain_words("\n".join(L)))   # stored loan notes keep their wording; this report reads in the words in force
     with open(os.path.join(outd, "call-list.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols + ["tier", "key", "metro", "hubspot_company_id", "section", "loan_screened", "call_window", "judgment detail", "other_projects", "date_rank", "qualifying_plats_n",
                                                    "callback_due", "p_financed_basis", "recency", "stage_need", "unfinanced", "relationship", "lots_in_play", "substage", "stage key", "started_share"] + ([new_col] if new_col else []), extrasaction="ignore"); w.writeheader()

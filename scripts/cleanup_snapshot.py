@@ -328,7 +328,7 @@ def main():
             vals = [cc[(o, c)] for o in OWNER_NAME]
             f.write(f'| {c} | ' + ' | '.join(map(str, vals)) + f' | {sum(vals)} |\n')
         f.write('\nFlags (overlays, none changes the action): ' + ', '.join(f'{k} {v}' for k, v in sorted(flag_count.items())) + '\n')
-        f.write('\nNot a finding: NAME_REVIEW_NOT_A_BUILDER is a keyword check; Ron or Keenan confirms.\n')
+        f.write('\nNot a finding: NAME_REVIEW_NOT_A_BUILDER is a keyword check; Ron or Master Leads confirms.\n')
     keep_ids = ', '.join(f"'{i}'" for i in expected['keep_ids'])
     ua = expected['unowned_homebuilder_after']
     with open(os.path.join(a.out, 'cleanup-checks.md'), 'w') as f:

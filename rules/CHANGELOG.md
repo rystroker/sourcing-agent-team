@@ -197,3 +197,7 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 ## 2026-12-25 — No page in either app names a person as the data source (Ryan: "A")
 - After the Signal Radar change (D-121, "B."), Ryan was asked whether to clear the name from the other tabs too and chose "A": every tab of both apps, the reps' call sheets included, and the Lead gates page. D-121 extended.
 - Changed: fixed page wording (allocation board, call sheets, Signal Explorer, Flow, GTM Strategist, Step 0, Lead gates). Stored run files, register lines and notes are not rewritten; each page builder rewords its own copy (facts.plain_words, facts.plain_tree). No rule, gate, column or layout change; no ranking effect.
+
+## 2026-12-25 — D-122 leftovers: stored text, generated reports and the other pages (Ryan: "Stop asking me permission and proceed")
+- New records only: the contact source and filing basis written toward HubSpot read "lead upload"; why lines, call list, master ranking and other generated reports, and the pages outside the two apps, use county record / lead data / Master Leads
+- Readers accept old and new wording (scripts/market_data.py). Nothing in HubSpot, runs/ or data/ is rewritten. No rule, gate or ranking change

@@ -46,7 +46,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 "Sofia Sans Condensed",sans-serif;letter-s
 <div class="tools" id="tools"></div>
 <div class="msg" id="msg" role="status"></div>
 <div id="list"></div>
-<p class="note">Source: the loan screen (Elementix recorded mortgages, checked 2026-11-27 to 2026-12-03), runs/2026-12-03/decisions-loan.csv; plain readings and fixes in runs/2026-12-03/loan-clarity.csv. Not listed: the 4 Wake County builders on the board marked NO DATA. Wake has no mortgage records in Elementix, so no single document clears them; that waits for Keenan's mortgage system (Ryan, 2026-12-01). Board as of 2026-12-03.</p>
+<p class="note">Source: the loan screen (Elementix recorded mortgages, checked 2026-11-27 to 2026-12-03), runs/2026-12-03/decisions-loan.csv; plain readings and fixes in runs/2026-12-03/loan-clarity.csv. Not listed: the 4 Wake County builders on the board marked NO DATA. Wake has no mortgage records in Elementix, so no single document clears them; that waits for the mortgage-check system (Ryan, 2026-12-01). Board as of 2026-12-03.</p>
 </div>
 <script>
 {
@@ -55,12 +55,12 @@ const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const K=[
  {k:"Read loans in Elementix",t:"We can clear these now",d:"Read loans already in Elementix",c:"var(--acc)",fg:"#fff"},
  {k:"County document",t:"One county document each",d:"A deed of trust or plat we can look up",c:"var(--k1)",fg:"var(--bg)"},
- {k:"Legal entity name",t:"Keenan: the builder's legal name",d:"Or HubSpot",c:"var(--k2)",fg:"#fff"},
- {k:"Parcel APN / address",t:"Keenan: parcel or address",d:"The plan has no location",c:"var(--k3)",fg:"var(--ink)"},
+ {k:"Legal entity name",t:"Master Leads: the builder's legal name",d:"Or HubSpot",c:"var(--k2)",fg:"#fff"},
+ {k:"Parcel APN / address",t:"Master Leads: parcel or address",d:"The plan has no location",c:"var(--k3)",fg:"var(--ink)"},
  {k:"Rule decision",t:"Ryan: a rule",d:"No document settles it",c:"var(--k4)",fg:"var(--ink)"}];
 const n=k=>D.filter(r=>r.kind===k).length;
 const pri=r=>/^Priority/.test(r.board_group);
-document.getElementById("lede").innerHTML=(()=>{const P=[[n(K[0].k),x=>`<b>${x} we can clear now</b> by reading loans already in Elementix`],[n(K[1].k),x=>`${x} need${x===1?"s":""} one county document`],[n(K[2].k)+n(K[3].k),x=>`${x} need${x===1?"s":""} a name or parcel from Keenan`],[n(K[4].k),x=>`${x} need${x===1?"s":""} your rule`]].filter(p=>p[0]>0).map(p=>p[1](p[0]));
+document.getElementById("lede").innerHTML=(()=>{const P=[[n(K[0].k),x=>`<b>${x} we can clear now</b> by reading loans already in Elementix`],[n(K[1].k),x=>`${x} need${x===1?"s":""} one county document`],[n(K[2].k)+n(K[3].k),x=>`${x} need${x===1?"s":""} a name or parcel from Master Leads`],[n(K[4].k),x=>`${x} need${x===1?"s":""} your rule`]].filter(p=>p[0]>0).map(p=>p[1](p[0]));
 return `${D.length} loan check${D.length===1?" is":"s are"} still unclear: ${P.join("; ")}. ${D.filter(pri).length} are Priority builders on the board.`})();
 document.getElementById("bar").setAttribute("aria-label",K.map(x=>x.t+": "+n(x.k)).join("; "));
 document.getElementById("bar").innerHTML=K.map(x=>`<div ${n(x.k)?"":"hidden "}style="flex:${n(x.k)};background:${x.c};color:${x.fg}" title="${e(x.t)}">${n(x.k)}</div>`).join("");

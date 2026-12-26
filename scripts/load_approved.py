@@ -124,10 +124,10 @@ def project_row(cols, lead, t, metro, ll):
                 "project": lead.get("project", ""), "builder": builder_name(lead.get("builder")), "builder_entity": lead.get("builder", ""),
                 "stage": "Lots planned or platted, no homes started", "entered_stage_on": d,
                 "plat_recorded_on": d if plat else "", "plat_review_on": rv,
-                "plat_source": "Keenan's lead tab (plat_recorded_on)" if plat else "",
+                "plat_source": "lead upload (plat_recorded_on)" if plat else "",
                 "lots": str(t["lots"]) if t["lots"] != "" else "", "homes_permitted": "0", "homes_sold": "0", "site_code": site_code(lead),
                 "address": "" if addr.lower().startswith("no ") else addr, "lat": ll[0], "lon": ll[1],
-                "note": (f"lead stage: {sub}; " if sub else "") + f"approved on the Radar; loan check done; from Keenan's lead tab "
+                "note": (f"lead stage: {sub}; " if sub else "") + f"approved on the Radar; loan check done; from the lead upload "
                         f"(lead {t['id']}): {lead.get('call_window') or lead.get('stage', '')}; source {lead.get('source', '')}"})
     return row
 

@@ -1373,10 +1373,10 @@ def radar_page(date=None):
     if fresh:
         data["projects"], data["builders"], asof = fresh
         lbmin = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["lot_band"]["min"]
-        old = ("<span>Data as of 24 Nov 2026</span>", "“builders and projects for Elington”, as of 24 Nov 2026.")
+        old = ("<span>Data as of 24 Nov 2026</span>", "Lead data (Master Leads), as of 24 Nov 2026.")
         assert all(idx.count(o) == 1 for o in old), "Signal Explorer: the 'Data as of' labels moved; the sheet date cannot be set"
         idx = idx.replace(old[0], f"<span>Lead data as of {asof}</span>").replace(
-            old[1], f"“builders and projects for Elington”, as of {asof} (projects in the buy box: {lbmin}+ lots).")
+            old[1], f"Lead data (Master Leads), as of {asof} (projects in the buy box: {lbmin}+ lots).")
     data["hubspot_matches"] = REG.drop_wrong_matches(data["hubspot_matches"])   # a person's "different" verdict is final
     live, data["projects_live_meta"] = live_projects(date)
     data["projects_live"] = "__LIVE__"   # sent column by column, unpacked on load (pack_columns)

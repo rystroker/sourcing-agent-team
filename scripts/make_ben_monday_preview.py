@@ -48,12 +48,12 @@ def diamond(r):
     if r["qualifying_plats_n"] and int(r["qualifying_plats_n"]) > 1: p.append(f"{r['qualifying_plats_n']} qualifying projects")
     p.append("not in HubSpot yet" if r["HubSpot stage"] == "not in HubSpot" else f"HubSpot: {r['HubSpot stage']}" + (", owned by Ben" if r["owner"] == "Ben Conte" else ", no owner"))
     if r["flag"]: p.append(r["flag"].split(": ask")[0].split(";")[0][:110])
-    return "; ".join(p) + f" (sources: Keenan's sheet 2026-11-27, {r['HubSpot stage'] != 'not in HubSpot' and 'HubSpot 2026-11-28' or 'no HubSpot record'})"
+    return "; ".join(p) + f" (sources: lead data 2026-11-27, {r['HubSpot stage'] != 'not in HubSpot' and 'HubSpot 2026-11-28' or 'no HubSpot record'})"
 
 rows = []
 for r in warm:
     rows.append(dict(bucket="Warm", builder=r["builder"], project=r["lead_project"], type=r["lead_type"], filed=r["lead_filing_date"], days=r["lead_days_since_filed"], lots=r["lead_lots"],
-        market=r["lead_metro_county"], why=r["why_worth_a_call"].replace(" (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)", "") + (" ; open deal in HubSpot" if r["open_deal_flag"] else ""),
+        market=r["lead_metro_county"], why=r["why_worth_a_call"].replace(" (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)", "").replace(" (sources: lead data 2026-11-27, HubSpot 2026-11-28)", "") + (" ; open deal in HubSpot" if r["open_deal_flag"] else ""),
         last=last_warm(r), step="Day 1: call", company_id=r["hubspot_company_id"], owner="Ben Conte", score=cur(r), route="previous owner Ben Conte, strict project",
         deal="open deal" if r["open_deal_flag"] else "", others=[fmt_proj(p) for p in split(r["other_projects"]) if "not a Call List fit" not in p],
         nfit=sum("not a Call List fit" in p for p in split(r["other_projects"])), lc=r["lifecycle"], lastd=r["last_reply_or_meeting"], strict=r["strict_projects_n"]))

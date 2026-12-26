@@ -184,7 +184,7 @@ bar.setAttribute('aria-label', fmt(p.homes_sold) + ' sold, ' + fmt(p.unsold_home
 f.append(bar, key);
 let read = fmt(p.homes_started) + ' of ' + fmt(lots) + ' lots started, ' + fmt(p.homes_sold) + ' sold (' + pctf(p.pct_sold || 0) + ')';
 read += p.sales_only ? '. This county publishes few permits, so started is read from sales.' : '; ' + fmt(p.unsold_homes) + ' started homes unsold and ' + fmt(p.lots_not_started) + ' lots never started.';
-read += ' Last permit or sale about ' + mon(p.last_activity) + ', ' + f1(p.months_quiet) + ' months quiet. The sheet calls it Built out if nothing happens by ' + mon(p.built_out_by) + '.';
+read += ' Last permit or sale about ' + mon(p.last_activity) + ', ' + f1(p.months_quiet) + ' months quiet. The lead data calls it Built out if nothing happens by ' + mon(p.built_out_by) + '.';
 const c = el('p', 'callout', read);
 f.append(c);
 const dl = el('dl', 'kv');
@@ -202,7 +202,7 @@ const a = el('a', 'ext', 'Open in Google Maps ↗'); a.href = p.map_url; a.targe
 const dd = el('dd'); dd.append(a); mark(dd, 'stalled', 'map_url', row); dl.append(el('dt', null, 'Map'), dd);
 }
 f.append(dl);
-f.append(el('p', 'note', 'Source: Keenan’s sheet, Projects & land tab, row ' + row + ', as of 24 Nov 2026.'));
+f.append(el('p', 'note', 'Source: Lead data (Master Leads), Projects & land row ' + row + ', as of 24 Nov 2026.'));
 host.replaceChildren(f);
 });
 dash.draw('bld', (host) => {

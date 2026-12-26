@@ -76,7 +76,7 @@ def company_ids(snap):
             b = (r.get("builder") or "").strip()
             m = re.search(r"/record/0-2/(\d+)", r.get("in_hubspot") or "")
             if m:
-                ids.setdefault(m.group(1), f"Keenan's link ({g})")
+                ids.setdefault(m.group(1), f"link on the lead upload ({g})")
             if F.norm(b) in high:
                 ids.setdefault(high[F.norm(b)], "High match in hubspot_matches.json")
             bid = reg.resolve(b, m.group(1) if m else None)
@@ -153,7 +153,7 @@ def build(date):
         print("CUT OFF at 500 rows: " + ", ".join(cut) + f" (lower CHUNK; {NAME}.json not written)")
         return 1
     out = {"_pulled_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "_date": date,
-           "_source": f"HubSpot COMPANY query_crm_data, read-only; companies behind Keenan's lead tabs (data/sheet-{pl['snap']})",
+           "_source": f"HubSpot COMPANY query_crm_data, read-only; companies behind the lead upload (data/sheet-{pl['snap']})",
            "_query": pl["queries"], "_not_returned": sorted(set(pl["companies"]) - set(co)),
            "companies": {k: co[k] for k in sorted(co) if k in pl["companies"]}}
     s = P.schema_for(NAME + ".json")

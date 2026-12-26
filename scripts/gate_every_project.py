@@ -193,7 +193,7 @@ def write(date, res, meta):
                         **{f"{g}_result": (r["gates"].get(g) or {}).get("result", "") for g in GATES},
                         **{f"{g}_why": (r["gates"].get(g) or {}).get("why", "") for g in GATES}})
     groups = (("134 never gated (prioritizer rows)", [r for r in res if meta[r["id"]]["trace"]["state"] == "never_gated"]),
-              ("No row at any stage (incl. Keenan's 12-23 load)", [r for r in res if meta[r["id"]]["trace"]["state"] == "no_row"]))
+              ("No row at any stage (incl. the 12-23 lead upload)", [r for r in res if meta[r["id"]]["trace"]["state"] == "no_row"]))
     L = [f"# Fix 1 count-only, {date}: every qualifying project row through the gates", "",
          f"**{len(res)} records with no gate row today run through the same gate chain; "
          f"{sum(in_window(r) for r in res)} are in their call window; "
@@ -219,7 +219,7 @@ def write(date, res, meta):
                  f"{(tm.get('label', '') + ' ' + tm.get('date', '')).strip() or '—'} |")
     load = [r for r in res if (meta[r["id"]].get("load") or "") == date]
     if load:
-        L += ["", f"## Keenan's {date} load ({len(load)} of the Market Data records loaded {date})", "",
+        L += ["", f"## The {date} lead upload ({len(load)} of the Market Data records loaded {date})", "",
               "| Step | Records |", "|---|---|"] + [f"| {s} | {n} |" for s, n in collections.Counter(step_of(r) for r in load).most_common()]
     skipped = [v for v in meta.values() if v.get("skipped")]
     if any((v["trace"].get("load_date") or "") == date for v in skipped):

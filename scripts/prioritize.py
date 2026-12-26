@@ -89,7 +89,7 @@ def main():
              for r in projects}
     _extra = _F.extra_project_rows(snap, _have)
     if _extra:
-        print(f"NOTE: {len(_extra)} rows from Keenan's other tabs read as Projects & land rows")
+        print(f"NOTE: {len(_extra)} rows from other tabs of the lead upload read as Projects & land rows")
         projects = projects + [{k: r.get(k, "") for k in projects[0].keys()} for r in _extra]
     builders = read_csv(os.path.join(snap, "builders.csv"))
     excluded = {b["builder"].strip(): b["excluded"].strip() for b in builders if b["excluded"].strip()}
@@ -274,7 +274,7 @@ def main():
     def why(x):
         t = x["type"].strip(); d = x["entered_date_iso"]; lots = x["lots_n"]
         cty = x["county"].strip()
-        src = f"Keenan's sheet, {cty} County record"
+        src = f"{cty} County record"
         if x["section"] == "unverified stage":
             return f"{x['stage'].strip()} per {src}, but entered_stage_on is not on record."
         if t == "Project (subdivided)":

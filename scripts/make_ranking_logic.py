@@ -18,7 +18,7 @@ G = [(1, "In the window", "Construction loan now or next. Plats with no permit y
      (3, "Active Projects in Construction", "Subdivisions with homes started and under half the lots permitted or sold. Each new phase needs construction money.",
       "Most unbuilt lots first."),
      (5, "No date on record", "Platted, but the county record has no plat date (Gaston, Franklin, York, Union, Lancaster, Lincoln and some others).",
-      "Kept, never dropped. Moves up when Keenan adds the date."),
+      "Kept, never dropped. Moves up when a lead upload carries the date."),
      (6, "Probably too late", "Over half the lots started, or a plat old enough that building should have begun.",
       "Kept, never dropped: a permit is not proof the capital is placed.")]
 cnt = {g: sum(1 for r in inscope if r["band"] == g) for g, *_ in G}
@@ -86,7 +86,7 @@ tr.g td span{{font-weight:400;margin-left:8px;color:#B3D8FF}}
 </style>
 <header class="band top"><div class="wrap">
 <h1>Master ranking: how the order is set</h1>
-<p>{total} builders with a live project of 5 or more lots, ranked by where each project sits against its call window. Built today from Keenan's 30 Nov sheet. {oos:,} more builders are on his list but out of scope, and {held} names are held: not builders, or bare LLC and LP names not yet mapped to a builder.</p>
+<p>{total} builders with a live project of 5 or more lots, ranked by where each project sits against its call window. Built today from the 30 Nov lead data. {oos:,} more builders are in the lead data but out of scope, and {held} names are held: not builders, or bare LLC and LP names not yet mapped to a builder.</p>
 </div></header>
 <section class="band"><div class="wrap two">
 <div><h2>Four groups, called in this order</h2><ol class="ladder">{ladder}</ol></div>
@@ -103,7 +103,7 @@ tr.g td span{{font-weight:400;margin-left:8px;color:#B3D8FF}}
 <h2>The ranking</h2>
 <div class="scroll"><table><thead><tr><th>#</th><th>Builder · lead project</th><th>Lots</th><th>Stage</th><th>Market</th><th>Contact</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
-<p class="note">Lead project is the builder's project with the best place against its window; the board shows the rest. Contact: YES when a phone and an email are on record. Sources: county records via Keenan's sheet (30 Nov), HubSpot, and public records for 8 builders found today.</p>
+<p class="note">Lead project is the builder's project with the best place against its window; the board shows the rest. Contact: YES when a phone and an email are on record. Sources: county records (30 Nov lead data), HubSpot, and public records for 8 builders found today.</p>
 </div></section>
 '''
 open(os.path.join(L, "ranking.html"), "w", encoding="utf-8").write(page)

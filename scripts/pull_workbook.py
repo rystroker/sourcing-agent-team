@@ -259,7 +259,7 @@ def main():
     if bad:
         print("pull_workbook: NOT stored, the last good copy stays: " + "; ".join(bad))
         return 1
-    meta = store(tabs, a.date, a.modified, source="Google Drive export (xlsx) of Keenan's workbook, read-only")
+    meta = store(tabs, a.date, a.modified, source="Google Drive export (xlsx) of the lead data workbook, read-only")
     print(f"pull_workbook {a.date}: stored " + "; ".join(f"{n} {m['rows']} rows x {m['columns']} cols" for n, m in meta["tabs"].items()))
     return 0
 

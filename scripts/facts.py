@@ -186,6 +186,8 @@ OLD_WORDS = (
     ("(Keenan, ", "(lead upload, "),
     ("research/keenan-handoff-mortgage-check-2026-12-01.md", "the mortgage-check handoff note"),
     # the lead data
+    ("(Keenan's sheet, ", "("),
+    ("per Keenan's sheet, ", "per "),
     ("county record (Keenan's sheet)", "county record"),
     ("county records (Keenan's sheet)", "county records"),
     ("county records via Keenan's sheet", "county records"),
@@ -268,6 +270,25 @@ OLD_WORDS = (
     ("Keenan's outcome capture", "the outcome capture"),
     ("Keenan's capture", "the closed-loop capture"),
     ("Keenan's closed-loop", "the closed-loop"),
+    # stored loan notes and data dictionary text, as the generated reports show them
+    ("Ryan or Keenan deciding", "Ryan or Master Leads deciding"),
+    ("the legal entity name from Keenan", "the legal entity name from Master Leads"),
+    ("which Keenan should confirm", "which Master Leads should confirm"),
+    ("not confirmed by Keenan", "not confirmed on the upload"),
+    ("Would settle it: Keenan confirms", "Would settle it: the county record confirms"),
+    ("if Keenan can confirm", "if the county record can confirm"),
+    ("tie from Keenan note", "tie from the upload's note"),
+    ("Keenan's parcel list", "the upload's parcel list"),
+    ("Keenan's own stage wording", "the upload's own stage wording"),
+    ("Keenan's own words", "the upload's own words"),
+    ("Keenan's own stage", "the upload's own stage"),
+    ("Keenan's metro", "the upload's metro"),
+    ("Keenan's lead_id", "the upload's lead_id"),
+    ("Keenan's signal_date_basis", "the upload's signal_date_basis"),
+    ("Keenan's `source` column", "the upload's `source` column"),
+    ("where Keenan has none", "where the upload has none"),
+    ("Keenan's lead lists", "the lead upload"),
+    ("Keenan's S- code", "the county S- code"),
 )
 # the same phrase as a page may hold it: plain, HTML-escaped, curly, or inside a quoted script string
 _APOSTROPHES = ("'", "&#x27;", "&#39;", "\u2019", "\\'")
@@ -1208,6 +1229,8 @@ def self_test():
     # Ryan, 2026-12-25 ("A"): old wording is reworded on a page's copy, phrases only
     eq(plain_words("on Keenan's sheet; Keenan&#x27;s tab; Keenan Homes; keenan_window"),
        "on the county record; the lead upload; Keenan Homes; keenan_window", "plain words: phrases only, escaped too")
+    eq(plain_words("Plat recorded (Keenan's sheet, Wake County record); per Keenan's sheet, Gaston County record"),
+       "Plat recorded (Wake County record); per Gaston County record", "plain words: the old source label of a why line")
     eq(plain_tree({"Keenan's sheet": ["(list sent to Keenan)", 3]}), {"Keenan's sheet": ["(on the data fix list)", 3]},
        "plain tree: values reworded, keys kept")
     print("facts self-test:", "PASS" if ok else "FAIL")

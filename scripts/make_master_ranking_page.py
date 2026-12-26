@@ -8,7 +8,7 @@ Reads runs/<date>/master-ranking.csv, candidates.csv and call-list.csv; writes
 runs/<date>/master-ranking-projects.html (one row per qualifying project of every ranked builder).
 Stdlib only. The page is published with the Artifact tool by the agent; this script only writes the file.
 """
-import argparse, csv, datetime as dt, json, os
+import argparse, csv, datetime as dt, json, os, sys
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -129,7 +129,9 @@ def main():
                 ltype(c["county"].strip(), c.get("land_use")) if is_land else "",
             ])
     data = json.dumps(rows, separators=(",", ":")).replace("</", "<\\/")
-    html = PAGE.replace("__DATA__", data).replace("__DATE__", a.date)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import facts as F
+    html = F.plain_words(PAGE.replace("__DATA__", data).replace("__DATE__", a.date))
     out = os.path.join(run, "master-ranking-projects.html")
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
@@ -244,7 +246,7 @@ td.bar { padding: 3px 6px }
     <thead><tr id="head"></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Land is a parcel a builder owns with no plan or plat yet; it has no score, its date is the latest deed on the parcel (not always a purchase) and its land type is read from the county's tax code only where the code's own words say what it is (hover for the code); "Unknown" codes await Keenan. Commercial parcels are hidden unless "Hide commercial" is cleared; we fund single-family projects only. Projects, addresses, units, acres, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '24, '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
+  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Land is a parcel a builder owns with no plan or plat yet; it has no score, its date is the latest deed on the parcel (not always a purchase) and its land type is read from the county's tax code only where the code's own words say what it is (hover for the code); "Unknown" codes await Master Leads. Commercial parcels are hidden unless "Hide commercial" is cleared; we fund single-family projects only. Projects, addresses, units, acres, stage, months, permits and homes sold: lead data (copied 2026-11-27). Sold '24, '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
 </div>
 
 <script>

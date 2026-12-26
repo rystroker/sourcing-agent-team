@@ -162,7 +162,7 @@ def contacts_for(builder, site_code):
     out = []
     for r in rd(PII.full_path(os.path.join(ROOT, "runs", DATE, "new-leads-contacts.csv"))) + rd(PII.full_path(os.path.join(ROOT, "runs", DATE, "hubspot-pending.csv"))):
         if r.get("site_code") == site_code or r.get("builder") == builder:
-            src = "Elementix" if "Elementix" in (r.get("builder_basis") or "") else "Keenan's lead tab"
+            src = "Elementix" if "Elementix" in (r.get("builder_basis") or "") else "lead upload"
             for n in "12":
                 if (r.get(f"contact_{n}_name") or "").strip():
                     tm = token_values()

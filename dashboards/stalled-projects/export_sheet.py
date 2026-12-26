@@ -61,12 +61,12 @@ link_font = Font(color='2F63C8', underline='single')
 # --- Tab 1: Stalled projects
 ws = wb.active; ws.title = 'Stalled projects'
 cols = [  # (group, header, key, width, fmt, tooltip)
- ('Which project', 'Project', 'project', 30, None, "Project name on Keenan's sheet"),
- ('Which project', 'Builder', 'builder', 26, None, "Builder on Keenan's sheet"),
+ ('Which project', 'Project', 'project', 30, None, "Project name in the lead data"),
+ ('Which project', 'Builder', 'builder', 26, None, "Builder on the county record"),
  ('Which project', 'Acres', 'acres', 8, '0.00', 'Total acres on record'),
  ('Which project', 'County', 'county', 12, None, 'County'),
  ('Which project', 'State', 'state', 7, None, 'From the county code in the site code'),
- ('Which project', 'Address', 'address', 32, None, "Street address on Keenan's sheet"),
+ ('Which project', 'Address', 'address', 32, None, "Street address on the county record"),
  ('Which project', 'Map', 'map', 8, None, 'Opens the address in Google Maps (street + county + state where the sheet gives only a street)'),
  ('Where it stopped', 'Stopped at', 'stopped', 16, None, 'Under 25% of lots sold: Stopped early; 25% to under 75%: Stopped midway; 75% to under 95%: Last few lots. * = sales-only county'),
  ('Where it stopped', 'Months quiet', 'quiet', 9, '0.0', 'Months since the last permit or sale, to 24 Nov 2026'),
@@ -94,7 +94,7 @@ cols = [  # (group, header, key, width, fmt, tooltip)
  ('More detail', 'Style', 'style', 11, None, 'subdivision or infill'),
  ('More detail', 'Site code', 'site_code', 15, None, 'Permanent site ID'),
  ('More detail', 'Note', 'note', 30, None, 'Caveats on the row'),
- ('More detail', 'Sheet row', 'sheet_row', 8, '0', "Row in the Projects & land tab of Keenan's sheet"),
+ ('More detail', 'Sheet row', 'sheet_row', 8, '0', "Row in the Projects & land list"),
  ('More detail', 'Read-out', 'readout', 70, None, 'The project in one line, from the numbers above'),
 ]
 # band row
@@ -111,7 +111,7 @@ for i, c in enumerate(cols, 1):
     x = ws.cell(2, i, c[1]); x.fill = hdr_fill; x.font = hdr_font; x.alignment = Alignment(wrap_text=True, vertical='center')
     x.comment = Comment(c[5], 'Claude')
     ws.column_dimensions[L(i)].width = c[3]
-ws.cell(2, 1).comment = Comment("Source: Keenan's sheet \"builders and projects for Ellington\", Projects & land tab (Stalled rows, 10-75 lots), as of 24 Nov 2026; HubSpot fuzzy name match read 24 Nov 2026. 199 rows. Exported by Claude 2026-12-02 from the Stalled Projects page.", 'Claude')
+ws.cell(2, 1).comment = Comment("Source: Lead data (Master Leads), Projects & land (Stalled rows, 10-75 lots), as of 24 Nov 2026; HubSpot fuzzy name match read 24 Nov 2026. 199 rows. Exported by Claude 2026-12-02 from the Stalled Projects page.", 'Claude')
 for r, row in enumerate(rows, 3):
     for i, c in enumerate(cols, 1):
         v = row[c[2]]
@@ -175,7 +175,7 @@ bset = set(blist)
 pcols = [('Builder', 'builder', 26), ('Project', 'project', 30), ('Stage', 'stage', 12), ('Stage started', 'entered_stage_on', 12), ('Months in stage', 'months_in_stage', 9), ('Lots', 'lots', 7), ('Permitted', 'homes_permitted', 9), ('Sold', 'homes_sold', 7), ('Acres', 'acres', 8), ('Type', 'type', 22), ('Metro', 'metro', 11), ('County', 'county', 12), ('Address', 'address', 32), ('Site code', 'site_code', 15), ('Note', 'note', 30), ('Sheet row', 'sheet_row', 8)]
 for i, (h, k, w) in enumerate(pcols, 1):
     x = wb3.cell(1, i, h); x.fill = hdr_fill; x.font = hdr_font; wb3.column_dimensions[L(i)].width = w
-wb3.cell(1, 1).comment = Comment("Source: Keenan's sheet, Projects & land tab, as of 24 Nov 2026: every project and land parcel of the builders on the Builders tab, any stage.", 'Claude')
+wb3.cell(1, 1).comment = Comment("Source: Lead data (Master Leads), Projects & land, as of 24 Nov 2026: every project and land parcel of the builders on the Builders tab, any stage.", 'Claude')
 SO = ['Stalled', 'Building', 'Lots ready', 'Land', 'Sold out', 'Built out']
 allp = sorted([p for p in P if p['builder'] in bset], key=lambda p: (p['builder'], SO.index(SHORT.get(p['stage'], p['stage'])) if SHORT.get(p['stage']) in SO else 9, p['project'] or ''))
 for r, p in enumerate(allp, 2):
@@ -188,14 +188,14 @@ wb3.freeze_panes = 'C2'; wb3.auto_filter.ref = 'A1:%s%d' % (L(len(pcols)), len(a
 rm = wb.create_sheet('Read me')
 lines = [
  ('Stalled Projects', ''),
- ('What this is', "Every project Keenan's sheet marks Stalled (199 projects, 137 builders), exported from the Stalled Projects page on 2026-12-02."),
+ ('What this is', "Every project the lead data marks Stalled (199 projects, 137 builders), exported from the Stalled Projects page on 2026-12-02."),
  ('How to use it', "Tab 'Stalled projects' is the top panel: filter and sort with the header row. Columns are grouped as a story: Which project, Where it stopped, What's left, Who we know; 'More detail' can be collapsed with the [-] above the columns. Hover a header for its definition. Tab 'Builders' is the builder behind each project (counts are formulas over the first tab). Tab 'All their projects' lists every project those builders have, any stage."),
  ('Stalled', 'Permits or sales exist, but none in the last 12 to 36 months, and under 95% of lots are sold. The sheet dates the stall 12 months after the last permit or sale; after 36 quiet months it calls the project Built out. The records do not say why a project stalled.'),
  ('Stopped at', 'Under 25% of lots sold: Stopped early. 25% to under 75%: Stopped midway. 75% to under 95%: Last few lots.'),
  ('* sales-only county', 'The county publishes few permits, so homes started is read from sales, and lots not started and unsold homes are not on record.'),
  ('State', 'From the county code in the site code (13 GA, 37 NC, 45 SC, 48 TX).'),
  ('HubSpot', 'Company, lifecycle, owner and last contacted come from a fuzzy name match read 24 Nov 2026, shown only for High (90+) and Medium (82-89) matches.'),
- ('Limits', "Keenan's Projects tab lists 10-75 lot projects only. Nothing here is estimated. This is a copy: it does not update when Keenan's sheet or HubSpot changes."),
+ ('Limits', "The Projects & land list holds 10-75 lot projects only. Nothing here is estimated. This is a copy: it does not update when the lead data or HubSpot changes."),
  ('Not decided', 'Whether a stalled project is a reason to call is not yet decided (Ryan).'),
 ]
 for r, (a, b) in enumerate(lines, 1):
@@ -208,9 +208,9 @@ dh = ['Written to', 'Source', 'Object', 'Obtained via', 'Query or request', 'Par
 for i, h in enumerate(dh, 1):
     x = ds.cell(1, i, h); x.fill = hdr_fill; x.font = hdr_font
 drows = [
- ["'Stalled projects'!A2:%s%d" % (L(len(cols)), n), "Keenan's sheet (Google Sheet 1p0shdxbhwXp3C0J3iBIAMRSGACQuoVLor8Ja3DzmN6o)", 'Projects & land tab', 'Snapshot file attached to the Builder Stage Radar page', 'Rows with stage = Stalled', '', '2026-11-24 (snapshot date)', 'Ryan Stroker', len(rows), 'Added State, Map, Stopped at, Months quiet, Homes started, Lots not started, Unsold homes, Built out by, Read-out (all worked out from the row); joined the HubSpot match by builder; sorted by Stopped at, then months quiet', ''],
+ ["'Stalled projects'!A2:%s%d" % (L(len(cols)), n), "Lead data (Google Sheet 1p0shdxbhwXp3C0J3iBIAMRSGACQuoVLor8Ja3DzmN6o)", 'Projects & land tab', 'Snapshot file attached to the Builder Stage Radar page', 'Rows with stage = Stalled', '', '2026-11-24 (snapshot date)', 'Ryan Stroker', len(rows), 'Added State, Map, Stopped at, Months quiet, Homes started, Lots not started, Unsold homes, Built out by, Read-out (all worked out from the row); joined the HubSpot match by builder; sorted by Stopped at, then months quiet', ''],
  ["'Stalled projects' HubSpot columns", 'HubSpot (fuzzy name match)', 'COMPANY', 'Match file attached to the Builder Stage Radar page', 'Best-matching company per builder', '', '2026-11-24', 'Ryan Stroker', len(H), 'Shown only for High and Medium matches', ''],
- ["'All their projects'!A1:%s%d" % (L(len(pcols)), len(allp) + 1), "Keenan's sheet", 'Projects & land tab', 'Same snapshot', 'All rows of builders with a stalled project', '', '2026-11-24 (snapshot date)', 'Ryan Stroker', len(allp), 'Stage shortened to Land / Lots ready / Building / Stalled / Sold out / Built out', ''],
+ ["'All their projects'!A1:%s%d" % (L(len(pcols)), len(allp) + 1), "Lead data", 'Projects & land tab', 'Same snapshot', 'All rows of builders with a stalled project', '', '2026-11-24 (snapshot date)', 'Ryan Stroker', len(allp), 'Stage shortened to Land / Lots ready / Building / Stalled / Sold out / Built out', ''],
 ]
 for r, d in enumerate(drows, 2):
     for i, v in enumerate(d, 1): ds.cell(r, i, v)

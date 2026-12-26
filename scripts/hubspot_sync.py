@@ -401,7 +401,7 @@ def project_filing(s, plat_on):
     pf = (plat_on or {}).get(key, "") if ISO.match((plat_on or {}).get(key, "") or "") else ""
     ta = (F.RULES["intake"].get("gate_engine") or {}).get("timely_activity") or {}
     if not pf and ta.get("plat_date_from_sheet") and d("plat_recorded_on"):
-        pf, src = d("plat_recorded_on"), "sheet plat_recorded_on (" + ((s.get("plat_source") or "").strip() or "source not on record") + ")"
+        pf, src = d("plat_recorded_on"), "sheet plat_recorded_on (" + (F.plain_words((s.get("plat_source") or "").strip()) or "source not on record") + ")"
     else:
         src = "plat-date file"
     if pf and src.startswith("sheet") and re.match(r"\s*estimate", s.get("plat_source") or "", re.I):

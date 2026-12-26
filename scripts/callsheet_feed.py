@@ -33,7 +33,7 @@ STAGE = {"1158225588": "New Submission", "1322133851": "Capital Review", "115822
 LIFECYCLE = {"lead": "1 - Known", "marketingqualifiedlead": "2 - Sales Ready", "1191618385": "3 - Working",
              "salesqualifiedlead": "4 - Engaged", "opportunity": "5 - Pipeline", "customer": "6 - Customer",
              "1395504544": "Recycle", "164524984": "Disqualified"}
-SHEET = "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+SHEET = "Lead data (snapshot 2026-11-24) via the Call List"
 
 
 def rcsv(p, **kw):

@@ -92,10 +92,10 @@ def emit(snap, rd, leads, out):
                     "metro": max(metro.get(l.get("county", ""), {"": 1}).items(), key=lambda kv: kv[1])[0],
                     "county": l.get("county", ""), "project": l.get("project", ""), "builder": b, "builder_entity": l.get("builder", ""),
                     "stage": "Lots planned or platted, no homes started", "entered_stage_on": date,
-                    "plat_recorded_on": date if kind == "plat" else "", "plat_source": "Keenan's new project leads tab" if kind == "plat" else "",
+                    "plat_recorded_on": date if kind == "plat" else "", "plat_source": "lead upload (new project leads)" if kind == "plat" else "",
                     "lots": l.get("lots", "") if (l.get("lots") or "").strip().isdigit() else "", "homes_permitted": "0", "homes_sold": "0",
                     "site_code": site_code(l), "address": l.get("project", ""),
-                    "note": (f"lead stage: {sub}; " if sub else "") + f"from Keenan's new project leads tab: {l.get('stage', '')} ({l.get('signal_date_basis', '')}); source {l.get('source', '')}"})
+                    "note": (f"lead stage: {sub}; " if sub else "") + f"from the new project leads on the lead upload: {l.get('stage', '')} ({l.get('signal_date_basis', '')}); source {l.get('source', '')}"})
         if row["site_code"] in keep:
             rows.append(row)
         contacts.append({"builder": b, "site_code": row["site_code"], "project": l.get("project", ""),
@@ -178,7 +178,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     fill = [o for o in out if o["outcome"].startswith("would fill")]
     inr = [o for o in out if o["outcome"].startswith("already in")]
-    L = [f"# Keenan's new leads, {a.date} (dry run: nothing dealt)", "",
+    L = [f"# New leads from the lead upload, {a.date} (dry run: nothing dealt)", "",
          f"{len(out)} leads. Would fill a slot after the loan check: {len(fill)} leads from {len({o['builder_on_tab'] for o in fill})} builders "
          f"(one slot per builder). Already in a Rough: {len(inr)}. Out: {len(out) - len(fill) - len(inr)}.", "",
          "| # | Builder | Project | Lots | Tab stage -> mapped | Signal date | Window | Outcome |", "|---|---|---|---|---|---|---|---|"]

@@ -63,7 +63,9 @@ def master_list(run):
     J = lambda o: json.dumps(o).replace("<", "\\u003c")
     page = open(tp, encoding="utf-8").read().replace("__DATA__", J(out)).replace("__CSV__", J(csvtxt))
     page = page.replace("Board as of 2026-12-03", "Board as of " + os.path.basename(run))
-    open(os.path.join(run, "launch", "unclear-loan-checks.html"), "w", encoding="utf-8").write(page)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import facts as F   # the stored loan readings keep their wording; the page reads in the words in force
+    open(os.path.join(run, "launch", "unclear-loan-checks.html"), "w", encoding="utf-8").write(F.plain_words(page))
     return out
 
 

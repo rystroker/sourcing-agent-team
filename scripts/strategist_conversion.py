@@ -41,7 +41,7 @@ def main():
          "(query SQL in `reference/scoreboard-queries.md`, raw results in `runs/<date>/scoreboard-raw/`). A rate is shown only when the denominator is 10 or more.", ""]
     L += ["## Blocked / flagged", ""]
     flags = ["Calls are not logged (Michael: none since 2026-09-21; Ben: 2 in the trailing 8 weeks, last 2026-10-14; scoreboard-data.json `last_call_logged`), so every touch below is an email and the call channel reads \"not logged\".",
-             "Opener, timing of day and builder stage at touch are not in HubSpot: those cuts read \"not logged\" until Keenan's closed-loop fields ship (research/stage-timing/build-plan.md).",
+             "Opener, timing of day and builder stage at touch are not in HubSpot: those cuts read \"not logged\" until the closed-loop fields ship (research/stage-timing/build-plan.md).",
              "Replies are incoming emails on sourcing-flagged companies plus connected calls and logged meetings (queries E2, C2, M1); the flag is stale (latest outreach-attempted date Michael 2026-08-06, Ben 2026-11-04; X3), so replies on newer builders can be missed.",
              "\"Engaged\" below is the lifecycle-stage entry (G2d) for the Scoreboard rows and the activity method (first-ever reply or meeting; scoreboard-engagement.json) for the monthly table; Ryan's rule (2026-11-27) is the activity method."]
     if not rr:
@@ -116,7 +116,7 @@ def main():
           "| Channel: text | not logged | HubSpot has no text object; 0 calls carry the Texted disposition (C2) |",
           "| Opener / hook version | not logged | no opener field on EMAIL; Outreach Prep's hooks.csv will carry the version per brief once briefs run, and HubSpot still cannot tie a reply to it |",
           "| Timing (day, hour) | not logged | hs_timestamp exists on every email, but no reply can be tied to the touch it answers; a time-of-day cut needs the closed-loop fields |",
-          "| Builder stage at touch (plat / plan / building) | not logged | no filing field on COMPANY or on an activity; Keenan's closed-loop build adds county stage at first touch and filing date |", ""]
+          "| Builder stage at touch (plat / plan / building) | not logged | no filing field on COMPANY or on an activity; the closed-loop build adds county stage at first touch and filing date |", ""]
     out = os.path.join(run, "conversion.md")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(L))

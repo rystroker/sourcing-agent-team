@@ -172,7 +172,7 @@ def build(date):
         "builders_overdue": sum(1 for b in builders if b["overdue_steps"]),
     }]
     flow = [
-        {"n": 1, "step": "Builders on Keenan's sheet", "count": sheet_builders, "source": "Keenan's sheet, snapshot " + (snaps[-1][6:] if snaps else "not on record"), "filter": ""},
+        {"n": 1, "step": "Builders on record", "count": sheet_builders, "source": "Lead data, snapshot " + (snaps[-1][6:] if snaps else "not on record"), "filter": ""},
         {"n": 2, "step": "On the Call List (a qualifying project)", "count": len(cl), "source": "call-list.csv", "filter": ""},
         {"n": 3, "step": "Project in its call window", "count": summary[0]["in_window"], "source": "call-list.csv", "filter": "window"},
         {"n": 4, "step": "In a Rough (%d of them in a call window)" % sum(1 for b in builders if b["rep"] and b["in_window"]), "count": len(slots), "source": "rough-state.json", "filter": "rough"},
@@ -183,7 +183,7 @@ def build(date):
                              for r in rd(os.path.join(run, "fix-list.csv"))]
     rules = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
     rule_rows = [
-        {"rule": "Buy box", "value": "5 lots or more, no upper limit; Keenan's Projects tab lists 10 to 75 only", "since": "2026-11-30"},
+        {"rule": "Buy box", "value": "5 lots or more, no upper limit; the Projects & land list holds 10 to 75 only", "since": "2026-11-30"},
         {"rule": "Who gets called", "value": "Only builders with a project in its call window; warm only orders them", "since": "2026-11-30"},
         {"rule": "The Rough", "value": "15 builders per rep, rolling refill each morning; does not grow", "since": "2026-12-01"},
         {"rule": "The Loop", "value": "7 touches in 10 business days from the first attempt, 3 calls (days 1, 5, 8)", "since": "2026-12-08"},
@@ -228,7 +228,8 @@ def main():
     b = build(a.date)
     out = os.path.join(ROOT, "runs", a.date, "strategist-board.json")
     with open(out, "w", encoding="utf-8") as f:
-        json.dump(b, f, indent=1, ensure_ascii=False)
+        import facts as F   # _rough() put scripts/ on the path; stored why lines read in the words in force
+        json.dump(F.plain_tree(b), f, indent=1, ensure_ascii=False)
     errs = check(b, a.date)
     print("wrote %s: %d decisions, %d builders, %d plays, %d projects, %d fixes" % (
         os.path.relpath(out, ROOT), len(b["decisions"]), len(b["builders"]), len(b["plays"]), len(b["projects"]), len(b["fixes"])))

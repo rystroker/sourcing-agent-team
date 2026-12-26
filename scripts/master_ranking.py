@@ -410,7 +410,7 @@ def main():
     for r in out[:40]:
         L.append(f"| {r['master_rank']} | {r['previous_rank'] or r['move']} | {r['builder']} | {r['market']} | {r['lead_project']} | {r['status']} | "
                  f"{r['filed']} | {r['lots']} | {r['score']} | {r['what_changed']} | {r['warm']} | {r['phone_on_record']} | {r['owner'] or 'none'} |")
-    L += ["", f"Full list: `master-ranking.csv` ({len(out)} rows). Source: Keenan's sheet snapshot behind `candidates.csv`; "
+    L += ["", f"Full list: `master-ranking.csv` ({len(out)} rows). Source: lead data snapshot behind `candidates.csv`; "
               "HubSpot and Elementix columns as carried on `call-list.csv`."]
     with open(os.path.join(run_dir, "master-ranking.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
