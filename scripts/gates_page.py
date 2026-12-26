@@ -30,7 +30,7 @@ NAME = {"timely": "1 Timely", "homebuilder": "2 Homebuilder", "project": "3 Proj
         "approval": "Sales manager approves", "hubspot": "HubSpot records", "owner_set": "Owner set (allocation)",
         "enrolled": "Enrolled in the Loop"}
 PLAIN = {"timely": "We check the builder will need money soon, not a year ago.",
-         "homebuilder": "We confirm they build houses to sell, with our own evidence; Keenan's call is one input.",
+         "homebuilder": "We confirm they build houses to sell, with our own evidence; the lead upload's call is one input.",
          "project": "The project needs at least 5 home lots on a plan or plat.",
          "not_financed": "We check whether a bank already lent them money to build.",
          "theirs": "We check the builder owns or is buying that land.",
@@ -42,7 +42,7 @@ PLAIN = {"timely": "We check the builder will need money soon, not a year ago.",
          "enrolled": "The rep's Loop sequence starts (HubSpot API)."}
 WHEN = {"before_approval": "Before approval", "approval": "Approval", "after_approval": "After approval",
         "on_allocation": "On allocation", "after_owner_set": "After owner set"}
-OTHER_RULE = {"contact_on_file": "A phone or a deliverable email: HubSpot, then Keenan's tab",
+OTHER_RULE = {"contact_on_file": "A phone or a deliverable email: HubSpot, then the lead upload",
               "paid_lookup": "Gates 1-5 all pass and nothing on file · Elementix, no daily cap · never bought twice",
               "approval": "Every gate above has run",
               "hubspot": "Company + contact + Lead read back (D-035)",
@@ -344,7 +344,7 @@ def gate_docs():
          "held": "Nobody is named (blank, \"unknown\", \"likely ...\", \"owner name\"). It returns when a lot deed records the buyer.",
          "wait": "Never: the names are on the Signal Explorer row or they are not.",
          "checks": "Code only: the four name fields, read for a real name.",
-         "sources": "Keenan's sheet (Signal Explorer): builder, builder_entity, land_deed_buyer, plat_pdf_owner.",
+         "sources": "Signal Explorer: builder, builder_entity, land_deed_buyer, plat_pdf_owner.",
          "who": "Automatic: every lead, every run.",
          "settings": "Name required (today) or Off.",
          "gaps": "A named entity can still be a developer or the wrong party; gates 3 and 7 check that."},
@@ -352,10 +352,10 @@ def gate_docs():
          "q": "Is the project's location on record?",
          "pass": "A street address. A street with no house number passes flagged \"no house number: confirm the site with the builder\". Lat/long only passes, labeled \"coordinates only\".",
          "held": "No street at all and no lat/long (\"no address on record\" counts as none). "
-                 "It returns when Keenan adds an address or coordinates (Ryan, 2026-12-17, D-058). Validation flags (address not at site, wrong county) follow with D-059.",
+                 "It returns when a lead upload carries an address or coordinates (Ryan, 2026-12-17, D-058). Validation flags (address not at site, wrong county) follow with D-059.",
          "wait": "Never: the location is on the row or it is not.",
          "checks": "Code only: the address read the way the parcel lookup reads it, then the lat/long.",
-         "sources": "Keenan's sheet (Signal Explorer): address, lat, lon; the call list's candidates for ranked projects.",
+         "sources": "Signal Explorer: address, lat, lon; the call list's candidates for ranked projects.",
          "who": "Automatic: every lead, every run.",
          "settings": "Location required (today) or Off.",
          "gaps": "Coordinates-only rows still pass the Loan and Parcel gates flagged \"NO ADDRESS\" until the lat/long map-area checks land; an address is not yet checked against the map."},
@@ -371,25 +371,25 @@ def gate_docs():
          "held": f"Filed over {cap} months ago; already building (over half the lots permitted or sold); past its window; "
                  "a plan approved over 12 months ago with no plat.",
          "wait": "No stage date on record and none can be extrapolated.",
-         "checks": "Code only: the stage and date on Keenan's row, his permit and sale counts, the county medians for each step, "
-                   "and the latest lot purchase, home permit and loan dates (Keenan's row, plus site-level Elementix findings).",
-         "sources": "Keenan's sheet (Signal Explorer): stage, filing date, permits, sales. County medians for each step.",
+         "checks": "Code only: the stage and date on the lead data row, its permit and sale counts, the county medians for each step, "
+                   "and the latest lot purchase, home permit and loan dates (the lead data row, plus site-level Elementix findings).",
+         "sources": "Signal Explorer: stage, filing date, permits, sales. County medians for each step.",
          "who": "Automatic: every lead, every run. No person, no model.",
          "settings": "Hold past window + building (today's rule) · Hold past window only · Hold already building only · Off.",
          "gaps": "Undated plats get an estimated date; the rep confirms the stage on the call."},
         {"id": "builder", "name": "Builder research",
          "q": "Is the entity on the filing a real homebuilder (builds homes for sale), not a land holder, developer or nonprofit?",
          "pass": f"\"Builder confirmed\" = our builder research says homebuilder, OR at least {BE['min_signals']} independent "
-                 f"signals agree: (1) our builder research = homebuilder; (2) the web check says yes (see Web lookup); (3) Keenan's "
-                 f"Builders tab lists it as {', '.join(BE['builders_tab_types'])} with {BE['builders_tab_min_homes']}+ homes "
-                 f"on record; (4) Keenan's own status \"{', '.join(BE['keenan_signal'])}\", which counts only next to another signal.",
+                 f"signals agree: (1) our builder research = homebuilder; (2) the web check says yes (see Web lookup); (3) the "
+                 f"Builders list has it as {', '.join(BE['builders_tab_types'])} with {BE['builders_tab_min_homes']}+ homes "
+                 f"on record; (4) the upload's own status \"{', '.join(BE['keenan_signal'])}\", which counts only next to another signal.",
          "held": "A hard \"not\": the name matches a not-a-builder pattern (nonprofit, land bank, land partners, master-plan "
                  "developer), research says developer, or the web lookup says not a homebuilder. Also held (D-049) when the "
                  "research ran on this filing and still could not confirm it (unknown or land holder); it returns when the filing changes.",
          "wait": "No role research yet on this filing and fewer signals than needed.",
          "checks": "Builder research in Elementix: does the entity (or a sister LLC sharing its principals) sell new homes to "
-                   "individuals, take construction loans, hold lots on this site? Plus the web check and Keenan's tabs.",
-         "sources": "Elementix entity deeds, mortgages and principals (links in each lead's facts); Keenan's Builders tab; "
+                   "individuals, take construction loans, hold lots on this site? Plus the web check and the lead upload.",
+         "sources": "Elementix entity deeds, mortgages and principals (links in each lead's facts); the Builders list; "
                     "the web check. Each lead keeps the result, its source and the date.",
          "who": "The daily research run (new or changed filings only); the rule then decides automatically.",
          "settings": "Builder confirmed (today's rule) · Builder named (only a missing builder name or a hard \"not\" holds) · Off (only a hard \"not\" holds).",
@@ -405,7 +405,7 @@ def gate_docs():
                  "company email. A site that is only a directory listing counts as no website.",
          "wait": f"No lookup yet and no domain evidence. Lookups re-run after {WEB['relook_days']} days.",
          "checks": "A web search \"<builder> <metro> home builder\", open the result, answer the three questions, record the URL.",
-         "sources": "HubSpot company domain; contact emails on Keenan's new-leads tab; the web search and its log (URL, date).",
+         "sources": "HubSpot company domain; contact emails on the lead upload; the web search and its log (URL, date).",
          "who": f"The daily research run and the release run (up to {WEB['daily_cap']} lookups a day); the rule then decides automatically.",
          "settings": "Own website (today's rule: a lookup that found no site holds) · Lookup run (also holds a lead whose lookup "
                      "has not run yet) · Off.",
@@ -413,12 +413,12 @@ def gate_docs():
                  "builder, legit all yes) before Ready, using domain evidence only to queue it."},
         {"id": "lots", "name": "Lot count",
          "q": f"Is it a real home project: {minlots}+ single-family lots, named, on a plan or plat?",
-         "pass": f"{minlots}+ lots on record (Keenan's sheet, or a count our research recorded with its source) and the filing is a home project.",
+         "pass": f"{minlots}+ lots on record (the county record, or a count our research recorded with its source) and the filing is a home project.",
          "held": f"Under {minlots} lots; not a home filing (pool, sewer, apartments, one lot, or county case types {ex}); "
                  "no lot count in the Signal Explorer (D-050): held until the filing changes.",
          "wait": "Never: a missing count holds (D-043, D-050).",
          "checks": "Code only: the lots column, the project name patterns, the county case type.",
-         "sources": "Keenan's sheet / Signal Explorer; a count our research recorded, with its source.",
+         "sources": "Signal Explorer; a count our research recorded, with its source.",
          "who": "Automatic: every lead, every run.",
          "settings": f"Minimum lots (today {minlots}) · Count required (today) or optional.",
          "gaps": "County portals block automated reads, so a count not in the Signal Explorer is not searched for."},
@@ -437,12 +437,12 @@ def gate_docs():
          "settings": "Loan in place holds (today) · Also hold loan intel (lot, land or bank-line loans).",
          "gaps": "Elementix has no open/closed field: \"still open\" means no satisfaction on record."},
         {"id": "parcel", "name": "Parcel owner",
-         "q": "Is the project truly the builder's? (Keenan's filing plus the recorded parcel owner: two sources)",
-         "pass": "The Elementix parcel owner is the builder by registry, by name, or shares a principal with it; or Keenan's plat says the owner matches.",
+         "q": "Is the project truly the builder's? (the upload's filing plus the recorded parcel owner: two sources)",
+         "pass": "The Elementix parcel owner is the builder by registry, by name, or shares a principal with it; or the plat on record says the owner matches.",
          "held": "The owner is another builder, or bought the land after the filing with no tie to the builder.",
          "wait": "The parcel has not been read, or the owner is not tied either way. No address: n/a (D-051).",
          "checks": "Match the site to one parcel (exact, or street + county), read the owner and its principals, compare to the builder.",
-         "sources": "Elementix address match, deed and owner (deed link kept per lead); Keenan's plat owner note.",
+         "sources": "Elementix address match, deed and owner (deed link kept per lead); the plat owner note on record.",
          "who": "The daily research run reads the parcel; the rule then decides automatically.",
          "settings": "Owner optional (today: a flag, not a hold) · Owner confirmed (hold unless tied).",
          "gaps": "Most leads are not parcel-checked yet, so this gate is a flag today."},
@@ -451,8 +451,8 @@ def gate_docs():
          "pass": "A phone, a deliverable email, or a HubSpot contact on the builder's company. HubSpot is checked first.",
          "held": "Never held here. With no contact, the paid lookup runs once every other gate passes, before your approval (D-070).",
          "wait": "No contact on file: shown, and the lead can still reach Ready.",
-         "checks": f"HubSpot company and contacts, Keenan's tab; then, once every gate passes, an Elementix officer contact lookup ({lk}).",
-         "sources": "HubSpot (the record); Keenan's tab; Elementix contact lookup (each lookup logged, never bought twice).",
+         "checks": f"HubSpot company and contacts, the lead upload; then, once every gate passes, an Elementix officer contact lookup ({lk}).",
+         "sources": "HubSpot (the record); the lead upload; Elementix contact lookup (each lookup logged, never bought twice).",
          "who": "Automatic check every run; the lookup runs before approval, once every gate passes (D-070).",
          "settings": "Contact optional (today) · Contact required.",
          "gaps": "Phones and emails live in HubSpot, never in git; a lead with only a phone goes to Needs email."}]
@@ -537,7 +537,8 @@ def build(date, rebuild=False, fmt=False):
             now = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
     M, cur = model(G, L, prev)
     out = os.path.join(d, "lead-gates.html")
-    open(out, "w", encoding="utf-8").write(render(M, now))
+    import facts as F   # Ryan, 2026-12-25 ("A"): no page names a person as the data source; stored text is reworded on the page's copy
+    open(out, "w", encoding="utf-8").write(F.plain_words(render(F.plain_tree(M), now)))
     if not fmt:   # the state keeps what it compared against, so a Format publish can rebuild this exact page
         was = {k: prev[k] for k in ("gates", "built_at") if k in prev} if prev else None
         json.dump({**cur, "built_at": now, "compared_to": was}, open(os.path.join(d, "gates-page-state.json"), "w", encoding="utf-8"), indent=0)

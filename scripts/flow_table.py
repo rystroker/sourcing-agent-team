@@ -45,7 +45,7 @@ def build(date):
         rows.append({"stage": stage, "count": n, "source": source, "period": period})
 
     b = rd(os.path.join(ROOT, "data", f"sheet-{date}", "builders.csv"))
-    add("Builders on Keenan's sheet", len(b) if b is not None else None, f"data/sheet-{date}/builders.csv")
+    add("Builders on record", len(b) if b is not None else None, f"data/sheet-{date}/builders.csv")
     c = rd(os.path.join(run, "candidates.csv"))
     add("With a qualifying project (5+ lots, plat or plan)",
         len({r["builder"] for r in c if r.get("status") == "candidate"}) if c is not None else None, "candidates.csv")
@@ -56,7 +56,7 @@ def build(date):
     if cards is not None and inw is not None:
         reach = {x["sheet_builder"] for x in cards if x["sheet_builder"] in inw
                  and any(k.get("phone") or k.get("email") for k in x.get("contacts") or [])}
-        add("…with a direct contact on record", len(reach), "launch/allocation.html contacts (HubSpot + Keenan's tab)")
+        add("…with a direct contact on record", len(reach), "launch/allocation.html contacts (HubSpot + lead upload)")
     else:
         add("…with a direct contact on record", None, "launch/allocation.html")
     if cl is not None:
@@ -92,7 +92,8 @@ def build(date):
     add("Deals (LOI Issued)", hd.get("deals_loi_this_month"), "scoreboard-data.json D7 (HubSpot)", mo)
 
     prev = sorted(p for p in glob.glob(os.path.join(ROOT, "runs", "*", "flow-table.json")) if p.split(os.sep)[-2] < date)
-    last = {r["stage"]: r["count"] for r in json.load(open(prev[-1], encoding="utf-8"))["rows"]} if prev else {}
+    import facts as _FW   # an earlier table may hold the old stage labels
+    last = {_FW.plain_words(r["stage"]): r["count"] for r in json.load(open(prev[-1], encoding="utf-8"))["rows"]} if prev else {}
     for r in rows:
         r["last"] = last.get(r["stage"])
     # the narrowest stage: the biggest drop from one stage to the next, among stages counted "now" (the pipeline)
@@ -110,8 +111,8 @@ def build(date):
 def render(t):
     f = lambda v: "not on record" if v is None else str(v)
     L = [f"# Flow table, {t['date']}", "",
-         "Count at each stage, Keenan's sheet to a Deal. The narrowest stage gets the next module (PLAN.md section 4).",
-         "Every number is from HubSpot or Keenan's sheet as the morning run read them; nothing is estimated.", "",
+         "Count at each stage, lead data to a Deal. The narrowest stage gets the next module (PLAN.md section 4).",
+         "Every number is from HubSpot or the lead data as the morning run read them; nothing is estimated.", "",
          "| Stage | This run | Last table | Period | Source |", "|---|---|---|---|---|"]
     for r in t["rows"]:
         L.append(f"| {r['stage']} | {f(r['count'])} | {f(r['last']) if t['previous'] else 'first table'} | {r['period']} | {r['source']} |")

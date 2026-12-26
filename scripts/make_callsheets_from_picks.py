@@ -156,7 +156,7 @@ def others_of(builder, lead, market):
         if k and k not in seen and x.get("project") != lead and not _REGM.is_not_theirs(builder, x.get("site_code", ""), x.get("project", ""), pairs=NT):
             seen.add(k)
             out.append({"name": x["project"], "lots": WR.num(x.get("lots")) or 0, "stage": x.get("stage") or "",
-                        "date": x.get("date_label") or "", "window": f"New filing on Keenan's lead tabs ({x.get('window') or 'window not set'})",
+                        "date": x.get("date_label") or "", "window": f"New filing on the lead upload ({x.get('window') or 'window not set'})",
                         "map": place_of(builder, x["project"], market)[1]})
     return out
 
@@ -393,7 +393,7 @@ def lead_card(n, slot_project):
             em = (lr.get(f"contact_{i}_emails") or "").split(";")[0].strip()
             contacts.append({"name": nm, "title": (lr.get(f"contact_{i}_title") or "").strip(), "phone": ph, "email": em})
     base = {"sheet_builder": n, "builder": n, "contacts": contacts, "spoke": None, "attempt": None, "heads": "",
-            "note": "New lead from Keenan's new project leads tab. How the builder was confirmed: " + (rows[0].get("builder_basis") or "not on record")
+            "note": "New lead from the lead upload. How the builder was confirmed: " + (rows[0].get("builder_basis") or "not on record")
                     + (" An email marked (risky) is unverified." if any("risky" in (lr.get("contact_1_emails", "") + lr.get("contact_2_emails", "")) for lr in rows) else ""),
             "must": [], "fund": NO_FUND, "hist": False, "kept": "", "was": "", "last_outreach": "", "owner": "", "hs": "",
             "others": [], "more": 0, "history": [], "contact_tag": "phone" if any(k["phone"] for k in contacts) else "email"}
@@ -660,7 +660,8 @@ for rep, hand in HANDS.items():
     # --out DIR (the morning run: runs/<today>/call-sheets): a dated copy, so no earlier day's file is overwritten
     _out = _sys_cs.argv[_sys_cs.argv.index("--out") + 1] if "--out" in _sys_cs.argv else L
     os.makedirs(_out, exist_ok=True)
-    open(os.path.join(_out, f"{first.lower()}.html"), "w", encoding="utf-8").write(page)
+    import facts as _FW   # Ryan, 2026-12-25 ("A"): no page names a person as the data source; stored text is reworded on the page's copy
+    open(os.path.join(_out, f"{first.lower()}.html"), "w", encoding="utf-8").write(_FW.plain_words(page))
     print(rep, len(cards), "builders;", sum(c["bucket"] == "Warm" for c in cards), "warm")
 # The shared call sheet: every rep on one page, Mike first (it lives on what was Mike's link), and the page Ben's old
 # link shows. The per-rep files above stay: the briefs step reads its cards from them.
@@ -681,7 +682,7 @@ _out = _sys_cs.argv[_sys_cs.argv.index("--out") + 1] if "--out" in _sys_cs.argv 
 _order = [k for k in ("mike", "ben") if k in SHARED] + [k for k in SHARED if k not in ("mike", "ben")]
 if _order:
     open(os.path.join(_out, "shared.html"), "w", encoding="utf-8").write(
-        CSS_.build(HEAD, SHEET_BODY, [(k, SHARED[k][0], SHARED[k][1]) for k in _order], now=_pulled_at(), extra=EXTRA))
+        _FW.plain_words(CSS_.build(HEAD, SHEET_BODY, [(k, SHARED[k][0], SHARED[k][1]) for k in _order], now=_pulled_at(), extra=EXTRA)))
     _pages = {p_["rep"]: p_["url"] for p_ in json.load(open(os.path.join(ROOT, "rules", "rep-pages.json"), encoding="utf-8"))["pages"]}
     if _DN["mike"] in _pages and "ben" in SHARED:
         open(os.path.join(_out, "ben-moved.html"), "w", encoding="utf-8").write(CSS_.moved(HEAD, _DN["ben"], _pages[_DN["mike"]]))

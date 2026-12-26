@@ -117,7 +117,7 @@ ${lifeNow==="164524984"?`<div class="k-hl" role="note"><div>HubSpot marks this b
 <div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
 <div class="k-whoend">${who}</div>
 <div class="acts actbar">${r.hs?`<a class="k-btn k-sm" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="k-btn k-sm" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button><button class="k-btn k-sm k-primary" id="next" ${cur>=D.length-1?"disabled":""}>Next builder →</button></div>
-<p class="hint" style="margin:6px 0 0">Sources: county records (Keenan's sheet), HubSpot, recorded loans. If one is wrong, the builder knows best.</p>${countyBox(r)}`;
+<p class="hint" style="margin:6px 0 0">Sources: county records, HubSpot, recorded loans. If one is wrong, the builder knows best.</p>${countyBox(r)}`;
 document.getElementById("mark").onclick=()=>{const k=r.sheet_builder;done[k]=!done[k];try{localStorage.setItem("called",JSON.stringify(done))}catch(_){}draw()};
 document.getElementById("next").onclick=()=>{if(cur<D.length-1){cur++;showAll=false;showAllL=false;draw();document.getElementById("file").scrollIntoView({behavior:"smooth"})}};
 const ha=document.getElementById("hall");if(ha)ha.onclick=()=>{showAll=!showAll;draw()};const la=document.getElementById("lall");if(la)la.onclick=()=>{showAllL=!showAllL;draw()}}

@@ -193,3 +193,7 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 ## 2026-12-25 — Signal Radar wording names no person (Ryan: "B.")
 - Ryan asked "Why does the signal radar reference Keenan's tab or file?" and chose "B.": remove the name everywhere on the Radar, including as the person who fixes a gap. Leads come from the Master Leads table (lead uploads and county records).
 - Changed: Radar labels, gate and triage reason text, and the data health panel (rules/data_health.json: label "Lead upload", owner "Master Leads"). Old run files are not rewritten; the page rewords them (facts.plain_words). No rule, gate, column or layout change; no ranking effect.
+
+## 2026-12-25 — No page in either app names a person as the data source (Ryan: "A")
+- After the Signal Radar change (D-121, "B."), Ryan was asked whether to clear the name from the other tabs too and chose "A": every tab of both apps, the reps' call sheets included, and the Lead gates page. D-121 extended.
+- Changed: fixed page wording (allocation board, call sheets, Signal Explorer, Flow, GTM Strategist, Step 0, Lead gates). Stored run files, register lines and notes are not rewritten; each page builder rewords its own copy (facts.plain_words, facts.plain_tree). No rule, gate, column or layout change; no ranking effect.

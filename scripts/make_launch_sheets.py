@@ -836,7 +836,7 @@ details.k-more>summary::-webkit-details-marker{display:none}details.k-more>summa
 .loanp td:first-child{width:38%;color:var(--muted);font-weight:600}.loanp .nr{color:var(--muted);font-style:italic}.loanp small{color:var(--muted)}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
 </style>
-<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; <b>*</b> after the lot count = out of scope: no live project of 5 or more lots on Keenan's sheet (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
+<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on record, in call-window order; <b>*</b> after the lot count = out of scope: no live project of 5 or more lots on the county record (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><div class="rcol"><article class="file" id="file" aria-live="polite"></article><div class="split" id="split" role="separator" aria-orientation="horizontal" aria-label="Drag to resize the two panels" tabindex="0"></div><aside class="file loanp" id="loan" aria-label="Loan check" aria-live="polite"></aside></div></div>
 <section style="margin-top:14px"><div class="acts"><button class="k-btn" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
@@ -963,7 +963,7 @@ h+=`<div class="k-muted" style="padding:12px;font-size:13px">${ps?`${ps} passed 
 /* Ryan, 2026-12-07: "add the same blue header ... as well as the section on the left. call the section on the left The Rough" */
 const toGo=toAlloc();   /* the same count as the "To be allocated" header (Ryan, 2026-12-15) */
 const pend=pending();
-document.getElementById("list").innerHTML=`<div class="al-sub"><em class="np">New Prospects</em>The Rough <span>${toGo} to allocate</span>${pend.length&&!RO?`<button type="button" class="relbtn" id="release" title="${PRT?"Released picks load into the reps' Roughs and Call Sheets in about 20 minutes (the 6:02 am run is the backstop)":"Released picks load into the reps' Roughs and Call Sheets at the next update (the 6:02 am run, or when Claude rebuilds)"}">Release ${pend.length} pick${pend.length===1?"":"s"} to Call Sheets</button>`:""}</div><div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
+document.getElementById("list").innerHTML=`<div class="al-sub"><em class="np">New Prospects</em>The Rough <span>${toGo} to allocate</span>${pend.length&&!RO?`<button type="button" class="relbtn" id="release" title="${PRT?"Released picks load into the reps' Roughs and Call Sheets in about 20 minutes (the 6:02 am run is the backstop)":"Released picks load into the reps' Roughs and Call Sheets at the next update (the 6:02 am run, or when Claude rebuilds)"}">Release ${pend.length} pick${pend.length===1?"":"s"} to Call Sheets</button>`:""}</div><div class="trow thead" title="* out of scope: not on the project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
@@ -1048,10 +1048,10 @@ preset();draw();
 """
 
 
-# Ryan 2026-12-01: "Houston Habitat for Humanity is not a Builder". Keenan's Definitions leave out land developers and
+# Ryan 2026-12-01: "Houston Habitat for Humanity is not a Builder". the lead data definitions leave out land developers and
 # nonprofits; these slipped through. Held with the unmapped names, out of the queue.
 NOT_A_BUILDER = {"Houston Habitat for Humanity": "a nonprofit (Ryan, 2026-12-01)",
-                 "Newland Communities": "a master-planned community developer, not a home builder (Strategist, 2026-12-01; Keenan's Definitions leave out land developers)"}
+                 "Newland Communities": "a master-planned community developer, not a home builder (Strategist, 2026-12-01; the lead data definitions leave out land developers)"}
 
 # Keenan refreshed the sheet 2026-11-30 1:54pm ET: plat dates linked, every project of 2+ lots, plat_recorded_on separate
 SNAP = "sheet-2026-11-30" if RUN == "2026-11-30" else ([os.path.basename(d) for d in sorted(glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??")))
@@ -1365,7 +1365,7 @@ def main():
             "lots": int(nl), "stage_name": "Out of scope", "stage_rank": 7, "months": None, "stage_short": "Out of scope · avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots"),
             "h1": "No qualifying project on record" if nt_only else f"Out of scope: {why}.",
             "h2": f"{int(np_)} project{'s' if np_ != 1 else ''} and {int(nl)} lot{'s' if int(nl) != 1 else ''} since 2016" + (f"; last built {ly}." if ly else "; last year not on record."),
-            "ask": "what they are building now and how big", "chart": '<p class="tcnote">No live project of 5 or more lots on Keenan\'s sheet, so there is no time chart.</p>',
+            "ask": "what they are building now and how big", "chart": '<p class="tcnote">No live project of 5 or more lots on the county record, so there is no time chart.</p>',
             "contacts": [], "spoke": None, "attempt": None, "note": "", "heads": "", "others": [], "more": 0, "must": STD_MUST,
             "fund": "Not checked.", "hist": False, "kept": "", "was": "", "hs": "", "owner": "", "last_outreach": "",
             "contact_tag": "not matched", "_sort": (-(int(ly) if ly else 0), -nl)})
@@ -1389,8 +1389,8 @@ def main():
             u = _und.get(c["sheet_builder"])
             if u:
                 n_, l_ = len(u), sum(int(float(x["lots"] or 0)) for x in u)
-                c["group_label"], c["verdict"] = "No date on record", f"no date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots undated (list sent to Keenan)"
-                c["h1"] = f"No date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots ({l_} lots) with no plat or filing date on Keenan's sheet."
+                c["group_label"], c["verdict"] = "No date on record", f"no date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots undated (on the data fix list)"
+                c["h1"] = f"No date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots ({l_} lots) with no plat or filing date on the county record."
                 c["stage_short"] = "No date on record"
                 c["stage_name"], c["stage_rank"] = "No date", 6
             else:
@@ -1438,7 +1438,7 @@ def main():
             continue
         if not c.get("oos") and _ent.search(c["sheet_builder"]) and not _word.search(c["sheet_builder"]) and not c.get("hs"):
             c["band"], c["group_label"] = 7, BANDS[7]
-            c["heads"] = ("Not a clear builder name: likely a land-banking or project entity. Held until Keenan's parent-builder map names the builder behind it. " + (c.get("heads") or "")).strip()
+            c["heads"] = ("Not a clear builder name: likely a land-banking or project entity. Held until the parent-builder map names the builder behind it. " + (c.get("heads") or "")).strip()
             unmapped.append(c)
     with open(os.path.join(BOARD_OUT, "unmapped-entities.csv"), "w", newline="", encoding="utf-8") as fh:
         _w = _c2.writer(fh); _w.writerow(["entity_on_sheet", "market", "lead_project", "lots", "stage", "was_group"])
@@ -1562,7 +1562,7 @@ def main():
             if ks:
                 c["contacts"] = ks
                 c["contact_tag"] = "phone" if any(k["phone"] for k in ks) else "email only" if any(k["email"] for k in ks) else c["contact_tag"]
-                c["note"] = ((c.get("note") or "") + " Contacts from Keenan's new project leads tab ("
+                c["note"] = ((c.get("note") or "") + " Contacts from the lead upload ("
                              + _lcw[c["sheet_builder"]] + "); how the builder was confirmed: "
                              + (_lc[c["sheet_builder"]][0].get("builder_basis") or "not on record") + ".").strip()
     if RUN != "2026-11-30":
@@ -1783,10 +1783,11 @@ def main():
             _asof = UI.stamp(_ts)
         except (ValueError, NameError, TypeError):
             _asof = "not pulled today"
-        page = page.replace("<p>Every builder on Keenan's list", f"<p><b>HubSpot as of {_asof}.</b> Every builder on Keenan's list", 1)
+        page = page.replace("<p>Every builder on record", f"<p><b>HubSpot as of {_asof}.</b> Every builder on record", 1)
     os.makedirs(BOARD_OUT, exist_ok=True)
     with open(os.path.join(BOARD_OUT, "allocation.html"), "w", encoding="utf-8") as fh:
-        fh.write(page)
+        import facts as _FW   # Ryan, 2026-12-25 ("A"): no page names a person as the data source; stored text is reworded on the page's copy
+        fh.write(_FW.plain_words(page))
     from collections import Counter as _Ct
     bc = _Ct(c["band"] for c in board)
     print(f"allocation board: {len(board)} builders; bands " + " / ".join(str(bc.get(i, 0)) for i in range(1, 9)) +

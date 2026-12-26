@@ -43,13 +43,13 @@ def build(date):
         return [c.get("builder", ""), c.get("market", ""), c.get("lots", ""), c.get("stage_short", ""), c.get("verdict", "")]
     allc = board(run)
     nc = [
-        {"key": "keenan", "title": "Waiting on Keenan", "note": "A date or a builder mapping on his sheet would put these in front of a rep.",
+        {"key": "keenan", "title": "Waiting on lead data", "note": "A date or a builder mapping on the county record would put these in front of a rep.",
          "parts": [["No date on record", [row(c) for c in allc if c.get("band") == 5]],
                    ["Not a builder, or not yet mapped to one", [row(c) for c in allc if c.get("band") == 7]]]},
         {"key": "passed", "title": "Window passed", "note": "Financing has likely happened; a new filing by the same builder brings them back.",
          "parts": [["Already building", [row(c) for c in allc if c.get("band") == 3]],
                    ["Probably too late", [row(c) for c in allc if c.get("band") == 6]]]},
-        {"key": "scope", "title": "Out of scope", "note": "No live project of 5 or more lots on Keenan's sheet: sold out, built out, stalled or too small.",
+        {"key": "scope", "title": "Out of scope", "note": "No live project of 5 or more lots on the county record: sold out, built out, stalled or too small.",
          "parts": [["No live project of 5+ lots", [row(c) for c in allc if c.get("band") == 8]]]},
         {"key": "engaged", "title": "Already engaged", "note": "In a rep's My Engaged Builders (owned, Engaged or later): worked there, never dealt into the Rough.",
          "parts": [["In a rep's My Engaged Builders", [row(c) for c in allc if c.get("band") == 9]]]},
@@ -104,11 +104,11 @@ const C=D.current;
 const SHORT={"With a qualifying project (5+ lots, plat or plan)":"With a qualifying project","Project in its call window":"In its call window",
 "…with a direct contact on record":"With a direct contact","…loan check CLEAR":"Loan check clear"};
 const sh=s=>SHORT[s]||s;
-const SRC=r=>/builders\.csv/.test(r.source)?"Keenan's sheet":/candidates/.test(r.source)?"Keenan's sheet, 5+ lots, plat or plan":/call_window/.test(r.source)?"Call window from the filing dates":/allocation/.test(r.source)?"HubSpot and Keenan's new-leads tab":/loan_screened/.test(r.source)?"Elementix loan check":/rough-state/.test(r.source)?"Ben's and Mike's Roughs":/history/.test(r.source)?"HubSpot":/scoreboard/.test(r.source)?"HubSpot, from the Scoreboard":r.source;
+const SRC=r=>/builders\.csv/.test(r.source)?"Lead data":/candidates/.test(r.source)?"Lead data, 5+ lots, plat or plan":/call_window/.test(r.source)?"Call window from the filing dates":/allocation/.test(r.source)?"HubSpot and the lead upload":/loan_screened/.test(r.source)?"Elementix loan check":/rough-state/.test(r.source)?"Ben's and Mike's Roughs":/history/.test(r.source)?"HubSpot":/scoreboard/.test(r.source)?"HubSpot, from the Scoreboard":r.source;
 if(!C){document.getElementById("s-find").innerHTML=`<p class="empty">No flow table on record yet. The first one is written on a Friday morning run.</p>`;["s-fun","s-drop","s-week","s-wow"].forEach(i=>document.getElementById(i).hidden=true)}
 else{
 document.querySelectorAll(".k-card").forEach(c=>setTimeout(()=>Kit.datesIn(c),0));
-document.getElementById("sub").textContent=`Week of ${dshort(C.week_of)} · Keenan's sheet to a Deal, whole team`;
+document.getElementById("sub").textContent=`Week of ${dshort(C.week_of)} · Lead data to a Deal, whole team`;
 document.getElementById("upd").textContent=`Updated Fridays · this table ${dshort(C.date)}`+(C.previous?` · last ${dshort(C.previous.split("/")[1])}`:"");
 const N=C.narrowest;const pct=(a,b)=>a?Math.round(100*b/a):null;
 const drops=D.drops.reduce((a,x)=>a+x.count,0);
@@ -122,7 +122,7 @@ return `${rough(r)?`<div class="gap"></div>`:""}<div class="row${nar?" narrow":"
 <p class="k-cn" style="margin-top:10px">The Rough is counted on its own: it includes builders picked before their loan check or with an unclear one, so it can be larger than the line above.</p>`;
 {const G=D.notcall||[],n=g=>g.parts.reduce((a,p)=>a+p[1].length,0),tot=G.reduce((a,g)=>a+n(g),0);
 const tab=rows=>`<div class="k-tw nc-tw"><table class="k-table"><thead><tr><th>Builder</th><th>Market</th><th class="n">Lots</th><th>Stage</th><th>Why</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${e(r[0])}</td><td>${e(r[1])}</td><td class="n">${e(r[2])}</td><td>${e(r[3])}</td><td class="k-muted">${e(Kit.dates(r[4]))}</td></tr>`).join("")}</tbody></table></div>`;
-document.getElementById("s-drop").innerHTML=G.length?`<h2>Not callable today: ${v(tot)} builders</h2><p class="k-cn">Everyone on Keenan's list outside the Priority groups on Allocation, grouped by what would make them callable.</p>
+document.getElementById("s-drop").innerHTML=G.length?`<h2>Not callable today: ${v(tot)} builders</h2><p class="k-cn">Everyone on record outside the Priority groups on Allocation, grouped by what would make them callable.</p>
 <div class="k-tiles">${G.map(g=>Kit.tile(e(g.title),v(n(g)),e(g.note))).join("")}</div>
 ${G.map(g=>`<h3 class="k-sec">${e(g.title)} · ${v(n(g))}</h3>${g.parts.map(p=>`<details class="nc"><summary>${e(p[0])} <span class="k-muted">${v(p[1].length)}</span></summary>${tab(p[1])}</details>`).join("")}`).join("")}`:"";}
 if(!document.getElementById("s-drop").innerHTML)document.getElementById("s-drop").hidden=true;
