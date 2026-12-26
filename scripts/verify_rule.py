@@ -202,7 +202,7 @@ def builder_verdict(row, facts, tab=None, builders_row=None, web=None, lookup_bu
             yes += 1; ev.append(f"Builders tab: {b['builder_type']} builder, {homes} homes on record")
         k = _keenan(row, tab)
         if k in BE.get("keenan_signal", []) and yes:
-            yes += 1; ev.append("upload: homebuilder")
+            yes += 1; ev.append(f"upload: {k}")   # the upload's own grade (confirmed / probable) stays readable
         lt = (tab.get("loan_type") or "").lower()
         if lt.startswith("land / a&d") and yes < BE.get("min_signals", 2):
             ev.append("lean: only land / A&D loans on record")
