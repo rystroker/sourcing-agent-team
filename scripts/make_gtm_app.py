@@ -759,7 +759,7 @@ SX_DETAIL_JS = ("const RES={pass:'Pass',held:'Held',flag:'Check this',unknown:'N
                 "let h=sec('Where it stands',facts.map(([a,v])=>[a,E(v)]))+sec('Path to the Pool',path.map(([l,r,w])=>[l,`<span class=\"sx-r sx-${E(r)}\">${E(RES[r]||r)}</span>${E(w)}`]));"
                 "if(src.length)h+=sec('From '+src[0],src[1].map(([a,v])=>[a,E(v)]));(more||[]).forEach(([t,it])=>{h+=sec(t,it.map(([a,v])=>[a,E(v)]))});"
                 "const lc=path.some(r=>r[0]==='4 Not financed'&&!/not run|not checked|NO ADDRESS/.test(r[2]));"   # 53 of these carry the gates' own loan check
-                "if(!p)h=`<p class=\"muted pd-nol\">${lc?'No full date history':'No loan check or full date history'}: this project is not on Keenan's consolidated projects tab${src.length?'. Its record from '+E(src[0])+' is below':''}${lc?'. Its loan check is under Path to the Pool':''}.</p>`+h;"
+                "if(!p)h=`<p class=\"muted pd-nol\">${lc?'No full date history':'No loan check or full date history'}: this project is not on the consolidated projects list${src.length?'. Its record from '+E(src[0])+' is below':''}${lc?'. Its loan check is under Path to the Pool':''}.</p>`+h;"
                 "td.querySelector('.pd-grid').insertAdjacentHTML('afterbegin',h)}")
 
 
@@ -847,7 +847,7 @@ def explorer_details(date, rows, live):
         if not rid:
             pr = P.get((s, b)) or (P.get((s, "")) if len(P.get((s, ""), [])) == 1 else None)
             if s and pr:
-                src = ["Keenan's Projects & land tab", [[k.replace("_", " ").capitalize(), v] for k, v in pr[0].items() if v not in ("", None)]]
+                src = ["Projects & land", [[k.replace("_", " ").capitalize(), v] for k, v in pr[0].items() if v not in ("", None)]]
             else:
                 ld = next((L[i] for i in ids if i in L), None)
                 if ld:
@@ -916,7 +916,7 @@ def asof_label(ts):
 ML_LABEL = {"lead_id": "Lead ID", "source": "Source", "source_id": "Source ID", "market_id": "Market record ID", "builder": "Builder", "builder_id": "Builder ID",
             "project": "Project", "site_code": "Site code", "market": "Market", "county": "County", "address": "Address",
             "address_note": "Address note", "lat": "Lat", "lon": "Lon", "lots": "Lots", "stage": "Stage",
-            "stage_on_source": "Stage (source wording)", "market_stage": "Keenan's stage", "filed": "Filed", "furthest_gate": "Furthest gate", "status": "Status",
+            "stage_on_source": "Stage (source wording)", "market_stage": "Stage on the upload", "filed": "Filed", "furthest_gate": "Furthest gate", "status": "Status",
             "held_reason": "Why held", "held_detail": "Why held (gate's words)", "rep": "Rep", "loan_check": "Loan check",
             "loan_source": "Loan check source", "loan_checked_on": "Loan checked on", "loan_note": "Loan note",
             "elementix": "Elementix research", "web": "Web research", "hubspot_company_id": "HubSpot company ID",
@@ -1015,7 +1015,7 @@ const mark=(s,tip)=>s==="Pass"?`<span class="sx-ck ok" role="img" aria-label="Pa
  :s==="Check"?`<span class="sx-ck warn" role="img" aria-label="Check: ${E(tip)}" title="${E(tip)}">${YLD}</span>`:`<span class="sx-ck no" title="${E(tip)}"><span class="k-sr">Not run: ${E(tip)}</span></span>`;
 function icon(k,v,d){if(k==="web_ck")return mark(v,d[WI]||"Web lookup not run");
  if(k==="loan_ck")return mark(v,d[LI]+(d[LN]?" · "+d[LN]:""));
- const p=/Phone/.test(v),m=/email|Email/.test(v)&&v!=="Phone only",tip=v?v+" on record (Keenan's list)":"No phone or email on Keenan's list";
+ const p=/Phone/.test(v),m=/email|Email/.test(v)&&v!=="Phone only",tip=v?v+" on record (lead upload)":"No phone or email on the lead upload";
  return mark(v==="Phone + email"?"Pass":v?"Check":"",tip)+(p?`<span class="sx-ci" title="Phone on record">${PH}</span>`:"")+(m?`<span class="sx-ci" title="Email on record">${EM}</span>`:"")}
 const cell=(c,v,d)=>{const k=C[c][0];if(C[c][2]==="i")return `<td class="ckc">${icon(k,v,d)}</td>`;if(v==="")return '<td class="nr">not on record</td>';
  if(k==="stage")return `<td title="${E(v)}"><span class="pill ${stc(v)}">${E(v)}</span></td>`;
@@ -1035,7 +1035,7 @@ function draw(){const t=(q&&q.value||"").trim().toLowerCase(),fs=Object.entries(
  const gb=b.closest(".gbox");if(gb)gb.style.setProperty("--gw",(gb.clientWidth-24)+"px");
  b.innerHTML=R.length?R.map(d=>{const o=O.has(d[ID]);return `<tr data-i="${E(d[ID])}"${o?' class="open"':""}><td class="ctl"><button type="button" class="cx" aria-expanded="${o}" aria-label="${o?"Hide":"Show"} everything on ${E(d[PI]||d[BI]||d[ID])}">▸</button></td>${vs.map(i=>cell(i,d[i],d)).join("")}</tr>`+(o?`<tr class="sub"><td colspan="${span}" data-x="${E(d[ID])}"></td></tr>`:"")}).join(""):`<tr class="none"><td colspan="${span}">No lead matches these filters.</td></tr>`;
  b.querySelectorAll("td[data-x]").forEach(td=>{const d=D.find(r=>r[ID]===td.dataset.x),h=H[d[ID]]||[];
-  td.innerHTML=`<div class="sxm-rec"><div><h4>Everything on this lead</h4><dl>${C.map((c,i)=>i).sort((a,c)=>(/^(lead_id|source_id|market_id)$/.test(C[a][0])-/^(lead_id|source_id|market_id)$/.test(C[c][0]))||a-c).map(i=>[C[i],i]).map(([c,i])=>`<dt>${E(c[1])}</dt><dd>${d[i]===""?`<span class="nr" style="color:var(--muted)">${c[2]==="i"?(c[0]==="contact_ck"?"none on Keenan's list":"not run"):"not on record"}</span>`:E(d[i])}</dd>`).join("")}</dl></div>`
+  td.innerHTML=`<div class="sxm-rec"><div><h4>Everything on this lead</h4><dl>${C.map((c,i)=>i).sort((a,c)=>(/^(lead_id|source_id|market_id)$/.test(C[a][0])-/^(lead_id|source_id|market_id)$/.test(C[c][0]))||a-c).map(i=>[C[i],i]).map(([c,i])=>`<dt>${E(c[1])}</dt><dd>${d[i]===""?`<span class="nr" style="color:var(--muted)">${c[2]==="i"?(c[0]==="contact_ck"?"none on the lead upload":"not run"):"not on record"}</span>`:E(d[i])}</dd>`).join("")}</dl></div>`
    +`<div><h4>History in the Master Leads table (${h.length})</h4>${h.length?`<table>${h.map(([a,f,o,w])=>`<tr><td>${E(a)}</td><td class="hl">${E(LB[f]||f.replace(/^\((.*)\)$/,(m,x)=>x[0].toUpperCase()+x.slice(1)))}</td><td>${f[0]==="("?E(w||o):E(o||"blank")+" → "+E(w||"blank")}</td></tr>`).join("")}</table>`:'<p class="muted">No change recorded yet.</p>'}</div></div><div class="sxm-old"></div>`;
   if(d[RI]>=0)sxDetail(td.querySelector(".sxm-old"),d[RI])})}
 function cols(){$("sx-cols").innerHTML=C.map((c,i)=>`<label><input type="checkbox" data-c="${i}"${V.has(i)?" checked":""}> ${E(c[1])}</label>`).join("")}
@@ -1085,7 +1085,7 @@ def explorer_table(date, live=None, rows=None):
     return ('<section class="gsec" id="sx-one" aria-label="Every lead, one list" hidden><div class="gtool"><h2>All Leads</h2>'
             '<span class="cnt" id="sx-n"></span>'
             f'<select class="bx-sel" id="sx-s" aria-label="Status"><option value="">Status: any</option>{opt}</select>'
-            '<span class="hint">Every lead on the Project Ledger, one row each, including those with a rep: Keenan\'s lead tabs (the Radar), the Call List and Projects &amp; land. '
+            '<span class="hint">Every lead on the Project Ledger, one row each, including those with a rep: the lead upload (the Radar), the Call List and Projects &amp; land. '
             'Never with a rep: the gates, then your approval on the Signal Radar, then the Pool · Status says where each stands · Click a row for its full record · click a header to sort</span></div>'
             f'<div class="gbox"><table class="bxg"><thead><tr>{head}</tr></thead><tbody id="sx-b"></tbody></table></div></section>'
             '<script>(()=>{const D=' + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd") + ';'   # Keenan's lost characters, escaped as on the Radar
@@ -1375,7 +1375,7 @@ def radar_page(date=None):
         lbmin = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["lot_band"]["min"]
         old = ("<span>Data as of 24 Nov 2026</span>", "“builders and projects for Elington”, as of 24 Nov 2026.")
         assert all(idx.count(o) == 1 for o in old), "Signal Explorer: the 'Data as of' labels moved; the sheet date cannot be set"
-        idx = idx.replace(old[0], f"<span>Keenan's sheet as of {asof}</span>").replace(
+        idx = idx.replace(old[0], f"<span>Lead data as of {asof}</span>").replace(
             old[1], f"“builders and projects for Elington”, as of {asof} (projects in the buy box: {lbmin}+ lots).")
     data["hubspot_matches"] = REG.drop_wrong_matches(data["hubspot_matches"])   # a person's "different" verdict is final
     live, data["projects_live_meta"] = live_projects(date)
@@ -1601,7 +1601,7 @@ def funnel_section(date):
     q = "".join(f'<li><b>{e(x["builder"])}</b>, {e(x["project"])} · {e(x["lots"])} lots · {e(x["metro"])} · {e(x["source"])}</li>' for x in m["qualified"])
     i = m["inputs"]
     return (f'<section class="card" id="one-funnel"><h2>One funnel <span class="k-chip" data-tone="warn">{e(m["mode"])}</span></h2>'
-            f'<p class="note">{i["projects_live"]} live projects from Keenan\'s Projects &amp; land tab + {i["lead_tabs"]} leads from his lead tabs '
+            f'<p class="note">{i["projects_live"]} live projects from Projects &amp; land + {i["lead_tabs"]} leads from the lead upload '
             f'({i["deduped"]} duplicates removed), every builder gated in this order. Unknown is waiting, never a pass. In shadow mode the Pool keeps '
             f'today\'s rules; this shows what the gates would deal.</p>'
             f'<table class="k-table"><thead><tr><th>Gate</th><th class="n">In</th><th class="n">Kept</th><th>Top stops</th></tr></thead><tbody>{rows}</tbody></table>'
@@ -1755,7 +1755,7 @@ def intel_section(date):
                  f'<td>{e(x.get("loan_check_ours", ""))}<br><span class="ich {tone}">{e(res or "not graded")}</span></td></tr>')
     rates = " · ".join(f"{e(str(t).title())}: financing not asked {dna[t]} of {n}" for t, n in sorted(by_rep.items()))
     return (f'<section class="card" id="intel"><h2>Intel check · {len(docs)} answers</h2><p class="note"><b>{len(fixes)}</b> facts the reps fixed · '
-            f'<b>{miss}</b> loan checks we got wrong. {rates}. Stored in the app until Keenan\'s outcome capture ships.</p>'
+            f'<b>{miss}</b> loan checks we got wrong. {rates}. Stored in the app until the outcome capture ships.</p>'
             '<style>.ich{font:600 11.5px var(--k-f-body);padding:2px 7px;border-radius:10px;background:#F2F4F7}.ich.ok{background:#E7F6EC;color:#05603A}'
             '.ich.miss{background:#FEE4E2;color:#B42318}.ich.open{background:#FEF0C7;color:#93370D}</style>'
             '<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Lots</th><th>Stage</th><th>Financing</th><th>Loan check</th>'
@@ -1780,9 +1780,9 @@ def keenan_section(date):
     body = "".join(f'<tr><td>{e(c["sheet_builder"])}</td><td>{e(c.get("project", ""))}</td><td>{e(c.get("market", ""))}</td><td>{e(c["loan_check"])}</td><td>{e(need[c["loan_check"]])}</td></tr>' for c in rows)
     # Facts a rep corrected in the engagement check (Ryan, 2026-12-08): Keenan corrects his sheet; labeled rep + date
     body += "".join(f'<tr><td>{e(x.get("builder", ""))}</td><td>{e(x.get("project", ""))}</td><td>{e(who)}</td><td>Rep fix: {e(what)}</td><td>{e(ours)} → {e(fix)}</td></tr>' for x, what, ours, fix, who in fx)
-    return (f'<section class="card" id="keenan"><h2>Waiting on Keenan · {len(rows) + len(fx)}</h2><p class="note">These pass to Priority Projects with a flag (no loan found on the builder), '
-            f'but the loan check cannot test the site until Keenan adds the missing fact. Note for Keenan: research/keenan-note-plan-geo-2026-12-07.md.</p>'
-            f'<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Flag</th><th>Keenan adds</th></tr></thead><tbody>{body}</tbody></table></div></section>')
+    return (f'<section class="card" id="keenan"><h2>Waiting on lead data · {len(rows) + len(fx)}</h2><p class="note">These pass to Priority Projects with a flag (no loan found on the builder), '
+            f'but the loan check cannot test the site until a lead upload carries the missing fact.</p>'
+            f'<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Flag</th><th>Missing fact</th></tr></thead><tbody>{body}</tbody></table></div></section>')
 
 
 def filings_section(date):
@@ -1938,7 +1938,7 @@ def step0_page(date):
     tmpl = "".join(f"<tr><td><code>{e(c)}</code></td><td>{e(n)}</td><td>{e(w)}</td></tr>" for c, n, w in S0_TEMPLATE)
     avoid = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in S0_AVOID)
     return (f"<style>{STEP0_CSS}</style>\n<div id=\"s0\">"
-            '<header class="mhead"><div class="mh-l"><h1>Step 0 · Add leads</h1><p>Where every lead starts: Keenan uploads, the gates run.</p></div></header>\n'
+            '<header class="mhead"><div class="mh-l"><h1>Step 0 · Add leads</h1><p>Where every lead starts: a lead upload, then the gates run.</p></div></header>\n'
             f'<section class="card"><p class="s0-rule">Every upload goes through the gates. Approval is Ryan\u2019s.</p>'
             f'<p class="s0-sub">From Mon 12-28 an upload starts the run by itself at the next Data refresh (within 2 hours on weekdays). Until then it goes through the gates at the next morning run.</p></section>\n'
             f'<section class="card" id="s0-uploads"><h2>Your uploads</h2>{alarm}<p class="note">As of {e(asof or "not built")}. Each row is one upload; the counts add up to Added.</p>{table}'
@@ -2009,7 +2009,8 @@ def build(date, out_dir=None):
             A.SHELL_JS.replace("__IDS__", json.dumps(ids)).replace("try{localStorage.setItem(\"app-module\",id)}catch(_){}", "") +
             "\n" + A.BAND_JS.replace("const B={", 'const B={"step0":"New Uploads",', 1) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(out_dir or os.path.join(run, "launch"), "gtm-app.html")
-    open(out, "w", encoding="utf-8").write(page)
+    import facts as F   # Ryan, 2026-12-25 ("A"): no page names a person as the data source; stored text is reworded on the page's copy
+    open(out, "w", encoding="utf-8").write(F.plain_words(page))
     return out
 
 

@@ -16,7 +16,7 @@ Stdlib only."""
 import csv, datetime as dt, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KEENAN = "Keenan's sheet notes (reference/keenan-sheet.md)"
+KEENAN = "Lead data notes"
 NO_MORTGAGES = set(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules", "prioritization.json"),
                                    encoding="utf-8"))["loan_screen"]["counties_without_mortgage_data"])   # the one home (rules); empty since 2026-12-22
 FEW_PERMITS = {"Chatham", "Franklin", "York", "Union"}   # same
@@ -91,7 +91,7 @@ def info(county, step=""):
         line = f"Our list holds {df['filings']} filings from this county"
         if df["plats_waiting"]:
             line += f"; {df['plats_undated']} of {df['plats_waiting']} recorded plats with no homes yet have no plat date on our sheet"
-        data.append({"text": line + ".", "source": "Keenan's sheet, snapshot " + os.path.basename(os.path.dirname(_snapshot()))[6:]})
+        data.append({"text": line + ".", "source": "Lead data, snapshot " + os.path.basename(os.path.dirname(_snapshot()))[6:]})
     if k in NO_MORTGAGES:
         data.append({"text": "Our data has no recorded mortgages here: the loan screen cannot run, so ask how they fund.", "source": KEENAN})
     if k in FEW_PERMITS:

@@ -23,7 +23,7 @@ GATE = [("entity_named", "Entity named"), ("address", "Address"), ("timely", "Ti
         ("not_financed", "Not financed")]
 
 # Who can clear a group (Ryan's brief, 2026-12-17)
-WHO = {"keenan": "Keenan's sheet data", "ryan": "A rule change (Ryan)", "research": "Research a thread can do",
+WHO = {"keenan": "Lead data", "ryan": "A rule change (Ryan)", "research": "Research a thread can do",
        "none": "Stays held"}
 
 # (gate, regex on the engine's "why", group label, what clears it, who). First match wins; order matters.
@@ -32,7 +32,7 @@ PATTERNS = [
      "A lot deed records the buyer (D-054)", "none"),
     ("timely", r"already building: \d+ of \d+ lots already permitted", "Already building: lots permitted",
      "Nothing: projects already building are not prioritized", "none"),
-    ("timely", r"already building: \d+ of \d+ lots permitted or sold", "Already building: lots permitted or sold (Keenan's tab)",
+    ("timely", r"already building: \d+ of \d+ lots permitted or sold", "Already building: lots permitted or sold (lead upload)",
      "Nothing: projects already building are not prioritized", "none"),
     ("timely", r"already building", "Already building (stage on record)",
      "Nothing: projects already building are not prioritized", "none"),
@@ -47,27 +47,27 @@ PATTERNS = [
     ("timely", r"past the window", "Plat recorded, past the window",
      "A rule that widens the window, or a new filing", "ryan"),
     ("timely", r"plan approved .*over \d+ months ago", "Plan approved over 12 months ago, no plat",
-     "The plat on Keenan's sheet, if it recorded", "keenan"),
+     "The plat on the county record, if it recorded", "keenan"),
     ("timely", r"no date on record", "No date on record",
-     "A filing or stage date on Keenan's sheet", "keenan"),
+     "A filing or stage date on the county record", "keenan"),
     ("timely", r"land, no plan or plat", "Land only: no plan or plat",
      "Ryan approves a land opener", "ryan"),
     ("homebuilder", r"no website found", "No website found (web check)",
      "A website found for the company, or a rule change on the web check", "research"),
     ("homebuilder", r"builder not confirmed", "Builder not confirmed (research done)",
      "The filing changes (D-049)", "none"),
-    ("homebuilder", r"says not a homebuilder", "Web says not a homebuilder; Keenan says builder",
-     "Keenan confirms the builder on his sheet", "keenan"),
+    ("homebuilder", r"says not a homebuilder", "Web says not a homebuilder; the upload says builder",
+     "The county record confirms the builder", "keenan"),
     ("homebuilder", r"may not be a home builder", "May not be a home builder",
      "Research confirms homes built to sell", "research"),
     ("homebuilder", r"builder unverified", "Builder unverified (name-only attach)",
      "Research ties the builder to the site (research/robuck/findings.md)", "research"),
     ("homebuilder", r"builder not on record", "Builder not on record",
-     "The builder named on Keenan's sheet", "keenan"),
+     "The builder named on the county record", "keenan"),
     ("homebuilder", r"held name", "Held name (rules)",
      "Nothing: a held name stays held", "none"),
     ("project", r"lot count not on record", "Lot count not on record",
-     "A lot count on Keenan's sheet (D-050)", "keenan"),
+     "A lot count on the county record (D-050)", "keenan"),
     ("project", r"not a home-building project", "Not a home-building project",
      "Nothing: not single-family homes", "none"),
     ("project", r"not a development filing", "Not a development filing (Forsyth case type)",
@@ -75,7 +75,7 @@ PATTERNS = [
     ("project", r"\d+ lots(, under| \(buy box)", "Under 5 lots",
      "Nothing: under the 5-lot buy box", "none"),
     ("project", r"project not named", "Project not named",
-     "The project named on Keenan's sheet", "keenan"),
+     "The project named on the county record", "keenan"),
 ]
 # Ryan, 2026-12-17 ("a"): the view answers "what data could qualify it". Per group: the missing fact and where it could come
 # from. Sources: keenan (Keenan's sheet), county (a county record), elementix (deeds, loans), web (a web search).
@@ -85,7 +85,7 @@ SOURCES = {"county": "Look up the county filing", "elementix": "Elementix deed o
 DATA = {
     "No company named on the filing": ("Who bought the lots or is building them", ["elementix", "county"]),
     "Already building: lots permitted": ("Lots not yet permitted or sold (permit counts run low)", ["county", "elementix"]),
-    "Already building: lots permitted or sold (Keenan's tab)": ("Lots not yet permitted or sold (permit counts run low)", ["elementix"]),
+    "Already building: lots permitted or sold (lead upload)": ("Lots not yet permitted or sold (permit counts run low)", ["elementix"]),
     "Already building (stage on record)": ("Lots still unbuilt", ["county"]),
     "Infill: no filing in its window": ("A new filing for this builder inside its window", ["county"]),
     "Outside the call window (Call List)": ("A newer filing or status change", ["county"]),
@@ -97,7 +97,7 @@ DATA = {
     "Land only: no plan or plat": ("A plan or plat filing on the land", ["county"]),
     "No website found (web check)": ("Evidence they build homes to sell", ["web", "elementix"]),
     "Builder not confirmed (research done)": ("Evidence they build homes to sell", ["web", "elementix"]),
-    "Web says not a homebuilder; Keenan says builder": ("Which source is right", ["web"]),
+    "Web says not a homebuilder; the upload says builder": ("Which source is right", ["web"]),
     "May not be a home builder": ("Evidence they build homes to sell", ["web"]),
     "Builder unverified (name-only attach)": ("A tie between the builder and the site", ["elementix"]),
     "Builder not on record": ("The builder's name", ["county"]),
@@ -118,7 +118,7 @@ OTHER = ("Other", "Read the reasons in the group", "research")
 # the view shows only what is still missing AFTER those searches ran: who can fill it (FILL). A lead whose search has not run
 # is a check not run (Processing to-do, Job 1 score), never shown as a resolve.
 RUN_SOURCES = ("elementix", "web")
-FILL = {"county": "A county record (Keenan's sheet)", "keenan": "Keenan confirms it on his sheet"}
+FILL = {"county": "A county record", "keenan": "The lead upload confirms it"}
 
 
 def fill_of(src):

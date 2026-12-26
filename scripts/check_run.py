@@ -1592,7 +1592,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("ledger_table", "Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger", check_ledger_table),
           ("views_agree", "Ledger views: every view's totals equal the Project Ledger's (D-067)", check_views_agree),
           ("coverage", "Coverage: every lead that passes the free gates has every check run, or a named reason (D-091)", check_coverage),
-          ("sheet_snapshot", "Sheet snapshot: every row of Keenan's workbook copy is in the day's snapshot the gates read", check_sheet_snapshot),
+          ("sheet_snapshot", "Sheet snapshot: every row of the stored workbook copy is in the day's snapshot the gates read", check_sheet_snapshot),
           ("processing", "Processing: the agent worked today's check list and named why and who for every check still not run (D-104)", check_processing)]
 
 

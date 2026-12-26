@@ -453,7 +453,8 @@ def build(date, out_dir=None):
             f'<div class="dhpanel" id="dhpanel" role="dialog" aria-label="Data health" hidden></div></div></header>\n' + "\n".join(mods) +
             "\n<script>\n" + UI.KIT_JS + "\n" + HEALTH_JS.replace("__HEALTH__", _health(run)) + "\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + BAND_JS + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(out_dir or os.path.join(run, "launch"), "app.html")
-    open(out, "w", encoding="utf-8").write(page)
+    import facts as F   # Ryan, 2026-12-25 ("A"): no page names a person as the data source; stored text is reworded on the page's copy
+    open(out, "w", encoding="utf-8").write(F.plain_words(page))
     return out
 
 

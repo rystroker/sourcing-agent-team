@@ -148,30 +148,151 @@ def _plat(d, today, label):
 # Ryan, 2026-12-25 ("B."): wording a run file or research note written before that day still holds, and what the page
 # shows instead. Longer phrases first. Phrases only, never a bare name: a builder may be called Keenan.
 OLD_WORDS = (
+    # Ryan's own words and register lines shown on the page: the change is marked with brackets inside a quote
+    ("any time Keenan uploads new leads", "any time [a lead upload adds] new leads"),
+    ("Keenan will upload leads", "[a lead upload] will bring leads"),
+    ("Keenan relaying Ryan", "[relayed] Ryan"),
+    ("the new deals from Keenan", "the new deals from [the lead upload]"),
+    ("to Trevor and Keenan how", "to Trevor and [Master Leads] how"),
+    ("unti keenan gives us APN", "unti[l] [a lead upload] gives us APN"),
+    ("Disregard Keenan's grades", "Disregard [the upload's] grades"),
+    ("Use Keenan's confirmed", "Use [the upload's] confirmed"),
+    # owners and verbs
+    ("Matt, Keenan and Trevor own the load side", "Matt, Trevor and Master Leads own the load side"),
+    ("go to Keenan for the parent-builder mapping", "go to Master Leads for the parent-builder mapping"),
+    ("Keenan supplies data only", "The lead upload supplies data only"),
+    ("Keenan confirms the builder on his sheet", "The county record confirms the builder"),
+    ("Keenan confirms it on his sheet", "The county record confirms it"),
+    ("Keenan says builder", "the upload says builder"),
+    ("every metro Keenan uploads", "every metro in a lead upload"),
+    ("Every Keenan upload", "Every lead upload"),
+    ("Keenan uploads, the gates run", "a lead upload, then the gates run"),
+    ("each batch Keenan adds", "each batch a lead upload adds"),
+    ("when Keenan names the filer", "when a lead upload names the filer"),
+    ("what Keenan left unclear", "what the upload left unclear"),
+    ("until Keenan gives the APN", "until a lead upload gives the APN"),
+    ("Keenan adds the APN", "a lead upload adds the APN"),
+    ("Date the filing, Keenan", "Date the filing, Master Leads"),
+    ("Waiting on Keenan", "Waiting on Master Leads"),
+    ("waiting on Keenan", "waiting on Master Leads"),
+    ("owner Keenan", "owner Master Leads"),
+    ("Trevor and Keenan", "Trevor and Master Leads"),
+    ("names Keenan", "names the lead data keeper"),
+    ("email to Keenan, ", "Ryan's email, "),
+    ("(list sent to Keenan)", "(on the data fix list)"),
+    ("the list sent to Keenan", "the data fix list"),
+    ("ask on Keenan's list", "ask on the data fix list"),
     ("(Keenan or the county record)", "(the county record or a lead upload)"),
+    ("(Keenan, ", "(lead upload, "),
+    ("research/keenan-handoff-mortgage-check-2026-12-01.md", "the mortgage-check handoff note"),
+    # the lead data
     ("county record (Keenan's sheet)", "county record"),
+    ("county records (Keenan's sheet)", "county records"),
+    ("county records via Keenan's sheet", "county records"),
     ("Medians from Keenan's sheet", "Medians from county records"),
+    ("Builders on Keenan's sheet", "Builders on record"),
+    ("Keenan's sheet notes (reference/keenan-sheet.md)", "Lead data notes"),
+    ("Keenan's sheet, snapshot", "Lead data, snapshot"),
+    ("Keenan's sheet snapshot", "Lead data snapshot"),
+    ("Keenan's sheet as of", "Lead data as of"),
+    ("Keenan's sheet (Signal Explorer)", "Signal Explorer"),
+    ("Keenan's sheet / Signal Explorer", "Signal Explorer"),
+    ("on Keenan's sheet", "on the county record"),
+    ("Keenan's sheet", "county record"),
+    ("Keenan's Projects & land tab", "Projects & land"),
+    ("Keenan's Projects &amp; land tab", "Projects &amp; land"),
+    ("Keenan's Projects & land", "Projects & land"),
+    ("Keenan's Projects tab", "the Projects & land list"),
+    ("Keenan's consolidated projects tab", "the consolidated projects list"),
+    ("Keenan's consolidated projects list", "the consolidated projects list"),
+    ("Keenan's Builders tab", "the Builders list"),
+    # plats, grades and status
     ("returns when Keenan adds one", "returns when a lead upload carries one"),
+    ("returns when Keenan adds", "returns when a lead upload carries"),
     ("until Keenan adds lat/long", "until a lead upload carries lat/long"),
     ("confirm with Keenan", "confirm on the county record"),
     ("disagrees with Keenan", "disagrees with the upload"),
     ("agrees with Keenan", "agrees with the upload"),
+    ("disagree with Keenan", "disagree with the upload"),
+    ("agree / disagree with Keenan", "agree / disagree with the upload"),
     ("Keenan: confirmed", "upload: confirmed"),
     ("Keenan: probable", "upload: probable"),
     ("Keenan's plat: owner", "plat on record: owner"),
+    ("Keenan's plat", "the plat on record"),
     ("window not graded by Keenan", "window not graded on the upload"),
+    ("Keenan's builder_confidence 'confirmed' counts", "The upload's builder_confidence 'confirmed' counts"),
+    ("Keenan's builder_confidence", "the upload's builder_confidence"),
+    ("Keenan's own status", "the upload's own status"),
+    ("Keenan's status", "the upload's status"),
+    ("Keenan's stage", "the upload's stage"),
+    ("Keenan's grade", "the upload's grade"),
+    ("Keenan's reason", "the upload's reason"),
+    ("Keenan's confirmed", "the upload's confirmed"),
+    ("Keenan's lots", "the upload's lots"),
+    ("Keenan's row", "the lead data row"),
+    ("Keenan's call", "the upload's call"),
+    ("Keenan's filing", "the upload's filing"),
+    ("Keenan's target_fit", "the upload's target_fit"),
+    ("Keenan's link", "the upload's link"),
+    # the upload's lists
+    ("any of Keenan's tabs", "any tab of the lead upload"),
     ("lead not on Keenan's tabs any more", "lead no longer on the lead upload"),
-    ("on Keenan's tab", "on the lead upload"),
-    ("from Keenan's tab", "from the lead upload"),
+    ("Keenan's new project leads tab", "the lead upload"),
+    ("Keenan's new-leads tab", "the lead upload"),
+    ("Keenan's new leads", "new leads from the lead upload"),
+    ("Keenan's held tab", "the upload's held list"),
+    ("Keenan's lead tabs", "the lead upload"),
     ("Keenan's lead tab", "the lead upload"),
-    ("Keenan's sheet", "county record"),
+    ("Keenan's tabs", "the lead upload"),
+    ("(Keenan's tab)", "(lead upload)"),
+    ("Keenan's tab", "the lead upload"),
+    ("Keenan's project list", "the project list"),
+    ("on Keenan's list", "on the lead upload"),
+    ("(Keenan's list)", "(lead upload)"),
+    ("Keenan's source views", "the source views"),
+    ("Keenan's Definitions", "the lead data definitions"),
+    # the workbook, loads and research
+    ("Keenan's Google workbook", "The Google workbook"),
+    ("Keenan's workbook copy", "the stored workbook copy"),
+    ("Keenan's workbook", "the lead data workbook"),
+    ("Keenan's scraper", "the lead data scraper"),
+    ("Keenan's load report", "the load report"),
+    ("Keenan's load", "the lead data load"),
+    ("Keenan's 2026-", "the 2026-"),
+    ("Keenan's Jacksonville research", "Jacksonville research from the lead upload"),
+    ("Keenan's Jacksonville upload", "the Jacksonville lead upload"),
+    ("Keenan's 30 Nov sheet", "the 30 Nov lead data"),
+    ("Keenan's 36", "the 36 uploaded"),
+    ("Keenan's contact details", "Contact details"),
+    ("Keenan's mortgage-check system", "the mortgage-check system"),
+    ("Keenan's outcome capture", "the outcome capture"),
+    ("Keenan's capture", "the closed-loop capture"),
+    ("Keenan's closed-loop", "the closed-loop"),
 )
+# the same phrase as a page may hold it: plain, HTML-escaped, curly, or inside a quoted script string
+_APOSTROPHES = ("'", "&#x27;", "&#39;", "\u2019", "\\'")
 
 
 def plain_words(text):
+    """Old wording -> the words in force, phrases only (never a bare name). Safe on a plain string or a built page."""
+    low = text.lower()
+    if "keenan" not in low:
+        return text
     for old, new in OLD_WORDS:
-        text = text.replace(old, new)
+        for q in _APOSTROPHES if "'" in old else ("'",):
+            text = text.replace(old.replace("'", q), new.replace("'", q))
     return text
+
+
+def plain_tree(v):
+    """plain_words over every string value of a nested list / dict, on a copy (keys and stored files untouched)."""
+    if isinstance(v, str):
+        return plain_words(v)
+    if isinstance(v, (list, tuple)):
+        return [plain_tree(x) for x in v]
+    if isinstance(v, dict):
+        return {k: plain_tree(x) for k, x in v.items()}
+    return v
 
 
 def _review(rv, today, filed):
@@ -1084,6 +1205,11 @@ def self_test():
         eq(loan_read_from("2026-05-31"), "2026-02-28", "D-105: 3 months before, clamped to the month's last day")
         eq(loan_read_from("2026-02-10"), "2025-11-10", "D-105: across a year")
     eq(loan_read_from(""), "", "D-105: no filing date, no window")
+    # Ryan, 2026-12-25 ("A"): old wording is reworded on a page's copy, phrases only
+    eq(plain_words("on Keenan's sheet; Keenan&#x27;s tab; Keenan Homes; keenan_window"),
+       "on the county record; the lead upload; Keenan Homes; keenan_window", "plain words: phrases only, escaped too")
+    eq(plain_tree({"Keenan's sheet": ["(list sent to Keenan)", 3]}), {"Keenan's sheet": ["(on the data fix list)", 3]},
+       "plain tree: values reworded, keys kept")
     print("facts self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
