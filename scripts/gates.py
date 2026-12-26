@@ -79,7 +79,7 @@ def evaluate(lead, ctx):
         kind, txt = ctx["location"] if ctx.get("location") else ("street", "location not checked")
         out["address"] = ("pass", txt) if kind == "street" else ("pass", "coordinates only: " + txt) if kind == "coords" else \
             ("pass", "no house number: confirm the site with the builder (" + txt + ")") if kind == "nohouse" else \
-            ("held", "no location on record (no street address or lat/long; returns when Keenan adds one)")
+            ("held", "no location on record (no street address or lat/long; returns when a lead upload carries one)")
         if out["address"][0] == "held" and ctx.get("rep_site_known"):
             # Ryan, 2026-12-17 ("pass rep-confirmed projects"): the rep's Quick check confirmed the project and its stage
             # and financing is not lined up: the rep knows the site
@@ -230,9 +230,9 @@ def evaluate(lead, ctx):
     if not ctx.get("approved") and no_contact and not held:
         # the exact missing fact (Ryan, 2026-12-23: "be specific about the particular information that might be needed"):
         # the lookup ran; "runs after approval" read as a check still owed (trunk, 2026-12-24)
-        out["hubspot"] = ("n/a", {"bad_email": "needs a deliverable email: the contact lookup ran and found a phone but no good email (Keenan or the county record)",
-                                  "no_officer": "needs a contact: the contact lookup ran and found no officer on record (Keenan or the county record)"}
-                          .get(tried, f"needs a contact: the contact lookup ran and found none ({tried}) (Keenan or the county record)"))
+        out["hubspot"] = ("n/a", {"bad_email": "needs a deliverable email: the contact lookup ran and found a phone but no good email (the county record or a lead upload)",
+                                  "no_officer": "needs a contact: the contact lookup ran and found no officer on record (the county record or a lead upload)"}
+                          .get(tried, f"needs a contact: the contact lookup ran and found none ({tried}) (the county record or a lead upload)"))
     elif not ctx.get("approved"):
         out["hubspot"] = ("n/a", "runs after approval")
     elif out["project"][0] == "held":
@@ -243,8 +243,8 @@ def evaluate(lead, ctx):
         out["hubspot"] = ("n/a", "needs contact first")
     elif hm == ["not read back yet"] and ctx.get("loader_where") in ("Needs email", "Needs contact") and out["paid_lookup"][0] != "wait":
         # one engine (Ryan, 2026-12-24, "A"): the release ran and stopped the lead for a missing fact; that is the state
-        out["hubspot"] = ("n/a", "phone only: a deliverable email is needed before HubSpot can hold the contact (Keenan or the county record)"
-                          if ctx["loader_where"] == "Needs email" else "no phone or email found: a contact is needed first (Keenan or the county record)")
+        out["hubspot"] = ("n/a", "phone only: a deliverable email is needed before HubSpot can hold the contact (the county record or a lead upload)"
+                          if ctx["loader_where"] == "Needs email" else "no phone or email found: a contact is needed first (the county record or a lead upload)")
     elif hm:
         out["hubspot"] = ("flag", "Needs HubSpot: " + ", ".join(hm))
     else:
@@ -724,11 +724,11 @@ def pl_lead(r, c, today=None, plat_on=None):
     elif F.is_held(r["builder"]):
         hb = {"result": "fail", "why": "held name (not a builder, or not yet mapped)"}
     else:
-        hb = {"result": "pass", "why": "builder named on the county record (Keenan's sheet)"}
+        hb = {"result": "pass", "why": "builder named on the county record"}
     proj = project_gate(lots, r["builder"], r.get("project", ""))
     g = {"timely": timely, "homebuilder": hb, "project": proj,
          "not_financed": {"result": "unknown", "why": "loan screen not run (it runs in the call window)"},
-         "theirs": {"result": "pass", "why": "builder named on the county record (Keenan's sheet)"}}
+         "theirs": {"result": "pass", "why": "builder named on the county record"}}
     # F34 (Ryan, 2026-12-23: "go ahead and fix the timeline"): the gate writes the one timing every view reads
     timing = F.financing_need(*F.need_step(c, today, po)) if c else None
     if not timing and lb:   # passed on a lot purchase with no plat date: name it; no estimate without a filing date
@@ -807,6 +807,10 @@ def run(date, write=True):
     RUN_DATE["d"] = date
     import facts as F, leads as LD, unlock_queue as UQ, verify_rule as VR
     L = json.load(open(os.path.join(ROOT, "runs", date, "leads.json"), encoding="utf-8"))["leads"]
+    for x_ in L:   # a leads.json written before 2026-12-25 holds the old wording (facts.plain_words): reworded as read
+        for v_ in (x_.get("gates") or {}).values():
+            if isinstance(v_, dict) and v_.get("why"):
+                v_["why"] = F.plain_words(v_["why"])
     up = os.path.join(ROOT, "runs", date, "unlock-queue.csv")
     unlock_ids = {r["id"] for r in csv.DictReader(open(up, encoding="utf-8"))} if os.path.exists(up) else set()
     T = {r["id"]: r for r in json.load(open(os.path.join(ROOT, "runs", date, "lead-triage.json"), encoding="utf-8"))["rows"]}

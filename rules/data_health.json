@@ -16,11 +16,11 @@
    "stale_after": "previous ET day"
   },
   "sheet": {
-   "label": "Keenan's sheet",
+   "label": "Lead upload",
    "kind": "source",
    "quiet_days": 7,
-   "owner": "Keenan",
-   "fix": "Ask Keenan whether new filings are coming; nothing on the sheet has changed in a week.",
+   "owner": "Master Leads",
+   "fix": "Load a new lead upload; no lead data has changed in a week.",
    "affects": [
     "allocation",
     "flow"
@@ -31,8 +31,8 @@
    "label": "County filings",
    "kind": "source",
    "plat_ok_days": 30,
-   "owner": "Keenan",
-   "fix": "Ask Keenan to load the latest plat index for the counties listed.",
+   "owner": "Master Leads",
+   "fix": "Upload the latest plat index for the counties listed.",
    "affects": [
     "allocation",
     "flow"

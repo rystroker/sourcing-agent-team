@@ -118,7 +118,7 @@ function drawPicks(){const el=root.querySelector(".tg-picks");if(!el)return;cons
 const V={Approve:"Approve",Hold:"Hold",Out:"Not a fit"};
 /* Ryan, 2026-12-06: "allow the ability to group by common stage or filiing"; the loan check is the next step, started by
    the Sales Manager per group ("Do not run a loan check yet"): a request is saved for Claude, nothing runs from the page */
-const GB={window:["Filing",r=>r.window,r=>r.order],stage:["Keenan's stage",r=>r.stage||"not on record",r=>0],metro:["Market",r=>r.metro,r=>0],none:["No grouping",r=>"All leads",r=>0]};
+const GB={window:["Filing",r=>r.window,r=>r.order],stage:["Stage on the upload",r=>r.stage||"not on record",r=>0],metro:["Market",r=>r.metro,r=>0],none:["No grouping",r=>"All leads",r=>0]};
 let LIVE=[],D={},Q={},OV={},RES={},REL=null,DB=null,UID="",view="Approve",metro="",gb="none",open={},lim={},shut={sent:true};
 try{D=JSON.parse(localStorage.getItem("triage")||"{}")||{}}catch(_){D={}}
 function msg(t){const m=root.querySelector(".tg-msg");if(m)m.textContent=t}
@@ -165,11 +165,11 @@ function rows(){return R.filter(r=>inView(r,view)&&(!metro||r.metro===metro))}
    loan checked, but no phone or email from Keenan's tab or the Elementix lookup. Leaves when a contact appears. */
 /* Ryan, 2026-12-14: grade shows one word, the rest on hover; a Contact check column */
 const gw=g=>{g=String(g||"").trim();if(!g)return "—";if(/^not graded/i.test(g))return "Ungraded";const w=g.split(/[\s:;,·]+/)[0];return w.charAt(0).toUpperCase()+w.slice(1)};
-const ctOf=r=>r.placed==="Needs contact"?["None found","bad","Approved, but no phone or email from Keenan's tab or the contact lookup"]:r.placed==="Needs email"?["Phone only","warn","Phone found; no good email"]:r.phone&&r.email?["Phone + email","ok","Phone and email on Keenan's tab"]:r.phone?["Phone only","warn","Phone on Keenan's tab; no email"]:r.email?["Email only","warn","Email on Keenan's tab; no phone"]:["None","bad","No phone or email on Keenan's tab; the contact lookup runs at Release"];
+const ctOf=r=>r.placed==="Needs contact"?["None found","bad","Approved, but no phone or email from the lead upload or the contact lookup"]:r.placed==="Needs email"?["Phone only","warn","Phone found; no good email"]:r.phone&&r.email?["Phone + email","ok","Phone and email on the lead upload"]:r.phone?["Phone only","warn","Phone on the lead upload; no email"]:r.email?["Email only","warn","Email on the lead upload; no phone"]:["None","bad","No phone or email on the lead upload; the contact lookup runs at Release"];
 const HV='style="cursor:help;border-bottom:1px dotted currentColor"';
 /* Ryan, 2026-12-14: "just show checkbox for phone number and/or email - show an icon for each if passed". Booleans from
    facts.contact_state (Keenan's tab, HubSpot, the lookup ledger); never a number or an address on the page */
-function conHtml(r){const c=r.contact||{},src=(c.src||[]).map(s=>s==="Keenan"?"Keenan's tab":s).join(", ")||"none on record",
+function conHtml(r){const c=r.contact||{},src=(c.src||[]).join(", ")||"none on record",
 ic=(on,svg,lab)=>`<span class="tg-ci${on?" on":""}" role="img" aria-label="${lab}${on?" on record":" not on record"}" title="${lab}${on?" on record ("+e(src)+")":(lab==="Email"&&c.phone?": no good email":" not on record")}">${svg}${on?'<b aria-hidden="true">✓</b>':""}</span>`;
 return ic(c.phone,'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',"Phone")+
 ic(c.email,'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4.2V18h16V8.2l-8 5-8-5zM4.6 6 12 10.6 19.4 6z"/></svg>',"Email")+(c.phone&&!c.email?'<small class="tg-cil">Phone only</small>':c.email&&!c.phone?'<small class="tg-cil">Email only</small>':"")}
@@ -190,7 +190,7 @@ return h.length?ckWarn(h.map(([c,o])=>c.charAt(0).toUpperCase()+c.slice(1)+" not
 function webCk(r){if(unrun(r,"web"))return unrun(r,"web");const w=r.wg||["wait","",""],why=WSRC[w[1]]||w[1]||"";
 /* Ryan, 2026-12-21: passed without proof they build homes: a yield sign, never the clean check mark */
 if(r.bf)return ckWarn("Homebuilder not confirmed ("+r.bf.missing+"). "+r.bf.evidence.charAt(0).toUpperCase()+r.bf.evidence.slice(1)+". "+(w[0]==="hold"&&!OV[r.id]?"Release still holds it until you press Release anyway.":"Passes this check so a rep can confirm."),"Check");
-if(!String(r.builder||"").trim())return ckNo("No builder name on Keenan's sheet: nothing to look up");
+if(!String(r.builder||"").trim())return ckNo("No builder name on the lead upload: nothing to look up");
 if(w[0]==="pass")return ckOk("Passed: "+why);
 if(w[0]==="hold")return ckBad("Needs review: "+String(why).replace(/^web lookup: /,"")+(OV[r.id]?" · Released anyway by you":""));
 if(/^checked/.test(why))return ckWarn("No site of its own found. Approve only if you know them.","Check");
@@ -211,7 +211,7 @@ function conCk(r){if(unrun(r,"contact"))return unrun(r,"contact");const c=r.cont
 if(c.phone&&c.email)return `<span class="tg-cis">${ckOk("Phone and email on record")}${conHtml(r).replace(/<b aria-hidden="true">✓<\/b>/g,"")}</span>`;
 if(c.phone||c.email)return `<span class="tg-cis">${ckWarn(c.phone?"Phone only, no good email":"Email only, no phone","Check")}${conHtml(r).replace(/<b aria-hidden="true">✓<\/b>/g,"")}</span>`;
 const gc=r.gate_contact||[];if(gc[0]==="pass")return ckOk(gc[1]==="a HubSpot contact"?"Contact on file in HubSpot":gc[1]==="found by the paid lookup (Elementix)"?"Found by the paid lookup (Elementix)":gc[1]);
-if(r.placed==="Needs contact"&&r.looked!==false)return ckBad("No usable contact from Keenan's tab, HubSpot or the paid contact lookup");
+if(r.placed==="Needs contact"&&r.looked!==false)return ckBad("No usable contact from the lead upload, HubSpot or the paid contact lookup");
 if(r.placed==="Needs contact")return ckNo("No contact on file; the contact lookup has not run");
 return ckNo("Not checked yet; the contact lookup runs at Release")}
 /* UX Lead, 2026-12-14: Other's chips are short labels; the full reason is on hover */
@@ -223,7 +223,7 @@ function otherCk(r){const P=[],l=loanOf(r),w=r.wg||["wait","",""],t=(x,y,tt)=>P.
 const GN={timely:"Timely",homebuilder:"Homebuilder",project:"Project",not_financed:"Not financed",theirs:"Owns the land"},gn=s=>String(s).split(/,\s*/).map(k=>GN[k]||k).join(", ");
 if(r.gate_why&&r.suggest==="Hold")t("Held: "+gn(String(r.gate_step||"").replace(/^held: /,"")),"bad",r.gate_why);
 else if(r.gate_why&&r.suggest==="Verify")t("Waiting: "+gn(String(r.gate_why).replace(/^waiting on /,"")),"neutral",r.gate_why);
-if(/address/i.test(l)&&isPlat(r))t("No address","warn","Plat filing with no address or coordinates on record; the loan check can't run until Keenan adds them");
+if(/address/i.test(l)&&isPlat(r))t("No address","warn","Plat filing with no address or coordinates on record; the loan check can't run until a lead upload carries them");
 if(/NO DATA/i.test(l))t("No County Data","neutral","This county has no mortgage records; the loan check can't run");
 (r.checks||[]).filter(c=>!/no contact|address|lot count not on record/i.test(c)).forEach(c=>t(shortCk(c),"warn",c));
 /* Ryan, 2026-12-14 ("a"): show what a "Clear path" lead is waiting on and who clears it, not the verdict; lot count is the Lots column.
@@ -254,10 +254,10 @@ const typeHtml=r=>{const t=(r.tl||[])[1]||"";return t?`<span class="tg-ty tg-ty-
 const osHtml=r=>{const[t,tone]=osOf(r);return Kit.chip(t,tone)};
 /* Ryan, 2026-12-18: "remove the grade column" (the grade stays in the data; only the column is gone) */
 function rowHtml(r){const d=D[r.id]||"",hs=r.hubspot_url&&/^https:\/\//.test(r.hubspot_url);return `<tr class="tg-row tg-1row${d?" tg-done":""}"><td class="tg-os">${osHtml(r)}</td><td title="${e(r.builder)}${r.builder_basis?" · "+e(r.builder_basis):""}"><span class="tg-b"><span class="tg-bn">${e(r.builder)}</span>${hs?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener" title="Open in HubSpot">↗</a>`:""}</span></td><td class="tg-1" title="${e(r.project)}${r.address&&r.address!==r.project?" · "+e(r.address):""}${r.source?" · Source: "+e(r.source):""}">${e(r.project||r.address||"—")}</td>
-<td>${e(r.metro)}</td><td class="tg-tl">${tlHtml(r)}</td><td>${typeHtml(r)}</td><td class="n">${r.lots===""?`<span title="Lot count not on record" style="cursor:help">?</span>`:String(r.lots_source||"").indexOf("our")===0?`<span title="From our research, not Keenan's sheet" style="cursor:help">${e(r.lots)}</span>`:e(r.lots)}</td>
+<td>${e(r.metro)}</td><td class="tg-tl">${tlHtml(r)}</td><td>${typeHtml(r)}</td><td class="n">${r.lots===""?`<span title="Lot count not on record" style="cursor:help">?</span>`:String(r.lots_source||"").indexOf("our")===0?`<span title="From our research, not the county record" style="cursor:help">${e(r.lots)}</span>`:e(r.lots)}</td>
 <td class="tg-cc">${webCk(r)}</td><td class="tg-cc">${loanCk(r)}</td><td class="tg-cc" title="${e(unrun(r,"contact")?"":conTip(r))}">${conCk(r)}</td>
 <td>${unrun(r,"call")}${r.placed==="Needs HubSpot"?hsWait(r):r.placed==="Needs contact"||r.placed==="Needs email"?`<small class="tg-wt" title="${r.placed==="Needs email"?"Phone only: no good email":r.looked===false?"The contact lookup has not run yet":"The contact lookup ran: no usable phone or email"}">${r.placed==="Needs email"?"No email":r.looked===false?"Not looked up":"None usable"}</small>`:inView(r,"Verify")?`<small class="tg-wt">Gate open</small>`:`<div class="tg-acts">${["Approve"].map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}"${d===v&&v==="Approve"?' title="Approved: press to undo"':""}>${d===v&&v==="Approve"?"Approved ✓":V[v]}</button>`).join("")}</div>`}</td></tr>
-${false?`<tr class="tg-more"><td colspan="11"><b>Market:</b> ${e(r.metro)} / ${e(r.county)} · <b>Why now:</b> ${e(r.window)}${r.date_label?" ("+e(r.date_label)+")":""} · <b>Grade:</b> ${e(r.grade||"not graded")}${r.grade_reason?" ("+e(r.grade_reason)+")":""}${(r.checks||[]).length?` · <b>Our checks:</b> ${e(r.checks.join("; "))}`:""}${r.verify?` · <b>Verify:</b> ${e(r.verify)}${r.verify_fixes?" ("+e(r.verify_fixes)+")":""}`:""} · <b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
+${false?`<tr class="tg-more"><td colspan="11"><b>Market:</b> ${e(r.metro)} / ${e(r.county)} · <b>Why now:</b> ${e(r.window)}${r.date_label?" ("+e(r.date_label)+")":""} · <b>Grade:</b> ${e(r.grade||"not graded")}${r.grade_reason?" ("+e(r.grade_reason)+")":""}${(r.checks||[]).length?` · <b>Our checks:</b> ${e(r.checks.join("; "))}`:""}${r.verify?` · <b>Verify:</b> ${e(r.verify)}${r.verify_fixes?" ("+e(r.verify_fixes)+")":""}`:""} · <b>Address:</b> ${e(r.address||"not on record")} · <b>Stage on the upload:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on the lead upload"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
 /* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
 function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
 return `<tr class="tg-gh"><td colspan="11"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="sent" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Sent to Allocation</b><span>${S.length} lead${S.length===1?"":"s"} · approved; the Loan check column shows each one's status</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
@@ -518,6 +518,27 @@ def coverage_chip(c):
             f'<tbody>{body}</tbody></table></div></details>')
 
 
+def plain_rows(rows):
+    """Ryan, 2026-12-25 ("B."): the Radar names no person as a source or a fixer. A run file or research note written before
+    the change still holds the old words; they are reworded here, on the page's copy only (nothing stored is rewritten).
+    The contact source code "Keenan" (facts.contact_state) is shown as "the lead upload"."""
+    import facts as F
+
+    def walk(v):
+        if isinstance(v, str):
+            return F.plain_words(v)
+        if isinstance(v, list):
+            return [walk(x) for x in v]
+        if isinstance(v, dict):
+            return {k: walk(x) for k, x in v.items()}
+        return v
+    for r in rows:
+        r.update(walk(dict(r)))
+        c = r.get("contact")
+        if c and c.get("src"):
+            r["contact"] = {**c, "src": ["the lead upload" if s == "Keenan" else s for s in c["src"]]}
+
+
 def triage_section(date):
     """Ryan, 2026-12-06: Keenan's new leads are triaged on the Radar before any reaches Allocation."""
     import glob
@@ -626,6 +647,7 @@ def triage_section(date):
             '<div class="tg-picks"></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-029)
     task = (json.load(open(rt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(rt) else ""
+    plain_rows(t["rows"])
     js = TRIAGE_JS.replace("__TLW__", str(int(F.RULES["call_window"]["lead_days"]))).replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c, "task": task, "picks": company_picks(date), "auto_pool": AUTO_POOL}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
     return head, js
 
@@ -1776,7 +1798,7 @@ def filings_section(date):
     tone = {"ok": "ok", "warn": "warn", "fail": "bad"}.get(v.get("status"), "neutral")
     li = "".join(f"<li>{e(d)}</li>" for d in v.get("detail") or [])
     return (f'<section class="card" id="county-filings"><h2>County filings <span class="k-chip" data-tone="{tone}">{e(v.get("headline"))}</span></h2>'
-            f'<p class="note">Affects {e(v.get("affects_text"))} · data from Keenan · owner: {e(v.get("owner"))}. Behind the scenes, so it is here, not in the reps\' data health meter.</p>'
+            f'<p class="note">Affects {e(v.get("affects_text"))} · data from the lead upload · owner: {e(v.get("owner"))}. Behind the scenes, so it is here, not in the reps\' data health meter.</p>'
             f'<ul>{li}</ul>' + (f'<p class="note"><b>Fix:</b> {e(v.get("fix"))}</p>' if v.get("fix") else "") + '</section>')
 
 

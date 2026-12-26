@@ -352,7 +352,7 @@ def main():
             wg = ("pass", "builder not confirmed: passed with a flag for the rep", "")
         line["web"] = wg[0]
         if not (t and lead):
-            line.update(where="Radar", why="lead not on Keenan's tabs any more: not loaded")
+            line.update(where="Radar", why="lead no longer on the lead upload: not loaded")
         elif wg[0] == "hold":
             # Ryan, 2026-12-14: "the web presence check should happen before the loan check": held here, no loan check, no
             # paid contact; Ryan releases it on the Radar after review (triage doc override "web")
@@ -363,7 +363,7 @@ def main():
             # Ryan, 2026-12-07: "when a loan check is requested, skip the check due to the fact there is no address, until
             # Keenan implements a way to match them" -- it goes to Allocation as NO ADDRESS, no Elementix check
             result = "NO ADDRESS"
-            line.update(loan="NO ADDRESS", why="no address or coordinates: loan check skipped until Keenan adds lat/long")
+            line.update(loan="NO ADDRESS", why="no address or coordinates: loan check skipped until a lead upload carries lat/long")
         elif not result:
             line.update(where="Radar", why="loan check queued")
         elif result in ("LOAN IN PLACE", "DROP"):
@@ -396,7 +396,7 @@ def main():
                                                      f"(flagged or none); needs a good email before HubSpot can hold the contact")
             else:
                 # Ryan, 2026-12-08: "if there is no contact identified, it should go back to the Signal Radar holding tank"
-                line.update(where="Needs contact", why=f"approved, loan check {result}; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup")
+                line.update(where="Needs contact", why=f"approved, loan check {result}; no phone or email on the lead upload, in HubSpot or from the Elementix lookup")
         else:
             m = re.search(r"(-?\d+\.\d+),\s*(-?\d+\.\d+)", t.get("address") or "")
             metro = max(metro_of.get(t["county"], {t["metro"]: 1}).items(), key=lambda kv: kv[1])[0]

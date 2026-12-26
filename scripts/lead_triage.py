@@ -122,7 +122,7 @@ def window(l):
         return WINDOW[w]
     s = (l.get("stage") or "").lower()   # the 23 rows from Keenan's first version carry no call_window
     if "plat recorded" in s:
-        return ("Finished lots", 1, "Plat recorded (window not graded by Keenan)")
+        return ("Finished lots", 1, "Plat recorded (window not graded on the upload)")
     if "plat" in s and ("review" in s or "agenda" in s):
         return WINDOW["plat in review: construction loan coming"]
     if "approved" in s or "implied" in s:
@@ -317,7 +317,7 @@ def main():
         x = loans.get(r["id"], {})
         r["loan"] = x.get("result", "") or "Not run"
         r["loan_note"] = "; ".join(v for v in (x.get("lender", ""), x.get("checked_on", "") and "checked " + x["checked_on"]) if v)
-        r["loan_detail"] = x.get("note", "")   # the four checks, shown under "More"
+        r["loan_detail"] = F.plain_words(x.get("note", ""))   # the four checks, shown under "More"
     # where each approved lead is (scripts/load_approved.py; Ryan, 2026-12-07: approved leads that clear the loan check go to
     # Allocation, the rest stay on the Radar)
     placed = {}
@@ -342,7 +342,7 @@ def main():
         # Ryan, 2026-12-16 (Risewell 82 lots, Gracepoint 54 showed "?" and were held "no lots on record"): a lot count our
         # research read from the plat or agenda (facts lots_found, with its source) fills a blank on Keenan's row, so the
         # Radar, the release's buy box and the gates read one number
-        r["lots_source"] = "Keenan's sheet" if r["lots"] != "" else ""
+        r["lots_source"] = "county record" if r["lots"] != "" else ""
         if r["lots"] == "":
             n = VR.lots_of({}, FS.get(r["id"]) or {})
             if n:
@@ -405,7 +405,7 @@ def main():
     out = sorted(seen.values(), key=lambda r: ({"Approve": 0, "Verify": 1, "Hold": 2}[r["suggest"]], r["order"], r["date"] and -int(r["date"].replace("-", "")) or 0))
     rd = os.path.join(ROOT, "runs", a.date)
     os.makedirs(rd, exist_ok=True)
-    meta = {"snap": a.snap, "date": a.date, "source": f"Keenan's sheet, lead tabs, snapshot data/sheet-{a.snap}",
+    meta = {"snap": a.snap, "date": a.date, "source": f"Lead upload, snapshot data/sheet-{a.snap}",
             "counts": {k: sum(1 for r in out if r["suggest"] == k) for k in ("Approve", "Verify", "Hold")}, "rows": out}
     json.dump(meta, open(os.path.join(rd, "lead-triage.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     cols = [k for k in out[0] if k != "checks"] + ["checks"]

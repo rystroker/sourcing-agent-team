@@ -189,3 +189,7 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 - Backtest (evals/homebuilder/backtest.md): known builders 11 of 111 pass (10%; bar 90%+), known non-builders 2 of 21 pass (10%; bar under 5%). With an Elementix company rollup 8 of 12 pass; without one almost none: the gap is tying LLCs to their builder (Keenan's parent-builder mapping). Ryan: "A" (keep today's gate, hand the numbers to Keenan).
 - Change: intake.builder_evidence.flagged_pass. A lead stopped at the homebuilder gate for lack of proof passes, flagged, when records show 1+ signal or research reads it as a homebuilder or developer. Ryan: "A - but I also need a short term solution that passes through more leads but with a flag to the reps what's missing", then scope "A".
 - Score before/after on 2026-12-21 data: see the branch message to the trunk (leads moved, where each stops next).
+
+## 2026-12-25 — Signal Radar wording names no person (Ryan: "B.")
+- Ryan asked "Why does the signal radar reference Keenan's tab or file?" and chose "B.": remove the name everywhere on the Radar, including as the person who fixes a gap. Leads come from the Master Leads table (lead uploads and county records).
+- Changed: Radar labels, gate and triage reason text, and the data health panel (rules/data_health.json: label "Lead upload", owner "Master Leads"). Old run files are not rewritten; the page rewords them (facts.plain_words). No rule, gate, column or layout change; no ranking effect.
