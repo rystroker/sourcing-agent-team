@@ -593,6 +593,10 @@
   {
    "id": "D-120",
    "line": "The main trunk never fires a scheduled task by hand (each fire shows Ryan an approval card). A refresh needed outside the schedule runs inside the trunk thread: a subagent follows .claude/skills/daily/data-refresh.md from the trunk's container, takes the run-queue lock, publishes and pushes. The scheduled runs stay as they are. If a step inside that run meets its own approval prompt, the run stops and the trunk tells Ryan which step. (D-120)"
+  },
+  {
+   "id": "D-121",
+   "line": "No text the Signal Radar shows names Keenan: not as a file, tab or sheet, and not as the person who fixes a gap. A contact or builder name that came with a lead is 'on the lead upload'; a filing fact, lot count or builder name is from the 'county record'; a missing fact 'returns when a lead upload carries one'. The same reason text on the Signal Explorer, Lead gates and Allocation pages changes with it. Identifiers, file names, runbooks and old run files keep their wording. (D-121)"
   }
  ]
 }
