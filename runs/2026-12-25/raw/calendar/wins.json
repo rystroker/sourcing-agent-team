@@ -1,7 +1,6 @@
 {
- "pulled_at": "2026-12-25",
+ "pulled_at": "2026-12-26T00:39:09Z",
  "window_start": "2026-12-11",
- "source": "HubSpot query_crm_data, calendar win queries (reference/scoreboard-queries.md, Calendar)",
  "engaged": [
   {
    "id": "20360324871",

@@ -68,7 +68,7 @@
   "X7": "SELECT name, hubspot_owner_id, lifecyclestage, sourcing_pipeline_outreach_attempted_date, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id = '81820750' AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL) ;; SELECT name, hubspot_owner_id, lifecyclestage, sourcing_pipeline_outreach_attempted_date, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id = '404745642' AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL)"
  },
  "run_date": "2026-12-25",
- "generated_at": "2026-12-25T17:59:11-05:00",
+ "generated_at": "2026-12-25T19:41:42-05:00",
  "previous_run": "2026-12-24",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -421,7 +421,9 @@
   },
   "call_exit_rule": "logged calls connect below 1 in 20 (spoken = Connected or Verified Contact); flag needs at least 20 logged calls",
   "pulls_missing": [],
-  "pulls_incomplete": [],
+  "pulls_incomplete": [
+   "meetings"
+  ],
   "first_assigned": "2026-11-30",
   "loop_terms": "6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls"
  },

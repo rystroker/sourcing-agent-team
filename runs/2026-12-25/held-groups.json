@@ -991,7 +991,7 @@
        "stage": "",
        "rep": "",
        "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: SHORES UNIT 7 LLC (developer); latest lot buy 2026-07-31; address found · Web (2026-12-23): site https://www.ashleyhomesjax.com/; builds homes (BPP)",
        "owed": []
       },
@@ -1005,7 +1005,7 @@
        "stage": "",
        "rep": "",
        "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: DOSTIE HOMES LLC (builder); latest lot buy 2026-10-21; address found · Web (2026-12-23): site https://dostiehomes.com/; builds homes (BPP)",
        "owed": []
       },
@@ -1019,7 +1019,7 @@
        "stage": "",
        "rep": "",
        "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: JAX CONSTRUCTION HOLDINGS LLC (builder); latest lot buy 2026-10-20; address found · Web (2026-12-23): site https://icihomes.com/a/1/jacksonville; builds homes (BPP)",
        "owed": []
       },
@@ -1033,7 +1033,7 @@
        "stage": "",
        "rep": "",
        "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: PROVIDENCE CONSTRUCTION CO (builder); latest lot buy 2026-10-20; address found · Web (2026-12-23): site https://www.providencehomesinc.com/; builds homes (BPP)",
        "owed": []
       },
@@ -1047,7 +1047,7 @@
        "stage": "",
        "rep": "",
        "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: RIVERSIDE HOMES OF NORTH FLORIDA INC (builder); latest lot buy 2026-10-21; address found · Web (2026-12-23): site https://myriversidehome.com/; builds homes (BPP)",
        "owed": []
       },
@@ -1061,7 +1061,7 @@
        "stage": "",
        "rep": "",
        "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (No Woodridge deed on the entity since 2023; address search found nothing tied) · Web (2026-12-23): site not confirmed; builder not confirmed (BPP)",
        "owed": []
       },
@@ -1075,7 +1075,7 @@
        "stage": "Lead (filing)",
        "rep": "",
        "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Project-name address search returned only same-street-name matches; not tied to this proje)",
        "owed": []
       },
@@ -1089,7 +1089,7 @@
        "stage": "Plat recorded (window not graded by Keenan)",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only))",
        "owed": []
       },
@@ -1103,7 +1103,7 @@
        "stage": "Plan approved: AD&C loan now",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only))",
        "owed": []
       },
@@ -1117,7 +1117,7 @@
        "stage": "Plan approved: AD&C loan now",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only))",
        "owed": []
       },
@@ -1131,7 +1131,7 @@
        "stage": "Plan filed: land development loan coming",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (No matching entity or site found for name-only record) · Web (2026-12-14): site https://missionproperties.squarespace.com; not a homebuilder (haiku)",
        "owed": []
       },
@@ -1145,7 +1145,7 @@
        "stage": "Plan approved: AD&C loan now",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only)) · Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)",
        "owed": []
       },
@@ -1159,7 +1159,7 @@
        "stage": "Project (plan filed)",
        "rep": "Touched",
        "origin": "every project (fix 1)",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (406 Crestdale Rd, Matthews not in records (403, 404, 407 are). No lat/long found; Nest ent)",
        "owed": []
       },
@@ -1173,7 +1173,7 @@
        "stage": "Plat recorded (window not graded by Keenan)",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only))",
        "owed": []
       },
@@ -1187,7 +1187,7 @@
        "stage": "Plat in review: construction loan next",
        "rep": "Touched",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only))",
        "owed": []
       },
@@ -1201,7 +1201,7 @@
        "stage": "Project (plan filed)",
        "rep": "Touched",
        "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (No matching entity or site found for name-only record)",
        "owed": []
       },
@@ -1215,7 +1215,7 @@
        "stage": "Project (plan filed)",
        "rep": "Touched",
        "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (No matching entity or site found for name-only record)",
        "owed": []
       },
@@ -1229,7 +1229,7 @@
        "stage": "Plan filed: land development loan coming",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (No matching entity or site found for name-only record) · Web (2026-12-14): site https://www.terwilligerpappas.com; not a homebuilder (sonnet)",
        "owed": []
       },
@@ -1243,7 +1243,7 @@
        "stage": "Lead (filing)",
        "rep": "",
        "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "",
        "owed": []
       },
@@ -1257,7 +1257,7 @@
        "stage": "Lead (filing)",
        "rep": "",
        "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched in Elementix; site owner/address not confirmed (deeds not pulled, b)",
        "owed": []
       },
@@ -1271,7 +1271,7 @@
        "stage": "Plan approved: AD&C loan now",
        "rep": "Touched",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only)) · Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)",
        "owed": []
       },
@@ -1285,7 +1285,7 @@
        "stage": "Plat in review: construction loan next",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only)) · Web (2026-12-14): no site found; builder not confirmed (sonnet)",
        "owed": []
       },
@@ -1299,7 +1299,7 @@
        "stage": "Plan approved: AD&C loan now",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only)) · Web (2026-12-14): site not confirmed; not a homebuilder (sonnet)",
        "owed": []
       },
@@ -1313,7 +1313,7 @@
        "stage": "Plat in review: construction loan next",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (No matching entity or site found for name-only record) · Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)",
        "owed": []
       },
@@ -1327,7 +1327,7 @@
        "stage": "Plat in review: construction loan next",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only)) · Web (2026-12-14): site not confirmed; not a homebuilder (sonnet)",
        "owed": []
       },
@@ -1341,7 +1341,7 @@
        "stage": "Builder land (not subdivided)",
        "rep": "Touched",
        "origin": "projects & land",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (No matching entity or site found for name-only record)",
        "owed": []
       },
@@ -1355,7 +1355,7 @@
        "stage": "Plan approved: AD&C loan now",
        "rep": "Rep owns it in HubSpot",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (Builder entity matched; site not locatable (no address/lat-lon, name only))",
        "owed": []
       },
@@ -1369,7 +1369,7 @@
        "stage": "plan filed",
        "rep": "Touched",
        "origin": "ranked",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: 435 CLARK ROAD HOLDINGS LLC (other); address found · Web (2026-12-23): site not confirmed; builder not confirmed (BPP)",
        "owed": []
       },
@@ -1383,7 +1383,7 @@
        "stage": "Plan approved: AD&C loan now",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (No matching entity or site found for name-only record) · Web (2026-12-14): site not confirmed; builder not confirmed (sonnet)",
        "owed": []
       },
@@ -1397,7 +1397,7 @@
        "stage": "Plan filed: land development loan coming",
        "rep": "",
        "origin": "lead",
-       "why": "no location on record (no street address or lat/long; returns when Keenan adds one)",
+       "why": "no location on record (no street address or lat/long; returns when a lead upload carries one)",
        "research": "Elementix: not found (No matching entity or site found for name-only record) · Web (2026-12-23): site not confirmed; builder not confirmed",
        "owed": []
       }
@@ -9610,7 +9610,7 @@
        "stage": "Plan approved: AD&C loan now",
        "rep": "",
        "origin": "lead",
-       "why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+       "why": "not: web lookup says not a homebuilder · disagrees with the upload",
        "research": "Web (2026-12-14): site https://www.cooleyconstructionllc.com; not a homebuilder (sonnet)",
        "owed": []
       },
@@ -9624,7 +9624,7 @@
        "stage": "Plat recorded, in the window: construction loan now",
        "rep": "",
        "origin": "lead",
-       "why": "not: web lookup says not a homebuilder · disagrees with Keenan",
+       "why": "not: web lookup says not a homebuilder · disagrees with the upload",
        "research": "Web (2026-12-14): site https://www.epicnc.com; not a homebuilder (sonnet)",
        "owed": []
       }

@@ -1,17 +1,17 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-25T23:00:17Z",
+ "built_at": "2026-12-26T00:43:02Z",
  "built_on_et": "2026-12-25",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-25T22:58:22Z",
+   "at": "2026-12-26T00:38:47Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 5:58 PM ET",
+   "headline": "Last refresh 7:38 PM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 5:58 PM ET",
-    "Scoreboard: pulled 5:59 PM ET",
-    "My Projects: pulled 5:58 PM ET",
+    "Allocation and Call Sheets: pulled 7:38 PM ET",
+    "Scoreboard: pulled 7:41 PM ET",
+    "My Projects: pulled 7:38 PM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -35,12 +35,12 @@
    "detail": [
     "Pulled today (2026-12-25).",
     "Since the last pull (2026-12-24): 2 new projects, 0 projects newly dated, 0 new leads.",
-    "Keenan last edited the sheet Dec 18, 2:14 PM ET."
+    "Lead data last edited Dec 18, 2:14 PM ET."
    ],
    "last_edit": "2026-12-18T19:14:19Z",
-   "label": "Keenan's sheet",
+   "label": "Lead upload",
    "kind": "source",
-   "owner": "Keenan",
+   "owner": "Master Leads",
    "affects": [
     "allocation",
     "flow"
@@ -56,7 +56,7 @@
     "Newest plat in review: Nov 13, 2026",
     "Newest plan filed: Nov 11, 2026",
     "Newest lead added: not on record",
-    "No new plat on Keenan's sheet in over 60 days: Brazoria (Houston) (none since 1982), York (Charlotte) (last Aug 2024), Rowan (Charlotte) (last Feb 2025), Gaston (Charlotte) (last May 2025), Galveston (Houston) (last Nov 2025), Iredell (Charlotte) (last Dec 2025), Montgomery (Houston) (last Feb 2026), Johnston (Raleigh) (last Mar 2026) and more."
+    "No new plat on record in over 60 days: Brazoria (Houston) (none since 1982), York (Charlotte) (last Aug 2024), Rowan (Charlotte) (last Feb 2025), Gaston (Charlotte) (last May 2025), Galveston (Houston) (last Nov 2025), Iredell (Charlotte) (last Dec 2025), Montgomery (Houston) (last Feb 2026), Johnston (Raleigh) (last Mar 2026) and more."
    ],
    "newest": {
     "plat": "2026-11-12",
@@ -85,13 +85,13 @@
    ],
    "label": "County filings",
    "kind": "source",
-   "owner": "Keenan",
+   "owner": "Master Leads",
    "affects": [
     "allocation",
     "flow"
    ],
    "affects_text": "which builders can reach the call window (Allocation, Flow)",
-   "fix": "Ask Keenan to load the latest plat index for the counties listed."
+   "fix": "Upload the latest plat index for the counties listed."
   },
   "elementix": {
    "status": "ok",

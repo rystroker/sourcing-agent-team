@@ -215,7 +215,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -274,7 +274,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with Keenan"
+"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -452,7 +452,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · disagrees with Keenan"
+"why": "Verify facts: homebuilder · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -511,7 +511,7 @@
 },
 "homebuilder": {
 "result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "not: web lookup says not a homebuilder · disagrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -583,7 +583,7 @@
 },
 "theirs": {
 "result": "pass",
-"why": "Keenan's plat: owner matches the builder"
+"why": "plat on record: owner matches the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -1159,7 +1159,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: independent builder, 4 homes on record · agrees with Keenan"
+"why": "web: web lookup; Builders tab: independent builder, 4 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -1277,7 +1277,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -1336,7 +1336,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -1453,7 +1453,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · agrees with Keenan"
+"why": "Verify facts: homebuilder · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -1512,7 +1512,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -1569,7 +1569,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: contact email; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -1626,7 +1626,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: contact email; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -1683,7 +1683,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -1736,7 +1736,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-11-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-06: in the window, 101 days to typical first permit"
+"why": "plat in review 2026-11-12 (review date equals the filing date: confirm on the county record), recording est. 2026-12-06: in the window, 101 days to typical first permit"
 },
 "homebuilder": {
 "result": "unknown",
@@ -1795,11 +1795,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-11-05 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-29: in the window, 94 days to typical first permit"
+"why": "plat in review 2026-11-05 (review date equals the filing date: confirm on the county record), recording est. 2026-11-29: in the window, 94 days to typical first permit"
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -1855,11 +1855,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-11-03 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-27: in the window, 92 days to typical first permit"
+"why": "plat in review 2026-11-03 (review date equals the filing date: confirm on the county record), recording est. 2026-11-27: in the window, 92 days to typical first permit"
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -1912,11 +1912,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-10-22 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-15: in the window, 80 days to typical first permit"
+"why": "plat in review 2026-10-22 (review date equals the filing date: confirm on the county record), recording est. 2026-11-15: in the window, 80 days to typical first permit"
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · disagrees with Keenan"
+"why": "Verify facts: homebuilder · disagrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -1973,7 +1973,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-10-15 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-08: in the window, 73 days to typical first permit"
+"why": "plat in review 2026-10-15 (review date equals the filing date: confirm on the county record), recording est. 2026-11-08: in the window, 73 days to typical first permit"
 },
 "homebuilder": {
 "result": "unknown",
@@ -2032,11 +2032,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-10-08 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-01: in the window, 66 days to typical first permit"
+"why": "plat in review 2026-10-08 (review date equals the filing date: confirm on the county record), recording est. 2026-11-01: in the window, 66 days to typical first permit"
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -2092,7 +2092,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-09-30 (review date equals the filing date: confirm with Keenan), recording est. 2026-10-24: in the window, 58 days to typical first permit"
+"why": "plat in review 2026-09-30 (review date equals the filing date: confirm on the county record), recording est. 2026-10-24: in the window, 58 days to typical first permit"
 },
 "homebuilder": {
 "result": "unknown",
@@ -2152,11 +2152,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-09-17 (review date equals the filing date: confirm with Keenan), recording est. 2026-10-11: in the window, 45 days to typical first permit"
+"why": "plat in review 2026-09-17 (review date equals the filing date: confirm on the county record), recording est. 2026-10-11: in the window, 45 days to typical first permit"
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -2211,7 +2211,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-09-15 (review date equals the filing date: confirm with Keenan), recording est. 2026-10-09: in the window, 43 days to typical first permit"
+"why": "plat in review 2026-09-15 (review date equals the filing date: confirm on the county record), recording est. 2026-10-09: in the window, 43 days to typical first permit"
 },
 "homebuilder": {
 "result": "unknown",
@@ -2270,7 +2270,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-09-15 (review date equals the filing date: confirm with Keenan), recording est. 2026-10-09: in the window, 43 days to typical first permit"
+"why": "plat in review 2026-09-15 (review date equals the filing date: confirm on the county record), recording est. 2026-10-09: in the window, 43 days to typical first permit"
 },
 "homebuilder": {
 "result": "unknown",
@@ -2329,11 +2329,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-09-03 (review date equals the filing date: confirm with Keenan), recording est. 2026-09-27: in the window, 31 days to typical first permit"
+"why": "plat in review 2026-09-03 (review date equals the filing date: confirm on the county record), recording est. 2026-09-27: in the window, 31 days to typical first permit"
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · disagrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -2388,7 +2388,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-08-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-09-05: in the window, 9 days to typical first permit"
+"why": "plat in review 2026-08-12 (review date equals the filing date: confirm on the county record), recording est. 2026-09-05: in the window, 9 days to typical first permit"
 },
 "homebuilder": {
 "result": "unknown",
@@ -2448,11 +2448,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-08-06 (review date equals the filing date: confirm with Keenan), recording est. 2026-08-30: in the window, 3 days to typical first permit"
+"why": "plat in review 2026-08-06 (review date equals the filing date: confirm on the county record), recording est. 2026-08-30: in the window, 3 days to typical first permit"
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: contact email · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: contact email · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -2507,7 +2507,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-08-06 (review date equals the filing date: confirm with Keenan), recording est. 2026-08-30: in the window, 3 days to typical first permit"
+"why": "plat in review 2026-08-06 (review date equals the filing date: confirm on the county record), recording est. 2026-08-30: in the window, 3 days to typical first permit"
 },
 "homebuilder": {
 "result": "unknown",
@@ -2564,11 +2564,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-08-06 (review date equals the filing date: confirm with Keenan), recording est. 2026-08-30: in the window, 3 days to typical first permit"
+"why": "plat in review 2026-08-06 (review date equals the filing date: confirm on the county record), recording est. 2026-08-30: in the window, 3 days to typical first permit"
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -2621,7 +2621,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-07-24 (review date equals the filing date: confirm with Keenan), recording est. 2026-08-17: 10 days past typical first permit, no permit on record"
+"why": "plat in review 2026-07-24 (review date equals the filing date: confirm on the county record), recording est. 2026-08-17: 10 days past typical first permit, no permit on record"
 },
 "homebuilder": {
 "result": "unknown",
@@ -2680,11 +2680,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-07-23 (review date equals the filing date: confirm with Keenan), recording est. 2026-08-16: 11 days past typical first permit, no permit on record"
+"why": "plat in review 2026-07-23 (review date equals the filing date: confirm on the county record), recording est. 2026-08-16: 11 days past typical first permit, no permit on record"
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -2739,11 +2739,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-06-25 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-19: 39 days past typical first permit, no permit on record"
+"why": "plat in review 2026-06-25 (review date equals the filing date: confirm on the county record), recording est. 2026-07-19: 39 days past typical first permit, no permit on record"
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · disagrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup · disagrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -2800,11 +2800,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-06-25 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-19: 39 days past typical first permit, no permit on record"
+"why": "plat in review 2026-06-25 (review date equals the filing date: confirm on the county record), recording est. 2026-07-19: 39 days past typical first permit, no permit on record"
 },
 "homebuilder": {
 "result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "not: web lookup says not a homebuilder · disagrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -2860,7 +2860,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-06-11 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-05: 53 days past typical first permit, no permit on record"
+"why": "plat in review 2026-06-11 (review date equals the filing date: confirm on the county record), recording est. 2026-07-05: 53 days past typical first permit, no permit on record"
 },
 "homebuilder": {
 "result": "unknown",
@@ -2923,7 +2923,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -2982,7 +2982,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -3100,7 +3100,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -3219,7 +3219,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -3396,7 +3396,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -3455,7 +3455,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · agrees with Keenan"
+"why": "Verify facts: homebuilder · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -3748,7 +3748,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -4044,7 +4044,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; web lookup: builds homes · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; web lookup: builds homes · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -4162,7 +4162,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -4222,7 +4222,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -4281,7 +4281,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -4341,7 +4341,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -4401,7 +4401,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Builders tab: local builder, 2 homes on record · agrees with Keenan"
+"why": "web: hubspot domain; Builders tab: local builder, 2 homes on record · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -4517,7 +4517,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -4637,7 +4637,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -4697,7 +4697,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -4756,7 +4756,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Builders tab: national builder, 78 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; Builders tab: national builder, 78 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -4815,7 +4815,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -4874,7 +4874,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: independent builder, 64 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; Builders tab: independent builder, 64 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -4934,7 +4934,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -4993,7 +4993,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -5053,7 +5053,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -5113,7 +5113,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -5173,7 +5173,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · agrees with Keenan"
+"why": "Verify facts: homebuilder · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -5232,7 +5232,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with Keenan"
+"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -5289,7 +5289,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -5346,7 +5346,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -5462,7 +5462,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · disagrees with Keenan"
+"why": "Verify facts: homebuilder · disagrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -5523,7 +5523,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -5582,7 +5582,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -5639,7 +5639,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -5698,7 +5698,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -5757,7 +5757,7 @@
 },
 "homebuilder": {
 "result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "not: web lookup says not a homebuilder · disagrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -5876,7 +5876,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -5993,7 +5993,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -6053,7 +6053,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -6231,7 +6231,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -6468,7 +6468,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: contact email; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -6525,7 +6525,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -6698,7 +6698,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -6757,7 +6757,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -7123,7 +7123,7 @@
 },
 "theirs": {
 "result": "pass",
-"why": "Keenan's plat: owner matches the builder"
+"why": "plat on record: owner matches the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -7407,7 +7407,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -7467,7 +7467,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -7526,7 +7526,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: local builder, 10 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; Builders tab: local builder, 10 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -7705,7 +7705,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: local builder, 10 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; Builders tab: local builder, 10 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -7766,7 +7766,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · disagrees with Keenan"
+"why": "Verify facts: homebuilder · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -7825,7 +7825,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Builders tab: regional builder, 88 homes on record · agrees with Keenan"
+"why": "web: hubspot domain; Builders tab: regional builder, 88 homes on record · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -7882,7 +7882,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with Keenan"
+"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -7941,7 +7941,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -8060,7 +8060,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -8415,7 +8415,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -8707,7 +8707,7 @@
 },
 "homebuilder": {
 "result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "not: web lookup says not a homebuilder · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -9061,7 +9061,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · agrees with Keenan"
+"why": "Verify facts: homebuilder · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -9121,7 +9121,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Builders tab: regional builder, 134 homes on record · agrees with Keenan"
+"why": "web: hubspot domain; Builders tab: regional builder, 134 homes on record · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -9240,7 +9240,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · agrees with Keenan"
+"why": "Verify facts: homebuilder · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -9536,7 +9536,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -9655,7 +9655,7 @@
 },
 "homebuilder": {
 "result": "fail",
-"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -9726,7 +9726,7 @@
 },
 "theirs": {
 "result": "pass",
-"why": "Keenan's plat: owner matches the builder"
+"why": "plat on record: owner matches the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -9950,7 +9950,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -10069,7 +10069,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
+"why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -10130,7 +10130,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · agrees with Keenan"
+"why": "Verify facts: homebuilder · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -10189,7 +10189,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -10307,7 +10307,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -10367,7 +10367,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -10426,7 +10426,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Builders tab: local builder, 83 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; Builders tab: local builder, 83 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -10783,7 +10783,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -10838,7 +10838,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-11-13 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-07: in the window, 102 days to typical first permit"
+"why": "plat in review 2026-11-13 (review date equals the filing date: confirm on the county record), recording est. 2026-12-07: in the window, 102 days to typical first permit"
 },
 "homebuilder": {
 "result": "fail",
@@ -10898,7 +10898,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-11-05 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-29: in the window, 94 days to typical first permit"
+"why": "plat in review 2026-11-05 (review date equals the filing date: confirm on the county record), recording est. 2026-11-29: in the window, 94 days to typical first permit"
 },
 "homebuilder": {
 "result": "unknown",
@@ -10959,11 +10959,11 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-09-24 (review date equals the filing date: confirm with Keenan), recording est. 2026-10-18: in the window, 52 days to typical first permit"
+"why": "plat in review 2026-09-24 (review date equals the filing date: confirm on the county record), recording est. 2026-10-18: in the window, 52 days to typical first permit"
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -11019,7 +11019,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-09-14 (review date equals the filing date: confirm with Keenan), recording est. 2026-10-08: in the window, 42 days to typical first permit"
+"why": "plat in review 2026-09-14 (review date equals the filing date: confirm on the county record), recording est. 2026-10-08: in the window, 42 days to typical first permit"
 },
 "homebuilder": {
 "result": "fail",
@@ -11079,7 +11079,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-07-28 (review date equals the filing date: confirm with Keenan), recording est. 2026-08-21: 6 days past typical first permit, no permit on record"
+"why": "plat in review 2026-07-28 (review date equals the filing date: confirm on the county record), recording est. 2026-08-21: 6 days past typical first permit, no permit on record"
 },
 "homebuilder": {
 "result": "fail",
@@ -11139,7 +11139,7 @@
 "gates": {
 "timely": {
 "result": "pass",
-"why": "plat in review 2026-06-15 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-09: 49 days past typical first permit, no permit on record"
+"why": "plat in review 2026-06-15 (review date equals the filing date: confirm on the county record), recording est. 2026-07-09: 49 days past typical first permit, no permit on record"
 },
 "homebuilder": {
 "result": "fail",
@@ -11263,7 +11263,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -11443,7 +11443,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Builders tab: regional builder, 23 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; Builders tab: regional builder, 23 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -11503,7 +11503,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; web lookup: builds homes · disagrees with Keenan"
+"why": "web: hubspot domain; web lookup: builds homes · disagrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -11562,7 +11562,7 @@
 },
 "homebuilder": {
 "result": "fail",
-"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
+"why": "not: web lookup says not a homebuilder · disagrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -11623,7 +11623,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · disagrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup · disagrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -11807,7 +11807,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Builders tab: regional builder, 12 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "Builders tab: regional builder, 12 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -11868,7 +11868,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: regional builder, 1549 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; Builders tab: regional builder, 1549 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -12348,7 +12348,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -12467,7 +12467,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -12528,7 +12528,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; web lookup: builds homes · agrees with Keenan"
+"why": "web: hubspot domain; web lookup: builds homes · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -12589,7 +12589,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -12710,7 +12710,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -13015,7 +13015,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: local builder, 7 homes on record · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: local builder, 7 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -13136,7 +13136,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -13676,7 +13676,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -13797,7 +13797,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; web lookup: builds homes · agrees with Keenan"
+"why": "web: hubspot domain; web lookup: builds homes · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -13918,7 +13918,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
+"why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -14040,7 +14040,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -14764,7 +14764,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; web lookup: builds homes · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; web lookup: builds homes · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -14824,7 +14824,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; web lookup: builds homes; Builders tab: regional builder, 60 homes on record · agrees with Keenan"
+"why": "web: hubspot domain; web lookup: builds homes; Builders tab: regional builder, 60 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -14944,7 +14944,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
+"why": "web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -15004,7 +15004,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; web lookup: builds homes; Builders tab: regional builder, 116 homes on record · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; web lookup: builds homes; Builders tab: regional builder, 116 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -15064,7 +15064,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; web lookup: builds homes · agrees with Keenan"
+"why": "web: hubspot domain; web lookup: builds homes · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -15306,7 +15306,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 320 homes on record · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 320 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -15609,7 +15609,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with Keenan"
+"why": "web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -15731,7 +15731,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Builders tab: local builder, 42 homes on record · agrees with Keenan"
+"why": "web: hubspot domain; Builders tab: local builder, 42 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -15852,7 +15852,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -15912,7 +15912,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -16213,7 +16213,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -16334,7 +16334,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · agrees with Keenan"
+"why": "Verify facts: homebuilder · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -16454,7 +16454,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Builders tab: independent builder, 1 homes on record · agrees with Keenan"
+"why": "Verify facts: homebuilder; Builders tab: independent builder, 1 homes on record · agrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -16636,7 +16636,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -17177,7 +17177,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · disagrees with Keenan"
+"why": "Verify facts: homebuilder · disagrees with the upload"
 },
 "project": {
 "result": "fail",
@@ -17297,7 +17297,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: hubspot domain; Builders tab: independent builder, 334 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "web: hubspot domain; Builders tab: independent builder, 334 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -17356,7 +17356,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: independent builder, 54 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; Builders tab: independent builder, 54 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -17416,7 +17416,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -17537,7 +17537,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "web: web lookup; Builders tab: independent builder, 121 homes on record; Keenan: confirmed · agrees with Keenan"
+"why": "web: web lookup; Builders tab: independent builder, 121 homes on record; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -17598,7 +17598,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -17659,7 +17659,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Developer: land developer (Verify facts) · disagrees with Keenan"
+"why": "Developer: land developer (Verify facts) · disagrees with the upload"
 },
 "project": {
 "result": "pass",
@@ -17898,7 +17898,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder · agrees with Keenan"
+"why": "Verify facts: homebuilder · agrees with the upload"
 },
 "project": {
 "result": "unknown",
@@ -18078,7 +18078,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; upload: confirmed · agrees with the upload"
 },
 "project": {
 "result": "pass",

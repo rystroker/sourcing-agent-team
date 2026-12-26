@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2025-09-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 446 of 446 total results. [2026-12-25 data refresh: live total by LIMIT 1 unchanged, 15:43 ET]
+# footer: Showing 446 of 446 total results. [2026-12-25 data refresh: live total by LIMIT 1 unchanged, about 19:55 ET]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2025-09-02T16:16:34.127Z	Unassigned
 svn® international corp	2026-04-29T21:20:58.858Z	9127636591
