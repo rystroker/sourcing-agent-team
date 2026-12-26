@@ -145,11 +145,40 @@ def _plat(d, today, label):
     return 5, (7, age), f"{label}plat {age // 30} months old, nothing started"
 
 
+# Ryan, 2026-12-25 ("B."): wording a run file or research note written before that day still holds, and what the page
+# shows instead. Longer phrases first. Phrases only, never a bare name: a builder may be called Keenan.
+OLD_WORDS = (
+    ("(Keenan or the county record)", "(the county record or a lead upload)"),
+    ("county record (Keenan's sheet)", "county record"),
+    ("Medians from Keenan's sheet", "Medians from county records"),
+    ("returns when Keenan adds one", "returns when a lead upload carries one"),
+    ("until Keenan adds lat/long", "until a lead upload carries lat/long"),
+    ("confirm with Keenan", "confirm on the county record"),
+    ("disagrees with Keenan", "disagrees with the upload"),
+    ("agrees with Keenan", "agrees with the upload"),
+    ("Keenan: confirmed", "upload: homebuilder"),
+    ("Keenan: probable", "upload: homebuilder"),
+    ("Keenan's plat: owner", "plat on record: owner"),
+    ("window not graded by Keenan", "window not graded on the upload"),
+    ("lead not on Keenan's tabs any more", "lead no longer on the lead upload"),
+    ("on Keenan's tab", "on the lead upload"),
+    ("from Keenan's tab", "from the lead upload"),
+    ("Keenan's lead tab", "the lead upload"),
+    ("Keenan's sheet", "county record"),
+)
+
+
+def plain_words(text):
+    for old, new in OLD_WORDS:
+        text = text.replace(old, new)
+    return text
+
+
 def _review(rv, today, filed):
     """Plat in review (Ryan's 2026-12-02 email to Keenan: "Plat in review: a construction loan is coming"): timed as a
     plat that records REVIEW_TO_RECORD days later (median on Keenan's sheet), labelled as an estimate."""
     est = rv + dt.timedelta(REVIEW_TO_RECORD)
-    flag = " (review date equals the filing date: confirm with Keenan)" if filed and filed == rv else ""
+    flag = " (review date equals the filing date: confirm on the county record)" if filed and filed == rv else ""
     g, k, v = _plat(est, today, f"plat in review {rv}{flag}, recording est. {est}: ")
     return g, k, v
 
@@ -350,7 +379,7 @@ def financing_need(label, date_iso):
         add, how = 0, f"{lab} {d}: development financing is needed at approval"
     need = d + dt.timedelta(days=add)
     return {"label": lab, "date": d.isoformat(), "need_on": need.isoformat(), "kind": kind,
-            "basis": f"Estimate, not a recorded date: {how} = {need.isoformat()}. Medians from Keenan's sheet"}
+            "basis": f"Estimate, not a recorded date: {how} = {need.isoformat()}. Medians from county records"}
 
 
 def need_step(r, today, plat_on=None):
@@ -458,7 +487,7 @@ def held_names():
     hp = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "launch", "unmapped-entities.csv")))
     if hp:
         for r in rd(hp[-1]):
-            out[bkey(r.get("entity_on_sheet", ""))] = "bare LLC / LP or not a builder, not yet mapped (list for Keenan)"
+            out[bkey(r.get("entity_on_sheet", ""))] = "bare LLC / LP or not a builder, not yet mapped"
     p = os.path.join(ROOT, "rules", "prioritization.json")   # the one home for every rule (filters.held_names)
     if os.path.exists(p):
         for x in json.load(open(p, encoding="utf-8")).get("filters", {}).get("held_names", {}).get("held", []):

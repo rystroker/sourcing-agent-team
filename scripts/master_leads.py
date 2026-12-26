@@ -457,8 +457,8 @@ def _first(sid, G):
     return None
 
 
-CONTACT_WORD = {"a HubSpot contact": "HubSpot contact", "a phone on file": "phone on file (Keenan's tab)",
-                "a deliverable email on file": "email on file (Keenan's tab)", "found by the paid lookup (Elementix)": "paid lookup found one"}
+CONTACT_WORD = {"a HubSpot contact": "HubSpot contact", "a phone on file": "phone on file (lead upload)",
+                "a deliverable email on file": "email on file (lead upload)", "found by the paid lookup (Elementix)": "paid lookup found one"}
 
 
 def fill_foundation(rows, G, M, records):
@@ -801,7 +801,7 @@ def self_test():
     assert location(G("6528 T C JESTER BLVD, HOUSTON, TX 77091"), {"lat": "29.8", "lon": "-95.4"}) == ("6528 T C JESTER BLVD, HOUSTON, TX 77091", "", "29.8", "-95.4")
     assert location(G("coordinates only: 35.59577, -78.18756"), None) == ("", "coordinates only", "35.59577", "-78.18756")
     assert location(G("no house number: confirm the site with the builder (BAPTIST GROVE RD FUQUAY-VARINA, NC 27526 (no house number))"), {}) == ("BAPTIST GROVE RD FUQUAY-VARINA, NC 27526", "no house number", "", "")
-    assert location(G("no location on record (no street address or lat/long; returns when Keenan adds one)"), {}) == ("", "", "", "")
+    assert location(G("no location on record (no street address or lat/long; returns when a lead upload carries one)"), {}) == ("", "", "", "")
     assert location(G("4095 MAYHILL CIR, Forsyth County, GA · FLAG address not at site: 7.5 km"), {}) == ("4095 MAYHILL CIR, Forsyth County, GA", "address not at site: 7.5 km", "", "")
     assert location(None, {"address": "12 Oak St", "lat": "1.5", "lon": "2.5"}) == ("12 Oak St", "", "1.5", "2.5")
     ok += 1

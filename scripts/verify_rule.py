@@ -202,7 +202,7 @@ def builder_verdict(row, facts, tab=None, builders_row=None, web=None, lookup_bu
             yes += 1; ev.append(f"Builders tab: {b['builder_type']} builder, {homes} homes on record")
         k = _keenan(row, tab)
         if k in BE.get("keenan_signal", []) and yes:
-            yes += 1; ev.append(f"Keenan: {k}")
+            yes += 1; ev.append("upload: homebuilder")
         lt = (tab.get("loan_type") or "").lower()
         if lt.startswith("land / a&d") and yes < BE.get("min_signals", 2):
             ev.append("lean: only land / A&D loans on record")
@@ -280,7 +280,7 @@ def theirs(row, facts, tie=None):
     if ob and bid and ob == bid:
         return "pass", f"parcel owner {owner} is the builder (registry)", ""
     if "matches" in (row.get("plat_owner") or "").lower():
-        return "pass", "Keenan's plat: owner matches the builder", ""
+        return "pass", "plat on record: owner matches the builder", ""
     on = re.sub(r"\s+(co|company)$", "", RG.norm(owner))   # "JS DEVELOPMENT CO LLC" = "JS Development"
     if on and (on in (tie.get("builder_names") or set()) or RG.norm(owner) in (tie.get("builder_names") or set())):
         return "pass", f"parcel owner {owner} is the builder (name)", ""
@@ -357,7 +357,7 @@ def gates(row, facts, today=None, contact=None, tie=None):
         out["homebuilder"] = ("fail", (f1 or ["a land developer" if role == "developer" else hard_stop(row)])[0])
     else:
         bv = verdict_for(row, facts, today.isoformat() if today else None)
-        kn = {True: " · agrees with Keenan", False: " · disagrees with Keenan"}.get(bv[2], "")
+        kn = {True: " · agrees with the upload", False: " · disagrees with the upload"}.get(bv[2], "")
         if bv[0] == "developer":
             out["homebuilder"] = ("pass", "Developer: land developer (Verify facts)" + kn)
         elif bv[0] == "homebuilder" or role == "homebuilder":
@@ -518,7 +518,7 @@ def self_test():
         for c in g["on_fail"] + g["on_unknown"]:
             assert PATTERNS[c]["gate"] == g["id"], f"{c} belongs to {PATTERNS[c]['gate']}, listed under {g['id']}"
     assert decide({"lots": ""}, {"builder_role": "homebuilder"})[2] == [fix("LOTS_UNKNOWN")]
-    assert not owner_tie_ok(("pass", "Keenan's plat: owner matches the builder", ""))
+    assert not owner_tie_ok(("pass", "plat on record: owner matches the builder", ""))
     assert not owner_tie_ok(("pass", "parcel owner X is the builder (registry)", ""))
     assert owner_tie_ok(("pass", "parcel owner JS DEVELOPMENT CO LLC is the builder (name)", ""))
     print("verify_rule self-test: 41 passed")

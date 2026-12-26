@@ -169,7 +169,7 @@ def sheet(date):
         detail.append(f"Since {week['since']}: {f(week)}.")
     elif week and not moved:
         detail.append(f"Nothing new since {week['since']}.")
-    detail.append(f"Keenan last edited the sheet {et(mod, '%b %-d, %-I:%M %p ET')}." if mod else "Keenan's last edit: not on record.")
+    detail.append(f"Lead data last edited {et(mod, '%b %-d, %-I:%M %p ET')}." if mod else "Last lead data edit: not on record.")
     head = (f"Since yesterday: {f(last)}" if last else "First snapshot") if moved else "No change in a week"
     return {"status": "ok" if moved else "warn", "headline": head,
             "detail": detail, "last_edit": meta.get("modifiedTime")}, cur
@@ -211,9 +211,9 @@ def filings(date, cur):
               f"Newest plat in review: {fmt(review)}", f"Newest plan filed: {fmt(plan)}", f"Newest lead added: {fmt(lead)}"]
     if lagging:
         lab = lambda c: f"{c} (none since {by_county[c].year})" if (today - by_county[c]).days > 5 * 365 else f"{c} (last {by_county[c].strftime('%b %Y')})"
-        detail.append("No new plat on Keenan's sheet in over 60 days: " + ", ".join(lab(c) for c in lagging[:8]) + (" and more" if len(lagging) > 8 else "") + ".")
+        detail.append("No new plat on record in over 60 days: " + ", ".join(lab(c) for c in lagging[:8]) + (" and more" if len(lagging) > 8 else "") + ".")
     if future:
-        detail.append(f"{len(future)} project date{'s are' if len(future) != 1 else ' is'} in the future (latest {max(future).strftime('%b %-d, %Y')}). Keenan to confirm each is a typo or a scheduled date.")
+        detail.append(f"{len(future)} project date{'s are' if len(future) != 1 else ' is'} in the future (latest {max(future).strftime('%b %-d, %Y')}). Confirm on the county record whether each is a typo or a scheduled date.")
     if scheduled:
         detail.append(f"{len(scheduled)} new lead{'s are' if len(scheduled) != 1 else ' is'} scheduled ahead (e.g. on a council agenda); see the new leads tab.")
     ok = gap is not None and gap <= R["plat_ok_days"]
