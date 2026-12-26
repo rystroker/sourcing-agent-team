@@ -1,0 +1,1 @@
+{"data": {"finished_at": "2026-12-18T16:55:00Z", "fired_by": "main trunk: Ryan 'format' (Held by gate) + format publish ('a')", "key": "", "kind": "merge", "requested_at": "2026-12-18T16:50:00Z", "result": "main b8f14347: held-by-gate, format-publish (D-077)", "since": "2026-12-18T16:50:00Z", "status": "done"}, "version": 2, "updatedAt": "2026-12-18T16:50:45.626145Z"}

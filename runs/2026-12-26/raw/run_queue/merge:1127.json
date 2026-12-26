@@ -1,0 +1,1 @@
+{"data": {"finished_at": "2026-12-18T16:29:00Z", "fired_by": "main trunk: 11:22 window, platform-morning + ops-audit (Ryan 'B')", "key": "", "kind": "merge", "requested_at": "2026-12-18T16:27:30Z", "result": "main 7df4b1a7: platform-morning, ops-audit", "since": "2026-12-18T16:27:30Z", "status": "done"}, "version": 2, "updatedAt": "2026-12-18T16:27:01.768433Z"}

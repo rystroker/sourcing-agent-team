@@ -80,3 +80,5 @@ Update: 2026-12-25 09:44 ET data refresh (requested, not committed). All top-lev
 Update: 2026-12-25 10:12 ET data refresh (requested, not committed). Current queries re-run live, harvested and compared by script: no row differs. CB1 still rejected.
 
 - 2026-12-25 evening refresh: all current queries re-run (62 results, one batch set, only CB1 rejected); rows identical to 10:12 ET; B2/B3/B5 confirmed by LIMIT 1 totals.
+
+Update: last run **2026-12-26** (Saturday, unattended cloud run; previous 2026-12-25). WSTART 2026-10-26, CSTART 2026-12-14. No data change. Overdue Loop flags skipped (instructed). Calendar window 12-14 to 12-25.

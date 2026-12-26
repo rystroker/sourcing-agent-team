@@ -1,0 +1,7 @@
+{
+ "modifiedTime": "2026-12-18T19:14:19Z",
+ "pulled_at": "2026-12-26T10:34:09Z",
+ "source": "written by scripts/market_data.py --emit-sheet from data/workbook/2026-12-23 (the Market Data table's own copy; market.csv built 2026-12-26T10:34:09Z)",
+ "pipeline_rows_carried": 47,
+ "carried_from": "data/sheet-2026-12-25"
+}

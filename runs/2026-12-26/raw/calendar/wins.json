@@ -1,0 +1,118 @@
+{
+ "pulled_at": "2026-12-26T10:41:56Z",
+ "window_start": "2026-12-14",
+ "engaged": [
+  {
+   "id": "20360324871",
+   "name": "KINGER DEVELOPMENT & INVESTMENTS LLC",
+   "owner": "404745642",
+   "day": "2026-12-14"
+  },
+  {
+   "id": "20621951355",
+   "name": "Material Capital Partners",
+   "owner": "81820750",
+   "day": "2026-12-18"
+  },
+  {
+   "id": "29263973687",
+   "name": "JWB Real Estate Capital",
+   "owner": "404745642",
+   "day": "2026-12-21"
+  },
+  {
+   "id": "39089917359",
+   "name": "Skyline Homes",
+   "owner": "404745642",
+   "day": "2026-12-15"
+  },
+  {
+   "id": "45366948725",
+   "name": "Oakwood Strategic Capital LLC",
+   "owner": "404745642",
+   "day": "2026-12-17"
+  },
+  {
+   "id": "54348801352",
+   "name": "River North Real Estate Partners",
+   "owner": "81820750",
+   "day": "2026-12-14"
+  },
+  {
+   "id": "55647434501",
+   "name": "Celestial Fund",
+   "owner": "81820750",
+   "day": "2026-12-15"
+  },
+  {
+   "id": "60949285233",
+   "name": "Brookridge Capital",
+   "owner": "404745642",
+   "day": "2026-12-17"
+  },
+  {
+   "id": "62356547696",
+   "name": "Exeter Building Company",
+   "owner": "81820750",
+   "day": "2026-12-14"
+  },
+  {
+   "id": "62640898333",
+   "name": "Giddens Homes",
+   "owner": "81820750",
+   "day": "2026-12-16"
+  },
+  {
+   "id": "62907190587",
+   "name": "Adeo Homes",
+   "owner": "404745642",
+   "day": "2026-12-22"
+  }
+ ],
+ "submitted": [
+  {
+   "id": "69493541947",
+   "name": "HDI_VCI_KNX",
+   "owner": "81820750",
+   "day": "2026-12-16"
+  },
+  {
+   "id": "69881774736",
+   "name": "Kinger_Alderwood_CLT",
+   "owner": "81820750",
+   "day": "2026-12-15"
+  },
+  {
+   "id": "69990293558",
+   "name": "Banner_Ridgeville_CHS",
+   "owner": "404745642",
+   "day": "2026-12-17"
+  },
+  {
+   "id": "69990306439",
+   "name": "TSGResidential_DavidsonCarwash_CLT",
+   "owner": "404745642",
+   "day": "2026-12-17"
+  },
+  {
+   "id": "70106141586",
+   "name": "ScottCommunities_RanchoCabrilloPH1J_PHX",
+   "owner": "404745642",
+   "day": "2026-12-21"
+  }
+ ],
+ "capital_review": [
+  {
+   "id": "69990293558",
+   "name": "Banner_Ridgeville_CHS",
+   "owner": "404745642",
+   "day": "2026-12-17"
+  },
+  {
+   "id": "69990306439",
+   "name": "TSGResidential_DavidsonCarwash_CLT",
+   "owner": "404745642",
+   "day": "2026-12-17"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "Held view": {
+  "as_of": "2026-12-26T10:45:51Z",
+  "projects": 1058,
+  "rules_hash": "b9a228460d92",
+  "steps": {
+   "Needs HubSpot": 10,
+   "Needs contact": 2,
+   "Pool": 52,
+   "held: address": 61,
+   "held: allocated": 16,
+   "held: approval": 2,
+   "held: entity_named": 62,
+   "held: homebuilder": 110,
+   "held: project": 102,
+   "held: timely": 617,
+   "waiting on homebuilder": 7,
+   "waiting on homebuilder, not_financed": 2,
+   "waiting on project, theirs": 2,
+   "waiting on theirs": 13
+  }
+ }
+}

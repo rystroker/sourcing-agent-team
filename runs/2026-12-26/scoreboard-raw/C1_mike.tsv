@@ -1,0 +1,252 @@
+# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction
+# footer: none [2026-12-26 scoreboard: re-run live]
+Activity date [hs_timestamp]	Call direction [hs_call_direction]	(Count) Calls [count]
+2026-10-05	Unassigned	0
+2026-10-05	Inbound (INBOUND)	0
+2026-10-05	Outbound (OUTBOUND)	0
+2026-10-06	Unassigned	0
+2026-10-06	Inbound (INBOUND)	0
+2026-10-06	Outbound (OUTBOUND)	0
+2026-10-07	Unassigned	0
+2026-10-07	Inbound (INBOUND)	0
+2026-10-07	Outbound (OUTBOUND)	0
+2026-10-08	Unassigned	0
+2026-10-08	Inbound (INBOUND)	0
+2026-10-08	Outbound (OUTBOUND)	0
+2026-10-09	Unassigned	0
+2026-10-09	Inbound (INBOUND)	0
+2026-10-09	Outbound (OUTBOUND)	0
+2026-10-10	Unassigned	0
+2026-10-10	Inbound (INBOUND)	0
+2026-10-10	Outbound (OUTBOUND)	0
+2026-10-11	Unassigned	0
+2026-10-11	Inbound (INBOUND)	0
+2026-10-11	Outbound (OUTBOUND)	0
+2026-10-12	Unassigned	0
+2026-10-12	Inbound (INBOUND)	0
+2026-10-12	Outbound (OUTBOUND)	0
+2026-10-13	Unassigned	0
+2026-10-13	Inbound (INBOUND)	0
+2026-10-13	Outbound (OUTBOUND)	0
+2026-10-14	Unassigned	0
+2026-10-14	Inbound (INBOUND)	0
+2026-10-14	Outbound (OUTBOUND)	0
+2026-10-15	Unassigned	0
+2026-10-15	Inbound (INBOUND)	0
+2026-10-15	Outbound (OUTBOUND)	0
+2026-10-16	Unassigned	0
+2026-10-16	Inbound (INBOUND)	0
+2026-10-16	Outbound (OUTBOUND)	0
+2026-10-17	Unassigned	0
+2026-10-17	Inbound (INBOUND)	0
+2026-10-17	Outbound (OUTBOUND)	0
+2026-10-18	Unassigned	0
+2026-10-18	Inbound (INBOUND)	0
+2026-10-18	Outbound (OUTBOUND)	0
+2026-10-19	Unassigned	0
+2026-10-19	Inbound (INBOUND)	0
+2026-10-19	Outbound (OUTBOUND)	0
+2026-10-20	Unassigned	0
+2026-10-20	Inbound (INBOUND)	0
+2026-10-20	Outbound (OUTBOUND)	0
+2026-10-21	Unassigned	0
+2026-10-21	Inbound (INBOUND)	0
+2026-10-21	Outbound (OUTBOUND)	0
+2026-10-22	Unassigned	0
+2026-10-22	Inbound (INBOUND)	0
+2026-10-22	Outbound (OUTBOUND)	0
+2026-10-23	Unassigned	0
+2026-10-23	Inbound (INBOUND)	0
+2026-10-23	Outbound (OUTBOUND)	0
+2026-10-24	Unassigned	0
+2026-10-24	Inbound (INBOUND)	0
+2026-10-24	Outbound (OUTBOUND)	0
+2026-10-25	Unassigned	0
+2026-10-25	Inbound (INBOUND)	0
+2026-10-25	Outbound (OUTBOUND)	0
+2026-10-26	Unassigned	0
+2026-10-26	Inbound (INBOUND)	0
+2026-10-26	Outbound (OUTBOUND)	0
+2026-10-27	Unassigned	0
+2026-10-27	Inbound (INBOUND)	0
+2026-10-27	Outbound (OUTBOUND)	0
+2026-10-28	Unassigned	0
+2026-10-28	Inbound (INBOUND)	0
+2026-10-28	Outbound (OUTBOUND)	0
+2026-10-29	Unassigned	0
+2026-10-29	Inbound (INBOUND)	0
+2026-10-29	Outbound (OUTBOUND)	0
+2026-10-30	Unassigned	0
+2026-10-30	Inbound (INBOUND)	0
+2026-10-30	Outbound (OUTBOUND)	0
+2026-10-31	Unassigned	0
+2026-10-31	Inbound (INBOUND)	0
+2026-10-31	Outbound (OUTBOUND)	0
+2026-11-01	Unassigned	0
+2026-11-01	Inbound (INBOUND)	0
+2026-11-01	Outbound (OUTBOUND)	0
+2026-11-02	Unassigned	0
+2026-11-02	Inbound (INBOUND)	0
+2026-11-02	Outbound (OUTBOUND)	0
+2026-11-03	Unassigned	0
+2026-11-03	Inbound (INBOUND)	0
+2026-11-03	Outbound (OUTBOUND)	0
+2026-11-04	Unassigned	0
+2026-11-04	Inbound (INBOUND)	0
+2026-11-04	Outbound (OUTBOUND)	0
+2026-11-05	Unassigned	0
+2026-11-05	Inbound (INBOUND)	0
+2026-11-05	Outbound (OUTBOUND)	0
+2026-11-06	Unassigned	0
+2026-11-06	Inbound (INBOUND)	0
+2026-11-06	Outbound (OUTBOUND)	0
+2026-11-07	Unassigned	0
+2026-11-07	Inbound (INBOUND)	0
+2026-11-07	Outbound (OUTBOUND)	0
+2026-11-08	Unassigned	0
+2026-11-08	Inbound (INBOUND)	0
+2026-11-08	Outbound (OUTBOUND)	0
+2026-11-09	Unassigned	0
+2026-11-09	Inbound (INBOUND)	0
+2026-11-09	Outbound (OUTBOUND)	0
+2026-11-10	Unassigned	0
+2026-11-10	Inbound (INBOUND)	0
+2026-11-10	Outbound (OUTBOUND)	0
+2026-11-11	Unassigned	0
+2026-11-11	Inbound (INBOUND)	0
+2026-11-11	Outbound (OUTBOUND)	0
+2026-11-12	Unassigned	0
+2026-11-12	Inbound (INBOUND)	0
+2026-11-12	Outbound (OUTBOUND)	0
+2026-11-13	Unassigned	0
+2026-11-13	Inbound (INBOUND)	0
+2026-11-13	Outbound (OUTBOUND)	0
+2026-11-14	Unassigned	0
+2026-11-14	Inbound (INBOUND)	0
+2026-11-14	Outbound (OUTBOUND)	0
+2026-11-15	Unassigned	0
+2026-11-15	Inbound (INBOUND)	0
+2026-11-15	Outbound (OUTBOUND)	0
+2026-11-16	Unassigned	0
+2026-11-16	Inbound (INBOUND)	0
+2026-11-16	Outbound (OUTBOUND)	0
+2026-11-17	Unassigned	0
+2026-11-17	Inbound (INBOUND)	0
+2026-11-17	Outbound (OUTBOUND)	0
+2026-11-18	Unassigned	0
+2026-11-18	Inbound (INBOUND)	0
+2026-11-18	Outbound (OUTBOUND)	0
+2026-11-19	Unassigned	0
+2026-11-19	Inbound (INBOUND)	0
+2026-11-19	Outbound (OUTBOUND)	0
+2026-11-20	Unassigned	0
+2026-11-20	Inbound (INBOUND)	0
+2026-11-20	Outbound (OUTBOUND)	0
+2026-11-21	Unassigned	0
+2026-11-21	Inbound (INBOUND)	0
+2026-11-21	Outbound (OUTBOUND)	0
+2026-11-22	Unassigned	0
+2026-11-22	Inbound (INBOUND)	0
+2026-11-22	Outbound (OUTBOUND)	0
+2026-11-23	Unassigned	0
+2026-11-23	Inbound (INBOUND)	0
+2026-11-23	Outbound (OUTBOUND)	0
+2026-11-24	Unassigned	0
+2026-11-24	Inbound (INBOUND)	0
+2026-11-24	Outbound (OUTBOUND)	0
+2026-11-25	Unassigned	0
+2026-11-25	Inbound (INBOUND)	0
+2026-11-25	Outbound (OUTBOUND)	0
+2026-11-26	Unassigned	0
+2026-11-26	Inbound (INBOUND)	0
+2026-11-26	Outbound (OUTBOUND)	0
+2026-11-27	Unassigned	0
+2026-11-27	Inbound (INBOUND)	0
+2026-11-27	Outbound (OUTBOUND)	0
+2026-11-28	Unassigned	0
+2026-11-28	Inbound (INBOUND)	0
+2026-11-28	Outbound (OUTBOUND)	0
+2026-11-29	Unassigned	0
+2026-11-29	Inbound (INBOUND)	0
+2026-11-29	Outbound (OUTBOUND)	0
+2026-11-30	Unassigned	0
+2026-11-30	Inbound (INBOUND)	0
+2026-11-30	Outbound (OUTBOUND)	0
+2026-12-01	Unassigned	0
+2026-12-01	Inbound (INBOUND)	0
+2026-12-01	Outbound (OUTBOUND)	1
+2026-12-02	Unassigned	0
+2026-12-02	Inbound (INBOUND)	0
+2026-12-02	Outbound (OUTBOUND)	0
+2026-12-03	Unassigned	0
+2026-12-03	Inbound (INBOUND)	0
+2026-12-03	Outbound (OUTBOUND)	0
+2026-12-04	Unassigned	0
+2026-12-04	Inbound (INBOUND)	0
+2026-12-04	Outbound (OUTBOUND)	0
+2026-12-05	Unassigned	0
+2026-12-05	Inbound (INBOUND)	0
+2026-12-05	Outbound (OUTBOUND)	0
+2026-12-06	Unassigned	0
+2026-12-06	Inbound (INBOUND)	0
+2026-12-06	Outbound (OUTBOUND)	0
+2026-12-07	Unassigned	0
+2026-12-07	Inbound (INBOUND)	0
+2026-12-07	Outbound (OUTBOUND)	0
+2026-12-08	Unassigned	0
+2026-12-08	Inbound (INBOUND)	0
+2026-12-08	Outbound (OUTBOUND)	0
+2026-12-09	Unassigned	1
+2026-12-09	Inbound (INBOUND)	0
+2026-12-09	Outbound (OUTBOUND)	2
+2026-12-10	Unassigned	0
+2026-12-10	Inbound (INBOUND)	0
+2026-12-10	Outbound (OUTBOUND)	1
+2026-12-11	Unassigned	0
+2026-12-11	Inbound (INBOUND)	0
+2026-12-11	Outbound (OUTBOUND)	0
+2026-12-12	Unassigned	0
+2026-12-12	Inbound (INBOUND)	0
+2026-12-12	Outbound (OUTBOUND)	0
+2026-12-13	Unassigned	0
+2026-12-13	Inbound (INBOUND)	0
+2026-12-13	Outbound (OUTBOUND)	0
+2026-12-14	Unassigned	0
+2026-12-14	Inbound (INBOUND)	1
+2026-12-14	Outbound (OUTBOUND)	5
+2026-12-15	Unassigned	0
+2026-12-15	Inbound (INBOUND)	0
+2026-12-15	Outbound (OUTBOUND)	1
+2026-12-16	Unassigned	0
+2026-12-16	Inbound (INBOUND)	0
+2026-12-16	Outbound (OUTBOUND)	1
+2026-12-17	Unassigned	0
+2026-12-17	Inbound (INBOUND)	1
+2026-12-17	Outbound (OUTBOUND)	0
+2026-12-18	Unassigned	0
+2026-12-18	Inbound (INBOUND)	0
+2026-12-18	Outbound (OUTBOUND)	0
+2026-12-19	Unassigned	0
+2026-12-19	Inbound (INBOUND)	0
+2026-12-19	Outbound (OUTBOUND)	0
+2026-12-20	Unassigned	0
+2026-12-20	Inbound (INBOUND)	0
+2026-12-20	Outbound (OUTBOUND)	0
+2026-12-21	Unassigned	0
+2026-12-21	Inbound (INBOUND)	0
+2026-12-21	Outbound (OUTBOUND)	0
+2026-12-22	Unassigned	0
+2026-12-22	Inbound (INBOUND)	0
+2026-12-22	Outbound (OUTBOUND)	1
+2026-12-23	Unassigned	0
+2026-12-23	Inbound (INBOUND)	0
+2026-12-23	Outbound (OUTBOUND)	0
+2026-12-24	Unassigned	0
+2026-12-24	Inbound (INBOUND)	0
+2026-12-24	Outbound (OUTBOUND)	0
+2026-12-25	Unassigned	0
+2026-12-25	Inbound (INBOUND)	0
+2026-12-25	Outbound (OUTBOUND)	0
+2026-12-26	Unassigned	0
+2026-12-26	Inbound (INBOUND)	0
+2026-12-26	Outbound (OUTBOUND)	0
