@@ -47,13 +47,13 @@
   "not_held_with_rep": 1
  },
  "by_who": {
-  "Keenan's sheet data": 113,
+  "Lead data": 113,
   "A rule change (Ryan)": 141,
   "Research a thread can do": 47,
   "Stays held": 458
  },
  "who_labels": {
-  "keenan": "Keenan's sheet data",
+  "keenan": "Lead data",
   "ryan": "A rule change (Ryan)",
   "research": "Research a thread can do",
   "none": "Stays held"
@@ -65,8 +65,8 @@
   "auto": "Runs on its own each morning"
  },
  "fill_labels": {
-  "county": "A county record (Keenan's sheet)",
-  "keenan": "Keenan confirms it on his sheet"
+  "county": "A county record",
+  "keenan": "The lead upload confirms it"
  },
  "no_data": 48,
  "searches_not_run": 0,
@@ -5736,7 +5736,7 @@
     },
     {
      "label": "No date on record",
-     "clears": "A filing or stage date on Keenan's sheet",
+     "clears": "A filing or stage date on the county record",
      "who": "keenan",
      "missing": "A filing date (or the first lot deed date, est.)",
      "sources": [
@@ -8017,7 +8017,7 @@
     },
     {
      "label": "Plan approved over 12 months ago, no plat",
-     "clears": "The plat on Keenan's sheet, if it recorded",
+     "clears": "The plat on the county record, if it recorded",
      "who": "keenan",
      "missing": "The plat recording, or whether the plan expired",
      "sources": [
@@ -9378,7 +9378,7 @@
     },
     {
      "label": "Builder not on record",
-     "clears": "The builder named on Keenan's sheet",
+     "clears": "The builder named on the county record",
      "who": "keenan",
      "missing": "The builder's name",
      "sources": [
@@ -9589,8 +9589,8 @@
      "not_run": 0
     },
     {
-     "label": "Web says not a homebuilder; Keenan says builder",
-     "clears": "Keenan confirms the builder on his sheet",
+     "label": "Web says not a homebuilder; the upload says builder",
+     "clears": "The county record confirms the builder",
      "who": "keenan",
      "missing": "Which source is right",
      "sources": [
@@ -9641,7 +9641,7 @@
    "groups": [
     {
      "label": "Lot count not on record",
-     "clears": "A lot count on Keenan's sheet (D-050)",
+     "clears": "A lot count on the county record (D-050)",
      "who": "keenan",
      "missing": "The lot count",
      "sources": [
@@ -11009,7 +11009,7 @@
     },
     {
      "label": "Project not named",
-     "clears": "The project named on Keenan's sheet",
+     "clears": "The project named on the county record",
      "who": "keenan",
      "missing": "The project name",
      "sources": [

@@ -1,3 +1,3 @@
 # query: SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE sourcing_pipeline_outreach_attempted_date IS NOT NULL AND notes_last_contacted IS NULL AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id
-# footer: none [2026-12-25 data refresh: re-run live, about 19:55 ET]
+# footer: none [2026-12-25 data refresh: re-run live, about 20:30 ET]
 # empty

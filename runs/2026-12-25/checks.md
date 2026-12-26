@@ -54,7 +54,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Ledger: every project in the Builder Signal Master Data Table is on the Project Ledger | FAIL | 1 |
 | Ledger views: every view's totals equal the Project Ledger's (D-067) | FAIL | 1 |
 | Coverage: every lead that passes the free gates has every check run, or a named reason (D-091) | pass | 0 |
-| Sheet snapshot: every row of Keenan's workbook copy is in the day's snapshot the gates read | pass | 0 |
+| Sheet snapshot: every row of the stored workbook copy is in the day's snapshot the gates read | pass | 0 |
 | Processing: the agent worked today's check list and named why and who for every check still not run (D-104) | pass | 0 |
 
 ## One home per fact: Rough, arms, sheets
@@ -73,15 +73,15 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Funnel log: the one record; the Rough view and Rough log match it
 
-- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
 - Rough log: Risewell Homes (ben, 2026-12-17, slot) is in rough-state.json but not in the funnel log
-- Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
-- Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log
 - Rough log: SSC (mike, 2026-12-07, slot) is in rough-state.json but not in the funnel log
 - Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
+- Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in rough-state.json but not in the funnel log
+- Rough log: PINNACLE HOMES USA (ben, 2026-12-16, slot) is in rough-state.json but not in the funnel log
+- Rough log: Niblock Homes (ben, 2026-12-01, slot) is in rough-state.json but not in the funnel log
+- Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
 - Rough log: Evans Coghill Homes (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 - Rough log: Niblock Homes (ben, 2026-12-01, removed) is in the funnel log but not in rough-state.json
-- Rough log: SSC (mike, 2026-12-07, removed) is in the funnel log but not in rough-state.json
 - Rough log: PINNACLE HOMES USA (ben, 2026-12-16, removed) is in the funnel log but not in rough-state.json
 - Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, removed) is in the funnel log but not in rough-state.json
 - Rough log: Risewell Homes (ben, 2026-12-17, removed) is in the funnel log but not in rough-state.json

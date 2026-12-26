@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "built_at": "2026-12-26T00:42:45Z",
+ "built_at": "2026-12-26T01:30:57Z",
  "alert_hours": 2,
  "loads": [
   {
@@ -84,15 +84,15 @@
      "records": 2
     },
     {
-     "reason": "timely: plat 29 months old, nothing started",
-     "records": 1
-    },
-    {
-     "reason": "timely: call window: infill (infill: no filing in its window)",
+     "reason": "timely: stalled on the county record",
      "records": 1
     },
     {
      "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
+     "records": 1
+    },
+    {
+     "reason": "timely: call window: infill (infill: no filing in its window)",
      "records": 1
     }
    ]
@@ -119,15 +119,15 @@
      "records": 7
     },
     {
-     "reason": "timely: no date on record",
-     "records": 3
-    },
-    {
      "reason": "entity_named: no company named (returns when a lot deed records the buyer)",
      "records": 3
     },
     {
-     "reason": "timely: plan approved 2024-06-10, over 12 months ago; plat not on record",
+     "reason": "timely: no date on record",
+     "records": 3
+    },
+    {
+     "reason": "timely: in review over 12 months (filed 2024-09-06)",
      "records": 1
     },
     {
@@ -135,7 +135,7 @@
      "records": 1
     },
     {
-     "reason": "timely: in review over 12 months (filed 2024-09-06)",
+     "reason": "timely: plan approved 2024-06-10, over 12 months ago; plat not on record",
      "records": 1
     }
    ]
